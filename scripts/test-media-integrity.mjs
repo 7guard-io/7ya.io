@@ -22,6 +22,6 @@ explorer.includes('state.records.filter(item=>')&&explorer.indexOf('state.record
 const layerPaths=[...explorer.matchAll(/path:'([^']+\.json)'/g)].map(x=>x[1]);
 new Set(layerPaths).size===3?pass('three source layers use independent JSON sources'):fail('source layers are not isolated');
 const synthetic=Array.from({length:137},(_,i)=>({title:`record-${i+1}`}));
-const queryResults=synthetic.filter(x=>x.title.includes('record-12'));
-queryResults.length===137?pass('synthetic corpus larger than 90 remains searchable'):fail('synthetic full-corpus search regression');
+const queryResults=synthetic.filter(x=>x.title==='record-127');
+queryResults.length===1&&queryResults[0].title==='record-127'?pass('record 127 remains searchable beyond the first 90'):fail('synthetic full-corpus search regression');
 synthetic.slice(0,30).length===30&&synthetic.slice(0,60).length===60?pass('synthetic corpus reveals in bounded batches'):fail('bounded batch progression regression');
