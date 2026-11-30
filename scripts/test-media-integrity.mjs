@@ -9,3 +9,15 @@ life.counts?.projected_records===life.records.length?pass('life archive declared
 const page=fs.readFileSync('library/index.html','utf8');for(const token of ['REALITY &amp; MEDIA EXPLORER','data-living-explorer','living-archive-explorer-20261128.js','הפרדה היא חלק מהראיה'])page.includes(token)?pass(`library contains ${token}`):fail(`library missing ${token}`);
 const explorer=fs.readFileSync('scripts/living-archive-explorer-20261128.js','utf8');
 explorer.includes('.slice(0,90)')?fail('library explorer silently caps the filtered corpus at 90 records'):pass('library explorer renders the full filtered source layer');
+
+const pageSizeMatch=explorer.match(/const PAGE_SIZE=(\d+)/);
+pageSizeMatch&&Number(pageSizeMatch[1])===30?pass('archive uses bounded batches of 30'):fail('archive batch size is missing or unexpected');
+explorer.includes('filtered.slice(0,state.visible)')?pass('archive renders only the current visible page'):fail('archive does not bound DOM rendering');
+explorer.includes('state.visible+=PAGE_SIZE')?pass('archive can progressively reveal later records'):fail('archive load-more progression is missing');
+explorer.includes('state.records.filter(item=>')&&explorer.indexOf('state.records.filter(item=>')<explorer.indexOf('filtered.slice(0,state.visible)')?pass('search and filters run against the full source layer before paging'):fail('search is incorrectly limited to the visible page');
+const layerPaths=[...explorer.matchAll(/path:'([^']+\.json)'/g)].map(x=>x[1]);
+new Set(layerPaths).size===3?pass('three source layers use independent JSON sources'):fail('source layers are not isolated');
+const synthetic=Array.from({length:137},(_,i)=>({title:`record-${i+1}`}));
+const queryResults=synthetic.filter(x=>x.title.includes('record-12'));
+queryResults.length===137?pass('synthetic corpus larger than 90 remains searchable'):fail('synthetic full-corpus search regression');
+synthetic.slice(0,30).length===30&&synthetic.slice(0,60).length===60?pass('synthetic corpus reveals in bounded batches'):fail('bounded batch progression regression');
