@@ -22,12 +22,12 @@ for (const [locale, file, ownPath, name] of homes) {
   assert.equal(routes[locale], ownPath);
 }
 const homepage = fs.readFileSync('index.html', 'utf8');
-assert.match(homepage, /href="\\/styles\\/life-album-20261203\\.css\\?v=1"/, 'Hebrew homepage must load the Life Album stylesheet');
+assert.ok(homepage.includes('href="/styles/life-album-20261203.css?v=1"'), 'Hebrew homepage must load the Life Album stylesheet');
 const lifeAlbumStyle = fs.readFileSync('styles/life-album-20261203.css', 'utf8');
-assert.match(lifeAlbumStyle, /body\\.home-page \\.launch-hero/, 'Life Album stylesheet must contain the homepage hero layer');
+assert.ok(lifeAlbumStyle.includes('body.home-page .launch-hero'), 'Life Album stylesheet must contain the homepage hero layer');
 const siteContract = fs.readFileSync('scripts/site-contract.mjs', 'utf8');
-assert.match(siteContract, /'life-album-20261203\\.css'/, 'Life Album stylesheet must be included in the static style allowlist');
-assert.match(siteContract, /'styles\\/life-album-20261203\\.css'/, 'Life Album stylesheet must be required by the artifact contract');
+assert.ok(siteContract.includes("'life-album-20261203.css'"), 'Life Album stylesheet must be included in the static style allowlist');
+assert.ok(siteContract.includes("'styles/life-album-20261203.css'"), 'Life Album stylesheet must be required by the artifact contract');
 
 const voices = fs.readFileSync('scripts/public-voices-wall-20261127.js', 'utf8');
 assert.match(voices, /let records = fallbackRecords/);
