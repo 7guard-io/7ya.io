@@ -55,7 +55,8 @@
     "build:ts": "tsc -p tsconfig.json",
     "check:locale-routes": "node scripts/check-locale-route-acceptance.mjs",
     "test:qa-426-home": "node scripts/test-qa-426-home.mjs",
-    "test:media-integrity": "node scripts/test-media-integrity.mjs"
+    "test:media-integrity": "node scripts/test-media-integrity.mjs",
+    "verify:embeds": "node scripts/verify-embeds.mjs"
   },
   "repository": {
     "type": "git",
