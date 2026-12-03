@@ -20,7 +20,9 @@ for (const [locale, file, ownPath, name] of homes) {
   const hrefs = [...switcher.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(hrefs).size, 4, `${locale}: language destinations must be distinct`);
   assert.equal(routes[locale], ownPath);
-  const chapterNav = html.match(/<nav class="life-album-index"[\\s\\S]*?<\\/nav>/)?.[0] || '';
+  const chapterNavStart = html.indexOf('<nav class="life-album-index"');
+  const chapterNavEnd = chapterNavStart >= 0 ? html.indexOf('</nav>', chapterNavStart) : -1;
+  const chapterNav = chapterNavStart >= 0 && chapterNavEnd >= 0 ? html.slice(chapterNavStart, chapterNavEnd + 6) : '';
   assert.ok(chapterNav, `${locale}: Life Album chapter index must be present in static HTML`);
   assert.ok(chapterNav.includes('role="progressbar"'), `${locale}: chapter progress must be accessible`);
   for (const id of ['home','personal-moments','audience-pulse','story','work','originals','media','now']) {
@@ -47,6 +49,10 @@ const chapterScript = fs.readFileSync('scripts/life-album-navigation-20261203.js
 assert.ok(chapterScript.includes('IntersectionObserver'), 'Chapter index must track the active chapter');
 assert.ok(chapterScript.includes('aria-current'), 'Chapter index must expose its active state accessibly');
 const siteContract = fs.readFileSync('scripts/site-contract.mjs', 'utf8');
+assert.ok(siteContract.includes("'life-album-navigation-20261203.css'"), 'Chapter index stylesheet must be in the static style allowlist');
+assert.ok(siteContract.includes("'life-album-navigation-20261203.js'"), 'Chapter navigation script must be in the static script allowlist');
+assert.ok(siteContract.includes("'styles/life-album-navigation-20261203.css'"), 'Chapter index stylesheet must be required by the artifact contract');
+assert.ok(siteContract.includes("'scripts/life-album-navigation-20261203.js'"), 'Chapter navigation script must be required by the artifact contract');
 assert.ok(siteContract.includes("'life-album-20261203.css'"), 'Life Album stylesheet must be included in the static style allowlist');
 assert.ok(siteContract.includes("'styles/life-album-20261203.css'"), 'Life Album stylesheet must be required by the artifact contract');
 
