@@ -251,6 +251,7 @@ export const criticalArtifactPaths = [
   'robots.txt',
   'sitemap.xml',
   'release.json',
+  'scripts/life-album-navigation-20261203.js',
 ];
 
 export const forbiddenArtifactEntries = [
