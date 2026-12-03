@@ -31,6 +31,21 @@ for (const [locale, file, ownPath, name] of homes) {
   }
   assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=1"'), `${locale}: chapter index stylesheet must load`);
   assert.ok(html.includes('src="/scripts/life-album-navigation-20261203.js?v=1"'), `${locale}: chapter navigation behavior must load`);
+  const storyStart = html.indexOf('<section class="story" id="story"');
+  const storyEnd = storyStart >= 0 ? html.indexOf('</section>', storyStart) : -1;
+  assert.ok(storyStart >= 0 && storyEnd > storyStart, `${locale}: chronological life story must be present`);
+  const lifeStory = html.slice(storyStart, storyEnd);
+  const milestones = ['1993', '2008–2011', '2012–2013', '2015–2021', '2022'];
+  let previous = -1;
+  for (const milestone of milestones) {
+    const position = lifeStory.indexOf(milestone);
+    assert.ok(position > previous, `${locale}: life milestones must be present and chronologically ordered: ${milestone}`);
+    previous = position;
+  }
+  assert.ok(lifeStory.includes('Palsar 401') || lifeStory.includes('PALSAR 401') || lifeStory.includes('פלס״ר 401'), `${locale}: military chapter must identify Palsar 401`);
+  assert.ok(lifeStory.includes('Elem'), `${locale}: childhood chapter must retain the Elem turning point`);
+  assert.ok(!lifeStory.includes('1990 → 2011'), `${locale}: obsolete compressed childhood timeline must be removed`);
+  assert.ok(!lifeStory.includes('2012 → 2021'), `${locale}: obsolete compressed service timeline must be removed`);
   if (locale !== 'he') {
     const localizedSentinels = locale === 'en'
       ? ['The audience is part of the story.','Not a résumé. A life in context.','434 records. Not three cards.']
