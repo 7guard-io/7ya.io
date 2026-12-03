@@ -11,7 +11,7 @@ const routes = {he:'/', en:'/en/', ru:'/ru/', ar:'/ar/'};
 for (const [locale, file, ownPath, name] of homes) {
   const html = fs.readFileSync(file, 'utf8');
   assert.match(html, new RegExp(`<h1[^>]*>${name}</h1>`), `${locale}: person name must be the H1`);
-  assert.match(html, /class="first-person-video"[\s\S]*?youtube\.com\/watch\?v=fxFAUrb1h0M/, `${locale}: first-person video must directly link to YouTube`);
+  assert.match(html, /class="first-person-video[^"]*"[\s\S]*?youtube\.com\/watch\?v=fxFAUrb1h0M/, `${locale}: first-person video must directly link to YouTube`);
   assert.match(html, /class="corpus-clarification"[\s\S]*?(?:September 2026|сентябрь 2026|ספטמבר 2026|سبتمبر 2026)/, `${locale}: corpus must be dated`);
   const switcher = html.match(/data-seven-languages[\s\S]*?<\/span>/)?.[0] || '';
   for (const [language, path] of Object.entries(routes)) {
@@ -31,12 +31,39 @@ for (const [locale, file, ownPath, name] of homes) {
   }
   assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=1"'), `${locale}: chapter index stylesheet must load`);
   assert.ok(html.includes('src="/scripts/life-album-navigation-20261203.js?v=1"'), `${locale}: chapter navigation behavior must load`);
+  const storyStart = html.indexOf('<section class="story" id="story"');
+  const storyEnd = storyStart >= 0 ? html.indexOf('</section>', storyStart) : -1;
+  assert.ok(storyStart >= 0 && storyEnd > storyStart, `${locale}: chronological life story must be present`);
+  const lifeStory = html.slice(storyStart, storyEnd);
+  const milestones = ['1993', '2008–2011', '2012–2013', '2015–2021', '2022'];
+  let previous = -1;
+  for (const milestone of milestones) {
+    const position = lifeStory.indexOf(milestone);
+    assert.ok(position > previous, `${locale}: life milestones must be present and chronologically ordered: ${milestone}`);
+    previous = position;
+  }
+  assert.ok(lifeStory.includes('Palsar 401') || lifeStory.includes('PALSAR 401') || lifeStory.includes('פלס״ר 401'), `${locale}: military chapter must identify Palsar 401`);
+  assert.ok(lifeStory.includes('Elem') || lifeStory.includes('עלם'), `${locale}: childhood chapter must retain the Elem turning point`);
+  assert.ok(!lifeStory.includes('1990 → 2011'), `${locale}: obsolete compressed childhood timeline must be removed`);
+  assert.ok(!lifeStory.includes('2012 → 2021'), `${locale}: obsolete compressed service timeline must be removed`);
+  const featureVideo = html.slice(html.indexOf('<section class="first-person-video'), html.indexOf('</section>', html.indexOf('<section class="first-person-video')));
+  assert.ok(featureVideo.includes('youtube-nocookie.com/embed/fxFAUrb1h0M'), `${locale}: first-person video must be embedded in the page`);
+  const mediaStart = html.indexOf('<section class="journey-media" id="journey-media"');
+  const mediaEnd = mediaStart >= 0 ? html.indexOf('</section>', mediaStart) : -1;
+  assert.ok(mediaStart >= 0 && mediaEnd > mediaStart, `${locale}: documentary video archive must be present`);
+  const journeyMedia = html.slice(mediaStart, mediaEnd);
+  const videoIds = ['kS2CRiqRaXo','AE5hDzLM5XU','SOpAglwkJ8I','jRjZjpqAgEw','3XxoBtSL2pg'];
+  for (const id of videoIds) {
+    assert.ok(journeyMedia.includes(`youtube-nocookie.com/embed/${id}`), `${locale}: original video ${id} must be embedded`);
+    assert.ok(journeyMedia.includes(`youtube.com/watch?v=${id}`), `${locale}: original video ${id} must link to its source`);
+  }
+  assert.equal((journeyMedia.match(/<iframe\b/g) || []).length, videoIds.length, `${locale}: exactly five source videos must be embedded in the archive`);
   if (locale !== 'he') {
     const localizedSentinels = locale === 'en'
-      ? ['The audience is part of the story.','Not a résumé. A life in context.','434 records. Not three cards.']
+      ? ['The audience is part of the story.','A real life, in sequence.','434 records. Not three cards.']
       : locale === 'ru'
-        ? ['Аудитория — часть этой истории.','Не резюме. Жизнь в контексте.','434 записи. Не три карточки.']
-        : ['الجمهور جزء من هذه القصة.','ليست سيرة ذاتية. إنها حياة في سياقها.','434 سجلاً. وليس ثلاث بطاقات.'];
+        ? ['Аудитория — часть этой истории.','Настоящий жизненный путь.','434 записи. Не три карточки.']
+        : ['الجمهور جزء من هذه القصة.','إنها رحلة حياة حقيقية.','434 سجلاً. وليس ثلاث بطاقات.'];
     for (const phrase of localizedSentinels) {
       assert.ok(html.includes(phrase), `${locale}: expected localized Life Album copy: ${phrase}`);
     }

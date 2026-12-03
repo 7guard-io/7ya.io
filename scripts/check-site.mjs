@@ -85,7 +85,7 @@ for (const required of [
   'StartOn', 'היצירה והקול שלי', '7YA · מקורות וראיות',
   'id="home"', 'id="story"', 'id="work"', 'id="topics"', 'id="media"',
   'הסיפור', 'היכנסו לבנייה', 'יצירה', 'מקורות', 'דברו איתי',
-  'StartOn התחילה מחזרה למקום מוכר',
+  'ב־2 באוקטובר 2022 הקמתי את StartOn',
   '7YA מארגנת את הזיכרון. איגור נשאר האדם.'
 ]) requireText(home, required, 'homepage');
 
