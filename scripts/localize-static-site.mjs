@@ -23,7 +23,7 @@ function stampBuildDate(html, locale) {
   return html
     .replace(/עודכן\s*[·•]\s*\d{2}\.\d{2}\.\d{4}/g, `${updated} · ${buildDate}`)
     .replace(/(?:עכשיו|Now|NOW|СЕЙЧАС|الآن)\s*\/\s*(?:BUILD_DATE|\d{2}\.\d{2}\.\d{4})/g, `${label} / ${buildDate}`)
-    .replace(/\\bBUILD_DATE\\b/g, buildDate);
+    .replace(/\bBUILD_DATE\b/g, buildDate);
 }
 
 const routeNames = {
