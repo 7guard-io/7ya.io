@@ -31,7 +31,7 @@ function matches(i){
  const q=(search?.value||'').trim().toLowerCase();
  const hay=[i.title,i.summary,i.platform,i.theme,i.kind,...(i.audience_reactions||[])].join(' ').toLowerCase();
  if(q&&!hay.includes(q))return false;
- if(filter==='Facebook'||filter==='Instagram')return i.platform===filter;
+ if(['Facebook','Instagram','TikTok','YouTube','LinkedIn','Podcast','Television','Research','Music','Website'].includes(filter))return i.platform===filter;
  if(filter==='owned')return i.owned===true;
  if(filter==='external')return i.owned===false;
  if(filter==='comments')return (i.audience_reactions||[]).length>0||(i.metrics?.comments||0)>0;
@@ -40,7 +40,7 @@ function matches(i){
 function card(i){
  const a=document.createElement('a');a.className='live-social-item'+(i.featured?' featured':'')+(i.archive_only?' archive':'');a.href=i.url||'#';a.target='_blank';a.rel='noreferrer';
  if(i.image){const media=document.createElement('img');media.className='live-social-media';media.src=i.image;media.alt=i.title||c.media;media.loading='lazy';media.decoding='async';media.referrerPolicy='no-referrer';a.append(media)}
- const meta=document.createElement('small');meta.textContent=[i.platform,i.owned===true?c.owned:i.owned===false?c.external:c.record,i.date||c.undated].join(' · ');a.append(meta);
+ const meta=document.createElement('small');meta.textContent=[i.platform,i.owned===true?c.owned:i.owned===false?c.external:c.record,i.date||c.undated,i.evidence_tier||''].filter(Boolean).join(' · ');a.append(meta);
  const h=document.createElement('h3');h.textContent=i.title||'Untitled record';if(lang!=='he'&&hasHebrew(i.title)){h.lang='he';h.dir='rtl'}a.append(h);
  const p=document.createElement('p');p.textContent=lang!=='he'&&hasHebrew(i.summary)?c.original:(i.summary||'');a.append(p);
  const metrics=metricText(i.metrics);if(metrics.length){const m=document.createElement('div');m.className='live-social-metrics';for(const [label,value] of metrics){const s=document.createElement('span');s.textContent=Number(value).toLocaleString(locale)+' '+label;m.append(s)}a.append(m)}
