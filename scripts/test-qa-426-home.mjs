@@ -20,6 +20,10 @@ for (const [locale, file, ownPath, name] of homes) {
   const hrefs = [...switcher.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(hrefs).size, 4, `${locale}: language destinations must be distinct`);
   assert.equal(routes[locale], ownPath);
+  if (locale !== 'he') {
+    assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
+    assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
+  }
 }
 const homepage = fs.readFileSync('index.html', 'utf8');
 assert.ok(homepage.includes('href="/styles/life-album-20261203.css?v=1"'), 'Hebrew homepage must load the Life Album stylesheet');
