@@ -46,6 +46,18 @@ for (const [locale, file, ownPath, name] of homes) {
   assert.ok(lifeStory.includes('Elem') || lifeStory.includes('עלם'), `${locale}: childhood chapter must retain the Elem turning point`);
   assert.ok(!lifeStory.includes('1990 → 2011'), `${locale}: obsolete compressed childhood timeline must be removed`);
   assert.ok(!lifeStory.includes('2012 → 2021'), `${locale}: obsolete compressed service timeline must be removed`);
+  const featureVideo = html.slice(html.indexOf('<section class="first-person-video'), html.indexOf('</section>', html.indexOf('<section class="first-person-video')));
+  assert.ok(featureVideo.includes('youtube-nocookie.com/embed/fxFAUrb1h0M'), `${locale}: first-person video must be embedded in the page`);
+  const mediaStart = html.indexOf('<section class="journey-media" id="journey-media"');
+  const mediaEnd = mediaStart >= 0 ? html.indexOf('</section>', mediaStart) : -1;
+  assert.ok(mediaStart >= 0 && mediaEnd > mediaStart, `${locale}: documentary video archive must be present`);
+  const journeyMedia = html.slice(mediaStart, mediaEnd);
+  const videoIds = ['kS2CRiqRaXo','AE5hDzLM5XU','SOpAglwkJ8I','jRjZjpqAgEw','3XxoBtSL2pg'];
+  for (const id of videoIds) {
+    assert.ok(journeyMedia.includes(`youtube-nocookie.com/embed/${id}`), `${locale}: original video ${id} must be embedded`);
+    assert.ok(journeyMedia.includes(`youtube.com/watch?v=${id}`), `${locale}: original video ${id} must link to its source`);
+  }
+  assert.equal((journeyMedia.match(/<iframe\b/g) || []).length, videoIds.length, `${locale}: exactly five source videos must be embedded in the archive`);
   if (locale !== 'he') {
     const localizedSentinels = locale === 'en'
       ? ['The audience is part of the story.','A real life, in sequence.','434 records. Not three cards.']
