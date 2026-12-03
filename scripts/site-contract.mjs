@@ -111,6 +111,7 @@ export const publicStyleFiles = [
   'site-fix-20260925.css',
   'igor-experience-20261123.css',
   'life-album-20261203.css',
+  'life-album-navigation-20261203.css',
   'igor-life-album-20261127.css',
   'qa-426-igor-first.css',
   'public-voices-wall-20261127.css',
@@ -149,6 +150,7 @@ export const publicScriptFiles = [
   'living-archive-explorer-20261128.js',
   'igor-experience-20261123.js',
   'igor-life-album-20261127.js',
+  'life-album-navigation-20261203.js',
   'public-voices-wall-20261127.js',
 ];
 
@@ -200,6 +202,7 @@ export const criticalArtifactPaths = [
   'styles/site-impact-layer-20260918.css',
   'styles/site-fix-20260925.css',
   'styles/life-album-20261203.css',
+  'styles/life-album-navigation-20261203.css',
   'styles/master-public-record-20260918.css',
   'styles/personal-media-runtime-20260921.css',
   'styles/positive-creator-20260715.css',
@@ -248,6 +251,7 @@ export const criticalArtifactPaths = [
   'robots.txt',
   'sitemap.xml',
   'release.json',
+  'scripts/life-album-navigation-20261203.js',
 ];
 
 export const forbiddenArtifactEntries = [
