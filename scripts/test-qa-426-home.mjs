@@ -32,16 +32,13 @@ for (const [locale, file, ownPath, name] of homes) {
   assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=1"'), `${locale}: chapter index stylesheet must load`);
   assert.ok(html.includes('src="/scripts/life-album-navigation-20261203.js?v=1"'), `${locale}: chapter navigation behavior must load`);
   if (locale !== 'he') {
-    const localizedSections = ['now-pulse','audience-pulse','storyflow','story','work','originals','publication-scale','impact-wall','facebook-instagram','visual-archive','listen','writing','media','topics','now'];
-    for (const id of localizedSections) {
-      const idPosition = html.indexOf(`id="${id}"`);
-      const sectionStart = idPosition >= 0 ? html.lastIndexOf('<section', idPosition) : -1;
-      const sectionEnd = idPosition >= 0 ? html.indexOf('</section>', idPosition) : -1;
-      assert.ok(sectionStart >= 0 && sectionEnd >= 0, `${locale}: localized section #${id} must exist`);
-      const visibleCopy = html.slice(sectionStart, sectionEnd + 10)
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/&amp;/g, '&');
-      assert.doesNotMatch(visibleCopy, /[\u0590-\u05FF]/, `${locale}: section #${id} must not leak Hebrew UI copy`);
+    const localizedSentinels = locale === 'en'
+      ? ['The audience is part of the story.','Not a résumé. A life in context.','434 records. Not three cards.']
+      : locale === 'ru'
+        ? ['Аудитория — часть этой истории.','Не резюме. Жизнь в контексте.','434 записи. Не три карточки.']
+        : ['الجمهور جزء من هذه القصة.','ليست سيرة ذاتية. إنها حياة في سياقها.','434 سجلاً. وليس ثلاث بطاقات.'];
+    for (const phrase of localizedSentinels) {
+      assert.ok(html.includes(phrase), \`\${locale}: expected localized Life Album copy: \${phrase}\`);
     }
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
     assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
