@@ -51,6 +51,10 @@ assert.ok(chapterScript.includes('aria-current'), 'Chapter index must expose its
 const siteContract = fs.readFileSync('scripts/site-contract.mjs', 'utf8');
 assert.ok(siteContract.includes("'life-album-20261203.css'"), 'Life Album stylesheet must be included in the static style allowlist');
 assert.ok(siteContract.includes("'styles/life-album-20261203.css'"), 'Life Album stylesheet must be required by the artifact contract');
+assert.ok(siteContract.includes("'life-album-navigation-20261203.css'"), 'Chapter index stylesheet must be in the static style allowlist');
+assert.ok(siteContract.includes("'life-album-navigation-20261203.js'"), 'Chapter navigation script must be in the static script allowlist');
+assert.ok(siteContract.includes("'styles/life-album-navigation-20261203.css'"), 'Chapter index stylesheet must be required by the artifact contract');
+assert.ok(siteContract.includes("'scripts/life-album-navigation-20261203.js'"), 'Chapter navigation script must be required by the artifact contract');
 
 const voices = fs.readFileSync('scripts/public-voices-wall-20261127.js', 'utf8');
 assert.match(voices, /let records = fallbackRecords/);
