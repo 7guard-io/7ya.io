@@ -1264,6 +1264,22 @@
       "publisher": "Igor Vepretski #7YA",
       "owned": true,
       "theme": "public_stage"
+    },
+    {
+      "id": "youtube-nitzotzot-lecture-20250303",
+      "platform": "YouTube",
+      "date": "2025-03-03",
+      "kind": "owner_video",
+      "title": "איך כוכב TikTok משנה את העולם? — הרצאה בניצוצות",
+      "summary": "הרצאה על ויראליות, אחריות דיגיטלית ויצירת השפעה מעשית בקרב צעירים; המקור הוא סרטון YouTube בערוץ Igor Vepretski.",
+      "url": "https://www.youtube.com/watch?v=ByBQX5K9z6U",
+      "image": "https://i.ytimg.com/vi/ByBQX5K9z6U/hqdefault.jpg",
+      "metric_source": "Public YouTube video metadata",
+      "verification": "PUBLIC_INDEXED",
+      "evidence_tier": "TIER_1",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "owned": true,
+      "theme": "public_stage"
     }
   ],
   "source_notes": {
@@ -1275,6 +1291,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 71,
-  "total_record_count": 71
+  "public_projection_count": 72,
+  "total_record_count": 72
 }
