@@ -140,7 +140,7 @@ for (const locale of locales) {
 // Guard the most visible personal copy against future fallback to Hebrew.
 const personalPageLocaleContract = {
   en: {
-    home: ['Raised in Jessy Cohen, Holon.', 'Opportunity and belonging', 'If something in this story', '7YA organizes the memory. Igor remains the person at its center.'],
+    home: ['Raised in the Jesse Cohen neighborhood of Holon.', 'Opportunity and belonging', 'If something in this story', '7YA organizes the memory. Igor remains the person at its center.'],
     story: ['Not a title. A journey.', 'I was born in Kharkiv and grew up in Israel.', 'Three distinct tracks: a social mission', 'These accounts are not marketing channels on this site.']
   },
   ru: {
@@ -153,7 +153,7 @@ const personalPageLocaleContract = {
   }
 };
 const revisedHeroActions = {
-  en: ['You Left a Comment. Now Step In.', 'Inspect the Proof-of-Work Ledger', 'Raised in Jessy Cohen, Holon.'],
+  en: ['You Left a Comment. Now Step In.', 'Inspect the Proof-of-Work Ledger', 'Raised in the Jesse Cohen neighborhood of Holon.'],
   ru: ['Вы когда-то оставили комментарий. Теперь присоединяйтесь.', 'Откройте журнал подтверждённой работы (Proof of Work)', 'Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401)' ],
   ar: ['هل سبق أن تركتم تعليقاً؟ حان وقت المشاركة.', 'افتحوا سجل العمل المثبت (Proof of Work)', 'نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)' ]
 };
