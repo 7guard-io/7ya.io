@@ -43,7 +43,7 @@ for (const [locale, file, ownPath, name] of homes) {
     previous = position;
   }
   assert.ok(lifeStory.includes('Palsar 401') || lifeStory.includes('PALSAR 401') || lifeStory.includes('פלס״ר 401'), `${locale}: military chapter must identify Palsar 401`);
-  assert.ok(lifeStory.includes('Elem'), `${locale}: childhood chapter must retain the Elem turning point`);
+  assert.ok(lifeStory.includes('Elem') || lifeStory.includes('עלם'), `${locale}: childhood chapter must retain the Elem turning point`);
   assert.ok(!lifeStory.includes('1990 → 2011'), `${locale}: obsolete compressed childhood timeline must be removed`);
   assert.ok(!lifeStory.includes('2012 → 2021'), `${locale}: obsolete compressed service timeline must be removed`);
   if (locale !== 'he') {
