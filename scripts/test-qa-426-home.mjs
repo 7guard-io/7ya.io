@@ -32,6 +32,16 @@ for (const [locale, file, ownPath, name] of homes) {
   assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=1"'), `${locale}: chapter index stylesheet must load`);
   assert.ok(html.includes('src="/scripts/life-album-navigation-20261203.js?v=1"'), `${locale}: chapter navigation behavior must load`);
   if (locale !== 'he') {
+    const localizedSections = ['now-pulse','audience-pulse','storyflow','story','work','originals','publication-scale','impact-wall','facebook-instagram','visual-archive','listen','writing','media','topics','now'];
+    for (const id of localizedSections) {
+      const sectionMatch = html.match(new RegExp(`<section\\\\b(?=[^>]*\\\\bid=["']${id}["'])[^>]*>[\\\\s\\\\S]*?<\\\\/section>`, 'i'));
+      assert.ok(sectionMatch, `${locale}: localized section #${id} must exist`);
+      const visibleCopy = [...sectionMatch[0].matchAll(/<h[1-6]\\b[^>]*>([\\s\\S]*?)<\\/h[1-6]>|<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi)]
+        .map(match => (match[1] || match[2] || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').trim())
+        .join(' ');
+      assert.doesNotMatch(visibleCopy, /[\\u0590-\\u05FF]/, `${locale}: section #${id} must not leak Hebrew UI copy`);
+    }
+  }
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
     assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
   }
