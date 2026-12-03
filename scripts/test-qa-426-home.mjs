@@ -20,6 +20,15 @@ for (const [locale, file, ownPath, name] of homes) {
   const hrefs = [...switcher.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(hrefs).size, 4, `${locale}: language destinations must be distinct`);
   assert.equal(routes[locale], ownPath);
+  const chapterNav = html.match(/<nav class="life-album-index"[\\s\\S]*?<\\/nav>/)?.[0] || '';
+  assert.ok(chapterNav, `${locale}: Life Album chapter index must be present in static HTML`);
+  assert.ok(chapterNav.includes('role="progressbar"'), `${locale}: chapter progress must be accessible`);
+  for (const id of ['home','personal-moments','audience-pulse','story','work','originals','media','now']) {
+    assert.ok(chapterNav.includes(`href="#${id}"`), `${locale}: chapter index must link to #${id}`);
+    assert.ok(html.includes(`id="${id}"`), `${locale}: chapter target #${id} must exist`);
+  }
+  assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=1"'), `${locale}: chapter index stylesheet must load`);
+  assert.ok(html.includes('src="/scripts/life-album-navigation-20261203.js?v=1"'), `${locale}: chapter navigation behavior must load`);
   if (locale !== 'he') {
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
     assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
@@ -31,6 +40,12 @@ const lifeAlbumStyle = fs.readFileSync('styles/life-album-20261203.css', 'utf8')
 assert.ok(lifeAlbumStyle.includes('body.home-page .launch-hero'), 'Life Album stylesheet must contain the homepage hero layer');
 assert.ok(lifeAlbumStyle.includes('body.home-page .hero:not(.launch-hero)'), 'Life Album stylesheet must support legacy localized hero markup');
 assert.ok(lifeAlbumStyle.includes('body.home-page .topbar'), 'Life Album stylesheet must support legacy localized navigation');
+const chapterStyle = fs.readFileSync('styles/life-album-navigation-20261203.css', 'utf8');
+assert.ok(chapterStyle.includes('.life-album-chapters'), 'Chapter index stylesheet must define the chapter rail');
+assert.ok(chapterStyle.includes('@media(max-width:620px)'), 'Chapter index must define a mobile layout');
+const chapterScript = fs.readFileSync('scripts/life-album-navigation-20261203.js', 'utf8');
+assert.ok(chapterScript.includes('IntersectionObserver'), 'Chapter index must track the active chapter');
+assert.ok(chapterScript.includes('aria-current'), 'Chapter index must expose its active state accessibly');
 const siteContract = fs.readFileSync('scripts/site-contract.mjs', 'utf8');
 assert.ok(siteContract.includes("'life-album-20261203.css'"), 'Life Album stylesheet must be included in the static style allowlist');
 assert.ok(siteContract.includes("'styles/life-album-20261203.css'"), 'Life Album stylesheet must be required by the artifact contract');
@@ -39,4 +54,4 @@ const voices = fs.readFileSync('scripts/public-voices-wall-20261127.js', 'utf8')
 assert.match(voices, /let records = fallbackRecords/);
 assert.match(voices, /remoteRecords\.length \? remoteRecords : fallbackRecords/);
 assert.match(voices, /fallbackRecords\.length\) render\(\)/);
-console.log('QA_426_HOME: PASS (four locale switchers, person-first hero, dated corpus, static response fallback)');
+console.log('QA_426_HOME: PASS (four locale switchers, Life Album chapter map, person-first hero, dated corpus, static response fallback)');
