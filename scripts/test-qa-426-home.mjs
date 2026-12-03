@@ -38,7 +38,7 @@ for (const [locale, file, ownPath, name] of homes) {
         ? ['Аудитория — часть этой истории.','Не резюме. Жизнь в контексте.','434 записи. Не три карточки.']
         : ['الجمهور جزء من هذه القصة.','ليست سيرة ذاتية. إنها حياة في سياقها.','434 سجلاً. وليس ثلاث بطاقات.'];
     for (const phrase of localizedSentinels) {
-      assert.ok(html.includes(phrase), \`\${locale}: expected localized Life Album copy: \${phrase}\`);
+      assert.ok(html.includes(phrase), `${locale}: expected localized Life Album copy: ${phrase}`);
     }
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
     assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
