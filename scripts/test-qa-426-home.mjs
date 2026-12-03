@@ -40,6 +40,12 @@ for (const [locale, file, ownPath, name] of homes) {
     for (const phrase of localizedSentinels) {
       assert.ok(html.includes(phrase), `${locale}: expected localized Life Album copy: ${phrase}`);
     }
+    for (const sourceTitle of ['סבתא שלי נפלה קורבן להונאה','מנער בסיכון ליזם חברתי','אבא מושלם — זה אבא ששם','מיינדסט עם שלומי חסטר','StartOn: תשתית של שייכות']) {
+      assert.ok(html.includes(sourceTitle), `${locale}: original source title must remain intact: ${sourceTitle}`);
+    }
+    for (const leakedPhrase of ['כשאותו רגע חי גם מחוץ לערוץ Owned','לא כל השפעה צריכה להיות ויראלית','ה־One Pager הSourcesי של StartOn','סבתא Owned נפלה קורבן להונאה','מיאל — כשStory עובר עמוד','כשהילד Owned מותקף בבית הספר','קולות מהתגובות']) {
+      assert.ok(!html.includes(leakedPhrase), `${locale}: mixed-language editorial copy must be localized: ${leakedPhrase}`);
+    }
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
     assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
   }
