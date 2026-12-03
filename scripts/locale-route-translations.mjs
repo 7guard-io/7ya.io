@@ -378,6 +378,12 @@ const rows = [
   ['03 / עכשיו','03 / TODAY','03 / СЕЙЧАС','03 / الآن'],
   ['04 / הרשתות והחלונות הציבוריים','04 / PUBLIC NETWORKS AND WINDOWS','04 / ПУБЛИЧНЫЕ СЕТИ И ОКНА','04 / الشبكات والنوافذ العامة'],
   ['האדם לפני המערכת · מקור לפני הגברה','Person before system · source before amplification','Человек до системы · источник до усиления','الإنسان قبل النظام · المصدر قبل التضخيم']
+  // Influence archive category labels and platform taxonomy.
+  ['פודקאסטים','Podcasts','Подкасты','البودكاست'],
+  ['פודקאסט','Podcast','Подкаст','بودكاست'],
+  ['אתרים','Websites','Веб-сайты','المواقع'],
+  ['אתר','Website','Веб-сайт','موقع']
+
 ];
 
 export const routeTranslations = Object.fromEntries(['en','ru','ar'].map((locale, localeIndex) => [

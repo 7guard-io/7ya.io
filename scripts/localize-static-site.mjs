@@ -16,9 +16,12 @@ const buildDateParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
 const buildDate = `${buildDateParts.day}.${buildDateParts.month}.${buildDateParts.year}`;
 const buildDateIso = `${buildDateParts.year}-${buildDateParts.month}-${buildDateParts.day}`;
 const buildNowLabel = { he:'עכשיו', en:'NOW', ru:'СЕЙЧАС', ar:'الآن' };
+const buildUpdatedLabel = { he:'עודכן', en:'Updated', ru:'Обновлено', ar:'آخر تحديث' };
 function stampBuildDate(html, locale) {
   const label = buildNowLabel[locale] || buildNowLabel.he;
+  const updated = buildUpdatedLabel[locale] || buildUpdatedLabel.he;
   return html
+    .replace(/עודכן\s*[·•]\s*\d{2}\.\d{2}\.\d{4}/g, `${updated} · ${buildDate}`)
     .replace(/(?:עכשיו|Now|NOW|СЕЙЧАС|الآن)\s*\/\s*(?:BUILD_DATE|\d{2}\.\d{2}\.\d{4})/g, `${label} / ${buildDate}`)
     .replace(/\bBUILD_DATE\b/g, buildDate);
 }
