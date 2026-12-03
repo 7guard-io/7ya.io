@@ -43,7 +43,7 @@ function card(i){
  const meta=document.createElement('small');meta.textContent=[i.platform,i.owned===true?c.owned:i.owned===false?c.external:c.record,i.date||c.undated,i.evidence_tier||''].filter(Boolean).join(' · ');a.append(meta);
  const h=document.createElement('h3');h.textContent=i.title||'Untitled record';if(lang!=='he'&&hasHebrew(i.title)){h.lang='he';h.dir='rtl'}a.append(h);
  const p=document.createElement('p');p.textContent=lang!=='he'&&hasHebrew(i.summary)?c.original:(i.summary||'');a.append(p);
- const metrics=metricText(i.metrics);if(metrics.length){const m=document.createElement('div');m.className='live-social-metrics';for(const [label,value] of metrics){const s=document.createElement('span');s.textContent=Number(value).toLocaleString(locale)+' '+label;m.append(s)}a.append(m)}
+ const metrics=i.metric_as_of?metricText(i.metrics):[];if(metrics.length){const m=document.createElement('div');m.className='live-social-metrics';for(const [label,value] of metrics){const s=document.createElement('span');s.textContent=Number(value).toLocaleString(locale)+' '+label;m.append(s)}const asOf=document.createElement('span');asOf.textContent='snapshot · '+i.metric_as_of;m.append(asOf);a.append(m)}
  if(i.audience_reactions?.length){const v=document.createElement('div');v.className='live-social-voices';for(const quote of i.audience_reactions.slice(0,3)){const q=document.createElement('q');q.textContent=quote;v.append(q)}a.append(v)}
  const foot=document.createElement('div');foot.className='live-social-foot';const source=document.createElement('span');source.textContent=i.metric_source||i.kind||'source-linked';const open=document.createElement('b');open.textContent=c.source;foot.append(source,open);a.append(foot);
  return a;
