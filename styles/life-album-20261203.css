@@ -272,3 +272,58 @@ body.home-page .journey-media-copy a{display:inline-block;margin-top:8px;color:v
 body.home-page .journey-media-note{margin:18px 0 0;color:var(--album-muted);font-size:10px;line-height:1.7}
 @media(max-width:900px){body.home-page .journey-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.home-page .journey-media-head{grid-template-columns:1fr;gap:12px}}
 @media(max-width:620px){body.home-page .journey-feature{grid-template-columns:1fr;gap:18px;margin-inline:-16px;padding-inline:16px}body.home-page .journey-media-grid{grid-template-columns:1fr}body.home-page .journey-media-copy p{min-height:0}}
+
+
+/* 7YA · shared English-edition visual system / responsive and RTL corrections.
+   Maintains actual media and all chapter content. */
+body.home-page .hero[data-first-fold-life] .hero-copy{min-width:0}
+body.home-page .hero[data-first-fold-life] .portrait{min-width:0;min-height:0;aspect-ratio:auto;padding:0;transform:none;box-shadow:none;background:transparent;border:0;overflow:visible}
+body.home-page .hero[data-first-fold-life] .portrait::before{display:none}
+body.home-page .hero[data-first-fold-life] .portrait img{min-height:0;height:min(68svh,680px);aspect-ratio:4/5;object-fit:cover}
+body.home-page .hero[data-first-fold-life] .portrait figcaption{position:static;display:flex;justify-content:space-between;background:transparent}
+body.home-page .life-album-index{isolation:isolate}
+body.home-page .journey-feature-player iframe,
+body.home-page .journey-media-player iframe{max-width:none;display:block;width:100%;height:100%}
+body.home-page .journey-feature-copy a{white-space:normal}
+body.home-page .seven-human-nav,body.home-page .locale-context{background:#101310;color:var(--album-paper);border-color:var(--album-line)}
+body.home-page .seven-human-nav a{color:var(--album-paper)}
+body.home-page .seven-language-switch{background:#191e19}
+body.home-page .seven-language-switch a[aria-current="true"]{background:var(--album-acid);color:#090b09}
+body.home-page .topbar{background:rgba(8,9,9,.92)}
+body.home-page .locale-context{max-width:100%;margin:0;padding:12px clamp(16px,3vw,48px);border-radius:0}
+body.home-page .locale-context strong,body.home-page .locale-context p{display:inline;margin-inline-end:8px}
+body.home-page .hero:not(.launch-hero) .hero-index{grid-column:1;grid-row:1;justify-self:start;align-self:start}
+body.home-page .hero:not(.launch-hero) .hero-copy{grid-column:1;grid-row:1}
+body.home-page .hero:not(.launch-hero) .portrait{grid-column:2;grid-row:1}
+body.home-page .hero:not(.launch-hero)>blockquote{position:static;grid-column:1;grid-row:2}
+body.home-page .hero:not(.launch-hero) .scroll-cue{grid-column:2;grid-row:2}
+body.home-page .start-here-grid,
+body.home-page .pulse-grid,
+body.home-page .action-router-grid{overflow:visible}
+body.home-page .visual-tile,body.home-page .journey-media-card{overflow:hidden}
+body.home-page .visual-tile img,body.home-page .social-card img,body.home-page .embed-card img{max-width:100%;height:auto}
+@media(max-width:760px){
+ body.home-page .launch-nav{flex-wrap:wrap}
+ body.home-page .launch-nav .launch-languages{display:inline-flex;flex-wrap:wrap;gap:4px}
+ body.home-page .launch-nav .launch-languages a{display:inline-flex!important;min-width:36px;justify-content:center}
+ body.home-page .seven-human-nav{position:relative;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+ body.home-page .seven-human-nav>a{flex:0 0 auto}
+ body.home-page .hero[data-first-fold-life]{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ body.home-page .launch-hero .portrait,
+ body.home-page .hero:not(.launch-hero) .portrait{grid-column:1;grid-row:1;order:0!important;max-width:none;justify-self:stretch;min-height:0}
+ body.home-page .launch-hero .hero-copy,
+ body.home-page .hero:not(.launch-hero) .hero-copy{grid-column:1;grid-row:2;order:0!important}
+ body.home-page .hero[data-first-fold-life] .portrait img{min-height:0;height:auto;max-height:64svh;aspect-ratio:4/5}
+ body.home-page .hero:not(.launch-hero) .hero-index{display:none}
+ body.home-page .hero:not(.launch-hero)>blockquote,
+ body.home-page .hero:not(.launch-hero) .scroll-cue{grid-column:1;grid-row:auto}
+ body.home-page .journey-feature{grid-template-columns:minmax(0,1fr)}
+ body.home-page .journey-feature-player{min-height:0}
+ body.home-page .life-album-index{overflow:hidden}
+ body.home-page .life-album-chapters{max-width:100%}
+}
+@media(max-width:420px){
+ body.home-page .launch-hero h1,
+ body.home-page .hero:not(.launch-hero) h1{font-size:clamp(42px,12vw,62px);overflow-wrap:anywhere}
+ body.home-page .launch-nav-cta{max-width:100%}
+}
