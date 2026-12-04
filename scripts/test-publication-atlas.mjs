@@ -128,3 +128,15 @@ test('the three leading original films have locally served source-matched poster
     assert.equal(player.url,'https://www.youtube-nocookie.com/embed/'+id);
   }
 });
+
+test('atlas reuses a matching local poster in each locale and keeps source fallback',()=>{
+  const id='fxFAUrb1h0M';
+  const poster='/assets/personal-moments-20261204/'+id+'.webp';
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,locale,[],[],new Map([[id,poster]]));
+    assert.ok(html.includes('src="'+poster+'"'));
+    assert.ok(html.includes('data-ya-play="https://www.youtube-nocookie.com/embed/'+id+'"'));
+    assert.ok(html.includes('https://www.youtube.com/watch?v='+id));
+    assert.ok(html.includes('/assets/recordings/jRjZjpqAgEw.webp'));
+  }
+});
