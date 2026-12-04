@@ -1,0 +1,48 @@
+// Publisher thumbnails correspond to the watch IDs below. Labels are editorial translations.
+const videos = [
+  ['KFbjQv243x8','103FM','השיחה עם ברק סרי','On air with Barak Seri','В эфире с Бараком Сери','على الهواء مع باراك سيري'],
+  ['xyNS6o07uEo','Подкаст НДИ','איך זה לגדול כילד עולה','Growing up as an immigrant','Каково расти ребёнком-репатриантом','كيف يعيش الطفل تجربة الهجرة'],
+  ['qj6HcVSw8_Q','Pimp My Vibe · EP. 2','איגור מקשיב ל־Avenuepluggg','Listening to Avenuepluggg','Слушаем Avenuepluggg','الاستماع إلى Avenuepluggg'],
+  ['D8E876SaWpI','מוחות בתנועה','מוחות בתנועה — הפודקאסט','The Minds in Motion podcast','Подкаст «Мысли в движении»','بودكاست «عقول في حركة»'],
+  ['NX5NHRfDNUQ','Mindset','השיחה עם שלומי חסטר','In conversation with Shlomi Haster','Разговор со Шломи Хастером','حوار مع شلومي هاستر'],
+  ['2HGMUN2jDwQ','Ron Nesher × Igor Vepretski','מת על אקסל','Met al XL','Met al XL','Met al XL'],
+  ['U2d_hulZAC0','Freddy Moskowitz','מה עובר על נוער בסיכון?','What are young people at risk going through?','Что переживают подростки из группы риска?','ما الذي يمرّ به الشباب المعرّضون للخطر؟'],
+  ['tL8ofb9d2dY','Pimp My Vibe · EP. 1','הפרק הראשון של Pimp My Vibe','Pimp My Vibe, episode one','Первый выпуск Pimp My Vibe','الحلقة الأولى من Pimp My Vibe']
+];
+const writing = [
+  ['https://www.zman.co.il/352289/','זמן ישראל · 27.11.2022','כללי המשחק השתנו – חינוך בעידן המודרני','Education when the rules of the game change','Образование, когда правила игры меняются','التعليم حين تتغيّر قواعد اللعبة'],
+  ['https://www.zman.co.il/350569/','זמן ישראל · 10.11.2022','״לבן שלי אין טיקטוק!״','“My son doesn’t have TikTok!”','«У моего сына нет TikTok!»','«ابني لا يستخدم تيك توك!»'],
+  ['https://www.linkedin.com/feed/update/urn:li:ugcPost:7478082728211574784','LinkedIn · 01.07.2026','מה בונה שותפות','What makes a partnership','Из чего складывается партнёрство','ما الذي يصنع الشراكة'],
+  ['https://www.tiktok.com/@igor.vepretski/video/7650534474920332565','TikTok · 12.06.2026','ילדים שנופלים בין הכיסאות','Children who slip through the cracks','Дети, которых система упускает','أطفال يغفل عنهم النظام']
+];
+const languages = ['he','en','ru','ar'];
+const labels = {
+  he:['מהאולפן ומהשטח','טורים ופוסטים של איגור','לכל ההקלטות','ניגון','לסרטון ב־YouTube'],
+  en:['From the studio and the field','Columns and posts by Igor','Browse all recordings','Play','Watch on YouTube'],
+  ru:['В студии и за её пределами','Колонки и посты Игоря','Все записи','Воспроизвести','Открыть на YouTube'],
+  ar:['من الاستوديو والميدان','مقالات إيغور ومنشوراته','جميع التسجيلات','تشغيل','المشاهدة على YouTube']
+};
+const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+
+export function addRecordingsEdition(html, locale, route) {
+  if (!['','media','articles'].includes(route)) return html;
+  const column = languages.indexOf(locale) + 2;
+  const [heading, columns, more, play, source] = labels[locale];
+  const mediaPath = (locale === 'he' ? '' : '/' + locale) + '/media/#recordings';
+  const cards = (route === 'media' ? videos : videos.slice(0,3)).map(row => {
+    const [id, credit] = row;
+    const title = escape(row[column]);
+    const url = 'https://www.youtube.com/watch?v=' + id;
+    return `<article class="recording"><a class="recording-cover" data-recording="${id}" href="${url}" aria-label="${play} · ${title}"><img width="480" height="360" loading="lazy" src="/assets/recordings/${id}.webp" alt=""><span aria-hidden="true">▶</span></a><small dir="auto">${credit}</small><h3>${title}</h3><a class="recording-source" href="${url}">${source} ↗</a></article>`;
+  }).join('\n');
+  const links = writing.map(row => `<a href="${row[0]}"><small dir="auto">${row[1]}</small><strong>${escape(row[column])}</strong><span aria-hidden="true">↗</span></a>`).join('\n');
+  const film = route === 'articles' ? '' : `<header><h2>${heading}</h2>${route === '' ? `<a href="${mediaPath}">${more} ↗</a>` : ''}</header><div class="recording-grid">${cards}</div>`;
+  const section = `<section class="recording-edition" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
+  const anchor = route === '' ? '<nav class="life-album-index"' : '</section>';
+  const start = route === '' ? html.indexOf(anchor) : html.indexOf(anchor,html.indexOf('<main'));
+  if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
+  const pos = route === '' ? start : start + anchor.length;
+  return (html.slice(0,pos) + section + html.slice(pos))
+    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css"></head>')
+    .replace('</body>',route === 'articles' ? '</body>' : '<script defer src="/scripts/recording-player.js"></script></body>');
+}
