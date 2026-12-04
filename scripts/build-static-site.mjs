@@ -259,7 +259,7 @@ function injectSharedAssets(html, relative) {
     const humanNav=/<nav\b[^>]*data-seven-human-nav[^>]*>[\s\S]*?<\/nav>/i;
     enhanced=humanNav.test(enhanced)?enhanced.replace(humanNav,match=>`${match}\n${sitePersonalAnchorMarkup}`):enhanced.replace(/<body\b[^>]*>/i,match=>`${match}\n${sitePersonalAnchorMarkup}`);
   }
-  return humanizePublicHtml(enhanced);
+  return relative === 'ai/index.html' ? enhanced : humanizePublicHtml(enhanced);
 }
 
 async function enhancePublicHtml() {
@@ -281,6 +281,20 @@ for (const file of publicStyleFiles) await copyFile(`styles/${file}`);
 for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
 await enhancePublicHtml();
 await localizeStaticSite(output);
+for (const locale of ['', 'en', 'ru', 'ar']) {
+  const file = path.join(output, locale, 'ai/index.html');
+  const html = await fs.readFile(file, 'utf8');
+  const template = /<template id="ai-profile-he">([\s\S]*?)<\/template>/;
+  const hebrew = html.match(template);
+  if (!hebrew) throw new Error('Missing Hebrew AI profile');
+  let page = html.replace(template, '');
+  if (!locale) {
+    page = page.replace(/<header class="shell top"[\s\S]*?<\/footer>/, () => hebrew[1].trim());
+    page = page.replace(/<title>[^<]*<\/title>/, '<title>איגור ופרצקי | אנשים, מוסדות ובינה מלאכותית</title>');
+  }
+  await fs.writeFile(file, page, 'utf8');
+}
+
 for (const locale of ['he', 'en', 'ru', 'ar']) {
   const file = path.join(output, locale === 'he' ? '' : locale, 'index.html');
   await fs.writeFile(file, addChapterSources(await fs.readFile(file, 'utf8'), locale, ''), 'utf8');
