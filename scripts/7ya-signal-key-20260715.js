@@ -118,7 +118,8 @@
     return c.prompts;
   }
 
-  const root = element('section', 'ya-signal-key');
+  const dedicatedChat = /^\/chat\/?$/.test(canonicalPath());
+  const root = element('section', 'ya-signal-key' + (dedicatedChat ? ' ya-chat-route' : ''));
   root.dir = rtl ? 'rtl' : 'ltr';
   root.dataset.yaSignalKey = '7ya-chat-20261009-v7';
 
@@ -135,8 +136,8 @@
   const panel = element('div', 'ya-signal-panel');
   panel.id = 'ya-signal-panel';
   panel.hidden = true;
-  panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-modal', 'false');
+  panel.setAttribute('role', dedicatedChat ? 'region' : 'dialog');
+  if (!dedicatedChat) panel.setAttribute('aria-modal', 'false');
   panel.setAttribute('aria-label', c.ariaPanel);
 
   const header = element('header', 'ya-signal-header');
@@ -173,13 +174,15 @@
 
   panel.append(header, messages, quick, form, footer);
   root.append(panel, launcher);
-  document.body.append(root);
+  (dedicatedChat ? document.querySelector('main') || document.body : document.body).append(root);
 
-  function setOpen(open) {
+  function setOpen(open, focusInput = true) {
+    const restoreFocus = !open && panel.contains(document.activeElement);
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
     root.classList.toggle('open', open);
-    if (open) setTimeout(() => input.focus(), reduceMotion ? 0 : 80);
+    if (open && focusInput) setTimeout(() => { if (!panel.hidden) input.focus(); }, reduceMotion ? 0 : 80);
+    else if (restoreFocus) launcher.focus();
   }
 
   function addMessage(text, kind = 'bot') {
@@ -310,8 +313,8 @@
 
   launcher.addEventListener('click', () => setOpen(panel.hidden));
   close.addEventListener('click', () => setOpen(false));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); setOpen(false); }
   });
   quick.addEventListener('click', event => {
     const button = event.target.closest('button[data-prompt]');
@@ -329,6 +332,6 @@
   });
 
   updateQuickPrompts();
-  if (/^\/chat\/?$/.test(canonicalPath())) setOpen(true);
+  if (dedicatedChat) setOpen(true, false);
   loadHomeUniverse();
 })();

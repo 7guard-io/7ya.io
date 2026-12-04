@@ -1,3 +1,4 @@
+import { installKeyboardAccess } from './keyboard-access.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -296,6 +297,8 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
     .replace(/(<img\b[^>]*\bsrc=["']\/assets\/igor-home-portrait-20260712\.webp["'][^>]*\bdecoding=)["']async["']/i, '$1"sync"');
   if (next !== html) await fs.writeFile(home,next,'utf8');
 }
+
+await installKeyboardAccess(output);
 
 const deploymentMeta = {
   schema_version: 1,
