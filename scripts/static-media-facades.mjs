@@ -14,12 +14,15 @@ export function resolveStaticPlayer(value) {
   try { u = new URL(value.replaceAll('&amp;', '&')); } catch { return null; }
   if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
   if (u.hostname === 'www.youtube-nocookie.com') {
+    // The reserved playlist path has 11 characters too. Resolve it before video IDs.
+    if (u.pathname === '/embed/videoseries') {
+      const list = u.searchParams.get('list');
+      return /^[\w-]{10,80}$/.test(list || '')
+        ? {provider:'YouTube', player:u.href, source:'https://www.youtube.com/playlist?list='+list}
+        : null;
+    }
     const id = u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];
     if (id) return {provider:'YouTube', id, player:u.href, source:'https://www.youtube.com/watch?v='+id};
-    const list = u.searchParams.get('list');
-    if (u.pathname === '/embed/videoseries' && /^[\w-]{10,80}$/.test(list || '')) {
-      return {provider:'YouTube', player:u.href, source:'https://www.youtube.com/playlist?list='+list};
-    }
   }
   if (u.hostname === 'open.spotify.com' && /^\/embed\/(episode|track|show|album)\/[A-Za-z0-9]+$/.test(u.pathname)) {
     return {provider:'Spotify', player:u.href, source:u.origin+u.pathname.replace('/embed','')};

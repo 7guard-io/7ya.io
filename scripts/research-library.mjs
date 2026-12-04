@@ -25,6 +25,29 @@ const ui=[
  ['مكتبة أبحاث 7YA','ستة أعمال مع أوصاف يمكن قراءتها هنا دون حساب خارجي. تحفظ روابط المصادر السياق والإصدارات، وتُميّز النسخ النصية المحلية حيث تتوفر.','المنشور الأصلي','إصدارات أخرى للعمل نفسه','تنزيل فهرس الأبحاث','مسودة بحثية مستقلة','طبعة كتاب مستقلة','ورقة تحليلية مستقلة','مخطوطة','مراجعة نسبة التأليف']
 ];
 const copyLabel=[['לקריאת טקסט v7 (עותק חלקי)','קטעים שנקטעו בקובץ המקור לא שוחזרו.'],['Read v7 text (partial copy)','Passages cut short in the source file have not been reconstructed.'],['Читать текст v7 (неполная копия)','Фрагменты, обрывающиеся в исходном файле, не восстановлены.'],['اقرأ نص v7 (نسخة جزئية)','لم تُستكمل المقاطع المبتورة في الملف المصدر.']];
+const readingPaths=[
+ {keys:['supernoah-research','supernoah-founder'],copy:[
+  ['AI ושיקול דעת','מתחילים במסגרת המחקר וממשיכים למהדורת הספר. שתי עבודות שונות באותו נושא.','מסגרת המחקר','מהדורת הספר'],
+  ['AI and judgment','Start with the research framework, then read the book edition. They are distinct works on the same theme.','Research framework','Book edition'],
+  ['ИИ и способность суждения','Начните с исследовательской рамки, затем перейдите к книжному изданию. Это разные работы на одну тему.','Исследовательская рамка','Книжное издание'],
+  ['الذكاء الاصطناعي والقدرة على الحكم','ابدأ بالإطار البحثي ثم انتقل إلى طبعة الكتاب. هذان عملان مختلفان حول موضوع واحد.','الإطار البحثي','طبعة الكتاب']]},
+ {keys:['resonant-self','power-media-identity'],copy:[
+  ['נוער, מדיה וזהות','כתב היד על TikTok ודיון רחב יותר על כוחן של פלטפורמות לעצב זהות.','כתב היד על TikTok','מונוגרפיה על מדיה וזהות'],
+  ['Youth, media and identity','A TikTok manuscript alongside a broader work on how platforms shape identity.','TikTok manuscript','Media and identity monograph'],
+  ['Молодёжь, медиа и идентичность','Рукопись о TikTok и более широкий взгляд на влияние платформ на идентичность.','Рукопись о TikTok','Монография о медиа и идентичности'],
+  ['الشباب والإعلام والهوية','مخطوطة عن تيك توك وعمل أوسع حول تأثير المنصات في تشكيل الهوية.','مخطوطة تيك توك','دراسة الإعلام والهوية']]},
+ {keys:['gastrocratia','strategic-sedation'],copy:[
+  ['כוח, תמריצים ומוסדות','שתי עבודות עצמאיות לקריאה ביקורתית: אחת על מזון ומשילות, השנייה על תמריצים ותפיסת איום.','מערכות מזון ומשילות','תמריצים ותפיסת איום'],
+  ['Power, incentives and institutions','Two independent works for critical reading: one on food and governance, the other on incentives and threat perception.','Food systems and governance','Incentives and threat perception'],
+  ['Власть, стимулы и институты','Две независимые работы для критического чтения: о продовольствии и управлении и о стимулах и восприятии угроз.','Продовольствие и управление','Стимулы и восприятие угроз'],
+  ['السلطة والحوافز والمؤسسات','عملان مستقلان للقراءة النقدية: أحدهما عن الغذاء والحوكمة، والآخر عن الحوافز وتصور التهديد.','النظم الغذائية والحوكمة','الحوافز وتصور التهديد']]}
+];
+const guides=[
+ ['Academy · מסלולי קריאה','בחרו שאלה, לא פלטפורמה. מסלולי הקריאה מובילים לתיאורים באתר; ליד כל עבודה מצוין אם יש טקסט מקומי ומה מעמדו.','למסלולי הקריאה'],
+ ['Academy · Reading paths','Start with a question, not a platform. Read the descriptions here and see whether a local text is available and what its status is.','Explore reading paths'],
+ ['Академия · Маршруты чтения','Начните с вопроса, а не с платформы. Читайте описания на сайте и проверяйте, есть ли локальный текст и каков его статус.','Выбрать маршрут чтения'],
+ ['الأكاديمية · مسارات القراءة','ابدأ بسؤال لا بمنصّة. اقرأ الأوصاف هنا، واعرف ما إذا كان النص المحلي متاحاً وما حالته.','استكشف مسارات القراءة']
+];
 const kinds=['preprint','book','paper','manuscript','attribution-review'];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const old='https://igorvepretski.academia.edu/';
@@ -32,17 +55,24 @@ const css='.research-library{margin:clamp(1.2rem,4vw,4rem) auto;max-width:66rem;
 export async function installResearchLibrary(output) {
  const seen=new Set();
  for(const item of publications) for(const slug of item.urls){const id=slug.split('/')[0];if(!/^\d{6,}$/.test(id)||seen.has(id))throw Error('Invalid or repeated publisher record');seen.add(id);}
+ for(const path of readingPaths) for(const key of path.keys) if(!publications.some(p=>p.key===key))throw Error('Unknown reading path work: '+key);
  const sourcePath=path.join(output,'knowledge','research-library-20261204.json');
  for(const item of publications) if(item.local_text) await fs.access(path.join(output,item.local_text.slice(1)));
  await fs.writeFile(sourcePath,JSON.stringify({schema:1,source_profile:profile,description_kind:'7YA editorial catalog descriptions, not full manuscripts',full_texts_hosted:publications.filter(x=>x.local_text_completeness==='complete').length,partial_texts_hosted:publications.filter(x=>x.local_text_completeness==='partial').length,works:publications.map(({urls,summary,...v})=>({...v,source_urls:urls.map(x=>publisher+x),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,summary[i]]))}))},null,2)+'\n');
  for(const [col,l] of locales.entries()){
   const [title,desc,source,versions,save,...status]=ui[col];
-  const card=publications.map(v=>`<article id="work-${v.key}" data-research-work><small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</article>`).join('');
-  const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title"><header><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header><div class="research-grid">${card}</div></section>`;
+  const card=publications.map(v=>`<article id="work-${v.key}" data-research-work tabindex="-1"><small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</article>`).join('');
+  const [guideTitle,guideIntro,guideLink]=guides[col];
+  const paths=readingPaths.map(({keys,copy})=>{const [name,lead,...labels]=copy[col];return `<div><h4>${esc(name)}</h4><p>${esc(lead)}</p><ul>${keys.map((key,i)=>`<li><a href="#work-${key}">${esc(labels[i])} ↓</a></li>`).join('')}</ul></div>`;}).join('');
+  const guide=`<nav id="academy" tabindex="-1" class="academy-paths" aria-labelledby="academy-title"><h3 id="academy-title">${esc(guideTitle)}</h3><p>${esc(guideIntro)}</p><div class="academy-track">${paths}</div></nav>`;
+  const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title"><header><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header>${guide}<div class="research-grid">${card}</div></section>`;
   const file=path.join(output,...(l==='he'?[]:[l]),'research','index.html');
   const html=await fs.readFile(file,'utf8');
   const anchor=/<section class="section[^"]*"[^>]*>/i;
   if(!anchor.test(html))throw Error('Missing research library placement: '+l);
-  await fs.writeFile(file,html.replace(anchor,m=>section+'\n'+m).replaceAll(old,profile).replace('</head>',`<style>${css}</style></head>`));
+  const hero=/<section\b[^>]*class="[^"]*hero[^"]*"[^>]*>[\s\S]*?<\/section>/i;
+  if(!hero.test(html))throw Error('Missing Academy entry point: '+l);
+  const linked=html.replace(hero,m=>m.replace('</section>',`<p class="academy-jump"><a href="#academy">${esc(guideLink)} ↓</a></p></section>`));
+  await fs.writeFile(file,linked.replace(anchor,m=>section+'\n'+m).replaceAll(old,profile).replace('</head>',`<style>${css}</style></head>`));
  }
 }
