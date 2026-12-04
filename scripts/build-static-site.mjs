@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { aiProfileTitles, translateAiProfile } from './ai-profile-translations.mjs';
 import { addChapterSources } from './chapter-sources.mjs';
 import { installSocialImpactTimeline } from './social-impact-timeline.mjs';
 import { installJourneyPublicStories } from './journey-public-stories.mjs';
@@ -288,9 +289,12 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
   const hebrew = html.match(template);
   if (!hebrew) throw new Error('Missing Hebrew AI profile');
   let page = html.replace(template, '');
-  if (!locale) {
-    page = page.replace(/<header class="shell top"[\s\S]*?<\/footer>/, () => hebrew[1].trim());
-    page = page.replace(/<title>[^<]*<\/title>/, '<title>איגור ופרצקי | אנשים, מוסדות ובינה מלאכותית</title>');
+  const title = aiProfileTitles[locale || 'he'];
+  if (title) {
+    const profile = translateAiProfile(hebrew[1].trim(), locale);
+    page = page.replace(/<header class="shell top"[\s\S]*?<\/footer>/, () => profile);
+    page = page.replace(/<title>[^<]*<\/title>/, () => '<title>'+title+'</title>');
+    page = page.replace(/(<meta property="og:title" content="|<meta name="twitter:title" content=")[^"]*"/g, (_, prefix) => prefix+title+'"');
   }
   await fs.writeFile(file, page, 'utf8');
 }
