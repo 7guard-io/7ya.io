@@ -43,6 +43,73 @@ const base = `http://127.0.0.1:${address.port}`;
 const failures = [];
 const fail = message => failures.push(message);
 
+async function verifyPublicNavigation() {
+  const origin = 'https://7ya.io';
+  const entries = await fs.readdir(root, { recursive: true, withFileTypes: true });
+  const files = new Set(entries.filter(entry => entry.isFile())
+    .map(entry => path.relative(root, path.join(entry.parentPath, entry.name))));
+  const redirects = new Map((await fs.readFile(path.join(root, '_redirects'), 'utf8'))
+    .split('\n').map(line => line.trim().split(/\s+/))
+    .filter(([from, to]) => from.startsWith('/') && to?.startsWith('/')));
+  const pages = new Map();
+
+  for (const file of files) {
+    if (!file.endsWith('.html')) continue;
+    const html = (await fs.readFile(path.join(root, file), 'utf8'))
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/gi, '$1');
+    const ids = new Set();
+    const references = new Set();
+    for (const [tag] of html.matchAll(/<[a-z][\w:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)) {
+      for (const [, name, quote, value] of tag.matchAll(/\s(id|href|src|poster)\s*=\s*(["'])(.*?)\2/gi)) {
+        const decoded = value.replace(/&amp;|&#38;/gi, '&');
+        if (name.toLowerCase() === 'id') ids.add(decoded);
+        else if (decoded) references.add(decoded);
+      }
+    }
+    pages.set(file, { ids, references });
+  }
+
+  let count = 0;
+  for (const [file, { references }] of pages) {
+    const pathname = '/'+file.replace(/(^|\/)index\.html$/, '$1');
+    for (const reference of references) {
+      let url;
+      try {
+        url = new URL(reference, origin+pathname);
+      } catch {
+        fail(pathname+' has an invalid URL: '+reference);
+        continue;
+      }
+      if (url.origin !== origin) continue;
+      count++;
+      let target;
+      let fragment;
+      try {
+        target = decodeURIComponent(url.pathname);
+        fragment = decodeURIComponent(url.hash.slice(1).split(':~:')[0]);
+      } catch {
+        fail(pathname+' has an invalid URL escape: '+reference);
+        continue;
+      }
+      const visited = new Set();
+      while (redirects.has(target) && !visited.has(target)) {
+        visited.add(target);
+        target = redirects.get(target);
+      }
+      const direct = routeFile(target);
+      const index = routeFile(target.replace(/\/$/, '')+'/');
+      const destination = files.has(direct) ? direct : index;
+      if (!files.has(destination) || redirects.has(target)) {
+        fail(pathname+' links to missing destination '+reference);
+      } else if (fragment && pages.has(destination) && !pages.get(destination).ids.has(fragment)) {
+        fail(pathname+' links to missing section '+reference);
+      }
+    }
+  }
+  return { pages: pages.size, references: count };
+}
+
 try {
   for (const route of canonicalRoutes) {
     const pathname = `/${route ? `${route}/` : ''}`;
@@ -77,10 +144,12 @@ try {
   await new Promise(resolve => server.close(resolve));
 }
 
+const navigation = await verifyPublicNavigation();
+
 if (failures.length) {
   failures.forEach(message => console.error(`FAIL ${message}`));
   console.error(`STATIC_ARTIFACT_ROUTES: FAIL (${failures.length})`);
   process.exit(1);
 }
 
-console.log(`STATIC_ARTIFACT_ROUTES: PASS (${canonicalRoutes.length} canonical, ${aliasRoutes.size} aliases, admin/API fail closed)`);
+console.log(`STATIC_ARTIFACT_ROUTES: PASS (${canonicalRoutes.length} canonical, ${aliasRoutes.size} aliases, admin/API fail closed; ${navigation.references} references across ${navigation.pages} HTML files)`);
