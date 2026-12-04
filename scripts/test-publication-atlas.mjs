@@ -109,3 +109,13 @@ test('a family post keeps a public source without amplifying a child name or emb
   assert.match(card,/תחילת השבוע הגננת מתקשרת/);
   assert.doesNotMatch(card,/מיאל|<iframe|data-ya-play/);
 });
+
+
+test('Hebrew personal moments have seven real media previews before introductory cards',()=>{
+  const html=fs.readFileSync('index.html','utf8');
+  const section=html.match(/<section class="personal-moments"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal((section.match(/<img\b/g)||[]).length,7);
+  assert.ok(html.indexOf(section)<html.indexOf('id="start-here"'));
+  assert.equal((html.match(/id="personal-moments"/g)||[]).length,1);
+});
