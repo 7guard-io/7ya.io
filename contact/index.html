@@ -25,6 +25,14 @@
   <link rel="alternate" hreflang="ar" href="https://7ya.io/ar/contact/">
   <link rel="alternate" hreflang="x-default" href="https://7ya.io/contact/">
   <link rel="stylesheet" href="/styles/locale-shell-20260919.css?v=1">
+<style>
+.contact-handle{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin:1rem 0;min-inline-size:0}
+.contact-handle label{font-size:.85rem}
+.contact-handle input{color:inherit;background:#101916;border:1px solid #667b72;border-radius:.45rem;min-height:44px;width:11ch;max-inline-size:100%;padding:.4rem .45rem;text-align:center}
+.contact-handle button{min-height:44px;border:1px solid #80b5a0;border-radius:.45rem;padding:.4rem .7rem;background:#20392f;color:#f1fff9;cursor:pointer}
+.contact-handle :is(button,input):focus-visible{outline:2px solid #ffdf9a;outline-offset:3px}
+.contact-handle output{display:block;flex-basis:100%;font-size:.9rem;min-height:1.3em;color:inherit;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <nav class="seven-human-nav" data-seven-human-nav aria-label="ניווט ראשי"><a href="/">ראשי</a><a href="/igor-vepretski/">הסיפור</a><a href="/influence/">הפיד</a><a href="/library/">מקור</a><a href="/evidence/">ראיות</a><a href="/journey/">המסע</a><a class="seven-human-nav-cta" href="/contact/">דברו איתי</a><span class="seven-language-switch" data-seven-languages><a href="/contact/" lang="he" dir="rtl" aria-current="true">עברית</a><a href="/en/contact/" lang="en" dir="ltr">EN</a><a href="/ru/contact/" lang="ru" dir="ltr">RU</a><a href="/ar/contact/" lang="ar" dir="rtl">العربية</a></span></nav>
@@ -45,6 +53,7 @@
         <p class="hero-lead"><strong>אני איגור ופרצקי.</strong> שיחה טובה מתחילה בהקשר ברור: מי אתם, מה אתם רוצים לבנות, למה זה חשוב עכשיו ומה יכולה להיות הפעולה הבאה. אפשר לפנות אליי בטלגרם עם ההקשר והרעיון שלכם.</p>
         <div class="status-rail"><span class="status verified">OFFICIAL ROUTE</span><span class="status documented">HUMAN REVIEW</span><span class="status private">PRIVACY FIRST</span></div>
         <div class="hero-actions"><a class="button primary" href="https://t.me/vepretski">לתיאום שיחה</a><a class="button secondary" href="/evidence/">לצפייה בראיות</a></div>
+        <div class="contact-handle" data-contact-handle><label for="contact-telegram">Telegram</label><input id="contact-telegram" readonly value="@vepretski" dir="ltr" spellcheck="false"><button type="button" hidden>Copy</button><output role="status"></output></div>
         <p class="hero-note">לפנייה ישירה: <strong>Telegram · @vepretski</strong>. אין לשלוח סיסמאות, מסמכים רפואיים, מידע על קטינים, חומר משפטי רגיש או פרטים מבצעיים.</p>
       </div>
       <figure class="hero-media"><img src="/assets/igor-home-portrait-20260712.jpg" alt="איגור ופרצקי"><figcaption class="hero-caption"><small>IGOR VEPRETSKI · HUMAN RESPONSE</small><b>המערכת מנתבת. האדם מחליט.</b></figcaption></figure>
@@ -88,5 +97,13 @@
 
   <footer class="shell site-footer"><b>IGOR VEPRETSKI · CONTACT · 7YA.IO</b><span>Context first · Privacy by default · Human response</span></footer>
   <script src="/scripts/locale-runtime-20260919.js?v=1" defer></script>
+<script data-contact-copy>
+(()=>{const e=document.querySelector('[data-contact-handle]');if(!e)return;const lang=document.documentElement.lang;const c={
+he:['השם שלי בטלגרם','העתקת שם בטלגרם','השם הועתק. אפשר להדביק אותו בחיפוש בטלגרם.','השם מסומן. העתיקו אותו ידנית.'],
+en:['My Telegram handle','Copy Telegram handle','Handle copied. Paste it into Telegram search.','The handle is selected. You can copy it manually.'],
+ru:['Моё имя в Telegram','Копировать имя в Telegram','Имя скопировано. Вставьте его в поиск Telegram.','Имя выделено. Скопируйте его вручную.'],
+ar:['اسم المستخدم على تيليغرام','انسخ اسم المستخدم','تم النسخ. الصق الاسم في بحث تيليغرام.','حُدّد الاسم. يمكنك نسخه يدويًا.']
+}[lang];if(!c)return;const input=e.querySelector('input'),button=e.querySelector('button'),status=e.querySelector('output');e.querySelector('label').textContent=c[0];button.textContent=c[1];button.hidden=false;button.addEventListener('click',async()=>{status.textContent='';try{await navigator.clipboard.writeText(input.value);status.textContent=c[2];}catch{input.focus();input.select();status.textContent=c[3];}});})();
+</script>
 </body>
 </html>
