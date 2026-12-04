@@ -34,12 +34,20 @@ const mobileHome = {
   ru:['Меню','Основная навигация','Язык сайта','Моя история','Медиа и музыка','StartOn','Исследования','Источники','Связаться','Я вырос в Джесси Коэн. Сегодня вместе со StartOn я создаю пространство для молодёжи, пишу музыку и рассказываю о своём пути.'],
   ar:['القائمة','التنقل الرئيسي','لغة الموقع','قصتي','الميديا والموسيقى','StartOn','الأبحاث','المصادر','تواصل معي','نشأتُ في جيسي كوهين. واليوم أعمل مع StartOn على بناء مساحة للشباب، وأصنع الموسيقى وأوثّق رحلتي.']
 };
+const serviceLabels = {
+  he: ['צ׳אט עם איגור AI', 'הרצאות וראיונות'],
+  en: ['Chat with Igor AI', 'Talks and interviews'],
+  ru: ['Чат с ИИ Игоря', 'Выступления и интервью'],
+  ar: ['الدردشة مع إيغور AI', 'محاضرات ومقابلات']
+};
 const localRoot = locale => locale === 'he' ? '/' : '/' + locale + '/';
 function mobileNavigation(locale) {
   const [menu, nav, language, ...labels] = mobileHome[locale];
   const root = localRoot(locale);
   const routes = ['igor-vepretski/', 'media/', 'starton/', 'research/', 'evidence/', 'contact/'];
-  const links = routes.map((route, i) => `<a href="${root}${route}">${escape(labels[i])}</a>`).join('');
+  const [chat, talks] = serviceLabels[locale];
+  const links = routes.map((route, i) => `<a href="${root}${route}">${escape(labels[i])}</a>`).join('') +
+    `<a href="${root}chat/" data-chat-entry>${escape(chat)}</a><a href="${root}talk/" data-talk-entry>${escape(talks)}</a>`;
   const languageNames = {he:'עברית',en:'English',ru:'Русский',ar:'العربية'};
   const languagesMarkup = languages.map(l =>
     `<a lang="${l}" hreflang="${l}" href="${localRoot(l)}" aria-label="${languageNames[l]}"${l === locale ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`
@@ -65,6 +73,14 @@ export function addRecordingsEdition(html, locale, route) {
   const section = `<section class="recording-edition${route === '' ? ' recording-edition--home' : ''}" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
   if (route === '') {
     const [story, chapters] = homeActions[locale];
+    const [chat, talks] = serviceLabels[locale];
+    const root = localRoot(locale);
+    html = html.replace(/(<nav class="launch-nav"[^>]*>[\s\S]*?<\/nav>)/i, nav =>
+      nav.replace(/<a href="\/(?:en\/|ru\/|ar\/)?talk\/">7YA Talk<\/a>/i,
+        `<a href="${root}talk/" data-talk-entry>${escape(talks)}</a>`));
+    html = html.replace(/<div class="start-here-cta">[\s\S]*?<\/section>/i, cta =>
+      cta.replace(/<a class="btn" href="\/(?:en\/|ru\/|ar\/)?talk\/">[\s\S]*?<\/a>/i,
+        `<a class="btn" href="${root}chat/" data-chat-entry>${escape(chat)} <span aria-hidden="true">↗</span></a>`));
     html = html.replace(/(<section class="first-person-video journey-feature")/i, '$1 id="watch-my-story" tabindex="-1"')
       .replace(/(<nav class="life-album-index")/i, '$1 id="life-chapters" tabindex="-1"');
     if (!html.includes('id="watch-my-story"') || !html.includes('id="life-chapters"')) throw new Error(`Missing homepage story targets: ${locale}`);
