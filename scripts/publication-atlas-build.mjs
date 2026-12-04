@@ -18,6 +18,13 @@ export function publicUrl(value){
 }
 export function playerFor(value){
   try{const u=new URL(value);let id='';
+    if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+    if(['www.instagram.com','instagram.com'].includes(u.hostname)){const item=u.pathname.match(/^\/(p|reel|tv)\/([A-Za-z0-9_-]+)\/?$/);if(item)return {url:'https://www.instagram.com/'+item[1]+'/'+item[2]+'/embed/',social:true};}
+    if(['www.facebook.com','facebook.com','m.facebook.com'].includes(u.hostname)){
+      const video=u.pathname.match(/^\/(?:reel\/|[\w.-]+\/videos\/(?:[^/]+\/)?)(\d+)\/?$/);
+      const post=u.pathname.match(/^\/[\w.-]+\/(?:posts|photos)\/(?:[^/]+\/)?(?:\d+|pfbid[A-Za-z0-9]+)\/?$/);
+      if(video||post){const source='https://www.facebook.com'+u.pathname;return {url:'https://www.facebook.com/plugins/'+(video?'video':'post')+'.php?'+new URLSearchParams({href:source,width:'500',show_text:'true'}).toString(),social:true};}
+    }
     if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){
       id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([^/]+)$/)?.[1]||'';
       if(/^[\w-]{11}$/.test(id))return {url:'https://www.youtube-nocookie.com/embed/'+id,image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
@@ -32,11 +39,11 @@ const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות
 const extraVideoIds=['hDcKJ46PBJ4','qOt4MSs7aOg','AE5hDzLM5XU','kS2CRiqRaXo','O3v309CA4ao','EsaD-lVsKHc','rQbAXagOZBU','2HGMUN2jDwQ','K2w_U45Q6ic'];
 const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
 const number=(v,l)=>new Intl.NumberFormat(l).format(v);
-function card(row,l,c,visual=false){
+function card(row,l,c,visual=false,inline=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.external?c.external:c.unknown;
-  const media=player?'<div class="ya-media'+(player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(c.play)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
-  const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
+  const media=player&&player.social&&inline?'<div class="ya-media ya-vertical ya-social-embed"><iframe src="'+esc(player.url)+'" title="'+esc(row.title||c.source)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>':player?'<div class="ya-media'+(player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(c.play)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
+  const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
   return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(row.title||row.id)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(c.source)+'</a></div></article>';
 }
 export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
@@ -45,7 +52,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const s=[...social.moments,...additional].map(r=>{const update=updates.get(publicUrl(r.url));return normalize(update?{...r,...update}:r,'social');}).filter(r=>r.url);
   const m=master.records.filter(r=>r.source_class==='public-url'&&!r.archive_only).map(r=>normalize(r,'ledger')).filter(r=>r.url);
   const distinctMedia=new Map();
-  for(const row of [...s,...m]){const p=playerFor(row.url);if(p&&!distinctMedia.has(p.url))distinctMedia.set(p.url,row);}
+  for(const row of [...s,...m]){if(social.moments.some(item=>item.id===row.id&&item.archive_only))continue;const p=playerFor(row.url);if(p&&!distinctMedia.has(p.url))distinctMedia.set(p.url,row);}
   const media=[...distinctMedia.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const feature=[...featuredIds.map(id=>s.find(r=>r.id===id)).filter(r=>r&&playerFor(r.url)),...extraVideoIds.map(id=>distinctMedia.get('https://www.youtube-nocookie.com/embed/'+id)).filter(Boolean)];
   // Give newly verified, dated owned publications a visible place in the first
@@ -53,7 +60,11 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const impact=additional.filter(r=>r.owned===true&&r.platform==='TikTok'&&r.verification?.checked_at&&date(r.metric_as_of)&&r.metric_source&&Number.isFinite(r.metrics?.views)&&r.metrics.views>=0)
     .sort((a,b)=>b.metrics.views-a.metrics.views||String(a.id).localeCompare(String(b.id)))
     .map(r=>s.find(item=>item.id===r.id)).filter(r=>r&&playerFor(r.url)).slice(0,3);
-  const candidates=[...feature.slice(0,3),...impact,...feature.slice(8,11),...feature.slice(3,8),...feature.slice(11)];
+  // One editorial sequence: life, public reaction, music and documented publications.
+  // Mix original and externally distributed sources without treating platform counters as a ranking.
+  const selected=['instagram-pinned-20251024','facebook-fatherhood-statusim','instagram-russian-identity-statusim','facebook-mial-hohavim','instagram-grandmother-scam-statusim','facebook-owned-video-715032976227492','instagram-fatherhood-statusim-20230220','instagram-pinned-20250104','instagram-abba-rusi-20251114','facebook-hazinor-legacy-hit'];
+  const moments=selected.map(id=>s.find(r=>r.id===id)).filter(r=>r&&playerFor(r.url));
+  const candidates=[...feature.slice(0,1),...moments.slice(0,2),...feature.slice(1,2),...moments.slice(2,4),...impact.slice(0,1),...moments.slice(4,6),...feature.slice(2,3),...moments.slice(6),...impact.slice(1),...feature.slice(3)];
   const seen=new Set();
   const primary=candidates.filter(r=>{const key=playerFor(r.url)?.url;if(!key||seen.has(key))return false;seen.add(key);return true;});
   if(feature.length<4||!s.length||!m.length)throw new Error('Atlas source coverage unexpectedly low');
@@ -61,7 +72,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const map=counts(m).map(([p,n])=>'<button type="button" data-ya-filter="'+esc(p)+'">'+sourceText(p)+' · '+number(n,l)+'</button>').join('');
   const templates=[['media',media],['social',s],['ledger',m]].map(([key,rows])=>'<template data-ya-collection="'+key+'">'+rows.map(r=>card(r,l,c,Boolean(playerFor(r.url)))).join('')+'</template>').join('');
   const links=[['igor-vepretski/',c.life],['research/',c.research],['media/',c.music],['starton/',c.mission],['library/',c.library]].map(([route,label])=>'<a href="'+prefix+route+'">'+esc(label)+' ↗</a>').join('');
-  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+primary.map(r=>card(r,l,c,true)).join('')+'</div><div data-ya-controls hidden><h3>'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="media" aria-pressed="true">'+esc(c.media)+'</button><button type="button" data-ya-scope="social" aria-pressed="false">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
+  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+primary.map(r=>card(r,l,c,true,true)).join('')+'</div><div data-ya-controls hidden><h3>'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="media" aria-pressed="true">'+esc(c.media)+'</button><button type="button" data-ya-scope="social" aria-pressed="false">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
 }
 export async function installPublicationAtlas(output){
   const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
