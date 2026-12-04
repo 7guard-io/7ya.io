@@ -91,6 +91,27 @@ for (const locale of ['he',...locales]) {
 }
 
 
+// Entrances should not fall back to Hebrew while their navigation says otherwise.
+const localizedHeadlines=['museum','entity','create','history','radar','response-ai','verify','ledger','control','delta-audit'];
+const localeHeadingScript={en:/[A-Za-z]{2}/u,ru:/[\u0400-\u04ff]{2}/u,ar:/[\u0600-\u06ff]{2}/u};
+for (const locale of locales) {
+  for (const route of localizedHeadlines) {
+    const html=await fs.readFile(path.join(dist,locale,route,'index.html'),'utf8');
+    const heading=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g,' ');
+    if (!heading || /[\u0590-\u05ff]/u.test(heading) || !localeHeadingScript[locale].test(heading)) {
+      failures.push(`${locale}/${route}: primary heading is not localized`);
+    }
+  }
+}
+
+// Do not let fallback translation change the distinction between police and total service.
+const enHomeCopy=strip(await fs.readFile(path.join(dist,'en','index.html'),'utf8')).join(' ');
+if (!enHomeCopy.includes('seven years in the Israel Police') ||
+    !enHomeCopy.includes('13 cumulative years inside security and public-safety systems') ||
+    /thirteen years as an intelligence detective/i.test(enHomeCopy)) {
+  failures.push('en/home: police service and cumulative security experience must remain distinct');
+}
+
 const humanFirstHomepageContract={
   en:{
     required:['LIVING ARCHIVE · VERIFIED SOURCES ONLY · ZERO STOCK PHOTOS','Igor Vepretski','Watch my story'],
