@@ -19,6 +19,11 @@ const copy={
  ru:['Мои публичные профили','Социальные сети','Исследования, тексты и код','Музыка','Другие профили и инструменты','Оригинальные фотографии','Это ссылки на публичные профили, а не автоматически обновляемые ленты.','Исследования на 7YA','Все профили и фотографии','Фотографии архива 7YA · открыть оригинал'],
  ar:['ملفاتي العامة','شبكات التواصل','الأبحاث والكتابة والبرمجة','الموسيقى','ملفات وأدوات أخرى','صور أصلية','هذه روابط لملفات عامة، وليست خلاصات تتزامن تلقائيًا.','الأبحاث على 7YA','كل الملفات والصور','صور من أرشيف 7YA · افتح الصورة الأصلية']
 };
+// Publisher pages, not social accounts or live sync endpoints.
+const authorPages=[
+ ['https://www.zman.co.il/writer/20815/',['זמן ישראל · עמוד הכותב','Zman Israel · author page','Zman Israel · страница автора','زمان إسرائيل · صفحة الكاتب']],
+ ['https://www.linkedin.com/newsletters/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%98%D7%95%D7%A8-%D7%93%D7%A2%D7%94-%D7%90%D7%97%D7%A8%D7%AA-6995484076883234816',['LinkedIn · טור דעה אחרת','LinkedIn · newsletter','LinkedIn · рассылка','LinkedIn · نشرة إيغور']]
+];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const oldAcademia='https://igorvepretski.academia.edu/';
 const academia='https://independentresearcher.academia.edu/vepretski';
@@ -35,7 +40,7 @@ export async function installPublicProfileDirectory(output) {
      const v=profiles.get(p);const href=v.url===oldAcademia?academia:v.url;const u=new URL(href);
      if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid public profile');
      return `<li><a data-public-profile href="${esc(href)}" rel="noopener noreferrer me" target="_blank"><strong>${esc(p==='Academia'?'Academia.edu':p)}</strong><small dir="ltr">${esc(v.handle)}</small><span aria-hidden="true">↗</span></a></li>`;
-   }).join('')}</ul>${id==='research'?`<a class="directory-research" href="${r}research/">${siteResearch} ↗</a>`:''}</section>`).join('');
+   }).join('')}</ul>${id==='research'?`<div class="directory-author-pages">${authorPages.map(([href,labels])=>`<a class="directory-research" data-author-page href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(labels[langIndex])} ↗</a>`).join('')}<a class="directory-research" href="${r}research/">${siteResearch} ↗</a></div>`:''}</section>`).join('');
    const gallery=`<section id="photos" class="profile-photos" aria-labelledby="photos-title"><h2 id="photos-title">${photo}</h2><p>${caption}</p><div>${photos.map(([src,t])=>`<a href="${src}"><img src="${src}" alt="" width="400" height="300" loading="lazy" decoding="async"><strong>${esc(t[langIndex])}</strong></a>`).join('')}</div></section>`;
    const dir=`<section class="social-section profile-directory" id="public-profiles" aria-labelledby="social-title"><div class="section-head"><h2 id="social-title">${title}</h2><p>${description}</p></div><div class="profile-groups">${cards}</div></section>${gallery}`;
    const page=path.join(output,...(locale==='he'?[]:[locale]),'go','index.html');
