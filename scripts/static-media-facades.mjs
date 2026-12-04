@@ -28,7 +28,7 @@ export function resolveStaticPlayer(value) {
 }
 
 export async function installStaticMediaFacades(output) {
-  const WebP = new Set(await fs.readdir(path.join(output,'assets','recordings')));
+  const posters = new Set(await fs.readdir(path.join(output,'assets','recordings')));
   let total = 0;
   for (const [locale, copy] of Object.entries(strings)) {
     const [source, play, close] = copy;
@@ -41,8 +41,9 @@ export async function installStaticMediaFacades(output) {
         if (!item) return tag;
         ++replacements;
         const title = attr(tag,'title').replaceAll('&amp;','&').replaceAll('&#39;',"'");
-        const poster = item.id && WebP.has(item.id+'.webp') ? '/assets/recordings/'+item.id+'.webp' : '';
-        return `<div class="seven-media-facade${poster?' seven-media-has-poster':''}" data-seven-embed="${escape(item.player)}" data-seven-player-title="${escape(title || item.provider)}" data-seven-provider="${item.provider}"><div class="seven-media-summary">${poster?`<img src="${poster}" width="480" height="360" loading="lazy" decoding="async" alt="">`:''}<div class="seven-media-text"><b>${item.provider}</b>${title?`<span dir="auto">${escape(title)}</span>`:''}</div></div><div class="seven-media-actions"><a href="${escape(item.source)}">${source} ↗</a> <button type="button" data-seven-play aria-expanded="false" data-seven-close="${close}" hidden>${play}</button></div><div class="seven-media-slot" hidden></div></div>`;
+        const poster = item.id && ['webp', 'jpg'].map(extension => item.id+'.'+extension).find(file => posters.has(file));
+        const posterSize = poster?.endsWith('.jpg') ? 'width="320" height="180"' : 'width="480" height="360"';
+        return `<div class="seven-media-facade${poster?' seven-media-has-poster':''}" data-seven-embed="${escape(item.player)}" data-seven-player-title="${escape(title || item.provider)}" data-seven-provider="${item.provider}"><div class="seven-media-summary">${poster?`<img src="/assets/recordings/${poster}" ${posterSize} loading="lazy" decoding="async" alt="">`:''}<div class="seven-media-text"><b>${item.provider}</b>${title?`<span dir="auto">${escape(title)}</span>`:''}</div></div><div class="seven-media-actions"><a href="${escape(item.source)}">${source} ↗</a> <button type="button" data-seven-play aria-expanded="false" data-seven-close="${close}" hidden>${play}</button></div><div class="seven-media-slot" hidden></div></div>`;
       });
       if ((route === '' || route === 'media') && replacements === 0) throw new Error('Expected media replacements on '+locale+'/'+route);
       total += replacements;
