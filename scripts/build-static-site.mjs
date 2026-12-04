@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { addChapterSources } from './chapter-sources.mjs';
 import { installStaticMediaFacades } from './static-media-facades.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
@@ -276,6 +277,10 @@ for (const file of publicStyleFiles) await copyFile(`styles/${file}`);
 for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
 await enhancePublicHtml();
 await localizeStaticSite(output);
+for (const locale of ['he', 'en', 'ru', 'ar']) {
+  const file = path.join(output, locale === 'he' ? '' : locale, 'index.html');
+  await fs.writeFile(file, addChapterSources(await fs.readFile(file, 'utf8'), locale, ''), 'utf8');
+}
 await installPublicationAtlas(output);
 await addSocialPostsEdition(output);
 await installStaticMediaFacades(output);

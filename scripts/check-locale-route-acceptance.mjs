@@ -169,6 +169,11 @@ for (const locale of ['he', ...locales]) {
   const actions = (hero.match(/<div class="actions"[\s\S]*?<\/div>/i) || [''])[0];
   if (!actions) failures.push(locale + ': homepage primary action group missing');
   if (!html.includes('class="mobile-site-nav"') || !html.includes('class="mobile-home-intro"')) failures.push(locale + ': compact mobile home is missing');
+  const mobile = (html.match(/<nav class="mobile-site-nav"[\s\S]*?<\/nav>/) || [''])[0];
+  const prefix = locale === 'he' ? '/' : '/' + locale + '/';
+  if (!mobile.includes(`href="${prefix}chat/" data-chat-entry`) || !mobile.includes(`href="${prefix}talk/" data-talk-entry`)) {
+    failures.push(locale + ': mobile chat and event entry points must be distinct');
+  }
   const languageMenu = (html.match(/class="mobile-nav-languages">([\s\S]*?)<\/div>/) || [])[1] || '';
   for (const code of ['he','en','ru','ar']) {
     const href = code === 'he' ? '/' : '/' + code + '/';
