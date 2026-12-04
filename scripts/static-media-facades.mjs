@@ -28,7 +28,20 @@ export function resolveStaticPlayer(value) {
 }
 
 export async function installStaticMediaFacades(output) {
-  const posters = new Set(await fs.readdir(path.join(output,'assets','recordings')));
+  // Reuse existing local publisher posters before rendering a text-only facade.
+  const posterById = new Map();
+  for (const directory of ['personal-moments-20261204', 'recordings']) {
+    const files = await fs.readdir(path.join(output,'assets',directory)).catch(error => {
+      if (error.code === 'ENOENT' && directory !== 'recordings') return [];
+      throw error;
+    });
+    for (const ext of ['jpg','webp']) {
+      for (const file of files) {
+        if (!/^[A-Za-z0-9_-]{11}\.(jpg|webp)$/.test(file) || !file.endsWith('.'+ext)) continue;
+        posterById.set(file.slice(0,11), '/assets/'+directory+'/'+file);
+      }
+    }
+  }
   let total = 0;
   for (const [locale, copy] of Object.entries(strings)) {
     const [source, play, close] = copy;
@@ -41,9 +54,8 @@ export async function installStaticMediaFacades(output) {
         if (!item) return tag;
         ++replacements;
         const title = attr(tag,'title').replaceAll('&amp;','&').replaceAll('&#39;',"'");
-        const poster = item.id && ['webp', 'jpg'].map(extension => item.id+'.'+extension).find(file => posters.has(file));
-        const posterSize = poster?.endsWith('.jpg') ? 'width="320" height="180"' : 'width="480" height="360"';
-        return `<div class="seven-media-facade${poster?' seven-media-has-poster':''}" data-seven-embed="${escape(item.player)}" data-seven-player-title="${escape(title || item.provider)}" data-seven-provider="${item.provider}"><div class="seven-media-summary">${poster?`<img src="/assets/recordings/${poster}" ${posterSize} loading="lazy" decoding="async" alt="">`:''}<div class="seven-media-text"><b>${item.provider}</b>${title?`<span dir="auto">${escape(title)}</span>`:''}</div></div><div class="seven-media-actions"><a href="${escape(item.source)}">${source} ↗</a> <button type="button" data-seven-play aria-expanded="false" data-seven-close="${close}" hidden>${play}</button></div><div class="seven-media-slot" hidden></div></div>`;
+        const poster = item.id && posterById.get(item.id);
+        return `<div class="seven-media-facade${poster?' seven-media-has-poster':''}" data-seven-embed="${escape(item.player)}" data-seven-player-title="${escape(title || item.provider)}" data-seven-provider="${item.provider}"><div class="seven-media-summary">${poster?`<img src="${escape(poster)}" loading="lazy" decoding="async" alt="">`:''}<div class="seven-media-text"><b>${item.provider}</b>${title?`<span dir="auto">${escape(title)}</span>`:''}</div></div><div class="seven-media-actions"><a href="${escape(item.source)}">${source} ↗</a> <button type="button" data-seven-play aria-expanded="false" data-seven-close="${close}" hidden>${play}</button></div><div class="seven-media-slot" hidden></div></div>`;
       });
       if ((route === '' || route === 'media') && replacements === 0) throw new Error('Expected media replacements on '+locale+'/'+route);
       total += replacements;
