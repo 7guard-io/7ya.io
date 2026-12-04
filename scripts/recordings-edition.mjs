@@ -23,10 +23,10 @@ const labels = {
   ar:['من الاستوديو والميدان','مقالات إيغور ومنشوراته','جميع التسجيلات','تشغيل','المشاهدة على YouTube']
 };
 const homeActions = {
-  he: ['לסרטון: הסיפור שלי', 'ראיונות ופרסומים'],
-  en: ['Watch my story', 'Interviews & posts'],
-  ru: ['Моя история на видео', 'Интервью и публикации'],
-  ar: ['شاهدوا قصتي', 'مقابلات ومنشورات']
+  he: ['לצפייה בסיפור שלי', 'לפרקי החיים'],
+  en: ['Watch my story', 'Explore the chapters'],
+  ru: ['Моя история на видео', 'Главы моей жизни'],
+  ar: ['شاهدوا قصتي', 'فصول حياتي']
 };
 const mobileHome = {
   he:['תפריט','ניווט ראשי','שפת האתר','הסיפור שלי','מדיה ומוזיקה','StartOn','מחקר','מקורות','דברו איתי','גדלתי בג׳סי כהן. היום אני בונה עם StartOn מקום לצעירים, ויוצר מוזיקה ומתעד את הדרך.'],
@@ -46,7 +46,6 @@ function mobileNavigation(locale) {
   ).join('');
   return `<nav class="mobile-site-nav" aria-label="${escape(nav)}"><a class="mobile-site-brand" href="${root}">IGOR VEPRETSKI <b>7YA</b></a><details><summary>${escape(menu)}</summary><div class="mobile-site-links">${links}<div role="group" aria-label="${escape(language)}" class="mobile-nav-languages">${languagesMarkup}</div></div></details></nav>`;
 }
-const storySource = 'https://www.youtube.com/watch?v=fxFAUrb1h0M';
 
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 
@@ -65,14 +64,17 @@ export function addRecordingsEdition(html, locale, route) {
   const film = route === 'articles' ? '' : `<header><h2>${heading}</h2>${route === '' ? `<a href="${mediaPath}">${more} ↗</a>` : ''}</header><div class="recording-grid">${cards}</div>`;
   const section = `<section class="recording-edition${route === '' ? ' recording-edition--home' : ''}" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
   if (route === '') {
-    const [story, archive] = homeActions[locale];
+    const [story, chapters] = homeActions[locale];
+    html = html.replace(/(<section class="first-person-video journey-feature")/i, '$1 id="watch-my-story" tabindex="-1"')
+      .replace(/(<nav class="life-album-index")/i, '$1 id="life-chapters" tabindex="-1"');
+    if (!html.includes('id="watch-my-story"') || !html.includes('id="life-chapters"')) throw new Error(`Missing homepage story targets: ${locale}`);
     html = html.replace(/(<nav class="launch-nav"[^>]*>[\s\S]*?<\/nav>)/i, nav => nav + mobileNavigation(locale));
     if (!html.includes('class="mobile-site-nav"')) throw new Error(`Missing homepage navigation: ${locale}`);
     let updated = false;
     html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero =>
       hero.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/i, '$1<p class="mobile-home-intro">'+escape(mobileHome[locale][9])+'</p>').replace(/(<div class="actions"[^>]*>)[\s\S]*?(<\/div>)/i, (_, open, close) => {
         updated = true;
-        return open + `<a class="btn primary" data-home-story href="${storySource}">${escape(story)} <span aria-hidden="true">↗</span></a><a class="btn" href="#recordings">${escape(archive)} <span aria-hidden="true">↓</span></a>` + close;
+        return open + `<a class="btn primary" data-home-story href="#watch-my-story">${escape(story)} <span aria-hidden="true">▶</span></a><a class="btn" data-home-chapters href="#life-chapters">${escape(chapters)} <span aria-hidden="true">↓</span></a>` + close;
       }));
     if (!updated) throw new Error(`Missing homepage story actions: ${locale}`);
   }
@@ -81,6 +83,6 @@ export function addRecordingsEdition(html, locale, route) {
   if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
   const pos = route === '' ? start : start + anchor.length;
   return (html.slice(0,pos) + section + html.slice(pos))
-    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=mobile-1"></head>')
+    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=mobile-2"></head>')
     .replace('</body>',route === 'articles' ? '</body>' : '<script defer src="/scripts/recording-player.js"></script></body>');
 }
