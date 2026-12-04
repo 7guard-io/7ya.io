@@ -154,10 +154,10 @@ const personalPageLocaleContract = {
   }
 };
 const revisedHeroActions = {
-  he: ['לסרטון: הסיפור שלי', 'ראיונות ופרסומים'],
-  en: ['Watch my story', 'Interviews &amp; posts', 'Raised in Jessy Cohen, Holon.'],
-  ru: ['Моя история на видео', 'Интервью и публикации', 'Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401)' ],
-  ar: ['شاهدوا قصتي', 'مقابلات ومنشورات', 'نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)' ]
+  he: ['לצפייה בסיפור שלי', 'לפרקי החיים'],
+  en: ['Watch my story', 'Explore the chapters', 'Raised in Jessy Cohen, Holon.'],
+  ru: ['Моя история на видео', 'Главы моей жизни', 'Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401)' ],
+  ar: ['شاهدوا قصتي', 'فصول حياتي', 'نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)' ]
 };
 for (const locale of ['he', ...locales]) {
   const html = await fs.readFile(path.join(dist, locale === 'he' ? 'index.html' : locale + '/index.html'), 'utf8');
@@ -176,8 +176,14 @@ for (const locale of ['he', ...locales]) {
   }
 
   if ((actions.match(/<a\b/gi) || []).length !== 2) failures.push(locale + ': homepage hero must have exactly two primary actions');
-  if (!actions.includes('data-home-story href="https://www.youtube.com/watch?v=fxFAUrb1h0M"')) failures.push(locale + ': direct story link missing');
-  if (!actions.includes('href="#recordings"') || (html.match(/\bid="recordings"/g) || []).length !== 1) failures.push(locale + ': recordings link target missing or duplicated');
+  for (const [hook, target] of [['story', 'watch-my-story'], ['chapters', 'life-chapters']]) {
+    if (!actions.includes(`data-home-${hook} href="#${target}"`) || html.split(`id="${target}"`).length !== 2) {
+      failures.push(locale + ': missing or duplicated homepage destination -> ' + target);
+    }
+  }
+  const film = (html.match(/<section[^>]*id="watch-my-story"[\s\S]*?<\/section>/i) || [''])[0];
+  if (!film.includes('https://www.youtube.com/watch?v=fxFAUrb1h0M') || !film.includes('data-seven-embed')) failures.push(locale + ': story must offer optional player and direct source');
+  if ((html.match(/\bid="recordings"/g) || []).length !== 1) failures.push(locale + ': recordings missing or duplicated');
   if (locale !== 'he' && (actions.includes('הסיפור שלי') || actions.includes('העשייה שלי') || actions.includes('דברו איתי'))) {
     failures.push(locale + ': Hebrew primary CTA text leaked into localized hero');
   }

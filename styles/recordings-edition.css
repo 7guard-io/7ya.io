@@ -98,3 +98,6 @@
  body.home-page .ya-signal-key:not(.open) .ya-signal-launcher{min-width:48px;min-height:48px;padding:4px;justify-content:center}
  body.home-page .ya-signal-key:not(.open) .ya-signal-launcher-copy{display:none}
 }
+
+/* Keep deep-linked story destinations below the fixed mobile header. */
+#watch-my-story, #life-chapters { scroll-margin-block-start: 5rem; }
