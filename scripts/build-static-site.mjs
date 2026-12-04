@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { installLocaleSectionContinuity } from './locale-section-continuity.mjs';
 import { aiProfileTitles, translateAiProfile } from './ai-profile-translations.mjs';
 import { addChapterSources } from './chapter-sources.mjs';
 import { installSocialImpactTimeline } from './social-impact-timeline.mjs';
@@ -320,6 +321,8 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
     .replace(/(<img\b[^>]*\bsrc=["']\/assets\/igor-home-portrait-20260712\.webp["'][^>]*\bdecoding=)["']async["']/i, '$1"sync"');
   if (next !== html) await fs.writeFile(home,next,'utf8');
 }
+
+await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {
   schema_version: 1,
