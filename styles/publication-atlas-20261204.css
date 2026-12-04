@@ -8,3 +8,14 @@
 /* Show the curated gallery without requiring horizontal gestures. */
 .ya-atlas .ya-feature{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding:0 0 12px;align-items:start}.ya-atlas .ya-feature .ya-card{min-width:0}.ya-atlas .ya-media.ya-audio{aspect-ratio:auto;height:160px}.ya-atlas .ya-feature .ya-media.ya-vertical{aspect-ratio:16/9;min-height:160px}.ya-atlas .ya-feature .ya-media.ya-vertical:has(iframe){aspect-ratio:9/13;max-height:500px}.ya-atlas .ya-media button span{z-index:1}@media(max-width:850px){.ya-atlas .ya-feature{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.ya-atlas .ya-feature{grid-template-columns:minmax(0,1fr);gap:12px}.ya-atlas .ya-feature .ya-card{flex:none}.ya-atlas .ya-feature .ya-media.ya-vertical{min-height:0}}
+
+/* Third-party posts load only when requested. The original permalink stays visible. */
+.ya-atlas .ya-social-on-demand:not(:has(iframe)){
+  aspect-ratio:auto;min-height:66px;padding:7px;background:#101710
+}
+.ya-atlas .ya-social-on-demand:not(:has(iframe)) button{
+  position:static;min-height:48px;background:none;
+}
+.ya-atlas .ya-social-on-demand:not(:has(iframe)) button span{
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px 11px;font-size:.85rem
+}

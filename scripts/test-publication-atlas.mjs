@@ -21,9 +21,9 @@ test('localized atlas contains source-backed media and separated collections',()
     assert.match(html,/data-ya-collection="ledger"/);
     assert.match(html,/youtube-nocookie\.com\/embed\/fxFAUrb1h0M/);
     assert.doesNotMatch(html,/https:\/\/drive\.google\.com/);
-    assert.match(html,/<iframe src="https:\/\/www\.instagram\.com\//);
-    assert.match(html,/<iframe src="https:\/\/www\.facebook\.com\/plugins\//);
-    assert.doesNotMatch(html,/<iframe[^>]+autoplay/);
+    assert.match(html,/data-ya-play="https:\/\/www\.instagram\.com\//);
+    assert.match(html,/data-ya-play="https:\/\/www\.facebook\.com\/plugins\//);
+    assert.doesNotMatch(html,/<iframe/);
     assert.match(html,/data-ya-more/);
   }
 });
@@ -65,17 +65,18 @@ test('original Meta posts and historical public metrics share the first editoria
     assert.match(gallery,/facebook\.com\/plugins\/post\.php/);
     assert.match(gallery,/instagram\.com\/p\/CsnfS5WoSw8\/embed\//);
     assert.match(gallery,/2026-09-30/);
-    assert.match(gallery,/loading="lazy"/);
+    assert.match(gallery,/ya-social-on-demand/);
+    assert.doesNotMatch(gallery,/<iframe/);
     assert.match(gallery,/https:\/\/www\.instagram\.com\/reel\/DQMkhhJjA_f\//);
     assert.doesNotMatch(gallery,/\/igor\.vepretski\/embed\//);
   }
 });
 
 
-test('social embed accessibility titles use localized UI rather than original post language',()=>{
+test('social load-button accessibility titles use localized UI rather than original post language',()=>{
   for(const locale of ['en','ru','ar']){
     const html=buildAtlas(social,master,locale);
-    const titles=[...html.matchAll(/<iframe[^>]+title="([^"]+)"/g)].map(m=>m[1]);
+    const titles=[...html.matchAll(/class="ya-media ya-social-on-demand"><button[^>]+data-ya-label="([^"]+)"/g)].map(m=>m[1]);
     assert.ok(titles.length>0);
     assert.ok(titles.every(title=>!/[\u0590-\u05ff]/u.test(title)),locale+' iframe title leaks Hebrew');
   }
@@ -118,4 +119,12 @@ test('Hebrew personal moments have seven real media previews before introductory
   assert.equal((section.match(/<img\b/g)||[]).length,7);
   assert.ok(html.indexOf(section)<html.indexOf('id="start-here"'));
   assert.equal((html.match(/id="personal-moments"/g)||[]).length,1);
+});
+test('the three leading original films have locally served source-matched posters',()=>{
+  for(const id of ['fxFAUrb1h0M','SOx8DUXFIEw','jRjZjpqAgEw']){
+    const player=playerFor('https://www.youtube.com/watch?v='+id);
+    assert.equal(player.image,'/assets/recordings/'+id+'.webp');
+    assert.ok(fs.statSync(player.image.slice(1)).size>0);
+    assert.equal(player.url,'https://www.youtube-nocookie.com/embed/'+id);
+  }
 });

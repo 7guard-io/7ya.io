@@ -20,6 +20,8 @@ export function publicUrl(value){
 // their original permalinks without presenting an unusable embedded player.
 const sourceOnlyFacebookVideos=new Set(['715032976227492','10153274636619662']);
 const familyPostPhoto=/^\/Hohavim\/photos\/894091596665017\/?$/i;
+// Official poster derivatives for the three films featured at the top of the homepage.
+const localFilmPosters=new Set(['fxFAUrb1h0M','SOx8DUXFIEw','jRjZjpqAgEw']);
 export function playerFor(value){
   try{const u=new URL(value);let id='';
     if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
@@ -32,7 +34,7 @@ export function playerFor(value){
     }
     if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){
       id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([^/]+)$/)?.[1]||'';
-      if(/^[\w-]{11}$/.test(id))return {url:'https://www.youtube-nocookie.com/embed/'+id,image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+      if(/^[\w-]{11}$/.test(id))return {url:'https://www.youtube-nocookie.com/embed/'+id,image:localFilmPosters.has(id)?'/assets/recordings/'+id+'.webp':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
     }
     if(u.hostname==='open.spotify.com'){const item=u.pathname.match(/^\/(episode|track|show|album)\/([A-Za-z0-9]+)\/?$/);if(item)return {url:'https://open.spotify.com/embed/'+item[1]+'/'+item[2],audio:true};}
     if(['www.tiktok.com','tiktok.com'].includes(u.hostname)){id=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];if(id)return {url:'https://www.tiktok.com/player/v1/'+id};}
@@ -44,12 +46,14 @@ const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות
 const extraVideoIds=['hDcKJ46PBJ4','qOt4MSs7aOg','AE5hDzLM5XU','kS2CRiqRaXo','O3v309CA4ao','EsaD-lVsKHc','rQbAXagOZBU','2HGMUN2jDwQ','K2w_U45Q6ic'];
 const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
 const number=(v,l)=>new Intl.NumberFormat(l).format(v);
-function card(row,l,c,visual=false,inline=false){
+function card(row,l,c,visual=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.external?c.external:c.unknown;
   const sourceLabel=!player&&row.platform==='Facebook'?({he:'פתיחה בפייסבוק ↗',en:'Open on Facebook ↗',ru:'Открыть в Facebook ↗',ar:'افتح على فيسبوك ↗'})[l]:c.source;
   const title=row.id==='facebook-mial-hohavim'?'תחילת השבוע הגננת מתקשרת':(row.title||row.id);
-  const media=player&&player.social&&inline?'<div class="ya-media ya-vertical ya-social-embed"><iframe src="'+esc(player.url)+'" title="'+esc(c.play+' · '+row.platform)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>':player?'<div class="ya-media'+(player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(c.play)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
+  const loadPost=({he:'הצגת הפוסט באתר',en:'Show post here',ru:'Открыть публикацию здесь',ar:'اعرض المنشور هنا'})[l];
+  const playLabel=player?.social?loadPost+' · '+row.platform:c.play;
+  const media=player?'<div class="ya-media'+(player.social?' ya-social-on-demand':player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(playLabel)+'"><span>'+(player.social?'↗ ':'▶ ')+esc(playLabel)+'</span></button></div>':'';
   const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
   return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a></div></article>';
 }
@@ -79,7 +83,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const map=counts(m).map(([p,n])=>'<button type="button" data-ya-filter="'+esc(p)+'">'+sourceText(p)+' · '+number(n,l)+'</button>').join('');
   const templates=[['media',media],['social',s],['ledger',m]].map(([key,rows])=>'<template data-ya-collection="'+key+'">'+rows.map(r=>card(r,l,c,Boolean(playerFor(r.url)))).join('')+'</template>').join('');
   const links=[['igor-vepretski/',c.life],['research/',c.research],['media/',c.music],['starton/',c.mission],['library/',c.library]].map(([route,label])=>'<a href="'+prefix+route+'">'+esc(label)+' ↗</a>').join('');
-  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+primary.map(r=>card(r,l,c,true,true)).join('')+'</div><div data-ya-controls hidden><h3>'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="media" aria-pressed="true">'+esc(c.media)+'</button><button type="button" data-ya-scope="social" aria-pressed="false">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
+  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+primary.map(r=>card(r,l,c,true)).join('')+'</div><div data-ya-controls hidden><h3>'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="media" aria-pressed="true">'+esc(c.media)+'</button><button type="button" data-ya-scope="social" aria-pressed="false">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
 }
 export async function installPublicationAtlas(output){
   const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
@@ -94,7 +98,7 @@ export async function installPublicationAtlas(output){
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
-      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js" defer></script>\n</body>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=on-demand">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=on-demand" defer></script>\n</body>');
       await fs.writeFile(file,html,'utf8');
     }
   }

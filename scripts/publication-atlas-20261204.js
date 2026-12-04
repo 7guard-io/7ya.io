@@ -29,7 +29,7 @@
   root.addEventListener('click', e => {
     const button=e.target.closest('button'); if (!button || !root.contains(button)) return;
     if (button.dataset.yaPlay) {
-      const u = new URL(button.dataset.yaPlay);
+      let u; try { u = new URL(button.dataset.yaPlay); } catch { return; }
       const known=['www.youtube-nocookie.com','www.tiktok.com','open.spotify.com'].includes(u.hostname);
       const instagram=u.hostname==='www.instagram.com'&&/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/embed\/$/.test(u.pathname);
       let facebook=false;
@@ -37,7 +37,7 @@
         try{const source=new URL(u.searchParams.get('href'));facebook=source.protocol==='https:'&&source.hostname==='www.facebook.com'&&!source.username&&!source.password&&!source.port;}catch{}
       }
       if(!(known||instagram||facebook)||u.protocol!=='https:'||u.username||u.password||u.port)return;
-      const media=button.closest('.ya-media');
+      const media=button.closest('.ya-media'); if(!media)return;
       const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.yaLabel || button.textContent;
       iframe.allow='encrypted-media; picture-in-picture; fullscreen'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
       if (u.hostname==='www.tiktok.com'||instagram||facebook) media.classList.add('ya-vertical');
