@@ -1,0 +1,23 @@
+(() => {
+  'use strict';
+  document.querySelectorAll('[data-seven-embed]').forEach(card => {
+    const button=card.querySelector('[data-seven-play]'), slot=card.querySelector('.seven-media-slot');
+    if(!button||!slot)return;
+    let u;try{u=new URL(card.dataset.sevenEmbed)}catch{return}
+    if(u.protocol!=='https:'||u.username||u.password||u.port||!['www.youtube-nocookie.com','open.spotify.com'].includes(u.hostname)||!u.pathname.startsWith('/embed/'))return;
+    button.hidden=false;
+    const playLabel=button.textContent;
+    button.addEventListener('click',()=>{
+      if(!slot.hidden){slot.replaceChildren();slot.hidden=true;button.setAttribute('aria-expanded','false');button.textContent=playLabel;return}
+      const iframe=document.createElement('iframe');
+      iframe.title=card.dataset.sevenPlayerTitle;
+      iframe.src=u.href;
+      iframe.referrerPolicy='strict-origin-when-cross-origin';
+      iframe.allow='encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen=true;
+      slot.replaceChildren(iframe);slot.hidden=false;
+      button.setAttribute('aria-expanded','true');
+      button.textContent=button.dataset.sevenClose || playLabel;
+    });
+  });
+})();
