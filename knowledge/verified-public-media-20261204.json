@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-04",
+  "policy": "Public oEmbed response matched media ID. Account attribution via Metricool or YouTube author URL. No raw private captions, ephemeral CDN images or aggregated reach. Playback not tested.",
+  "records": [
+    {
+      "id": "tiktok-public-7704679704673996053",
+      "platform": "TikTok",
+      "date": "2026-11-05",
+      "kind": "owner_video",
+      "title": "#7YA · עברית וקווקזית",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7704679704673996053",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 90595,
+        "likes": 4449,
+        "comments": 191,
+        "shares": 1610
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7701782471444024596",
+      "platform": "TikTok",
+      "date": "2026-10-28",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-28",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7701782471444024596",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1704,
+        "likes": 41,
+        "comments": 1,
+        "shares": 8
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7701344075357752597",
+      "platform": "TikTok",
+      "date": "2026-10-27",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-27",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7701344075357752597",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1316,
+        "likes": 16,
+        "comments": 3,
+        "shares": 3
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7700168727408446741",
+      "platform": "TikTok",
+      "date": "2026-10-24",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-24",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7700168727408446741",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 26905,
+        "likes": 603,
+        "comments": 170,
+        "shares": 104
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7700106827287022869",
+      "platform": "TikTok",
+      "date": "2026-10-24",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-24",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7700106827287022869",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 17631,
+        "likes": 346,
+        "comments": 168,
+        "shares": 31
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7699822085950049556",
+      "platform": "TikTok",
+      "date": "2026-10-23",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-23",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699822085950049556",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 2348,
+        "likes": 70,
+        "comments": 16,
+        "shares": 3
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7699394131935644949",
+      "platform": "TikTok",
+      "date": "2026-10-22",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-22",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699394131935644949",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1266,
+        "likes": 12,
+        "comments": 0,
+        "shares": 0
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7699135814269160724",
+      "platform": "TikTok",
+      "date": "2026-10-21",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-21",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699135814269160724",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1189,
+        "likes": 10,
+        "comments": 0,
+        "shares": 1
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7698735988335594772",
+      "platform": "TikTok",
+      "date": "2026-10-20",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-20",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698735988335594772",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1227,
+        "likes": 15,
+        "comments": 0,
+        "shares": 1
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7698721094726847765",
+      "platform": "TikTok",
+      "date": "2026-10-20",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-20",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698721094726847765",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1290,
+        "likes": 37,
+        "comments": 8,
+        "shares": 0
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7698000665896946964",
+      "platform": "TikTok",
+      "date": "2026-10-18",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-18",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698000665896946964",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 7270,
+        "likes": 410,
+        "comments": 70,
+        "shares": 19
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7697619969307135252",
+      "platform": "TikTok",
+      "date": "2026-10-17",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-17",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697619969307135252",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1804,
+        "likes": 8,
+        "comments": 0,
+        "shares": 2
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7696990562976550164",
+      "platform": "TikTok",
+      "date": "2026-10-15",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-15",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696990562976550164",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1241,
+        "likes": 26,
+        "comments": 2,
+        "shares": 6
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7696901039320042753",
+      "platform": "TikTok",
+      "date": "2026-10-15",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-15",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696901039320042753",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 2185,
+        "likes": 67,
+        "comments": 5,
+        "shares": 2
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7695486363172441364",
+      "platform": "TikTok",
+      "date": "2026-10-11",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-10-11",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695486363172441364",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 11823,
+        "likes": 847,
+        "comments": 137,
+        "shares": 42
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7633532135948700949",
+      "platform": "TikTok",
+      "date": "2026-04-27",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-04-27",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7633532135948700949",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 1235,
+        "likes": 41,
+        "comments": 2,
+        "shares": 0
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7633393184558664980",
+      "platform": "TikTok",
+      "date": "2026-04-27",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-04-27",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7633393184558664980",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 21470,
+        "likes": 1455,
+        "comments": 89,
+        "shares": 30
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7633376290632125717",
+      "platform": "TikTok",
+      "date": "2026-04-27",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-04-27",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7633376290632125717",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 2765,
+        "likes": 53,
+        "comments": 7,
+        "shares": 3
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "tiktok-public-7630592258869349653",
+      "platform": "TikTok",
+      "date": "2026-04-19",
+      "kind": "owner_video",
+      "title": "#7YA · TikTok · 2026-04-19",
+      "summary": "",
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7630592258869349653",
+      "owned": true,
+      "theme": "public archive",
+      "metrics": {
+        "views": 41399,
+        "likes": 1305,
+        "comments": 30,
+        "shares": 173
+      },
+      "metric_source": "Metricool · TikTok video analytics · 2026-01-01–2026-12-04",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "TikTok public oEmbed HTTP 200 with matching player video ID; connected Metricool account matched",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "youtube-verified-UfvyxFbILHc",
+      "platform": "YouTube",
+      "date": "",
+      "kind": "owner_video",
+      "title": "איך כוכב TikTok משנה את העולם? — הרצאה בבית ספר הראל בלוד",
+      "theme": "education",
+      "owned": true,
+      "url": "https://www.youtube.com/watch?v=UfvyxFbILHc",
+      "verification": {
+        "method": "YouTube public oEmbed HTTP 200 matching video ID and @Igor.vepretski author URL",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "youtube-verified-zx2JmfcHoL0",
+      "platform": "YouTube",
+      "date": "",
+      "kind": "owner_video",
+      "title": "איגור ופרצקי ושלומי חסטר · מיינדסט",
+      "theme": "life",
+      "owned": true,
+      "url": "https://www.youtube.com/watch?v=zx2JmfcHoL0",
+      "verification": {
+        "method": "YouTube public oEmbed HTTP 200 matching video ID and @Igor.vepretski author URL",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "youtube-verified-3mG7qVapcII",
+      "platform": "YouTube",
+      "date": "",
+      "kind": "owner_video",
+      "title": "אירועי 7/10 שינו את ה־DNA של עם ישראל",
+      "theme": "public archive",
+      "owned": true,
+      "url": "https://www.youtube.com/watch?v=3mG7qVapcII",
+      "verification": {
+        "method": "YouTube public oEmbed HTTP 200 matching video ID and @Igor.vepretski author URL",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    }
+  ]
+}
