@@ -12,3 +12,20 @@
 .press-archive-source{font-size:.88rem}
 .press-archive-more{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:620px){.press-archive-list{grid-template-columns:minmax(0,1fr)}}
+
+/* Inline wayfinding: transparent surfaces, no overlays, no moving targets. */
+.press-chip-guide{padding-block:6px;margin-block:18px 8px;color:inherit}
+.press-chip-guide .press-chip-question{display:block;font-size:.91rem;font-weight:750;margin-block-end:8px}
+.press-chip-guide>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.recording-edition .press-chip-guide a{
+ display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;padding:7px 10px;
+ border:1px solid currentColor;border-radius:999px;color:inherit;background:linear-gradient(135deg,#fff2,#fff0);
+ font:650 .86rem/1.22 system-ui;text-decoration:none;text-align:center;overflow-wrap:anywhere;
+}
+.press-chip-guide a:hover{text-decoration:underline;text-underline-offset:3px}
+.press-chip-guide a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.press-chip-count{flex:none;padding:2px 5px;border:1px solid currentColor;border-radius:9px;font-size:.82em}
+.press-chip-arrow{flex:none}
+:is(#press-archive,#press-preview,#press-history,#editorial-writing){scroll-margin-block-start:1.5rem}
+@media(max-width:390px){.recording-edition .press-chip-guide a{padding-inline:5px;font-size:.78rem;gap:3px}.press-chip-guide .press-chip-arrow{display:none}}
+@media(max-width:395px){.press-chip-guide>div{gap:5px}}

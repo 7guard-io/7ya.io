@@ -18,6 +18,12 @@ const copy = {
  ru:['Обо мне в прессе','Публикации со стороны: от профиля 2011 года до интервью о StartOn в 2026-м. Мои авторские колонки — отдельно.','Открыть архив прессы и медиа','Из архива: видео, подкасты и музыка','Открыть источник'],
  ar:['عنّي في الصحافة','تغطية من جهات ناشرة أخرى، من ملف عام 2011 إلى حوار عن StartOn في 2026. مقالاتي في قسم منفصل.','تصفّح أرشيف الصحافة والميديا','من الأرشيف: فيديو وبودكاست وموسيقى','افتح المصدر']
 };
+const wayfinding = {
+ he:['מה תרצו לפתוח?','כתבות וראיונות','מדיה מהעבר','טורים ופוסטים'],
+ en:['Where would you like to go?','Press & interviews','Historical media','My columns & posts'],
+ ru:['Что открыть?','Пресса и интервью','Архив медиа','Мои статьи и посты'],
+ ar:['ماذا تريدون أن تفتحوا؟','صحافة ومقابلات','ميديا من الأرشيف','مقالاتي ومنشوراتي']
+};
 const locales=['he','en','ru','ar'];
 const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
 const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,8 +45,16 @@ export function addPressArchive(html,locale,route) {
  if(route==='media')return html.replace(mount,m=>m+link).replace('</head>',stylesheet);
  const list=rows=>'<ul class="press-archive-list">'+rows.map(([date,outlet,url,titles,poster])=>`<li><a href="${e(url)}">${poster?`<img src="${e(poster)}" width="480" height="360" alt="" loading="lazy" decoding="async">`:''}<span class="press-archive-detail"><small><span dir="auto">${e(outlet)}</span> · <time datetime="${e(date)}">${e(fmt(date,locale))}</time></small><strong>${e(titles[i])}</strong><span class="press-archive-source">${e(source)} ↗</span></span></a></li>`).join('')+'</ul>';
  const home=route==='';
- const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive id="${home?'press-preview':'press-archive'}"><h2>${e(title)}</h2><p>${e(intro)}</p>${list(coverage)}${home?link:`<h2>${e(archive)}</h2>${list(media)}`}</div>`;
- const next=home?html.replace(/(<h2>[^<]+<\/h2><div class="recording-links">)/i,m=>section+m):html.replace(mount,m=>m+section);
+ const [question,pressLabel,mediaLabel,writingLabel]=wayfinding[locale];
+ const archiveBase=home?base+'articles/':'';
+ const chip=(href,label,count)=>`<a href="${href}">${count?`<bdi class="press-chip-count">${count}</bdi>`:''}<span>${e(label)}</span><span class="press-chip-arrow" aria-hidden="true">${href.startsWith('#')?'↓':'↗'}</span></a>`;
+ const guide=`<nav class="press-chip-guide" aria-label="${e(question)}"><span class="press-chip-question">${e(question)}</span><div>${chip(home?'#press-preview':'#press-archive',pressLabel,coverage.length)}${chip(archiveBase+'#press-history',mediaLabel,media.length)}${chip('#editorial-writing',writingLabel)}</div></nav>`;
+ const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive><h2 id="${home?'press-preview':'press-archive'}">${e(title)}</h2><p>${e(intro)}</p>${list(coverage)}${home?link:`<h2 id="press-history">${e(archive)}</h2>${list(media)}`}</div>`;
+ const writing=/(<h2)(>[^<]+<\/h2><div class="recording-links">)/i;
+ if(!writing.test(html))throw new Error('Missing existing writing section: '+locale+'/'+route);
+ const withWriting=html.replace(writing,'$1 id="editorial-writing"$2');
+ const next=home?withWriting.replace(/(<h2 id="editorial-writing">)/i,m=>guide+section+m):
+   withWriting.replace(mount,m=>m+guide+section);
  if(!next.includes('data-press-archive'))throw new Error('Missing press content: '+locale+'/'+route);
  return next.replace('</head>',stylesheet);
 }
