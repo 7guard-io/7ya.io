@@ -27,7 +27,7 @@ export function resolveStaticPlayer(value) {
   return null;
 }
 
-export async function installStaticMediaFacades(output) {
+export async function loadLocalVideoPosters(output) {
   // Reuse existing local publisher posters before rendering a text-only facade.
   const posterById = new Map();
   for (const directory of ['personal-moments-20261204', 'recordings']) {
@@ -42,6 +42,11 @@ export async function installStaticMediaFacades(output) {
       }
     }
   }
+  return posterById;
+}
+
+export async function installStaticMediaFacades(output) {
+  const posterById = await loadLocalVideoPosters(output);
   let total = 0;
   for (const [locale, copy] of Object.entries(strings)) {
     const [source, play, close] = copy;
