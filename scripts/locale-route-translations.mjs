@@ -1,6 +1,24 @@
 // Route-specific visitor copy for pages whose Hebrew source is projected into EN/RU/AR.
 // Exact visible-text mapping keeps the static build deterministic and testable.
 const rows = [
+  // Front-door headlines: keep the same line breaks and emphasis in every locale.
+  ["לא אוסף.", "More than a collection.", "Не просто коллекция.", "أكثر من مجرد مجموعة."],
+  ["יקום חי.", "A living archive.", "Живой архив.", "أرشيف حي."],
+  ["לא שורה אחת.", " More than a line in a bio.", " Больше, чем строка в биографии.", " أكثر من سطر في سيرة."],
+  ["הקול שלך.", "Your voice.", "Ваш голос.", "صوتك."],
+  ["הצעד שלך.", "Your next step.", "Ваш следующий шаг.", "خطوتك التالية."],
+  ["הארכיון", "The archive", "Архив", "الأرشيف"],
+  ["לא נגמר בגלילה.", "goes beyond the scroll.", "не заканчивается лентой.", "لا ينتهي عند التمرير."],
+  ["לא מודדים הכרזה כתוצאה.", "An announcement is not a result.", "Объявление — ещё не результат.", "الإعلان ليس نتيجة."],
+  ["הציבור הגיב.", "The public responded.", "Публика откликнулась.", "تفاعل الجمهور."],
+  ["7YA זוכרת.", " 7YA keeps the record.", " 7YA сохраняет эти отклики.", " و7YA تحفظ هذه الردود."],
+  ["טענה נכנסת. מקור יוצא.", "Bring a claim. Find its source.", "Есть утверждение — ищем источник.", "اطرح ادعاءً واعثر على مصدره."],
+  ["לא מוחקים היסטוריה. מוסיפים הקשר.", "Keep the history. Add the context.", "Сохраняем историю. Добавляем контекст.", "نحفظ التاريخ ونضيف السياق."],
+  ["אתר שלא רק נראה טוב.", "More than a good-looking site.", "Не просто красивый сайт.", "أكثر من موقع جميل."],
+  ["אתר שיודע לדווח.", "A site that reports its status.", "Сайт, который показывает своё состояние.", "موقع يعرض حالته."],
+  ["NO-GO ברור.", "Know when to stop.", "Понятно, когда нужно остановиться.", "اعرف متى تتوقف."],
+  ["ביצוע לפי RAG.", "Use the readiness ratings to decide what goes ahead.", "Решение о запуске зависит от оценки готовности.", "اتخذ قرار التنفيذ بناءً على تقييم الجاهزية."],
+
   ["רגעים אישיים · REAL מדיה", "Personal moments · REAL MEDIA", "Личные моменты · НАСТОЯЩИЕ МЕДИА", "لحظات شخصية · وسائط حقيقية"],
   ["7YA · ORIGINAL / מחובר למקור מדיה", "7YA · ORIGINAL MEDIA / VIEW THE SOURCE", "7YA · ОРИГИНАЛЬНЫЕ МЕДИА / ОТКРЫТЬ ИСТОЧНИК", "7YA · وسائط أصلية / عرض المصدر"],
   ["גיבורי העל של התקופה", "The superheroes of this time", "Супергерои этого времени", "أبطال هذه الفترة"],
