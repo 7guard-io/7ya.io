@@ -15,3 +15,28 @@
 .recording-links span{position:absolute;inset-inline-end:2px;top:50%}
 .recording-edition a:focus-visible{outline:3px solid #abed79;outline-offset:3px}
 @media(max-width:700px){.recording-grid,.recording-links{grid-template-columns:1fr}.recording-grid{gap:1.6rem}}
+
+/* A film strip, not a second navigation layer. Only the homepage leads with a feature. */
+#recordings { scroll-margin-block-start: 6rem; }
+.recording-edition--home .recording-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: "feature second" "feature third";
+  align-items: start;
+  gap: clamp(18px, 2.8vw, 40px);
+}
+.recording-edition--home .recording:first-child { grid-area: feature; }
+.recording-edition--home .recording:nth-child(2) { grid-area: second; }
+.recording-edition--home .recording:nth-child(3) { grid-area: third; }
+.recording-edition--home .recording:first-child h3 { font-size: clamp(1.45rem, 3vw, 2.8rem); }
+.recording-edition--home .recording-cover span {
+  width: 44px;
+  height: 44px;
+  background: #151913;
+  color: #b4ed86;
+}
+@media (max-width: 700px) {
+  .recording-edition--home .recording-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "feature" "second" "third";
+  }
+}

@@ -22,6 +22,14 @@ const labels = {
   ru:['В студии и за её пределами','Колонки и посты Игоря','Все записи','Воспроизвести','Открыть на YouTube'],
   ar:['من الاستوديو والميدان','مقالات إيغور ومنشوراته','جميع التسجيلات','تشغيل','المشاهدة على YouTube']
 };
+const homeActions = {
+  he: ['לסרטון: הסיפור שלי', 'ראיונות ופרסומים'],
+  en: ['Watch my story', 'Interviews & posts'],
+  ru: ['Моя история на видео', 'Интервью и публикации'],
+  ar: ['شاهدوا قصتي', 'مقابلات ومنشورات']
+};
+const storySource = 'https://www.youtube.com/watch?v=fxFAUrb1h0M';
+
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 
 export function addRecordingsEdition(html, locale, route) {
@@ -37,7 +45,17 @@ export function addRecordingsEdition(html, locale, route) {
   }).join('\n');
   const links = writing.map(row => `<a href="${row[0]}"><small dir="auto">${row[1]}</small><strong>${escape(row[column])}</strong><span aria-hidden="true">↗</span></a>`).join('\n');
   const film = route === 'articles' ? '' : `<header><h2>${heading}</h2>${route === '' ? `<a href="${mediaPath}">${more} ↗</a>` : ''}</header><div class="recording-grid">${cards}</div>`;
-  const section = `<section class="recording-edition" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
+  const section = `<section class="recording-edition${route === '' ? ' recording-edition--home' : ''}" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
+  if (route === '') {
+    const [story, archive] = homeActions[locale];
+    let updated = false;
+    html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero =>
+      hero.replace(/(<div class="actions"[^>]*>)[\s\S]*?(<\/div>)/i, (_, open, close) => {
+        updated = true;
+        return open + `<a class="btn primary" data-home-story href="${storySource}">${escape(story)} <span aria-hidden="true">↗</span></a><a class="btn" href="#recordings">${escape(archive)} <span aria-hidden="true">↓</span></a>` + close;
+      }));
+    if (!updated) throw new Error(`Missing homepage story actions: ${locale}`);
+  }
   const anchor = route === '' ? '<nav class="life-album-index"' : '</section>';
   const start = route === '' ? html.indexOf(anchor) : html.indexOf(anchor,html.indexOf('<main'));
   if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
