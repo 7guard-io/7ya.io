@@ -7,7 +7,7 @@ const strings = {
   ru:['Открыть оригинал','Показать плеер','Закрыть плеер'],
   ar:['افتح المصدر','إظهار المشغّل هنا','إغلاق المشغّل']
 };
-const attr = (tag, name) => tag.match(new RegExp(`\\s${name}=["']([^"']*)["']`, 'i'))?.[1] ?? '';
+const attr = (tag, name) => tag.match(new RegExp(`\\s${name}=(["'])(.*?)\\1`, 'i'))?.[2] ?? '';
 const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 export function resolveStaticPlayer(value) {
   let u;

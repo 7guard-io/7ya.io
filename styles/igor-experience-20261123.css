@@ -104,9 +104,18 @@ body.home-page .seven-human-nav{background:rgba(8,9,10,.96);border-color:var(--7
 body.home-page .seven-human-nav a{color:#e7eae4}
 body.home-page .seven-human-nav a:hover,body.home-page .seven-human-nav .seven-human-nav-cta{color:var(--7ya-acid);border-color:var(--7ya-acid)}
 body.home-page .seven-language-switch a[aria-current=true]{color:var(--7ya-acid)}
-/* Scroll chapters reveal only after JS has initialized; no-JS content remains visible. */
-body.home-page.igor-motion-ready .igor-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-body.home-page.igor-motion-ready .igor-reveal.is-visible{opacity:1;transform:none}
+/* Chapters must render even when a scroll observer never reports them. This
+   also protects cached scripts and full-page Safari captures from blank areas. */
+body.home-page .igor-reveal{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}
+@media print{
+ body.home-page :is(main>section,.igor-reveal,.source-card,.identity-card,.card,.media-card){
+  content-visibility:visible!important;contain-intrinsic-size:none!important
+ }
+ body.home-page .igor-progress{display:none!important}
+}
+@media print,(max-width:820px){
+ body.home-page #home.hero .portrait img{filter:none!important;transform:none!important;opacity:1!important;visibility:visible!important}
+}
 .igor-progress{position:fixed;z-index:2400;top:0;left:0;width:100%;height:2px;background:rgba(255,255,255,.07);pointer-events:none}
 .igor-progress span{display:block;width:100%;height:100%;background:var(--7ya-acid);transform:scaleX(0);transform-origin:left center;will-change:transform}
 @media(max-width:900px){
@@ -149,7 +158,6 @@ body.home-page.igor-motion-ready .igor-reveal.is-visible{opacity:1;transform:non
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  body.home-page .personal-moment img,body.home-page .hero .portrait img{transition:none}
- body.home-page.igor-motion-ready .igor-reveal,body.home-page.igor-motion-ready .igor-reveal.is-visible{opacity:1;transform:none;transition:none}
 }
 
 /* Final cascade against the existing restoration layer. */
