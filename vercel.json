@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build:site",
+  "buildCommand": "npm run build:cloudflare",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "index, follow"
+          "value": "noindex, nofollow"
         }
       ]
     }
