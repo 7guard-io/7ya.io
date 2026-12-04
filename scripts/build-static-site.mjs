@@ -11,6 +11,7 @@ import {
 import { localizeStaticSite } from './localize-static-site.mjs';
 import { addChapterSources } from './chapter-sources.mjs';
 import { installSocialImpactTimeline } from './social-impact-timeline.mjs';
+import { installVisualHistory } from './visual-history.mjs';
 import { installStaticMediaFacades } from './static-media-facades.mjs';
 import { installResearchLibrary } from './research-library.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
@@ -285,6 +286,7 @@ for (const locale of ['he', 'en', 'ru', 'ar']) {
 }
 await installPublicationAtlas(output);
 await installSocialImpactTimeline(output);
+await installVisualHistory(output);
 await addSocialPostsEdition(output);
 await installStaticMediaFacades(output);
 await installResearchLibrary(output);
