@@ -473,3 +473,17 @@ body.home-page .recording-edition .recording-cover {border-radius:4px}
 body.home-page .recording-edition .recording-cover span {background:#171813;color:#f2ede1}
 body.home-page .recording-edition a:focus-visible {outline-color:var(--edition-rust)}
 body.home-page .recording-edition .recording-links a {border-color:#a99a87}
+
+/* Override legacy first-fold geometry in one place, including RTL. */
+body.home-page #home.hero[data-first-fold-life] {background:#11120f!important;border:1px solid #3c3b32!important}
+body.home-page #home.hero[data-first-fold-life] .portrait figcaption {
+  position:static!important;
+  padding:10px 0 0!important;
+  background:none!important;
+}
+@media(max-width:760px) {
+  body.home-page #home.hero[data-first-fold-life] {padding:16px!important;gap:14px!important}
+  body.home-page #home.hero[data-first-fold-life] .portrait {aspect-ratio:auto!important}
+  body.home-page #home.hero[data-first-fold-life] .portrait img {height:auto!important;max-height:38svh;aspect-ratio:5/4;object-position:50% 28%!important}
+  body.home-page #home.hero[data-first-fold-life] .hero-copy h1 {font-size:clamp(2.35rem,10vw,4.4rem)!important;line-height:1.04!important}
+}
