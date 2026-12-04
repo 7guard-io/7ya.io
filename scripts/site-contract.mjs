@@ -101,6 +101,7 @@ export const publicStyleFiles = [
   'influence-social-live-20260918.css',
   'influence-wall-20260714.css',
   'legacy-universe-20260714.css',
+  'press-archive-20261204.css',
   'layout.css',
   'master-entity-index-20260715.css',
   'positive-creator-20260715.css',

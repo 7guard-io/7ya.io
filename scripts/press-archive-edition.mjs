@@ -1,0 +1,46 @@
+// Original public publisher/creator links. Headings are editorial summaries.
+const coverage = [
+ ['2011-04-26','NRG / Makor Rishon','https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html',['כתבת פרופיל מוקדמת: מהילדות לשירות','An early profile: from childhood to military service','Ранний профиль: от детства к службе','ملف مبكر: من الطفولة إلى الخدمة']],
+ ['2022-05-13','mynet Holon','https://holon.mynet.co.il/local_news/article/hjxqegkiq',['בחזרה לג׳סי כהן: הסיפור מאחורי StartOn','Back to Jesse Cohen: the story behind StartOn','Возвращение в Джесси Коэн: история StartOn','العودة إلى جيسي كوهين: قصة StartOn']],
+ ['2022-05-22','13TV · HaOlam HaBoker','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/',['מהמשטרה ליוזמת נוער בשכונה','From police service to a youth initiative','От службы в полиции к молодёжной инициативе','من الشرطة إلى مبادرة للشباب']],
+ ['2026-09-22','The Optimist News · Tanusha Narula','https://theoptimist.news/the-door-is-digital-the-change-is-human/',['ראיון כתוב: מה באמת יוצר שינוי בעבודה עם נוער','Written interview: what makes a difference in youth work','Интервью: что меняет жизнь молодёжи','حوار مكتوب: ما الذي يصنع فرقاً في العمل مع الشباب؟']]
+];
+const media = [
+ ['2020-09-19','Spotify · Igor Vepretski × Ron Nesher','https://open.spotify.com/track/6Lay9tA6tw7YeCAuighg9L',['מת על אקסל: הסינגל עם רון נשר','Met Al Excel: the single with Ron Nesher','Met Al Excel: сингл с Роном Нешером','Met Al Excel: أغنية مع رون نيشر']],
+ ['2022','YouTube · StartOn','https://www.youtube.com/watch?v=SOpAglwkJ8I',['StartOn בתחילת הדרך: החזון לחלל אינטראקטיבי','Early StartOn footage: an interactive youth space','Раннее видео StartOn: интерактивная площадка для молодёжи','فيديو مبكر لـStartOn: مساحة تفاعلية للشباب'],'/assets/recordings/SOx8DUXFIEw.webp'],
+ ['2022','Shahar Kaikov · YouTube','https://www.youtube.com/watch?v=ASlpxqylMSg',['מנפצי תקרות הזכוכית: פרק 18 עם שחר קאיקוב','Breaking Glass Ceilings: episode 18 with Shahar Kaikov','«Разбивая стеклянные потолки»: выпуск 18 с Шахаром Кайковым','تحطيم السقوف الزجاجية: الحلقة 18 مع شاحار كايكوف']],
+ ['2022-09-20','Mindset · Shlomi Haster','https://mindsetisreal.podbean.com/e/igor-vepretzki-102/',['מיינדסט: מהדרך האישית ליזמות חברתית','Mindset: a personal path into social entrepreneurship','Mindset: личный путь к социальному предпринимательству','Mindset: رحلة شخصية إلى ريادة الأعمال الاجتماعية']],
+ ['2024-01-23','Mochot Betnua · Podomatic','https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00',['מוחות בתנועה: מנהיגות בחינוך ועבודה עם נוער','Minds in Motion: leadership in education and youth work','«Умы в движении»: лидерство в образовании и работа с молодёжью','عقول في حركة: القيادة في التعليم والعمل مع الشباب']]
+];
+const copy = {
+ he:['כתבות וראיונות עליי','איך הסיפור סוקר לאורך השנים, מהפרופיל ב־2011 ועד לראיון על StartOn ב־2026. הטורים שכתבתי מופיעים בנפרד.','לארכיון הכתבות והמדיה','מהארכיון: וידאו, פודקאסטים ומוזיקה','למקור'],
+ en:['In the press','Independent coverage, from a 2011 profile to a 2026 interview on StartOn. My own columns are listed separately.','Browse the press and media archive','From the archive: video, podcasts and music','Open source'],
+ ru:['Обо мне в прессе','Публикации со стороны: от профиля 2011 года до интервью о StartOn в 2026-м. Мои авторские колонки — отдельно.','Открыть архив прессы и медиа','Из архива: видео, подкасты и музыка','Открыть источник'],
+ ar:['عنّي في الصحافة','تغطية من جهات ناشرة أخرى، من ملف عام 2011 إلى حوار عن StartOn في 2026. مقالاتي في قسم منفصل.','تصفّح أرشيف الصحافة والميديا','من الأرشيف: فيديو وبودكاست وموسيقى','افتح المصدر']
+};
+const locales=['he','en','ru','ar'];
+const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
+const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(date,locale)=>date.length===4?date:new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+const seen=new Set();
+for (const [date,,url,titles] of [...coverage,...media]) {
+ const u=new URL(url);
+ if(u.protocol!=='https:'||!hosts.has(u.hostname)||u.username||u.password||u.port||seen.has(url)||
+ !/^\d{4}(-\d{2}-\d{2})?$/.test(date)||titles.length!==4)throw new Error('Invalid archive item');
+ seen.add(url);
+}
+export function addPressArchive(html,locale,route) {
+ if(!['','articles','media'].includes(route))return html;
+ const [title,intro,more,archive,source]=copy[locale], i=locales.indexOf(locale), base=locale==='he'?'/':'/'+locale+'/';
+ const mount=/<section class="recording-edition[^"]*" id="recordings">/i;
+ if(!mount.test(html))throw new Error('Missing press archive mount: '+locale+'/'+route);
+ const stylesheet='<link rel="stylesheet" href="/styles/press-archive-20261204.css"></head>';
+ const link=`<a class="press-archive-more" href="${base}articles/#press-archive">${e(more)} ↗</a>`;
+ if(route==='media')return html.replace(mount,m=>m+link).replace('</head>',stylesheet);
+ const list=rows=>'<ul class="press-archive-list">'+rows.map(([date,outlet,url,titles,poster])=>`<li><a href="${e(url)}">${poster?`<img src="${e(poster)}" width="480" height="360" alt="" loading="lazy" decoding="async">`:''}<span class="press-archive-detail"><small><span dir="auto">${e(outlet)}</span> · <time datetime="${e(date)}">${e(fmt(date,locale))}</time></small><strong>${e(titles[i])}</strong><span class="press-archive-source">${e(source)} ↗</span></span></a></li>`).join('')+'</ul>';
+ const home=route==='';
+ const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive id="${home?'press-preview':'press-archive'}"><h2>${e(title)}</h2><p>${e(intro)}</p>${list(coverage)}${home?link:`<h2>${e(archive)}</h2>${list(media)}`}</div>`;
+ const next=home?html.replace(/(<h2>[^<]+<\/h2><div class="recording-links">)/i,m=>section+m):html.replace(mount,m=>m+section);
+ if(!next.includes('data-press-archive'))throw new Error('Missing press content: '+locale+'/'+route);
+ return next.replace('</head>',stylesheet);
+}
