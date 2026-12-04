@@ -32,3 +32,20 @@ test('new snapshot preserves historical source and only overlays explicit fields
 test('original source titles remain visible and explicitly tagged, while UI remains localizable',()=>{const html=buildAtlas(social,master,'en');assert.match(html,/<span data-ya-original lang="he" dir="auto">/);assert.match(html,/alt="Play here"/);assert.doesNotMatch(withoutAtlasOriginals(html),/<span data-ya-original/);assert.match(withoutAtlasOriginals(html),/Every publication\. One life\./);});
 
 test('original-language platform map labels retain language and do not leak into localized UI checks',()=>{for(const locale of ['en','ru','ar']){const html=buildAtlas(social,master,locale);assert.match(html,/data-ya-filter="זמן ישראל"><span data-ya-original lang="he" dir="auto">זמן ישראל<\/span>/);assert.doesNotMatch(withoutAtlasOriginals(html),/>זמן ישראל · /);}});
+
+ test('verified supplemental media is included with dated evidence and deduplicated player IDs',()=>{const extra=JSON.parse(fs.readFileSync('knowledge/verified-public-media-20261204.json','utf8'));assert.equal(extra.records.length,22);assert.ok(extra.records.every(r=>r.verification.checked_at==='2026-12-04'));for(const l of ['he','en','ru','ar']){const html=buildAtlas(social,master,l,[],extra.records);assert.match(html,/player\/v1\/7704679704673996053/);assert.match(html,/youtube-nocookie\.com\/embed\/UfvyxFbILHc/);const section=html.match(/<template data-ya-collection="media">([\s\S]*?)<\/template>/)[1];const ids=[...section.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);assert.ok(ids.length>=80);}});
+
+test('top three dated verified owned TikTok publications are visible before explorer controls in every locale',()=>{
+  const extra=JSON.parse(fs.readFileSync('knowledge/verified-public-media-20261204.json','utf8')).records;
+  const expected=extra.filter(r=>r.owned===true&&r.platform==='TikTok'&&r.verification?.checked_at&&r.metric_as_of&&r.metric_source&&Number.isFinite(r.metrics?.views)&&r.metrics.views>=0)
+    .sort((a,b)=>b.metrics.views-a.metrics.views||String(a.id).localeCompare(String(b.id))).slice(0,3);
+  assert.equal(expected.length,3);
+  for(const l of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,l,[],extra);
+    const featured=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+    const ids=[...featured.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(ids.slice(3,6),expected.map(r=>playerFor(r.url).url));
+    assert.equal(new Set(ids).size,ids.length);
+    assert.match(featured,/2026-12-04/);
+  }
+});
