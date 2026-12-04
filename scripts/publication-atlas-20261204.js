@@ -7,7 +7,7 @@
   const templates = [...root.querySelectorAll('template[data-ya-collection]')];
   const controls = $('[data-ya-controls]'), results = $('[data-ya-results]'), status = $('[data-ya-status]');
   const search = $('[data-ya-search]'), platform = $('[data-ya-platform]'), more = $('[data-ya-more]');
-  let collection = 'social', limit = 12;
+  let collection = 'media', limit = 12;
   const collator = new Intl.Collator(document.documentElement.lang || 'en', {sensitivity:'base'});
   const cards = () => [...(templates.find(t => t.dataset.yaCollection === collection)?.content.children || [])];
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase();
@@ -30,7 +30,7 @@
     const button=e.target.closest('button'); if (!button || !root.contains(button)) return;
     if (button.dataset.yaPlay) {
       const u = new URL(button.dataset.yaPlay);
-      if (!['www.youtube-nocookie.com','www.tiktok.com'].includes(u.hostname) || u.protocol !== 'https:') return;
+      if (!['www.youtube-nocookie.com','www.tiktok.com','open.spotify.com'].includes(u.hostname) || u.protocol !== 'https:') return;
       const media=button.closest('.ya-media');
       const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.title || button.textContent;
       iframe.allow='encrypted-media; picture-in-picture; fullscreen'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';

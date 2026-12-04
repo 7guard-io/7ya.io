@@ -25,3 +25,6 @@ test('localized atlas contains source-backed media and separated collections',()
     assert.match(html,/data-ya-more/);
   }
 });
+
+test('media collection includes ledger videos and Spotify embeds without merging duplicate players',()=>{const html=buildAtlas(social,master,'en');assert.match(html,/data-ya-collection="media"/);assert.match(html,/youtube-nocookie\.com\/embed\/hDcKJ46PBJ4/);assert.equal(playerFor('https://open.spotify.com/episode/7pp988VKcWZDrpACnGxC4U').url,'https://open.spotify.com/embed/episode/7pp988VKcWZDrpACnGxC4U');const section=html.match(/<template data-ya-collection="media">([\s\S]*?)<\/template>/)[1];const urls=[...section.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);assert.ok(urls.length>40);});
+test('new snapshot preserves historical source and only overlays explicit fields',()=>{const data=JSON.parse(fs.readFileSync('knowledge/metricool-public-tiktok-snapshot-20261204.json','utf8'));assert.equal(data.records.length,4);const html=buildAtlas(social,master,'en',data.records);assert.match(html,/782 views/);assert.match(html,/Metricool · TikTok video analytics/);assert.match(html,/2026-12-04/);});
