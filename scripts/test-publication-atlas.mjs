@@ -70,3 +70,13 @@ test('original Meta posts and historical public metrics share the first editoria
     assert.doesNotMatch(gallery,/\/igor\.vepretski\/embed\//);
   }
 });
+
+
+test('social embed accessibility titles use localized UI rather than original post language',()=>{
+  for(const locale of ['en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const titles=[...html.matchAll(/<iframe[^>]+title="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(titles.length>0);
+    assert.ok(titles.every(title=>!/[\u0590-\u05ff]/u.test(title)),locale+' iframe title leaks Hebrew');
+  }
+});
