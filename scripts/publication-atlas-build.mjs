@@ -1,0 +1,66 @@
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const copy={
+he:{title:'כל הפרסומים. סיפור אחד.',intro:'המדיה המקורית, הכתבות וההפצות החיצוניות — חקרו את הסיפור מתוך המקורות עצמם.',feature:'רגעים מצולמים',social:'קורפוס חברתי',ledger:'מאגר ציבורי',links:'רשומות עם קישור ציבורי',indexed:'רשומות במאגר',curated:'רגעים בקורפוס',note:'השכבות עשויות לחפוף. אלו רשומות, לא מספר אנשים. מדדים ללא תאריך צילום מצב אינם מוצגים.',play:'נגן באתר',source:'למקור ↗',search:'חיפוש כותרת, תחום, פלטפורמה או מפרסם',all:'כל הפלטפורמות',result:'רשומות תואמות',more:'הצג עוד',map:'מפת מקורות לפי פלטפורמה',fallback:'המקורות המלאים זמינים בקובצי הארכיון.',owned:'תוכן שלי',external:'הפצה חיצונית',unknown:'קשר לפי המקור',undated:'תאריך לא ידוע',life:'אלבום החיים',research:'מחקר',music:'מוזיקה ומדיה',mission:'StartOn',library:'ספריית המקורות'},
+en:{title:'Every publication. One life.',intro:'Original media, reporting and independent distribution — explore the story through its sources.',feature:'Moments on film',social:'Social corpus',ledger:'Public ledger',links:'Records with public links',indexed:'Ledger records',curated:'Curated moments',note:'Collections may overlap. These are records, not unique people. Counters without a snapshot date are not displayed.',play:'Play here',source:'Original source ↗',search:'Search title, topic, platform or publisher',all:'All platforms',result:'matching records',more:'Show more',map:'Source map by platform',fallback:'Full sources remain available in the archive files.',owned:'Owned content',external:'External distribution',unknown:'Source relationship',undated:'Date unknown',life:'Life album',research:'Research',music:'Music & media',mission:'StartOn',library:'Source library'},
+ru:{title:'Все публикации. Одна жизнь.',intro:'Оригинальные материалы, публикации СМИ и внешние распространения — история через первоисточники.',feature:'Моменты на видео',social:'Социальный архив',ledger:'Публичный реестр',links:'Записи с публичной ссылкой',indexed:'Записи реестра',curated:'Избранные моменты',note:'Коллекции могут пересекаться. Это записи, не уникальные люди. Метрики без даты снимка не показаны.',play:'Смотреть здесь',source:'Первоисточник ↗',search:'Поиск по названию, теме, платформе или издателю',all:'Все платформы',result:'совпадающих записей',more:'Показать ещё',map:'Карта источников по платформам',fallback:'Полные источники доступны в файлах архива.',owned:'Собственный контент',external:'Внешнее распространение',unknown:'Связь с источником',undated:'Дата неизвестна',life:'Альбом жизни',research:'Исследования',music:'Музыка и медиа',mission:'StartOn',library:'Библиотека'},
+ar:{title:'كل المنشورات. حياة واحدة.',intro:'المواد الأصلية والتغطية الإعلامية وإعادة النشر — استكشف القصة من مصادرها.',feature:'لحظات مصورة',social:'الأرشيف الاجتماعي',ledger:'السجل العام',links:'سجلات بروابط عامة',indexed:'سجلات الأرشيف',curated:'لحظات مختارة',note:'قد تتداخل المجموعات. هذه سجلات وليست أشخاصاً فريدين. لا تعرض المقاييس دون تاريخ توثيقها.',play:'شاهد هنا',source:'المصدر الأصلي ↗',search:'ابحث بالعنوان أو الموضوع أو المنصة أو الناشر',all:'كل المنصات',result:'سجلات مطابقة',more:'عرض المزيد',map:'خريطة المصادر حسب المنصة',fallback:'المصادر الكاملة متاحة في ملفات الأرشيف.',owned:'محتوى أصلي',external:'نشر خارجي',unknown:'علاقة المصدر',undated:'تاريخ غير معروف',life:'ألبوم الحياة',research:'الأبحاث',music:'الموسيقى والإعلام',mission:'StartOn',library:'مكتبة المصادر'}
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
+export function publicUrl(value){
+  try {const u=new URL(value); if(u.protocol!=='https:'||u.username||u.password||u.port||/^(drive|docs)\.google\.com$/i.test(u.hostname)||/(^|\.)(dropbox\.com|fbcdn\.net|licdn\.com|cdninstagram\.com)$/i.test(u.hostname))return '';return u.href;} catch{return '';}
+}
+export function playerFor(value){
+  try{const u=new URL(value);let id='';
+    if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){
+      id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([^/]+)$/)?.[1]||'';
+      if(/^[\w-]{11}$/.test(id))return {url:'https://www.youtube-nocookie.com/embed/'+id,image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+    }
+    if(['www.tiktok.com','tiktok.com'].includes(u.hostname)){id=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];if(id)return {url:'https://www.tiktok.com/player/v1/'+id};}
+  }catch{}return null;
+}
+const counts=(rows)=>{const map=new Map();for(const row of rows)map.set(row.platform,(map.get(row.platform)||0)+1);return [...map].sort((a,b)=>b[1]-a[1]);};
+const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),owned:layer==='social'&&row.owned===true,external:layer==='social'&&(row.owned===false||String(row.kind).startsWith('external_')),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:row.metrics||{}});
+const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
+const number=(v,l)=>new Intl.NumberFormat(l).format(v);
+function card(row,l,c,visual=false){
+  const player=visual?playerFor(row.url):null;
+  const relation=row.owned?c.owned:row.external?c.external:c.unknown;
+  const media=player?'<div class="ya-media'+(!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(row.title)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-title="'+esc(row.title)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
+  const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
+  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+esc([row.platform, row.date||c.undated,relation,row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+esc(row.title||row.id)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+esc(row.metricSource+' · '+row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(c.source)+'</a></div></article>';
+}
+export function buildAtlas(social,master,l='he'){
+  const c=copy[l], prefix=l==='he'?'/':'/'+l+'/';
+  const s=social.moments.map(r=>normalize(r,'social')).filter(r=>r.url);
+  const m=master.records.filter(r=>r.source_class==='public-url'&&!r.archive_only).map(r=>normalize(r,'ledger')).filter(r=>r.url);
+  const feature=featuredIds.map(id=>s.find(r=>r.id===id)).filter(r=>r&&playerFor(r.url));
+  if(feature.length<4||!s.length||!m.length)throw new Error('Atlas source coverage unexpectedly low');
+  const stats=[[master.records.length,c.indexed],[m.length,c.links],[social.moments.length,c.curated]].map(([n,t])=>'<div class="ya-stat"><strong>'+number(n,l)+'</strong><span>'+esc(t)+'</span></div>').join('');
+  const map=counts(m).map(([p,n])=>'<button type="button" data-ya-filter="'+esc(p)+'">'+esc(p)+' · '+number(n,l)+'</button>').join('');
+  const templates=[['social',s],['ledger',m]].map(([key,rows])=>'<template data-ya-collection="'+key+'">'+rows.map(r=>card(r,l,c,Boolean(playerFor(r.url)))).join('')+'</template>').join('');
+  const links=[['igor-vepretski/',c.life],['research/',c.research],['media/',c.music],['starton/',c.mission],['library/',c.library]].map(([route,label])=>'<a href="'+prefix+route+'">'+esc(label)+' ↗</a>').join('');
+  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+feature.map(r=>card(r,l,c,true)).join('')+'</div><div data-ya-controls hidden><h3>'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="social" aria-pressed="true">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
+}
+export async function installPublicationAtlas(output){
+  const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
+  const [social,master]=await Promise.all([read('social-corpus-20260918.json'),read('master-public-record-20260918.json')]);
+  for(const locale of Object.keys(copy)){
+    for(const route of ['','library','influence']){
+      const file=path.join(output,locale==='he'?'':locale,route,'index.html');
+      let html=await fs.readFile(file,'utf8');
+      if(html.includes('data-ya-atlas'))throw new Error('Duplicate publication atlas: '+file);
+      const markup=buildAtlas(social,master,locale);
+      const anchor=route===''?/<nav\b[^>]*data-life-album-index[^>]*>/i:route==='library'?/<section\b[^>]*class="living-explorer"[^>]*>/i:null;
+      if(anchor&&anchor.test(html))html=html.replace(anchor,m=>markup+'\n'+m);
+      else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
+      else throw new Error('Atlas mount missing: '+file);
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js" defer></script>\n</body>');
+      await fs.writeFile(file,html,'utf8');
+    }
+  }
+  console.log('PUBLICATION_ATLAS: 12 localized route projections built from '+social.moments.length+' social and '+master.records.length+' ledger rows; playback unverified');
+}

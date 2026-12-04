@@ -76,6 +76,7 @@ export const publicRootFiles = [
 export const publicDataDirectories = ['assets', 'knowledge'];
 
 export const publicStyleFiles = [
+  'publication-atlas-20261204.css',
   'recordings-edition.css',
   '7ya-control-layer-20260726.css',
   '7ya-control-page-20260726.css',
@@ -125,6 +126,7 @@ export const publicStyleFiles = [
 ];
 
 export const publicScriptFiles = [
+  'publication-atlas-20261204.js',
   'recording-player.js',
   '7ya-control-layer-20260726.js',
   '7ya-control-page-20260726.js',
@@ -157,6 +159,8 @@ export const publicScriptFiles = [
 ];
 
 export const criticalArtifactPaths = [
+  'styles/publication-atlas-20261204.css',
+  'scripts/publication-atlas-20261204.js',
   'api/feed.json',
   '_redirects',
   '_headers',
