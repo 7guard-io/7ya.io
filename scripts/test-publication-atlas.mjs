@@ -21,7 +21,9 @@ test('localized atlas contains source-backed media and separated collections',()
     assert.match(html,/data-ya-collection="ledger"/);
     assert.match(html,/youtube-nocookie\.com\/embed\/fxFAUrb1h0M/);
     assert.doesNotMatch(html,/https:\/\/drive\.google\.com/);
-    assert.doesNotMatch(html,/<iframe/);
+    assert.match(html,/<iframe src="https:\/\/www\.instagram\.com\//);
+    assert.match(html,/<iframe src="https:\/\/www\.facebook\.com\/plugins\//);
+    assert.doesNotMatch(html,/<iframe[^>]+autoplay/);
     assert.match(html,/data-ya-more/);
   }
 });
@@ -44,8 +46,27 @@ test('top three dated verified owned TikTok publications are visible before expl
     const html=buildAtlas(social,master,l,[],extra);
     const featured=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
     const ids=[...featured.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual(ids.slice(3,6),expected.map(r=>playerFor(r.url).url));
+    assert.deepEqual(ids.filter(id=>expected.some(r=>playerFor(r.url).url===id)),expected.map(r=>playerFor(r.url).url));
     assert.equal(new Set(ids).size,ids.length);
     assert.match(featured,/2026-12-04/);
+  }
+});
+
+test('original Meta posts and historical public metrics share the first editorial gallery',()=>{
+  assert.equal(playerFor('https://www.instagram.com/igor.vepretski/'),null);
+  assert.equal(playerFor('https://www.instagram.com.evil.test/reel/DQMkhhJjA_f/'),null);
+  assert.equal(playerFor('https://www.instagram.com/reel/DQMkhhJjA_f/').url,'https://www.instagram.com/reel/DQMkhhJjA_f/embed/');
+  assert.equal(playerFor('https://www.facebook.com/vepretski7'),null);
+  assert.equal(new URL(playerFor('https://www.facebook.com/vepretski7/videos/715032976227492/').url).pathname,'/plugins/video.php');
+  for(const l of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,l);
+    const gallery=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+    assert.match(gallery,/instagram\.com\/reel\/DQMkhhJjA_f\/embed\//);
+    assert.match(gallery,/facebook\.com\/plugins\/post\.php/);
+    assert.match(gallery,/instagram\.com\/p\/CsnfS5WoSw8\/embed\//);
+    assert.match(gallery,/2026-09-30/);
+    assert.match(gallery,/loading="lazy"/);
+    assert.match(gallery,/https:\/\/www\.instagram\.com\/reel\/DQMkhhJjA_f\//);
+    assert.doesNotMatch(gallery,/\/igor\.vepretski\/embed\//);
   }
 });
