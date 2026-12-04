@@ -1,3 +1,4 @@
+import { addPressArchive } from './press-archive-edition.mjs';
 import { addRecordingsEdition } from './recordings-edition.mjs';
 import { primaryNavigation } from './primary-navigation.mjs';
 import { readFileSync } from 'node:fs';
@@ -3463,7 +3464,7 @@ function applyLocale(html, locale, route) {
   if(skip){next=next.replace(skip[0],'');next=next.replace(nav,skip[0]+'\n'+nav);}
   next=setMetadata(next,locale,route);
   next=addShellAssets(next);
-  return addRecordingsEdition(next, locale, route);
+  return addPressArchive(addRecordingsEdition(next, locale, route), locale, route);
 }
 
 async function exists(file){try{await fs.access(file);return true}catch{return false}}
