@@ -1,0 +1,19 @@
+/* Preview plus a real source, even when a third-party player is unavailable. */
+.seven-media-facade{min-width:0;width:100%;border:1px solid #586351;border-radius:8px;background:#1d261b;color:#f4f1e8;padding:12px;text-align:start}
+.seven-media-facade [hidden]{display:none!important}
+.seven-media-summary{display:grid;gap:8px;align-items:center}
+.seven-media-has-poster .seven-media-summary{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.seven-media-summary img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.seven-media-text{min-width:0;display:grid;gap:5px;font:600 .93rem/1.35 system-ui;overflow-wrap:anywhere}
+.seven-media-text b{color:#bbed91;font-size:.79rem}
+.seven-media-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-block-start:8px}
+.seven-media-facade .seven-media-actions :is(a,button){color:#ecf9db;display:inline-flex;align-items:center;min-height:44px;margin:0;max-width:100%;font:650 .88rem/1.35 system-ui;text-align:start}
+.seven-media-facade .seven-media-actions a{text-decoration:underline;text-underline-offset:3px}
+.seven-media-facade .seven-media-actions button{background:#303e2a;border:1px solid #849477;border-radius:4px;padding:6px 10px;cursor:pointer}
+.seven-media-facade :focus-visible{outline:2px solid #bbed91;outline-offset:2px}
+.seven-media-slot{margin-block-start:8px}
+.seven-media-facade .seven-media-slot iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;border:0;margin:0;max-width:none}
+.seven-media-facade[data-seven-provider="Spotify"] .seven-media-slot iframe{height:232px!important;aspect-ratio:auto}
+body.home-page .journey-feature-player:has(>.seven-media-facade),body.home-page .journey-media-player:has(>.seven-media-facade){height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:none;border:0}
+.ya-atlas .ya-media.ya-vertical:not(:has(iframe,img)){aspect-ratio:auto;min-height:68px}
+.ya-atlas .ya-media.ya-vertical:not(:has(iframe,img)) button{background:#1d261b}
