@@ -1077,6 +1077,42 @@
       "theme": "archive analytics",
       "owned": true,
       "archive_only": true
+    },
+    {
+      "id": "instagram-pinned-20251024",
+      "platform": "Instagram",
+      "date": "2025-10-24",
+      "kind": "owner_reel",
+      "title": "Instagram · 24.10.2025",
+      "summary": "",
+      "url": "https://www.instagram.com/reel/DQMkhhJjA_f/",
+      "owned": true,
+      "theme": "impact",
+      "metrics": {
+        "plays": 133300,
+        "likes": 5900,
+        "comments": 67
+      },
+      "metric_source": "Historical public reel index (vidIQ; rounded plays and likes), 7YA master social scan",
+      "metric_as_of": "2026-09-30"
+    },
+    {
+      "id": "instagram-pinned-20250104",
+      "platform": "Instagram",
+      "date": "2025-01-04",
+      "kind": "owner_reel",
+      "title": "Instagram · 04.01.2025",
+      "summary": "",
+      "url": "https://www.instagram.com/reel/DEao4K9CT5w/",
+      "owned": true,
+      "theme": "impact",
+      "metrics": {
+        "plays": 14600,
+        "likes": 123,
+        "comments": 52
+      },
+      "metric_source": "Historical public reel index (vidIQ; rounded plays), 7YA master social scan",
+      "metric_as_of": "2026-09-30"
     }
   ],
   "source_notes": {
@@ -1086,6 +1122,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 54,
-  "total_record_count": 59
+  "public_projection_count": 56,
+  "total_record_count": 61
 }
