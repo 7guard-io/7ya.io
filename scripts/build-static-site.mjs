@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { installLocaleSectionContinuity } from "./locale-section-continuity.mjs";
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -302,6 +303,8 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
     .replace(/(<img\b[^>]*\bsrc=["']\/assets\/igor-home-portrait-20260712\.webp["'][^>]*\bdecoding=)["']async["']/i, '$1"sync"');
   if (next !== html) await fs.writeFile(home,next,'utf8');
 }
+
+await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {
   schema_version: 1,
