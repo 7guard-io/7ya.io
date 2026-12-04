@@ -61,7 +61,8 @@
  .mobile-nav-languages a{justify-content:center;border:1px solid #585e51;border-radius:4px;font:650 .82rem/1 system-ui}
  .mobile-nav-languages a[aria-current]{background:#b4ed86;color:#121411;border-color:#b4ed86}
  .mobile-site-nav :focus-visible{outline:2px solid #b4ed86;outline-offset:2px}
- body.home-page main{padding-inline:clamp(10px,3vw,22px);min-width:0}
+ /* Match the life album’s full-width panels to the actual page gutter. */
+ body.home-page main{padding-inline:clamp(16px,3vw,48px);min-width:0}
  body.home-page #home.hero[data-first-fold-life]{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:center;align-content:start;min-height:0!important;height:auto!important;margin-block:12px 0!important;padding:clamp(12px,3.5vw,24px)!important;gap:10px 14px!important}
  body.home-page #home.hero[data-first-fold-life] .hero-copy{display:contents}
  body.home-page #home.hero[data-first-fold-life] .hero-copy h1{grid-area:1/1;align-self:center;min-width:0;margin:0!important;font-size:clamp(1.85rem,7.3vw,3.3rem)!important;line-height:1.06!important;letter-spacing:-.035em!important;overflow-wrap:normal}
