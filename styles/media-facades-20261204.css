@@ -17,3 +17,24 @@
 body.home-page .journey-feature-player:has(>.seven-media-facade),body.home-page .journey-media-player:has(>.seven-media-facade){height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:none;border:0}
 .ya-atlas .ya-media.ya-vertical:not(:has(iframe,img)){aspect-ratio:auto;min-height:68px}
 .ya-atlas .ya-media.ya-vertical:not(:has(iframe,img)) button{background:#1d261b}
+
+/* Documentary players: give the real frame the full visual width, not a tiny thumbnail. */
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-facade {
+  padding:0; border-radius:4px; background:#171813; overflow:hidden;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-summary {
+  grid-template-columns:minmax(0,1fr); gap:0;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-summary img {
+  width:100%; aspect-ratio:16/9; object-fit:contain; background:#090a09; border-radius:0;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-text {
+  padding:12px 14px; gap:4px;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-actions {
+  padding:0 14px 12px; margin:0;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-slot {margin:0}
+@media(max-width:480px) {
+  .seven-media-has-poster .seven-media-summary {grid-template-columns:minmax(0,1fr)}
+}
