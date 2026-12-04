@@ -30,11 +30,17 @@
     const button=e.target.closest('button'); if (!button || !root.contains(button)) return;
     if (button.dataset.yaPlay) {
       const u = new URL(button.dataset.yaPlay);
-      if (!['www.youtube-nocookie.com','www.tiktok.com','open.spotify.com'].includes(u.hostname) || u.protocol !== 'https:') return;
+      const known=['www.youtube-nocookie.com','www.tiktok.com','open.spotify.com'].includes(u.hostname);
+      const instagram=u.hostname==='www.instagram.com'&&/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/embed\/$/.test(u.pathname);
+      let facebook=false;
+      if(u.hostname==='www.facebook.com'&&/^\/plugins\/(post|video)\.php$/.test(u.pathname)){
+        try{const source=new URL(u.searchParams.get('href'));facebook=source.protocol==='https:'&&source.hostname==='www.facebook.com'&&!source.username&&!source.password&&!source.port;}catch{}
+      }
+      if(!(known||instagram||facebook)||u.protocol!=='https:'||u.username||u.password||u.port)return;
       const media=button.closest('.ya-media');
       const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.yaLabel || button.textContent;
       iframe.allow='encrypted-media; picture-in-picture; fullscreen'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
-      if (u.hostname==='www.tiktok.com') media.classList.add('ya-vertical');
+      if (u.hostname==='www.tiktok.com'||instagram||facebook) media.classList.add('ya-vertical');
       media.replaceChildren(iframe); iframe.focus(); return;
     }
     if (button.dataset.yaScope) {search.value='';platform.value='';setCollection(button.dataset.yaScope);}
