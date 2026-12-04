@@ -21,6 +21,8 @@ test('localized atlas contains source-backed media and separated collections',()
     assert.match(html,/data-ya-collection="ledger"/);
     assert.match(html,/youtube-nocookie\.com\/embed\/fxFAUrb1h0M/);
     assert.doesNotMatch(html,/https:\/\/drive\.google\.com/);
+    assert.match(html,/data-ya-play="https:\/\/www\.instagram\.com\//);
+    assert.match(html,/data-ya-play="https:\/\/www\.facebook\.com\/plugins\//);
     assert.doesNotMatch(html,/<iframe/);
     assert.match(html,/data-ya-more/);
   }
@@ -44,12 +46,80 @@ test('top three dated verified owned TikTok publications are visible before expl
     const html=buildAtlas(social,master,l,[],extra);
     const featured=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
     const ids=[...featured.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual(ids.slice(3,6),expected.map(r=>playerFor(r.url).url));
+    assert.deepEqual(ids.filter(id=>expected.some(r=>playerFor(r.url).url===id)),expected.map(r=>playerFor(r.url).url));
     assert.equal(new Set(ids).size,ids.length);
     assert.match(featured,/2026-12-04/);
   }
 });
 
+test('original Meta posts and historical public metrics share the first editorial gallery',()=>{
+  assert.equal(playerFor('https://www.instagram.com/igor.vepretski/'),null);
+  assert.equal(playerFor('https://www.instagram.com.evil.test/reel/DQMkhhJjA_f/'),null);
+  assert.equal(playerFor('https://www.instagram.com/reel/DQMkhhJjA_f/').url,'https://www.instagram.com/reel/DQMkhhJjA_f/embed/');
+  assert.equal(playerFor('https://www.facebook.com/vepretski7'),null);
+  assert.equal(new URL(playerFor('https://www.facebook.com/example/videos/123456789/').url).pathname,'/plugins/video.php');
+  for(const l of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,l);
+    const gallery=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+    assert.match(gallery,/instagram\.com\/reel\/DQMkhhJjA_f\/embed\//);
+    assert.match(gallery,/facebook\.com\/plugins\/post\.php/);
+    assert.match(gallery,/instagram\.com\/p\/CsnfS5WoSw8\/embed\//);
+    assert.match(gallery,/2026-09-30/);
+    assert.match(gallery,/ya-social-on-demand/);
+    assert.doesNotMatch(gallery,/<iframe/);
+    assert.match(gallery,/https:\/\/www\.instagram\.com\/reel\/DQMkhhJjA_f\//);
+    assert.doesNotMatch(gallery,/\/igor\.vepretski\/embed\//);
+  }
+});
+
+
+test('social load-button accessibility titles use localized UI rather than original post language',()=>{
+  for(const locale of ['en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const titles=[...html.matchAll(/class="ya-media ya-social-on-demand"><button[^>]+data-ya-label="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(titles.length>0);
+    assert.ok(titles.every(title=>!/[\u0590-\u05ff]/u.test(title)),locale+' iframe title leaks Hebrew');
+  }
+});
+
+test('known unavailable Facebook videos remain visible as original-source links, not broken players',()=>{
+  for(const url of [
+    'https://www.facebook.com/vepretski7/videos/715032976227492/',
+    'https://www.facebook.com/reel/715032976227492/',
+    'https://www.facebook.com/hazinor/videos/legacy-show/10153274636619662/',
+  ]) assert.equal(playerFor(url),null);
+  assert.ok(playerFor('https://www.facebook.com/example/videos/123456789/'));
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const gallery=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+    for(const id of ['715032976227492','10153274636619662']){
+      const card=gallery.split('</article>').find(item=>item.includes(id));
+      assert.ok(card,locale+' lost original reference '+id);
+      assert.match(card,/ya-source-only/);
+      assert.match(card,/<a href="https:\/\/www\.facebook\.com\//);
+      assert.doesNotMatch(card,/<iframe|data-ya-play/);
+    }
+  }
+});
+
+
+test('a family post keeps a public source without amplifying a child name or embedding its media',()=>{
+  const gallery=buildAtlas(social,master,'he').split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+  const card=gallery.split('</article>').find(item=>item.includes('894091596665017'));
+  assert.ok(card);
+  assert.match(card,/תחילת השבוע הגננת מתקשרת/);
+  assert.doesNotMatch(card,/מיאל|<iframe|data-ya-play/);
+});
+
+
+test('Hebrew personal moments have seven real media previews before introductory cards',()=>{
+  const html=fs.readFileSync('index.html','utf8');
+  const section=html.match(/<section class="personal-moments"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal((section.match(/<img\b/g)||[]).length,7);
+  assert.ok(html.indexOf(section)<html.indexOf('id="start-here"'));
+  assert.equal((html.match(/id="personal-moments"/g)||[]).length,1);
+});
 test('the three leading original films have locally served source-matched posters',()=>{
   for(const id of ['fxFAUrb1h0M','SOx8DUXFIEw','jRjZjpqAgEw']){
     const player=playerFor('https://www.youtube.com/watch?v='+id);

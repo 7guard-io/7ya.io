@@ -37,11 +37,25 @@ for (const id of sectionIds) {
   requireText(home, `id="${id}"`, 'Personal homepage');
 }
 
-const imageTags = home.match(/<img\s[^>]*>/gi) || [];
-const verifiedPortraitCount = imageTags.filter(tag => tag.includes('/assets/igor-home-portrait-20260712.webp')).length;
-verifiedPortraitCount === 1 && imageTags.length === 1
-  ? pass('Personal homepage uses only its verified local portrait')
-  : fail(`Personal homepage has ${imageTags.length} image tags and ${verifiedPortraitCount} verified local portraits`);
+const moments = home.match(/<section class="personal-moments"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+const imagePaths = body => [...body.matchAll(/<img\s[^>]*\bsrc="([^"]+)"/gi)].map(match => match[1]);
+const verifiedHero = '/assets/igor-home-portrait-20260712.webp';
+const verifiedMoments = [
+  '/assets/personal-hero-20260716/igor-closeup.webp',
+  '/assets/personal-moments-20261204/fxFAUrb1h0M.webp',
+  '/assets/personal-moments-20261204/kS2CRiqRaXo.webp',
+  '/assets/personal-hero-20260716/igor-speaker.webp',
+  '/assets/personal-moments-20261204/SOx8DUXFIEw.webp',
+  '/assets/personal-moments-20261204/jRjZjpqAgEw.webp',
+  '/assets/personal-hero-20260716/igor-executive.webp',
+];
+const rest = home.replace(moments, '');
+const images = imagePaths(moments);
+imagePaths(rest).join() === verifiedHero && images.join() === verifiedMoments.join() &&
+  [verifiedHero, ...verifiedMoments].every(src => fs.existsSync(path.join(root, src.slice(1))))
+  ? pass('Personal homepage uses verified local portrait and seven sourced local previews')
+  : fail('Unexpected or missing personal homepage image');
+
 for (const forbiddenImageHost of ['scontent.fbcdn.net', 'i.ytimg.com', 'media.licdn.com', 'storage.hidabroot.org', 'pic1.yitweb.co.il']) {
   excludeText(home, forbiddenImageHost, 'Personal homepage image sources');
 }
