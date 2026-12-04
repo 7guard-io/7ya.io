@@ -632,3 +632,16 @@ img{background:#111}
 @media(prefers-reduced-motion:reduce){
   .seven-human-nav>a,.seven-language-switch a{transition:none!important}
 }
+
+/* The social rails may scroll; the document itself must stay within the viewport. */
+@media(max-width:620px){
+  .influence-wall :is(.live-social-grid,.master-record-grid){margin-inline:-16px;padding-inline:16px}
+  .influence-wall :is(.platform-river,.proof){grid-template-columns:minmax(0,1fr)}
+  .influence-wall :is(.proof-copy,.tier-list,.platform-river>div,.tier-list article>*){
+    min-inline-size:0;overflow-wrap:anywhere
+  }
+  main:has(>.hero #hero-title) :is(.hero,.section-head){grid-template-columns:minmax(0,1fr)}
+  main:has(>.hero #hero-title) :is(.hero-copy,.section-head>div){
+    min-inline-size:0;overflow-wrap:anywhere
+  }
+}
