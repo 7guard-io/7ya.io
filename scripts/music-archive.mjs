@@ -9,8 +9,8 @@ const strings=[
  ['أرشيف موسيقاي','مقاطع أصلية وأغانٍ منفردة صدرت باسم إيغور أو إيدو فيبريتسكي. لكل تسجيل رابط إلى مصدره.','الفيديو الأصلي','فتح المشغّل','إغلاق المشغّل','استمع عبر Amazon Music','افتح أرشيف الموسيقى','إصدار رسمي']
 ];
 const videos=[
- ['jRjZjpqAgEw','BIZZI','NAWAN feat. Vepretski · Nawan1','jRjZjpqAgEw.webp'],
- ['aFGLZHqwAXw','СупаПорп','Igor Vepretski feat. NAWAN & Papipablo','aFGLZHqwAXw.jpg']
+ ['jRjZjpqAgEw','BIZZI','NAWAN feat. Vepretski · Nawan1','jRjZjpqAgEw.webp',480,360],
+ ['aFGLZHqwAXw','СупаПорп','Igor Vepretski feat. NAWAN & Papipablo','aFGLZHqwAXw.jpg',320,180]
 ];
 const singles=[
  ['חצופה','Igor Vepretski','B0D47SVPFK'],
@@ -25,7 +25,7 @@ export async function installMusicArchive(out){
   const [title,intro,original,play,close,listen,open,official]=strings[i];
   const locale=l==='he'?'':'/'+l;
   const lead=`<section id="music-archive" class="music-archive" aria-labelledby="music-archive-title"><header><h2 id="music-archive-title">${title}</h2><p>${intro}</p></header><div class="music-archive-grid">`;
-  const clips=videos.map(([id,name,credit,asset])=>`<article data-music-release data-seven-embed="https://www.youtube-nocookie.com/embed/${id}" data-seven-player-title="${esc(name)}"><img src="/assets/recordings/${asset}" width="320" height="180" alt="" loading="lazy" decoding="async"><h3 dir="auto">${esc(name)}</h3><p dir="auto">${esc(credit)}</p><a href="https://www.youtube.com/watch?v=${id}">${original} ↗</a><button type="button" data-seven-play data-seven-close="${close}" aria-expanded="false" hidden>${play}</button><div class="seven-media-slot" hidden></div></article>`).join('');
+  const clips=videos.map(([id,name,credit,asset,width,height])=>`<article data-music-release data-seven-embed="https://www.youtube-nocookie.com/embed/${id}" data-seven-player-title="${esc(name)}"><img src="/assets/recordings/${asset}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"><h3 dir="auto">${esc(name)}</h3><p dir="auto">${esc(credit)}</p><a href="https://www.youtube.com/watch?v=${id}">${original} ↗</a><button type="button" data-seven-play data-seven-close="${close}" aria-expanded="false" hidden>${play}</button><div class="seven-media-slot" hidden></div></article>`).join('');
   const tracks=singles.map(([name,credit,id])=>`<article data-music-release><small>${official}</small><h3><span data-ya-original lang="he" dir="auto">${esc(name)}</span></h3><p dir="auto">${esc(credit)}</p><a href="https://music.amazon.com/albums/${id}">${listen} ↗</a></article>`).join('');
   const file=(route)=>path.join(out,l==='he'?'':l,route,'index.html');
   const influence=await fs.readFile(file('influence'),'utf8');
