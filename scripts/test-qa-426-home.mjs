@@ -74,11 +74,11 @@ for (const [locale, file, ownPath, name] of homes) {
       assert.ok(!html.includes(leakedPhrase), `${locale}: mixed-language editorial copy must be localized: ${leakedPhrase}`);
     }
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
-    assert.ok(html.includes('href="/styles/life-album-20261203.css?v=1"'), `${locale}: localized homepage must load the Life Album stylesheet`);
+    assert.ok(html.includes('href="/styles/life-album-20261203.css?v=2"'), `${locale}: localized homepage must load the Life Album stylesheet`);
   }
 }
 const homepage = fs.readFileSync('index.html', 'utf8');
-assert.ok(homepage.includes('href="/styles/life-album-20261203.css?v=1"'), 'Hebrew homepage must load the Life Album stylesheet');
+assert.ok(homepage.includes('href="/styles/life-album-20261203.css?v=2"'), 'Hebrew homepage must load the Life Album stylesheet');
 const lifeAlbumStyle = fs.readFileSync('styles/life-album-20261203.css', 'utf8');
 assert.ok(lifeAlbumStyle.includes('body.home-page .launch-hero'), 'Life Album stylesheet must contain the homepage hero layer');
 assert.ok(lifeAlbumStyle.includes('body.home-page .hero:not(.launch-hero)'), 'Life Album stylesheet must support legacy localized hero markup');
@@ -102,3 +102,13 @@ assert.match(voices, /let records = fallbackRecords/);
 assert.match(voices, /remoteRecords\.length \? remoteRecords : fallbackRecords/);
 assert.match(voices, /fallbackRecords\.length\) render\(\)/);
 console.log('QA_426_HOME: PASS (four locale switchers, Life Album chapter map, person-first hero, dated corpus, static response fallback)');
+
+// The four homepage editions share the visual system and preserve original media links.
+for (const file of ['index.html', 'en/index.html', 'ru/index.html', 'ar/index.html']) {
+  const html = fs.readFileSync(file, 'utf8');
+  assert.match(html, /data-first-fold-life/, file + ': original portrait section');
+  assert.match(html, /life-album-20261203\.css\?v=2/, file + ': shared editorial styles');
+}
+assert.match(lifeAlbumStyle, /\.hero\[data-first-fold-life\][\s\S]*--edition-paper/);
+assert.match(lifeAlbumStyle, /\.ya-feature>\.ya-card:first-child:not\(\.ya-source-only\)/);
+assert.match(lifeAlbumStyle, /\.recording-edition \.recording-cover/);
