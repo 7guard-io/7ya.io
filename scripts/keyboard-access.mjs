@@ -38,7 +38,7 @@ export async function installKeyboardAccess(output){
    if(route==='chat'){
     html=html.replace('</head>','<style data-ya-inline-chat>main:has(.ya-chat-route){display:flex;align-items:center;flex-direction:column;justify-content:flex-start;gap:1.2rem;min-height:auto;padding:clamp(1rem,4vw,3rem)}.ya-signal-key.ya-chat-route,.ya-signal-key.ya-chat-route[dir=ltr]{position:relative;inset:auto;z-index:auto;width:min(100%,38rem)}.ya-chat-route .ya-signal-panel,.ya-chat-route[dir=ltr] .ya-signal-panel{position:relative;inset:auto;width:100%;height:auto;min-height:0;max-height:none}.ya-chat-route .ya-signal-messages{max-height:44dvh}.ya-chat-route.open .ya-signal-launcher{display:none}</style></head>');
    }
-   html=html.replace(/(\/scripts\/7ya-signal-key-20260715\.js\?v=20261009-chat7)(?=")/,'$1&amp;access=1');
+   html=html.replace(/(\/scripts\/7ya-signal-key-20260715\.js\?v=20261009-chat7)(?=")/,'$1&amp;access=2');
    if(!route){
     if(!html.includes('.mobile-site-nav')&&!html.includes('class="mobile-site-nav"'))throw Error('Mobile menu missing on '+locale);
     html=html.replace('</body>',menuScript+'</body>');

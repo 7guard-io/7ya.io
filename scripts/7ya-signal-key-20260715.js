@@ -13,6 +13,7 @@
   const conversation = [];
   let busy = false;
   let companionState = null;
+  let pendingTurn = null;
 
   const COPY = {
     he: {
@@ -28,7 +29,7 @@
       label: 'ההודעה שלכם',
       waiting: 'מקשיב, מחבר ומזקק את הצעד הבא…',
       noAnswer: 'לא התקבלה תשובה. נסו לנסח במשפט אחד מה חשוב לכם עכשיו.',
-      fallback: 'לא הצלחתי להתחבר למנוע השיחה. ההודעה נשמרה כאן — לחצו שוב על שליחה כדי לנסות מחדש.',
+      fallback: 'לא הצלחתי להתחבר למנוע השיחה. ההודעה נשמרה כאן — לחצו על ״ניסיון נוסף״ כדי לשלוח אותה שוב.',
       engine: 'AI המבוסס על הקול והעבודה הציבורית של איגור · לא איגור בזמן אמת',
       disclosure: 'עשוי להיעזר בזוהר ובחכמה יהודית, ובכלים מודרניים, כשזה רלוונטי ומסומן · ההודעות מעובדות גם אצל NVIDIA או Cloudflare · אל תשתפו מידע רגיש',
       prompts: ['אני תקוע — תעזור לי למצוא צעד הבא', 'יש לי רעיון — תעזור לי לבטא אותו', 'מה אני יכול ללמוד מהדרך שלך?'],
@@ -48,7 +49,7 @@
       label: 'Your message',
       waiting: 'Listening, connecting the dots, and shaping the next move…',
       noAnswer: 'No answer came back. Try saying in one sentence what matters most right now.',
-      fallback: 'The conversation service is unavailable. Your message is kept here — press Send to retry.',
+      fallback: 'The conversation service is unavailable. Your message is kept here — select Try again to send it again.',
       engine: 'AI based on Igor’s public voice and work · not live Igor',
       disclosure: 'May draw on the Zohar/Jewish wisdom and modern tools when relevant and labeled · Messages are also processed by NVIDIA or Cloudflare · do not share sensitive information',
       prompts: ['I feel stuck — help me find the next move', 'I have an idea — help me express it', 'What can I learn from your path?'],
@@ -68,7 +69,7 @@
       label: 'Ваше сообщение',
       waiting: 'Слушаю, связываю точки и формирую следующий шаг…',
       noAnswer: 'Ответ не пришёл. Сформулируйте одним предложением, что для вас сейчас важнее всего.',
-      fallback: 'Сервис разговора недоступен. Сообщение сохранено здесь — нажмите Отправить ещё раз.',
+      fallback: 'Сервис разговора недоступен. Сообщение сохранено здесь — нажмите «Повторить», чтобы отправить его снова.',
       engine: 'AI на основе публичного голоса и работы Игоря · это не Игорь в реальном времени',
       disclosure: 'Может обращаться к Зоару/еврейской мудрости и современным инструментам, когда это уместно и обозначено · Сообщения также обрабатываются NVIDIA или Cloudflare · не делитесь чувствительными данными',
       prompts: ['Я застрял — помоги найти следующий шаг', 'У меня есть идея — помоги выразить её', 'Чему я могу научиться у твоего пути?'],
@@ -88,7 +89,7 @@
       label: 'رسالتك',
       waiting: 'أستمع، أربط النقاط، وأصوغ الخطوة التالية…',
       noAnswer: 'لم يصل رد. حاول أن تقول بجملة واحدة ما هو الأهم لك الآن.',
-      fallback: 'خدمة المحادثة غير متاحة. بقيت رسالتك هنا — اضغط إرسال للمحاولة مجددًا.',
+      fallback: 'خدمة المحادثة غير متاحة. بقيت رسالتك هنا — اختر «أعد المحاولة» لإرسالها مجددًا.',
       engine: 'AI مبني على الصوت والعمل العام لإيغور · ليس إيغور مباشرة',
       disclosure: 'قد يستعين بالزوهار/الحكمة اليهودية وبأدوات حديثة عندما يكون ذلك مناسبًا ومُشارًا إليه · تُعالج الرسائل أيضًا لدى NVIDIA أو Cloudflare · لا تشارك معلومات حساسة',
       prompts: ['أنا عالق — ساعدني في إيجاد الخطوة التالية', 'لدي فكرة — ساعدني في التعبير عنها', 'ماذا يمكنني أن أتعلم من مسارك؟'],
@@ -99,6 +100,8 @@
 
   const c = COPY[locale];
   c.rateLimited = { he: 'הגעתם למגבלת הבקשות. ההודעה נשמרה כאן; נסו שוב מאוחר יותר.', en: 'The request limit was reached. Your message is kept here; please try again later.', ru: 'Достигнут лимит запросов. Сообщение сохранено здесь; попробуйте позже.', ar: 'تم بلوغ حد الطلبات. بقيت رسالتك هنا؛ حاول مجددًا لاحقًا.' }[locale];
+
+  c.tryAgain = { he: 'ניסיון נוסף', en: 'Try again', ru: 'Повторить', ar: 'أعد المحاولة' }[locale];
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -224,10 +227,10 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
       });
+      if (response.status === 429) throw new Error('rate_limited');
       if (!(response.headers.get('content-type') || '').includes('application/json')) throw new Error('invalid_response');
       const data = await response.json();
-      if (response.status === 429) throw new Error('rate_limited');
-      if (!response.ok || data.degraded || data.provider === 'local') throw new Error('chat_unavailable');
+      if (!response.ok || !data || data.degraded || data.provider === 'local') throw new Error('chat_unavailable');
       if (typeof (data.reply || data.answer) !== 'string' || !(data.reply || data.answer).trim()) throw new Error('empty_response');
       return data;
     } finally { clearTimeout(timeout); }
@@ -239,18 +242,24 @@
     busy = true;
     input.disabled = true;
     submit.disabled = true;
-    const last = conversation[conversation.length - 1];
-    if (!last || last.role !== 'user' || last.content !== message) {
-      addMessage(message, 'user');
-      conversation.push({ role: 'user', content: message });
+    form.setAttribute('aria-busy','true');
+    submit.textContent = c.send;
+    if(pendingTurn?.message!==message){
+      pendingTurn?.bubble.remove();
+      pendingTurn?.notice?.remove();
+      pendingTurn = {message,bubble:addMessage(message,'user'),notice:null};
+    }else{
+      pendingTurn.notice?.remove();
     }
     let succeeded = false;
     const waiting = addMessage(c.waiting, 'waiting');
+    const userTurn = {role:'user',content:message};
+    const context = [...conversation,userTurn].slice(-10);
 
     try {
       const data = await requestCompanion({
         message,
-        messages: conversation.slice(-10),
+        messages: context,
         state: companionState,
         locale,
         path: canonicalPath(),
@@ -268,19 +277,25 @@
         ? data.actions.map(action => ({ href: action && action.href, label: action && action.label }))
         : data.links;
       addLinks(actionLinks);
-      conversation.push({ role: 'assistant', content: answer.slice(0, 1800) });
+      conversation.push(userTurn,{ role: 'assistant', content: answer.slice(0, 1800) });
+      pendingTurn = null;
       while (conversation.length > 10) conversation.shift();
     } catch (error) {
       waiting.textContent = error.message === 'rate_limited' ? c.rateLimited : c.fallback;
+      waiting.classList.remove('waiting');
       waiting.classList.add('error');
+      waiting.setAttribute('role','status');
+      pendingTurn.notice = waiting;
       messages.scrollTop = messages.scrollHeight;
       console.warn('Speak with Igor continuity fallback', error && error.message ? error.message : error);
     } finally {
       busy = false;
       input.disabled = false;
       submit.disabled = false;
+      form.removeAttribute('aria-busy');
       input.value = succeeded ? '' : message;
-      input.focus();
+      submit.textContent = succeeded ? c.send : c.tryAgain;
+      if (!panel.hidden && (panel.contains(document.activeElement) || document.activeElement === document.body)) input.focus();
     }
   }
 
@@ -320,6 +335,7 @@
     const button = event.target.closest('button[data-prompt]');
     if (button) ask(button.dataset.prompt || '');
   });
+  input.addEventListener('input',()=>{submit.textContent=pendingTurn?.message===input.value.trim()?c.tryAgain:c.send;});
   form.addEventListener('submit', event => {
     event.preventDefault();
     ask(input.value);

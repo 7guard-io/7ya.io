@@ -1,0 +1,70 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { journeyTranslations } from './journey-translations.mjs';
+
+const langs=['he','en','ru','ar'];
+const intro=[
+ ['המסע דרך המקורות','כאן אפשר לראות ולשמוע אותי, ולקרוא גם איך אחרים תיעדו את הדרך. התמונות הן מהסרטונים שאליהם הן מקשרות.','לסיפורים ולווידאו','לסרטון','לכתבה','לפוסט'],
+ ['The story in its own words','Watch and hear me tell the story, then see how others covered it. Video images are from the original releases.','Stories and video','Watch video','Read coverage','Open post'],
+ ['История в первоисточниках','Посмотрите и послушайте мой рассказ, а затем узнайте, как эту историю рассказывали другие. Изображения взяты из оригинальных видео.','Истории и видео','Смотреть видео','Читать статью','Открыть публикацию'],
+ ['المسار في مصادره الأصلية','شاهدني وأنت تستمع إلى روايتي، ثم اقرأ كيف وثّقها آخرون. صور الفيديو مأخوذة من المقاطع الأصلية.','القصص والفيديو','شاهد الفيديو','اقرأ التغطية','افتح المنشور']
+];
+const stories=[
+ ['interview','https://www.youtube.com/watch?v=hDcKJ46PBJ4','/assets/recordings/hDcKJ46PBJ4.jpg',320,180,'YouTube','2022-09-09',0,
+  ['איך סיפור החיים שלי הפך ל־StartOn','How my story became StartOn','Как мой путь привёл к StartOn','كيف قادني مساري إلى StartOn'],
+  ['ראיון אישי מהערוץ שלי על הדרך שהובילה אותי לעבוד עם נוער בסיכון.','An interview from my channel on what led me to work with young people at risk.','Интервью на моём канале о том, почему я начал работать с подростками в трудной ситуации.','مقابلة على قناتي عن الطريق الذي دفعني للعمل مع الشباب في ظروف صعبة.']],
+ ['service','https://www.youtube.com/watch?v=kS2CRiqRaXo','/assets/personal-moments-20261204/kS2CRiqRaXo.webp',480,360,'YouTube','',0,
+  ['למה עזבתי את המשטרה','Why I left the police','Почему я ушёл из полиции','لماذا غادرت الشرطة'],
+  ['אני מספר על ההחלטה במילים שלי.','I explain the decision in my own words.','Рассказываю об этом решении своими словами.','أروي أسباب قراري بكلماتي.']],
+ ['life','https://www.youtube.com/watch?v=fxFAUrb1h0M','/assets/recordings/fxFAUrb1h0M.webp',480,360,'YouTube','',0,
+  ['הדרך בקול שלי','My journey in my own voice','Мой путь: личный рассказ','رحلتي بصوتي'],
+  ['עדות אישית בווידאו.','A personal account on video.','Личный рассказ на видео.','شهادة شخصية مصوّرة.']],
+ ['press','https://holon.mynet.co.il/local_news/article/hjxqegkiq',null,0,0,'mynet','',1,
+  ['חזרה לשכונה עם כלים אחרים','Back to the neighborhood with new tools','Возвращение в район с новыми возможностями','العودة إلى الحي بأدوات جديدة'],
+  ['סיקור חיצוני על החזרה לג׳סי כהן והרעיון שמאחורי StartOn.','Independent coverage of the return to Jesse Cohen and the idea behind StartOn.','Независимый материал о возвращении в Джесси Коэн и идее StartOn.','تغطية مستقلة عن العودة إلى جيسي كوهين وفكرة StartOn.']],
+ ['identity','https://www.instagram.com/p/CsnfS5WoSw8/',null,0,0,'Instagram','',2,
+  ['זהות ושייכות','Identity and belonging','Идентичность и принадлежность','الهوية والانتماء'],
+  ['פוסט אישי על מה קורה כשמוצא הופך לתווית.','A personal post on what happens when your origins become a label.','Личная публикация о том, что происходит, когда происхождение превращают в ярлык.','منشور شخصي عمّا يحدث حين يتحوّل الأصل إلى وصمة.']],
+ ['fraud','https://www.instagram.com/p/CoXykBwq3Zr/',null,0,0,'Instagram','',2,
+  ['ההונאה שסבתא שלי נתקלה בה','The scam that targeted my grandmother','Как моя бабушка столкнулась с мошенничеством','الاحتيال الذي استهدف جدّتي'],
+  ['פוסט על מקרה משפחתי ועל הגנה על קשישים.','A post about what happened to my family and protecting older people.','Публикация о случае в моей семье и защите пожилых людей.','منشور عن تجربة عائلية وحماية كبار السن.']],
+ ['fatherhood','https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0icaS4EV3EFHPbtTaexx3X4Lo9UGQD22Nvm8xzkpJRqiJSLro9D3zNp1PX6SJ26iPl',null,0,0,'Facebook','',2,
+  ['אבהות היא להיות שם','Fatherhood means showing up','Быть отцом — значит быть рядом','الأبوّة تعني أن تكون حاضرًا'],
+  ['הפרסום החיצוני שבו הסיפור על אבהות פגש קהל חדש.','The external post that brought the fatherhood story to a new audience.','Внешняя публикация, благодаря которой история об отцовстве нашла новую аудиторию.','المنشور الخارجي الذي نقل قصة الأبوّة إلى جمهور جديد.']]
+];
+const css=`
+.journey-sources{margin:1rem auto;padding:1rem clamp(1rem,4vw,2rem);max-width:72rem;color:#f5edde;background:#181b17;border:1px solid #666455;border-radius:1rem}
+.journey-sources h2,.journey-sources h3{color:#f5edde;line-height:1.22;margin:.3rem 0;overflow-wrap:anywhere}
+.journey-sources p{color:#e3ddcf;margin:.35rem 0;line-height:1.5}.journey-sources small{color:#ffdb9b}
+.journey-sources-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.journey-sources article{min-inline-size:0;display:flex;flex-direction:column;padding:.75rem;border:1px solid #57594d;border-radius:.6rem;background:#222620;overflow-wrap:anywhere}
+.journey-sources img{display:block;width:100%;height:auto;max-height:16rem;object-fit:contain;background:#111310;border-radius:.35rem;margin-bottom:.5rem}
+.journey-sources a,.journey-sources-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;max-width:100%;overflow-wrap:anywhere}
+.journey-sources a{margin-top:auto;color:#ffdb9b}.journey-sources a:focus-visible,.journey-sources-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#journey-public-echo{scroll-margin-block-start:4rem}
+@media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}}
+`;
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+
+export async function installJourneyPublicStories(output){
+ for(const row of stories)if(row[2])await fs.access(path.join(output,row[2].slice(1)));
+ for(const [i,lang] of langs.entries()){
+  const [title,desc,jump,...actions]=intro[i];
+  const cards=stories.map(([id,url,img,w,h,source,date,action,t,d])=>`<article data-journey-story="${id}">${img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:''}<small><bdi dir="ltr">${source}</bdi>${date?` · <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${esc(t[i])}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`).join('');
+  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><div class="journey-sources-grid">${cards}</div></section>`;
+  const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
+  const s=await fs.readFile(file,'utf8');
+  const old=/<section\b[^>]+id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/i;
+  const hero=/<section\b[^>]+aria-labelledby="hero-title"[^>]*>[\s\S]*?<\/section>/i;
+  if(!old.test(s)||!hero.test(s))throw Error('Missing journey placement: '+lang);
+  const actionGroup=/<div class="actions">[\s\S]*?<\/div>/i;
+  if(!actionGroup.test(s.match(hero)[0]))throw Error('Missing journey navigation: '+lang);
+  const words=journeyTranslations[lang];
+  const translate=fragment=>fragment.replace(/>([^<]+)</g,(whole,value)=>words.has(value.trim())?'> '+esc(words.get(value.trim()))+' <':whole)
+     .replace(/aria-label="שבעת פרקי המסע"/g,()=>`aria-label="${esc(words.get('שבעת פרקי המסע'))}"`);
+  const local=words?s.replace(/<section\b[^>]*id="(?:seven|work)"[^>]*>[\s\S]*?<\/section>/gi,translate):s;
+  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<style data-journey-public-stories>${css}</style></head>`);
+  await fs.writeFile(file,next);
+ }
+}
