@@ -168,6 +168,13 @@ for (const locale of ['he', ...locales]) {
   }
   const actions = (hero.match(/<div class="actions"[\s\S]*?<\/div>/i) || [''])[0];
   if (!actions) failures.push(locale + ': homepage primary action group missing');
+  if (!html.includes('class="mobile-site-nav"') || !html.includes('class="mobile-home-intro"')) failures.push(locale + ': compact mobile home is missing');
+  const languageMenu = (html.match(/class="mobile-nav-languages">([\s\S]*?)<\/div>/) || [])[1] || '';
+  for (const code of ['he','en','ru','ar']) {
+    const href = code === 'he' ? '/' : '/' + code + '/';
+    if (!languageMenu.includes(`hreflang="${code}" href="${href}"`)) failures.push(locale + ': missing mobile language: ' + code);
+  }
+
   if ((actions.match(/<a\b/gi) || []).length !== 2) failures.push(locale + ': homepage hero must have exactly two primary actions');
   if (!actions.includes('data-home-story href="https://www.youtube.com/watch?v=fxFAUrb1h0M"')) failures.push(locale + ': direct story link missing');
   if (!actions.includes('href="#recordings"') || (html.match(/\bid="recordings"/g) || []).length !== 1) failures.push(locale + ': recordings link target missing or duplicated');

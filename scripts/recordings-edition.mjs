@@ -28,6 +28,24 @@ const homeActions = {
   ru: ['Моя история на видео', 'Интервью и публикации'],
   ar: ['شاهدوا قصتي', 'مقابلات ومنشورات']
 };
+const mobileHome = {
+  he:['תפריט','ניווט ראשי','שפת האתר','הסיפור שלי','מדיה ומוזיקה','StartOn','מחקר','מקורות','דברו איתי','גדלתי בג׳סי כהן. היום אני בונה עם StartOn מקום לצעירים, ויוצר מוזיקה ומתעד את הדרך.'],
+  en:['Menu','Primary navigation','Site language','My story','Media & music','StartOn','Research','Sources','Contact','I grew up in Jesse Cohen. Today I’m building a place for young people with StartOn, making music, and documenting the journey.'],
+  ru:['Меню','Основная навигация','Язык сайта','Моя история','Медиа и музыка','StartOn','Исследования','Источники','Связаться','Я вырос в Джесси Коэн. Сегодня вместе со StartOn я создаю пространство для молодёжи, пишу музыку и рассказываю о своём пути.'],
+  ar:['القائمة','التنقل الرئيسي','لغة الموقع','قصتي','الميديا والموسيقى','StartOn','الأبحاث','المصادر','تواصل معي','نشأتُ في جيسي كوهين. واليوم أعمل مع StartOn على بناء مساحة للشباب، وأصنع الموسيقى وأوثّق رحلتي.']
+};
+const localRoot = locale => locale === 'he' ? '/' : '/' + locale + '/';
+function mobileNavigation(locale) {
+  const [menu, nav, language, ...labels] = mobileHome[locale];
+  const root = localRoot(locale);
+  const routes = ['igor-vepretski/', 'media/', 'starton/', 'research/', 'evidence/', 'contact/'];
+  const links = routes.map((route, i) => `<a href="${root}${route}">${escape(labels[i])}</a>`).join('');
+  const languageNames = {he:'עברית',en:'English',ru:'Русский',ar:'العربية'};
+  const languagesMarkup = languages.map(l =>
+    `<a lang="${l}" hreflang="${l}" href="${localRoot(l)}" aria-label="${languageNames[l]}"${l === locale ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`
+  ).join('');
+  return `<nav class="mobile-site-nav" aria-label="${escape(nav)}"><a class="mobile-site-brand" href="${root}">IGOR VEPRETSKI <b>7YA</b></a><details><summary>${escape(menu)}</summary><div class="mobile-site-links">${links}<div role="group" aria-label="${escape(language)}" class="mobile-nav-languages">${languagesMarkup}</div></div></details></nav>`;
+}
 const storySource = 'https://www.youtube.com/watch?v=fxFAUrb1h0M';
 
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -48,9 +66,11 @@ export function addRecordingsEdition(html, locale, route) {
   const section = `<section class="recording-edition${route === '' ? ' recording-edition--home' : ''}" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
   if (route === '') {
     const [story, archive] = homeActions[locale];
+    html = html.replace(/(<nav class="launch-nav"[^>]*>[\s\S]*?<\/nav>)/i, nav => nav + mobileNavigation(locale));
+    if (!html.includes('class="mobile-site-nav"')) throw new Error(`Missing homepage navigation: ${locale}`);
     let updated = false;
     html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero =>
-      hero.replace(/(<div class="actions"[^>]*>)[\s\S]*?(<\/div>)/i, (_, open, close) => {
+      hero.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/i, '$1<p class="mobile-home-intro">'+escape(mobileHome[locale][9])+'</p>').replace(/(<div class="actions"[^>]*>)[\s\S]*?(<\/div>)/i, (_, open, close) => {
         updated = true;
         return open + `<a class="btn primary" data-home-story href="${storySource}">${escape(story)} <span aria-hidden="true">↗</span></a><a class="btn" href="#recordings">${escape(archive)} <span aria-hidden="true">↓</span></a>` + close;
       }));
@@ -61,6 +81,6 @@ export function addRecordingsEdition(html, locale, route) {
   if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
   const pos = route === '' ? start : start + anchor.length;
   return (html.slice(0,pos) + section + html.slice(pos))
-    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css"></head>')
+    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=mobile-1"></head>')
     .replace('</body>',route === 'articles' ? '</body>' : '<script defer src="/scripts/recording-player.js"></script></body>');
 }
