@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
@@ -274,6 +275,7 @@ for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
 await enhancePublicHtml();
 await localizeStaticSite(output);
 await installPublicationAtlas(output);
+await addSocialPostsEdition(output);
 
 const deploymentMeta = {
   schema_version: 1,

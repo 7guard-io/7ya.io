@@ -384,3 +384,17 @@
 /* Film card is intentionally text-only until a locally verified frame is available. */
 .public-voices-panel>a.public-voices-film{grid-template-columns:1fr}
 .public-voices-film-copy{grid-column:1/-1}
+
+/* Source-linked posts in the existing editorial spread, not a second feed widget. */
+.social-post-edition{margin-block-start:clamp(24px,4vw,52px);color:inherit}
+.social-post-edition>p{margin-block:-.3em 14px;max-width:64ch}
+.social-post-edition ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0;padding:0;list-style:none}
+.social-post-edition li{min-width:0;padding-block:12px;border-block-start:1px solid #a99a87}
+.social-post-edition li>a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding-inline-end:28px;text-decoration:none}
+.social-post-edition li>a small{margin:0}
+.social-post-edition li>a strong{font-weight:660;line-height:1.35;overflow-wrap:anywhere}
+.social-post-edition li>a:where(:hover,:focus-visible) strong,.social-post-more{text-decoration:underline;text-underline-offset:.2em}
+.social-post-arrow{position:absolute;inset-inline-end:0;inset-block-start:.3em;color:var(--edition-rust,#813a26)}
+.social-post-edition blockquote{margin:7px 0 0;padding-inline-start:8px;border-inline-start:2px solid #a99a87;color:#52493e;font-size:.88rem;line-height:1.4}
+.social-post-more{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:620px){.social-post-edition ul{grid-template-columns:minmax(0,1fr)}}
