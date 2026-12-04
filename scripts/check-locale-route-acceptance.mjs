@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { canonicalRoutes } from './site-contract.mjs';
+import { withoutAtlasOriginals } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -9,7 +10,7 @@ const routes = ['contact','influence','talk','chat'];
 const allowedHebrew = new Set(['איגור ופרצקי','עברית']);
 
 const strip = html => {
-  const body = (html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i) || [,''])[1];
+  const body = (withoutAtlasOriginals(html).match(/<body\b[^>]*>([\s\S]*?)<\/body>/i) || [,''])[1];
   return body
     .replace(/<(script|style|template|svg)\b[\s\S]*?<\/\1>/gi,'')
     .replace(/<[^>]+>/g,'\n')

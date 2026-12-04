@@ -9,6 +9,9 @@ ru:{title:'Все публикации. Одна жизнь.',intro:'Ориги�
 ar:{title:'كل المنشورات. حياة واحدة.',intro:'المواد الأصلية والتغطية الإعلامية وإعادة النشر — استكشف القصة من مصادرها.',feature:'لحظات مصورة',social:'الأرشيف الاجتماعي',ledger:'السجل العام',links:'سجلات بروابط عامة',indexed:'سجلات الأرشيف',curated:'لحظات مختارة',note:'قد تتداخل المجموعات. هذه سجلات وليست أشخاصاً فريدين. لا تعرض المقاييس دون تاريخ توثيقها.',play:'شاهد هنا',source:'المصدر الأصلي ↗',search:'ابحث بالعنوان أو الموضوع أو المنصة أو الناشر',all:'كل المنصات',result:'سجلات مطابقة',more:'عرض المزيد',map:'خريطة المصادر حسب المنصة',fallback:'المصادر الكاملة متاحة في ملفات الأرشيف.',owned:'محتوى أصلي',external:'نشر خارجي',unknown:'علاقة المصدر',undated:'تاريخ غير معروف',life:'ألبوم الحياة',research:'الأبحاث',music:'الموسيقى والإعلام',mission:'StartOn',library:'مكتبة المصادر'}
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+// Published source titles are original evidence, not translated interface copy.
+const sourceText=(value)=>{const text=String(value??'');const lang=/[\u0590-\u05ff]/u.test(text)?'he':/[\u0400-\u04ff]/u.test(text)?'ru':/[\u0600-\u06ff]/u.test(text)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+esc(text)+'</span>';};
+export function withoutAtlasOriginals(html){return html.replace(/<span data-ya-original lang="(?:he|en|ru|ar)" dir="auto">[^<]*<\/span>/g,'');}
 const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
 export function publicUrl(value){
   try {const u=new URL(value); if(u.protocol!=='https:'||u.username||u.password||u.port||/^(drive|docs)\.google\.com$/i.test(u.hostname)||/(^|\.)(dropbox\.com|fbcdn\.net|licdn\.com|cdninstagram\.com)$/i.test(u.hostname))return '';return u.href;} catch{return '';}
@@ -32,9 +35,9 @@ const number=(v,l)=>new Intl.NumberFormat(l).format(v);
 function card(row,l,c,visual=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.external?c.external:c.unknown;
-  const media=player?'<div class="ya-media'+(player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(row.title)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-title="'+esc(row.title)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
+  const media=player?'<div class="ya-media'+(player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(c.play)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
   const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
-  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+esc([row.platform, row.date||row.sourceDate||c.undated,relation,row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+esc(row.title||row.id)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+esc(row.metricSource+' · '+row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(c.source)+'</a></div></article>';
+  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+esc([row.platform,row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(row.title||row.id)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(c.source)+'</a></div></article>';
 }
 export function buildAtlas(social,master,l='he',snapshots=[]){
   const c={...copy[l],...labels[l]}, prefix=l==='he'?'/':'/'+l+'/';

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildAtlas,publicUrl,playerFor} from './publication-atlas-build.mjs';
+import {buildAtlas,publicUrl,playerFor,withoutAtlasOriginals} from './publication-atlas-build.mjs';
 const social=JSON.parse(fs.readFileSync('knowledge/social-corpus-20260918.json','utf8'));
 const master=JSON.parse(fs.readFileSync('knowledge/master-public-record-20260918.json','utf8'));
 test('source URLs and player endpoints are constrained',()=>{
@@ -28,3 +28,5 @@ test('localized atlas contains source-backed media and separated collections',()
 
 test('media collection includes ledger videos and Spotify embeds without merging duplicate players',()=>{const html=buildAtlas(social,master,'en');assert.match(html,/data-ya-collection="media"/);assert.match(html,/youtube-nocookie\.com\/embed\/hDcKJ46PBJ4/);assert.equal(playerFor('https://open.spotify.com/episode/7pp988VKcWZDrpACnGxC4U').url,'https://open.spotify.com/embed/episode/7pp988VKcWZDrpACnGxC4U');const section=html.match(/<template data-ya-collection="media">([\s\S]*?)<\/template>/)[1];const urls=[...section.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);assert.ok(urls.length>40);});
 test('new snapshot preserves historical source and only overlays explicit fields',()=>{const data=JSON.parse(fs.readFileSync('knowledge/metricool-public-tiktok-snapshot-20261204.json','utf8'));assert.equal(data.records.length,4);const html=buildAtlas(social,master,'en',data.records);assert.match(html,/782 views/);assert.match(html,/Metricool · TikTok video analytics/);assert.match(html,/2026-12-04/);});
+
+test('original source titles remain visible and explicitly tagged, while UI remains localizable',()=>{const html=buildAtlas(social,master,'en');assert.match(html,/<span data-ya-original lang="he" dir="auto">/);assert.match(html,/alt="Play here"/);assert.doesNotMatch(withoutAtlasOriginals(html),/<span data-ya-original/);assert.match(withoutAtlasOriginals(html),/Every publication\. One life\./);});

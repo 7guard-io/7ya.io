@@ -1,3 +1,4 @@
+import { withoutAtlasOriginals } from './publication-atlas-build.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -247,7 +248,7 @@ for (const locale of generatedLocaleRoots) {
     if (!manifest.files?.[relative]) continue;
     const html = await fs.readFile(path.join(output, relative), 'utf8');
     for (const phrase of phrases) {
-      if (html.includes(phrase)) fail(`${relative} leaked untranslated 7YA editorial copy: ${phrase}`);
+      if (withoutAtlasOriginals(html).includes(phrase)) fail(`${relative} leaked untranslated 7YA editorial copy: ${phrase}`);
     }
   }
 }
@@ -262,7 +263,7 @@ const visitorFacingForbiddenLabels = [
 const visibleTextOf = html => html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 for (const relative of artifactFiles.filter(file => file.endsWith('.html') && !file.startsWith('api/'))) {
   const html = await fs.readFile(path.join(output, relative), 'utf8');
-  const visible = visibleTextOf(html);
+  const visible = visibleTextOf(withoutAtlasOriginals(html));
   for (const label of visitorFacingForbiddenLabels) if (visible.includes(label)) fail(`${relative} still exposes technical visitor label ${label}`);
   if (/dir=["']ltr["'][^>]*>[^<]*[\u0590-\u05ff]/iu.test(html)) fail(`${relative} keeps dir=ltr on Hebrew visitor text`);
 }

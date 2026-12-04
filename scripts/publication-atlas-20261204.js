@@ -32,7 +32,7 @@
       const u = new URL(button.dataset.yaPlay);
       if (!['www.youtube-nocookie.com','www.tiktok.com','open.spotify.com'].includes(u.hostname) || u.protocol !== 'https:') return;
       const media=button.closest('.ya-media');
-      const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.title || button.textContent;
+      const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.yaLabel || button.textContent;
       iframe.allow='encrypted-media; picture-in-picture; fullscreen'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
       if (u.hostname==='www.tiktok.com') media.classList.add('ya-vertical');
       media.replaceChildren(iframe); iframe.focus(); return;
