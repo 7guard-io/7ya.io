@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { canonicalRoutes } from './site-contract.mjs';
+import { aliasRoutes, canonicalRoutes } from './site-contract.mjs';
 import { withoutAtlasOriginals } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
@@ -345,6 +345,23 @@ for (const route of canonicalRoutes) {
     for (let index = 0; index < jsonLdScripts.length; index++) {
       try { JSON.parse(jsonLdScripts[index][1]); }
       catch { failures.push(location + ': JSON-LD block ' + (index + 1) + ' is invalid JSON'); }
+    }
+  }
+}
+
+// Every old URL keeps a readable fallback in its own language and the same canonical destination.
+for (const locale of ['he',...locales]) {
+  for (const [alias,target] of aliasRoutes) {
+    const file=path.join(dist,...(locale==='he'?[]:[locale]),alias,'index.html');
+    const html=await fs.readFile(file,'utf8');
+    const href=(locale==='he'?'':'/'+locale)+target;
+    const fallback=html.match(/<main data-alias-fallback>([\s\S]*?)<\/main>/)?.[1]||'';
+    const title={he:'העמוד עבר',en:'This page has moved',ru:'Страница перемещена',ar:'انتقلت هذه الصفحة'}[locale];
+    if(!fallback.includes('<h1>'+title+'</h1>')||!fallback.includes('href="'+href+'"')||!html.includes('content="0;url='+href+'"')) {
+      failures.push(locale+'/'+alias+': missing localized alias fallback for '+href);
+    }
+    if(!html.includes('redirect.search=location.search;if(location.hash)redirect.hash=location.hash;')) {
+      failures.push(locale+'/'+alias+': alias does not preserve query and explicit anchor');
     }
   }
 }
