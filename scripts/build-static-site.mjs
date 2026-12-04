@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { installStaticMediaFacades } from './static-media-facades.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
@@ -276,6 +277,7 @@ await enhancePublicHtml();
 await localizeStaticSite(output);
 await installPublicationAtlas(output);
 await addSocialPostsEdition(output);
+await installStaticMediaFacades(output);
 
 const deploymentMeta = {
   schema_version: 1,
