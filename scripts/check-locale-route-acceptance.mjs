@@ -93,15 +93,15 @@ for (const locale of ['he',...locales]) {
 
 const humanFirstHomepageContract={
   en:{
-    required:['LIVING ARCHIVE · VERIFIED SOURCES ONLY · ZERO STOCK PHOTOS','Igor Vepretski','You Left a Comment. Now Step In.'],
+    required:['LIVING ARCHIVE · VERIFIED SOURCES ONLY · ZERO STOCK PHOTOS','Igor Vepretski','Watch my story'],
     forbidden:['האתר האישי שלי · חי ומתעדכן','START HERE · בלי לנחש מה לחפש','מדד הוא לא תוצאה.']
   },
   ru:{
-    required:['ЖИВОЙ АРХИВ · ТОЛЬКО ПРОВЕРЕННЫЕ ИСТОЧНИКИ · БЕЗ СТОКОВЫХ ФОТО','Игорь Вепрецкий','Вы когда-то оставили комментарий. Теперь присоединяйтесь.'],
+    required:['ЖИВОЙ АРХИВ · ТОЛЬКО ПРОВЕРЕННЫЕ ИСТОЧНИКИ · БЕЗ СТОКОВЫХ ФОТО','Игорь Вепрецкий','Моя история на видео'],
     forbidden:['האתר האישי שלי · חי ומתעדכן','START HERE · בלי לנחש מה לחפש','מדד הוא לא תוצאה.']
   },
   ar:{
-    required:['أرشيف حي · مصادر موثقة فقط · بلا صور مخزنة','إيغور فيبريتسكي','هل سبق أن تركتم تعليقاً؟ حان وقت المشاركة.'],
+    required:['أرشيف حي · مصادر موثقة فقط · بلا صور مخزنة','إيغور فيبريتسكي','شاهدوا قصتي'],
     forbidden:['האתר האישי שלי · חי ומתעדכן','START HERE · בלי לנחש מה לחפש','מדד הוא לא תוצאה.']
   }
 };
@@ -154,12 +154,13 @@ const personalPageLocaleContract = {
   }
 };
 const revisedHeroActions = {
-  en: ['You Left a Comment. Now Step In.', 'Inspect the Proof-of-Work Ledger', 'Raised in Jessy Cohen, Holon.'],
-  ru: ['Вы когда-то оставили комментарий. Теперь присоединяйтесь.', 'Откройте журнал подтверждённой работы (Proof of Work)', 'Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401)' ],
-  ar: ['هل سبق أن تركتم تعليقاً؟ حان وقت المشاركة.', 'افتحوا سجل العمل المثبت (Proof of Work)', 'نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)' ]
+  he: ['לסרטון: הסיפור שלי', 'ראיונות ופרסומים'],
+  en: ['Watch my story', 'Interviews &amp; posts', 'Raised in Jessy Cohen, Holon.'],
+  ru: ['Моя история на видео', 'Интервью и публикации', 'Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401)' ],
+  ar: ['شاهدوا قصتي', 'مقابلات ومنشورات', 'نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)' ]
 };
-for (const locale of locales) {
-  const html = await fs.readFile(path.join(dist, locale, 'index.html'), 'utf8');
+for (const locale of ['he', ...locales]) {
+  const html = await fs.readFile(path.join(dist, locale === 'he' ? 'index.html' : locale + '/index.html'), 'utf8');
   const hero = (html.match(/<section class="hero[^>]*id="home"[\s\S]*?<\/section>/i) || [''])[0];
   if (!hero) failures.push(locale + ': homepage hero section missing');
   for (const marker of revisedHeroActions[locale]) {
@@ -167,8 +168,17 @@ for (const locale of locales) {
   }
   const actions = (hero.match(/<div class="actions"[\s\S]*?<\/div>/i) || [''])[0];
   if (!actions) failures.push(locale + ': homepage primary action group missing');
+  if (!html.includes('class="mobile-site-nav"') || !html.includes('class="mobile-home-intro"')) failures.push(locale + ': compact mobile home is missing');
+  const languageMenu = (html.match(/class="mobile-nav-languages">([\s\S]*?)<\/div>/) || [])[1] || '';
+  for (const code of ['he','en','ru','ar']) {
+    const href = code === 'he' ? '/' : '/' + code + '/';
+    if (!languageMenu.includes(`hreflang="${code}" href="${href}"`)) failures.push(locale + ': missing mobile language: ' + code);
+  }
+
   if ((actions.match(/<a\b/gi) || []).length !== 2) failures.push(locale + ': homepage hero must have exactly two primary actions');
-  if (actions.includes('הסיפור שלי') || actions.includes('העשייה שלי') || actions.includes('דברו איתי')) {
+  if (!actions.includes('data-home-story href="https://www.youtube.com/watch?v=fxFAUrb1h0M"')) failures.push(locale + ': direct story link missing');
+  if (!actions.includes('href="#recordings"') || (html.match(/\bid="recordings"/g) || []).length !== 1) failures.push(locale + ': recordings link target missing or duplicated');
+  if (locale !== 'he' && (actions.includes('הסיפור שלי') || actions.includes('העשייה שלי') || actions.includes('דברו איתי'))) {
     failures.push(locale + ': Hebrew primary CTA text leaked into localized hero');
   }
 }
