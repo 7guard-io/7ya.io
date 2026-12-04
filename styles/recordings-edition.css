@@ -102,3 +102,6 @@
 
 /* Keep deep-linked story destinations below the fixed mobile header. */
 #watch-my-story, #life-chapters { scroll-margin-block-start: 5rem; }
+
+.recording-close{justify-self:start;min-height:44px;padding:.4rem .7rem;border:1px solid currentColor;border-radius:.35rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+body.home-page #recordings .recording-close{grid-column:1/-1}
