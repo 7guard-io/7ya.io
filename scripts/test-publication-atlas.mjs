@@ -49,3 +49,12 @@ test('top three dated verified owned TikTok publications are visible before expl
     assert.match(featured,/2026-12-04/);
   }
 });
+
+test('the three leading original films have locally served source-matched posters',()=>{
+  for(const id of ['fxFAUrb1h0M','SOx8DUXFIEw','jRjZjpqAgEw']){
+    const player=playerFor('https://www.youtube.com/watch?v='+id);
+    assert.equal(player.image,'/assets/recordings/'+id+'.webp');
+    assert.ok(fs.statSync(player.image.slice(1)).size>0);
+    assert.equal(player.url,'https://www.youtube-nocookie.com/embed/'+id);
+  }
+});

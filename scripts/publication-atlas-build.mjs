@@ -16,11 +16,13 @@ const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
 export function publicUrl(value){
   try {const u=new URL(value); if(u.protocol!=='https:'||u.username||u.password||u.port||/^(drive|docs)\.google\.com$/i.test(u.hostname)||/(^|\.)(dropbox\.com|fbcdn\.net|licdn\.com|cdninstagram\.com)$/i.test(u.hostname))return '';return u.href;} catch{return '';}
 }
+// Official poster derivatives for the three films featured at the top of the homepage.
+const localFilmPosters=new Set(['fxFAUrb1h0M','SOx8DUXFIEw','jRjZjpqAgEw']);
 export function playerFor(value){
   try{const u=new URL(value);let id='';
     if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){
       id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([^/]+)$/)?.[1]||'';
-      if(/^[\w-]{11}$/.test(id))return {url:'https://www.youtube-nocookie.com/embed/'+id,image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+      if(/^[\w-]{11}$/.test(id))return {url:'https://www.youtube-nocookie.com/embed/'+id,image:localFilmPosters.has(id)?'/assets/recordings/'+id+'.webp':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
     }
     if(u.hostname==='open.spotify.com'){const item=u.pathname.match(/^\/(episode|track|show|album)\/([A-Za-z0-9]+)\/?$/);if(item)return {url:'https://open.spotify.com/embed/'+item[1]+'/'+item[2],audio:true};}
     if(['www.tiktok.com','tiktok.com'].includes(u.hostname)){id=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];if(id)return {url:'https://www.tiktok.com/player/v1/'+id};}
