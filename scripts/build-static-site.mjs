@@ -14,6 +14,7 @@ import { installStaticMediaFacades } from './static-media-facades.mjs';
 import { installResearchLibrary } from './research-library.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
+import { installMusicArchive } from './music-archive.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
@@ -287,6 +288,7 @@ await addSocialPostsEdition(output);
 await installStaticMediaFacades(output);
 await installResearchLibrary(output);
 await installPublicProfileDirectory(output);
+await installMusicArchive(output);
 
 // The mobile paint repair must not be paired with a cached visibility script.
 for (const locale of ['', 'en', 'ru', 'ar']) {
