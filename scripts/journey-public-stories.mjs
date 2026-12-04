@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { journeyTranslations } from './journey-translations.mjs';
 
 const langs=['he','en','ru','ar'];
 const intro=[
@@ -59,7 +60,11 @@ export async function installJourneyPublicStories(output){
   if(!old.test(s)||!hero.test(s))throw Error('Missing journey placement: '+lang);
   const actionGroup=/<div class="actions">[\s\S]*?<\/div>/i;
   if(!actionGroup.test(s.match(hero)[0]))throw Error('Missing journey navigation: '+lang);
-  const next=s.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<style data-journey-public-stories>${css}</style></head>`);
+  const words=journeyTranslations[lang];
+  const translate=fragment=>fragment.replace(/>([^<]+)</g,(whole,value)=>words.has(value.trim())?'> '+esc(words.get(value.trim()))+' <':whole)
+     .replace(/aria-label="שבעת פרקי המסע"/g,()=>`aria-label="${esc(words.get('שבעת פרקי המסע'))}"`);
+  const local=words?s.replace(/<section\b[^>]*id="(?:seven|work)"[^>]*>[\s\S]*?<\/section>/gi,translate):s;
+  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<style data-journey-public-stories>${css}</style></head>`);
   await fs.writeFile(file,next);
  }
 }
