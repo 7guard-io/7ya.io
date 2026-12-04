@@ -57,7 +57,7 @@ test('original Meta posts and historical public metrics share the first editoria
   assert.equal(playerFor('https://www.instagram.com.evil.test/reel/DQMkhhJjA_f/'),null);
   assert.equal(playerFor('https://www.instagram.com/reel/DQMkhhJjA_f/').url,'https://www.instagram.com/reel/DQMkhhJjA_f/embed/');
   assert.equal(playerFor('https://www.facebook.com/vepretski7'),null);
-  assert.equal(new URL(playerFor('https://www.facebook.com/vepretski7/videos/715032976227492/').url).pathname,'/plugins/video.php');
+  assert.equal(new URL(playerFor('https://www.facebook.com/example/videos/123456789/').url).pathname,'/plugins/video.php');
   for(const l of ['he','en','ru','ar']){
     const html=buildAtlas(social,master,l);
     const gallery=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
@@ -79,4 +79,33 @@ test('social embed accessibility titles use localized UI rather than original po
     assert.ok(titles.length>0);
     assert.ok(titles.every(title=>!/[\u0590-\u05ff]/u.test(title)),locale+' iframe title leaks Hebrew');
   }
+});
+
+test('known unavailable Facebook videos remain visible as original-source links, not broken players',()=>{
+  for(const url of [
+    'https://www.facebook.com/vepretski7/videos/715032976227492/',
+    'https://www.facebook.com/reel/715032976227492/',
+    'https://www.facebook.com/hazinor/videos/legacy-show/10153274636619662/',
+  ]) assert.equal(playerFor(url),null);
+  assert.ok(playerFor('https://www.facebook.com/example/videos/123456789/'));
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const gallery=html.split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+    for(const id of ['715032976227492','10153274636619662']){
+      const card=gallery.split('</article>').find(item=>item.includes(id));
+      assert.ok(card,locale+' lost original reference '+id);
+      assert.match(card,/ya-source-only/);
+      assert.match(card,/<a href="https:\/\/www\.facebook\.com\//);
+      assert.doesNotMatch(card,/<iframe|data-ya-play/);
+    }
+  }
+});
+
+
+test('a family post keeps a public source without amplifying a child name or embedding its media',()=>{
+  const gallery=buildAtlas(social,master,'he').split('<div class="ya-feature">')[1].split('<div data-ya-controls')[0];
+  const card=gallery.split('</article>').find(item=>item.includes('894091596665017'));
+  assert.ok(card);
+  assert.match(card,/תחילת השבוע הגננת מתקשרת/);
+  assert.doesNotMatch(card,/מיאל|<iframe|data-ya-play/);
 });

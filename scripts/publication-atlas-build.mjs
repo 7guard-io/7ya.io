@@ -16,12 +16,17 @@ const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
 export function publicUrl(value){
   try {const u=new URL(value); if(u.protocol!=='https:'||u.username||u.password||u.port||/^(drive|docs)\.google\.com$/i.test(u.hostname)||/(^|\.)(dropbox\.com|fbcdn\.net|licdn\.com|cdninstagram\.com)$/i.test(u.hostname))return '';return u.href;} catch{return '';}
 }
+// These public videos returned a provider playback error in the preview. Keep
+// their original permalinks without presenting an unusable embedded player.
+const sourceOnlyFacebookVideos=new Set(['715032976227492','10153274636619662']);
+const familyPostPhoto=/^\/Hohavim\/photos\/894091596665017\/?$/i;
 export function playerFor(value){
   try{const u=new URL(value);let id='';
     if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
     if(['www.instagram.com','instagram.com'].includes(u.hostname)){const item=u.pathname.match(/^\/(p|reel|tv)\/([A-Za-z0-9_-]+)\/?$/);if(item)return {url:'https://www.instagram.com/'+item[1]+'/'+item[2]+'/embed/',social:true};}
     if(['www.facebook.com','facebook.com','m.facebook.com'].includes(u.hostname)){
       const video=u.pathname.match(/^\/(?:reel\/|[\w.-]+\/videos\/(?:[^/]+\/)?)(\d+)\/?$/);
+      if((video&&sourceOnlyFacebookVideos.has(video[1]))||familyPostPhoto.test(u.pathname))return null;
       const post=u.pathname.match(/^\/[\w.-]+\/(?:posts|photos)\/(?:[^/]+\/)?(?:\d+|pfbid[A-Za-z0-9]+)\/?$/);
       if(video||post){const source='https://www.facebook.com'+u.pathname;return {url:'https://www.facebook.com/plugins/'+(video?'video':'post')+'.php?'+new URLSearchParams({href:source,width:'500',show_text:'true'}).toString(),social:true};}
     }
@@ -42,9 +47,11 @@ const number=(v,l)=>new Intl.NumberFormat(l).format(v);
 function card(row,l,c,visual=false,inline=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.external?c.external:c.unknown;
+  const sourceLabel=!player&&row.platform==='Facebook'?({he:'פתיחה בפייסבוק ↗',en:'Open on Facebook ↗',ru:'Открыть в Facebook ↗',ar:'افتح على فيسبوك ↗'})[l]:c.source;
+  const title=row.id==='facebook-mial-hohavim'?'תחילת השבוע הגננת מתקשרת':(row.title||row.id);
   const media=player&&player.social&&inline?'<div class="ya-media ya-vertical ya-social-embed"><iframe src="'+esc(player.url)+'" title="'+esc(c.play+' · '+row.platform)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>':player?'<div class="ya-media'+(player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(c.play)+'"><span>▶ '+esc(c.play)+'</span></button></div>':'';
   const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
-  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(row.title||row.id)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(c.source)+'</a></div></article>';
+  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a></div></article>';
 }
 export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const c={...copy[l],...labels[l]}, prefix=l==='he'?'/':'/'+l+'/';
@@ -63,10 +70,10 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   // One editorial sequence: life, public reaction, music and documented publications.
   // Mix original and externally distributed sources without treating platform counters as a ranking.
   const selected=['instagram-pinned-20251024','facebook-fatherhood-statusim','instagram-russian-identity-statusim','facebook-mial-hohavim','instagram-grandmother-scam-statusim','facebook-owned-video-715032976227492','instagram-fatherhood-statusim-20230220','instagram-pinned-20250104','instagram-abba-rusi-20251114','facebook-hazinor-legacy-hit'];
-  const moments=selected.map(id=>s.find(r=>r.id===id)).filter(r=>r&&playerFor(r.url));
+  const moments=selected.map(id=>s.find(r=>r.id===id)).filter(Boolean);
   const candidates=[...feature.slice(0,1),...moments.slice(0,2),...feature.slice(1,2),...moments.slice(2,4),...impact.slice(0,1),...moments.slice(4,6),...feature.slice(2,3),...moments.slice(6),...impact.slice(1),...feature.slice(3)];
   const seen=new Set();
-  const primary=candidates.filter(r=>{const key=playerFor(r.url)?.url;if(!key||seen.has(key))return false;seen.add(key);return true;});
+  const primary=candidates.filter(r=>{const key=playerFor(r.url)?.url||r.url;if(!key||seen.has(key))return false;seen.add(key);return true;});
   if(feature.length<4||!s.length||!m.length)throw new Error('Atlas source coverage unexpectedly low');
   const stats=[[master.records.length,c.indexed],[m.length,c.links],[s.length,c.curated],[media.length,c.newMedia]].map(([n,t])=>'<div class="ya-stat"><strong>'+number(n,l)+'</strong><span>'+esc(t)+'</span></div>').join('');
   const map=counts(m).map(([p,n])=>'<button type="button" data-ya-filter="'+esc(p)+'">'+sourceText(p)+' · '+number(n,l)+'</button>').join('');
