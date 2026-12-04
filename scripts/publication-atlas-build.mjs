@@ -90,8 +90,8 @@ export async function installPublicationAtlas(output){
       let html=await fs.readFile(file,'utf8');
       if(html.includes('data-ya-atlas'))throw new Error('Duplicate publication atlas: '+file);
       const markup=buildAtlas(social,master,locale,snapshot.records,supplemental.records);
-      const anchor=route===''?/<nav\b[^>]*data-life-album-index[^>]*>/i:route==='library'?/<section\b[^>]*class="living-explorer"[^>]*>/i:null;
-      if(anchor&&anchor.test(html))html=html.replace(anchor,m=>markup+'\n'+m);
+      const anchor=route===''?/<section\b[^>]*\bid="personal-moments"[^>]*>[\s\S]*?<\/section>/i:route==='library'?/<section\b[^>]*class="living-explorer"[^>]*>/i:null;
+      if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
       html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js" defer></script>\n</body>');
