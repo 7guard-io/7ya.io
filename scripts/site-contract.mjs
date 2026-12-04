@@ -76,6 +76,7 @@ export const publicRootFiles = [
 export const publicDataDirectories = ['assets', 'knowledge'];
 
 export const publicStyleFiles = [
+  'recordings-edition.css',
   '7ya-control-layer-20260726.css',
   '7ya-control-page-20260726.css',
   '7ya-experience-guide-20260716.css',
@@ -124,6 +125,7 @@ export const publicStyleFiles = [
 ];
 
 export const publicScriptFiles = [
+  'recording-player.js',
   '7ya-control-layer-20260726.js',
   '7ya-control-page-20260726.js',
   '7ya-experience-guide-20260716.js',

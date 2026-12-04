@@ -1,3 +1,4 @@
+import { addRecordingsEdition } from './recordings-edition.mjs';
 import { primaryNavigation } from './primary-navigation.mjs';
 import { readFileSync } from 'node:fs';
 const chatReleaseTranslations = JSON.parse(readFileSync(new URL('./chat-release-locale-copy.json', import.meta.url), 'utf8'));
@@ -3462,7 +3463,7 @@ function applyLocale(html, locale, route) {
   if(skip){next=next.replace(skip[0],'');next=next.replace(nav,skip[0]+'\n'+nav);}
   next=setMetadata(next,locale,route);
   next=addShellAssets(next);
-  return next;
+  return addRecordingsEdition(next, locale, route);
 }
 
 async function exists(file){try{await fs.access(file);return true}catch{return false}}

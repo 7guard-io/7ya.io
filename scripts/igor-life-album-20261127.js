@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  const main=document.querySelector('body.home-page main');
- if(!main)return;
+ if(!main || document.querySelector('[data-life-album-index]'))return;
  const order=['storyflow','story','igor-film','personal-moments','work','originals','media','audience-voices','social-depth','visual-archive','longform','writing','publication-scale','impact-wall','now-pulse','audience-pulse','topics','action-router','contact','commenter-call','launch-proof-strip','start-here','restoration-status'];
  const nodes=new Map([...main.children].filter(n=>n.id).map(n=>[n.id,n]));
  order.forEach(id=>{const node=nodes.get(id);if(node)main.append(node)});
