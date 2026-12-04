@@ -7,11 +7,18 @@ const categories=[
  ['music',['Spotify','Apple Music','SoundCloud','Slaps']],
  ['more',['Linktree','Telegram Bot','about.me','Gravatar']]
 ];
-const photos=[
- ['/assets/igor-home-portrait-20260712.webp',['באולפן','In the studio','В студии','في الاستوديو']],
- ['/assets/personal-hero-20260716/igor-speaker.webp',['על הבמה','On stage','На сцене','على المسرح']],
- ['/assets/personal-hero-20260716/igor-closeup.webp',['דיוקן אישי','Personal portrait','Личный портрет','صورة شخصية']],
- ['/assets/personal-hero-20260716/igor-public-service.webp',['שירות ועשייה','Public service','Общественная работа','الخدمة العامة']]
+const studioOrigin='https://commons.wikimedia.org/w/index.php?title=File:Igor_vepretski-_Israeli_entrepreneur_and_founder_of_Starton_nonprofit_organisation.png&oldid=912124419';
+const shots=[
+ {img:'/assets/igor-home-portrait-20260712.webp',w:1600,h:1600,href:studioOrigin,credit:'Wikimedia Commons · Igorvepretski · CC0',label:['דיוקן באולפן','Studio portrait','Портрет в студии','صورة في الاستوديو']},
+ {img:'/assets/recordings/xyNS6o07uEo.webp',w:480,h:360,video:'xyNS6o07uEo',credit:'NDI podcast · YouTube',label:['שיחה על ילדות והגירה','A conversation about childhood and migration','Разговор о детстве и переезде','حوار عن الطفولة والهجرة']},
+ {img:'/assets/recordings/SOx8DUXFIEw.webp',w:480,h:360,video:'SOx8DUXFIEw',credit:'Igor Vepretski · StartOn · YouTube',label:['StartOn בווידאו','StartOn on video','StartOn на видео','StartOn على الفيديو']},
+ {img:'/assets/recordings/jRjZjpqAgEw.webp',w:480,h:360,video:'jRjZjpqAgEw',credit:'Nawan1 · NAWAN feat. Vepretski · YouTube',label:['הקליפ BIZZI','The BIZZI video','Клип BIZZI','فيديو BIZZI']}
+];
+const galleryCopy=[
+ ['דיוקן ותמונות מתוך וידאו','דיוקן האולפן פותח את המקור עם הקרדיט והרישיון. יתר התמונות הן תצוגות מקדימות של סרטונים, וכל אחת פותחת את הווידאו המקורי.','למקור התמונה','לסרטון המקורי'],
+ ['Portrait and video stills','The studio portrait opens its source, credit and license. The other images are previews, each linking to its original video.','Image source','Original video'],
+ ['Портрет и кадры из видео','Портрет ведёт к источнику с авторством и лицензией. Остальные изображения — миниатюры со ссылками на оригинальные видео.','Источник портрета','Оригинальное видео'],
+ ['صورة شخصية ولقطات من الفيديو','تقود صورة الاستوديو إلى المصدر مع اسم المؤلف والترخيص. الصور الأخرى معاينات، وكل واحدة ترتبط بالفيديو الأصلي.','مصدر الصورة','الفيديو الأصلي']
 ];
 const copy={
  he:['הפרופילים הציבוריים שלי','רשתות חברתיות','אקדמיה, כתיבה וקוד','מוזיקה','עוד פרופילים וכלים','תמונות מקוריות','אלה קישורים לפרופילים ציבוריים, לא פידים שמסתנכרנים אוטומטית.','מחקר ב־7YA','כל הפרופילים והתמונות','תצלומים מארכיון 7YA · לפתיחת התמונה המקורית'],
@@ -30,18 +37,20 @@ const academia='https://independentresearcher.academia.edu/vepretski';
 export async function installPublicProfileDirectory(output) {
  const raw=JSON.parse(await fs.readFile(path.join(output,'knowledge/social-corpus-20260918.json'),'utf8'));
  const profiles=new Map(raw.platforms.map(item=>[item.name,item]));
+ for(const shot of shots)await fs.access(path.join(output,shot.img.slice(1)));
  const selected=categories.flatMap(([,group])=>group);
  if (profiles.size!==selected.length || !selected.every(name=>profiles.has(name))) throw Error('Public profile groups do not cover the registered directory');
  for (const [langIndex, locale] of locales.entries()) {
    const r=locale==='he'?'/':'/'+locale+'/';
-   const [title,social,research,music,more,photo,description,siteResearch,all,caption]=copy[locale];
+   const [title,social,research,music,more,,description,siteResearch,all]=copy[locale];
+   const [photo,caption,imageText,videoText]=galleryCopy[langIndex];
    const names=[social,research,music,more];
    const cards=categories.map(([id,list],i)=>`<section class="profile-group" aria-labelledby="profile-${id}"><h3 id="profile-${id}">${esc(names[i])}</h3><ul>${list.map(p=>{
      const v=profiles.get(p);const href=v.url===oldAcademia?academia:v.url;const u=new URL(href);
      if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid public profile');
      return `<li><a data-public-profile href="${esc(href)}" rel="noopener noreferrer me" target="_blank"><strong>${esc(p==='Academia'?'Academia.edu':p)}</strong><small dir="ltr">${esc(v.handle)}</small><span aria-hidden="true">↗</span></a></li>`;
    }).join('')}</ul>${id==='research'?`<div class="directory-author-pages">${authorPages.map(([href,labels])=>`<a class="directory-research" data-author-page href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(labels[langIndex])} ↗</a>`).join('')}<a class="directory-research" href="${r}research/">${siteResearch} ↗</a></div>`:''}</section>`).join('');
-   const gallery=`<section id="photos" class="profile-photos" aria-labelledby="photos-title"><h2 id="photos-title">${photo}</h2><p>${caption}</p><div>${photos.map(([src,t])=>`<a href="${src}"><img src="${src}" alt="" width="400" height="300" loading="lazy" decoding="async"><strong>${esc(t[langIndex])}</strong></a>`).join('')}</div></section>`;
+   const gallery=`<section id="photos" class="profile-photos" aria-labelledby="photos-title"><h2 id="photos-title">${photo}</h2><p>${caption}</p><div>${shots.map(({img,w,h,href,video,credit,label})=>`<a data-gallery-source="${video?'video':'portrait'}" href="${esc(href||'https://www.youtube.com/watch?v='+video)}"><img src="${img}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><strong>${esc(label[langIndex])}</strong><small><bdi dir="ltr">${esc(credit)}</bdi></small><span>${video?videoText:imageText} ↗</span></a>`).join('')}</div></section>`;
    const dir=`<section class="social-section profile-directory" id="public-profiles" aria-labelledby="social-title"><div class="section-head"><h2 id="social-title">${title}</h2><p>${description}</p></div><div class="profile-groups">${cards}</div></section>${gallery}`;
    const page=path.join(output,...(locale==='he'?[]:[locale]),'go','index.html');
    const html=await fs.readFile(page,'utf8');
