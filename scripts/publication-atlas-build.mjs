@@ -48,7 +48,14 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   for(const row of [...s,...m]){const p=playerFor(row.url);if(p&&!distinctMedia.has(p.url))distinctMedia.set(p.url,row);}
   const media=[...distinctMedia.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const feature=[...featuredIds.map(id=>s.find(r=>r.id===id)).filter(r=>r&&playerFor(r.url)),...extraVideoIds.map(id=>distinctMedia.get('https://www.youtube-nocookie.com/embed/'+id)).filter(Boolean)];
-  const primary=feature.slice(0,3).concat(s.filter(r=>r.id==='tiktok-public-7704679704673996053'),feature.slice(8,11),feature.slice(3,8),feature.slice(11));
+  // Give newly verified, dated owned publications a visible place in the first
+  // gallery, not just in a hidden collection. Compare views only within TikTok.
+  const impact=additional.filter(r=>r.owned===true&&r.platform==='TikTok'&&r.verification?.checked_at&&date(r.metric_as_of)&&r.metric_source&&Number.isFinite(r.metrics?.views)&&r.metrics.views>=0)
+    .sort((a,b)=>b.metrics.views-a.metrics.views||String(a.id).localeCompare(String(b.id)))
+    .map(r=>s.find(item=>item.id===r.id)).filter(r=>r&&playerFor(r.url)).slice(0,3);
+  const candidates=[...feature.slice(0,3),...impact,...feature.slice(8,11),...feature.slice(3,8),...feature.slice(11)];
+  const seen=new Set();
+  const primary=candidates.filter(r=>{const key=playerFor(r.url)?.url;if(!key||seen.has(key))return false;seen.add(key);return true;});
   if(feature.length<4||!s.length||!m.length)throw new Error('Atlas source coverage unexpectedly low');
   const stats=[[master.records.length,c.indexed],[m.length,c.links],[s.length,c.curated],[media.length,c.newMedia]].map(([n,t])=>'<div class="ya-stat"><strong>'+number(n,l)+'</strong><span>'+esc(t)+'</span></div>').join('');
   const map=counts(m).map(([p,n])=>'<button type="button" data-ya-filter="'+esc(p)+'">'+sourceText(p)+' · '+number(n,l)+'</button>').join('');
