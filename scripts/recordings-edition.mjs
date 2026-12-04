@@ -99,6 +99,6 @@ export function addRecordingsEdition(html, locale, route) {
   if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
   const pos = route === '' ? start : start + anchor.length;
   return (html.slice(0,pos) + section + html.slice(pos))
-    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=mobile-2"></head>')
+    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=mobile-3"></head>')
     .replace('</body>',route === 'articles' ? '</body>' : '<script defer src="/scripts/recording-player.js"></script></body>');
 }
