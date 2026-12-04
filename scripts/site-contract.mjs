@@ -36,7 +36,7 @@ export const aliasRoutes = new Map([
   ['business', '/7ya/'],
   ['pass', '/7ya/'],
   ['member-pass', '/7ya/'],
-  ['work', '/#impact'],
+  ['work', '/#work'],
   ['systems', '/7ya/'],
   ['public-service', '/journey/'],
   ['music', '/influence/'],
@@ -78,6 +78,7 @@ export const publicDataDirectories = ['assets', 'knowledge'];
 export const publicStyleFiles = [
   'publication-atlas-20261204.css',
   'recordings-edition.css',
+  'media-facades-20261204.css',
   '7ya-control-layer-20260726.css',
   '7ya-control-page-20260726.css',
   '7ya-experience-guide-20260716.css',
@@ -101,6 +102,7 @@ export const publicStyleFiles = [
   'influence-social-live-20260918.css',
   'influence-wall-20260714.css',
   'legacy-universe-20260714.css',
+  'press-archive-20261204.css',
   'layout.css',
   'master-entity-index-20260715.css',
   'positive-creator-20260715.css',
@@ -128,6 +130,7 @@ export const publicStyleFiles = [
 export const publicScriptFiles = [
   'publication-atlas-20261204.js',
   'recording-player.js',
+  'media-facades-20261204.js',
   '7ya-control-layer-20260726.js',
   '7ya-control-page-20260726.js',
   '7ya-experience-guide-20260716.js',

@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { installStaticMediaFacades } from './static-media-facades.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
@@ -276,6 +277,16 @@ await enhancePublicHtml();
 await localizeStaticSite(output);
 await installPublicationAtlas(output);
 await addSocialPostsEdition(output);
+await installStaticMediaFacades(output);
+
+// The mobile paint repair must not be paired with a cached visibility script.
+for (const locale of ['', 'en', 'ru', 'ar']) {
+  const home = path.join(output, locale, 'index.html');
+  const html = await fs.readFile(home,'utf8');
+  const next = html.replace(/(igor-experience-20261123\.(?:css|js))\?v=\d+/g, '$1?v=2')
+    .replace(/(<img\b[^>]*\bsrc=["']\/assets\/igor-home-portrait-20260712\.webp["'][^>]*\bdecoding=)["']async["']/i, '$1"sync"');
+  if (next !== html) await fs.writeFile(home,next,'utf8');
+}
 
 const deploymentMeta = {
   schema_version: 1,
