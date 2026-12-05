@@ -16,6 +16,7 @@ const playback = {
 const sources={
  return:['/assets/recordings/O3v309CA4ao.webp',480,360,'https://www.youtube.com/watch?v=O3v309CA4ao','C14 · YouTube'],
  interview:['/assets/recordings/AE5hDzLM5XU.webp',480,360,'https://www.youtube.com/watch?v=AE5hDzLM5XU','Channel 13 · Igor Vepretski / YouTube'],
+ researchVoice:['/assets/recordings/qOt4MSs7aOg.jpg',320,180,'https://www.youtube.com/watch?v=qOt4MSs7aOg','Minds in Motion · Igor Vepretski / YouTube'],
  story:['/assets/recordings/fxFAUrb1h0M.webp',480,360,'https://www.youtube.com/watch?v=fxFAUrb1h0M','Igor Vepretski · YouTube'],
  start:['/assets/recordings/hDcKJ46PBJ4.jpg',320,180,'https://www.youtube.com/watch?v=hDcKJ46PBJ4','StartOn interview · YouTube'],
  roots:['/assets/recordings/xyNS6o07uEo.webp',480,360,'https://www.youtube.com/watch?v=xyNS6o07uEo','NDI podcast · YouTube'],
@@ -36,7 +37,7 @@ export const contexts = {
   ['When older people are targeted by fraud','Igor speaks with Geula Even-Saar on Channel 13 about the response older fraud victims receive. He shared this recording on his YouTube channel.'],
   ['Когда жертвами мошенников становятся пожилые люди','В эфире 13-го канала Игорь обсуждает с Геулой Эвен-Саар помощь пожилым жертвам мошенничества. Запись опубликована на его YouTube-канале.'],
   ['حين يقع كبار السن ضحية للاحتيال','يتحدث إيغور مع غئولا إيفن ساعر على القناة 13 عن الدعم الذي يتلقاه ضحايا الاحتيال من كبار السن. نشر التسجيل على قناته في يوتيوب.']]],
- history:['story','journey/#journey-public-echo',[
+ history:['story','history/#archive',[
   ['לפני הציר: איגור מספר בקולו','ההקלטה בגוף ראשון היא נקודת כניסה לארכיון: קודם שומעים את האדם, ואז פותחים את המסמכים והפרסומים.'],
   ['Before the timeline: Igor tells his story','Start with the first-person recording, then open the documents and publications it sits alongside.'],
   ['Перед хронологией: Игорь рассказывает сам','Начните с записи от первого лица, а затем откройте документы и публикации.'],
@@ -46,11 +47,11 @@ export const contexts = {
   ['StartOn while the idea was taking shape','In a 2022 interview, Igor introduces the project. The recording documents the proposal at that stage, not completion of everything planned.'],
   ['StartOn, когда идея только складывалась','В интервью 2022 года Игорь представляет проект. Запись документирует замысел на том этапе, а не выполнение всего плана.'],
   ['StartOn حين كانت الفكرة تتبلور','في مقابلة عام 2022 يقدّم إيغور المشروع. يوثّق التسجيل الفكرة في تلك المرحلة، لا تنفيذ كل ما خُطّط له.']]],
- research:['portrait','research/#academy',[
-  ['מי כותב את המחקר?','איגור ופרצקי. בספרייה שלמטה אפשר לבדוק מה מוצג כמחקר עצמאי, מה זמין לקריאה ומה עדיין מופיע בגרסה חלקית.'],
-  ['Who is behind the research?','Igor Vepretski. The library below distinguishes independent research, material you can read, and work available only in part.'],
-  ['Кто стоит за исследованиями?','Игорь Вепрецкий. В библиотеке отдельно отмечены независимые работы, доступные материалы и частичные версии.'],
-  ['من يقف وراء البحث؟','إيغور فيبريتسكي. تميّز المكتبة بين البحوث المستقلة والمواد المتاحة للقراءة والأعمال المتاحة جزئياً.']]],
+ research:['researchVoice','research/#academy',[
+  ['לפני הטקסט, השיחה','איגור מספר ב״מוחות בתנועה״ על הדרך לקרימינולוגיה וליזמות חברתית. משם אפשר להמשיך למסלולי הקריאה, שכל עבודה בהם מסומנת לפי הסטטוס שלה.'],
+  ['Before the writing, a conversation','In Minds in Motion, Igor speaks about his path to criminology and social entrepreneurship. The reading paths below mark each work by its publication status.'],
+  ['Прежде чем читать — разговор','В подкасте «Умы в движении» Игорь рассказывает о своём пути к криминологии и социальному предпринимательству. В подборке ниже указан статус каждой работы.'],
+  ['قبل القراءة، استمع إلى الحوار','يتحدث إيغور في «عقول في حركة» عن طريقه إلى علم الجريمة وريادة الأعمال الاجتماعية. توضح مسارات القراءة أدناه حالة نشر كل عمل.']]],
  'response-ai':['voice','influence/#public-impact',[
   ['קודם שומעים את הקול, אחר כך בודקים את ההד','זו הקלטה משיחה של איגור עם ברק סרי. בארכיון ההשפעה אפשר לפתוח פרסומים ותגובות שנמדדו, בנפרד מההקלטה עצמה.'],
   ['Hear the voice before reading the metrics','This is a recording of Igor in conversation with Barak Seri. The impact archive shows sourced engagement separately from the recording itself.'],
@@ -87,6 +88,20 @@ export const contexts = {
   ['Люди и материалы за списком проверок','Интервью о StartOn — пример материала, который сохраняет сайт. Архив отклика ведёт к источникам, не опираясь на счётчик охвата.'],
   ['الأشخاص والمواد وراء قائمة التحقق','مقابلة StartOn مثال على مادة يحفظها الموقع. يقود أرشيف الأثر إلى المصادر من دون الاعتماد على عداد الوصول.']]],
 };
+const editionCopy={
+ research:[
+  ['מחברת העבודה','עטיפת הפרק','למסלולי הקריאה'],
+  ['Research notebook','Episode cover','Explore the reading paths'],
+  ['Исследовательская тетрадь','Обложка выпуска','К подборке для чтения'],
+  ['دفتر البحث','غلاف الحلقة','استكشف مسارات القراءة']
+ ],
+ history:[
+  ['סיפור בקול ראשון','עטיפת ההקלטה','לציר ההיסטוריה'],
+  ['First-person archive','Recording cover','Open the timeline'],
+  ['Архив от первого лица','Обложка записи','К хронологии'],
+  ['الأرشيف بصوته','غلاف التسجيل','افتح التسلسل الزمني']
+ ]
+};
 const escape=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 export async function installIgorContext(output){
   for(const [route,[key,continuation,content]] of Object.entries(contexts)){
@@ -98,19 +113,20 @@ export async function installIgorContext(output){
       let html=await fs.readFile(file,'utf8');
       const first=/<main\b[^>]*>[\s\S]*?<section\b[^>]*>[\s\S]*?<\/section>/i;
       if(!first.test(html)||html.includes('id="igor-in-context"'))throw new Error('Unexpected personal context mount: '+file);
-      const caption=key==='portrait'?portrait:still;
+      const edition=editionCopy[route]?.[i];
+      const caption=edition?.[1]??(key==='portrait'?portrait:still);
       const videoId = key === 'portrait' ? null : new URL(src).searchParams.get('v');
       if (key !== 'portrait' && !/^[\w-]{11}$/.test(videoId || '')) throw Error('Invalid recording: '+src);
       const player = videoId ? `data-seven-embed="https://www.youtube-nocookie.com/embed/${videoId}" data-seven-player-title="${escape(title)}"` : '';
       const [play, close] = playback[lang];
       const controls = videoId ? `<button type="button" data-seven-play data-seven-close="${close}" aria-controls="context-player" aria-expanded="false" hidden>${play}</button>` : '';
       const slot = videoId ? '<div class="seven-media-slot" id="context-player" hidden></div>' : '';
-      const card = `<aside id="igor-in-context" class="igor-context" lang="${lang}" dir="${['he','ar'].includes(lang)?'rtl':'ltr'}" aria-labelledby="igor-context-title" data-igor-scene="${key}" ${player}>
+      const card = `<aside id="igor-in-context" class="igor-context" lang="${lang}" dir="${['he','ar'].includes(lang)?'rtl':'ltr'}" aria-labelledby="igor-context-title" data-igor-scene="${key}" ${edition?`data-igor-edition="${route}"`: ''} ${player}>
         <figure><div class="context-picture"><img loading="lazy" decoding="async" src="${img}" width="${w}" height="${h}" alt="${key==='portrait'?escape(rubric.split(' · ')[0]):''}">${slot}</div>
         <figcaption>${escape(caption)} · <bdi>${escape(credit)}</bdi></figcaption></figure>
-        <div><p class="igor-context-kicker">${escape(rubric)}</p><h2 id="igor-context-title">${escape(title)}</h2><p>${escape(body)}</p>
-        <div class="igor-context-links">${controls}<a href="${escape(src)}" rel="noopener noreferrer">${escape(original)}</a><a href="${escape(prefix+continuation)}">${escape(follow)}</a></div></div></aside>`;
-      html=html.replace(first,m=>m+'\n'+card).replace('</head>','<link rel="stylesheet" href="/styles/igor-context-20261205.css?v=2">\n</head>');
+        <div><p class="igor-context-kicker">${escape(edition?.[0]??rubric)}</p><h2 id="igor-context-title">${escape(title)}</h2><p>${escape(body)}</p>
+        <div class="igor-context-links">${controls}<a href="${escape(src)}" rel="noopener noreferrer">${escape(original)}</a><a href="${escape(prefix+continuation)}">${escape(edition?.[2]??follow)}</a></div></div></aside>`;
+      html=html.replace(first,m=>m+'\n'+card).replace('</head>','<link rel="stylesheet" href="/styles/igor-context-20261205.css?v=3">\n</head>');
       if (videoId && !html.includes('/scripts/media-facades-20261204.js')) {
         html=html.replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
       }
