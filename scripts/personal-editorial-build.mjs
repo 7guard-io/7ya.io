@@ -83,6 +83,57 @@ export function archiveSummary(registry,master,social,supplemental){
  ].join('\n');
 }
 
+
+// A compact, source-linked editorial opening, shared by all four locales.
+const openingCopy={
+ he:['מהחיים עצמם','שלושה רגעים. שלושה צדדים של אותו אדם.','כל הפרסומים וההשפעה','הסיפור שלי','בקול שלי','StartOn','מהרעיון לשטח','BIZZI','מוזיקה ויצירה','למסע החיים','לכל המדיה','לצפייה במקור'],
+ en:['From life itself','Three moments. Three sides of the same person.','All publications and impact','My story','In my own voice','StartOn','From idea to action','BIZZI','Music and creation','Explore the life story','All media','Watch the original'],
+ ru:['Из самой жизни','Три момента. Три стороны одного человека.','Все публикации и их отклик','Моя история','Моим голосом','StartOn','От идеи к делу','BIZZI','Музыка и творчество','История жизни','Все медиа','Смотреть оригинал'],
+ ar:['من الحياة نفسها','ثلاث لحظات. ثلاثة جوانب لشخص واحد.','جميع المنشورات وأثرها','قصتي','بصوتي','StartOn','من الفكرة إلى العمل','BIZZI','الموسيقى والإبداع','رحلة الحياة','جميع الوسائط','شاهد المصدر الأصلي']
+};
+const openingFilms=[
+ {image:'/assets/personal-moments-20261204/fxFAUrb1h0M.webp',id:'fxFAUrb1h0M',route:'journey'},
+ {image:'/assets/personal-moments-20261204/SOx8DUXFIEw.webp',id:'SOx8DUXFIEw',route:'starton'},
+ {image:'/assets/personal-moments-20261204/jRjZjpqAgEw.webp',id:'jRjZjpqAgEw',route:'media'}
+];
+const openingStyle=`<style data-7ya-editorial-opening-css>
+.seven-editorial-opening{box-sizing:border-box;width:min(100% - 2rem,1200px);margin:clamp(1.5rem,4vw,4rem) auto;padding:clamp(1rem,3vw,2.5rem);background:#141a17;color:#f1f4ec;border:1px solid #3e4940;border-radius:20px;isolation:isolate}
+.seven-editorial-opening *{box-sizing:border-box}
+.seven-editorial-opening__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.seven-editorial-opening__head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;color:#f1f4ec;margin:.3rem 0 .5rem;letter-spacing:normal}
+.seven-editorial-opening__head p{color:#c8d0c3;margin:0;line-height:1.5}
+.seven-editorial-opening__kicker{font-size:.72rem;letter-spacing:.14em;color:#b7c8a9}
+.seven-editorial-opening a{color:#e7f0de;text-decoration:none}
+.seven-editorial-opening a:hover{text-decoration:underline}
+.seven-editorial-opening a:focus-visible{outline:3px solid #d6e6bb;outline-offset:4px}
+.seven-editorial-opening__films{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(.75rem,2vw,1.25rem)}
+.seven-editorial-opening__film{min-width:0;display:flex;flex-direction:column;gap:.65rem}
+.seven-editorial-opening__poster{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:12px;background:#232e25;border:1px solid #58685a}
+.seven-editorial-opening__poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease;opacity:1;visibility:visible}
+.seven-editorial-opening__poster:hover img{transform:scale(1.03)}
+.seven-editorial-opening__play{position:absolute;inset-inline-start:.75rem;inset-block-end:.75rem;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#141a17e8;border:1px solid #e7f0de;color:#fff;font-size:1rem}
+.seven-editorial-opening__film h3{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.2;margin:0;color:#f1f4ec}
+.seven-editorial-opening__film p{margin:0;color:#c8d0c3;font-size:.95rem}
+.seven-editorial-opening__links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #3e4940}
+.seven-editorial-opening__links a,.seven-editorial-opening__head>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(max-width:700px){.seven-editorial-opening{width:calc(100% - 1rem);border-radius:14px;padding:1rem}.seven-editorial-opening__films{grid-template-columns:1fr 1fr}.seven-editorial-opening__film:first-child{grid-column:1/-1}.seven-editorial-opening__film:first-child .seven-editorial-opening__poster{aspect-ratio:16/9}.seven-editorial-opening__head{margin-bottom:1rem}}
+@media(prefers-reduced-motion:reduce){.seven-editorial-opening__poster img{transition:none}.seven-editorial-opening__poster:hover img{transform:none}}
+</style>`;
+export function addEditorialOpening(html,locale){
+ const prefix=locale==='he'?'/':'/'+locale+'/';
+ const [title,desc,impact,...rest]=openingCopy[locale];
+ const films=openingFilms.map((film,i)=>{
+  const name=rest[i*2],caption=rest[i*2+1],watch=rest[8];
+  return '<article class="seven-editorial-opening__film"><a class="seven-editorial-opening__poster" href="https://www.youtube.com/watch?v='+film.id+'" target="_blank" rel="noopener noreferrer" aria-label="'+watch+': '+name+'"><img src="'+film.image+'" alt="'+name+'" loading="lazy" decoding="async" width="640" height="400"><span class="seven-editorial-opening__play" aria-hidden="true">▶</span></a><h3><a href="'+prefix+film.route+'/">'+name+'</a></h3><p>'+caption+'</p></article>';
+ }).join('');
+ const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a></header><div class="seven-editorial-opening__films">'+films+'</div><nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
+ const hero=/<section class="hero[^>]*id="home"[\s\S]*?<\/section>/i;
+ assert.match(html,hero,'Missing editorial opening anchor: '+locale);
+ assert.ok(!html.includes('data-seven-editorial-opening '));
+ assert.ok(html.includes('</head>'));
+ return html.replace(hero,match=>match+'\n'+section).replace('</head>',openingStyle+'\n</head>');
+}
+
 const albumCopy={
  he:['מפת הפרקים באלבום החיים','אלבום חיים · שמונה פרקים','לא גוללים. מדפדפים.','בחרו תחנה במסלול — כל פרק מחזיר אתכם לרגע, לעשייה או למקור.','הפרק הפעיל',['התחלה','רגעים','הדהוד','המסלול','עשייה','יצירות','הארכיון','הפרק הבא']],
  en:['Life album chapters','Life album · Eight chapters','Not an endless scroll. A life in chapters.','Move through the moments, the work and the original sources.','Current chapter',['Opening','Moments','The echo','The story','The work','Originals','The archive','Next chapter']],
@@ -130,7 +181,9 @@ export async function installPersonalEditorial(output){
    let html=alignIdentity(await fs.readFile(file,'utf8'),registry,locale,route);
    if(!route){
     for(const target of ['contact','create','evidence'])await fs.access(path.join(output,locale==='he'?'':locale,target,'index.html'));
-    html=repairAlbumNavigation(addVisitorPath(html,locale),locale);
+    for(const film of openingFilms) await fs.access(path.join(output,film.image.slice(1)));
+    for(const target of ['journey','starton','media','influence']) await fs.access(path.join(output,locale==='he'?'':locale,target,'index.html'));
+    html=addEditorialOpening(repairAlbumNavigation(addVisitorPath(html,locale),locale),locale);
    }
    await fs.writeFile(file,html,'utf8');
   }
