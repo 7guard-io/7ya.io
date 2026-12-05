@@ -91,6 +91,7 @@ const openingCopy={
  ru:['Из самой жизни','Три момента. Три стороны одного человека.','Все публикации и их отклик','Моя история','Моим голосом','StartOn','От идеи к делу','BIZZI','Музыка и творчество','История жизни','Все медиа','Смотреть оригинал'],
  ar:['من الحياة نفسها','ثلاث لحظات. ثلاثة جوانب لشخص واحد.','جميع المنشورات وأثرها','قصتي','بصوتي','StartOn','من الفكرة إلى العمل','BIZZI','الموسيقى والإبداع','رحلة الحياة','جميع الوسائط','شاهد المصدر الأصلي']
 };
+const openingPostsCopy={he:'פוסטים ותגובות מקוריות',en:'Original posts and responses',ru:'Публикации и отзывы',ar:'المنشورات والردود الأصلية'};
 const openingPlayerCopy={
  he:['צפייה כאן','סגירת נגן'],
  en:['Watch here','Close player'],
@@ -139,10 +140,11 @@ export function addEditorialOpening(html,locale){
   const [play,close]=openingPlayerCopy[locale],slot='editorial-player-'+film.id,source='https://www.youtube.com/watch?v='+film.id;
   return '<article class="seven-editorial-opening__film" data-seven-embed="https://www.youtube-nocookie.com/embed/'+film.id+'" data-seven-player-title="'+name+'"><a class="seven-editorial-opening__poster" href="'+source+'" target="_blank" rel="noopener noreferrer" aria-label="'+watch+': '+name+'"><img src="'+film.image+'" alt="'+name+'" loading="lazy" decoding="async" width="640" height="400"><span class="seven-editorial-opening__play" aria-hidden="true">▶</span></a><h3><a href="'+prefix+film.route+'/">'+name+'</a></h3><p>'+caption+'</p><div class="seven-editorial-opening__actions"><button type="button" data-seven-play data-seven-close="'+close+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+play+'</button><a href="'+source+'" target="_blank" rel="noopener noreferrer">'+watch+' ↗</a></div><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  }).join('');
- const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a></header><div class="seven-editorial-opening__films">'+films+'</div><nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
+ const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a><a href="#public-post-edition">'+openingPostsCopy[locale]+' ↓</a></header><div class="seven-editorial-opening__films">'+films+'</div><nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
  const hero=/<section class="hero[^>]*id="home"[\s\S]*?<\/section>/i;
  assert.match(html,hero,'Missing editorial opening anchor: '+locale);
  assert.ok(!html.includes('data-seven-editorial-opening '));
+ assert.ok(html.includes('id="public-post-edition"'),'Missing source post edition: '+locale);
  assert.ok(html.includes('media-facades-20261204.js'),'Missing shared opt-in media player: '+locale);
  assert.ok(html.includes('</head>'));
  return html.replace(hero,match=>match+'\n'+section).replace('</head>',openingStyle+'\n</head>');
