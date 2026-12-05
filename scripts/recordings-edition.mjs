@@ -34,6 +34,13 @@ const mobileHome = {
   ru:['Меню','Основная навигация','Язык сайта','Моя история','Медиа и музыка','StartOn','Исследования','Источники','Связаться','Я вырос в Джесси Коэн. Сегодня вместе со StartOn я создаю пространство для молодёжи, пишу музыку и рассказываю о своём пути.'],
   ar:['القائمة','التنقل الرئيسي','لغة الموقع','قصتي','الميديا والموسيقى','StartOn','الأبحاث','المصادر','تواصل معي','نشأتُ في جيسي كوهين. واليوم أعمل مع StartOn على بناء مساحة للشباب، وأصنع الموسيقى وأوثّق رحلتي.']
 };
+const heroKicker = {he:'7YA · אלבום חיים',en:'7YA · Life album',ru:'7YA · Альбом жизни',ar:'7YA · ألبوم الحياة'};
+const filmEntry = {
+  he:['צילום מקורי מהאולפן','עוד על הדרך שלי','הסיפור שלי, בקול שלי','זו הקלטה בגוף ראשון. אפשר לצפות כאן בלחיצה, או לפתוח את הסרטון המקורי ב־YouTube.','פתיחה ב־YouTube'],
+  en:['Original studio portrait','More about my journey','My story, in my own voice','A first-person recording. Play it here when you’re ready, or open the original on YouTube.','Open on YouTube'],
+  ru:['Оригинальный студийный портрет','Подробнее о моём пути','Моя история, моим голосом','Это запись от первого лица. Включите её здесь или откройте оригинал на YouTube.','Открыть на YouTube'],
+  ar:['صورة أصلية من الاستوديو','المزيد عن مسيرتي','قصتي بصوتي','تسجيل بصوتي. يمكنك تشغيله هنا أو فتح المقطع الأصلي على يوتيوب.','فتح على يوتيوب'],
+};
 const serviceLabels = {
   he: ['צ׳אט עם איגור AI', 'הרצאות וראיונות'],
   en: ['Chat with Igor AI', 'Talks and interviews'],
@@ -86,19 +93,42 @@ export function addRecordingsEdition(html, locale, route) {
     if (!html.includes('id="watch-my-story"') || !html.includes('id="life-chapters"')) throw new Error(`Missing homepage story targets: ${locale}`);
     html = html.replace(/(<nav class="launch-nav"[^>]*>[\s\S]*?<\/nav>)/i, nav => nav + mobileNavigation(locale));
     if (!html.includes('class="mobile-site-nav"')) throw new Error(`Missing homepage navigation: ${locale}`);
+    const [caption, moreBio, filmTitle, filmBlurb, filmSource] = filmEntry[locale];
+    html = html.replace(/<section class="first-person-video journey-feature"[^>]*>[\s\S]*?<\/section>/i, block =>
+      block.replace(/(<section\b[^>]*>)/, start=>start.replace(/\s(?:lang|dir)="[^"]*"/g,'').replace(/>$/, ` lang="${locale}" dir="${['he','ar'].includes(locale)?'rtl':'ltr'}">`))
+        .replace(/(<h2 id="first-person-video-title">)[^<]+(<\/h2>)/i,'$1'+escape(filmTitle)+'$2')
+        .replace(/(<h2 id="first-person-video-title">[\s\S]*?<\/h2><p>)[^<]+(<\/p>)/i,'$1'+escape(filmBlurb)+'$2')
+        .replace(/(<a href="https:\/\/www\.youtube\.com\/watch\?v=fxFAUrb1h0M"[^>]*>)[^<]+(<\/a>)/i,'$1'+escape(filmSource)+' ↗$2'));
     let updated = false;
-    html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero =>
-      hero.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/i, '$1<p class="mobile-home-intro">'+escape(mobileHome[locale][9])+'</p>').replace(/(<div class="actions"[^>]*>)[\s\S]*?(<\/div>)/i, (_, open, close) => {
-        updated = true;
-        return open + `<a class="btn primary" data-home-story href="#watch-my-story">${escape(story)} <span aria-hidden="true">▶</span></a><a class="btn" data-home-chapters href="#life-chapters">${escape(chapters)} <span aria-hidden="true">↓</span></a>` + close;
-      }));
+    html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero => {
+      const bio = hero.match(/<p class="lead">[\s\S]*?<\/p>/i)?.[0];
+      return (bio?hero.replace(bio,''):hero)
+        .replace(/(<p class="eyebrow">)[^<]+(<\/p>)/i,'$1'+escape(heroKicker[locale])+'$2')
+        .replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/i, '$1<p class="mobile-home-intro">'+escape(mobileHome[locale][9])+'</p>')
+        .replace(/<figcaption>[\s\S]*?<\/figcaption>/i,'<figcaption>'+escape(caption)+'</figcaption>')
+        .replace(/(<div class="actions"[^>]*>)[\s\S]*?(<\/div>)/i, (_, open, close) => {
+          updated = true;
+          return open + `<a class="btn primary" data-home-story href="#watch-my-story">${escape(story)} <span aria-hidden="true">▶︎</span></a><a class="btn" data-home-chapters href="#life-chapters">${escape(chapters)} <span aria-hidden="true">↓</span></a>` + close
+            + (bio ? '<details class="hero-bio"><summary>'+escape(moreBio)+'</summary>'+bio+'</details>' : '');
+        });
+    });
     if (!updated) throw new Error(`Missing homepage story actions: ${locale}`);
   }
-  const anchor = route === '' ? '<nav class="life-album-index"' : '</section>';
-  const start = route === '' ? html.indexOf(anchor) : html.indexOf(anchor,html.indexOf('<main'));
-  if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
-  const pos = route === '' ? start : start + anchor.length;
-  return (html.slice(0,pos) + section + html.slice(pos))
-    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=playback-2"></head>')
+  if (route === '') {
+    const filmPattern=/<section class="first-person-video journey-feature"[^>]*>[\s\S]*?<\/section>/i;
+    const chapterPattern=/<nav class="life-album-index"[^>]*>[\s\S]*?<\/nav>/i;
+    const firstPerson=html.match(filmPattern)?.[0];
+    if (!firstPerson || !chapterPattern.test(html)) throw new Error(`Missing documentary entry sequence: ${locale}`);
+    // Reading order mirrors the invitation: hear Igor, choose a chapter, then browse the recordings.
+    html=html.replace(filmPattern,'').replace(chapterPattern,chapters=>firstPerson+'\n'+chapters+'\n'+section);
+  } else {
+    const anchor='</section>';
+    const start=html.indexOf(anchor,html.indexOf('<main'));
+    if(start<0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
+    const pos=start+anchor.length;
+    html=html.slice(0,pos)+section+html.slice(pos);
+  }
+  return html
+    .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=portrait-20261205"></head>')
     .replace('</body>',route === 'articles' ? '</body>' : '<script defer src="/scripts/recording-player.js?v=playback-2"></script></body>');
 }
