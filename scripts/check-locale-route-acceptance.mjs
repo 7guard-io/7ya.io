@@ -212,6 +212,23 @@ for (const locale of ['he', ...locales]) {
   }
   const film = (html.match(/<section[^>]*id="watch-my-story"[\s\S]*?<\/section>/i) || [''])[0];
   if (!film.includes('https://www.youtube.com/watch?v=fxFAUrb1h0M') || !film.includes('data-seven-embed')) failures.push(locale + ': story must offer optional player and direct source');
+  // Navigation around the original film is editorial UI, not source-language media.
+  const filmActionCopy = {
+    he: ['הרגעים שלי','ההשפעה והחשיפה','הקולות של האנשים'],
+    en: ['My moments','Public impact','Audience voices'],
+    ru: ['Мои моменты','Общественный отклик','Голоса аудитории'],
+    ar: ['لحظاتي','الأثر العام','أصوات الجمهور']
+  };
+  const filmActionIds = ['personal-moments','audience-pulse','audience-voices'];
+  const filmActions = (film.match(/<div class="actions"[^>]*>[\s\S]*?<\/div>/i) || [''])[0];
+  for (const id of filmActionIds.slice(0,2)) {
+    if (!filmActions.includes('href="#'+id+'"')) failures.push(locale + ': missing story navigation -> ' + id);
+  }
+  for (const match of filmActions.matchAll(/<a\b[^>]*href="#(personal-moments|audience-pulse|audience-voices)"[^>]*>([^<]*)<\/a>/gi)) {
+    const [, id, label] = match;
+    if (label.trim() !== filmActionCopy[locale][filmActionIds.indexOf(id)]) failures.push(locale + ': untranslated story navigation -> ' + id);
+    if (!html.includes('id="'+id+'"')) failures.push(locale + ': missing story navigation destination -> ' + id);
+  }
   if ((html.match(/\bid="recordings"/g) || []).length !== 1) failures.push(locale + ': recordings missing or duplicated');
   if (locale !== 'he' && (actions.includes('הסיפור שלי') || actions.includes('העשייה שלי') || actions.includes('דברו איתי'))) {
     failures.push(locale + ': Hebrew primary CTA text leaked into localized hero');
