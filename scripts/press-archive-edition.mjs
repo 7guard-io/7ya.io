@@ -30,6 +30,14 @@ const headlines = {
  ru:['Публичный архив','Игорь Вепрецкий в СМИ','Статьи обо мне, интервью с моим участием и мои авторские колонки: от первых публикаций до StartOn.'],
  ar:['الأرشيف العام','إيغور فيبرتسكي في الإعلام','مقالات عنّي، ومقابلات شاركت فيها، ومقالات كتبتها، من التغطية الأولى إلى StartOn.'],
 };
+const rediscovered={
+ he:['עוד מקורות מהחיפוש הציבורי','עטיפת הספר המקורית','כנגד כל הסיכויים','הספר הדיגיטלי שלי על המסע מג׳סי כהן.','דף הספר המקורי · Gumroad','הרצאת יזם · StartOn','תיאור ההרצאה לנוער במדריך כל שירות, לא כתבת עיתונות.','לרישום במדריך כל שירות'],
+ en:['More from the public record','Original book cover','Against All Odds','My digital book about the journey from Jesse Cohen.','Original book page · Gumroad','StartOn · an entrepreneur’s talk','A youth-talk listing in the Kol Sherut directory, not a press article.','Open the Kol Sherut listing'],
+ ru:['Ещё из публичного архива','Оригинальная обложка книги','Вопреки всему','Моя электронная книга о пути из Джесси Коэн.','Страница книги · Gumroad','StartOn · выступление предпринимателя','Описание выступления для молодёжи в справочнике «Коль Шерут», не статья в СМИ.','Открыть запись в «Коль Шерут»'],
+ ar:['المزيد من السجل العام','غلاف الكتاب الأصلي','رغم كل الصعاب','كتابي الرقمي عن الرحلة التي بدأت في حي جيسي كوهين.','صفحة الكتاب الأصلية · Gumroad','StartOn · محاضرة لرائد أعمال','وصف محاضرة للشباب في دليل «كول شيروت»، وليس مقالاً صحفياً.','افتح السجل في دليل «كول شيروت»']
+};
+const bookUrl='https://vepretski.gumroad.com/l/rdawc';
+const talkListing='https://www.kolsherut.org.il/p/card/c/486017b6';
 const locales=['he','en','ru','ar'];
 const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
 const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -68,8 +76,11 @@ export function addPressArchive(html,locale,route) {
    if(!oldNav.test(next)||!oldHero.test(next))throw new Error('Missing articles frame: '+locale);
    const localeNote=next.match(/<aside\b[^>]*data-locale-context[^>]*>[\s\S]*?<\/aside>/i)?.[0];
    if(localeNote)next=next.replace(localeNote,'').replace('</main>',()=>localeNote+'</main>');
+   const [discovered,cover,book,bookDetail,bookLink,talk,talkDetail,talkLink]=rediscovered[locale];
+   const recovered=`<section id="rediscovered-sources" class="press-archive-edition found-public-sources" aria-labelledby="rediscovered-title"><h2 id="rediscovered-title">${e(discovered)}</h2><div class="found-sources-grid"><article><img src="/assets/recordings/against-all-odds-book-cover.webp" width="320" height="510" alt="${e(cover)}" loading="lazy" decoding="async"><div><h3>${e(book)}</h3><p>${e(bookDetail)}</p><a href="${bookUrl}">${e(bookLink)} ↗</a></div></article><article><div><h3>${e(talk)}</h3><p>${e(talkDetail)}</p><a href="${talkListing}">${e(talkLink)} ↗</a></div></article></div></section>`;
+   const foundCss='<style>.found-public-sources{margin-block:1.25rem}.found-sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.found-sources-grid article{padding:.85rem;background:#ede6d8;border:1px solid #b2a48c;border-radius:6px;color:#24251f;display:flex;align-items:flex-start;gap:.75rem}.found-sources-grid img{width:clamp(68px,13vw,110px);height:auto;border-radius:3px}.found-sources-grid h3{margin:0 0 .4rem;font-size:1.15rem}.found-sources-grid a{display:inline-flex;align-items:center;min-height:44px;color:#31452d;text-decoration:underline}.found-sources-grid p{margin:0;color:#423e32}@media(max-width:700px){.found-sources-grid{grid-template-columns:1fr}}</style>';
    next=next.replace(oldNav,'').replace(oldHero,
-     `<section class="hero press-intro" aria-labelledby="press-heading"><div class="kicker">${e(label)}</div><h1 id="press-heading">${e(heading)}</h1><p class="lead">${e(lead)}</p></section>`);
+     `<section class="hero press-intro" aria-labelledby="press-heading"><div class="kicker">${e(label)}</div><h1 id="press-heading">${e(heading)}</h1><p class="lead">${e(lead)}</p></section>`+recovered).replace('</head>',foundCss+'</head>');
  }
  if(!next.includes('data-press-archive'))throw new Error('Missing press content: '+locale+'/'+route);
  return next.replace('</head>',stylesheet);
