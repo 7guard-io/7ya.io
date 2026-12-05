@@ -42,6 +42,12 @@ const filmEntry = {
   ar:['صورة أصلية من الاستوديو','المزيد عن مسيرتي','قصتي بصوتي','تسجيل بصوتي. يمكنك تشغيله هنا أو فتح المقطع الأصلي على يوتيوب.','فتح على يوتيوب'],
 };
 // The shared home art direction must not pass Hebrew prose into translated pages.
+const storyActionLabels = {
+  he: ['הרגעים שלי','ההשפעה והחשיפה','הקולות של האנשים'],
+  en: ['My moments','Public impact','Audience voices'],
+  ru: ['Мои моменты','Общественный отклик','Голоса аудитории'],
+  ar: ['لحظاتي','الأثر العام','أصوات الجمهور']
+};
 const localizedHomeLead = {
   en:['From darkness to unity for change','From Jesse Cohen through years of public service to StartOn, music and research. This is my story, and the next chapter is open.'],
   ru:['Из тьмы к единству ради перемен','Из района Джесси Коэн через годы общественной службы к StartOn, музыке и исследованиям. Это моя история, и следующая глава ещё открыта.'],
@@ -104,7 +110,10 @@ export function addRecordingsEdition(html, locale, route) {
       block.replace(/(<section\b[^>]*>)/, start=>start.replace(/\s(?:lang|dir)="[^"]*"/g,'').replace(/>$/, ` lang="${locale}" dir="${['he','ar'].includes(locale)?'rtl':'ltr'}">`))
         .replace(/(<h2 id="first-person-video-title">)[^<]+(<\/h2>)/i,'$1'+escape(filmTitle)+'$2')
         .replace(/(<h2 id="first-person-video-title">[\s\S]*?<\/h2><p>)[^<]+(<\/p>)/i,'$1'+escape(filmBlurb)+'$2')
-        .replace(/(<a href="https:\/\/www\.youtube\.com\/watch\?v=fxFAUrb1h0M"[^>]*>)[^<]+(<\/a>)/i,'$1'+escape(filmSource)+' ↗$2'));
+        .replace(/(<a href="https:\/\/www\.youtube\.com\/watch\?v=fxFAUrb1h0M"[^>]*>)[^<]+(<\/a>)/i,'$1'+escape(filmSource)+' ↗$2')
+        .replace(/(<div class="actions">)[\s\S]*?(<\/div>)/i, actions =>
+          actions.replace(/(<a\b[^>]*\bhref="#(personal-moments|audience-pulse|audience-voices)"[^>]*>)[^<]*(<\/a>)/gi,
+            (_, open, id, close) => open + escape(storyActionLabels[locale][['personal-moments','audience-pulse','audience-voices'].indexOf(id)]) + close)));
     let updated = false;
     html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero => {
       const rawBio = hero.match(/<p class="lead">[\s\S]*?<\/p>/i)?.[0];
