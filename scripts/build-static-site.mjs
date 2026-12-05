@@ -20,6 +20,7 @@ import { installResearchLibrary } from './research-library.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
 import { installMusicArchive } from './music-archive.mjs';
+import { installImpactVoices } from './impact-voices-edition.mjs';
 import { installImpactLibrary } from './impact-library-build.mjs';
 import { installOriginalScreeningRoom } from './original-screening-room.mjs';
 import { installIgorContext } from './igor-context-build.mjs';
@@ -330,6 +331,7 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
 
 await installIgorContext(output);
 await installOriginalScreeningRoom(output);
+await installImpactVoices(output);
 await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {
