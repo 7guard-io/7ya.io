@@ -32,6 +32,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Test exact deployment identity gate
+        run: node --test scripts/test-deployed-revision.mjs
+
       - name: Check TypeScript and core tests
         run: npm run typecheck && npm test
 
