@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Speak with Igor · 7YA</title>
+  <title>BRO CHAT · Speak with Igor · 7YA</title>
   <meta name="description" content="Speak with Igor — a multilingual 7YA conversation that helps turn what matters to you into a clearer next move.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#050608">
@@ -15,38 +15,70 @@
   <link rel="alternate" hreflang="x-default" href="https://7ya.io/chat/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
-    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050608;color:#f4f3ee}
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#12140f;color:#f7f0df}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% 12%,rgba(140,255,0,.09),transparent 28rem),#050608}
-    main{min-height:100svh;display:grid;place-items:center;padding:clamp(2rem,8vw,7rem)}
-    .chat-entry{max-width:52rem;text-align:center}
-    .chat-entry small{display:block;letter-spacing:.18em;text-transform:uppercase;opacity:.62}
-    .chat-entry h1{margin:.8rem 0 .6rem;font-size:clamp(2.7rem,10vw,7rem);line-height:.92;letter-spacing:-.06em}
-    .chat-entry p{max-width:42rem;margin:0 auto;font-size:clamp(1rem,2.5vw,1.3rem);line-height:1.65;opacity:.76}
-    .chat-entry a{display:inline-block;margin-top:1.4rem;color:#8cff00;text-decoration:none;font-weight:800}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 72% 5%,#353527 0%,#14160f 46%,#11130e 85%);color:#f7f0df}
+    main{padding:clamp(1rem,4vw,3.75rem) 0 5rem}
+    .chat-entry{max-width:74rem;width:calc(100% - 2rem);margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(.85rem,3vw,3rem);align-items:center;overflow-wrap:anywhere}
+    .chat-entry .bro-kicker{color:#e6bd83;font-weight:750;font-size:.72rem;letter-spacing:.095em;margin:0 0 .65rem}
+    .bro-kicker span{display:inline-block;border-radius:50%;background:#e6bd83;width:8px;height:8px;margin-inline-end:6px;box-shadow:0 0 15px #e6bd836b}
+    .chat-entry h1{margin:0;font-size:clamp(2.7rem,8vw,6.8rem);line-height:.93;letter-spacing:-.075em;text-align:start;direction:ltr}
+    [dir="rtl"] .chat-entry h1{text-align:right}
+    .chat-entry h2{margin:.75rem 0 .55rem;font:600 clamp(1.55rem,4vw,3.35rem)/1.04 Georgia,serif;text-wrap:balance}
+    .chat-entry p{max-width:47ch;line-height:1.58;color:#eee1cb;margin:.65rem 0}
+    .bro-actions,.bro-paths>div{display:flex;flex-wrap:wrap;gap:.5rem}
+    .chat-entry :is(a,button){display:inline-flex;align-items:center;min-height:44px;border-radius:5px;border:1px solid #988565;padding:.55rem .78rem;color:#f7e1bb;background:#2d2e21;font:inherit;font-weight:650;text-underline-offset:.18em}
+    .chat-entry button{cursor:pointer}
+    .chat-entry .bro-primary{background:#f1cf92;color:#212014;border-color:#f1cf92;font-weight:850}
+    .chat-entry :is(button,a):focus-visible{outline:2px solid #f8d69e;outline-offset:3px}
+    .chat-entry .bro-note{max-width:49ch;color:#d4c8b2;font-size:.78rem;margin-block:.7rem 0}
+    .bro-portrait{margin:0;position:relative;border:1px solid #987650;border-radius:5px;overflow:hidden;background:#25251b}
+    .bro-portrait img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center 30%}
+    .bro-portrait figcaption{display:flex;justify-content:space-between;gap:.6rem;background:#202117;color:#f6dbad;font-size:.78rem;padding:.5rem .7rem}
+    .bro-paths{grid-column:1/-1;margin-block-start:.4rem;padding-block-start:.65rem;border-block-start:1px solid #917550}
+    .bro-paths h2{font-size:1.2rem;margin:.1rem 0 .65rem}
+    @media(max-width:700px){.chat-entry{grid-template-columns:1fr}.bro-portrait img{aspect-ratio:16/10;object-position:center 33%}}
+    @media(prefers-reduced-motion:reduce){.chat-entry *{scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
   <main>
-    <section class="chat-entry" aria-labelledby="chat-title">
-      <small>IGOR VEPRETSKI · 7YA</small>
-      <h1 id="chat-title">Speak with Igor</h1>
-      <p id="chat-lead">Conversation · direction · action.</p>
-      <a href="/">7YA.IO</a>
+    <section class="chat-entry" data-bro-chat data-chat-experience="Speak with Igor" aria-labelledby="chat-title">
+      <div class="bro-copy">
+        <p class="bro-kicker"><span aria-hidden="true"></span> IGOR VEPRETSKI · 7YA</p>
+        <h1 id="chat-title" dir="ltr">BRO CHAT</h1>
+        <h2 data-bro-copy="hook">יש דברים שלא בחרת.<br>מה שתיצור מהם, כן.</h2>
+        <p id="chat-lead" data-bro-copy="lead">מהחזרה לג׳סי כהן ועד StartOn: איגור הפך ניסיון חיים לעשייה. בוא לקחת משהו משלך ולבנות ממנו צעד ראשון.</p>
+        <div class="bro-actions">
+          <button class="bro-primary" type="button" data-bro-ask="open" data-bro-copy="talk">פתח שיחה</button>
+          <a href="/journey/#journey-public-echo" data-bro-copy="story">ראה את הסיפור במקור</a>
+        </div>
+        <p class="bro-note" data-bro-copy="notice">AI שמסתמך על העשייה הציבורית של איגור. לא שיחה עם איגור עצמו. אין צורך לשתף פרטים אישיים.</p>
+      </div>
+      <figure class="bro-portrait">
+        <img data-bro-photo src="/assets/igor-home-portrait-20260712.webp" alt="איגור ופרצקי" width="1600" height="1600" fetchpriority="high" decoding="async">
+        <figcaption><span data-bro-copy="portrait">דיוקן מקורי · איגור ופרצקי</span><span aria-hidden="true">7YA</span></figcaption>
+      </figure>
+      <div class="bro-paths" aria-labelledby="bro-path-title">
+        <h2 id="bro-path-title" data-bro-copy="title">מה אתה רוצה להפוך למשהו?</h2>
+        <div>
+          <button type="button" data-bro-ask="view" data-bro-copy="view">לשמוע זווית מתוך הסיפור</button>
+          <button type="button" data-bro-ask="make" data-bro-copy="make">להפוך קושי לרעיון שאפשר לבנות</button>
+          <a href="/create/?prompt=public-good" data-bro-copy="create">להמשיך לסדנת היצירה</a>
+        </div>
+      </div>
+      <noscript><p><a href="/create/" data-bro-copy="fallback">סדנת היצירה</a></p></noscript>
     </section>
   </main>
   <script>
     (() => {
-      const raw = String(document.documentElement.lang || 'he').toLowerCase();
-      const locale = /^ru/.test(raw) ? 'ru' : /^ar/.test(raw) ? 'ar' : /^en/.test(raw) ? 'en' : 'he';
-      const copy = {
-        he: ['דברו עם איגור','שיחה · כיוון · פעולה'],
-        en: ['Speak with Igor','Conversation · direction · action'],
-        ru: ['Поговорить с Игорем','Разговор · направление · действие'],
-        ar: ['تحدّث مع إيغور','حوار · اتجاه · فعل']
-      }[locale];
-      document.querySelector('#chat-title').textContent = copy[0];
-      document.querySelector('#chat-lead').textContent = copy[1];
+      const bro=document.querySelector('[data-bro-chat]');
+      if(!bro)return;
+      bro.addEventListener('click',event=>{
+        const button=event.target.closest('button[data-bro-ask]');
+        if(!button)return;
+        window.dispatchEvent(new CustomEvent('7ya:creator-seed',{detail:{prompt:button.dataset.broPrompt||'',preserveDraft:true}}));
+      });
     })();
   </script>
 </body>

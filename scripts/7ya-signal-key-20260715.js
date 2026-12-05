@@ -324,11 +324,11 @@
   window.addEventListener('7ya:creator-seed', event => {
     const seed = String((event.detail && event.detail.prompt) || '').trim();
     setOpen(true);
-    input.value = seed;
+    if (!event.detail?.preserveDraft || !input.value.trim()) input.value = seed;
     input.focus();
   });
 
   updateQuickPrompts();
-  if (/^\/chat\/?$/.test(canonicalPath())) setOpen(true);
+  if (/^\/chat\/?$/.test(canonicalPath()) && (!document.querySelector('[data-bro-chat]') || new URLSearchParams(location.search).get('chat') === 'open')) setOpen(true);
   loadHomeUniverse();
 })();
