@@ -37,3 +37,21 @@ test('unknown or absolute destinations are never treated as routes',()=>{
  }
  assert.deepEqual(navigate('/?lang=zz&page=media').redirects,['/media/?lang=zz']);
 });
+
+test('shared personal-world navigation links directly to canonical routes in every language',async()=>{
+ const {primaryNavigation}=await import('./primary-navigation.mjs');
+ const destinations=['','igor-vepretski','journey','starton','media','influence','research','chat','contact'];
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  for(const route of destinations){
+   const html=primaryNavigation(locale,route);
+   for(const destination of destinations)assert.ok(html.includes('href="'+prefix+(destination?destination+'/':'')+'"'));
+   assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+   assert.equal((html.match(/aria-current="true"/g)||[]).length,1);
+   for(const language of ['he','en','ru','ar']){
+    const target=(language==='he'?'/':'/'+language+'/')+(route?route+'/':'');
+    assert.ok(html.includes('href="'+target+'" lang="'+language+'"'));
+   }
+  }
+ }
+});
