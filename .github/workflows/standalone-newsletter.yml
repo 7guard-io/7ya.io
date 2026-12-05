@@ -1,0 +1,52 @@
+name: Standalone newsletter deployment
+on:
+  push:
+    branches: [newsletter-isolated]
+    paths: ['standalone-newsletter/**', '.github/workflows/standalone-newsletter.yml']
+permissions:
+  contents: read
+concurrency:
+  group: standalone-newsletter
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 'abdf796a9e763de12ee5195297b4cab1'
+      PROJECT: 'daily-editorial-7ya'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build isolated static artifact
+        run: |
+          set -eu
+          mkdir -p /tmp/editorial
+          cp standalone-newsletter/index.html /tmp/editorial/index.html
+          printf '/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n' > /tmp/editorial/_headers
+          printf 'User-agent: *\nDisallow: /\n' > /tmp/editorial/robots.txt
+      - name: Create only the dedicated Pages project and deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Cloudflare credential unavailable'; exit 1; }
+          url="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT"
+          code=$(curl -sS --max-time 20 -o /tmp/project.json -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$url")
+          if [ "$code" = 404 ]; then
+            npx --yes wrangler@4 pages project create "$PROJECT" --production-branch newsletter-isolated
+          elif [ "$code" = 200 ]; then
+            jq -e '.success and .result.production_branch == "newsletter-isolated" and (.result.source == null)' /tmp/project.json >/dev/null
+          else
+            echo "Project lookup failed: HTTP $code"; exit 1
+          fi
+          npx --yes wrangler@4 pages deploy /tmp/editorial --project-name "$PROJECT" --branch newsletter-isolated --commit-dirty=true
+      - name: Verify dedicated preview
+        run: |
+          for i in $(seq 1 8); do
+            if curl -fsSL --max-time 15 "https://$PROJECT.pages.dev/" | grep -q 'THE DAILY EDIT'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
