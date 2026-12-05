@@ -21,6 +21,7 @@ import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
 import { installMusicArchive } from './music-archive.mjs';
 import { installImpactLibrary } from './impact-library-build.mjs';
+import { installIgorContext } from './igor-context-build.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
@@ -326,6 +327,7 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
   if (next !== html) await fs.writeFile(home,next,'utf8');
 }
 
+await installIgorContext(output);
 await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {

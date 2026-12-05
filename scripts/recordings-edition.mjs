@@ -114,11 +114,21 @@ export function addRecordingsEdition(html, locale, route) {
     });
     if (!updated) throw new Error(`Missing homepage story actions: ${locale}`);
   }
-  const anchor = route === '' ? '<nav class="life-album-index"' : '</section>';
-  const start = route === '' ? html.indexOf(anchor) : html.indexOf(anchor,html.indexOf('<main'));
-  if (start < 0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
-  const pos = route === '' ? start : start + anchor.length;
-  return (html.slice(0,pos) + section + html.slice(pos))
+  if (route === '') {
+    const filmPattern=/<section class="first-person-video journey-feature"[^>]*>[\s\S]*?<\/section>/i;
+    const chapterPattern=/<nav class="life-album-index"[^>]*>[\s\S]*?<\/nav>/i;
+    const firstPerson=html.match(filmPattern)?.[0];
+    if (!firstPerson || !chapterPattern.test(html)) throw new Error(`Missing documentary entry sequence: ${locale}`);
+    // Reading order mirrors the invitation: hear Igor, choose a chapter, then browse the recordings.
+    html=html.replace(filmPattern,'').replace(chapterPattern,chapters=>firstPerson+'\n'+chapters+'\n'+section);
+  } else {
+    const anchor='</section>';
+    const start=html.indexOf(anchor,html.indexOf('<main'));
+    if(start<0) throw new Error(`Missing edition anchor: ${locale}/${route}`);
+    const pos=start+anchor.length;
+    html=html.slice(0,pos)+section+html.slice(pos);
+  }
+  return html
     .replace('</head>','<link rel="stylesheet" href="/styles/recordings-edition.css?v=portrait-20261205"></head>')
     .replace('</body>',route === 'articles' ? '</body>' : '<script defer src="/scripts/recording-player.js?v=playback-2"></script></body>');
 }
