@@ -54,3 +54,6 @@
 
 /styles/premium-polish-20260921.css
   Cache-Control: no-cache, must-revalidate
+
+/scripts/locale-runtime-20260919.js
+  Cache-Control: no-cache, must-revalidate

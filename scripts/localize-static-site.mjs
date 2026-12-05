@@ -3418,6 +3418,7 @@ function addShellAssets(html) {
   if(!next.includes('premium-polish-20260921.css'))headAssets.push('<link rel="stylesheet" href="/styles/premium-polish-20260921.css?v=1">');
   if(!next.includes('locale-runtime-20260919.js'))headAssets.push('<script src="/scripts/locale-runtime-20260919.js?v=2" defer></script>');
   if(headAssets.length)next=next.replace('</head>','  '+headAssets.join('\n  ')+'\n</head>');
+  next=next.replace(/(\/scripts\/locale-runtime-20260919\.js)(?:\?[^\"'\s>]*)?/g,'$1?v=3');
   next=next.replace(/(\/styles\/(?:locale-shell-20260919|premium-polish-20260921)\.css)(?:\?[^"'\s>]*)?/g,'$1?v=20261009-nav2');
   return next;
 }
@@ -3427,6 +3428,27 @@ function contextMarkup(locale, route) {
   const resolvedRoute=canonicalRoute(route);
   const c=localeCopy[locale], name=routeNames[resolvedRoute]?.[locale]||routeNames[''][locale];
   return '<aside class="locale-context" data-locale-context><strong>'+esc(name)+'</strong><p>'+c.context+'</p><small>'+c.sourceNote+'</small></aside>';
+}
+
+// Aliases remain useful when the automatic redirect is blocked or scripts are off.
+function normalizeAliasFallback(html, locale, route) {
+  const target=aliasRoutes.get(route);
+  if(!target)return html;
+  const path=localizedInternalPath(target,locale);
+  const name=routeNames[canonicalRoute(route)]?.[locale]||routeNames[''][locale];
+  const [title,description,link]={
+    he:['העמוד עבר','אפשר להמשיך ישירות לעמוד העדכני.','לעמוד'],
+    en:['This page has moved','You can continue directly to the current page.','Go to'],
+    ru:['Страница перемещена','Перейдите напрямую к актуальной странице.','Перейти:'],
+    ar:['انتقلت هذه الصفحة','يمكنك الانتقال مباشرة إلى الصفحة الحالية.','اذهب إلى']
+  }[locale];
+  const fallback='<main data-alias-fallback><h1>'+title+'</h1><p>'+description+'</p><p><a href="'+esc(path)+'">'+link+' '+esc(name)+'</a></p></main>';
+  const redirect='<script>const redirect=new URL('+JSON.stringify(path)+',location.origin);redirect.search=location.search;if(location.hash)redirect.hash=location.hash;location.replace(redirect.href)</script>';
+  const main=/<main\b[^>]*>[\s\S]*?<\/main>/i;
+  const meta=/<meta\b[^>]*http-equiv=["']refresh["'][^>]*>/i;
+  const script=/<script>\s*location\.replace\([^<]*<\/script>/i;
+  if(!main.test(html)||!meta.test(html)||!script.test(html))throw new Error('Alias fallback markup missing: '+locale+'/'+route);
+  return html.replace(main,()=>fallback).replace(meta,()=>'<meta http-equiv="refresh" content="0;url='+esc(path)+'">').replace(script,()=>redirect);
 }
 
 function applyLocale(html, locale, route) {
@@ -3464,7 +3486,7 @@ function applyLocale(html, locale, route) {
   if(skip){next=next.replace(skip[0],'');next=next.replace(nav,skip[0]+'\n'+nav);}
   next=setMetadata(next,locale,route);
   next=addShellAssets(next);
-  return addPressArchive(addRecordingsEdition(next, locale, route), locale, route);
+  return normalizeAliasFallback(addPressArchive(addRecordingsEdition(next, locale, route), locale, route),locale,route);
 }
 
 async function exists(file){try{await fs.access(file);return true}catch{return false}}
