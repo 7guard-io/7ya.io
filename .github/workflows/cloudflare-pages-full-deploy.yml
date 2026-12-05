@@ -3,6 +3,7 @@ name: Cloudflare Pages Full Site Bootstrap
 # Production deploys are normally handled directly by the Cloudflare GitHub App from main.
 # Recovery trigger refreshed 2026-11-23: merge this workflow change to main to execute one governed production deployment and verify the exact source commit.
 # Recovery requested 2026-12-04 after the public build marker remained behind main.
+# Recovery requested 2026-12-05: deploy approved four-language homepage update from PR #515.
 # This workflow intentionally runs when this workflow file itself changes on main.
 on:
   workflow_dispatch:

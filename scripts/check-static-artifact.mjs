@@ -93,6 +93,7 @@ const allowedTopLevel = new Set([
   'scripts',
   'artifact-manifest.json',
   'deploy-meta.json',
+  'llms-full.txt',
 ]);
 
 for (const entry of await fs.readdir(output)) {
@@ -266,6 +267,23 @@ for (const relative of artifactFiles.filter(file => file.endsWith('.html') && !f
   const visible = visibleTextOf(withoutAtlasOriginals(html));
   for (const label of visitorFacingForbiddenLabels) if (visible.includes(label)) fail(`${relative} still exposes technical visitor label ${label}`);
   if (/dir=["']ltr["'][^>]*>[^<]*[\u0590-\u05ff]/iu.test(html)) fail(`${relative} keeps dir=ltr on Hebrew visitor text`);
+}
+
+
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';
+ const home=await fs.readFile(path.join(output,prefix+'index.html'),'utf8');
+ const album=home.match(/<nav\b[^>]*data-life-album-index[^>]*>[\s\S]*?<\/nav>/i)?.[0]||'';
+ if(!album.includes('lang="'+locale+'"'))fail(prefix+'chapter navigation language mismatch');
+ if((album.match(/class="life-album-chapter-name"/g)||[]).length!==8)fail(prefix+'missing chapter labels');
+ if(locale!=='he'&&/[\u0590-\u05ff]/u.test(album))fail(prefix+'Hebrew text leaked into chapter navigation');
+ for(const target of ['home','personal-moments','audience-pulse','story','work','originals','media','now']){
+  if(!album.includes('href="#'+target+'"')||!home.includes('id="'+target+'"'))fail(prefix+'broken album target '+target);
+ }
+ const chat=await fs.readFile(path.join(output,prefix+'chat/index.html'),'utf8');
+ for(const marker of ['data-open-digital-guide','/scripts/chat-entry-repair-20261205.js','href="/'+prefix+'contact/"','href="/'+prefix+'evidence/"']){
+  if(!chat.includes(marker))fail(prefix+'missing chat recovery path '+marker);
+ }
 }
 
 const cname = (await fs.readFile(path.join(output, 'CNAME'), 'utf8')).trim();

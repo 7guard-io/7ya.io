@@ -174,16 +174,19 @@ const personalPageLocaleContract = {
     story: ['ليست صفة وظيفية. بل رحلة.', 'وُلدت في خاركيف ونشأت في إسرائيل.', 'ثلاثة مسارات مختلفة: رسالة اجتماعية', 'هذه الحسابات ليست «قنوات تسويق» على الموقع']
   }
 };
+// Test the short first-person introduction in the hero. The distinct,
+// full biography is still checked below by personalPageLocaleContract.
 const revisedHeroActions = {
-  he: ['לצפייה בסיפור שלי', 'לפרקי החיים'],
-  en: ['Watch my story', 'Explore the chapters', 'Raised in Jessy Cohen, Holon.'],
-  ru: ['Моя история на видео', 'Главы моей жизни', 'Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401)' ],
-  ar: ['شاهدوا قصتي', 'فصول حياتي', 'نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)' ]
+  he: ['לצפייה בסיפור שלי', 'לפרקי החיים', 'גדלתי בג׳סי כהן.'],
+  en: ['Watch my story', 'Explore the chapters', 'I grew up in Jesse Cohen.'],
+  ru: ['Моя история на видео', 'Главы моей жизни', 'Я вырос в Джесси Коэн.'],
+  ar: ['شاهدوا قصتي', 'فصول حياتي', 'نشأتُ في جيسي كوهين.']
 };
 for (const locale of ['he', ...locales]) {
   const html = await fs.readFile(path.join(dist, locale === 'he' ? 'index.html' : locale + '/index.html'), 'utf8');
   const hero = (html.match(/<section class="hero[^>]*id="home"[\s\S]*?<\/section>/i) || [''])[0];
   if (!hero) failures.push(locale + ': homepage hero section missing');
+  if (locale !== 'he' && /[\u0590-\u05ff]/u.test(hero)) failures.push(locale + ': Hebrew fallback in localized hero');
   for (const marker of revisedHeroActions[locale]) {
     if (!hero.includes(marker)) failures.push(locale + ': revised hero copy missing -> ' + marker);
   }
