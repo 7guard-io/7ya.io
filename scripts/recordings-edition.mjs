@@ -41,6 +41,12 @@ const filmEntry = {
   ru:['Оригинальный студийный портрет','Подробнее о моём пути','Моя история, моим голосом','Это запись от первого лица. Включите её здесь или откройте оригинал на YouTube.','Открыть на YouTube'],
   ar:['صورة أصلية من الاستوديو','المزيد عن مسيرتي','قصتي بصوتي','تسجيل بصوتي. يمكنك تشغيله هنا أو فتح المقطع الأصلي على يوتيوب.','فتح على يوتيوب'],
 };
+// The shared home art direction must not pass Hebrew prose into translated pages.
+const localizedHomeLead = {
+  en:['From darkness to unity for change','From Jesse Cohen through years of public service to StartOn, music and research. This is my story, and the next chapter is open.'],
+  ru:['Из тьмы к единству ради перемен','Из района Джесси Коэн через годы общественной службы к StartOn, музыке и исследованиям. Это моя история, и следующая глава ещё открыта.'],
+  ar:['من الظلام إلى الوحدة من أجل التغيير','من جيسي كوهين، مروراً بسنوات الخدمة العامة، إلى StartOn والموسيقى والبحث. هذه قصتي، والفصل القادم مفتوح.'],
+};
 const serviceLabels = {
   he: ['צ׳אט עם איגור AI', 'הרצאות וראיונות'],
   en: ['Chat with Igor AI', 'Talks and interviews'],
@@ -101,8 +107,15 @@ export function addRecordingsEdition(html, locale, route) {
         .replace(/(<a href="https:\/\/www\.youtube\.com\/watch\?v=fxFAUrb1h0M"[^>]*>)[^<]+(<\/a>)/i,'$1'+escape(filmSource)+' ↗$2'));
     let updated = false;
     html = html.replace(/<section class="hero[^"]*"[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i, hero => {
-      const bio = hero.match(/<p class="lead">[\s\S]*?<\/p>/i)?.[0];
-      return (bio?hero.replace(bio,''):hero)
+      const rawBio = hero.match(/<p class="lead">[\s\S]*?<\/p>/i)?.[0];
+      const translation = localizedHomeLead[locale];
+      const bio = rawBio && translation && /[\u0590-\u05ff]/u.test(rawBio)
+        ? '<p class="lead"><strong>'+escape(translation[0])+'</strong><br>'+escape(translation[1])+'</p>'
+        : rawBio;
+      return (rawBio?hero.replace(rawBio,''):hero)
+        .replace(/(<p class="source-note">)(?:<i><\/i>\s*)?[\s\S]*?(<\/p>)/i,(_,open,close)=>open+'<i></i> '+escape(caption)+close)
+        .replace(/(<img\b[^>]*\bsrc="\/assets\/igor-home-portrait-20260712\.webp"[^>]*\balt=")[^"]*(")/i,(_,open,close)=>open+escape(caption)+close)
+
         .replace(/(<p class="eyebrow">)[^<]+(<\/p>)/i,'$1'+escape(heroKicker[locale])+'$2')
         .replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/i, '$1<p class="mobile-home-intro">'+escape(mobileHome[locale][9])+'</p>')
         .replace(/<figcaption>[\s\S]*?<\/figcaption>/i,'<figcaption>'+escape(caption)+'</figcaption>')
