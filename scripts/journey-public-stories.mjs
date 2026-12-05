@@ -51,6 +51,10 @@ const addedStories=[
 ];
 const sequence=['roots','life','service','interview','press','identity','fraud','fatherhood','radio','music'];
 const edition=sequence.map(id=>[...stories,...addedStories].find(r=>r[0]===id));
+const playerLabels=[
+ ['נגן באתר','סגור נגן'],['Play here','Close player'],
+ ['Смотреть здесь','Закрыть плеер'],['شغّل هنا','أغلق المشغّل'],
+];
 const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3};
 const css=`
 .journey-sources{margin:1rem auto;padding:1rem clamp(1rem,4vw,2rem);max-width:72rem;color:#f5edde;background:#181b17;border:1px solid #666455;border-radius:1rem}
@@ -62,6 +66,17 @@ const css=`
 .journey-sources a,.journey-sources-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;max-width:100%;overflow-wrap:anywhere}
 .journey-sources a{margin-top:auto;color:#ffdb9b}.journey-sources a:focus-visible,.journey-sources-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .journey-source-path{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .85rem;border-block-start:1px solid #57594d;margin-block-start:1rem;padding-block-start:.45rem}.journey-source-path a{color:#ffdb9b}.journey-source-path strong{width:100%;color:#f5edde}
+ .journey-video-frame{position:relative;margin-block-end:.5rem}
+.journey-video-frame img{margin:0}
+.journey-video-frame [hidden]{display:none!important}
+.journey-video-frame .seven-media-slot:not([hidden]){aspect-ratio:16/9;background:#090b09}
+.journey-video-frame iframe{display:block;aspect-ratio:16/9;width:100%;height:100%;border:0}
+.journey-video-frame button{font:inherit;font-weight:750;min-height:44px;color:#fff;border:1px solid #d6ba82;border-radius:5px;cursor:pointer}
+.journey-video-frame button:focus-visible{outline:3px solid #ffdb9b;outline-offset:3px}
+.journey-video-frame:has(.seven-media-slot[hidden]) button{position:absolute;inset:0;width:100%;text-align:start;display:flex;align-items:flex-end;padding:.65rem;background:linear-gradient(transparent 55%,rgba(0,0,0,.86));border-color:transparent;border-radius:.35rem;text-shadow:0 1px 4px #000}
+.journey-video-frame:has(.seven-media-slot[hidden]) button::before{content:"▶";margin-inline-end:.45rem}
+.journey-video-frame:has(.seven-media-slot:not([hidden])) img{display:none}
+.journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:#252820;padding:.3rem .65rem;margin-block-end:.35rem}
 #journey-public-echo{scroll-margin-block-start:4rem}
 @media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}}
@@ -76,7 +91,15 @@ export async function installJourneyPublicStories(output){
   const types=[own,press,external,shared];
   const prefix=lang==='he'?'':'/'+lang;
   const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/influence/#music-archive',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
-  const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>`<article data-journey-story="${id}">${img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:''}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${esc(t[i])}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`).join('');
+  const [play,close]=playerLabels[i];
+  const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
+    const title=esc(t[i]);
+    const playable=img&&url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
+    const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:'';
+    const box=playable?`<div class="journey-video-frame">${photo}<button type="button" data-seven-play data-seven-close="${esc(close)}" aria-expanded="false" aria-controls="journey-video-${id}" hidden>${esc(play)}</button><div id="journey-video-${id}" class="seven-media-slot" hidden></div></div>`:photo;
+    const hook=playable?` data-seven-embed="https://www.youtube-nocookie.com/embed/${playable}" data-seven-player-title="${title}"`:'';
+    return `<article data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`;
+  }).join('');
   const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
@@ -89,7 +112,7 @@ export async function installJourneyPublicStories(output){
   const translate=fragment=>fragment.replace(/>([^<]+)</g,(whole,value)=>words.has(value.trim())?'> '+esc(words.get(value.trim()))+' <':whole)
      .replace(/aria-label="שבעת פרקי המסע"/g,()=>`aria-label="${esc(words.get('שבעת פרקי המסע'))}"`);
   const local=words?s.replace(/<section\b[^>]*id="(?:seven|work)"[^>]*>[\s\S]*?<\/section>/gi,translate):s;
-  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<style data-journey-public-stories>${css}</style></head>`);
+  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
   await fs.writeFile(file,next);
  }
 }
