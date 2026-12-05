@@ -75,7 +75,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   // Mix original and externally distributed sources without treating platform counters as a ranking.
   const selected=['instagram-pinned-20251024','facebook-fatherhood-statusim','instagram-russian-identity-statusim','facebook-mial-hohavim','instagram-grandmother-scam-statusim','facebook-owned-video-715032976227492','instagram-fatherhood-statusim-20230220','instagram-pinned-20250104','instagram-abba-rusi-20251114','facebook-hazinor-legacy-hit'];
   const moments=selected.map(id=>s.find(r=>r.id===id)).filter(Boolean);
-  const candidates=[...feature.slice(0,1),...moments.slice(0,2),...feature.slice(1,2),...moments.slice(2,4),...impact.slice(0,1),...moments.slice(4,6),...feature.slice(2,3),...moments.slice(6),...impact.slice(1),...feature.slice(3)];
+  const candidates=[...feature.slice(0,1),...moments.slice(0,2),...feature.slice(1,2),...moments.slice(2,4),...impact.slice(0,1),...moments.slice(4,6),...feature.slice(2,3),...moments.slice(6),...impact.slice(1),...s.filter(r=>r.id==='youtube-short-public-ZqxzyLiC87k'||r.id==='youtube-short-public-fLfi0lt5sWE'),...feature.slice(3)];
   const seen=new Set();
   const primary=candidates.filter(r=>{const key=playerFor(r.url)?.url||r.url;if(!key||seen.has(key))return false;seen.add(key);return true;});
   if(feature.length<4||!s.length||!m.length)throw new Error('Atlas source coverage unexpectedly low');

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "verified_at": "2026-12-04",
-  "policy": "Public oEmbed response matched media ID. Account attribution via Metricool or YouTube author URL. No raw private captions, ephemeral CDN images or aggregated reach. Playback not tested.",
+  "policy": "Public publisher metadata or oEmbed matched the media ID; owned accounts are attributed explicitly. External platform measurements are dated and not aggregated. No raw private captions or ephemeral CDN claims. Playback not tested.",
   "records": [
     {
       "id": "tiktok-public-7704679704673996053",
@@ -500,6 +500,48 @@
       "url": "https://www.youtube.com/watch?v=3mG7qVapcII",
       "verification": {
         "method": "YouTube public oEmbed HTTP 200 matching video ID and @Igor.vepretski author URL",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "youtube-short-public-ZqxzyLiC87k",
+      "platform": "YouTube Shorts",
+      "date": "2024-02-20",
+      "kind": "owner_video",
+      "title": "בוקר שגרתי שלי #אקסל #היפהופ #רוןנשר #ישראל #ראפישראלי",
+      "summary": "",
+      "url": "https://www.youtube.com/shorts/ZqxzyLiC87k",
+      "owned": true,
+      "theme": "music",
+      "metrics": {
+        "views": 13244
+      },
+      "metric_source": "YouTube · public watch page snapshot",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "Public YouTube watch page: matching video ID, original channel ID, publication date and item viewCount",
+        "checked_at": "2026-12-04",
+        "playback": "not tested"
+      }
+    },
+    {
+      "id": "youtube-short-public-fLfi0lt5sWE",
+      "platform": "YouTube Shorts",
+      "date": "2024-03-24",
+      "kind": "owner_video",
+      "title": "אבא בפורים 🤣",
+      "summary": "",
+      "url": "https://www.youtube.com/shorts/fLfi0lt5sWE",
+      "owned": true,
+      "theme": "fatherhood",
+      "metrics": {
+        "views": 8341
+      },
+      "metric_source": "YouTube · public watch page snapshot",
+      "metric_as_of": "2026-12-04",
+      "verification": {
+        "method": "Public YouTube watch page: matching video ID, original channel ID, publication date and item viewCount",
         "checked_at": "2026-12-04",
         "playback": "not tested"
       }
