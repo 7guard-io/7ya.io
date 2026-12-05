@@ -25,6 +25,7 @@ import { installImpactLibrary } from './impact-library-build.mjs';
 import { installOriginalScreeningRoom } from './original-screening-room.mjs';
 import { installIgorContext } from './igor-context-build.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
+import { installPersonalEditorial } from './personal-editorial-build.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
@@ -332,6 +333,7 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
 await installIgorContext(output);
 await installOriginalScreeningRoom(output);
 await installImpactVoices(output);
+await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {
