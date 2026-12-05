@@ -26,3 +26,8 @@ Compare open PR count, age of unverified merges, preview completion, browser tes
 
 ## Rollback
 Revert the focused validation PR. No production configuration or content is modified by this decision and browser harness.
+
+## Follow-up: both production origins checked independently
+Fresh read-only probes returned HTTP 200 on both 7ya.io and 7ya-io.pages.dev, with identical stale source SHA e4fa1322822e12a20f3fd608740337d8bf333fde. Main includes PR #526 at 2f67efdee04664b572a4feea811f10bb73372147. The immutable #525 preview returned its exact head SHA fb9899f4bee18ff9a84f6d34576df5fda834b6c7. All four localized Talk previews contain the three original source links and poster references. This narrows the discrepancy to production publication or build selection, not just custom-domain routing; actual cause still requires deployment logs.
+
+Use `node scripts/check-deployed-revision.mjs <full-intended-sha>` for both production origins, or pass an explicit immutable preview origin. The gate rejects stale commits, incorrect provider/artifact and HTTP failures. Unit tests use mocked responses. It does not prove actual visual or playback quality, nor perform deployments.
