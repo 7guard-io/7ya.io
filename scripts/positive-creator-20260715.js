@@ -12,6 +12,33 @@
   const journeyStatus = document.querySelector('#journeyStatus');
   const journeySelections = {};
   let mode = 'clarify';
+  const locale = ['he','en','ru','ar'].includes(document.documentElement.lang) ? document.documentElement.lang : 'he';
+  const language = {
+    he:{you:'אתם',wait:'מכין צעד מעשי…',ready:'הבחירות נשמרו. אפשר לבנות טיוטה שאפשר לערוך.',progress:(n,t)=>'נבחרו '+n+' מתוך '+t+' שלבים.',done:'הטיוטה מוכנה לעריכה. היא לא נשלחה.',draft:(a,b,c)=>'נקודת ההתחלה שלי: '+a+'. דרך הביטוי שלי: '+b+'. הזמן שיש לי: '+c+'. עזרו לי לבחור קהל, מטרה וצעד ראשון שאפשר לבצע.',prompt:s=>s,labels:['המטרה','עכשיו','היום','השבוע','זרע לתוכן','בדיקת אמת','זווית','פתיח'],local:'טיוטה מקומית',reflection:'הכוונה ברורה. עכשיו הופכים אותה לצעד.',next:'כתבו משפט אחד שמסביר מה אתם רוצים שהקהל יבין או יעשה.'},
+    en:{you:'You',wait:'Preparing a practical next step…',ready:'All choices are set. Build an editable draft.',progress:(n,t)=>n+' of '+t+' steps selected.',done:'The draft is ready to edit. It has not been sent.',draft:(a,b,c)=>'My starting point: '+a+'. My preferred format: '+b+'. Time available: '+c+'. Help me choose an audience, a goal and a practical first step.',prompt:s=>'Help me with this: '+s+'. Suggest a concrete first step I can try.',labels:['Goal','Now','Today','This week','Content starter','Evidence check','Angle','Hook'],local:'Local draft',reflection:'The online service is unavailable. Here is a starter you can use without it.',next:'Name one person you want to reach, one idea you want them to understand, and one action you can take today.'},
+    ru:{you:'Вы',wait:'Готовим следующий шаг…',ready:'Все варианты выбраны. Можно составить редактируемый черновик.',progress:(n,t)=>'Выбрано шагов: '+n+' из '+t+'.',done:'Черновик готов к редактированию. Он не отправлен.',draft:(a,b,c)=>'Моя отправная точка: '+a+'. Предпочитаемый формат: '+b+'. Сколько у меня времени: '+c+'. Помогите выбрать аудиторию, цель и первый выполнимый шаг.',prompt:s=>'Помогите мне с задачей: '+s+'. Предложите первый шаг, который я могу сделать.',labels:['Цель','Сейчас','Сегодня','На этой неделе','Заготовка','Проверка источников','Ракурс','Зачин'],local:'Локальный черновик',reflection:'Сетевой сервис недоступен. Вот заготовка, с которой можно начать без него.',next:'Назовите одного человека, к которому хотите обратиться, одну мысль и один шаг, доступный сегодня.'},
+    ar:{you:'أنت',wait:'جارٍ إعداد خطوة عملية…',ready:'اكتملت الاختيارات. يمكنك إنشاء مسودة قابلة للتعديل.',progress:(n,t)=>'الخطوات المختارة: '+n+' من '+t+'.',done:'المسودة جاهزة للتعديل ولم تُرسل.',draft:(a,b,c)=>'نقطة بدايتي: '+a+'. طريقة التعبير التي أفضلها: '+b+'. الوقت المتاح: '+c+'. ساعدني في اختيار الجمهور والهدف وخطوة أولى قابلة للتنفيذ.',prompt:s=>'ساعدني في هذه المهمة: '+s+'. اقترح خطوة أولى يمكنني تجربتها.',labels:['الهدف','الآن','اليوم','هذا الأسبوع','بداية المحتوى','التحقق من الأدلة','زاوية الطرح','الافتتاحية'],local:'مسودة محلية',reflection:'الخدمة غير متاحة حالياً. يمكنك البدء بهذه المسودة من دونها.',next:'حدّد شخصاً تريد الوصول إليه، وفكرة واحدة تريد إيصالها، وخطوة يمكنك اتخاذها اليوم.'},
+  }[locale];
+  const format = new Intl.NumberFormat(locale);
+  function selectMode(next) {
+    mode = next;
+    modeButtons.forEach(item => {
+      const active = item.dataset.mode === next;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function localizedHref(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    try {
+      const url = new URL(value, location.origin);
+      if (url.username || url.password || !['http:','https:'].includes(url.protocol)) return '';
+      if (url.origin !== location.origin) return url.protocol === 'https:' ? url.href : '';
+      const path = url.pathname.replace(/^\/(?:he|en|ru|ar)(?=\/|$)/, '') || '/';
+      return (locale==='he'?'':'/'+locale)+path+url.search+url.hash;
+    } catch { return ''; }
+  }
+
 
   const escapeHtml = value => String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -34,7 +61,7 @@
     if (!log) return;
     const article = document.createElement('article');
     article.className = 'message user';
-    article.innerHTML = `<span>YOU</span><p>${escapeHtml(text)}</p>`;
+    article.innerHTML = `<span>${escapeHtml(language.you)}</span><p dir="auto">${escapeHtml(text)}</p>`;
     log.append(article);
     log.scrollTop = log.scrollHeight;
   }
@@ -43,7 +70,7 @@
     if (!log) return null;
     const article = document.createElement('article');
     article.className = 'message assistant';
-    article.innerHTML = '<span>7YA · WITH IGOR VEPRETSKI</span><p>מקשיב לקול, מזהה למי הוא יכול לעזור ובונה צעד מעשי…</p>';
+    article.innerHTML = '<span>7YA · WITH IGOR VEPRETSKI</span><p>'+escapeHtml(language.wait)+'</p>';
     log.append(article);
     log.scrollTop = log.scrollHeight;
     return article;
@@ -57,23 +84,23 @@
       ? `<ul>${data.content_seed.outline.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
       : '';
     const evidence = Array.isArray(data?.evidence_notes) && data.evidence_notes.length
-      ? `<section><b>בדיקת אמת</b><ul>${data.evidence_notes.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`
+      ? `<section><b>${escapeHtml(language.labels[5])}</b><ul>${data.evidence_notes.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`
       : '';
     const answerLinks = Array.isArray(data?.links)
-      ? `<div class="answer-links">${data.links.slice(0, 3).map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</div>`
+      ? `<div class="answer-links">${data.links.slice(0, 3).flatMap(item => { const href=localizedHref(item?.href);return href?[`<a href="${escapeHtml(href)}">${escapeHtml(item.label)}</a>`]:[]; }).join('')}</div>`
       : '';
     const seed = data?.content_seed && (data.content_seed.hook || data.content_seed.angle || outline)
-      ? `<section><b>זרע לתוכן</b>${data.content_seed.hook ? `<p><strong>Hook:</strong> ${escapeHtml(data.content_seed.hook)}</p>` : ''}${data.content_seed.angle ? `<p><strong>זווית:</strong> ${escapeHtml(data.content_seed.angle)}</p>` : ''}${outline}</section>`
+      ? `<section><b>${escapeHtml(language.labels[4])}</b>${data.content_seed.hook ? `<p><strong>${escapeHtml(language.labels[7])}:</strong> ${escapeHtml(data.content_seed.hook)}</p>` : ''}${data.content_seed.angle ? `<p><strong>${escapeHtml(language.labels[6])}:</strong> ${escapeHtml(data.content_seed.angle)}</p>` : ''}${outline}</section>`
       : '';
 
     article.innerHTML = `
       <span>7YA · WITH IGOR VEPRETSKI · ${escapeHtml(data.mode || 'local-coach')}</span>
-      <p>${escapeHtml(data.reflection || 'הכוונה ברורה. עכשיו הופכים אותה לצעד.')}</p>
+      <p>${escapeHtml(data.reflection || language.reflection)}</p>
       <div class="answer-grid">
-        <section><b>המטרה</b><p>${escapeHtml(data.goal || 'לזקק מסר אחד שניתן ליצור ולפרסם.')}</p></section>
-        <section><b>עכשיו</b><p>${escapeHtml(data.next_step || 'כתבו משפט אחד שמסביר מה אתם רוצים שהקהל יבין או יעשה.')}</p></section>
-        ${data.today ? `<section><b>היום</b><p>${escapeHtml(data.today)}</p></section>` : ''}
-        ${data.this_week ? `<section><b>השבוע</b><p>${escapeHtml(data.this_week)}</p></section>` : ''}
+        <section><b>${escapeHtml(language.labels[0])}</b><p>${escapeHtml(data.goal || language.next)}</p></section>
+        <section><b>${escapeHtml(language.labels[1])}</b><p>${escapeHtml(data.next_step || language.next)}</p></section>
+        ${data.today ? `<section><b>${escapeHtml(language.labels[2])}</b><p>${escapeHtml(data.today)}</p></section>` : ''}
+        ${data.this_week ? `<section><b>${escapeHtml(language.labels[3])}</b><p>${escapeHtml(data.this_week)}</p></section>` : ''}
         ${seed}
         ${evidence}
       </div>
@@ -89,6 +116,7 @@
 
   function localCoach(message, selectedMode) {
     const text = normalize(message);
+    if (locale !== 'he') return {reflection:language.reflection, goal:inferGoal(text), next_step:language.next, mode:language.local};
     const lower = text.toLowerCase();
     const isVideo = /וידאו|סרטון|reel|tiktok|ריל/.test(lower);
     const isPost = /פוסט|מאמר|טקסט|linkedin|facebook/.test(lower);
@@ -195,7 +223,7 @@
     const response = await fetch('/api/guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, path: location.pathname, mode: 'creator', creator_mode: selectedMode }),
+      body: JSON.stringify({ message, path: location.pathname, mode: 'creator', creator_mode: selectedMode, locale }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
@@ -206,7 +234,8 @@
   promptButtons.forEach(button => {
     button.addEventListener('click', () => {
       if (!input) return;
-      input.value = button.dataset.prompt || '';
+      const experiment = button.closest('.tools-good article')?.querySelector('h3')?.textContent?.trim();
+      input.value = locale==='he' ? (button.dataset.prompt || '') : language.prompt(experiment || button.textContent.trim());
       input.focus();
     });
   });
@@ -215,13 +244,13 @@
     const selectedCount = Object.keys(journeySelections).length;
     if (journeyButton) journeyButton.disabled = selectedCount !== journeyGroups.length;
     if (journeyStatus) journeyStatus.textContent = selectedCount === journeyGroups.length
-      ? 'המסלול מוכן. נבנה טקסט פתיחה שתוכלו לערוך.'
-      : `נבחרו ${selectedCount} מתוך ${journeyGroups.length} שלבים.`;
+      ? language.ready : language.progress(format.format(selectedCount),format.format(journeyGroups.length));
   }
 
   journeyGroups.forEach(group => {
     const key = group.dataset.journeyKey;
     group.querySelectorAll('button[data-value]').forEach(button => {
+      button.setAttribute('aria-pressed','false');
       button.addEventListener('click', () => {
         group.querySelectorAll('button[data-value]').forEach(item => {
           item.classList.remove('selected');
@@ -229,11 +258,8 @@
         });
         button.classList.add('selected');
         button.setAttribute('aria-pressed', 'true');
-        journeySelections[key] = button.dataset.value || '';
-        if (/לעזור|מיזם|קהילה/.test(journeySelections.starting_point || '')) {
-          mode = 'impact';
-          modeButtons.forEach(item => item.classList.toggle('active', item.dataset.mode === 'impact'));
-        }
+        journeySelections[key] = locale==='he' ? (button.dataset.value || '') : button.textContent.trim();
+        if (key==='starting_point' && /לעזור|מיזם|קהילה/.test(button.dataset.value || '')) selectMode('impact');
         updateJourneyState();
       });
     });
@@ -241,19 +267,14 @@
 
   journeyButton?.addEventListener('click', () => {
     if (!input || Object.keys(journeySelections).length !== journeyGroups.length) return;
-    input.value = `אני מגיע/ה עכשיו מהמקום הבא: ${journeySelections.starting_point}. דרך הביטוי הטבעית לי היא ${journeySelections.expression}. לצעד הראשון יש לי ${journeySelections.horizon}. עזור לי להבין מה חשוב לי, למי אוכל להועיל ומה הצעד המעשי הראשון שלי.`;
+    input.value = language.draft(journeySelections.starting_point, journeySelections.expression, journeySelections.horizon);
     input.focus();
-    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (journeyStatus) journeyStatus.textContent = 'הכנו התחלה אישית. אפשר לערוך אותה ואז ללחוץ “בואו נבנה”.';
+    input.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
+    if (journeyStatus) journeyStatus.textContent = language.done;
   });
 
-  modeButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      modeButtons.forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
-      mode = button.dataset.mode || 'clarify';
-    });
-  });
+  selectMode(mode);
+  modeButtons.forEach(button => button.addEventListener('click', () => selectMode(button.dataset.mode || 'clarify')));
 
   const requestedPrompt = new URLSearchParams(window.location.search).get('prompt');
   if (requestedPrompt && input) {
@@ -262,10 +283,10 @@
       youth: 'אני רוצה לבנות ניסוי בטוח לביטוי ויצירה עבור בני נוער, בלי לאסוף מידע רגיש ובלי להציג תכנון כתוצאה שכבר קרתה.',
       evidence: 'אני רוצה לבנות כלי קהילתי פשוט שמלמד להפריד בין עובדה, זיכרון, דעה ושאיפה לפני פרסום.',
     };
-    if (prompts[requestedPrompt]) {
-      input.value = prompts[requestedPrompt];
-      mode = 'impact';
-      modeButtons.forEach(item => item.classList.toggle('active', item.dataset.mode === 'impact'));
+    if (Object.hasOwn(prompts,requestedPrompt)) {
+      const shortcuts={en:{'public-good':'technology that helps a community',youth:'a safe creative pilot for young people',evidence:'a community tool for checking evidence'},ru:{'public-good':'технология, которая помогает сообществу',youth:'безопасный творческий пилот для подростков',evidence:'инструмент для проверки источников'},ar:{'public-good':'تقنية تساعد المجتمع',youth:'تجربة إبداعية آمنة للشباب',evidence:'أداة مجتمعية للتحقق من الأدلة'}};
+      input.value = locale==='he'?prompts[requestedPrompt]:language.prompt(shortcuts[locale][requestedPrompt]);
+      selectMode('impact');
       requestAnimationFrame(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     }
   }
