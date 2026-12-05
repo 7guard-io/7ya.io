@@ -40,6 +40,7 @@ export const aliasRoutes = new Map([
   ['systems', '/7ya/'],
   ['public-service', '/journey/'],
   ['music', '/influence/#music-archive'],
+  ['academy', '/research/#academy'],
 ]);
 
 export const publicRouteDirectories = [
