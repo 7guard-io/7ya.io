@@ -29,3 +29,8 @@
 :is(#press-archive,#press-preview,#press-history,#editorial-writing){scroll-margin-block-start:1.5rem}
 @media(max-width:390px){.recording-edition .press-chip-guide a{padding-inline:5px;font-size:.78rem;gap:3px}.press-chip-guide .press-chip-arrow{display:none}}
 @media(max-width:395px){.press-chip-guide>div{gap:5px}}
+
+/* The press list uses the shared site navigation; keep the reading area compact. */
+.press-intro.hero{padding-block:clamp(16px,4vw,52px) clamp(12px,2vw,24px)}
+.press-intro h1{font-size:clamp(2rem,6vw,4.25rem);line-height:1.03;letter-spacing:normal;overflow-wrap:anywhere}
+.press-intro .lead{margin-block:8px 0}
