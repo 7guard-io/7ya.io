@@ -76,6 +76,7 @@ export const publicRootFiles = [
 export const publicDataDirectories = ['assets', 'knowledge'];
 
 export const publicStyleFiles = [
+  'igor-context-20261205.css',
   'impact-library-20261205.css',
   'publication-atlas-20261204.css',
   'recordings-edition.css',
