@@ -1,6 +1,31 @@
 // Route-specific visitor copy for pages whose Hebrew source is projected into EN/RU/AR.
 // Exact visible-text mapping keeps the static build deterministic and testable.
 const rows = [
+  // Public-response workspace: translate the interface, not the evidence itself.
+  ["נתחו נושא עכשיו","Explore a topic","Изучить тему","استكشف موضوعاً"],
+  ["נושא או שאלה","Topic or question","Тема или вопрос","موضوع أو سؤال"],
+  ["אבהות, StartOn, חינוך, עלייה, TikTok…","Fatherhood, StartOn, education, immigration, TikTok…","Отцовство, StartOn, образование, иммиграция, TikTok…","الأبوة، StartOn، التعليم، الهجرة، TikTok…"],
+  ["מצב ניתוח","Analysis mode","Режим анализа","وضع التحليل"],
+  ["האותות החזקים","Strongest signals","Самые заметные отклики","أقوى مؤشرات التفاعل"],
+  ["חיזוק חיובי מאומת","Verified positive framing","Подтверждённая положительная подача","تقديم إيجابي موثق"],
+  ["עומק שיחה","Discussion depth","Глубина обсуждения","عمق النقاش"],
+  ["מקורות חיצוניים","External sources","Внешние источники","مصادر خارجية"],
+  ["נתחו את המאגר","Search the archive","Искать в архиве","ابحث في الأرشيف"],
+  ["טוען את מאגר ההיענות הציבורית…","Loading the public response archive…","Загрузка архива публичных откликов…","جارٍ تحميل أرشيف التفاعل العام…"],
+  ["מה הציבור חיזק?","What did people respond to?","На что откликнулись люди?","مع ماذا تفاعل الجمهور؟"],
+  ["חפשו נושא, פלטפורמה או פרק חיים. המנוע מדרג אותות לפי מקור, תאריך, עומק שיחה והיקף אינטראקציה.","Search by topic, platform or chapter of my life. Results are ordered by source, date, discussion and interaction.","Ищите по теме, платформе или главе моей жизни. Результаты учитывают источник, дату, обсуждение и взаимодействия.","ابحث حسب الموضوع أو المنصة أو فصل من حياتي. يراعي الترتيب المصدر والتاريخ والنقاش والتفاعل."],
+  ["תמונת היענות מתועדת","Documented public response","Документированный публичный отклик","التفاعل العام الموثق"],
+  ["מכין תמונת מצב","Preparing the archive results","Подготовка результатов архива","جارٍ إعداد نتائج الأرشيف"],
+  ["המערכת מחברת בין אותות מדידים למקורות הציבוריים שלהם.","Each measurable signal links back to its public source.","Каждый измеримый отклик связан с его открытым источником.","يرتبط كل مؤشر قابل للقياس بمصدره العام."],
+  ["מנוע מהיר שמחבר בין פוסטים, תגובות, שיתופים, מדדי חשיפה, הפצות חיצוניות וסיקור — ומפריד בין עוצמת היענות לבין חיזוק חיובי מפורש.","Explore posts, comments, shares and independent coverage. A large response is not the same as explicit support.","Публикации, комментарии, репосты и независимое освещение. Сильный отклик не равен явной поддержке.","استكشف المنشورات والتعليقات والمشاركات والتغطية المستقلة. كثرة التفاعل لا تعني دعماً صريحاً."],
+  ["חוזה אמינות:","How to read the evidence:","Как читать данные:","كيف تقرأ الأدلة:"],
+  ["היענות אינה בהכרח הסכמה. צפייה אינה בהכרח השפעה. מצב חיובי מוגבל למסגור חיובי או בונה שמופיע במקור חיצוני; סיווג טקסט תגובות דורש בדיקה אנושית. שמות מגיבים וטקסטים גולמיים אינם נחשפים אוטומטית.","Responses do not establish agreement; views do not establish impact. Positive framing requires an independent source. Comment interpretation requires human review; names and raw comments are not displayed automatically.","Отклик не доказывает согласие, а просмотры — влияние. Положительная подача требует независимого источника. Толкование комментариев проверяет человек; имена и исходные комментарии автоматически не отображаются.","لا يثبت التفاعل الموافقة، ولا تثبت المشاهدات الأثر. يتطلب التقديم الإيجابي مصدراً مستقلاً. يلزم تحقق بشري لتفسير التعليقات، ولا تظهر الأسماء والنصوص الخام تلقائياً."],
+  ["כיסוי מאגר ההיענות","Response archive coverage","Охват архива откликов","نطاق أرشيف التفاعل"],
+  ["רשומות ציבוריות קנוניות","Canonical public records","Основные публичные записи","السجلات العامة الأساسية"],
+  ["אותות היענות מחוזקים","Corroborated responses","Подтверждённые отклики","مؤشرات تفاعل مدعومة"],
+  ["רשומות תגובה מאומתות ב־TikTok LIVE","Verified TikTok LIVE comment records","Проверенные записи комментариев TikTok LIVE","سجلات تعليقات TikTok LIVE موثقة"],
+  ["שפות ממשק","Interface languages","Языки интерфейса","لغات الواجهة"],
+  ["המערכת קוראת את שכבת המקורות המקומית של 7YA במהירות, בלי למסור את השאילתה לצד שלישי ובלי לפרסם דבר בשם איגור.","Search runs on this site. Your query is not sent to a third party, and nothing is posted on my behalf.","Поиск выполняется на этом сайте. Запрос не отправляется третьим сторонам, и ничего не публикуется от моего имени.","يعمل البحث على هذا الموقع. لا يُرسل استعلامك إلى طرف ثالث ولا يُنشر شيء باسمي."],
   // Front-door headlines: keep the same line breaks and emphasis in every locale.
   ["לא אוסף.", "More than a collection.", "Не просто коллекция.", "أكثر من مجرد مجموعة."],
   ["יקום חי.", "A living archive.", "Живой архив.", "أرشيف حي."],
