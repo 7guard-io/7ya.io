@@ -18,7 +18,7 @@ jobs:
   validate:
     name: Shared local and CI release gate
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -34,6 +34,33 @@ jobs:
 
       - name: Run the exact release gate
         run: npm run release:gate
+
+      - name: Check TypeScript and core tests
+        run: npm run typecheck && npm test
+
+      - name: Install isolated browser validation tooling
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Check browser acceptance in four languages and two viewports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/7ya-qa-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/ -o /dev/null
+          node scripts/check-browser-acceptance.mjs http://127.0.0.1:4173/ qa-visual
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 7ya-browser-acceptance-${{ github.run_id }}
+          path: qa-visual/
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Upload deterministic artifact manifest
         if: always()
