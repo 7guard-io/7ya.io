@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {compileImpact,standout,directPost} from './impact-library-build.mjs';
+const read=async f=>JSON.parse(await fs.readFile(new URL('../knowledge/'+f,import.meta.url),'utf8'));
+const dump=await read('impact-public-posts-20261205.json');
+const corpus=await read('social-corpus-20260918.json');
+const rows=compileImpact(dump.records,corpus.moments);
+test('deduplicates by platform post identity and removes trackers',()=>{
+ assert.equal(new Set(rows.map(x=>x.platform+':'+x.id)).size,rows.length);
+ assert.equal(directPost('https://www.instagram.com/igor.vepretski/'),null);
+ assert.equal(directPost('https://www.facebook.com/share/p/123'),null);
+ assert.equal(directPost('https://www.youtube.com/watch?v=ZqxzyLiC87k&feature=share')[2],'https://www.youtube.com/watch?v=ZqxzyLiC87k');
+ assert.equal(directPost('https://evil.example/watch?v=ZqxzyLiC87k'),null);
+ assert.equal(directPost('https://www.tiktok.com/@igor.vepretski/video/7704679704673996053?utm_source=test')[2],'https://www.tiktok.com/@igor.vepretski/video/7704679704673996053');
+});
+test('preserves dates and source of metric, does not promote profiles or merge metric types',()=>{
+ const t=rows.find(r=>r.id==='7704679704673996053');assert.equal(t.metrics.views,90850);assert.equal(t.metrics.shares,1613);
+ const ig=rows.find(r=>r.id==='DQMkhhJjA_f');assert.equal(ig.metrics.plays,133300);assert.equal(ig.metrics.views,undefined);
+ assert.ok(rows.flatMap(r=>r.metrics?.views??[]).every(n=>n!==213000));
+ assert.ok(rows.every(r=>!r.metrics||(r.asOf&&r.source)));
+ assert.deepEqual([...new Set(standout(rows).map(r=>r.platform))],['TikTok','Instagram','Facebook','YouTube']);
+});
+test('snapshot source coverage is bounded and TikTok totals count posts, not people',()=>{
+ const t=rows.filter(r=>r.platform==='TikTok'&&r.source==='TikTok via Metricool');
+ assert.equal(t.length,118);assert.equal(t.reduce((n,r)=>n+r.metrics.views,0),289864);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.shares,0),2120);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.comments,0),1002);
+ assert.equal(dump.records.filter(r=>r.platform==='YouTube').length,339);
+});

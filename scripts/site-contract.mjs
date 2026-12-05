@@ -76,6 +76,7 @@ export const publicRootFiles = [
 export const publicDataDirectories = ['assets', 'knowledge'];
 
 export const publicStyleFiles = [
+  'impact-library-20261205.css',
   'publication-atlas-20261204.css',
   'recordings-edition.css',
   'media-facades-20261204.css',
@@ -129,6 +130,7 @@ export const publicStyleFiles = [
 ];
 
 export const publicScriptFiles = [
+  'impact-library-20261205.js',
   'publication-atlas-20261204.js',
   'recording-player.js',
   'media-facades-20261204.js',

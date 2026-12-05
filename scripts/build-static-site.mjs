@@ -20,6 +20,7 @@ import { installResearchLibrary } from './research-library.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
 import { installMusicArchive } from './music-archive.mjs';
+import { installImpactLibrary } from './impact-library-build.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
@@ -306,6 +307,7 @@ for (const locale of ['he', 'en', 'ru', 'ar']) {
   await fs.writeFile(file, addChapterSources(await fs.readFile(file, 'utf8'), locale, ''), 'utf8');
 }
 await installPublicationAtlas(output);
+await installImpactLibrary(output);
 await installSocialImpactTimeline(output);
 await installVisualHistory(output);
 await addSocialPostsEdition(output);
