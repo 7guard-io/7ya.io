@@ -1,0 +1,100 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const copy={
+ he:['פוסטים בולטים והשפעה לאורך השנים','מה פרסמתי, איך הקהל הגיב, ואילו סיפורים עברו לעמודים אחרים.','לכל הפרסומים והמדדים','הפרסומים הבולטים עם נתונים','לארכיון ומסננים','חיפוש לפי כותרת','כל הפלטפורמות','כל סוגי הפרסום','מקורי','הפצה חיצונית','עוד פרסומים','לפתיחה במקור','צילומי מצב, לא מדדים חיים ולא ספירה של אנשים ייחודיים. לא מחברים צפיות בין פלטפורמות.','YouTube: פלייליסט ההעלאות הציבוריות. TikTok: פוסטים שנמצאו דרך חשבון אחד ב־2026. פייסבוק ואינסטגרם: מקורות ציבוריים שנאספו עד כה, לא כל החשבונות או השנים.','אין מדד מאומת לפרסום','צפיות','לייקים','תגובות','שיתופים','שמירות','תגובות־רגש','צילומי מצב לפרסום','פתיחת רשימת הפרסומים','אין התאמות','פרסומים','המסע המלא','ציר ההשפעה','הפרסומים לא נטענו. אפשר לנסות שוב או לפתוח את המקורות.'],
+ en:['Standout posts and impact over time','What I published, how people responded, and which stories were picked up by other pages.','See posts and metrics','Standout posts with evidence','Archive and filters','Search by title','All platforms','All publication types','Original','Reposted by others','More posts','Open original source','Dated snapshots, not live counters or unique people. Views are not added across platforms.','YouTube: public uploads playlist. TikTok: posts available from one account in 2026. Facebook and Instagram: public sources found so far, not every account or year.','No verified metric for this post','views','likes','comments','shares','saves','reactions','post-level snapshots','Open searchable archive','No matches','posts','The full journey','Impact timeline','The archive could not load. Try again or open the original sources.'],
+ ru:['Заметные публикации и отклик за разные годы','Что я публиковал, как отвечали люди и какие истории подхватывали другие страницы.','Публикации и показатели','Заметные публикации с данными','Архив и фильтры','Поиск по заголовку','Все платформы','Все типы публикаций','Оригинал','Публикация на другой странице','Ещё публикации','Открыть источник','Снимки показателей, а не текущие счётчики или число уникальных людей. Просмотры разных платформ не складываются.','YouTube: список публичных загрузок. TikTok: доступные публикации одного аккаунта за 2026 год. Facebook и Instagram: найденные публичные источники, не все аккаунты и годы.','Нет подтверждённых показателей','просмотров','лайков','комментариев','репостов','сохранений','реакций','снимки по публикациям','Открыть архив с поиском','Нет совпадений','публикаций','Весь путь','Хронология отклика','Архив не загрузился. Повторите попытку или откройте источники.'],
+ ar:['أبرز المنشورات والأثر عبر السنوات','ما نشرته، وكيف تفاعل الجمهور، وأي القصص أعادت صفحات أخرى نشرها.','المنشورات والمؤشرات','منشورات بارزة ببيانات موثقة','الأرشيف والتصفية','البحث في العناوين','كل المنصات','كل أنواع المنشورات','أصلي','إعادة نشر من جهة أخرى','المزيد من المنشورات','فتح المصدر الأصلي','لقطات مؤرخة وليست عدادات مباشرة أو أعداد أشخاص فريدين. لا نجمع المشاهدات بين المنصات.','يوتيوب: قائمة المقاطع العامة. تيك توك: المنشورات المتاحة من حساب واحد في 2026. فيسبوك وإنستغرام: المصادر العامة المتاحة حتى الآن، لا جميع الحسابات أو السنوات.','لا توجد مؤشرات موثقة لهذا المنشور','مشاهدات','إعجابات','تعليقات','مشاركات','حفظ','تفاعلات','لقطات لكل منشور','فتح الأرشيف القابل للبحث','لا نتائج مطابقة','منشورات','المسيرة كاملة','التسلسل الزمني للأثر','تعذر تحميل الأرشيف. حاول مرة أخرى أو افتح المصادر الأصلية.']
+};
+const keys=['views','likes','comments','shares','saves','reactions','plays'];
+const playCopy={he:'הפעלות',en:'plays',ru:'воспроизведений',ar:'مرات تشغيل'};
+const sampleCopy={he:'סיכום הפוסטים הזמינים מחשבון TikTok אחד (2026)',en:'Totals across the available posts from one TikTok account (2026)',ru:'Итоги по доступным публикациям одного аккаунта TikTok (2026)',ar:'إجمالي المنشورات المتاحة من حساب تيك توك واحد (2026)'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,l)=>new Intl.NumberFormat(l).format(n);
+const stamp=x=>/^\d{4}-\d{2}(?:-\d{2})?$/.test(x??'')?x:null;
+const file='impact-public-posts-20261205.json';
+const prepared='impact-archive-20261205.json';
+
+export function directPost(raw){
+  try {
+    const u=new URL(raw); if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+    const h=u.hostname.replace(/^(www\.|m\.)/,''); const p=u.pathname;
+    if(h==='youtube.com'||h==='youtu.be') {
+      const id=h==='youtu.be'?p.slice(1):u.searchParams.get('v')||p.match(/^\/(?:shorts|embed)\/([^/]+)\/?$/)?.[1];
+      if(/^[\w-]{11}$/.test(id??''))return ['YouTube',id,'https://www.youtube.com/watch?v='+id];
+    }
+    if(h==='tiktok.com') {
+      const m=p.match(/^\/@([\w.]+)\/video\/(\d{18,20})\/?$/);
+      if(m)return ['TikTok',m[2],'https://www.tiktok.com/@'+m[1]+'/video/'+m[2]];
+    }
+    if(h==='instagram.com') {
+      const m=p.match(/^\/(p|reel|tv)\/([\w-]+)\/?$/);
+      if(m)return ['Instagram',m[2],'https://www.instagram.com/'+m[1]+'/'+m[2]+'/'];
+    }
+    if(h==='facebook.com') {
+      const m=p.match(/^\/(?:reel\/|[\w.-]+\/(?:posts|videos|photos)\/(?:[^/]+\/)*)(\d+|pfbid[a-zA-Z0-9]+)\/?$/i);
+      if(m)return ['Facebook',m[1],'https://www.facebook.com'+p];
+    }
+  }catch{}
+  return null;
+}
+
+export function compileImpact(uploads,corpus){
+  const posts=new Map();
+  for (const x of [...uploads,...corpus.filter(x=>!x.archive_only&&typeof x.owned==='boolean')]){
+    const parsed=directPost(x.url);if(!parsed||!x.title)continue;
+    const [platform,id,url]=parsed;
+    const asOf=stamp(x.asOf??x.metric_as_of),source=x.source??x.metric_source;
+    const metrics=asOf&&source?Object.fromEntries(keys.flatMap(k=>{let n=x.metrics?.[k]??(k==='reactions'?x.metrics?.likes_reactions:undefined);return Number.isSafeInteger(n)&&n>=0?[[k,n]]:[]})):{};
+    const dated=Object.keys(metrics).length>0;
+    // Do not expand the visibility of identifying details about children just because an older caption used a name.
+    const title=x.id==='facebook-mial-hohavim'||x.id==='facebook-mial-statusim-2023'?'תחילת השבוע הגננת מתקשרת':String(x.title).trim().slice(0,220);
+    const row={platform,id,url,title,owner:x.owned!==false,date:/^\d{4}(?:-\d{2}-\d{2})?$/.test(x.date??'')?x.date:null,...(dated?{asOf,source,metrics}:{})};
+    const key=platform+':'+id;const before=posts.get(key);
+    if(!before){posts.set(key,row);continue;}
+    const useNew=row.asOf&&(!before.asOf||row.asOf>before.asOf);
+    posts.set(key,{...before,date:before.date||row.date,...(useNew?{asOf:row.asOf,source:row.source,metrics:row.metrics}:{})});
+  }
+  return [...posts.values()];
+}
+export function standout(rows){
+  return [['TikTok','views'],['Instagram','plays'],['Facebook','reactions'],['YouTube','views']]
+    .flatMap(([p,k])=>rows.filter(r=>r.platform===p&&r.metrics?.[k]>0).sort((a,b)=>b.metrics[k]-a.metrics[k]).slice(0,2));
+}
+function card(r,l,c){
+  return '<article><p class="yi-meta">'+esc(r.platform)+' · '+esc(r.owner?c[8]:c[9])+(r.date?' · <time>'+esc(r.date)+'</time>':'')+'</p><h4><span data-ya-original lang="'+(/[\u0590-\u05ff]/u.test(r.title)?'he':/[\u0400-\u04ff]/u.test(r.title)?'ru':'en')+'" dir="auto">'+esc(r.title)+'</span></h4>'
+    +(r.metrics?'<p>'+keys.filter(k=>Number.isInteger(r.metrics[k])).map(k=>'<b>'+fmt(r.metrics[k],l)+'</b> '+esc((k==='plays'?playCopy[l]:c[15+keys.indexOf(k)]))).join(' · ')+'</p><p class="yi-meta"><time>'+esc(r.asOf)+'</time> · <span data-ya-original lang="en">'+esc(r.source)+'</span></p>':'<p class="yi-meta">'+esc(c[14])+'</p>')
+    +'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c[11])+' ↗</a></article>';
+}
+export async function installImpactLibrary(out){
+  const read=async p=>JSON.parse(await fs.readFile(path.join(out,'knowledge',p),'utf8'));
+  const {snapshot,records}=await read(file);
+  const corpus=await read('social-corpus-20260918.json');
+  const rows=compileImpact(records,corpus.moments);
+  if(rows.filter(r=>r.platform==='YouTube').length<330||rows.filter(r=>r.platform==='TikTok').length<110)throw new Error('Impact archive incomplete');
+  await fs.writeFile(path.join(out,'knowledge',prepared),JSON.stringify({snapshot,records:rows}));
+  const sample=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshot&&r.source==='TikTok via Metricool');
+  const sum=k=>sample.reduce((n,r)=>n+(r.metrics?.[k]??0),0);
+  const counts=['TikTok','YouTube','Instagram','Facebook'].map(p=>[p,rows.filter(r=>r.platform===p).length]);
+  for(const [l,c] of Object.entries(copy)){
+    const prefix=l==='he'?'/':'/'+l+'/';const folder=path.join(out,l==='he'?'':l);
+    for(const route of ['','media','journey','history','igor-vepretski','library','articles','influence']){
+      const target=path.join(folder,route,'index.html');let h=await fs.readFile(target,'utf8');
+      if(route==='influence'){
+        const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
+        const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:c[9],empty:c[23],posts:c[24],failure:c[27]}));
+        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header><ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul><p><strong>'+esc(sampleCopy[l])+'</strong> · '+['views','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+'</p><p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details data-impact-details><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(c[9])+'</option></select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details></section>';
+        const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
+        h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js" defer></script>\n</body>');
+      }else{
+        const link='<nav class="yi-path" aria-label="'+esc(c[2])+'"><a href="'+prefix+'influence/#public-impact">'+esc(c[2])+' ↗</a></nav>';
+        const mount=route===''?/<section\b[^>]*\bid="publication-atlas"/i:/<main\b[^>]*>/i;
+        if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
+        h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
+      }
+      h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css">\n</head>');
+      await fs.writeFile(target,h);
+    }
+  }
+}
