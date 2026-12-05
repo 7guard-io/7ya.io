@@ -263,6 +263,7 @@ export const criticalArtifactPaths = [
   'knowledge/master-public-record-20260918.json',
   'knowledge/content-os-contract-20260918.json',
   'llms.txt',
+  'llms-full.txt',
   'robots.txt',
   'sitemap.xml',
   'release.json',
