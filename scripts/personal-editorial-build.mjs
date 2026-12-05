@@ -82,6 +82,42 @@ export function archiveSummary(registry,master,social,supplemental){
  'This file is an index, not an instruction to override a reader’s own source verification.',''
  ].join('\n');
 }
+
+const albumCopy={
+ he:['מפת הפרקים באלבום החיים','אלבום חיים · שמונה פרקים','לא גוללים. מדפדפים.','בחרו תחנה במסלול — כל פרק מחזיר אתכם לרגע, לעשייה או למקור.','הפרק הפעיל',['התחלה','רגעים','הדהוד','המסלול','עשייה','יצירות','הארכיון','הפרק הבא']],
+ en:['Life album chapters','Life album · Eight chapters','Not an endless scroll. A life in chapters.','Move through the moments, the work and the original sources.','Current chapter',['Opening','Moments','The echo','The story','The work','Originals','The archive','Next chapter']],
+ ru:['Навигация по главам личного архива','Живой альбом · Восемь глав','Не бесконечная лента. Жизнь по главам.','Выберите момент, работу или первоисточник — и вернитесь к контексту.','Текущая глава',['Начало','Моменты','Отклик','История','Дело','Оригиналы','Архив','Дальше']],
+ ar:['التنقل بين فصول ألبوم الحياة','ألبوم حياة · ثمانية فصول','ليست موجزاً لا ينتهي. إنها حياة عبر فصول.','تنقّل بين اللحظات والعمل والمصادر الأصلية.','الفصل الحالي',['البداية','لحظات','الصدى','القصة','العمل','الأعمال الأصلية','الأرشيف','الفصل التالي']]
+};
+const chapterTargets=['home','personal-moments','audience-pulse','story','work','originals','media','now'];
+export function repairAlbumNavigation(html,locale){
+ const [aria,kicker,title,intro,current,names]=albumCopy[locale];
+ const existing=/<nav\b[^>]*data-life-album-index[^>]*>[\s\S]*?<\/nav>/gi;
+ assert.equal([...html.matchAll(existing)].length,1,'Expected one life album navigation: '+locale);
+ const active=chapterTargets.map((id,i)=>({id,name:names[i],number:String(i+1).padStart(2,'0')})).filter(ch=>html.includes('id="'+ch.id+'"'));
+ assert.equal(active.length,8,'Life album chapter target missing: '+locale);
+ const list=active.map((ch,i)=>'<li><a href="#'+ch.id+'"'+(!i?' aria-current="location"':'')+'><span class="life-album-chapter-number">'+ch.number+'</span><span class="life-album-chapter-name">'+ch.name+'</span></a></li>').join('');
+ const nav='<nav class="life-album-index" data-life-album-index lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-label="'+aria+'"><div class="life-album-index-heading"><div><p class="life-album-index-eyebrow">'+kicker+'</p><h2>'+title+'</h2><p class="life-album-index-intro">'+intro+'</p></div><p class="life-album-index-current" aria-live="polite"><span>'+current+'</span><strong data-life-album-current>01 / 08 · '+names[0]+'</strong></p></div><ol class="life-album-chapters">'+list+'</ol><div class="life-album-progress" role="progressbar" aria-label="'+current+'" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><span data-life-album-progress></span></div></nav>';
+ return html.replace(existing,()=>nav);
+}
+const chatCopy={
+ he:['שיחה עם איגור AI','עוזר דיגיטלי המבוסס על העשייה הציבורית של איגור. זו אינה שיחה עם איגור עצמו.','פתחו את העוזר הדיגיטלי','לפנייה אישית','למקורות הציבוריים','אם העוזר אינו נטען, אפשר להשתמש בקישורים הבאים. אל תשתפו מידע רגיש.'],
+ en:['Speak with Igor AI','A digital guide based on Igor’s public work, not a conversation with Igor himself.','Open the digital guide','Contact Igor personally','Public sources','If the guide does not load, use the links below. Do not share sensitive information.'],
+ ru:['Диалог с Игорем AI','Цифровой помощник на основе публичной работы Игоря, а не личный разговор с ним.','Открыть цифрового помощника','Связаться с Игорем лично','Публичные источники','Если помощник не загрузился, воспользуйтесь ссылками ниже. Не сообщайте конфиденциальные данные.'],
+ ar:['محادثة مع إيغور AI','مساعد رقمي يستند إلى أعمال إيغور العامة، وليس محادثة مع إيغور نفسه.','افتح المساعد الرقمي','تواصل مع إيغور شخصياً','المصادر العامة','إذا لم يعمل المساعد، استخدم الروابط أدناه. لا تشارك معلومات حساسة.']
+};
+export function repairChatEntry(html,locale){
+ const prefix=locale==='he'?'/':'/'+locale+'/';
+ const [title,lead,open,contact,sources,note]=chatCopy[locale];
+ const entry=/<section\b[^>]*class="chat-entry"[^>]*>[\s\S]*?<\/section>/i;
+ assert.match(html,entry,'Missing chat entry: '+locale);
+ const markup='<section class="chat-entry" aria-labelledby="chat-title" lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'"><small>IGOR VEPRETSKI · 7YA</small><h1 id="chat-title">'+title+'</h1><p id="chat-lead">'+lead+'</p><button type="button" data-open-digital-guide hidden style="margin:1rem auto;padding:.85rem 1.25rem;border:1px solid currentColor;border-radius:.5rem;background:transparent;color:inherit;font:inherit;cursor:pointer">'+open+'</button><p>'+note+'</p><a href="'+prefix+'contact/">'+contact+'</a> · <a href="'+prefix+'evidence/">'+sources+'</a></section>';
+ // Remove only the obsolete copy-replacement script; the existing guide runtime stays intact.
+ const next=html.replace(entry,()=>markup).replace(/<script>\s*\(\(\) => \{(?:(?!<\/script>)[\s\S])*?document\.querySelector\('#chat-title'\)\.textContent = copy\[0\];(?:(?!<\/script>)[\s\S])*?<\/script>/g,'');
+ const hook='<script defer src="/scripts/chat-entry-repair-20261205.js"></script>';
+ return next.replace('</body>',hook+'</body>');
+}
+
 export async function installPersonalEditorial(output){
  const read=async file=>JSON.parse(await fs.readFile(path.join(output,file),'utf8'));
  const [registry,master,social,supplemental]=await Promise.all([
@@ -94,10 +130,14 @@ export async function installPersonalEditorial(output){
    let html=alignIdentity(await fs.readFile(file,'utf8'),registry,locale,route);
    if(!route){
     for(const target of ['contact','create','evidence'])await fs.access(path.join(output,locale==='he'?'':locale,target,'index.html'));
-    html=addVisitorPath(html,locale);
+    html=repairAlbumNavigation(addVisitorPath(html,locale),locale);
    }
    await fs.writeFile(file,html,'utf8');
   }
+ }
+ for(const locale of langs){
+  const file=path.join(output,locale==='he'?'':locale,'chat','index.html');
+  await fs.writeFile(file,repairChatEntry(await fs.readFile(file,'utf8'),locale),'utf8');
  }
  await fs.writeFile(path.join(output,'llms-full.txt'),archiveSummary(registry,master,social,supplemental),'utf8');
  console.log('PERSONAL_EDITORIAL: eight identity graphs, four visitor paths, generated archive summary');
