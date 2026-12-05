@@ -9,7 +9,13 @@ const label=[
  ['Игорь Вепрецкий · история за этой страницей','Оригинальный портрет','Кадр из записи','Открыть источник ↗','Продолжить историю ↗'],
  ['إيغور فيبريتسكي · القصة وراء هذه الصفحة','صورة شخصية أصلية','لقطة من التسجيل','فتح المصدر ↗','متابعة القصة ↗'],
 ];
+const playback = {
+ he:['צפייה כאן','סגירת הנגן'], en:['Watch here','Close player'],
+ ru:['Смотреть здесь','Закрыть плеер'], ar:['شاهد هنا','إغلاق المشغّل']
+};
 const sources={
+ return:['/assets/recordings/O3v309CA4ao.webp',480,360,'https://www.youtube.com/watch?v=O3v309CA4ao','C14 · YouTube'],
+ interview:['/assets/recordings/AE5hDzLM5XU.webp',480,360,'https://www.youtube.com/watch?v=AE5hDzLM5XU','Channel 13 · Igor Vepretski / YouTube'],
  story:['/assets/recordings/fxFAUrb1h0M.webp',480,360,'https://www.youtube.com/watch?v=fxFAUrb1h0M','Igor Vepretski · YouTube'],
  start:['/assets/recordings/hDcKJ46PBJ4.jpg',320,180,'https://www.youtube.com/watch?v=hDcKJ46PBJ4','StartOn interview · YouTube'],
  roots:['/assets/recordings/xyNS6o07uEo.webp',480,360,'https://www.youtube.com/watch?v=xyNS6o07uEo','NDI podcast · YouTube'],
@@ -20,6 +26,16 @@ const sources={
 };
 // A factual, source-specific scene per page. No portrayed scene is attributed to a different date or activity.
 export const contexts = {
+ starton:['return','journey/#journey-public-echo',[
+  ['בחזרה לג׳סי כהן','בריאיון לערוץ 14 איגור מדבר על החזרה לשכונה שבה גדל ועל המקום שהוא רוצה להקים לבני נוער.'],
+  ['Back to Jesse Cohen','In this Channel 14 interview, Igor talks about returning to the neighborhood where he grew up and the space he wants to build for young people.'],
+  ['Снова в Джесси Коэн','В интервью 14-му каналу Игорь рассказывает о возвращении в район своего детства и о пространстве, которое он хочет создать для подростков.'],
+  ['العودة إلى جيسي كوهين','في مقابلة مع القناة 14 يتحدث إيغور عن عودته إلى حي طفولته وعن المكان الذي يريد إنشاءه للشباب.']]],
+ speaker:['interview','media/#recordings',[
+  ['כשקשישים נופלים קורבן להונאה','בשיחה עם גאולה אבן־סער בערוץ 13 איגור עוסק במענה שמקבלים נפגעי הונאה. ההקלטה פורסמה בערוץ היוטיוב שלו.'],
+  ['When older people are targeted by fraud','Igor speaks with Geula Even-Saar on Channel 13 about the response older fraud victims receive. He shared this recording on his YouTube channel.'],
+  ['Когда жертвами мошенников становятся пожилые люди','В эфире 13-го канала Игорь обсуждает с Геулой Эвен-Саар помощь пожилым жертвам мошенничества. Запись опубликована на его YouTube-канале.'],
+  ['حين يقع كبار السن ضحية للاحتيال','يتحدث إيغور مع غئولا إيفن ساعر على القناة 13 عن الدعم الذي يتلقاه ضحايا الاحتيال من كبار السن. نشر التسجيل على قناته في يوتيوب.']]],
  history:['story','journey/#journey-public-echo',[
   ['לפני הציר: איגור מספר בקולו','ההקלטה בגוף ראשון היא נקודת כניסה לארכיון: קודם שומעים את האדם, ואז פותחים את המסמכים והפרסומים.'],
   ['Before the timeline: Igor tells his story','Start with the first-person recording, then open the documents and publications it sits alongside.'],
@@ -83,8 +99,21 @@ export async function installIgorContext(output){
       const first=/<main\b[^>]*>[\s\S]*?<section\b[^>]*>[\s\S]*?<\/section>/i;
       if(!first.test(html)||html.includes('id="igor-in-context"'))throw new Error('Unexpected personal context mount: '+file);
       const caption=key==='portrait'?portrait:still;
-      const card='<aside id="igor-in-context" class="igor-context" lang="'+lang+'" dir="'+(['he','ar'].includes(lang)?'rtl':'ltr')+'" aria-labelledby="igor-context-title" data-igor-scene="'+key+'"><figure><img loading="lazy" decoding="async" src="'+img+'" width="'+w+'" height="'+h+'" alt="'+escape((key==='portrait'?rubric.split(' · ')[0]:title))+'"><figcaption>'+escape(caption)+' · <span dir="auto">'+escape(credit)+'</span></figcaption></figure><div><p class="igor-context-kicker">'+escape(rubric)+'</p><h2 id="igor-context-title">'+escape(title)+'</h2><p>'+escape(body)+'</p><div class="igor-context-links"><a href="'+escape(src)+'" rel="noopener noreferrer">'+escape(original)+'</a><a href="'+escape(prefix+continuation)+'">'+escape(follow)+'</a></div></div></aside>';
-      html=html.replace(first,m=>m+'\n'+card).replace('</head>','<link rel="stylesheet" href="/styles/igor-context-20261205.css">\n</head>');
+      const videoId = key === 'portrait' ? null : new URL(src).searchParams.get('v');
+      if (key !== 'portrait' && !/^[\w-]{11}$/.test(videoId || '')) throw Error('Invalid recording: '+src);
+      const player = videoId ? `data-seven-embed="https://www.youtube-nocookie.com/embed/${videoId}" data-seven-player-title="${escape(title)}"` : '';
+      const [play, close] = playback[lang];
+      const controls = videoId ? `<button type="button" data-seven-play data-seven-close="${close}" aria-controls="context-player" aria-expanded="false" hidden>${play}</button>` : '';
+      const slot = videoId ? '<div class="seven-media-slot" id="context-player" hidden></div>' : '';
+      const card = `<aside id="igor-in-context" class="igor-context" lang="${lang}" dir="${['he','ar'].includes(lang)?'rtl':'ltr'}" aria-labelledby="igor-context-title" data-igor-scene="${key}" ${player}>
+        <figure><div class="context-picture"><img loading="lazy" decoding="async" src="${img}" width="${w}" height="${h}" alt="${key==='portrait'?escape(rubric.split(' · ')[0]):''}">${slot}</div>
+        <figcaption>${escape(caption)} · <bdi>${escape(credit)}</bdi></figcaption></figure>
+        <div><p class="igor-context-kicker">${escape(rubric)}</p><h2 id="igor-context-title">${escape(title)}</h2><p>${escape(body)}</p>
+        <div class="igor-context-links">${controls}<a href="${escape(src)}" rel="noopener noreferrer">${escape(original)}</a><a href="${escape(prefix+continuation)}">${escape(follow)}</a></div></div></aside>`;
+      html=html.replace(first,m=>m+'\n'+card).replace('</head>','<link rel="stylesheet" href="/styles/igor-context-20261205.css?v=2">\n</head>');
+      if (videoId && !html.includes('/scripts/media-facades-20261204.js')) {
+        html=html.replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
+      }
       await fs.writeFile(file,html);
     }
   }

@@ -20,6 +20,7 @@ import { installResearchLibrary } from './research-library.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
 import { installMusicArchive } from './music-archive.mjs';
+import { installImpactVoices } from './impact-voices-edition.mjs';
 import { installImpactLibrary } from './impact-library-build.mjs';
 import { installOriginalScreeningRoom } from './original-screening-room.mjs';
 import { installIgorContext } from './igor-context-build.mjs';
@@ -40,7 +41,7 @@ const controlScriptTag = '<script src="/scripts/7ya-control-layer-20260726.js" d
 
 const personalMediaStyleTag = '<link rel="stylesheet" href="/styles/personal-media-runtime-20260921.css?v=1" data-7ya-personal-media="20260921">';
 const personalMediaScriptTag = '<script src="/scripts/personal-media-runtime-20260921.js?v=2" data-7ya-personal-media="20260921" defer></script>';
-const siteImpactStyleTag = '<link rel="stylesheet" href="/styles/site-impact-layer-20260918.css?v=4" data-7ya-impact-layer="20260918">';
+const siteImpactStyleTag = '<link rel="stylesheet" href="/styles/site-impact-layer-20260918.css?v=5" data-7ya-impact-layer="20260918">';
 const siteImpactScriptTag = '<script src="/scripts/site-impact-layer-20260918.js?v=3" data-7ya-impact-layer="20260918" defer></script>';
 const siteHumanNavMarkup = `<nav class="seven-human-nav" data-seven-human-nav aria-label="ניווט אחיד ב־7YA">
   <a href="/">ראשי</a><a href="/igor-vepretski/">הסיפור</a><a href="/influence/">הפיד</a><a href="/library/">מקור</a><a href="/evidence/">ראיות</a><a href="/journey/">המסע</a><a class="seven-human-nav-cta" href="/contact/">דברו איתי</a>
@@ -330,6 +331,7 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
 
 await installIgorContext(output);
 await installOriginalScreeningRoom(output);
+await installImpactVoices(output);
 await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {

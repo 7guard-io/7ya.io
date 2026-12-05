@@ -53,7 +53,7 @@
     "check-content-os": "node scripts/check-content-os.mjs",
     "ci:full": "npm run ci:local",
     "build:ts": "tsc -p tsconfig.json",
-    "check:locale-routes": "node scripts/check-locale-route-acceptance.mjs && node --test scripts/test-legacy-entry-links.mjs",
+    "check:locale-routes": "node scripts/check-locale-route-acceptance.mjs && node --test scripts/test-legacy-entry-links.mjs scripts/test-documentary-context.mjs",
     "test:qa-426-home": "node scripts/test-qa-426-home.mjs",
     "test:publication-atlas": "node --test scripts/test-publication-atlas.mjs",
     "test:media-integrity": "node scripts/test-media-integrity.mjs",
