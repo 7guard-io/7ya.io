@@ -9,6 +9,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { installLocaleSectionContinuity } from './locale-section-continuity.mjs';
 import { aiProfileTitles, translateAiProfile } from './ai-profile-translations.mjs';
 import { addChapterSources } from './chapter-sources.mjs';
 import { installSocialImpactTimeline } from './social-impact-timeline.mjs';
@@ -18,6 +19,7 @@ import { installStaticMediaFacades } from './static-media-facades.mjs';
 import { installResearchLibrary } from './research-library.mjs';
 import { addSocialPostsEdition } from './social-posts-edition.mjs';
 import { installPublicProfileDirectory } from './public-profile-directory.mjs';
+import { installMusicArchive } from './music-archive.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 
 const root = process.cwd();
@@ -311,6 +313,7 @@ await installJourneyPublicStories(output);
 await installStaticMediaFacades(output);
 await installResearchLibrary(output);
 await installPublicProfileDirectory(output);
+await installMusicArchive(output);
 
 // The mobile paint repair must not be paired with a cached visibility script.
 for (const locale of ['', 'en', 'ru', 'ar']) {
@@ -320,6 +323,8 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
     .replace(/(<img\b[^>]*\bsrc=["']\/assets\/igor-home-portrait-20260712\.webp["'][^>]*\bdecoding=)["']async["']/i, '$1"sync"');
   if (next !== html) await fs.writeFile(home,next,'utf8');
 }
+
+await installLocaleSectionContinuity(output);
 
 const deploymentMeta = {
   schema_version: 1,

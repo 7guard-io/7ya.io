@@ -1,18 +1,88 @@
 (()=>{
   const root=document.querySelector('[data-living-explorer]'); if(!root)return;
   const ui={search:root.querySelector('[data-archive-search]'),year:root.querySelector('[data-archive-year]'),domain:root.querySelector('[data-archive-domain]'),status:root.querySelector('[data-archive-status]'),grid:root.querySelector('[data-archive-grid]')};
-  const collections=[
-    {id:'life',label:'מאגר החיים',path:'/knowledge/master-public-record-20260918.json',key:'records'},
-    {id:'social',label:'קורפוס חברתי',path:'/knowledge/social-corpus-20260918.json',key:'moments'},
-    {id:'universe',label:'מפת מקורות',path:'/knowledge/public-universe-records-20260715.json',key:'records'}
-  ];
-  const state={collection:'life',records:[],query:'',year:'all',domain:'all'};
-  const text=v=>String(v||''); const esc=v=>text(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-  const normalized=(item,source)=>({source,year:text(item.year||item.date||'לא מתוארך').slice(0,4),title:text(item.title||'רשומה ללא כותרת'),summary:text(item.summary||item.relationship||item.object_type||''),platform:text(item.platform||item.publisher||'מקור ציבורי'),type:text(item.kind||item.type||item.object_type||'רשומה'),url:item.url,verification:text(item.verification||item.evidence_tier||'SOURCE PENDING'),metric:item.metric_display||item.metric?.value||Object.entries(item.metrics||{}).filter(([,v])=>v!==null&&v!==undefined).map(([k,v])=>`${k}: ${v}`).join(' · '),domain:text(item.act||item.theme||item.themes?.[0]||'archive')});
-  function render(){const query=state.query.toLocaleLowerCase('he');const filtered=state.records.filter(item=>{const hay=[item.title,item.summary,item.platform,item.type,item.domain].join(' ').toLocaleLowerCase('he');return(!query||hay.includes(query))&&(state.year==='all'||item.year===state.year)&&(state.domain==='all'||item.domain===state.domain)}).slice(0,90);ui.status.textContent=`${filtered.length} רשומות מוצגות מתוך ${state.records.length} בשכבת ${collections.find(c=>c.id===state.collection).label}.`;
-    ui.grid.innerHTML=filtered.length?filtered.map(item=>`<article class="archive-explorer-card"><small>${esc(item.source)} · ${esc(item.verification)}</small><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><div class="archive-explorer-card__meta">${esc(item.year)} · ${esc(item.platform)} · ${esc(item.type)}${item.metric?`<br>${esc(item.metric)}`:''}${item.url?`<br><a href="${esc(item.url)}" target="_blank" rel="noreferrer">פתיחת המקור ↗</a>`:'<br>ללא URL ציבורי ברשומה זו'}</div></article>`).join(''):'<p class="living-explorer__notice">לא נמצאו רשומות לפי הסינון. נסו שנה, תחום או ניסוח אחר.</p>';
+  if(Object.values(ui).some(e=>!e))return;
+  const language=document.documentElement.lang;
+  const copy={
+   he:{names:['מאגר החיים','קורפוס חברתי','מפת מקורות'],loading:'טוען את שכבת המקור…',error:'לא הצלחנו לטעון את המקור. אפשר לנסות שוב או לפתוח את הקובץ המקורי.',retry:'ניסיון נוסף',raw:'לקובץ המקור',empty:'אין תוצאות. נסו ניסוח אחר או נקו את הסינון.',clear:'ניקוי סינון',more:'הצגת תוצאות נוספות',years:'כל השנים',domains:'כל התחומים',undated:'ללא תאריך',untitled:'רשומה ללא כותרת',platform:'מקור ציבורי',type:'רשומה',status:'אימות ממתין',open:'פתיחת המקור',noUrl:'אין קישור ציבורי',count:(a,b,c)=>`${a} מתוך ${b} תוצאות · ${c}`},
+   en:{names:['Life archive','Social corpus','Source map'],loading:'Loading this collection…',error:'This collection could not load. Retry or open the source file directly.',retry:'Retry',raw:'Open source file',empty:'No results. Try different keywords or clear the filters.',clear:'Clear filters',more:'Show more results',years:'All years',domains:'All topics',undated:'Undated',untitled:'Untitled record',platform:'Public source',type:'Record',status:'Verification pending',open:'Open source',noUrl:'No public link',count:(a,b,c)=>`${a} of ${b} results · ${c}`},
+   ru:{names:['Архив жизни','Социальные публикации','Карта источников'],loading:'Загружаем коллекцию…',error:'Не удалось загрузить коллекцию. Повторите попытку или откройте исходный файл.',retry:'Повторить',raw:'Открыть исходный файл',empty:'Ничего не найдено. Измените запрос или сбросьте фильтры.',clear:'Сбросить фильтры',more:'Показать ещё',years:'Все годы',domains:'Все темы',undated:'Без даты',untitled:'Запись без названия',platform:'Публичный источник',type:'Запись',status:'Ожидает проверки',open:'Открыть источник',noUrl:'Нет публичной ссылки',count:(a,b,c)=>`${a} из ${b} результатов · ${c}`},
+   ar:{names:['أرشيف الحياة','المنشورات الاجتماعية','خريطة المصادر'],loading:'جارٍ تحميل المجموعة…',error:'تعذّر تحميل المجموعة. أعد المحاولة أو افتح ملف المصدر مباشرة.',retry:'إعادة المحاولة',raw:'فتح ملف المصدر',empty:'لا نتائج. جرّب كلمات أخرى أو امسح عوامل التصفية.',clear:'مسح عوامل التصفية',more:'عرض المزيد من النتائج',years:'كل السنوات',domains:'كل المواضيع',undated:'بلا تاريخ',untitled:'سجل بلا عنوان',platform:'مصدر عام',type:'سجل',status:'التحقق قيد الانتظار',open:'فتح المصدر',noUrl:'لا رابط عام',count:(a,b,c)=>`${a} من ${b} نتيجة · ${c}`}
+  }[language]??null;
+  if(!copy)return;
+  const numbers=new Intl.NumberFormat(language);
+  const collections=new Map([
+    ['life',{label:copy.names[0],path:'/knowledge/master-public-record-20260918.json',key:'records'}],
+    ['social',{label:copy.names[1],path:'/knowledge/social-corpus-20260918.json',key:'moments'}],
+    ['universe',{label:copy.names[2],path:'/knowledge/public-universe-records-20260715.json',key:'records'}]
+  ]);
+  const state={collection:'life',records:[],query:'',year:'all',domain:'all',limit:60,phase:'loading'};
+  const buttons=[...root.querySelectorAll('[data-archive-collection]')];
+  for(const b of buttons){const c=collections.get(b.dataset.archiveCollection);if(c)b.textContent=c.label;}
+  const text=v=>String(v??'');
+  const normalize=s=>text(s).normalize('NFKC').toLocaleLowerCase(language);
+  const esc=v=>text(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  function publicUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+  const normalized=(item,source)=>({
+    source,year:text(item.year||item.date).slice(0,4),title:text(item.title||copy.untitled),
+    summary:text(item.summary||item.relationship||item.object_type||''),platform:text(item.platform||item.publisher||copy.platform),
+    type:text(item.kind||item.type||item.object_type||copy.type),url:publicUrl(item.url),
+    verification:text(item.verification||item.evidence_tier||copy.status),
+    metric:item.metric_display||item.metric?.value||Object.entries(item.metrics||{}).filter(([,v])=>v!==null&&v!==undefined).map(([k,v])=>`${k}: ${v}`).join(' · '),
+    domain:text(item.act||item.theme||item.themes?.[0]||'archive')
+  });
+  const action=(name,label)=>`<button type="button" data-explorer-action="${name}">${esc(label)}</button>`;
+  function render(){
+    if(state.phase!=='ready')return;
+    const query=normalize(state.query).trim();
+    const items=state.records.filter(item=>(!query||normalize([item.title,item.summary,item.platform,item.type,item.domain].join(' ')).includes(query))&&(state.year==='all'||item.year===state.year)&&(state.domain==='all'||item.domain===state.domain));
+    const shown=items.slice(0,state.limit);
+    ui.status.textContent=copy.count(numbers.format(shown.length),numbers.format(items.length),collections.get(state.collection).label);
+    ui.grid.innerHTML=shown.length?shown.map(item=>`<article class="archive-explorer-card" tabindex="-1"><small>${esc(item.source)} · ${esc(item.verification)}</small><h3 dir="auto">${esc(item.title)}</h3><p dir="auto">${esc(item.summary)}</p><div class="archive-explorer-card__meta">${esc(/^\d{4}$/.test(item.year)?item.year:copy.undated)} · ${esc(item.platform)} · ${esc(item.type)}${item.metric?`<br>${esc(item.metric)}`:''}<br>${item.url?`<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.open)} ↗</a>`:esc(copy.noUrl)}</div></article>`).join(''):`<div class="living-explorer__notice"><p>${esc(copy.empty)}</p>${action('clear',copy.clear)}</div>`;
+    if(items.length>shown.length)ui.grid.insertAdjacentHTML('beforeend',action('more',copy.more));
   }
-  function options(){const years=[...new Set(state.records.map(x=>x.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();const domains=[...new Set(state.records.map(x=>x.domain).filter(Boolean))].sort();ui.year.innerHTML='<option value="all">כל השנים</option>'+years.map(x=>`<option>${esc(x)}</option>`).join('');ui.domain.innerHTML='<option value="all">כל התחומים</option>'+domains.map(x=>`<option>${esc(x)}</option>`).join('');}
-  async function load(id){state.collection=id;ui.status.textContent='טוען שכבת מקור…';ui.grid.replaceChildren();root.querySelectorAll('[data-archive-collection]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.archiveCollection===id)));const c=collections.find(x=>x.id===id);try{const response=await fetch(c.path,{cache:'no-store'});if(!response.ok)throw new Error(String(response.status));const json=await response.json();state.records=(json[c.key]||[]).map(x=>normalized(x,c.label));state.year='all';state.domain='all';options();render()}catch{ui.status.textContent='טעינת שכבת המקור נכשלה. אפשר לפתוח את קובצי ה־JSON ישירות למטה.';}}
-  root.querySelectorAll('[data-archive-collection]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.archiveCollection)));ui.search.addEventListener('input',e=>{state.query=e.target.value;render()});ui.year.addEventListener('change',e=>{state.year=e.target.value;render()});ui.domain.addEventListener('change',e=>{state.domain=e.target.value;render()});load('life');
+  function options(){
+    const years=[...new Set(state.records.map(x=>x.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+    const domains=[...new Set(state.records.map(x=>x.domain).filter(Boolean))].sort((a,b)=>a.localeCompare(b,language));
+    ui.year.replaceChildren(new Option(copy.years,'all'),...years.map(y=>new Option(y,y)));
+    ui.domain.replaceChildren(new Option(copy.domains,'all'),...domains.map(x=>new Option(x,x)));
+  }
+  let pending;
+  async function load(id){
+    const c=collections.get(id);if(!c)return;
+    pending?.abort();const current=new AbortController();pending=current;
+    Object.assign(state,{collection:id,records:[],year:'all',domain:'all',limit:60,phase:'loading'});
+    options();
+    ui.status.textContent=copy.loading;ui.grid.replaceChildren();ui.grid.setAttribute('aria-busy','true');ui.year.disabled=true;ui.domain.disabled=true;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.archiveCollection===id)));
+    try{
+      const response=await fetch(c.path,{cache:'no-store',signal:current.signal});
+      if(!response.ok)throw Error(String(response.status));
+      const json=await response.json();
+      if(!Array.isArray(json[c.key]))throw Error('Invalid collection');
+      if(pending!==current)return;
+      state.records=json[c.key].filter(x=>x&&typeof x==='object').map(x=>normalized(x,c.label));
+      state.phase='ready';options();ui.year.disabled=false;ui.domain.disabled=false;render();
+    }catch{
+      if(pending!==current)return;
+      state.phase='error';ui.status.textContent=copy.error;
+      ui.grid.innerHTML=`<div class="living-explorer__notice">${action('retry',copy.retry)} <a href="${c.path}">${esc(copy.raw)} ↗</a></div>`;
+    }finally{if(pending===current)ui.grid.setAttribute('aria-busy','false');}
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>load(b.dataset.archiveCollection)));
+  ui.search.addEventListener('input',e=>{state.query=e.target.value;state.limit=60;render();});
+  ui.year.addEventListener('change',e=>{state.year=e.target.value;state.limit=60;render();});
+  ui.domain.addEventListener('change',e=>{state.domain=e.target.value;state.limit=60;render();});
+  ui.grid.addEventListener('click',e=>{
+    const a=e.target.closest('[data-explorer-action]');if(!a)return;
+    if(a.dataset.explorerAction==='retry'){buttons.find(b=>b.dataset.archiveCollection===state.collection)?.focus();load(state.collection);return;}
+    if(a.dataset.explorerAction==='clear'){
+      state.query='';state.year='all';state.domain='all';state.limit=60;ui.search.value='';ui.year.value='all';ui.domain.value='all';render();ui.search.focus();
+    }
+    if(a.dataset.explorerAction==='more'){
+      const before=ui.grid.querySelectorAll('article').length;state.limit+=60;render();
+      ui.grid.querySelectorAll('article')[before]?.focus();
+    }
+  });
+  load('life');
 })();
