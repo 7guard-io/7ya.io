@@ -34,3 +34,13 @@ button,a,input,select,textarea{touch-action:manipulation}
   .seven-human-nav>a{padding-inline:9px;font-size:12px!important}
   .seven-language-switch a{min-width:40px;padding-inline:6px}
 }
+
+/* Shared personal-world navigation: visible current location, accessible focus and compact wrapping. */
+nav.seven-human-nav[data-seven-human-nav]{gap:4px 8px;align-items:center}
+nav.seven-human-nav[data-seven-human-nav]>a[aria-current="page"]:not(.seven-human-nav-cta){text-decoration:underline;text-underline-offset:.35em;font-weight:800}
+nav.seven-human-nav[data-seven-human-nav] a:focus-visible{outline:2px solid currentColor!important;outline-offset:-3px!important}
+@media(max-width:760px){
+  nav.seven-human-nav[data-seven-human-nav]{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;padding:8px 10px;gap:2px 4px}
+  nav.seven-human-nav[data-seven-human-nav]>a{flex:0 0 auto;min-height:44px;padding:7px 9px;white-space:normal;max-width:100%;text-align:center}
+  nav.seven-human-nav[data-seven-human-nav]>.seven-language-switch{flex:1 0 100%;justify-content:center;margin:4px 0 0;max-width:100%}
+}
