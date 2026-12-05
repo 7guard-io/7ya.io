@@ -7,8 +7,8 @@ const coverage = [
 ];
 const media = [
  ['2020-09-19','Spotify · Igor Vepretski × Ron Nesher','https://open.spotify.com/track/6Lay9tA6tw7YeCAuighg9L',['מת על אקסל: הסינגל עם רון נשר','Met Al Excel: the single with Ron Nesher','Met Al Excel: сингл с Роном Нешером','Met Al Excel: أغنية مع رون نيشر']],
- ['2022','YouTube · StartOn','https://www.youtube.com/watch?v=SOpAglwkJ8I',['StartOn בתחילת הדרך: החזון לחלל אינטראקטיבי','Early StartOn footage: an interactive youth space','Раннее видео StartOn: интерактивная площадка для молодёжи','فيديو مبكر لـStartOn: مساحة تفاعلية للشباب'],'/assets/recordings/SOx8DUXFIEw.webp'],
- ['2022','Shahar Kaikov · YouTube','https://www.youtube.com/watch?v=ASlpxqylMSg',['מנפצי תקרות הזכוכית: פרק 18 עם שחר קאיקוב','Breaking Glass Ceilings: episode 18 with Shahar Kaikov','«Разбивая стеклянные потолки»: выпуск 18 с Шахаром Кайковым','تحطيم السقوف الزجاجية: الحلقة 18 مع شاحار كايكوف']],
+ ['2022','YouTube · StartOn','https://www.youtube.com/watch?v=SOpAglwkJ8I',['StartOn בתחילת הדרך: החזון לחלל אינטראקטיבי','Early StartOn footage: an interactive youth space','Раннее видео StartOn: интерактивная площадка для молодёжи','فيديو مبكر لـStartOn: مساحة تفاعلية للشباب'],'/assets/recordings/SOpAglwkJ8I.jpg'],
+ ['2022','Shahar Kaikov · YouTube','https://www.youtube.com/watch?v=ASlpxqylMSg',['מנפצי תקרות הזכוכית: פרק 18 עם שחר קאיקוב','Breaking Glass Ceilings: episode 18 with Shahar Kaikov','«Разбивая стеклянные потолки»: выпуск 18 с Шахаром Кайковым','تحطيم السقوف الزجاجية: الحلقة 18 مع شاحار كايكوف'],'/assets/recordings/ASlpxqylMSg.jpg'],
  ['2022-09-20','Mindset · Shlomi Haster','https://mindsetisreal.podbean.com/e/igor-vepretzki-102/',['מיינדסט: מהדרך האישית ליזמות חברתית','Mindset: a personal path into social entrepreneurship','Mindset: личный путь к социальному предпринимательству','Mindset: رحلة شخصية إلى ريادة الأعمال الاجتماعية']],
  ['2024-01-23','Mochot Betnua · Podomatic','https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00',['מוחות בתנועה: מנהיגות בחינוך ועבודה עם נוער','Minds in Motion: leadership in education and youth work','«Умы в движении»: лидерство в образовании и работа с молодёжью','عقول في حركة: القيادة في التعليم والعمل مع الشباب']]
 ];
@@ -23,6 +23,12 @@ const wayfinding = {
  en:['Where would you like to go?','Press & interviews','Historical media','My columns & posts'],
  ru:['Что открыть?','Пресса и интервью','Архив медиа','Мои статьи и посты'],
  ar:['ماذا تريدون أن تفتحوا؟','صحافة ومقابلات','ميديا من الأرشيف','مقالاتي ومنشوراتي']
+};
+const headlines = {
+ he:['הארכיון הציבורי','איגור ופרצקי בתקשורת','כתבות עליי, ראיונות שבהם השתתפתי וטורים שכתבתי, מהפרופיל המוקדם ועד ל־StartOn.'],
+ en:['Public archive','Igor Vepretski in the media','Profiles, interviews I took part in and columns I wrote, from the early coverage to StartOn.'],
+ ru:['Публичный архив','Игорь Вепрецкий в СМИ','Статьи обо мне, интервью с моим участием и мои авторские колонки: от первых публикаций до StartOn.'],
+ ar:['الأرشيف العام','إيغور فيبرتسكي في الإعلام','مقالات عنّي، ومقابلات شاركت فيها، ومقالات كتبتها، من التغطية الأولى إلى StartOn.'],
 };
 const locales=['he','en','ru','ar'];
 const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
@@ -43,7 +49,7 @@ export function addPressArchive(html,locale,route) {
  const stylesheet='<link rel="stylesheet" href="/styles/press-archive-20261204.css"></head>';
  const link=`<a class="press-archive-more" href="${base}articles/#press-archive">${e(more)} ↗</a>`;
  if(route==='media')return html.replace(mount,m=>m+link).replace('</head>',stylesheet);
- const list=rows=>'<ul class="press-archive-list">'+rows.map(([date,outlet,url,titles,poster])=>`<li><a href="${e(url)}">${poster?`<img src="${e(poster)}" width="480" height="360" alt="" loading="lazy" decoding="async">`:''}<span class="press-archive-detail"><small><span dir="auto">${e(outlet)}</span> · <time datetime="${e(date)}">${e(fmt(date,locale))}</time></small><strong>${e(titles[i])}</strong><span class="press-archive-source">${e(source)} ↗</span></span></a></li>`).join('')+'</ul>';
+ const list=rows=>'<ul class="press-archive-list">'+rows.map(([date,outlet,url,titles,poster])=>`<li><a href="${e(url)}">${poster?`<img src="${e(poster)}" width="320" height="180" alt="" loading="lazy" decoding="async">`:''}<span class="press-archive-detail"><small><span dir="auto">${e(outlet)}</span> · <time datetime="${e(date)}">${e(fmt(date,locale))}</time></small><strong>${e(titles[i])}</strong><span class="press-archive-source">${e(source)} ↗</span></span></a></li>`).join('')+'</ul>';
  const home=route==='';
  const [question,pressLabel,mediaLabel,writingLabel]=wayfinding[locale];
  const archiveBase=home?base+'articles/':'';
@@ -53,8 +59,18 @@ export function addPressArchive(html,locale,route) {
  const writing=/(<h2)(>[^<]+<\/h2><div class="recording-links">)/i;
  if(!writing.test(html))throw new Error('Missing existing writing section: '+locale+'/'+route);
  const withWriting=html.replace(writing,'$1 id="editorial-writing"$2');
- const next=home?withWriting.replace(/(<h2 id="editorial-writing">)/i,m=>guide+section+m):
+ let next=home?withWriting.replace(/(<h2 id="editorial-writing">)/i,m=>guide+section+m):
    withWriting.replace(mount,m=>m+guide+section);
+ if(route==='articles'){
+   const [label,heading,lead]=headlines[locale];
+   const oldNav=/<nav class="nav"><div class="shell nav-inner">[^]*?<\/nav>/i;
+   const oldHero=/<section class="hero">[^]*?<\/section>/i;
+   if(!oldNav.test(next)||!oldHero.test(next))throw new Error('Missing articles frame: '+locale);
+   const localeNote=next.match(/<aside\b[^>]*data-locale-context[^>]*>[\s\S]*?<\/aside>/i)?.[0];
+   if(localeNote)next=next.replace(localeNote,'').replace('</main>',()=>localeNote+'</main>');
+   next=next.replace(oldNav,'').replace(oldHero,
+     `<section class="hero press-intro" aria-labelledby="press-heading"><div class="kicker">${e(label)}</div><h1 id="press-heading">${e(heading)}</h1><p class="lead">${e(lead)}</p></section>`);
+ }
  if(!next.includes('data-press-archive'))throw new Error('Missing press content: '+locale+'/'+route);
  return next.replace('</head>',stylesheet);
 }
