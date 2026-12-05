@@ -9,6 +9,7 @@
  *   npm run verify:embeds
  *   npm run verify:embeds -- --out=artifacts/life-album-media-verification.json
  *   npm run verify:embeds -- --strict
+ *   npm run verify:embeds -- --self-test
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,12 +23,22 @@ const outArg = args.find(arg => arg.startsWith('--out='));
 const outPath = outArg ? outArg.slice('--out='.length) : null;
 const ephemeralHost = /(^|\.)(fbcdn\.net|scontent[^.]*\.cdninstagram\.com|licdn\.com)$/i;
 const platformMatchers = [
-  ['youtube', /(?:youtube\.com|youtu\.be)/i],
-  ['vimeo', /vimeo\.com/i],
-  ['spotify', /open\.spotify\.com/i],
-  ['soundcloud', /soundcloud\.com/i],
-  ['podbean', /podbean\.com/i]
+  ['youtube', ['youtube.com', 'youtu.be', 'youtube-nocookie.com']],
+  ['vimeo', ['vimeo.com']],
+  ['spotify', ['open.spotify.com', 'spotify.link']],
+  ['tiktok', ['tiktok.com']],
+  ['soundcloud', ['soundcloud.com']],
+  ['podbean', ['podbean.com']],
+  ['facebook', ['facebook.com', 'fb.watch']],
+  ['instagram', ['instagram.com']],
+  ['linkedin', ['linkedin.com']]
 ];
+const providerEndpoints = {
+  youtube: 'https://www.youtube.com/oembed',
+  vimeo: 'https://vimeo.com/api/oembed.json',
+  spotify: 'https://open.spotify.com/oembed',
+  tiktok: 'https://www.tiktok.com/oembed'
+};
 
 function parseHttpUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
@@ -39,18 +50,51 @@ function parseHttpUrl(value) {
   }
 }
 
-function classifyPlatform(url) {
-  return platformMatchers.find(([, pattern]) => pattern.test(url))?.[0] || null;
+function classifyPlatform(value) {
+  const url = parseHttpUrl(value);
+  if (!url || url.username || url.password) return null;
+  const host = url.hostname.toLowerCase();
+  return platformMatchers.find(([, domains]) =>
+    domains.some(domain => host === domain || host.endsWith('.' + domain))
+  )?.[0] || null;
 }
 
 function embedCheckUrl(platform, sourceUrl) {
-  const encoded = encodeURIComponent(sourceUrl);
-  if (platform === 'youtube' || platform === 'vimeo') {
-    return `https://www.${platform}.com/api/oembed.json?url=${encoded}&format=json`;
+  const endpoint = providerEndpoints[platform];
+  if (!endpoint || classifyPlatform(sourceUrl) !== platform) return null;
+  const url = new URL(endpoint);
+  url.searchParams.set('url', sourceUrl);
+  url.searchParams.set('format', 'json');
+  return url.href;
+}
+
+// Deterministic checks without contacting providers or reading the corpus.
+if (args.includes('--self-test')) {
+  const { default: assert } = await import('node:assert/strict');
+  const cases = [
+    ['https://www.youtube.com/watch?v=abc123', 'youtube'],
+    ['https://youtu.be/abc123', 'youtube'],
+    ['https://player.vimeo.com/video/123', 'vimeo'],
+    ['https://open.spotify.com/track/abc', 'spotify'],
+    ['https://www.tiktok.com/@creator/video/123', 'tiktok'],
+    ['https://www.instagram.com/p/abc/', 'instagram'],
+    ['https://fb.watch/abc/', 'facebook'],
+    ['https://www.linkedin.com/posts/abc', 'linkedin'],
+    ['https://youtube.com.example.org/watch?v=x', null],
+    ['https://example.org/?url=https://youtube.com', null],
+    ['https://youtube.com@example.org/', null]
+  ];
+  for (const [source, provider] of cases) {
+    assert.equal(classifyPlatform(source), provider);
+    const endpoint = embedCheckUrl(provider, source);
+    if (provider && providerEndpoints[provider]) {
+      assert.equal(new URL(endpoint).origin + new URL(endpoint).pathname, providerEndpoints[provider]);
+      assert.equal(new URL(endpoint).searchParams.get('url'), source);
+    } else assert.equal(endpoint, null);
   }
-  // Spotify, SoundCloud and Podbean require provider-specific embed handling.
-  // Preserve them as candidates; do not infer that a playable embed exists.
-  return null;
+  assert.equal(embedCheckUrl('youtube', 'https://example.org/'), null);
+  console.log('MEDIA_PROVIDER_SELF_TEST: PASS');
+  process.exit(0);
 }
 
 async function fetchWithTimeout(url, options = {}) {
@@ -273,7 +317,7 @@ const report = {
     'HTTP reachability is a point-in-time observation, not proof of ownership or archival durability.',
     'A 403, timeout, or blocked HEAD/GET is unverified, not proof that the asset is deleted.',
     'Ephemeral-host flags request human review; this script does not download or mirror assets.',
-    'Only YouTube and Vimeo oEmbed responses are currently validated; other providers remain candidates.'
+    'YouTube, Vimeo, Spotify and TikTok oEmbed responses are checked; other providers remain candidates. oEmbed success is not proof of browser playback.'
   ]
 };
 
