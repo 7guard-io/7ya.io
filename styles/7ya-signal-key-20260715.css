@@ -6,3 +6,9 @@
 .ya-signal-message.error{border-color:#d9b86c;color:#f3d18a}
 .ya-signal-form textarea{font-size:16px}
 @media(max-width:620px){.ya-signal-panel,.ya-signal-key[dir=ltr] .ya-signal-panel{bottom:calc(72px + env(safe-area-inset-bottom) + var(--chat-keyboard,0px));height:calc(var(--chat-height,100dvh) - 94px);max-height:calc(var(--chat-height,100dvh) - 94px)}.ya-signal-key.open .ya-signal-launcher{visibility:hidden}.ya-signal-footer{font-size:10px}.ya-signal-quick{padding-bottom:8px}}
+
+/* The full-width mobile positioning box must not swallow taps around the chat. */
+@media(max-width:620px){
+  .ya-signal-key{pointer-events:none}
+  .ya-signal-key .ya-signal-launcher,.ya-signal-key .ya-signal-panel{pointer-events:auto}
+}
