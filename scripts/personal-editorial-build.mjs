@@ -103,7 +103,7 @@ const openingFilms=[
  {image:'/assets/personal-moments-20261204/jRjZjpqAgEw.webp',id:'jRjZjpqAgEw',route:'media'}
 ];
 const openingStyle=`<style data-7ya-editorial-opening-css>
-.seven-editorial-opening{box-sizing:border-box;width:min(100% - 2rem,1200px);margin:clamp(1.5rem,4vw,4rem) auto;padding:clamp(1rem,3vw,2.5rem);background:#141a17;color:#f1f4ec;border:1px solid #3e4940;border-radius:20px;isolation:isolate}
+.seven-editorial-opening{box-sizing:border-box;width:min(100%,1320px);margin:clamp(1.5rem,4vw,4rem) auto;padding:clamp(1rem,3vw,2.5rem) 0;background:transparent;color:#f1f0e9;border:0;border-block-end:1px solid #4a4840;border-radius:0;isolation:isolate}
 .seven-editorial-opening *{box-sizing:border-box}
 .seven-editorial-opening__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
 .seven-editorial-opening__head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;color:#f1f4ec;margin:.3rem 0 .5rem;letter-spacing:normal}
@@ -112,23 +112,39 @@ const openingStyle=`<style data-7ya-editorial-opening-css>
 .seven-editorial-opening a{color:#e7f0de;text-decoration:none}
 .seven-editorial-opening a:hover{text-decoration:underline}
 .seven-editorial-opening a:focus-visible{outline:3px solid #d6e6bb;outline-offset:4px}
-.seven-editorial-opening__films{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(.75rem,2vw,1.25rem)}
-.seven-editorial-opening__film{min-width:0;display:flex;flex-direction:column;gap:.65rem}
-.seven-editorial-opening__poster{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:12px;background:#232e25;border:1px solid #58685a}
+.seven-editorial-opening__films{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(1rem,2vw,1.75rem)}
+.seven-editorial-opening__film{min-width:0;display:flex;flex-direction:column;gap:.65rem}.seven-editorial-opening__film:first-child{grid-row:span 2}.seven-editorial-opening__film:first-child .seven-editorial-opening__poster{aspect-ratio:4/3}
+.seven-editorial-opening__poster{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border-radius:4px;background:#24231f;border:1px solid #544f44}
 .seven-editorial-opening__poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease;opacity:1;visibility:visible}
 .seven-editorial-opening__poster:hover img{transform:scale(1.03)}
 .seven-editorial-opening__play{position:absolute;inset-inline-start:.75rem;inset-block-end:.75rem;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#141a17e8;border:1px solid #e7f0de;color:#fff;font-size:1rem}
 .seven-editorial-opening__film h3{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.2;margin:0;color:#f1f4ec}
 .seven-editorial-opening__film p{margin:0;color:#c8d0c3;font-size:.95rem}
 .seven-editorial-opening__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
-.seven-editorial-opening__actions button{min-height:44px;background:#d6e6bb;color:#182016;border:0;border-radius:8px;padding:.55rem .85rem;font:inherit;font-weight:650;cursor:pointer}
-.seven-editorial-opening__actions a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:.875rem}
+.seven-editorial-opening__actions button{min-height:44px;background:#d8c9ac;color:#201c16;border:0;border-radius:4px;padding:.55rem .85rem;font:inherit;font-weight:650;cursor:pointer}
+.seven-editorial-opening__actions a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:1rem}
 .seven-editorial-opening [hidden]{display:none!important}
 .seven-editorial-opening .seven-media-slot iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;border:0;max-width:none}
 .seven-editorial-opening button:focus-visible{outline:3px solid #d6e6bb;outline-offset:4px}
 .seven-editorial-opening__links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #3e4940}
 .seven-editorial-opening__links a,.seven-editorial-opening__head>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-@media(max-width:700px){.seven-editorial-opening{width:calc(100% - 1rem);border-radius:14px;padding:1rem}.seven-editorial-opening__films{grid-template-columns:1fr 1fr}.seven-editorial-opening__film:first-child{grid-column:1/-1}.seven-editorial-opening__film:first-child .seven-editorial-opening__poster{aspect-ratio:16/9}.seven-editorial-opening__head{margin-bottom:1rem}}
+@media(max-width:700px){.seven-editorial-opening{width:100%;padding:1rem 0}.seven-editorial-opening__films{grid-template-columns:minmax(0,1fr)}.seven-editorial-opening__film:first-child{grid-row:auto}.seven-editorial-opening__film:first-child .seven-editorial-opening__poster{aspect-ratio:16/9}.seven-editorial-opening__head{margin-bottom:1rem}}
+/* Shared editorial palette within the existing homepage opening stylesheet. */
+body.home-page{--album-acid:#d8c9ac;--7ya-acid:#d8c9ac;--edition-lime:#d8c9ac;--album-bg:#151513;--album-panel:#23221f;--album-paper:#f1f0e9;--album-muted:#c5c0b5;--7ya-lime-soft:rgba(216,201,172,.12);font-size:16px;line-height:1.6;background:#151513;color:#f1f0e9}
+body.home-page #home.hero[data-first-fold-life]{background:#181815!important;border-color:#4a4840!important}
+body.home-page #home .hero-copy .lead{font-size:clamp(1rem,1.5vw,1.2rem)!important;line-height:1.65}
+body.home-page #home .portrait img{filter:none!important;transform:none!important}
+body.home-page #home .btn.primary,body.home-page .launch-nav-cta,body.home-page .feed-controls button.is-active,body.home-page .contact>a{background:#d8c9ac!important;color:#201c16!important;border-color:#d8c9ac!important}
+body.home-page .launch-status{color:#c5c0b5;font-size:13px;letter-spacing:normal}
+body.home-page .launch-nav a,body.home-page .life-album-chapter-name,body.home-page .feed-controls button,body.home-page .archive-link{font-size:14px!important}
+body.home-page .life-album-index-intro,body.home-page .journey-feature-copy p:not(.eyebrow),body.home-page .social-copy p,body.home-page .embed-copy p,body.home-page .pulse-card p,body.home-page .start-here-card p{font-size:16px!important;line-height:1.65}
+body.home-page .life-album-index-current,body.home-page .life-album-index-current strong,body.home-page .life-album-chapter-number,body.home-page .life-album-index-eyebrow,body.home-page .journey-media-copy small,body.home-page .pulse-card small,body.home-page .social-platforms a{font-size:13px!important}
+body.home-page .life-album-chapters a:hover,body.home-page .life-album-chapters a[aria-current="location"]{background:rgba(216,201,172,.1)}
+body.home-page .journey-feature-copy a,body.home-page .journey-media-copy a{font-size:14px!important}
+body.home-page .journey-feature-player,body.home-page .journey-media-player{min-width:0;max-width:100%}
+body.home-page :is(.launch-nav a,.feed-controls button,.archive-link,.life-album-chapters a){min-height:44px}
+body.home-page :is(a,button):focus-visible{outline:2px solid #d8c9ac;outline-offset:3px}
+@media(max-width:700px){body.home-page .life-album-chapters{grid-auto-columns:minmax(145px,1fr)}body.home-page .hero .btn{font-size:15px!important;min-height:48px}body.home-page .seven-editorial-opening__film p{font-size:1rem}body.home-page .seven-editorial-opening__actions button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.seven-editorial-opening__poster img{transition:none}.seven-editorial-opening__poster:hover img{transform:none}}
 </style>`;
 export function addEditorialOpening(html,locale){
