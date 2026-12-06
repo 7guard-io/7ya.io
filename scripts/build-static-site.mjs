@@ -1,3 +1,4 @@
+import { installPublicRegistries, publicRegistryPaths } from './public-registry-output.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -210,6 +211,7 @@ async function copyDirectory(relative) {
   const source = await requireRegularSource(relative);
   await fs.cp(source, path.join(output, relative), {
     recursive: true,
+    filter: source => !publicRegistryPaths.some(file => path.resolve(root,file) === path.resolve(source)),
     dereference: false,
     errorOnExist: false,
   });
@@ -288,6 +290,7 @@ for (const file of publicRootFiles) await copyFile(file);
 for (const directory of [...publicDataDirectories, ...publicRouteDirectories]) await copyDirectory(directory);
 for (const file of publicStyleFiles) await copyFile(`styles/${file}`);
 for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
+await installPublicRegistries(output);
 await enhancePublicHtml();
 await localizeStaticSite(output);
 for (const locale of ['', 'en', 'ru', 'ar']) {
