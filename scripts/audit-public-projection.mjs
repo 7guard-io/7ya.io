@@ -22,7 +22,7 @@ const textTypes=new Set(['.html','.htm','.json','.jsonld','.js','.mjs','.cjs','.
 const findings=[];
 const rawRegistryPaths=new Set(['knowledge/master-public-record-20260918.json','knowledge/social-corpus-20260918.json']);
 const forbiddenKeys=new Set(['private_note','private_notes','owner_note','owner_notes','password_hash','api_key','access_token','refresh_token']);
-const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\const findings=[];');
+const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const idPatterns=[...restricted].map(id=>new RegExp('(?<![A-Za-z0-9_-])'+escapeRegex(id)+'(?![A-Za-z0-9_-])','u'));
 function structuralCount(value){
   if(!value||typeof value!=='object')return 0;
