@@ -233,7 +233,7 @@ export async function installPersonalEditorial(output){
 // P1 opt-in text-first staging slice. No private evidence, new image files or release approvals.
 const p1Copy={
   "he": {
-    "title": "ארבעה פרקים. חיים אחד.",
+    "title": "ארבעה פרקים. סיפור חיים אחד.",
     "intro": "הכירו את הדרך דרך סיפורים, יצירות ומקורות — לא רק דרך מספרים.",
     "source": "המקור וההקשר",
     "date": "תאריך",
