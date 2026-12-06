@@ -150,7 +150,7 @@ test('archive-only records stay out of public atlas projections and snapshots ca
     const html=buildAtlas(input,master,locale,snapshot,[hiddenExtra]);
     assert.doesNotMatch(html,/FIXTURE_HIDDEN_SOCIAL|FIXTURE_HIDDEN_EXTRA|zzzzzzzzzz[12]|FIXTURE_SNAPSHOT_RENAME/);
     assert.match(html,/FIXTURE_PUBLIC_TITLE/);
-    assert.match(html,/456 views/);
+    assert.ok(html.includes(new Intl.NumberFormat(locale).format(456)+' views'));
     assert.match(html,/Test fixture/);
   }
 });
