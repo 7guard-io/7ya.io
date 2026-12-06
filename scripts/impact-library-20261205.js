@@ -16,6 +16,7 @@
     if(typeof value!=='string')return null;
     if(/^\/assets\/recordings\/[\w-]{11}\.(?:jpg|webp)$/.test(value))return value;
     if(/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(value))return value;
+    if(value==='https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg'||value==='https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg')return value;
     return null;
   }
   function enablePlayers(scope){scope.querySelectorAll('[data-yi-embed]').forEach(b=>{if(embedURL(b.dataset.yiEmbed))b.hidden=false;});}
@@ -42,19 +43,19 @@
   function render(){
     if(!records)return;
     const q=norm(search.value).trim();
-    const rows=records.filter(r=>(!platform.value||r.platform===platform.value)&&(!year?.value||(year.value==='unknown'?!r.date:r.date?.startsWith(year.value)))&&(!owner.value||r.owner===(owner.value==='original'))&&(!q||norm(r.title+' '+r.platform+' '+(r.date||'')).includes(q)));
+    const rows=records.filter(r=>(!platform.value||r.platform===platform.value)&&(!year?.value||(year.value==='unknown'?!r.date:r.date?.startsWith(year.value)))&&(!owner.value||r.owner===(owner.value==='original'))&&(!q||norm([r.title,r.platform,r.date,r.publisher,r.summary].filter(Boolean).join(' ')).includes(q)));
     const key=sort?.value||'date';
     if(key!=='date')rows.sort((a,b)=>(b.metrics?.[key]??-1)-(a.metrics?.[key]??-1));
     const previous=output.childElementCount,restore=document.activeElement===more;
     output.replaceChildren(...rows.slice(0,limit).map(r=>{
       const item=make('article',''),meta=make('p',[r.publisher||r.platform,r.owner?c.owner:c.external,r.date,Number.isSafeInteger(r.durationSeconds)&&r.durationSeconds>0?Math.floor(r.durationSeconds/60)+':'+String(r.durationSeconds%60).padStart(2,'0'):null].filter(Boolean).join(' · ')),title=make('h4',r.title),a=make('a',c.source+' ↗');
       meta.className='yi-meta';title.dir='auto';a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
-      if(r.media&&embedURL(r.media.embed)){
+      if(r.media&&(embedURL(r.media.embed)||posterURL(r.media.poster))){
         const visual=make('div',''),slot=make('div',''),button=make('button','▶ '+c.play);visual.className='yi-visual';slot.className='yi-player';slot.hidden=true;button.type='button';button.dataset.yiEmbed=r.media.embed;button.dataset.yiClose=c.close;button.setAttribute('aria-expanded','false');
         const poster=posterURL(r.media.poster);if(poster){const img=document.createElement('img');img.src=poster;img.alt='';img.width=480;img.height=360;img.loading='lazy';img.decoding='async';visual.append(img);}
-        visual.append(button,slot);item.append(visual);
+        if(embedURL(r.media.embed))visual.append(button,slot);item.append(visual);
       }
-      item.append(meta,title);
+      item.append(meta,title);if(r.summary){const summary=make('p',r.summary);summary.dir='auto';item.append(summary);}
       if(r.metrics){item.append(make('p',c.keys.flatMap((key,i)=>Number.isInteger(r.metrics[key])?[fmt.format(r.metrics[key])+' '+c.labels[i]]:[]).join(' · ')),make('p',r.asOf+' · '+r.source));}
       else item.append(make('p',c.fallback));
       item.append(a);return item;
@@ -67,7 +68,7 @@
     if(!browse.open||pending||records)return;
     pending=true;
     try{const res=await fetch(root.dataset.impactIndex);if(!res.ok)throw new Error();const data=await res.json();if(!Array.isArray(data.records))throw new Error();
-      records=data.records.filter(r=>/^https:\/\/(?:www\.)?(?:facebook|instagram|youtube|tiktok)\.com\//.test(r.url)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+      records=data.records.filter(r=>/^https:\/\/(?:www\.)?(?:facebook|instagram|youtube|tiktok|linkedin)\.com\//.test(r.url)||r.url==='https://theoptimist.news/the-door-is-digital-the-change-is-human/'||r.url==='https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
       render();
     }catch{status.textContent=c.failure;}finally{pending=false;}
   }
