@@ -10,3 +10,11 @@ export function refreshPublishedTikTok(records) {
     return {...row,asOf:snapshotDate,metrics:{...metrics}};
   });
 }
+
+// Shared public projection adapter: update only an already-selected owned public post.
+export function refreshPublicSocialMetric(row) {
+  if(row.platform!=='TikTok'||row.owned!==true||row.archive_only===true||row.metric_as_of>=snapshotDate)return row;
+  const id=String(row.url||'').match(/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/(\d{18,20})$/)?.[1];
+  const metrics=byId.get(id);
+  return metrics?{...row,metric_as_of:snapshotDate,metric_source:'TikTok via Metricool',metrics:{...metrics}}:row;
+}
