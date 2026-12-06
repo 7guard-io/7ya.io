@@ -112,11 +112,11 @@ export function collectMetaVoices(corpus){
   return {url:directPost(row.url)[2],platform:row.platform,quotes};
  });
 }
-function voicesPanel(items,l){
+export function voicesPanel(items,l){
  const [title,note]=voicesCopy[l];
  return '<section id="meta-voices" aria-labelledby="meta-voices-title"><h3 id="meta-voices-title">'+esc(title)+'</h3><p>'+esc(note)+'</p><div class="yi-grid">'+items.map(r=>'<article><small>'+esc(r.platform)+'</small>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(voicesCopy[l][5])+' ↗</a></article>').join('')+'</div></section>';
 }
-function placesPanel(l){
+export function placesPanel(l){
  const c=voicesCopy[l];
  return '<section id="meta-activity-map" aria-labelledby="meta-map-title"><h3 id="meta-map-title">'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><div class="yi-grid">'+activityPlaces.map(([city,lat,lon,source],i)=>'<article><h4>'+esc(c[6+i])+'</h4><a href="https://www.openstreetmap.org/?mlat='+lat+'&amp;mlon='+lon+'#map=12/'+lat+'/'+lon+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+' ↗</a> · <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[5])+' ↗</a></article>').join('')+'</div></section>';
 }
@@ -146,7 +146,7 @@ export function collectCrossMedia(rows,corpus,ledger){
  };
  return [...['TikTok','YouTube'].map(platform=>rows.filter(r=>r.platform===platform&&r.metrics?.views>0&&r.asOf&&r.source).sort((a,b)=>b.metrics.views-a.metrics.views).slice(0,3)),...mediaIds.map(ids=>ids.map(fromSource))];
 }
-function crossMediaPanel(groups,l,c,prefix){
+export function crossMediaPanel(groups,l,c,prefix){
  const t=mediaCopy[l];
  const tiles=groups.map((items,i)=>'<section aria-labelledby="cross-media-group-'+i+'"><h4 id="cross-media-group-'+i+'">'+esc(i<2?(i===0?'TikTok · ':'YouTube · ')+t[i+2]:i===2?'LinkedIn · '+t[4]:t[i+2])+'</h4><div class="yi-grid">'+items.map(r=>{
   if(i<2)return card(r,l,c);
@@ -182,7 +182,7 @@ export function collectEchoGroups(corpus,ledger){
   return {id,title:r.title,platform:r.publisher||r.platform,url:u.href,date:/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date??'')?r.date:null,owner:r.owned===true||/^owned\b/.test(r.relationship??''),...(Object.keys(metrics).length?{asOf,source,metrics}:{})};
  }));
 }
-function echoesPanel(groups,l,c){
+export function echoesPanel(groups,l,c){
  const t=echoCopy[l];
  return '<section id="external-echoes" aria-labelledby="external-echoes-title"><h3 id="external-echoes-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+groups.map((items,i)=>'<article><h4>'+esc(t[2+i])+'</h4><ol>'+items.map(r=>'<li><p class="yi-meta">'+original(r.platform)+(r.date?' · <time>'+esc(r.date)+'</time>':'')+' · '+esc(r.owner?c[8]:c[9])+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+original(r.title)+' ↗</a>'+(r.metrics?'<p>'+keys.filter(k=>Number.isInteger(r.metrics[k])).map(k=>'<strong>'+fmt(r.metrics[k],l)+'</strong> '+esc(k==='plays'?playCopy[l]:c[15+keys.indexOf(k)])).join(' · ')+'</p><p class="yi-meta">'+esc(t[8])+' '+esc(r.asOf)+' · '+original(r.source)+(r.owner?'':' · '+esc(t[6]))+'</p>':'')+'</li>').join('')+'</ol></article>').join('')+'</div></section>';
 }
