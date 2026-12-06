@@ -133,3 +133,21 @@ test('external echoes preserve distinct publishers and source provenance, not in
  assert.ok(groups.flat().every(r=>!r.metrics||r.asOf&&r.source));
  assert.throws(()=>collectEchoGroups([],[]),/Missing external echo/);
 });
+
+test('new original quotes and source titles do not leak Hebrew into localized interface',async()=>{
+ const {collectMetaVoices,collectCrossMedia,collectEchoGroups,voicesPanel,placesPanel,crossMediaPanel,echoesPanel}=await import('./impact-library-build.mjs');
+ const {withoutAtlasOriginals}=await import('./publication-atlas-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const projected=projectRegistries(master,corpus);
+ const source=projected.social.moments,ledger=projected.master.records;
+ const selected=compileImpact(dump.records,source);
+ for(const l of ['en','ru','ar']){
+  const labels=Array(28).fill('source');
+  const markup=voicesPanel(collectMetaVoices(source),l)+placesPanel(l)
+    +crossMediaPanel(collectCrossMedia(selected,source,ledger),l,labels,'/'+l+'/')
+    +echoesPanel(collectEchoGroups(source,ledger),l,labels);
+  assert.match(markup,/<span data-ya-original lang="he" dir="auto">/);
+  assert.doesNotMatch(withoutAtlasOriginals(markup).replace(/<[^>]+>/g,' '),/[\u0590-\u05ff]/u,l);
+ }
+});
