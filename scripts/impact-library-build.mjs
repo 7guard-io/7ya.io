@@ -12,6 +12,7 @@ const keys=['views','likes','comments','shares','saves','reactions','plays'];
 const playCopy={he:'הפעלות',en:'plays',ru:'воспроизведений',ar:'مرات تشغيل'};
 const sampleCopy={he:'סיכום הפוסטים הזמינים מחשבון TikTok אחד (2026)',en:'Totals across the available posts from one TikTok account (2026)',ru:'Итоги по доступным публикациям одного аккаунта TikTok (2026)',ar:'إجمالي المنشورات المتاحة من حساب تيك توك واحد (2026)'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const original=value=>'<span data-ya-original lang="'+(/[\u0590-\u05ff]/u.test(String(value))?'he':/[\u0400-\u04ff]/u.test(String(value))?'ru':/[\u0600-\u06ff]/u.test(String(value))?'ar':'en')+'" dir="auto">'+esc(value)+'</span>';
 const fmt=(n,l)=>new Intl.NumberFormat(l).format(n);
 const stamp=x=>/^\d{4}-\d{2}(?:-\d{2})?$/.test(x??'')?x:null;
 const file='impact-public-posts-20261205.json';
@@ -113,7 +114,7 @@ export function collectMetaVoices(corpus){
 }
 function voicesPanel(items,l){
  const [title,note]=voicesCopy[l];
- return '<section id="meta-voices" aria-labelledby="meta-voices-title"><h3 id="meta-voices-title">'+esc(title)+'</h3><p>'+esc(note)+'</p><div class="yi-grid">'+items.map(r=>'<article><small>'+esc(r.platform)+'</small>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl" data-ya-original>'+esc(q)+'</blockquote>').join('')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(voicesCopy[l][5])+' ↗</a></article>').join('')+'</div></section>';
+ return '<section id="meta-voices" aria-labelledby="meta-voices-title"><h3 id="meta-voices-title">'+esc(title)+'</h3><p>'+esc(note)+'</p><div class="yi-grid">'+items.map(r=>'<article><small>'+esc(r.platform)+'</small>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(voicesCopy[l][5])+' ↗</a></article>').join('')+'</div></section>';
 }
 function placesPanel(l){
  const c=voicesCopy[l];
@@ -149,7 +150,7 @@ function crossMediaPanel(groups,l,c,prefix){
  const t=mediaCopy[l];
  const tiles=groups.map((items,i)=>'<section aria-labelledby="cross-media-group-'+i+'"><h4 id="cross-media-group-'+i+'">'+esc(i<2?(i===0?'TikTok · ':'YouTube · ')+t[i+2]:i===2?'LinkedIn · '+t[4]:t[i+2])+'</h4><div class="yi-grid">'+items.map(r=>{
   if(i<2)return card(r,l,c);
-  return '<article><p class="yi-meta">'+esc(r.platform)+(r.date?' · <time>'+esc(r.date)+'</time>':'')+'</p><h5 dir="auto" data-ya-original>'+esc(r.title)+'</h5>'+(Number.isInteger(r.impressions)?'<p><b>'+fmt(r.impressions,l)+'</b> '+esc(t[8])+'</p><p class="yi-meta">'+esc(r.asOf)+' · '+esc(r.source)+'</p>':'')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c[11])+' ↗</a></article>';
+  return '<article><p class="yi-meta">'+original(r.platform)+(r.date?' · <time>'+esc(r.date)+'</time>':'')+'</p><h5>'+original(r.title)+'</h5>'+(Number.isInteger(r.impressions)?'<p><b>'+fmt(r.impressions,l)+'</b> '+esc(t[8])+'</p><p class="yi-meta">'+esc(r.asOf)+' · '+original(r.source)+'</p>':'')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c[11])+' ↗</a></article>';
  }).join('')+'</div></section>').join('');
  return '<section id="cross-media" aria-labelledby="cross-media-title"><h3 id="cross-media-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><p>'+esc(t[11])+'</p>'+tiles+'<p><a href="'+prefix+'media/">'+esc(t[9])+' ↗</a> · <a href="'+prefix+'library/">'+esc(t[10])+' ↗</a></p></section>';
 }
@@ -183,7 +184,7 @@ export function collectEchoGroups(corpus,ledger){
 }
 function echoesPanel(groups,l,c){
  const t=echoCopy[l];
- return '<section id="external-echoes" aria-labelledby="external-echoes-title"><h3 id="external-echoes-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+groups.map((items,i)=>'<article><h4>'+esc(t[2+i])+'</h4><ol>'+items.map(r=>'<li><p class="yi-meta">'+esc(r.platform)+(r.date?' · <time>'+esc(r.date)+'</time>':'')+' · '+esc(r.owner?c[8]:c[9])+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer"><span data-ya-original dir="auto">'+esc(r.title)+'</span> ↗</a>'+(r.metrics?'<p>'+keys.filter(k=>Number.isInteger(r.metrics[k])).map(k=>'<strong>'+fmt(r.metrics[k],l)+'</strong> '+esc(k==='plays'?playCopy[l]:c[15+keys.indexOf(k)])).join(' · ')+'</p><p class="yi-meta">'+esc(t[8])+' '+esc(r.asOf)+' · '+esc(r.source)+(r.owner?'':' · '+esc(t[6]))+'</p>':'')+'</li>').join('')+'</ol></article>').join('')+'</div></section>';
+ return '<section id="external-echoes" aria-labelledby="external-echoes-title"><h3 id="external-echoes-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+groups.map((items,i)=>'<article><h4>'+esc(t[2+i])+'</h4><ol>'+items.map(r=>'<li><p class="yi-meta">'+original(r.platform)+(r.date?' · <time>'+esc(r.date)+'</time>':'')+' · '+esc(r.owner?c[8]:c[9])+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+original(r.title)+' ↗</a>'+(r.metrics?'<p>'+keys.filter(k=>Number.isInteger(r.metrics[k])).map(k=>'<strong>'+fmt(r.metrics[k],l)+'</strong> '+esc(k==='plays'?playCopy[l]:c[15+keys.indexOf(k)])).join(' · ')+'</p><p class="yi-meta">'+esc(t[8])+' '+esc(r.asOf)+' · '+original(r.source)+(r.owner?'':' · '+esc(t[6]))+'</p>':'')+'</li>').join('')+'</ol></article>').join('')+'</div></section>';
 }
 
 function card(r,l,c){
