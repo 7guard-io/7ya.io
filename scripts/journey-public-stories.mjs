@@ -49,7 +49,7 @@ const addedStories=[
   ['BIZZI עם NAWAN','BIZZI with NAWAN','BIZZI с NAWAN','BIZZI مع NAWAN'],
   ['קליפ מקורי שיצרנו יחד; המקור כאן הוא הפרסום בערוץ של NAWAN.','An original collaboration; this is the release on NAWAN’s channel.','Совместный оригинальный клип в публикации на канале NAWAN.','مقطع أصلي مشترك، والرابط يقود إلى الإصدار على قناة NAWAN.']]
 ];
-const sequence=['roots','life','service','interview','press','identity','fraud','fatherhood','radio','music'];
+const sequence=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
 const edition=sequence.map(id=>[...stories,...addedStories].find(r=>r[0]===id));
 const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
@@ -57,29 +57,56 @@ const playerLabels=[
 ];
 const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3};
 const css=`
-.journey-sources{margin:1rem auto;padding:1rem clamp(1rem,4vw,2rem);max-width:72rem;color:#f5edde;background:#181b17;border:1px solid #666455;border-radius:1rem}
-.journey-sources h2,.journey-sources h3{color:#f5edde;line-height:1.22;margin:.3rem 0;overflow-wrap:anywhere}
-.journey-sources p{color:#e3ddcf;margin:.35rem 0;line-height:1.5}.journey-sources small{color:#ffdb9b}
-.journey-sources-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}
-.journey-sources article{min-inline-size:0;display:flex;flex-direction:column;padding:.75rem;border:1px solid #57594d;border-radius:.6rem;background:#222620;overflow-wrap:anywhere}
-.journey-sources img{display:block;width:100%;height:auto;max-height:16rem;object-fit:contain;background:#111310;border-radius:.35rem;margin-bottom:.5rem}
-.journey-sources a,.journey-sources-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;max-width:100%;overflow-wrap:anywhere}
-.journey-sources a{margin-top:auto;color:#ffdb9b}.journey-sources a:focus-visible,.journey-sources-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.journey-source-path{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .85rem;border-block-start:1px solid #57594d;margin-block-start:1rem;padding-block-start:.45rem}.journey-source-path a{color:#ffdb9b}.journey-source-path strong{width:100%;color:#f5edde}
- .journey-video-frame{position:relative;margin-block-end:.5rem}
+/* Documentary reading and cinema; reuse the V3 primitives, not a new palette. */
+main>.hero{min-block-size:0;align-items:center;padding-block-end:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,4rem)}
+main>.hero .hero-copy{min-inline-size:0}
+main>.hero h1{max-inline-size:14ch;line-height:1.02;font-size:clamp(2.6rem,6vw,6rem);letter-spacing:-.035em}
+main>.hero h1 em{color:var(--7ya-gold)}
+main>.hero .hero-lead{color:var(--7ya-human);border-inline-start-color:var(--7ya-gold);line-height:1.65;font-weight:500}
+main>.hero .eyebrow{color:var(--7ya-gold)}
+main>.hero .btn.primary{color:var(--7ya-obsidian);background:var(--7ya-gold);border-color:var(--7ya-gold);box-shadow:none}
+main>.hero .hero-portrait{margin:0;min-block-size:0;border-radius:.35rem;background:var(--7ya-obsidian);box-shadow:none}
+main>.hero .hero-portrait::before{display:none}
+main>.hero .hero-portrait picture{display:block}
+main>.hero .hero-portrait img{width:100%;height:auto;min-height:0;aspect-ratio:1;object-fit:contain;filter:none}
+main>.hero .portrait-caption{position:static;padding:1rem;border:0;border-radius:0;background:var(--7ya-obsidian);color:var(--7ya-human);backdrop-filter:none}
+main>.hero .portrait-caption small{color:var(--7ya-gold)}
+main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
+.journey-sources{box-sizing:border-box;width:min(100% - 2rem,76rem);margin:0 auto clamp(2rem,6vw,5rem);padding:clamp(1rem,4vw,3rem);color:var(--7ya-obsidian);background:var(--7ya-human);border:1px solid var(--7ya-editorial-rule);border-radius:.35rem}
+.journey-sources header{max-inline-size:65ch}
+.journey-sources h2{font-size:clamp(2rem,4.8vw,4rem);line-height:1.08;margin:.3rem 0;overflow-wrap:anywhere;color:var(--7ya-obsidian)}
+.journey-sources header p{font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.65}
+.journey-sources h3{color:inherit;line-height:1.25;font-size:clamp(1.2rem,2vw,1.55rem);margin:.5rem 0;overflow-wrap:anywhere}
+.journey-sources p{color:inherit;margin:.35rem 0;line-height:1.6}
+.journey-sources small{font-size:.82rem;color:var(--7ya-editorial-rust);overflow-wrap:anywhere}
+.journey-sources-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem);margin-block-start:1.5rem}
+.journey-sources article{min-inline-size:0;display:flex;flex-direction:column;padding:clamp(.75rem,2vw,1.25rem);border:1px solid var(--7ya-editorial-rule);border-radius:.25rem;overflow-wrap:anywhere}
+.journey-sources article[data-seven-embed]{background:var(--7ya-elevated);color:var(--7ya-human);border-color:var(--7ya-olive)}
+.journey-sources article[data-seven-embed] small,.journey-sources article[data-seven-embed] a{color:var(--7ya-gold)}
+.journey-sources article[data-journey-story="life"]{grid-column:span 2}
+.journey-sources article[data-journey-story="life"] h3{font-size:clamp(1.45rem,3vw,2.4rem)}
+.journey-sources img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--7ya-obsidian);border-radius:.2rem}
+.journey-sources article[data-journey-story="life"] img{aspect-ratio:16/9}
+.journey-sources a,.journey-sources-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;max-width:100%;overflow-wrap:anywhere}
+.journey-sources a{margin-top:auto;color:var(--7ya-editorial-rust)}
+.journey-sources a:focus-visible{outline:3px solid var(--7ya-editorial-rust);outline-offset:3px}
+.journey-sources article[data-seven-embed] a:focus-visible,main>.hero a:focus-visible{outline:3px solid var(--7ya-signal);outline-offset:3px}
+.journey-source-path{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .85rem;border-block-start:1px solid var(--7ya-editorial-rule);margin-block-start:1.5rem;padding-block-start:.75rem}
+.journey-source-path strong{width:100%;color:var(--7ya-obsidian)}
+.journey-video-frame{position:relative;margin-block-end:.75rem}
 .journey-video-frame img{margin:0}
 .journey-video-frame [hidden]{display:none!important}
-.journey-video-frame .seven-media-slot:not([hidden]){aspect-ratio:16/9;background:#090b09}
+.journey-video-frame .seven-media-slot:not([hidden]){aspect-ratio:16/9;background:var(--7ya-obsidian)}
 .journey-video-frame iframe{display:block;aspect-ratio:16/9;width:100%;height:100%;border:0}
-.journey-video-frame button{font:inherit;font-weight:750;min-height:44px;color:#fff;border:1px solid #d6ba82;border-radius:5px;cursor:pointer}
-.journey-video-frame button:focus-visible{outline:3px solid #ffdb9b;outline-offset:3px}
-.journey-video-frame:has(.seven-media-slot[hidden]) button{position:absolute;inset:0;width:100%;text-align:start;display:flex;align-items:flex-end;padding:.65rem;background:linear-gradient(transparent 55%,rgba(0,0,0,.86));border-color:transparent;border-radius:.35rem;text-shadow:0 1px 4px #000}
+.journey-video-frame button{font:inherit;font-weight:750;min-height:44px;color:var(--7ya-human);border:1px solid var(--7ya-gold);border-radius:.2rem;cursor:pointer}
+.journey-video-frame button:focus-visible{outline:3px solid var(--7ya-signal);outline-offset:-4px}
+.journey-video-frame:has(.seven-media-slot[hidden]) button{position:absolute;inset:auto .5rem .5rem;width:calc(100% - 1rem);text-align:start;display:flex;align-items:center;padding:.65rem;background:var(--7ya-obsidian);border-color:var(--7ya-gold)}
 .journey-video-frame:has(.seven-media-slot[hidden]) button::before{content:"▶";margin-inline-end:.45rem}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) img{display:none}
-.journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:#252820;padding:.3rem .65rem;margin-block-end:.35rem}
+.journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:var(--7ya-obsidian);padding:.3rem .65rem;margin-block-end:.35rem}
 #journey-public-echo{scroll-margin-block-start:4rem}
 @media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
 `;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
@@ -112,7 +139,7 @@ export async function installJourneyPublicStories(output){
   const translate=fragment=>fragment.replace(/>([^<]+)</g,(whole,value)=>words.has(value.trim())?'> '+esc(words.get(value.trim()))+' <':whole)
      .replace(/aria-label="שבעת פרקי המסע"/g,()=>`aria-label="${esc(words.get('שבעת פרקי המסע'))}"`);
   const local=words?s.replace(/<section\b[^>]*id="(?:seven|work)"[^>]*>[\s\S]*?<\/section>/gi,translate):s;
-  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
+  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<link rel="stylesheet" href="/styles/7ya-tokens.css?v=1"><style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
   await fs.writeFile(file,next);
  }
 }
