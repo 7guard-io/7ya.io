@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {refreshPublishedTikTok,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 
 const copy={
  he:['פוסטים בולטים והשפעה לאורך השנים','מה פרסמתי, איך הקהל הגיב, ואילו סיפורים עברו לעמודים אחרים.','לכל הפרסומים והמדדים','הפרסומים הבולטים עם נתונים','לארכיון ומסננים','חיפוש לפי כותרת','כל הפלטפורמות','כל סוגי הפרסום','מקורי','הפצה חיצונית','עוד פרסומים','לפתיחה במקור','צילומי מצב, לא מדדים חיים ולא ספירה של אנשים ייחודיים. לא מחברים צפיות בין פלטפורמות.','YouTube: פלייליסט ההעלאות הציבוריות. TikTok: פוסטים שנמצאו דרך חשבון אחד ב־2026. פייסבוק ואינסטגרם: מקורות ציבוריים שנאספו עד כה, לא כל החשבונות או השנים.','אין מדד מאומת לפרסום','צפיות','לייקים','תגובות','שיתופים','שמירות','תגובות־רגש','צילומי מצב לפרסום','פתיחת רשימת הפרסומים','אין התאמות','פרסומים','המסע המלא','ציר ההשפעה','הפרסומים לא נטענו. אפשר לנסות שוב או לפתוח את המקורות.'],
@@ -69,9 +70,10 @@ function card(r,l,c){
 }
 export async function installImpactLibrary(out){
   const read=async p=>JSON.parse(await fs.readFile(path.join(out,'knowledge',p),'utf8'));
-  const {snapshot,records}=await read(file);
+  const {records}=await read(file);
+  const snapshot=snapshotDate;
   const corpus=await read('social-corpus-20260918.json');
-  const rows=compileImpact(records,corpus.moments);
+  const rows=compileImpact(refreshPublishedTikTok(records),corpus.moments);
   if(rows.filter(r=>r.platform==='YouTube').length<330||rows.filter(r=>r.platform==='TikTok').length<110)throw new Error('Impact archive incomplete');
   await fs.writeFile(path.join(out,'knowledge',prepared),JSON.stringify({snapshot,records:rows}));
   const sample=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshot&&r.source==='TikTok via Metricool');
@@ -81,14 +83,15 @@ export async function installImpactLibrary(out){
     const prefix=l==='he'?'/':'/'+l+'/';const folder=path.join(out,l==='he'?'':l);
     for(const route of ['','media','journey','history','igor-vepretski','library','articles','influence']){
       const target=path.join(folder,route,'index.html');let h=await fs.readFile(target,'utf8');
+      const summary='<p data-metricool-summary><strong>'+esc(sampleCopy[l])+'</strong> · '+fmt(sample.length,l)+' TikTok · '+['views','likes','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+' · <time datetime="'+esc(snapshot)+'">'+esc(snapshot)+'</time> · Metricool</p>';
       if(route==='influence'){
         const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
         const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:c[9],empty:c[23],posts:c[24],failure:c[27]}));
-        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header><ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul><p><strong>'+esc(sampleCopy[l])+'</strong> · '+['views','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+'</p><p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details data-impact-details><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(c[9])+'</option></select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details></section>';
+        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header><ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details data-impact-details><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(c[9])+'</option></select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details></section>';
         const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
         h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js" defer></script>\n</body>');
       }else{
-        const link='<nav class="yi-path" aria-label="'+esc(c[2])+'"><a href="'+prefix+'influence/#public-impact">'+esc(c[2])+' ↗</a></nav>';
+        const link='<nav class="yi-path" aria-label="'+esc(c[2])+'"><a href="'+prefix+'influence/#public-impact">'+esc(c[2])+' ↗</a>'+(route===''?summary:'')+'</nav>';
         const mount=route===''?/<section\b[^>]*\bid="publication-atlas"/i:/<main\b[^>]*>/i;
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);

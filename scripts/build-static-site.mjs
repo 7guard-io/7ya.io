@@ -10,6 +10,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { projectLegacyTikTokCard } from './metricool-public-refresh-20261206.mjs';
 import { installLocaleSectionContinuity } from './locale-section-continuity.mjs';
 import { aiProfileTitles, translateAiProfile } from './ai-profile-translations.mjs';
 import { addChapterSources } from './chapter-sources.mjs';
@@ -293,6 +294,12 @@ for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
 await installPublicRegistries(output);
 await enhancePublicHtml();
 await localizeStaticSite(output);
+for (const locale of ['he','en','ru','ar']) {
+  for (const route of ['','media']) {
+    const file=path.join(output,locale==='he'?'':locale,route,'index.html');
+    await fs.writeFile(file,projectLegacyTikTokCard(await fs.readFile(file,'utf8'),locale,route),'utf8');
+  }
+}
 for (const locale of ['', 'en', 'ru', 'ar']) {
   const file = path.join(output, locale, 'ai/index.html');
   const html = await fs.readFile(file, 'utf8');
