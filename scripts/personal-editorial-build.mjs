@@ -216,6 +216,7 @@ export async function installPersonalEditorial(output){
     for(const film of openingFilms) await fs.access(path.join(output,film.image.slice(1)));
     for(const target of ['journey','starton','media','influence']) await fs.access(path.join(output,locale==='he'?'':locale,target,'index.html'));
     html=addEditorialOpening(repairAlbumNavigation(addVisitorPath(html,locale),locale),locale);
+    if(process.env.SEVEN_P1_STAGING==="1" && locale!=="ar") html=renderP1Life(html,locale);
    }
    await fs.writeFile(file,html,'utf8');
   }
@@ -226,4 +227,161 @@ export async function installPersonalEditorial(output){
  }
  await fs.writeFile(path.join(output,'llms-full.txt'),archiveSummary(registry,master,social,supplemental),'utf8');
  console.log('PERSONAL_EDITORIAL: eight identity graphs, four visitor paths, generated archive summary');
+}
+
+
+// P1 opt-in text-first staging slice. No private evidence, new image files or release approvals.
+const p1Copy={
+  "he": {
+    "title": "ארבעה פרקים. חיים אחד.",
+    "intro": "הכירו את הדרך דרך סיפורים, יצירות ומקורות — לא רק דרך מספרים.",
+    "source": "המקור וההקשר",
+    "date": "תאריך",
+    "grade": "סוג ראיה",
+    "open": "פתיחת המקור",
+    "chapters": [
+      [
+        "ראשית הדרך",
+        "הסיפור מתחיל הרבה לפני 7YA. כתבת פרופיל משנת 2011 היא נקודת מוצא לקריאת הדרך שעברתי.",
+        "26.04.2011",
+        "כתבה עיתונאית עצמאית",
+        "https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html",
+        "journey",
+        "למסע החיים"
+      ],
+      [
+        "בין עולמות",
+        "החיים אינם רק תפקידים ותארים. כאן המסע האישי והתקופות השונות מתחברים לסיפור אחד.",
+        "ללא תאריך נקודתי",
+        "עדות אישית",
+        "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+        "igor-vepretski",
+        "להכיר אותי"
+      ],
+      [
+        "העשייה והראיות",
+        "מאחורי כל הישג עומד סיפור. במאגר הראיות אפשר לחזור למקורות ולהבחין בין תיעוד, פרשנות וטענה.",
+        "מועדים לפי המקור",
+        "אינדקס מקורות",
+        "/evidence/",
+        "evidence",
+        "למקורות"
+      ],
+      [
+        "הסיפור ממשיך",
+        "StartOn מחבר בין הדרך האישית לעשייה חברתית. הסיפור ממשיך דרך יצירה, קהילה ואנשים.",
+        "2022 ואילך",
+        "אתר המיזם",
+        "https://starton.org.il/",
+        "starton",
+        "להכיר את StartOn"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Four chapters. One life.",
+    "intro": "Follow the journey through stories, creative work and original sources, not just numbers.",
+    "source": "Source and context",
+    "date": "Date",
+    "grade": "Evidence type",
+    "open": "Open source",
+    "chapters": [
+      [
+        "The origins",
+        "The story begins long before 7YA. A 2011 press profile offers an early point of reference.",
+        "26 April 2011",
+        "Independent press profile",
+        "https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html",
+        "journey",
+        "Explore the journey"
+      ],
+      [
+        "Between worlds",
+        "Life is more than roles and titles. Different periods and personal experiences form one continuing story.",
+        "No exact date assigned",
+        "First-person account",
+        "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+        "igor-vepretski",
+        "Meet Igor"
+      ],
+      [
+        "The work and the proof",
+        "Every milestone has a story. Explore the evidence archive and distinguish documentation, interpretation and claims.",
+        "Dates vary by source",
+        "Source index",
+        "/evidence/",
+        "evidence",
+        "Explore the sources"
+      ],
+      [
+        "The living story",
+        "StartOn connects a personal journey with social action. The story continues through creativity, community and people.",
+        "2022 onward",
+        "Initiative website",
+        "https://starton.org.il/",
+        "starton",
+        "Discover StartOn"
+      ]
+    ]
+  },
+  "ru": {
+    "title": "Четыре главы. Одна жизнь.",
+    "intro": "История через события, творчество и первоисточники, а не только цифры.",
+    "source": "Источник и контекст",
+    "date": "Дата",
+    "grade": "Тип источника",
+    "open": "Открыть источник",
+    "chapters": [
+      [
+        "Истоки",
+        "Эта история началась задолго до 7YA. Публикация 2011 года — одна из ранних точек отсчёта.",
+        "26 апреля 2011",
+        "Независимая публикация",
+        "https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html",
+        "journey",
+        "История жизни"
+      ],
+      [
+        "Между мирами",
+        "Жизнь не сводится к должностям и званиям. Разные периоды и личный опыт складываются в одну историю.",
+        "Точная дата не установлена",
+        "Рассказ от первого лица",
+        "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+        "igor-vepretski",
+        "Об Игоре"
+      ],
+      [
+        "Дела и доказательства",
+        "За каждым достижением стоит история. Архив помогает различать документы, интерпретации и утверждения.",
+        "Даты указаны в источниках",
+        "Указатель источников",
+        "/evidence/",
+        "evidence",
+        "Изучить источники"
+      ],
+      [
+        "Живая история",
+        "StartOn соединяет личный путь с общественной деятельностью. История продолжается через творчество, сообщество и людей.",
+        "С 2022 года",
+        "Сайт инициативы",
+        "https://starton.org.il/",
+        "starton",
+        "Узнать о StartOn"
+      ]
+    ]
+  }
+};
+const p1Css="<style data-p1-editorial-css>\n.p1-life{box-sizing:border-box;max-width:1180px;margin:clamp(2rem,6vw,6rem) auto;padding:clamp(1rem,3vw,3rem);background:#1b1b19;color:#f2eee5;border-block:1px solid #565149;font-size:1rem;line-height:1.65}\n.p1-life *{box-sizing:border-box}.p1-life header{max-width:720px;margin-block-end:2rem}.p1-life h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;color:#f2eee5;margin:.4rem 0 1rem}.p1-life h3{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.2;color:#f2eee5;margin:.4rem 0 .75rem}.p1-life p{color:#d8d0c2;max-width:66ch;margin:0 0 1rem}.p1-life__label{font-size:.8rem;letter-spacing:.08em;color:#dbc7a0}.p1-life__chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(1rem,5vw,4rem);padding-block:clamp(1.5rem,4vw,3.5rem);border-block-start:1px solid #565149}.p1-life a{color:#f0d9a7;text-underline-offset:4px;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}.p1-life details{margin-block:.75rem;padding:.5rem 0;border-block-start:1px solid #565149}.p1-life summary{cursor:pointer;min-height:44px;display:list-item;padding:.65rem 0;color:#f0d9a7}.p1-life dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem 1rem;margin:.5rem 0;color:#d8d0c2}.p1-life dd{margin:0;overflow-wrap:anywhere}.p1-life :is(a,summary):focus-visible{outline:3px solid #f0d9a7;outline-offset:3px}@media(max-width:700px){.p1-life__chapter{grid-template-columns:minmax(0,1fr);gap:.5rem}.p1-life{padding:1rem}.p1-life dl{grid-template-columns:minmax(0,1fr);gap:.25rem}}\n</style>";
+const p1Escape=function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));};
+export function renderP1Life(html,locale){
+ const c=p1Copy[locale];if(!c)return html;
+ const prefix=locale==="he"?"/":"/"+locale+"/";
+ const section='<section class="p1-life" data-p1-life id="p1-life" lang="'+locale+'" dir="'+(locale==="he"?"rtl":"ltr")+'" aria-labelledby="p1-life-title"><header><span class="p1-life__label">IGOR VEPRETSKI · 7YA</span><h2 id="p1-life-title">'+p1Escape(c.title)+'</h2><p>'+p1Escape(c.intro)+'</p></header>'+c.chapters.map((row,i)=>{
+ const [title,body,date,grade,url,route,label]=row;
+ const source=url==="/evidence/"?prefix+"evidence/":url;
+ return '<article class="p1-life__chapter" data-p1-chapter="'+["origins","between-worlds","proof","living-story"][i]+'"><div><span class="p1-life__label" lang="en">'+["THE ORIGINS","BETWEEN WORLDS","THE PROOF","THE LIVING STORY"][i]+'</span><h3>'+p1Escape(title)+'</h3></div><div><p>'+p1Escape(body)+'</p><a href="'+prefix+route+'/">'+p1Escape(label)+'</a><details><summary>'+p1Escape(c.source)+'</summary><dl><dt>'+p1Escape(c.date)+'</dt><dd>'+p1Escape(date)+'</dd><dt>'+p1Escape(c.grade)+'</dt><dd>'+p1Escape(grade)+'</dd></dl><a href="'+p1Escape(source)+'">'+p1Escape(c.open)+'</a></details></div></article>';
+ }).join("")+'</section>';
+ const anchor=/<section\b[^>]*id="home"[^>]*>[\s\S]*?<\/section>/i;
+ if(!anchor.test(html)||!html.includes("</head>")||html.includes("data-p1-life"))throw Error("P1 staging: invalid or duplicate homepage anchor: "+locale);
+ return html.replace(anchor,m=>m+"\n"+section).replace("</head>",p1Css+"\n</head>");
 }
