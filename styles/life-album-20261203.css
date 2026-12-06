@@ -1,15 +1,9 @@
 /* 7YA · LIFE ALBUM / editorial rebuild · 2026-12-03
    Person-first documentary hierarchy. Existing source records and routes remain intact. */
 :root{
-  --7ya-obsidian:#0B1015;
-  --7ya-elevated:#121921;
-  --7ya-olive:#35443B;
-  --7ya-signal:#32C9C3;
-  --7ya-gold:#D3A461;
-  --7ya-human:#F1EEE6;
   --album-bg:var(--7ya-obsidian);
   --album-paper:var(--7ya-human);
-  --album-muted:#B9B9AF;
+  --album-muted:var(--7ya-muted);
   --album-line:rgba(241,238,230,.22);
   /* Legacy token name retained for existing components; editorial gold replaces neon. */
   --album-acid:var(--7ya-gold);
@@ -339,8 +333,8 @@ body.home-page .visual-tile img,body.home-page .social-card img,body.home-page .
 body.home-page {
   --edition-paper:var(--7ya-human);
   --edition-ink:var(--7ya-obsidian);
-  --edition-rule:#d8cfc0;
-  --edition-rust:#833d2a;
+  --edition-rule:var(--7ya-editorial-rule);
+  --edition-rust:var(--7ya-editorial-rust);
   --edition-lime:var(--7ya-gold);
 }
 body.home-page .hero[data-first-fold-life] {
@@ -349,9 +343,9 @@ body.home-page .hero[data-first-fold-life] {
   padding:clamp(28px,5vw,76px) clamp(20px,5vw,76px);
   gap:clamp(28px,5vw,76px);
   align-items:center;
-  background:var(--7ya-obsidian);
+  background:var(--ya-surface,var(--7ya-obsidian));
   border:1px solid var(--7ya-olive);
-  color:var(--edition-paper);
+  color:var(--ya-ink,var(--edition-paper));
 }
 body.home-page .hero[data-first-fold-life] .hero-copy {max-width:36rem}
 body.home-page .hero[data-first-fold-life] .eyebrow {
@@ -406,12 +400,12 @@ body.home-page .hero[data-first-fold-life] .btn.primary {
   background:var(--edition-lime);
   border-color:var(--edition-lime);
 }
-body.home-page .hero[data-first-fold-life] a:focus-visible {outline:3px solid var(--7ya-signal);outline-offset:4px}
+body.home-page .hero[data-first-fold-life] a:focus-visible {outline:3px solid var(--ya-focus,var(--7ya-signal));outline-offset:4px}
 
 body.home-page .ya-atlas {
   width:100%;
-  background:var(--edition-paper);
-  color:var(--edition-ink);
+  background:var(--ya-surface,var(--edition-paper));
+  color:var(--ya-ink,var(--edition-ink));
   border:1px solid var(--edition-rule);
   border-radius:4px;
   padding:clamp(16px,4vw,52px);
@@ -466,8 +460,8 @@ body.home-page .ya-atlas .ya-card :focus-visible {outline-color:var(--edition-li
 
 /* The first videos and articles read as an editorial spread, not another dashboard. */
 body.home-page .recording-edition {
-  background:var(--edition-paper);
-  color:var(--edition-ink);
+  background:var(--ya-surface,var(--edition-paper));
+  color:var(--ya-ink,var(--edition-ink));
   border:1px solid var(--edition-rule);
   border-block-start:4px solid var(--edition-rust);
   margin-block:clamp(18px,3vw,40px);
@@ -482,7 +476,7 @@ body.home-page .recording-edition a:focus-visible {outline-color:var(--edition-r
 body.home-page .recording-edition .recording-links a {border-color:#a99a87}
 
 /* Override legacy first-fold geometry in one place, including RTL. */
-body.home-page #home.hero[data-first-fold-life] {background:var(--7ya-obsidian)!important;border:1px solid var(--7ya-olive)!important}
+body.home-page #home.hero[data-first-fold-life] {background:var(--ya-surface,var(--7ya-obsidian))!important;border:1px solid var(--7ya-olive)!important}
 body.home-page #home.hero[data-first-fold-life] .portrait figcaption {
   position:static!important;
   padding:10px 0 0!important;
