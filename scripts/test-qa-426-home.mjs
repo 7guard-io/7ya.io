@@ -122,6 +122,13 @@ for (const locale of ['he','en','ru']) {
   assert.deepEqual([...out.matchAll(/data-p1-chapter="([^"]+)"/g)].map(m => m[1]), ['origins','between-worlds','proof','living-story']);
   assert.equal((out.match(/<details>/g) || []).length, 4);
   assert.equal((out.match(/<summary>/g) || []).length, 4);
+  assert.equal((out.match(/data-p1-canonical-note/g) || []).length, 1, locale + ': transparent age correction');
+  assert.equal((out.match(/data-p1-scoped-governance/g) || []).length, 1, locale + ': historical institutional claims');
+  assert.match(out, /2022[\s\S]*2023/);
+  assert.match(out, /Founders Hub/);
+  assert.match(out, /Azure/);
+  assert.match(out, /21[\s\S]*20/);
+  assert.doesNotMatch(out, /content-1759282459625|v-sapplebaum|@president\.gov\.il/i);
   assert.ok(out.includes('lang="'+locale+'" dir="'+(locale==='he'?'rtl':'ltr')+'"'));
   assert.ok(out.includes('id="story">Existing story'));
   assert.ok(out.includes('https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html'));
