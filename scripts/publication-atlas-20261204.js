@@ -63,4 +63,10 @@
   search.addEventListener('input',()=>{limit=12;render();});
   platform.addEventListener('change',()=>setPlatform(platform.value));
   controls.hidden=false; options();render();
+  const jump = $('[data-ya-search-jump]');
+  if (jump) {
+    jump.hidden = false;
+    jump.addEventListener('click', () => controls.focus({preventScroll:true}));
+    if (location.hash === '#archive-search') requestAnimationFrame(() => controls.scrollIntoView({block:'start'}));
+  }
 })();

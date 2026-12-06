@@ -128,3 +128,14 @@ test('the three leading original films have locally served source-matched poster
     assert.equal(player.url,'https://www.youtube-nocookie.com/embed/'+id);
   }
 });
+
+test('archive filter shortcut points to one localized focusable region without removing featured media',()=>{
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const jump=html.match(/<a class="ya-search-jump" href="#archive-search" data-ya-search-jump hidden>([^<]+)<\/a>/);
+    assert.ok(jump,locale);
+    assert.equal((html.match(/id="archive-search"/g) || []).length,1);
+    assert.ok(html.indexOf(jump[0])<html.indexOf('<div class="ya-feature">'));
+    assert.match(html,/<div data-ya-controls hidden id="archive-search" tabindex="-1" aria-labelledby="archive-search-title" role="region"><h3 id="archive-search-title">/);
+  }
+});

@@ -19,3 +19,8 @@
 .ya-atlas .ya-social-on-demand:not(:has(iframe)) button span{
   max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px 11px;font-size:.85rem
 }
+
+/* Direct access to filters without taking the featured media out of the opening. */
+.ya-atlas .ya-search-jump{display:inline-flex;align-items:center;min-height:44px;margin-block-start:6px;font-weight:650}
+.ya-atlas [data-ya-controls]{scroll-margin-block-start:6rem}
+.ya-atlas :is(.ya-search-jump,[data-ya-controls]):focus-visible{outline:2px solid #b8fa70;outline-offset:4px}
