@@ -158,10 +158,10 @@ test('archive-only records stay out of public atlas projections and snapshots ca
 test('actual archive-only records and non-public ledger classes are ineligible for atlas publication',()=>{
   const restricted=social.moments.filter(r=>r.archive_only);
   assert.ok(restricted.length>0);
-  for(const row of restricted) assert.equal(isPubliclyExposable(row),false);
+  for(const row of restricted) assert.equal(isPubliclyExposable(row,'social'),false);
   for(const row of master.records.filter(r=>r.archive_only||r.source_class!=='public-url'))
     assert.equal(isPubliclyExposable(row,'ledger'),false);
-  const eligible=new Set([...social.moments.filter(r=>isPubliclyExposable(r)),...master.records.filter(r=>isPubliclyExposable(r,'ledger'))].map(r=>publicUrl(r.url)));
+  const eligible=new Set([...social.moments.filter(r=>isPubliclyExposable(r,'social')),...master.records.filter(r=>isPubliclyExposable(r,'ledger'))].map(r=>publicUrl(r.url)));
   for(const locale of ['he','en','ru','ar']){
     const html=buildAtlas(social,master,locale);
     for(const row of restricted){
@@ -172,4 +172,14 @@ test('actual archive-only records and non-public ledger classes are ineligible f
 });
 test('metric field allowlist excludes unknown, negative, non-finite and string values',()=>{
   assert.deepEqual(allowedMetrics({views:12,likes:0,comments:-1,reach:Infinity,shares:'4',private_note:'fixture',id:8}),{views:12,likes:0});
+});
+
+test('atlas eligibility fails closed for omitted layers, ambiguous flags and unreviewed hosts',()=>{
+  const row={url:'https://www.youtube.com/watch?v=fxFAUrb1h0M'};
+  assert.equal(isPubliclyExposable(row,'social'),true);
+  for(const layer of [undefined,null,'Ledger','atlas',''])assert.equal(isPubliclyExposable(row,layer),false);
+  for(const flag of [true,'true','false',null,0,1,undefined])assert.equal(isPubliclyExposable({...row,archive_only:flag},'social'),false);
+  assert.equal(isPubliclyExposable({...row,source_class:'owner-evidence'},'social'),false);
+  assert.equal(isPubliclyExposable({...row,source_class:'public-url',archive_only:false},'ledger'),true);
+  for(const url of ['https://localhost/x','https://127.0.0.1/x','https://notion.so/private','https://www.youtube.com.evil.test/x','http://www.youtube.com/x','data:text/plain,x','https://drive.google.com/x'])assert.equal(publicUrl(url),'');
 });
