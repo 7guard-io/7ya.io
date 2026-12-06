@@ -170,6 +170,7 @@ export const publicScriptFiles = [
 ];
 
 export const criticalArtifactPaths = [
+  'feed.xml',
   'styles/publication-atlas-20261204.css',
   'scripts/publication-atlas-20261204.js',
   'api/feed.json',
