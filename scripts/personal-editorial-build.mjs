@@ -371,6 +371,29 @@ const p1Copy={
     ]
   }
 };
+const p1Governance={
+  "he": {
+    "age": "בכתבה נכתב גיל 21; במועד הפרסום הגיל בפועל היה 20.",
+    "president": "אוגוסט 2022: מיזם StartOn הוצג בפגישת עבודה בבית הנשיא מול יועץ הנשיא לענייני החברה הישראלית וצוותו.",
+    "ms": "2023: צוות StartOn השתתף באירוע Founders Hub של Microsoft for Startups; הטבות Azure במסגרת התוכנית תועדו בחשבון התוכנית.",
+    "scope": "סיכום ראיות פרטיות; אין בכך חסות רשמית, השקעה או שותפות פעילה כיום.",
+    "institution": "בית הנשיא (פגישת עבודה, 2022) · Microsoft for Startups (השתתפות, 2023)"
+  },
+  "en": {
+    "age": "The original article states age 21; the correct age at publication was 20.",
+    "president": "August 2022: StartOn was presented at a working meeting at the Presidential Residence with the President’s adviser on Israeli society and his team.",
+    "ms": "2023: the StartOn team participated in the Microsoft for Startups Founders Hub event; Azure benefits were documented in the program account.",
+    "scope": "Summary of private evidence; this does not imply official patronage, investment or a current partnership.",
+    "institution": "Presidential Residence (working meeting, 2022) · Microsoft for Startups (participation, 2023)"
+  },
+  "ru": {
+    "age": "В оригинальной статье указан возраст 21 год; на дату публикации ему было 20 лет.",
+    "president": "Август 2022: проект StartOn был представлен на рабочей встрече в резиденции президента с советником президента по вопросам израильского общества и его командой.",
+    "ms": "2023: команда StartOn участвовала в мероприятии Microsoft for Startups Founders Hub; льготы Azure были документированы в аккаунте программы.",
+    "scope": "Краткое изложение закрытых источников; оно не означает официального патронажа, инвестиций или действующего партнёрства.",
+    "institution": "Резиденция президента (рабочая встреча, 2022) · Microsoft for Startups (участие, 2023)"
+  }
+};
 const p1Css="<style data-p1-editorial-css>\n.p1-life{box-sizing:border-box;max-width:1180px;margin:clamp(2rem,6vw,6rem) auto;padding:clamp(1rem,3vw,3rem);background:#1b1b19;color:#f2eee5;border-block:1px solid #565149;font-size:1rem;line-height:1.65}\n.p1-life *{box-sizing:border-box}.p1-life header{max-width:720px;margin-block-end:2rem}.p1-life h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;color:#f2eee5;margin:.4rem 0 1rem}.p1-life h3{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.2;color:#f2eee5;margin:.4rem 0 .75rem}.p1-life p{color:#d8d0c2;max-width:66ch;margin:0 0 1rem}.p1-life__label{font-size:.8rem;letter-spacing:.08em;color:#dbc7a0}.p1-life__chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(1rem,5vw,4rem);padding-block:clamp(1.5rem,4vw,3.5rem);border-block-start:1px solid #565149}.p1-life a{color:#f0d9a7;text-underline-offset:4px;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}.p1-life details{margin-block:.75rem;padding:.5rem 0;border-block-start:1px solid #565149}.p1-life summary{cursor:pointer;min-height:44px;display:list-item;padding:.65rem 0;color:#f0d9a7}.p1-life dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem 1rem;margin:.5rem 0;color:#d8d0c2}.p1-life dd{margin:0;overflow-wrap:anywhere}.p1-life :is(a,summary):focus-visible{outline:3px solid #f0d9a7;outline-offset:3px}@media(max-width:700px){.p1-life__chapter{grid-template-columns:minmax(0,1fr);gap:.5rem}.p1-life{padding:1rem}.p1-life dl{grid-template-columns:minmax(0,1fr);gap:.25rem}}\n</style>";
 const p1Escape=function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));};
 export function renderP1Life(html,locale){
@@ -379,9 +402,12 @@ export function renderP1Life(html,locale){
  const section='<section class="p1-life" data-p1-life id="p1-life" lang="'+locale+'" dir="'+(locale==="he"?"rtl":"ltr")+'" aria-labelledby="p1-life-title"><header><span class="p1-life__label">IGOR VEPRETSKI · 7YA</span><h2 id="p1-life-title">'+p1Escape(c.title)+'</h2><p>'+p1Escape(c.intro)+'</p></header>'+c.chapters.map((row,i)=>{
  const [title,body,date,grade,url,route,label]=row;
  const source=url==="/evidence/"?prefix+"evidence/":url;
- return '<article class="p1-life__chapter" data-p1-chapter="'+["origins","between-worlds","proof","living-story"][i]+'"><div><span class="p1-life__label" lang="en">'+["THE ORIGINS","BETWEEN WORLDS","THE PROOF","THE LIVING STORY"][i]+'</span><h3>'+p1Escape(title)+'</h3></div><div><p>'+p1Escape(body)+'</p><a href="'+prefix+route+'/">'+p1Escape(label)+'</a><details><summary>'+p1Escape(c.source)+'</summary><dl><dt>'+p1Escape(c.date)+'</dt><dd>'+p1Escape(date)+'</dd><dt>'+p1Escape(c.grade)+'</dt><dd>'+p1Escape(grade)+'</dd></dl><a href="'+p1Escape(source)+'">'+p1Escape(c.open)+'</a></details></div></article>';
+ const g=p1Governance[locale];
+ const note=i===0?'<p data-p1-canonical-note>'+p1Escape(g.age)+'</p>':i===2?'<div data-p1-scoped-governance><p>'+p1Escape(g.president)+'</p><p>'+p1Escape(g.ms)+'</p><p>'+p1Escape(g.scope)+'</p></div>':"";
+ return '<article class="p1-life__chapter" data-p1-chapter="'+["origins","between-worlds","proof","living-story"][i]+'"><div><span class="p1-life__label" lang="en">'+["THE ORIGINS","BETWEEN WORLDS","THE PROOF","THE LIVING STORY"][i]+'</span><h3>'+p1Escape(title)+'</h3></div><div><p>'+p1Escape(body)+'</p>'+note+'<a href="'+prefix+route+'/">'+p1Escape(label)+'</a><details><summary>'+p1Escape(c.source)+'</summary><dl><dt>'+p1Escape(c.date)+'</dt><dd>'+p1Escape(date)+'</dd><dt>'+p1Escape(c.grade)+'</dt><dd>'+p1Escape(grade)+'</dd></dl><a href="'+p1Escape(source)+'">'+p1Escape(c.open)+'</a></details></div></article>';
  }).join("")+'</section>';
  const anchor=/<section\b[^>]*id="home"[^>]*>[\s\S]*?<\/section>/i;
  if(!anchor.test(html)||!html.includes("</head>")||html.includes("data-p1-life"))throw Error("P1 staging: invalid or duplicate homepage anchor: "+locale);
- return html.replace(anchor,m=>m+"\n"+section).replace("</head>",p1Css+"\n</head>");
+ const scoped=html.replace(/<section\b[^>]*class="[^"]*\blaunch-proof-strip\b[^"]*"[^>]*>[\s\S]*?<\/section>/gi, strip=>strip.replace(/(?:בית הנשיא|President['’]s Residence|Presidential Residence|Резиденция президента)\s*·\s*Microsoft for Startups/giu,()=>p1Escape(p1Governance[locale].institution)));
+ return scoped.replace(anchor,m=>m+"\n"+section).replace("</head>",p1Css+"\n</head>");
 }
