@@ -2,7 +2,7 @@
 // Approval input must come from an owner-authorized private registry.
 // Eligibility is not verification; only explicitly approved public fields leave this function.
 import {createHash} from 'node:crypto';
-import {isPubliclyExposable,publicUrl} from './publication-atlas-build.mjs';
+import {isPubliclyExposable,publicUrl} from './public-projection-policy.mjs';
 
 export function compilePublicProjection({master,social,supplemental=[],approved=[]}){
   if(!Array.isArray(master)||!Array.isArray(social)||!Array.isArray(supplemental)||!Array.isArray(approved))
