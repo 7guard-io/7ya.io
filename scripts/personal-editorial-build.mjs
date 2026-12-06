@@ -105,27 +105,36 @@ const openingFilms=[
 ];
 
 const mosaicCopy={
- he:['החיים בתמונות ובקול','ילדות וזהות','ראשית הארכיון','השירות הציבורי','הדרך ל־StartOn','הקול הציבורי','הרצאה וחינוך','היצירה הראשונה','לכל פרקי החיים','מקור הווידאו'],
- en:['Life in pictures and in my voice','Childhood and identity','Early archive','Public service','The road to StartOn','Public voice','Education and speaking','Early music','All life chapters','Original video'],
- ru:['Жизнь в кадрах и голосе','Детство и идентичность','Начало архива','Государственная служба','Путь к StartOn','Общественный голос','Образование и выступления','Ранняя музыка','Все главы жизни','Оригинальное видео'],
- ar:['الحياة بالصورة والصوت','الطفولة والهوية','بدايات الأرشيف','الخدمة العامة','الطريق إلى StartOn','الصوت العام','التعليم والمحاضرات','الموسيقى المبكرة','جميع فصول الحياة','الفيديو الأصلي']
+ he:['החיים בתמונות ובקול','ילדות וזהות — ראיון מאוחר','ראשית הארכיון','השירות הציבורי','הדרך ל־StartOn','הקול הציבורי','הרצאה וחינוך','היצירה הראשונה','לכל פרקי החיים','מקור הווידאו'],
+ en:['Life in pictures and in my voice','Childhood and identity — later interview','Early archive','Public service','The road to StartOn','Public voice','Education and speaking','Early music','All life chapters','Original video'],
+ ru:['Жизнь в кадрах и голосе','Детство и идентичность — позднее интервью','Начало архива','Государственная служба','Путь к StartOn','Общественный голос','Образование и выступления','Ранняя музыка','Все главы жизни','Оригинальное видео'],
+ ar:['الحياة بالصورة والصوت','الطفولة والهوية — مقابلة لاحقة','بدايات الأرشيف','الخدمة العامة','الطريق إلى StartOn','الصوت العام','التعليم والمحاضرات','الموسيقى المبكرة','جميع فصول الحياة','الفيديو الأصلي']
 };
 const mosaicSources=[
- ['xyNS6o07uEo','NDI podcast','', '/assets/recordings/xyNS6o07uEo.webp'],
+ ['xyNS6o07uEo','NDI podcast','2024-09-07', '/assets/recordings/xyNS6o07uEo.webp'],
  ['feGSc663qww','YouTube','2011-10-27',''],
  ['kS2CRiqRaXo','YouTube','','/assets/personal-moments-20261204/kS2CRiqRaXo.webp'],
- ['hDcKJ46PBJ4','YouTube','',''],
- ['KFbjQv243x8','103FM / YouTube','',''],
+ ['hDcKJ46PBJ4','YouTube','2022-09-09','/assets/recordings/hDcKJ46PBJ4.jpg'],
+ ['KFbjQv243x8','103FM / YouTube','2025-08-14','/assets/recordings/KFbjQv243x8.webp'],
  ['UfvyxFbILHc','YouTube','',''],
- ['R58T4DQu33w','YouTube','2020','/assets/recordings/R58T4DQu33w.jpg']
+ ['R58T4DQu33w','YouTube','2020','/assets/recordings/R58T4DQu33w.jpg'],
+ ['XmJOj1vzBlQ','Igor Vepretski · Mishgal','2025-01-14','/assets/recordings/XmJOj1vzBlQ.jpg'],
+ ['ZbJOUaNPmD8','Igor Vepretski · StartOn','2026-09-24','/assets/recordings/ZbJOUaNPmD8.jpg']
 ];
+const mosaicExtra={
+ he:['חינוך, חברה ופוליטיקה — שיחה עם משעל','StartOn בבית הנשיא — מתוך הארכיון','כתבת פרופיל מ־2011','כתבה על החזרה לג׳סי כהן','מחקר וכתיבה','ספריית כתבות וראיונות'],
+ en:['Education, society and politics with Mishgal','StartOn at the Presidential Residence — from my archive','2011 profile article','Reporting on returning to Jesse Cohen','Research and writing','Press and interview library'],
+ ru:['Об образовании, обществе и политике с Мишгалем','StartOn в резиденции президента — из архива','Статья-портрет 2011 года','Репортаж о возвращении в Джесси Коэн','Исследования и публикации','Библиотека статей и интервью'],
+ ar:['حوار مع مشعال عن التعليم والمجتمع والسياسة','StartOn في مقر الرئيس — من الأرشيف','مقال تعريفي من 2011','تغطية العودة إلى جيسي كوهين','الأبحاث والكتابة','مكتبة المقالات والمقابلات']
+};
 export function lifeMosaic(locale){
- const c=mosaicCopy[locale], prefix=locale==='he'?'/':'/'+locale+'/';
+ const c=mosaicCopy[locale], extra=mosaicExtra[locale], prefix=locale==='he'?'/':'/'+locale+'/';
  const cards=mosaicSources.map(([id,publisher,date,poster],i)=>{
+  const title=i<7?c[i+1]:extra[i-7];
   const href='https://www.youtube.com/watch?v='+id, image=poster||'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
-  return '<a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+c[i+1]+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+c[i+1]+'</strong><span aria-hidden="true">▶</span></span></a>';
+  return '<a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+title+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+title+'</strong><span aria-hidden="true">▶</span></span></a>';
  }).join('');
- return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a></div>';
+ return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a><nav class="seven-editorial-opening__links" aria-label="'+extra[5]+'"><a href="https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html">'+extra[2]+' ↗</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq">'+extra[3]+' ↗</a><a href="'+prefix+'research/">'+extra[4]+'</a><a href="'+prefix+'library/">'+extra[5]+'</a></nav></div>';
 }
 
 const openingStyle=`<style data-7ya-editorial-opening-css>
@@ -252,6 +261,7 @@ export async function installPersonalEditorial(output){
    if(!route){
     for(const target of ['contact','create','evidence'])await fs.access(path.join(output,locale==='he'?'':locale,target,'index.html'));
     for(const film of openingFilms) await fs.access(path.join(output,film.image.slice(1)));
+    for(const [, , , poster] of mosaicSources) if(poster) await fs.access(path.join(output,poster.slice(1)));
     for(const target of ['journey','starton','media','influence']) await fs.access(path.join(output,locale==='he'?'':locale,target,'index.html'));
     html=addEditorialOpening(repairAlbumNavigation(addVisitorPath(html,locale),locale),locale);
     if(process.env.SEVEN_P1_STAGING==="1" && locale!=="ar") html=renderP1Life(html,locale);
