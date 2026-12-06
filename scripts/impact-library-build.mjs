@@ -198,7 +198,8 @@ const visualCopy={
 };
 export function withVisualMedia(row){
  const p=playerFor(row.url);
- return {...row,...(p?{media:{embed:p.url,...(p.image?{poster:p.image}:{})}}:{})};
+ const pressPoster=row.url==='https://holon.mynet.co.il/local_news/article/hjxqegkiq'?'https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg':null;
+ return {...row,...(p?{media:{embed:p.url,...(p.image?{poster:p.image}:{})}}:pressPoster?{media:{poster:pressPoster}}:{})};
 }
 export function mergeVisualRows(rows,meta,echoes){
  const all=new Map(rows.map(r=>[r.platform+':'+r.id,r]));
@@ -226,11 +227,11 @@ export function viralSelection(rows){
 }
 function visualMarkup(row,l){
  const t=visualCopy[l],p=row.media||withVisualMedia(row).media;if(!p)return '';
- return '<div class="yi-visual">'+(p.poster?'<img src="'+esc(p.poster)+'" alt="" width="480" height="360" loading="lazy" decoding="async">':'')+'<button type="button" data-yi-embed="'+esc(p.embed)+'" data-yi-close="'+esc(t[3])+'" aria-expanded="false" hidden>▶ '+esc(t[2])+'</button><div class="yi-player" hidden></div></div>';
+ return '<div class="yi-visual">'+(p.poster?'<img src="'+esc(p.poster)+'" alt="" width="480" height="360" loading="lazy" decoding="async">':'')+(p.embed?'<button type="button" data-yi-embed="'+esc(p.embed)+'" data-yi-close="'+esc(t[3])+'" aria-expanded="false" hidden>▶ '+esc(t[2])+'</button><div class="yi-player" hidden></div>':'')+'</div>';
 }
-export function viralPanel(rows,l,c,prefix){
+export function viralPanel(rows,l,c,prefix,editorial=[]){
  const t=visualCopy[l];
- return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div><nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
+ return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div>'+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
 }
 function insertAfterHome(html,markup){
  const m=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);if(!m)throw Error('Missing homepage main');
@@ -254,6 +255,7 @@ export async function installImpactLibrary(out){
   const cross=collectCrossMedia(initialRows,corpus.moments,ledger);
   const echoes=collectEchoGroups(corpus.moments,ledger);
   const rows=mergeVisualRows(initialRows,meta,echoes);
+  const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
   if(cross.flat().length!==16)throw Error('Cross-media collection incomplete');
   if(meta.length!==9)throw Error('Meta standout collection incomplete');
   const voices=collectMetaVoices(corpus.moments);
@@ -280,7 +282,7 @@ export async function installImpactLibrary(out){
         const mount=route===''?/<section\b[^>]*\bid="publication-atlas"/i:/<main\b[^>]*>/i;
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
-        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261206-viral" defer></script></body>');
+        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261206-viral" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261206-viral">\n</head>');
       await fs.writeFile(target,h);
