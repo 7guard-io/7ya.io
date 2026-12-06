@@ -94,6 +94,7 @@ const allowedTopLevel = new Set([
   'artifact-manifest.json',
   'deploy-meta.json',
   'llms-full.txt',
+  'feed.xml',
 ]);
 
 for (const entry of await fs.readdir(output)) {
