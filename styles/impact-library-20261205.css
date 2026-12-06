@@ -16,3 +16,14 @@
 .yi-viral a,.yi#public-impact a{color:#e7d6a2}.yi-viral .yi-path a{background:#292b24;border-color:#68695a}
 .yi-grid article:has(.yi-player:not([hidden])){grid-column:1/-1}
 @media(max-width:650px){.yi-viral .yi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.yi-viral .yi-grid article:first-child{grid-column:1/-1}.yi-viral .yi-grid article{font-size:.9rem}.yi-viral .yi-grid h4{font-size:1rem}}
+
+.yi-screening{background:#171915;color:#f4f1e7;border:1px solid #56564a;padding:clamp(.9rem,4vw,2.7rem)}
+.yi-screening header{max-width:65ch;margin-bottom:1.3rem}.yi-screening header a{color:#e7d6a2}
+.yi-screening .yi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,2vw,1.3rem)}
+.yi-screening .yi-grid article{background:#22241f;border-color:#55564b;padding:.75rem;min-width:0}
+.yi-screening .yi-grid article:first-child{grid-column:span 2}
+.yi-screening .yi-visual img{object-fit:contain;background:#131512;aspect-ratio:16/10}
+.yi-screening a{color:#e7d6a2}.yi-screening a:focus-visible{outline-color:#e7d6a2}
+.yi-screening .yi-grid article:has(.yi-player:not([hidden])){grid-column:1/-1}
+#screening-album,#impact-browser{scroll-margin-top:6rem}
+@media(max-width:650px){.yi-screening .yi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yi-screening .yi-grid article:first-child{grid-column:1/-1}.yi-screening h4{font-size:1rem}.yi-screening .yi-meta{font-size:.82rem}}
