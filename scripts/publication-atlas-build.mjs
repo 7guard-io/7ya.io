@@ -65,7 +65,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r,'social')).map(r=>{
     const update=updates.get(publicUrl(r.url));
     const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
-    return normalize(refreshPublicSocialMetric(dated&&(!r.metric_as_of||update.metric_as_of>=r.metric_as_of)?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r),'social');
+    return normalize(dated&&(!r.metric_as_of||update.metric_as_of>=r.metric_as_of)?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r,'social');
   }).filter(r=>r.url);
   const m=master.records.filter(r=>isPubliclyExposable(r,'ledger')).map(r=>normalize(r,'ledger')).filter(r=>r.url);
   const distinctMedia=new Map();
@@ -101,7 +101,7 @@ export async function installPublicationAtlas(output){
       const file=path.join(output,locale==='he'?'':locale,route,'index.html');
       let html=await fs.readFile(file,'utf8');
       if(html.includes('data-ya-atlas'))throw new Error('Duplicate publication atlas: '+file);
-      const markup=buildAtlas(social,master,locale,snapshot.records,supplemental.records);
+      const markup=buildAtlas({...social,moments:social.moments.map(refreshPublicSocialMetric)},master,locale,snapshot.records,supplemental.records.map(refreshPublicSocialMetric));
       const anchor=route===''?/<section\b[^>]*\bid="personal-moments"[^>]*>[\s\S]*?<\/section>/i:route==='library'?/<section\b[^>]*class="living-explorer"[^>]*>/i:null;
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
