@@ -29,6 +29,7 @@ import { installOriginalScreeningRoom } from './original-screening-room.mjs';
 import { installIgorContext } from './igor-context-build.mjs';
 import { installSpeakerRecording } from './speaker-leadership-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
+import { installCompactExperience } from './compact-personal-experience.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
 
 const root = process.cwd();
@@ -348,6 +349,7 @@ await installOriginalScreeningRoom(output);
 await installImpactVoices(output);
 await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
+await installCompactExperience(output);
 await installPublicFeedSubscription(output);
 
 const deploymentMeta = {

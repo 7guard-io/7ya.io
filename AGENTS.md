@@ -21,7 +21,7 @@ Do not reverse this hierarchy. AI is never the hero. The person, the mission and
 - Build: `npm run build:cloudflare`, output: `dist`.
 - Public origin: `https://7ya-io.pages.dev/`; canonical domain: `https://7ya.io/`.
 - Chat: same-origin `/api/guide`, Cloudflare Pages Function with Workers AI and an optional NVIDIA provider.
-- AppDeploy snapshot `1789065075177` is historical provenance only, not an active runtime dependency.
+- AppDeploy snapshot `1789065075177` is historical provenance only, not an active runtime dependency. **2026-12-06 clarification: AppDeploy is SUPERSEDED / DEPRECATED for active production.** `appdeploy-live/CURRENT.json` is a historical pointer (2026-09-05), not an active authority. See [production and Metricool refresh ADR](docs/ADR-20261206-cloudflare-metricool-refresh.md).
 
 Read `docs/CONTROL_PLANE_STATE.json` and the newest release receipts before deployment changes. The September 10 AppDeploy contract has been superseded by the September 30 Cloudflare cutover and October 7 chat release. Build the repository artifact; do not route public traffic back through legacy AppDeploy or Vercel projects.
 
