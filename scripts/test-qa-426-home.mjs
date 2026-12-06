@@ -29,7 +29,7 @@ for (const [locale, file, ownPath, name] of homes) {
     assert.ok(chapterNav.includes(`href="#${id}"`), `${locale}: chapter index must link to #${id}`);
     assert.ok(html.includes(`id="${id}"`), `${locale}: chapter target #${id} must exist`);
   }
-  assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=1"'), `${locale}: chapter index stylesheet must load`);
+  assert.ok(html.includes('href="/styles/life-album-navigation-20261203.css?v=2"'), `${locale}: chapter index stylesheet must load`);
   assert.ok(html.includes('src="/scripts/life-album-navigation-20261203.js?v=1"'), `${locale}: chapter navigation behavior must load`);
   const storyStart = html.indexOf('<section class="story" id="story"');
   const storyEnd = storyStart >= 0 ? html.indexOf('</section>', storyStart) : -1;
@@ -74,11 +74,11 @@ for (const [locale, file, ownPath, name] of homes) {
       assert.ok(!html.includes(leakedPhrase), `${locale}: mixed-language editorial copy must be localized: ${leakedPhrase}`);
     }
     assert.ok(html.includes('<body class="home-page">'), `${locale}: localized homepage must use the Life Album page scope`);
-    assert.ok(html.includes('href="/styles/life-album-20261203.css?v=2"'), `${locale}: localized homepage must load the Life Album stylesheet`);
+    assert.ok(html.includes('href="/styles/life-album-20261203.css?v=4"'), `${locale}: localized homepage must load the Life Album stylesheet`);
   }
 }
 const homepage = fs.readFileSync('index.html', 'utf8');
-assert.ok(homepage.includes('href="/styles/life-album-20261203.css?v=2"'), 'Hebrew homepage must load the Life Album stylesheet');
+assert.ok(homepage.includes('href="/styles/life-album-20261203.css?v=4"'), 'Hebrew homepage must load the Life Album stylesheet');
 const lifeAlbumStyle = fs.readFileSync('styles/life-album-20261203.css', 'utf8');
 assert.ok(lifeAlbumStyle.includes('body.home-page .launch-hero'), 'Life Album stylesheet must contain the homepage hero layer');
 assert.ok(lifeAlbumStyle.includes('body.home-page .hero:not(.launch-hero)'), 'Life Album stylesheet must support legacy localized hero markup');
@@ -107,7 +107,7 @@ console.log('QA_426_HOME: PASS (four locale switchers, Life Album chapter map, p
 for (const file of ['index.html', 'en/index.html', 'ru/index.html', 'ar/index.html']) {
   const html = fs.readFileSync(file, 'utf8');
   assert.match(html, /data-first-fold-life/, file + ': original portrait section');
-  assert.match(html, /life-album-20261203\.css\?v=2/, file + ': shared editorial styles');
+  assert.match(html, /life-album-20261203\.css\?v=4/, file + ': shared editorial styles');
 }
 assert.match(lifeAlbumStyle, /\.hero\[data-first-fold-life\][\s\S]*--edition-paper/);
 assert.match(lifeAlbumStyle, /\.ya-feature>\.ya-card:first-child:not\(\.ya-source-only\)/);
@@ -138,3 +138,36 @@ for (const locale of ['he','en','ru']) {
 }
 assert.equal(renderP1Life(p1Fixture,'ar'), p1Fixture);
 console.log('P1_EDITORIAL: trilingual chapters, source drawers, privacy exclusions and AR preservation passed');
+
+
+// V3 primitive ownership and real intrinsic image size, not a synthetic fixture.
+const tokens = fs.readFileSync('styles/7ya-tokens.css','utf8');
+const primitive = name => {
+  const m = tokens.match(new RegExp('--7ya-'+name+':\\s*(#[0-9a-f]{6});','i'));
+  assert.ok(m, name);
+  return m[1];
+};
+const luminance = hex => hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255)
+  .map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+  .reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+const contrast = (a,b) => { const x=luminance(primitive(a)),y=luminance(primitive(b)); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+for(const [a,b,min] of [['human','obsidian',4.5],['gold','obsidian',4.5],['signal','obsidian',3],['olive','human',4.5],['editorial-rust','human',4.5],['cinema-olive-ink','obsidian',4.5]]) assert.ok(contrast(a,b)>=min,a+'/'+b);
+assert.doesNotMatch(lifeAlbumStyle,/--7ya-(?:obsidian|elevated|olive|signal|gold|human|muted)\s*:\s*#/i);
+const portraitBytes=fs.readFileSync('assets/igor-home-portrait-20260712.webp');
+assert.equal(portraitBytes.toString('ascii',12,16),'VP8 ');
+assert.deepEqual([...portraitBytes.subarray(23,26)],[157,1,42]);
+const w=portraitBytes.readUInt16LE(26)&0x3fff,h=portraitBytes.readUInt16LE(28)&0x3fff;
+assert.deepEqual([w,h],[1600,1600]);
+for(const [,file] of homes){
+  const html=fs.readFileSync(file,'utf8');
+  assert.ok(html.indexOf('href="/styles/7ya-tokens.css?v=1"')>=0);
+  assert.ok(html.indexOf('href="/styles/7ya-tokens.css?v=1"')<html.indexOf('href="/styles/life-album-20261203.css?v=4"'));
+  const hero=html.match(/<section\b[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i)?.[0]||'';
+  assert.match(hero,/data-surface="cinema"/);
+  const img=hero.match(/<img\b[^>]*>/)?.[0]||'';
+  assert.match(img,new RegExp('width="'+w+'"'));
+  assert.match(img,new RegExp('height="'+h+'"'));
+  assert.match(img,/fetchpriority="high"/);
+  assert.doesNotMatch(img,/loading="lazy"/);
+}
+console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic dimensions passed');
