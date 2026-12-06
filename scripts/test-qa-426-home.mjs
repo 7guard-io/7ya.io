@@ -112,3 +112,29 @@ for (const file of ['index.html', 'en/index.html', 'ru/index.html', 'ar/index.ht
 assert.match(lifeAlbumStyle, /\.hero\[data-first-fold-life\][\s\S]*--edition-paper/);
 assert.match(lifeAlbumStyle, /\.ya-feature>\.ya-card:first-child:not\(\.ya-source-only\)/);
 assert.match(lifeAlbumStyle, /\.recording-edition \.recording-cover/);
+
+
+// P1 editorial staging: exercised by the existing ci:local QA gate.
+const { renderP1Life } = await import('./personal-editorial-build.mjs');
+const p1Fixture = '<!doctype html><html><head></head><body><main><section class="hero" id="home"><h1>Igor</h1></section><section id="story">Existing story</section></main></body></html>';
+for (const locale of ['he','en','ru']) {
+  const out = renderP1Life(p1Fixture, locale);
+  assert.deepEqual([...out.matchAll(/data-p1-chapter="([^"]+)"/g)].map(m => m[1]), ['origins','between-worlds','proof','living-story']);
+  assert.equal((out.match(/<details>/g) || []).length, 4);
+  assert.equal((out.match(/<summary>/g) || []).length, 4);
+  assert.equal((out.match(/data-p1-canonical-note/g) || []).length, 1, locale + ': transparent age correction');
+  assert.equal((out.match(/data-p1-scoped-governance/g) || []).length, 1, locale + ': historical institutional claims');
+  assert.match(out, /2022[\s\S]*2023/);
+  assert.match(out, /Founders Hub/);
+  assert.match(out, /Azure/);
+  assert.match(out, /21[\s\S]*20/);
+  assert.doesNotMatch(out, /content-1759282459625|v-sapplebaum|@president\.gov\.il/i);
+  assert.ok(out.includes('lang="'+locale+'" dir="'+(locale==='he'?'rtl':'ltr')+'"'));
+  assert.ok(out.includes('id="story">Existing story'));
+  assert.ok(out.includes('https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html'));
+  assert.doesNotMatch(out, /drive\.google\.com|mail\.google\.com|scontent[^"]*fbcdn\.net|sha256|S04_TEMPLE|S07_NOVA|IMG_6585/i);
+  assert.throws(() => renderP1Life(out, locale), /duplicate homepage anchor/);
+  assert.throws(() => renderP1Life('<html><head></head></html>', locale), /homepage anchor/);
+}
+assert.equal(renderP1Life(p1Fixture,'ar'), p1Fixture);
+console.log('P1_EDITORIAL: trilingual chapters, source drawers, privacy exclusions and AR preservation passed');
