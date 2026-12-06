@@ -368,6 +368,30 @@ await fs.writeFile(
   'utf8',
 );
 
+// release.json is a build receipt, not an assertion of successful production deployment.
+// Preserve the source contract's existing data fields; derive identity from the same
+// environment as deploy-meta.json and never label a preview as verified production.
+const releasePath = path.join(output, 'release.json');
+const releaseContract = JSON.parse(await fs.readFile(releasePath, 'utf8'));
+const releaseSha = deploymentMeta.source_commit;
+const hasReleaseSha = /^[a-f0-9]{40}$/i.test(releaseSha || '');
+const cloudflareProductionBuild = deploymentMeta.provider === 'cloudflare-pages' && deploymentMeta.source_branch === 'main';
+await fs.writeFile(releasePath, JSON.stringify({
+  ...releaseContract,
+  provider: deploymentMeta.provider,
+  status: 'ARTIFACT_BUILT',
+  environment: cloudflareProductionBuild ? 'production-candidate' : 'preview-or-local',
+  source_repository: '7guard-io/7ya.io',
+  source_ref: deploymentMeta.source_branch,
+  source_sha: hasReleaseSha ? releaseSha : null,
+  source_commit: hasReleaseSha ? releaseSha : null,
+  source_branch: deploymentMeta.source_branch,
+  build_date_jerusalem: deploymentMeta.build_date_jerusalem,
+  deployment_verification: 'external-production-check-required',
+  release: hasReleaseSha ? '7ya-' + releaseSha.slice(0,12) : '7ya-local-unpinned',
+  build_marker: hasReleaseSha ? '7ya-' + releaseSha.slice(0,12) : '7ya-local-unpinned'
+}, null, 2) + '\n', 'utf8');
+
 await fs.mkdir(path.join(output, 'api', 'health'), { recursive: true });
 await fs.writeFile(
   path.join(output, 'api', 'health', 'index.html'),
