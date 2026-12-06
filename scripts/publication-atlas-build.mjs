@@ -3,6 +3,7 @@ export {publicUrl,isPubliclyExposable,ALLOWED_METRIC_KEYS,allowedMetrics} from '
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {refreshPublicSocialMetric} from './metricool-public-refresh-20261206.mjs';
 
 const copy={
 he:{title:'כל הפרסומים. סיפור אחד.',intro:'המדיה המקורית, הכתבות וההפצות החיצוניות — חקרו את הסיפור מתוך המקורות עצמם.',feature:'רגעים מצולמים',social:'קורפוס חברתי',ledger:'מאגר ציבורי',links:'רשומות עם קישור ציבורי',indexed:'רשומות במאגר',curated:'רגעים בקורפוס',note:'השכבות עשויות לחפוף. אלו רשומות, לא מספר אנשים. מדדים ללא תאריך צילום מצב אינם מוצגים.',play:'נגן באתר',source:'למקור ↗',search:'חיפוש כותרת, תחום, פלטפורמה או מפרסם',all:'כל הפלטפורמות',result:'רשומות תואמות',more:'הצג עוד',map:'מפת מקורות לפי פלטפורמה',fallback:'המקורות המלאים זמינים בקובצי הארכיון.',owned:'תוכן שלי',external:'הפצה חיצונית',unknown:'קשר לפי המקור',undated:'תאריך לא ידוע',life:'אלבום החיים',research:'מחקר',music:'מוזיקה ומדיה',mission:'StartOn',library:'ספריית המקורות'},
@@ -64,7 +65,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r,'social')).map(r=>{
     const update=updates.get(publicUrl(r.url));
     const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
-    return normalize(dated?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r,'social');
+    return normalize(refreshPublicSocialMetric(dated&&(!r.metric_as_of||update.metric_as_of>=r.metric_as_of)?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r),'social');
   }).filter(r=>r.url);
   const m=master.records.filter(r=>isPubliclyExposable(r,'ledger')).map(r=>normalize(r,'ledger')).filter(r=>r.url);
   const distinctMedia=new Map();
