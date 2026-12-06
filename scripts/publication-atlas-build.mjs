@@ -13,8 +13,15 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&
 const sourceText=(value)=>{const text=String(value??'');const lang=/[\u0590-\u05ff]/u.test(text)?'he':/[\u0400-\u04ff]/u.test(text)?'ru':/[\u0600-\u06ff]/u.test(text)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+esc(text)+'</span>';};
 export function withoutAtlasOriginals(html){return html.replace(/<span data-ya-original lang="(?:he|en|ru|ar)" dir="auto">[^<]*<\/span>/g,'');}
 const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
+// Exact host allowlist for the reviewed legacy source sets; additions require review.
+const publicSourceHosts=new Set(["www.facebook.com","www.youtube.com","www.hidabroot.org","www.snapchat.com","www.instagram.com","www.linkedin.com","m.facebook.com","www.zman.co.il","vt.tiktok.com","m.youtube.com","x.com","music.youtube.com","www.amazon.co.uk","www.iheart.com","www.deezer.com","open.spotify.com","linktr.ee","www.qobuz.com","podtail.com","music.apple.com","mindset.org.il","podcasts.apple.com","music.amazon.com","prod.13tv.co.il","holon.mynet.co.il","www.amazon.com","www.shazam.com","www.makorrishon.co.il","www.tiktok.com","t.me","www.threads.net","commons.wikimedia.org","youtube.com","youtu.be","facebook.com","instagram.com","tiktok.com"]);
 export function publicUrl(value){
-  try {const u=new URL(value); if(u.protocol!=='https:'||u.username||u.password||u.port||/^(drive|docs)\.google\.com$/i.test(u.hostname)||/(^|\.)(dropbox\.com|fbcdn\.net|licdn\.com|cdninstagram\.com)$/i.test(u.hostname))return '';return u.href;} catch{return '';}
+  try{
+    if(typeof value!=='string')return '';
+    const u=new URL(value);
+    if(u.protocol!=='https:'||u.username||u.password||u.port||!publicSourceHosts.has(u.hostname))return '';
+    return u.href;
+  }catch{return '';}
 }
 // These public videos returned a provider playback error in the preview. Keep
 // their original permalinks without presenting an unusable embedded player.
@@ -41,8 +48,13 @@ export function playerFor(value){
   }catch{}return null;
 }
 // Projection eligibility, not a privacy authorization or independent fact check.
-export function isPubliclyExposable(row,layer='social'){
-  return Boolean(row&&row.archive_only!==true&&publicUrl(row.url)&&(layer!=='ledger'||row.source_class==='public-url'));
+export function isPubliclyExposable(row,layer){
+  if(!['social','ledger'].includes(layer)||!row||typeof row!=='object'||Array.isArray(row))return false;
+  // Legacy social records omit archive_only; reject every non-boolean value.
+  if(Object.hasOwn(row,'archive_only')&&row.archive_only!==false)return false;
+  if(layer==='ledger'&&row.source_class!=='public-url')return false;
+  if(layer==='social'&&Object.hasOwn(row,'source_class')&&row.source_class!=='public-url')return false;
+  return Boolean(publicUrl(row.url));
 }
 export const ALLOWED_METRIC_KEYS=Object.freeze(['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves']);
 export function allowedMetrics(metrics){
@@ -70,7 +82,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const updates=new Map(snapshots.map(r=>[publicUrl(r.url),r]));
   // Archive-only records remain in the source registry, not public atlas projections.
   // A metric snapshot may update observations, never identity or publication eligibility.
-  const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r)).map(r=>{
+  const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r,'social')).map(r=>{
     const update=updates.get(publicUrl(r.url));
     const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
     return normalize(dated?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r,'social');
