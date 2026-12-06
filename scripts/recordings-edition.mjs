@@ -96,7 +96,10 @@ export function addRecordingsEdition(html, locale, route) {
     const root = localRoot(locale);
     html = html.replace(/(<nav class="launch-nav"[^>]*>[\s\S]*?<\/nav>)/i, nav =>
       nav.replace(/<a href="\/(?:en\/|ru\/|ar\/)?talk\/">7YA Talk<\/a>/i,
-        `<a href="${root}talk/" data-talk-entry>${escape(talks)}</a>`));
+        `<a href="${root}talk/" data-talk-entry>${escape(talks)}</a>`)
+        // Use the same plain-language destinations as mobile, without mixed-language suffixes.
+        .replace(/(<a\b[^>]*href="\/(?:en\/|ru\/|ar\/)?(evidence|research)\/"[^>]*>)[\s\S]*?(<\/a>)/gi,
+          (_, open, route, close) => open + escape(mobileHome[locale][route === 'evidence' ? 7 : 6]) + close));
     html = html.replace(/<div class="start-here-cta">[\s\S]*?<\/section>/i, cta =>
       cta.replace(/<a class="btn" href="\/(?:en\/|ru\/|ar\/)?talk\/">[\s\S]*?<\/a>/i,
         `<a class="btn" href="${root}chat/" data-chat-entry>${escape(chat)} <span aria-hidden="true">↗</span></a>`));
