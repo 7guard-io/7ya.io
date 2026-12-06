@@ -59,14 +59,16 @@
 
   async function loadRelease() {
     try {
-      const { data, elapsed } = await fetchJson('/release.json');
+      const { data, elapsed } = await fetchJson('/deploy-meta.json');
+      if (data.artifact !== '7ya-static-site' || typeof data.provider !== 'string' ||
+          !/^[0-9a-f]{40}$/i.test(data.source_commit || '')) throw new Error('Deployment identity not verified');
       report.release = data;
-      setText('#releaseName', data.release || 'unknown');
-      setText('#releaseProvider', data.provider || 'unknown');
-      setText('#releaseSha', String(data.source_sha || 'unknown').slice(0, 12));
+      setText('#releaseName', data.build_date_jerusalem || data.source_commit.slice(0, 12));
+      setText('#releaseProvider', data.provider);
+      setText('#releaseSha', data.source_commit.slice(0, 12));
       setText('#releaseLatency', `${elapsed} ms`);
-      setChip('#releaseChip', data.status === 'READY' ? 'ready' : '', `${data.status || 'UNKNOWN'} · RELEASE`);
-      log('Release manifest loaded', { release: data.release, status: data.status, elapsed_ms: elapsed });
+      setChip('#releaseChip', 'ready', 'DEPLOYMENT · VERIFIED');
+      log('Deployment manifest verified', { source_commit: data.source_commit, elapsed_ms: elapsed });
     } catch (error) {
       setChip('#releaseChip', 'fail', 'RELEASE ERROR');
       setText('#releaseName', 'לא זמין');
