@@ -10,6 +10,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { installOriginalPremiere } from './original-media-premiere.mjs';
 import { installPublicFeedSubscription } from './public-feed-subscription.mjs';
 import { projectLegacyTikTokCard } from './metricool-public-refresh-20261206.mjs';
 import { installLocaleSectionContinuity } from './locale-section-continuity.mjs';
@@ -351,6 +352,7 @@ await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
 await installCompactExperience(output);
 await installPublicFeedSubscription(output);
+await installOriginalPremiere(output);
 
 const deploymentMeta = {
   schema_version: 1,
