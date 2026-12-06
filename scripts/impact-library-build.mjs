@@ -87,6 +87,39 @@ export function collectMetaStandouts(rows,ledger){
  .sort((a,b)=>a.platform.localeCompare(b.platform)||((b.metrics.plays??b.metrics.views??0)-(a.metrics.plays??a.metrics.views??0))||((b.metrics.likes??b.metrics.reactions??0)-(a.metrics.likes??a.metrics.reactions??0)));
 }
 
+
+const metaVoices={
+ 'facebook-fatherhood-statusim':['צודק לגמרי.','פוסט מעולה. חזק','מהמם ומדויק!'],
+ 'instagram-russian-identity-statusim':['אוהבים אותך','גישה מדהימה','איגור התותח, המלא השראה וחסד.'],
+ 'instagram-fatherhood-statusim-20230220':['בול!!!!','כל הכבוד על הפוסט']
+};
+const voicesCopy={
+ he:['קולות מהקהל','תגובות אוהדות נבחרות מתוך הפרסומים המקוריים; אינן מדגם מייצג של כלל התגובות.','מפת העשייה המתועדת','מיקומי אירועים ופעילות, לא מיקום הקהל.','למפה','למקור','חולון — StartOn וג׳סי כהן','לוד — הרצאה בבית ספר','ירושלים — תיעוד StartOn בבית הנשיא'],
+ en:['Voices from the audience','Selected supportive comments from original publications, not a representative sample of all responses.','Map of documented activity','Locations of events and work, not audience geography.','Map','Source','Holon — StartOn and Jesse Cohen','Lod — school talk','Jerusalem — StartOn at the Presidential Residence'],
+ ru:['Голоса аудитории','Избранные положительные комментарии из исходных публикаций, не репрезентативная выборка.','Карта документированных событий','Места событий и деятельности, а не география аудитории.','Карта','Источник','Холон — StartOn и Джесси Коэн','Лод — выступление в школе','Иерусалим — StartOn в резиденции президента'],
+ ar:['أصوات الجمهور','تعليقات داعمة مختارة من المنشورات الأصلية، وليست عينة ممثلة لجميع الردود.','خريطة النشاط الموثق','أماكن الأحداث والنشاط، لا أماكن الجمهور.','الخريطة','المصدر','حولون — StartOn وجيسي كوهين','اللد — محاضرة مدرسية','القدس — توثيق StartOn في مقر الرئيس']
+};
+const activityPlaces=[
+ ['Holon',32.0114,34.7748,'https://holon.mynet.co.il/local_news/article/hjxqegkiq'],
+ ['Lod',31.9514,34.8953,'https://www.youtube.com/watch?v=UfvyxFbILHc'],
+ ['Jerusalem',31.7683,35.2137,'https://www.youtube.com/watch?v=ZbJOUaNPmD8']
+];
+export function collectMetaVoices(corpus){
+ return Object.entries(metaVoices).map(([id,quotes])=>{
+  const row=corpus.find(r=>r.id===id&&!r.archive_only);
+  if(!row||!directPost(row.url)||!quotes.every(q=>row.audience_reactions?.includes(q)))throw Error('Missing documented audience response '+id);
+  return {url:directPost(row.url)[2],platform:row.platform,quotes};
+ });
+}
+function voicesPanel(items,l){
+ const [title,note]=voicesCopy[l];
+ return '<section id="meta-voices" aria-labelledby="meta-voices-title"><h3 id="meta-voices-title">'+esc(title)+'</h3><p>'+esc(note)+'</p><div class="yi-grid">'+items.map(r=>'<article><small>'+esc(r.platform)+'</small>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl" data-ya-original>'+esc(q)+'</blockquote>').join('')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(voicesCopy[l][5])+' ↗</a></article>').join('')+'</div></section>';
+}
+function placesPanel(l){
+ const c=voicesCopy[l];
+ return '<section id="meta-activity-map" aria-labelledby="meta-map-title"><h3 id="meta-map-title">'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><div class="yi-grid">'+activityPlaces.map(([city,lat,lon,source],i)=>'<article><h4>'+esc(c[6+i])+'</h4><a href="https://www.openstreetmap.org/?mlat='+lat+'&amp;mlon='+lon+'#map=12/'+lat+'/'+lon+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+' ↗</a> · <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[5])+' ↗</a></article>').join('')+'</div></section>';
+}
+
 function card(r,l,c){
   return '<article><p class="yi-meta">'+esc(r.platform)+' · '+esc(r.owner?c[8]:c[9])+(r.date?' · <time>'+esc(r.date)+'</time>':'')+'</p><h4><span data-ya-original lang="'+(/[\u0590-\u05ff]/u.test(r.title)?'he':/[\u0400-\u04ff]/u.test(r.title)?'ru':'en')+'" dir="auto">'+esc(r.title)+'</span></h4>'
     +(r.metrics?'<p>'+keys.filter(k=>Number.isInteger(r.metrics[k])).map(k=>'<b>'+fmt(r.metrics[k],l)+'</b> '+esc((k==='plays'?playCopy[l]:c[15+keys.indexOf(k)]))).join(' · ')+'</p><p class="yi-meta"><time>'+esc(r.asOf)+'</time> · <span data-ya-original lang="en">'+esc(r.source)+'</span></p>':'<p class="yi-meta">'+esc(c[14])+'</p>')
@@ -100,6 +133,7 @@ export async function installImpactLibrary(out){
   const rows=compileImpact(refreshPublishedTikTok(records),corpus.moments);
   const meta=collectMetaStandouts(rows,(await read('master-public-record-20260918.json')).records);
   if(meta.length!==9)throw Error('Meta standout collection incomplete');
+  const voices=collectMetaVoices(corpus.moments);
   if(rows.filter(r=>r.platform==='YouTube').length<330||rows.filter(r=>r.platform==='TikTok').length<110)throw new Error('Impact archive incomplete');
   await fs.writeFile(path.join(out,'knowledge',prepared),JSON.stringify({snapshot,records:rows}));
   const sample=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshot&&r.source==='TikTok via Metricool');
@@ -110,7 +144,7 @@ export async function installImpactLibrary(out){
     for(const route of ['','media','journey','history','igor-vepretski','library','articles','influence']){
       const target=path.join(folder,route,'index.html');let h=await fs.readFile(target,'utf8');
       const [metaTitle,metaNote,metaLink]=metaCopy[l];
-      const metaSection='<section id="meta-standouts" class="yi" aria-labelledby="meta-standouts-title"><h3 id="meta-standouts-title">'+esc(metaTitle)+'</h3><p>'+esc(metaNote)+'</p><div class="yi-grid">'+meta.map(r=>card(r,l,c)).join('')+'</div></section>';
+      const metaSection='<section id="meta-standouts" class="yi" aria-labelledby="meta-standouts-title"><h3 id="meta-standouts-title">'+esc(metaTitle)+'</h3><p>'+esc(metaNote)+'</p><div class="yi-grid">'+meta.map(r=>card(r,l,c)).join('')+'</div>'+voicesPanel(voices,l)+placesPanel(l)+'</section>';
       const summary='<p data-metricool-summary><strong>'+esc(sampleCopy[l])+'</strong> · '+fmt(sample.length,l)+' TikTok · '+['views','likes','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+' · <time datetime="'+esc(snapshot)+'">'+esc(snapshot)+'</time> · Metricool</p>';
       if(route==='influence'){
         const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
@@ -119,7 +153,7 @@ export async function installImpactLibrary(out){
         const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
         h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js" defer></script>\n</body>');
       }else{
-        const link='<nav class="yi-path" aria-label="'+esc(c[2])+'"><a href="'+prefix+'influence/#public-impact">'+esc(c[2])+' ↗</a>'+(route===''?'<a href="'+prefix+'influence/#meta-standouts">'+esc(metaLink)+' ↗</a>'+summary:'')+'</nav>';
+        const link='<nav class="yi-path" aria-label="'+esc(c[2])+'"><a href="'+prefix+'influence/#public-impact">'+esc(c[2])+' ↗</a>'+(route===''?'<a href="'+prefix+'influence/#meta-standouts">'+esc(metaLink)+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(voicesCopy[l][0])+' ↗</a><a href="'+prefix+'influence/#meta-activity-map">'+esc(voicesCopy[l][2])+' ↗</a>'+summary:'')+'</nav>';
         const mount=route===''?/<section\b[^>]*\bid="publication-atlas"/i:/<main\b[^>]*>/i;
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
