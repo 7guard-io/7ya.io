@@ -1273,6 +1273,139 @@
       "theme": "starton podcast",
       "source_note": "מוחות בתנועה · אדר ואדיר",
       "featured": false
+    },
+    {
+      "id": "ig-public-DfoLs0SsWwL",
+      "platform": "Instagram",
+      "date": "2026-11-12",
+      "kind": "owner_post",
+      "title": "reading top English comments only",
+      "url": "https://www.instagram.com/reel/DfoLs0SsWwL/",
+      "owned": true,
+      "theme": "creator audience",
+      "featured": false,
+      "metrics": {
+        "plays": 4189,
+        "likes": 40,
+        "comments": 10
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DfdIe_gA3sR",
+      "platform": "Instagram",
+      "date": "2026-11-07",
+      "kind": "owner_post",
+      "title": "reading only English comments",
+      "url": "https://www.instagram.com/reel/DfdIe_gA3sR/",
+      "owned": true,
+      "theme": "creator audience",
+      "featured": false,
+      "metrics": {
+        "plays": 2306,
+        "likes": 10,
+        "comments": 9
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-Df6R0B_gAf8",
+      "platform": "Instagram",
+      "date": "2026-11-19",
+      "kind": "owner_post",
+      "title": "muzar",
+      "url": "https://www.instagram.com/reel/Df6R0B_gAf8/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 3073,
+        "likes": 42,
+        "comments": 2
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DfZteNqAR1n",
+      "platform": "Instagram",
+      "date": "2026-11-06",
+      "kind": "owner_post",
+      "title": "dance · trap",
+      "url": "https://www.instagram.com/reel/DfZteNqAR1n/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 2489,
+        "likes": 2,
+        "comments": 0
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DgHYVMmgbuz",
+      "platform": "Instagram",
+      "date": "2026-11-24",
+      "kind": "owner_post",
+      "title": "תייג חשבת זה אתה",
+      "url": "https://www.instagram.com/reel/DgHYVMmgbuz/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 16375,
+        "likes": 202,
+        "comments": 10
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DbqUcI1Mwj9",
+      "platform": "Instagram",
+      "date": "2026-08-05",
+      "kind": "owner_post",
+      "title": "idiNa",
+      "url": "https://www.instagram.com/reel/DbqUcI1Mwj9/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 2234,
+        "likes": 4,
+        "comments": 2
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "li-public-7310318568649150464",
+      "platform": "LinkedIn",
+      "date": "2025-03-25",
+      "kind": "owner_post",
+      "title": "ה־Self הרזוננטי: השלכות של הדרה דיגיטלית",
+      "summary": "הצגת מסגרת תאורטית עצמאית על זהות מתבגרים ותוכן קצר. הפוסט מתאר הצעת מחקר, לא ממצאים שעברו ביקורת עמיתים.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7310318568649150464/",
+      "owned": true,
+      "theme": "knowledge",
+      "featured": false,
+      "metrics": {
+        "reactions": 9,
+        "comments": 2
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
     }
   ],
   "source_notes": {
@@ -1282,6 +1415,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 65,
-  "total_record_count": 70
+  "public_projection_count": 72,
+  "total_record_count": 77
 }
