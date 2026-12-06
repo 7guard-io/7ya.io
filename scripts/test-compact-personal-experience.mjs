@@ -19,3 +19,15 @@ test('tokenizer ignores raw script markup and comments',()=>{
  const chunks=topLevelChildren('<section id="a"><!-- <div> --><script>let x="<i>";</script><img src="a"></section><nav>n</nav>');
  assert.equal(chunks.length,2);
 });
+
+test('each homepage exposes the life album before the editorial opening', () => {
+ const source = '<html><head></head><body><main><section id="home"></section><section id="editorial-opening"></section><section id="media"></section><section id="work"></section><section id="listen"></section></main></body></html>';
+ for (const locale of ['he','en','ru','ar']) {
+  const html = compactHomepage(source, locale);
+  const children = topLevelChildren(html.match(/<main>([\s\S]*?)<\/main>/)[1]);
+  assert.match(children[1].opening, /id="life-publications"/);
+  assert.match(children[2].opening, /id="editorial-opening"/);
+  assert.equal((html.match(/class="album-frame"/g)||[]).length, 6);
+  assert.ok(html.includes('preload="none"'));
+ }
+});
