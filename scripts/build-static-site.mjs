@@ -10,6 +10,7 @@ import {
   publicStyleFiles,
 } from './site-contract.mjs';
 import { localizeStaticSite } from './localize-static-site.mjs';
+import { installPublicFeedSubscription } from './public-feed-subscription.mjs';
 import { projectLegacyTikTokCard } from './metricool-public-refresh-20261206.mjs';
 import { installLocaleSectionContinuity } from './locale-section-continuity.mjs';
 import { aiProfileTitles, translateAiProfile } from './ai-profile-translations.mjs';
@@ -347,6 +348,7 @@ await installOriginalScreeningRoom(output);
 await installImpactVoices(output);
 await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
+await installPublicFeedSubscription(output);
 
 const deploymentMeta = {
   schema_version: 1,
