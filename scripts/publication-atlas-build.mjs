@@ -1,3 +1,5 @@
+import {publicUrl,isPubliclyExposable,ALLOWED_METRIC_KEYS,allowedMetrics} from './public-projection-policy.mjs';
+export {publicUrl,isPubliclyExposable,ALLOWED_METRIC_KEYS,allowedMetrics} from './public-projection-policy.mjs';
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -13,16 +15,6 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&
 const sourceText=(value)=>{const text=String(value??'');const lang=/[\u0590-\u05ff]/u.test(text)?'he':/[\u0400-\u04ff]/u.test(text)?'ru':/[\u0600-\u06ff]/u.test(text)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+esc(text)+'</span>';};
 export function withoutAtlasOriginals(html){return html.replace(/<span data-ya-original lang="(?:he|en|ru|ar)" dir="auto">[^<]*<\/span>/g,'');}
 const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
-// Exact host allowlist for the reviewed legacy source sets; additions require review.
-const publicSourceHosts=new Set(["www.facebook.com","www.youtube.com","www.hidabroot.org","www.snapchat.com","www.instagram.com","www.linkedin.com","m.facebook.com","www.zman.co.il","vt.tiktok.com","m.youtube.com","x.com","music.youtube.com","www.amazon.co.uk","www.iheart.com","www.deezer.com","open.spotify.com","linktr.ee","www.qobuz.com","podtail.com","music.apple.com","mindset.org.il","podcasts.apple.com","music.amazon.com","prod.13tv.co.il","holon.mynet.co.il","www.amazon.com","www.shazam.com","www.makorrishon.co.il","www.tiktok.com","t.me","www.threads.net","commons.wikimedia.org","youtube.com","youtu.be","facebook.com","instagram.com","tiktok.com"]);
-export function publicUrl(value){
-  try{
-    if(typeof value!=='string')return '';
-    const u=new URL(value);
-    if(u.protocol!=='https:'||u.username||u.password||u.port||!publicSourceHosts.has(u.hostname))return '';
-    return u.href;
-  }catch{return '';}
-}
 // These public videos returned a provider playback error in the preview. Keep
 // their original permalinks without presenting an unusable embedded player.
 const sourceOnlyFacebookVideos=new Set(['715032976227492','10153274636619662']);
@@ -46,19 +38,6 @@ export function playerFor(value){
     if(u.hostname==='open.spotify.com'){const item=u.pathname.match(/^\/(episode|track|show|album)\/([A-Za-z0-9]+)\/?$/);if(item)return {url:'https://open.spotify.com/embed/'+item[1]+'/'+item[2],audio:true};}
     if(['www.tiktok.com','tiktok.com'].includes(u.hostname)){id=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];if(id)return {url:'https://www.tiktok.com/player/v1/'+id};}
   }catch{}return null;
-}
-// Projection eligibility, not a privacy authorization or independent fact check.
-export function isPubliclyExposable(row,layer){
-  if(!['social','ledger'].includes(layer)||!row||typeof row!=='object'||Array.isArray(row))return false;
-  // Legacy social records omit archive_only; reject every non-boolean value.
-  if(Object.hasOwn(row,'archive_only')&&row.archive_only!==false)return false;
-  if(layer==='ledger'&&row.source_class!=='public-url')return false;
-  if(layer==='social'&&Object.hasOwn(row,'source_class')&&row.source_class!=='public-url')return false;
-  return Boolean(publicUrl(row.url));
-}
-export const ALLOWED_METRIC_KEYS=Object.freeze(['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves']);
-export function allowedMetrics(metrics){
-  return Object.fromEntries(Object.entries(metrics||{}).filter(([key,value])=>ALLOWED_METRIC_KEYS.includes(key)&&Number.isFinite(value)&&value>=0));
 }
 const counts=(rows)=>{const map=new Map();for(const row of rows)map.set(row.platform,(map.get(row.platform)||0)+1);return [...map].sort((a,b)=>b[1]-a[1]);};
 const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='social'&&row.owned===true,external:layer==='social'&&(row.owned===false||String(row.kind).startsWith('external_')),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
