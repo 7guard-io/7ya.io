@@ -351,6 +351,17 @@ await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
 await installCompactExperience(output);
 await installPublicFeedSubscription(output);
+// Normalize this superseded creator URL in public navigation and profile JSON-LD.
+for (const loc of ['', 'en', 'ru', 'ar']) {
+  for (const route of ['', 'go', 'influence', 'igor-vepretski', 'ai']) {
+    const file=path.join(output,loc,route,'index.html');
+    const current=await fs.readFile(file,'utf8');
+    const next=current.replace(/https:\/\/www\.youtube\.com\/@IgorVepretski(?=[\s"'<]|$)/g,
+      'https://www.youtube.com/channel/UCyxk2AupRjm7KQ5EeWrV1Fw');
+    if(next!==current)await fs.writeFile(file,next,'utf8');
+  }
+}
+
 
 const deploymentMeta = {
   schema_version: 1,

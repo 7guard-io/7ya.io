@@ -32,6 +32,13 @@ const authorPages=[
  ['https://www.linkedin.com/newsletters/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%98%D7%95%D7%A8-%D7%93%D7%A2%D7%94-%D7%90%D7%97%D7%A8%D7%AA-6995484076883234816',['LinkedIn · טור דעה אחרת','LinkedIn · newsletter','LinkedIn · рассылка','LinkedIn · نشرة إيغور']]
 ];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const shortcutCopy=[
+ ['מה אפשר לראות בלי לצאת מהאתר?','דוגמאות מהארכיון הציבורי. מדדים שמופיעים כאן מתוארכים; קישור לפרופיל לא מעיד על סנכרון חי.','Facebook ואינסטגרם: פוסטים ותגובות','YouTube: וידאו וראיונות','TikTok ועוד: מדדים מתוארכים','מוזיקה: האזנה ומקורות'],
+ ['Explore without leaving 7YA','Selected public archive material. Metrics are dated snapshots; a profile link does not indicate live synchronization.','Facebook and Instagram: posts and responses','YouTube: videos and interviews','TikTok and more: dated metrics','Music: listening and sources'],
+ ['Что можно посмотреть на 7YA','Подборка открытого архива. Показатели привязаны к дате; ссылка на профиль не означает синхронизацию.','Facebook и Instagram: публикации и отклики','YouTube: видео и интервью','TikTok и другие: показатели на дату','Музыка: записи и источники'],
+ ['استكشف المحتوى داخل 7YA','مواد مختارة من الأرشيف العام. المؤشرات مؤرخة، ووجود رابط للملف لا يعني مزامنة مباشرة.','فيسبوك وإنستغرام: منشورات وردود','يوتيوب: مقاطع ومقابلات','تيك توك وغيرها: مؤشرات مؤرخة','الموسيقى: الاستماع والمصادر'],
+];
+const shortcutPaths=['influence/#meta-standouts','media/#recordings','influence/#public-impact','influence/#music-archive'];
 const oldAcademia='https://igorvepretski.academia.edu/';
 const academia='https://independentresearcher.academia.edu/vepretski';
 export async function installPublicProfileDirectory(output) {
@@ -51,7 +58,9 @@ export async function installPublicProfileDirectory(output) {
      return `<li><a data-public-profile href="${esc(href)}" rel="noopener noreferrer me" target="_blank"><strong>${esc(p==='Academia'?'Academia.edu':p)}</strong><small dir="ltr">${esc(v.handle)}</small><span aria-hidden="true">↗</span></a></li>`;
    }).join('')}</ul>${id==='research'?`<div class="directory-author-pages">${authorPages.map(([href,labels])=>`<a class="directory-research" data-author-page href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(labels[langIndex])} ↗</a>`).join('')}<a class="directory-research" href="${r}research/">${siteResearch} ↗</a></div>`:''}</section>`).join('');
    const gallery=`<section id="photos" class="profile-photos" aria-labelledby="photos-title"><h2 id="photos-title">${photo}</h2><p>${caption}</p><div>${shots.map(({img,w,h,href,video,credit,label})=>`<a data-gallery-source="${video?'video':'portrait'}" href="${esc(href||'https://www.youtube.com/watch?v='+video)}"><img src="${img}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><strong>${esc(label[langIndex])}</strong><small><bdi dir="ltr">${esc(credit)}</bdi></small><span>${video?videoText:imageText} ↗</span></a>`).join('')}</div></section>`;
-   const dir=`<section class="social-section profile-directory" id="public-profiles" aria-labelledby="social-title"><div class="section-head"><h2 id="social-title">${title}</h2><p>${description}</p></div><div class="profile-groups">${cards}</div></section>${gallery}`;
+   const [shortcutTitle,shortcutNote,...shortcuts]=shortcutCopy[langIndex];
+   const localLinks=`<nav class="directory-research" aria-label="${esc(shortcutTitle)}" data-profile-showcase><h3>${esc(shortcutTitle)}</h3><p>${esc(shortcutNote)}</p><ul>${shortcuts.map((t,i)=>`<li><a href="${r+shortcutPaths[i]}">${esc(t)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul></nav>`;
+   const dir=`<section class="social-section profile-directory" id="public-profiles" aria-labelledby="social-title"><div class="section-head"><h2 id="social-title">${title}</h2><p>${description}</p></div>${localLinks}<div class="profile-groups">${cards}</div></section>${gallery}`;
    const page=path.join(output,...(locale==='he'?[]:[locale]),'go','index.html');
    const html=await fs.readFile(page,'utf8');
    if(!/<section class="social-section"[^>]*>[\s\S]*?<\/section>/.test(html))throw Error('Missing profile directory mount: '+locale);
