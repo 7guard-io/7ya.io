@@ -1,0 +1,20 @@
+/* 7YA Human First: scoped semantic colors. No global theme override.
+   Apply data-surface to a reading or media region; nested regions inherit their
+   own foreground/background tokens. These are opaque color pair targets, not
+   a certification of rendered components, overlays, or the full site. */
+[data-surface="editorial"] {
+  --ya-surface: #F4EFE6;
+  --ya-ink: #181916;
+  --ya-accent-olive: #44523E;
+  --ya-accent-bronze: #775327;
+  --ya-focus: #775327;
+  color-scheme: light;
+}
+[data-surface="cinema"] {
+  --ya-surface: #181916;
+  --ya-ink: #F4EFE6;
+  --ya-accent-olive: #97A88D;
+  --ya-accent-bronze: #D4A56A;
+  --ya-focus: #D4A56A;
+  color-scheme: dark;
+}
