@@ -24,6 +24,7 @@ import { installImpactVoices } from './impact-voices-edition.mjs';
 import { installImpactLibrary } from './impact-library-build.mjs';
 import { installOriginalScreeningRoom } from './original-screening-room.mjs';
 import { installIgorContext } from './igor-context-build.mjs';
+import { installSpeakerRecording } from './speaker-leadership-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
 
@@ -331,6 +332,7 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
 }
 
 await installIgorContext(output);
+await installSpeakerRecording(output);
 await installOriginalScreeningRoom(output);
 await installImpactVoices(output);
 await installPersonalEditorial(output);
