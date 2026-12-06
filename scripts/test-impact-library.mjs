@@ -106,3 +106,16 @@ test('supportive comments are exact documented quotes from original public posts
  assert.ok(voices.every(x=>directPost(x.url)));
  assert.throws(()=>collectMetaVoices([]),/Missing documented audience response/);
 });
+
+test('cross-media selection includes six documented source groups without duplicate URLs or invented metrics',async()=>{
+ const {collectCrossMedia}=await import('./impact-library-build.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const groups=collectCrossMedia(rows,corpus.moments,master.records);
+ assert.deepEqual(groups.map(g=>g.length),[3,3,3,2,2,3]);
+ assert.equal(new Set(groups.flat().map(r=>r.url)).size,16);
+ assert.ok(groups[0].every(r=>r.platform==='TikTok'&&r.metrics.views>0));
+ assert.ok(groups[1].every(r=>r.platform==='YouTube'&&r.metrics.views>0));
+ assert.ok(groups[2].every(r=>r.platform==='LinkedIn'&&r.asOf&&r.source));
+ assert.ok(groups.slice(3).flat().every(r=>!r.metrics&&r.impressions===undefined));
+ assert.throws(()=>collectCrossMedia(rows,[],[]),/Missing cross-media source/);
+});
