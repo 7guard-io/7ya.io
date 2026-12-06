@@ -175,3 +175,23 @@ test('viral visual selection uses distinct canonical records, dated external att
   assert.ok(html.includes('https://i.ytimg.com/vi/k9haTADKG3M/hqdefault.jpg'));
  }
 });
+
+test('screening album exposes nine distinct recovered public videos with source metadata and same search index',async()=>{
+ const {mergeVisualRows,screeningSelection,screeningPanel,collectEchoGroups,collectMetaStandouts}=await import('./impact-library-build.mjs');
+ const {withoutAtlasOriginals}=await import('./publication-atlas-build.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const merged=mergeVisualRows(rows,collectMetaStandouts(rows,master.records),collectEchoGroups(corpus.moments,master.records));
+ const selected=screeningSelection(merged);
+ assert.equal(selected.length,9);
+ assert.equal(new Set(selected.map(r=>r.id)).size,9);
+ assert.ok(selected.every(r=>r.owner&&r.date&&r.durationSeconds>0&&r.metrics&&r.asOf&&r.source));
+ assert.equal(dump.records.filter(r=>r.metadataAsOf==='2026-12-06'&&r.metadataSource==='YouTube via vidIQ').length,30);
+ for(const l of ['he','en','ru','ar']){
+  const html=screeningPanel(merged,l,Array(28).fill('source'));
+  assert.equal([...html.matchAll(/data-yi-embed=/g)].length,9);
+  assert.equal([...html.matchAll(/<img /g)].length,9);
+  assert.match(html,/data-impact-year/);assert.match(html,/data-impact-index="\/knowledge\/impact-archive-20261205.json"/);
+  assert.doesNotMatch(html,/<iframe/);
+  if(l!=='he')assert.doesNotMatch(withoutAtlasOriginals(html).replace(/<[^>]+>/g,' '),/[\u0590-\u05ff]/u);
+ }
+});
