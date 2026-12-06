@@ -40,8 +40,16 @@ export function playerFor(value){
     if(['www.tiktok.com','tiktok.com'].includes(u.hostname)){id=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];if(id)return {url:'https://www.tiktok.com/player/v1/'+id};}
   }catch{}return null;
 }
+// Projection eligibility, not a privacy authorization or independent fact check.
+export function isPubliclyExposable(row,layer='social'){
+  return Boolean(row&&row.archive_only!==true&&publicUrl(row.url)&&(layer!=='ledger'||row.source_class==='public-url'));
+}
+export const ALLOWED_METRIC_KEYS=Object.freeze(['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves']);
+export function allowedMetrics(metrics){
+  return Object.fromEntries(Object.entries(metrics||{}).filter(([key,value])=>ALLOWED_METRIC_KEYS.includes(key)&&Number.isFinite(value)&&value>=0));
+}
 const counts=(rows)=>{const map=new Map();for(const row of rows)map.set(row.platform,(map.get(row.platform)||0)+1);return [...map].sort((a,b)=>b[1]-a[1]);};
-const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='social'&&row.owned===true,external:layer==='social'&&(row.owned===false||String(row.kind).startsWith('external_')),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:row.metrics||{}});
+const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='social'&&row.owned===true,external:layer==='social'&&(row.owned===false||String(row.kind).startsWith('external_')),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
 const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות מדיה נפרדים',sourceDate:'תאריך המקור'},en:{media:'Video & podcasts',newMedia:'Distinct media sources',sourceDate:'Source date'},ru:{media:'Видео и подкасты',newMedia:'Отдельные медиаисточники',sourceDate:'Дата источника'},ar:{media:'فيديو وبودكاست',newMedia:'مصادر إعلامية منفصلة',sourceDate:'تاريخ المصدر'}};
 const extraVideoIds=['hDcKJ46PBJ4','qOt4MSs7aOg','AE5hDzLM5XU','kS2CRiqRaXo','O3v309CA4ao','EsaD-lVsKHc','rQbAXagOZBU','2HGMUN2jDwQ','K2w_U45Q6ic'];
 const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
@@ -54,7 +62,7 @@ function card(row,l,c,visual=false){
   const loadPost=({he:'הצגת הפוסט באתר',en:'Show post here',ru:'Открыть публикацию здесь',ar:'اعرض المنشور هنا'})[l];
   const playLabel=player?.social?loadPost+' · '+row.platform:c.play;
   const media=player?'<div class="ya-media'+(player.social?' ya-social-on-demand':player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(playLabel)+'"><span>'+(player.social?'↗ ':'▶ ')+esc(playLabel)+'</span></button></div>':'';
-  const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
+  const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>ALLOWED_METRIC_KEYS.includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
   return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a></div></article>';
 }
 export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
@@ -62,12 +70,12 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const updates=new Map(snapshots.map(r=>[publicUrl(r.url),r]));
   // Archive-only records remain in the source registry, not public atlas projections.
   // A metric snapshot may update observations, never identity or publication eligibility.
-  const s=[...social.moments,...additional].filter(r=>!r.archive_only).map(r=>{
+  const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r)).map(r=>{
     const update=updates.get(publicUrl(r.url));
     const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
-    return normalize(dated?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:update.metrics}:r,'social');
+    return normalize(dated?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r,'social');
   }).filter(r=>r.url);
-  const m=master.records.filter(r=>r.source_class==='public-url'&&!r.archive_only).map(r=>normalize(r,'ledger')).filter(r=>r.url);
+  const m=master.records.filter(r=>isPubliclyExposable(r,'ledger')).map(r=>normalize(r,'ledger')).filter(r=>r.url);
   const distinctMedia=new Map();
   for(const row of [...s,...m]){if(social.moments.some(item=>item.id===row.id&&item.archive_only))continue;const p=playerFor(row.url);if(p&&!distinctMedia.has(p.url))distinctMedia.set(p.url,row);}
   const media=[...distinctMedia.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
