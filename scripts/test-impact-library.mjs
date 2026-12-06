@@ -83,3 +83,26 @@ test('legacy editorial cards use the dated shared snapshot in four languages',as
  }
  assert.throws(()=>projectLegacyTikTokCard('<main></main>','he',''),/Expected one/);
 });
+
+test('Meta standout collection uses nine distinct dated public posts without profile-level metrics',async()=>{
+ const {collectMetaStandouts}=await import('./impact-library-build.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const items=collectMetaStandouts(rows,master.records);
+ assert.equal(items.length,9);
+ assert.equal(new Set(items.map(r=>r.platform+':'+r.id)).size,9);
+ assert.equal(items.filter(r=>r.platform==='Instagram').length,5);
+ assert.equal(items.filter(r=>r.platform==='Facebook').length,4);
+ assert.ok(items.every(r=>r.asOf&&r.source&&directPost(r.url)));
+ assert.equal(items.find(r=>r.id==='1069464309366360').metrics.views,43000);
+ assert.equal(items.find(r=>r.id==='DQMkhhJjA_f').metrics.plays,133300);
+ assert.ok(items.every(r=>r.metrics.views!==213000));
+});
+
+test('supportive comments are exact documented quotes from original public posts',async()=>{
+ const {collectMetaVoices}=await import('./impact-library-build.mjs');
+ const voices=collectMetaVoices(corpus.moments);
+ assert.equal(voices.length,3);
+ assert.equal(voices.flatMap(x=>x.quotes).length,8);
+ assert.ok(voices.every(x=>directPost(x.url)));
+ assert.throws(()=>collectMetaVoices([]),/Missing documented audience response/);
+});
