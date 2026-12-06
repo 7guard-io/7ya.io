@@ -3,7 +3,7 @@
 // Do not log record payloads. A clean scan is not a privacy certification.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {isPubliclyExposable} from './publication-atlas-build.mjs';
+import {isPubliclyExposable} from './public-projection-policy.mjs';
 
 const read=async file=>JSON.parse(await fs.readFile(file,'utf8'));
 const [master,social]=await Promise.all([
