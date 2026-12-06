@@ -8,6 +8,8 @@
   --ya-accent-olive: #44523E;
   --ya-accent-bronze: #775327;
   --ya-focus: #775327;
+  --focus-ring: #775327;
+  --surface-scrim: rgba(244, 239, 230, 0.90);
   color-scheme: light;
 }
 [data-surface="cinema"] {
@@ -16,5 +18,15 @@
   --ya-accent-olive: #97A88D;
   --ya-accent-bronze: #D4A56A;
   --ya-focus: #D4A56A;
+  --focus-ring: #D4A56A;
+  --surface-scrim: rgba(24, 25, 22, 0.85);
   color-scheme: dark;
+}
+
+/* Use a solid backing and two contrasting rings on media controls. Actual
+   focus visibility/obscuration still requires connected browser QA. */
+[data-surface] :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ya-surface);
 }
