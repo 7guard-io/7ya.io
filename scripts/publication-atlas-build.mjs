@@ -60,7 +60,13 @@ function card(row,l,c,visual=false){
 export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const c={...copy[l],...labels[l]}, prefix=l==='he'?'/':'/'+l+'/';
   const updates=new Map(snapshots.map(r=>[publicUrl(r.url),r]));
-  const s=[...social.moments,...additional].map(r=>{const update=updates.get(publicUrl(r.url));return normalize(update?{...r,...update}:r,'social');}).filter(r=>r.url);
+  // Archive-only records remain in the source registry, not public atlas projections.
+  // A metric snapshot may update observations, never identity or publication eligibility.
+  const s=[...social.moments,...additional].filter(r=>!r.archive_only).map(r=>{
+    const update=updates.get(publicUrl(r.url));
+    const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
+    return normalize(dated?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:update.metrics}:r,'social');
+  }).filter(r=>r.url);
   const m=master.records.filter(r=>r.source_class==='public-url'&&!r.archive_only).map(r=>normalize(r,'ledger')).filter(r=>r.url);
   const distinctMedia=new Map();
   for(const row of [...s,...m]){if(social.moments.some(item=>item.id===row.id&&item.archive_only))continue;const p=playerFor(row.url);if(p&&!distinctMedia.has(p.url))distinctMedia.set(p.url,row);}
