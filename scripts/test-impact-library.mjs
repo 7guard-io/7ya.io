@@ -195,3 +195,30 @@ test('screening album exposes nine distinct recovered public videos with source 
   if(l!=='he')assert.doesNotMatch(withoutAtlasOriginals(html).replace(/<[^>]+>/g,' '),/[\u0590-\u05ff]/u);
  }
 });
+
+test('reviewed professional discussions and publisher interviews use the existing canonical index',async()=>{
+ const {mergeVisualRows,readingPanel,collectEchoGroups,collectMetaStandouts}=await import('./impact-library-build.mjs');
+ const {withoutAtlasOriginals}=await import('./publication-atlas-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const projection=projectRegistries(master,corpus);
+ const selected=compileImpact(dump.records,projection.social.moments);
+ const merged=mergeVisualRows(selected,collectMetaStandouts(selected,projection.master.records),collectEchoGroups(projection.social.moments,projection.master.records));
+ assert.equal(new Set(merged.map(r=>r.platform+':'+r.id)).size,merged.length);
+ const external=merged.find(r=>r.id==='6977884403410563072');
+ assert.equal(external.owner,false);
+ assert.equal(external.publisher,'Natan Zaretsky');
+ assert.equal(external.metrics.comments,126);
+ assert.equal(external.metrics.reactions,192);
+ assert.equal(external.asOf,'2026-12-06');
+ assert.equal(merged.find(r=>r.id==='6966619706682159104').metrics.views,undefined);
+ assert.equal(merged.find(r=>r.id==='6966619706682159104').metrics.impressions,undefined);
+ for(const l of ['he','en','ru','ar']){
+  const html=readingPanel(merged,l,Array(28).fill('source'),l==='he'?'/':'/'+l+'/');
+  assert.equal([...html.matchAll(/<article>/g)].length,9);
+  assert.equal([...html.matchAll(/<img /g)].length,2);
+  assert.match(html,/id="professional-voices"/);
+  assert.doesNotMatch(html,/<iframe/);
+  if(l!=='he')assert.doesNotMatch(withoutAtlasOriginals(html).replace(/<[^>]+>/g,' '),/[\u0590-\u05ff]/u);
+ }
+});
