@@ -119,3 +119,17 @@ test('cross-media selection includes six documented source groups without duplic
  assert.ok(groups.slice(3).flat().every(r=>!r.metrics&&r.impressions===undefined));
  assert.throws(()=>collectCrossMedia(rows,[],[]),/Missing cross-media source/);
 });
+
+test('external echoes preserve distinct publishers and source provenance, not inferred sharing paths',async()=>{
+ const {collectEchoGroups}=await import('./impact-library-build.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const groups=collectEchoGroups(corpus.moments,master.records);
+ assert.deepEqual(groups.map(g=>g.length),[3,5,5,2]);
+ assert.equal(new Set(groups.flat().map(r=>r.url)).size,15);
+ const hit=groups[2].find(r=>r.id==='DMG-001');
+ assert.equal(hit.metrics.views,5132272);
+ assert.equal(hit.owner,false);
+ assert.equal(hit.asOf,'2026-08-19');
+ assert.ok(groups.flat().every(r=>!r.metrics||r.asOf&&r.source));
+ assert.throws(()=>collectEchoGroups([],[]),/Missing external echo/);
+});
