@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {compileImpact,standout,directPost} from './impact-library-build.mjs';
+import {refreshPublishedTikTok,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../knowledge/'+f,import.meta.url),'utf8'));
 const dump=await read('impact-public-posts-20261205.json');
 const corpus=await read('social-corpus-20260918.json');
@@ -27,4 +28,24 @@ test('snapshot source coverage is bounded and TikTok totals count posts, not peo
  assert.equal(t.reduce((n,r)=>n+r.metrics.shares,0),2120);
  assert.equal(t.reduce((n,r)=>n+r.metrics.comments,0),1002);
  assert.equal(dump.records.filter(r=>r.platform==='YouTube').length,339);
+});
+
+test('Metricool refresh preserves historic source and restricts updates to known public TikTok posts',()=>{
+ const refreshed=refreshPublishedTikTok(dump.records);
+ assert.equal(refreshed.length,dump.records.length);
+ const changed=refreshed.filter((r,i)=>r!==dump.records[i]);
+ assert.equal(changed.length,118);
+ assert.ok(changed.every(r=>r.platform==='TikTok'&&r.asOf===snapshotDate&&r.source==='TikTok via Metricool'));
+ assert.equal(dump.snapshot,'2026-12-05');
+ assert.equal(refreshed.find(r=>r.id==='7704679704673996053').metrics.views,91170);
+ const rows=compileImpact(refreshed,corpus.moments);
+ const t=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshotDate&&r.source==='TikTok via Metricool');
+ assert.equal(t.length,118);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.views,0),290232);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.comments,0),1002);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.shares,0),2121);
+ const original=dump.records.find(r=>r.id==='7704679704673996053');
+ const foreign={...original,url:'https://www.tiktok.com/@other/video/'+original.id};
+ const external={...original,owned:false};
+ assert.deepEqual(refreshPublishedTikTok([foreign,external]),[foreign,external]);
 });
