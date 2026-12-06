@@ -139,3 +139,18 @@ test('archive filter shortcut points to one localized focusable region without r
     assert.match(html,/<div data-ya-controls hidden id="archive-search" tabindex="-1" aria-labelledby="archive-search-title" role="region"><h3 id="archive-search-title">/);
   }
 });
+
+test('archive-only records stay out of public atlas projections and snapshots cannot promote or rename records',()=>{
+  const hidden={id:'fixture-hidden-social',title:'FIXTURE_HIDDEN_SOCIAL',platform:'YouTube',url:'https://www.youtube.com/watch?v=zzzzzzzzzz1',archive_only:true};
+  const hiddenExtra={...hidden,id:'fixture-hidden-extra',title:'FIXTURE_HIDDEN_EXTRA',url:'https://www.youtube.com/watch?v=zzzzzzzzzz2'};
+  const visible={id:'fixture-public-social',title:'FIXTURE_PUBLIC_TITLE',platform:'YouTube',url:'https://www.youtube.com/watch?v=zzzzzzzzzz3',owned:true};
+  const input={...social,moments:[...social.moments,hidden,visible]};
+  const snapshot=[{url:hidden.url,archive_only:false,metric_as_of:'2026-12-06',metric_source:'Test fixture',metrics:{views:123}},{url:visible.url,title:'FIXTURE_SNAPSHOT_RENAME',archive_only:true,metric_as_of:'2026-12-06',metric_source:'Test fixture',metrics:{views:456}}];
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(input,master,locale,snapshot,[hiddenExtra]);
+    assert.doesNotMatch(html,/FIXTURE_HIDDEN_SOCIAL|FIXTURE_HIDDEN_EXTRA|zzzzzzzzzz[12]|FIXTURE_SNAPSHOT_RENAME/);
+    assert.match(html,/FIXTURE_PUBLIC_TITLE/);
+    assert.match(html,/456 views/);
+    assert.match(html,/Test fixture/);
+  }
+});
