@@ -17,3 +17,19 @@ for(const surface of ['editorial','cinema']){
   assert.ok(ratio(token('focus'),bg)>=3,'focus');
  });
 }
+
+test('scrim backing meets normal text contrast against the worst-case photo pixel',()=>{
+ for(const surface of ['editorial','cinema']){
+  const block=css.split('[data-surface="'+surface+'"]')[1].split('}')[0];
+  const fg=block.match(/--ya-ink:\s*(#[0-9a-f]{6});/i)[1];
+  const backing=block.match(/--surface-scrim:\s*rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\);/);
+  assert.ok(backing);
+  const alpha=Number(backing[4]);
+  const worst=surface==='cinema'?255:0;
+  const bg='#'+backing.slice(1,4).map(c=>Math.round(Number(c)*alpha+worst*(1-alpha)).toString(16).padStart(2,'0')).join('');
+  assert.ok(ratio(fg,bg)>=4.5,surface+' scrim');
+  const ring=block.match(/--focus-ring:\s*(#[0-9a-f]{6});/i)[1];
+  const base=block.match(/--ya-surface:\s*(#[0-9a-f]{6});/i)[1];
+  assert.ok(ratio(ring,base)>=3,surface+' ring');
+ }
+});
