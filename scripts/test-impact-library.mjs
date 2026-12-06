@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {compileImpact,standout,directPost} from './impact-library-build.mjs';
-import {refreshPublishedTikTok,refreshPublicSocialMetric,snapshotDate} from './metricool-public-refresh-20261206.mjs';
+import {refreshPublishedTikTok,refreshPublicSocialMetric,projectLegacyTikTokCard,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../knowledge/'+f,import.meta.url),'utf8'));
 const dump=await read('impact-public-posts-20261205.json');
 const corpus=await read('social-corpus-20260918.json');
@@ -63,4 +63,23 @@ test('same post observation feeds editorial and impact projections without widen
   assert.equal(next.url,old.url);
   for(const excluded of [{...old,owned:false},{...old,archive_only:true},{...old,metric_as_of:'2026-12-07'}])assert.equal(refreshPublicSocialMetric(excluded),excluded);
  }
+});
+
+test('legacy editorial cards use the dated shared snapshot in four languages',async()=>{
+ const url='https://www.tiktok.com/@igor.vepretski/video/7638959410114546965';
+ const root=new URL('../',import.meta.url);
+ for(const l of ['he','en','ru','ar']){
+  for(const route of ['','media']){
+   const file=(l==='he'?'':l+'/')+(route?route+'/':'')+'index.html';
+   const html=await fs.readFile(new URL(file,root),'utf8');
+   const projected=projectLegacyTikTokCard(html,l,route);
+   const card=projected.match(new RegExp('<a\\b[^>]*href="'+url+'"[^>]*>[\\s\\S]*?<\\/a>','g')).find(x=>x.includes('<h3>#7YA × HIP-HOP</h3>'));
+   assert.match(card,/data-metricool-card/);
+   assert.ok(card.includes(new Intl.NumberFormat(l).format(1218)));
+   assert.ok(!card.includes('1,202'));
+   assert.ok(card.includes('Metricool · '+snapshotDate));
+   assert.equal(projected.split(url).length,html.split(url).length);
+  }
+ }
+ assert.throws(()=>projectLegacyTikTokCard('<main></main>','he',''),/Expected one/);
 });
