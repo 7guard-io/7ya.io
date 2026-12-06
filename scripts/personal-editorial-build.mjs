@@ -103,6 +103,31 @@ const openingFilms=[
  {image:'/assets/personal-moments-20261204/SOx8DUXFIEw.webp',id:'SOx8DUXFIEw',route:'starton'},
  {image:'/assets/personal-moments-20261204/jRjZjpqAgEw.webp',id:'jRjZjpqAgEw',route:'media'}
 ];
+
+const mosaicCopy={
+ he:['החיים בתמונות ובקול','ילדות וזהות','ראשית הארכיון','השירות הציבורי','הדרך ל־StartOn','הקול הציבורי','הרצאה וחינוך','היצירה הראשונה','לכל פרקי החיים','מקור הווידאו'],
+ en:['Life in pictures and in my voice','Childhood and identity','Early archive','Public service','The road to StartOn','Public voice','Education and speaking','Early music','All life chapters','Original video'],
+ ru:['Жизнь в кадрах и голосе','Детство и идентичность','Начало архива','Государственная служба','Путь к StartOn','Общественный голос','Образование и выступления','Ранняя музыка','Все главы жизни','Оригинальное видео'],
+ ar:['الحياة بالصورة والصوت','الطفولة والهوية','بدايات الأرشيف','الخدمة العامة','الطريق إلى StartOn','الصوت العام','التعليم والمحاضرات','الموسيقى المبكرة','جميع فصول الحياة','الفيديو الأصلي']
+};
+const mosaicSources=[
+ ['xyNS6o07uEo','NDI podcast','', '/assets/recordings/xyNS6o07uEo.webp'],
+ ['feGSc663qww','YouTube','2011-10-27',''],
+ ['kS2CRiqRaXo','YouTube','','/assets/personal-moments-20261204/kS2CRiqRaXo.webp'],
+ ['hDcKJ46PBJ4','YouTube','',''],
+ ['KFbjQv243x8','103FM / YouTube','',''],
+ ['UfvyxFbILHc','YouTube','',''],
+ ['R58T4DQu33w','YouTube','2020','/assets/recordings/R58T4DQu33w.jpg']
+];
+export function lifeMosaic(locale){
+ const c=mosaicCopy[locale], prefix=locale==='he'?'/':'/'+locale+'/';
+ const cards=mosaicSources.map(([id,publisher,date,poster],i)=>{
+  const href='https://www.youtube.com/watch?v='+id, image=poster||'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+  return '<a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+c[i+1]+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+c[i+1]+'</strong><span aria-hidden="true">▶</span></span></a>';
+ }).join('');
+ return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a></div>';
+}
+
 const openingStyle=`<style data-7ya-editorial-opening-css>
 .seven-editorial-opening{box-sizing:border-box;width:min(100%,1320px);margin:clamp(1.5rem,4vw,4rem) auto;padding:clamp(1rem,3vw,2.5rem) 0;background:transparent;color:#f1f0e9;border:0;border-block-end:1px solid #4a4840;border-radius:0;isolation:isolate}
 .seven-editorial-opening *{box-sizing:border-box}
@@ -130,6 +155,19 @@ const openingStyle=`<style data-7ya-editorial-opening-css>
 .seven-editorial-opening__links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #3e4940}
 .seven-editorial-opening__links a,.seven-editorial-opening__head>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:700px){.seven-editorial-opening{width:100%;padding:1rem 0}.seven-editorial-opening__films{grid-template-columns:minmax(0,1fr)}.seven-editorial-opening__film:first-child{grid-row:auto}.seven-editorial-opening__film:first-child .seven-editorial-opening__poster{aspect-ratio:16/9}.seven-editorial-opening__head{margin-bottom:1rem}}
+
+.seven-life-mosaic{margin:1.5rem 0 2rem}
+.seven-life-mosaic h3{font-size:clamp(1.35rem,3vw,2.2rem);margin:0 0 .8rem;color:#f1f0e9}
+.seven-life-mosaic__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,245px);gap:6px}
+.seven-life-mosaic__tile{position:relative;display:block;overflow:hidden;min-width:0;background:#262522;color:#fff!important;border-radius:3px;isolation:isolate}
+.seven-life-mosaic__tile:first-child{grid-column:span 2;grid-row:span 2}
+.seven-life-mosaic__tile img{display:block;width:100%;height:100%;object-fit:cover;filter:none;opacity:1;visibility:visible}
+.seven-life-mosaic__tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.91),rgba(0,0,0,.18) 65%,transparent);pointer-events:none}
+.seven-life-mosaic__caption{position:absolute;inset-inline:0;bottom:0;padding:clamp(.55rem,1.2vw,1rem);display:grid;gap:.25rem;z-index:1;line-height:1.2}
+.seven-life-mosaic__caption small{color:#f3e4c9;font-size:.75rem}.seven-life-mosaic__caption strong{font-size:clamp(.95rem,1.7vw,1.45rem);color:#fff;overflow-wrap:anywhere}.seven-life-mosaic__caption>span{position:absolute;inset-inline-end:.65rem;inset-block-start:-1rem;font-size:1rem;background:#151513dd;padding:.35rem .55rem;border-radius:50%}
+.seven-life-mosaic__journey{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;text-decoration:underline!important;text-underline-offset:3px}
+@media(max-width:700px){.seven-life-mosaic__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px}.seven-life-mosaic__tile:first-child{grid-column:span 2;grid-row:span 2}.seven-life-mosaic__caption strong{font-size:1rem}}
+
 /* Shared editorial palette within the existing homepage opening stylesheet. */
 body.home-page{--album-acid:#d8c9ac;--7ya-acid:#d8c9ac;--edition-lime:#d8c9ac;--album-bg:#151513;--album-panel:#23221f;--album-paper:#f1f0e9;--album-muted:#c5c0b5;--7ya-lime-soft:rgba(216,201,172,.12);font-size:16px;line-height:1.6;background:#151513;color:#f1f0e9}
 body.home-page #home.hero[data-first-fold-life]{background:#181815!important;border-color:#4a4840!important}
@@ -156,7 +194,7 @@ export function addEditorialOpening(html,locale){
   const [play,close]=openingPlayerCopy[locale],slot='editorial-player-'+film.id,source='https://www.youtube.com/watch?v='+film.id;
   return '<article class="seven-editorial-opening__film" data-seven-embed="https://www.youtube-nocookie.com/embed/'+film.id+'" data-seven-player-title="'+name+'"><a class="seven-editorial-opening__poster" href="'+source+'" target="_blank" rel="noopener noreferrer" aria-label="'+watch+': '+name+'"><img src="'+film.image+'" alt="'+name+'" loading="lazy" decoding="async" width="640" height="400"><span class="seven-editorial-opening__play" aria-hidden="true">▶</span></a><h3><a href="'+prefix+film.route+'/">'+name+'</a></h3><p>'+caption+'</p><div class="seven-editorial-opening__actions"><button type="button" data-seven-play data-seven-close="'+close+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+play+'</button><a href="'+source+'" target="_blank" rel="noopener noreferrer">'+watch+' ↗</a></div><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  }).join('');
- const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a><a href="#public-post-edition">'+openingPostsCopy[locale]+' ↓</a></header><div class="seven-editorial-opening__films">'+films+'</div><nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
+ const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a><a href="#public-post-edition">'+openingPostsCopy[locale]+' ↓</a></header><div class="seven-editorial-opening__films">'+films+'</div>'+lifeMosaic(locale)+'<nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
  const hero=/<section class="hero[^>]*id="home"[\s\S]*?<\/section>/i;
  assert.match(html,hero,'Missing editorial opening anchor: '+locale);
  assert.ok(!html.includes('data-seven-editorial-opening '));
