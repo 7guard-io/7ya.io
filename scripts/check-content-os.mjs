@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import {projectRegistries} from './public-registry-output.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -21,17 +23,24 @@ const master = await readJson('knowledge/master-public-record-20260918.json');
 const curated = await readJson('knowledge/social-corpus-20260918.json');
 
 if(contract && master && curated){
+  if(artifactMode){
+    const sourceMaster=JSON.parse(await fs.readFile(path.join(root,'knowledge/master-public-record-20260918.json'),'utf8'));
+    const sourceSocial=JSON.parse(await fs.readFile(path.join(root,'knowledge/social-corpus-20260918.json'),'utf8'));
+    const expected=projectRegistries(sourceMaster,sourceSocial);
+    try{assert.deepEqual(master,expected.master);assert.deepEqual(curated,expected.social);}
+    catch{fail('public registries differ from the approved field and eligibility projection');}
+  }
   const masterRecords = Array.isArray(master.records) ? master.records : [];
   const curatedRecords = Array.isArray(curated.moments) ? curated.moments : [];
   const publicUrls = masterRecords.filter(r=>r?.url).length;
 
-  if(masterRecords.length < Number(contract.canonical_corpora?.master?.minimum_records||0)){
+  if(!artifactMode && masterRecords.length < Number(contract.canonical_corpora?.master?.minimum_records||0)){
     fail(`master corpus too small: ${masterRecords.length}`);
   }
-  if(publicUrls < Number(contract.canonical_corpora?.master?.minimum_public_urls||0)){
+  if(!artifactMode && publicUrls < Number(contract.canonical_corpora?.master?.minimum_public_urls||0)){
     fail(`master public URL coverage too small: ${publicUrls}`);
   }
-  if(curatedRecords.length < Number(contract.canonical_corpora?.curated?.minimum_records||0)){
+  if(!artifactMode && curatedRecords.length < Number(contract.canonical_corpora?.curated?.minimum_records||0)){
     fail(`curated corpus too small: ${curatedRecords.length}`);
   }
 
@@ -40,7 +49,7 @@ if(contract && master && curated){
     const platform = String(record?.platform||'').trim();
     if(platform) platformCounts.set(platform,(platformCounts.get(platform)||0)+1);
   }
-  for(const [platform,minimum] of Object.entries(contract.platform_minimums||{})){
+  for(const [platform,minimum] of Object.entries(artifactMode?{}:contract.platform_minimums||{})){
     const count = platformCounts.get(platform)||0;
     if(count < Number(minimum)) fail(`${platform} coverage below contract: ${count} < ${minimum}`);
   }
@@ -58,7 +67,7 @@ if(contract && master && curated){
   const curatedBlob = JSON.stringify(curatedRecords).toLowerCase();
   const combined = masterBlob + '\n' + curatedBlob;
   const requiredDomains = ['facebook','instagram','youtube','tiktok','linkedin','spotify','academia','starton'];
-  for(const token of requiredDomains){
+  for(const token of artifactMode?[]:requiredDomains){
     if(!combined.includes(token)) fail(`canonical corpora missing domain/category token: ${token}`);
   }
 

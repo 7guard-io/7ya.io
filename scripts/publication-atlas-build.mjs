@@ -1,3 +1,5 @@
+import {publicUrl,isPubliclyExposable,ALLOWED_METRIC_KEYS,allowedMetrics} from './public-projection-policy.mjs';
+export {publicUrl,isPubliclyExposable,ALLOWED_METRIC_KEYS,allowedMetrics} from './public-projection-policy.mjs';
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -13,9 +15,6 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&
 const sourceText=(value)=>{const text=String(value??'');const lang=/[\u0590-\u05ff]/u.test(text)?'he':/[\u0400-\u04ff]/u.test(text)?'ru':/[\u0600-\u06ff]/u.test(text)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+esc(text)+'</span>';};
 export function withoutAtlasOriginals(html){return html.replace(/<span data-ya-original lang="(?:he|en|ru|ar)" dir="auto">[^<]*<\/span>/g,'');}
 const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):'';
-export function publicUrl(value){
-  try {const u=new URL(value); if(u.protocol!=='https:'||u.username||u.password||u.port||/^(drive|docs)\.google\.com$/i.test(u.hostname)||/(^|\.)(dropbox\.com|fbcdn\.net|licdn\.com|cdninstagram\.com)$/i.test(u.hostname))return '';return u.href;} catch{return '';}
-}
 // These public videos returned a provider playback error in the preview. Keep
 // their original permalinks without presenting an unusable embedded player.
 const sourceOnlyFacebookVideos=new Set(['715032976227492','10153274636619662']);
@@ -40,14 +39,6 @@ export function playerFor(value){
     if(['www.tiktok.com','tiktok.com'].includes(u.hostname)){id=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];if(id)return {url:'https://www.tiktok.com/player/v1/'+id};}
   }catch{}return null;
 }
-// Projection eligibility, not a privacy authorization or independent fact check.
-export function isPubliclyExposable(row,layer='social'){
-  return Boolean(row&&row.archive_only!==true&&publicUrl(row.url)&&(layer!=='ledger'||row.source_class==='public-url'));
-}
-export const ALLOWED_METRIC_KEYS=Object.freeze(['views','reach','likes','comments','shares','impressions','likes_reactions','reactions','plays','saves']);
-export function allowedMetrics(metrics){
-  return Object.fromEntries(Object.entries(metrics||{}).filter(([key,value])=>ALLOWED_METRIC_KEYS.includes(key)&&Number.isFinite(value)&&value>=0));
-}
 const counts=(rows)=>{const map=new Map();for(const row of rows)map.set(row.platform,(map.get(row.platform)||0)+1);return [...map].sort((a,b)=>b[1]-a[1]);};
 const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='social'&&row.owned===true,external:layer==='social'&&(row.owned===false||String(row.kind).startsWith('external_')),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
 const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות מדיה נפרדים',sourceDate:'תאריך המקור'},en:{media:'Video & podcasts',newMedia:'Distinct media sources',sourceDate:'Source date'},ru:{media:'Видео и подкасты',newMedia:'Отдельные медиаисточники',sourceDate:'Дата источника'},ar:{media:'فيديو وبودكاست',newMedia:'مصادر إعلامية منفصلة',sourceDate:'تاريخ المصدر'}};
@@ -70,7 +61,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const updates=new Map(snapshots.map(r=>[publicUrl(r.url),r]));
   // Archive-only records remain in the source registry, not public atlas projections.
   // A metric snapshot may update observations, never identity or publication eligibility.
-  const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r)).map(r=>{
+  const s=[...social.moments,...additional].filter(r=>isPubliclyExposable(r,'social')).map(r=>{
     const update=updates.get(publicUrl(r.url));
     const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
     return normalize(dated?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r,'social');
