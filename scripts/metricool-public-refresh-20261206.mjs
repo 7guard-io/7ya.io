@@ -18,3 +18,31 @@ export function refreshPublicSocialMetric(row) {
   const metrics=byId.get(id);
   return metrics?{...row,metric_as_of:snapshotDate,metric_source:'TikTok via Metricool',metrics:{...metrics}}:row;
 }
+
+// Legacy editorial cards are projected from the same snapshot, not copied counters.
+const hiphopId='7638959410114546965';
+const cardLabels={
+  he:['צפיות','לייקים','תגובות','שיתופים','לסרטון המקורי'],
+  en:['views','likes','comments','shares','Original video'],
+  ru:['просмотров','лайков','комментариев','репостов','Оригинальное видео'],
+  ar:['مشاهدات','إعجابات','تعليقات','مشاركات','الفيديو الأصلي']
+};
+export function projectLegacyTikTokCard(html,locale,route) {
+  const labels=cardLabels[locale],metrics=byId.get(hiphopId);
+  if(!labels||!metrics||!['','media'].includes(route))throw Error('Unsupported Metricool card projection');
+  const fmt=new Intl.NumberFormat(locale);
+  const summary=['views','likes','comments','shares'].map((k,i)=>fmt.format(metrics[k])+' '+labels[i]).join(' · ');
+  const stamp='Metricool · '+snapshotDate;
+  const card=/<a\b[^>]*\bhref="https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/7638959410114546965"[^>]*>[\s\S]*?<\/a>/g;
+  let count=0;
+  const next=html.replace(card,m=>{
+    if(!m.includes('<h3>#7YA × HIP-HOP</h3>'))return m;
+    const pattern=route===''?/<p>[^<]*<\/p>\s*<b>[^<]*<\/b>/:/<span class="metric">[^<]*<\/span>\s*<b>[^<]*<\/b>/;
+    if(!pattern.test(m))throw Error('Missing legacy metric markup: '+locale+'/'+route);
+    count++;
+    const replacement=route===''?'<p data-metricool-card>'+summary+' · '+stamp+'</p><b>'+labels[4]+' ↗</b>':'<span class="metric" data-metricool-card>'+summary+'</span><b>'+stamp+' ↗</b>';
+    return m.replace(pattern,()=>replacement);
+  });
+  if(count!==1)throw Error('Expected one legacy Metricool card: '+locale+'/'+route+'; found '+count);
+  return next;
+}
