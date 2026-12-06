@@ -10,6 +10,7 @@ if(u.protocol!=="https:"||u.username||u.password||u.port||u.pathname!=="/"||u.se
 if(!/^[a-f0-9]{40}$/.test(process.argv[2])) throw Error("Expected full deployed Git SHA");
 ' "$base" "$expected"
 mkdir -p "$output"
+output="$(cd "$output" && pwd -P)"
 cd "$(dirname "$0")"
 node check-deployed-revision.mjs "$expected" "$base" > "$output/revision-before.json"
 status=0
