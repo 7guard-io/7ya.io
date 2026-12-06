@@ -1,9 +1,40 @@
 (() => {
+  function embedURL(value){
+    try{
+      const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+      const h=u.hostname,p=u.pathname;
+      if(h==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(p))return u;
+      if(h==='www.tiktok.com'&&/^\/player\/v1\/\d{18,20}$/.test(p))return u;
+      if(h==='www.instagram.com'&&/^\/(p|reel|tv)\/[\w-]+\/embed\/$/.test(p))return u;
+      if(h==='open.spotify.com'&&/^\/embed\/(episode|track|show|album)\/[A-Za-z0-9]+$/.test(p))return u;
+      if(h==='www.facebook.com'&&/^\/plugins\/(video|post)\.php$/.test(p)){
+        const src=new URL(u.searchParams.get('href'));if(src.protocol==='https:'&&src.hostname==='www.facebook.com'&&!src.username&&!src.password&&!src.port&&/^\/(?:reel\/|[\w.-]+\/(?:posts|videos|photos)\/)/.test(src.pathname))return u;
+      }
+    }catch{}return null;
+  }
+  function posterURL(value){
+    if(typeof value!=='string')return null;
+    if(/^\/assets\/recordings\/[\w-]{11}\.(?:jpg|webp)$/.test(value))return value;
+    if(/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(value))return value;
+    return null;
+  }
+  function enablePlayers(scope){scope.querySelectorAll('[data-yi-embed]').forEach(b=>{if(embedURL(b.dataset.yiEmbed))b.hidden=false;});}
+  enablePlayers(document);
+  document.addEventListener('click',e=>{
+    const b=e.target.closest?.('[data-yi-embed]');if(!b)return;
+    const u=embedURL(b.dataset.yiEmbed),slot=b.parentElement.querySelector('.yi-player');if(!u||!slot)return;
+    if(!slot.hidden){slot.replaceChildren();slot.hidden=true;b.setAttribute('aria-expanded','false');b.textContent=b.dataset.yiOpen;return;}
+    document.querySelectorAll('.yi-player:not([hidden])').forEach(other=>{
+      const prev=other.parentElement.querySelector('[data-yi-embed]');other.replaceChildren();other.hidden=true;
+      if(prev){prev.setAttribute('aria-expanded','false');prev.textContent=prev.dataset.yiOpen;}
+    });
+    const frame=document.createElement('iframe');frame.src=u.href;frame.title=b.closest('article')?.querySelector('h4,h5')?.textContent||u.hostname;frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;slot.replaceChildren(frame);slot.hidden=false;b.dataset.yiOpen=b.textContent;b.textContent=b.dataset.yiClose;b.setAttribute('aria-expanded','true');
+  });
   const root=document.querySelector('[data-impact-index]');
   if(!root)return;
   const $=s=>root.querySelector(s),c=JSON.parse(root.dataset.impactCopy);
   const browse=$('[data-impact-details]'),output=$('[data-impact-results]'),status=$('[data-impact-status]'),more=$('[data-impact-more]');
-  const search=$('[data-impact-query]'),platform=$('[data-impact-platform]'),owner=$('[data-impact-owner]');
+  const search=$('[data-impact-query]'),platform=$('[data-impact-platform]'),owner=$('[data-impact-owner]'),sort=$('[data-impact-sort]');
   const local=document.documentElement.lang||'en',fmt=new Intl.NumberFormat(local);
   let records=null,pending=false,limit=12;
   const norm=s=>String(s).normalize('NFKC').toLocaleLowerCase();
@@ -12,10 +43,17 @@
     if(!records)return;
     const q=norm(search.value).trim();
     const rows=records.filter(r=>(!platform.value||r.platform===platform.value)&&(!owner.value||r.owner===(owner.value==='original'))&&(!q||norm(r.title+' '+r.platform+' '+(r.date||'')).includes(q)));
+    const key=sort?.value||'date';
+    if(key!=='date')rows.sort((a,b)=>(b.metrics?.[key]??-1)-(a.metrics?.[key]??-1));
     const previous=output.childElementCount,restore=document.activeElement===more;
     output.replaceChildren(...rows.slice(0,limit).map(r=>{
-      const item=make('article',''),meta=make('p',[r.platform,r.owner?c.owner:c.external,r.date].filter(Boolean).join(' · ')),title=make('h4',r.title),a=make('a',c.source+' ↗');
+      const item=make('article',''),meta=make('p',[r.publisher||r.platform,r.owner?c.owner:c.external,r.date].filter(Boolean).join(' · ')),title=make('h4',r.title),a=make('a',c.source+' ↗');
       meta.className='yi-meta';title.dir='auto';a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
+      if(r.media&&embedURL(r.media.embed)){
+        const visual=make('div',''),slot=make('div',''),button=make('button','▶ '+c.play);visual.className='yi-visual';slot.className='yi-player';slot.hidden=true;button.type='button';button.dataset.yiEmbed=r.media.embed;button.dataset.yiClose=c.close;button.setAttribute('aria-expanded','false');
+        const poster=posterURL(r.media.poster);if(poster){const img=document.createElement('img');img.src=poster;img.alt='';img.width=480;img.height=360;img.loading='lazy';img.decoding='async';visual.append(img);}
+        visual.append(button,slot);item.append(visual);
+      }
       item.append(meta,title);
       if(r.metrics){item.append(make('p',c.keys.flatMap((key,i)=>Number.isInteger(r.metrics[key])?[fmt.format(r.metrics[key])+' '+c.labels[i]]:[]).join(' · ')),make('p',r.asOf+' · '+r.source));}
       else item.append(make('p',c.fallback));
@@ -25,14 +63,16 @@
     more.hidden=rows.length<=limit;
     if(restore)output.children[previous]?.querySelector('a')?.focus();
   }
-  browse.addEventListener('toggle',async()=>{
+  async function load(){
     if(!browse.open||pending||records)return;
     pending=true;
     try{const res=await fetch(root.dataset.impactIndex);if(!res.ok)throw new Error();const data=await res.json();if(!Array.isArray(data.records))throw new Error();
       records=data.records.filter(r=>/^https:\/\/(?:www\.)?(?:facebook|instagram|youtube|tiktok)\.com\//.test(r.url)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
       render();
     }catch{status.textContent=c.failure;}finally{pending=false;}
-  });
-  for(const el of [search,platform,owner])el.addEventListener(el===search?'input':'change',()=>{limit=12;render()});
+  }
+  browse.addEventListener('toggle',load);
+  if(browse.open)load();
+  for(const el of [search,platform,owner,sort].filter(Boolean))el.addEventListener(el===search?'input':'change',()=>{limit=12;render()});
   more.addEventListener('click',()=>{limit+=12;render()});
 })();

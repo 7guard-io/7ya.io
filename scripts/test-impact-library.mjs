@@ -151,3 +151,27 @@ test('new original quotes and source titles do not leak Hebrew into localized in
   assert.doesNotMatch(withoutAtlasOriginals(markup).replace(/<[^>]+>/g,' '),/[\u0590-\u05ff]/u,l);
  }
 });
+
+test('viral visual selection uses distinct canonical records, dated external attribution and opt-in players',async()=>{
+ const {mergeVisualRows,viralSelection,viralPanel,collectEchoGroups,collectMetaStandouts}=await import('./impact-library-build.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const merged=mergeVisualRows(rows,collectMetaStandouts(rows,master.records),collectEchoGroups(corpus.moments,master.records));
+ assert.equal(new Set(merged.map(r=>r.platform+':'+r.id)).size,merged.length);
+ const joy=merged.find(r=>r.id==='k9haTADKG3M');
+ assert.equal(joy.owner,false);
+ assert.equal(joy.metrics.views,5132272);
+ assert.equal(joy.asOf,'2026-08-19');
+ assert.equal(joy.publisher,'Nawan1');
+ assert.ok(merged.filter(r=>r.platform==='YouTube'&&r.media?.poster&&r.media?.embed).length>=330);
+ const selected=viralSelection(merged);
+ assert.ok(selected.length>=10);
+ assert.ok(selected.every(r=>r.metrics&&r.asOf&&r.source));
+ for(const l of ['he','en','ru','ar']){
+  const html=viralPanel(merged,l,Array(28).fill('source'),l==='he'?'/':'/'+l+'/');
+  assert.ok(html.includes('id="viral-first"'));
+  assert.ok(html.includes('influence/#impact-browser'));
+  assert.ok(html.includes('data-yi-embed'));
+  assert.ok(!html.includes('<iframe'));
+  assert.ok(html.includes('https://i.ytimg.com/vi/k9haTADKG3M/hqdefault.jpg'));
+ }
+});

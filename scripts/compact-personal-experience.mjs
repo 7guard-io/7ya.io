@@ -47,7 +47,7 @@ export function compactHomepage(html,locale){
  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
  if(!main)throw Error('Missing homepage main '+locale);
  const body=main[1],children=topLevelChildren(body),l=copy[locale];
- const keep=e=>/\bid=["'](?:home|editorial-opening|visitor-path|work)["']/.test(e.opening)||/\bclass=["']yi-path["']/.test(e.opening);
+ const keep=e=>/\bid=["'](?:home|viral-first|editorial-opening|visitor-path|work)["']/.test(e.opening)||/\bclass=["']yi-path["']/.test(e.opening);
  let out='',cursor=0,group=null,n=0;
  const close=()=>{if(group!==null){out+='</div></details>';group=null;}};
  for(const e of children){
