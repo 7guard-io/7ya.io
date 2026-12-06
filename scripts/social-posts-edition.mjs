@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {refreshPublicSocialMetric} from './metricool-public-refresh-20261206.mjs';
 
 // Public-source picks, not a popularity ranking. Quotes must match the existing
 // public corpus exactly, and are attributed to their original publication.
@@ -67,7 +68,7 @@ export async function addSocialPostsEdition(output) {
     for (const quote of pick.quotes || []) {
       if (!item.audience_reactions?.includes(quote)) throw new Error('Missing public quote: '+pick.id);
     }
-    return {pick, url:url.href, owned:isOwner(item), item};
+    return {pick, url:url.href, owned:isOwner(item), item:refreshPublicSocialMetric(item)};
   });
   for (const [i, locale] of locales.entries()) {
     const filename = path.join(output,locale === 'he' ? '' : locale,'index.html');
