@@ -26,3 +26,37 @@ for (const [route, [scene]] of Object.entries(contexts)) {
     }
   });
 }
+
+
+test('Journey is a source-led documentary in all four public editions', async () => {
+  const ids=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
+  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
+  let reference;
+  for(const language of ['', 'en/', 'ru/', 'ar/']){
+    const html=await fs.readFile('dist/'+language+'journey/index.html','utf8');
+    const matches=html.match(/<section\b[^>]*id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/g)||[];
+    assert.equal(matches.length,1,language+' single documentary section');
+    const section=matches[0];
+    assert.deepEqual([...section.matchAll(/data-journey-story="([^"]+)"/g)].map(m=>m[1]),ids);
+    assert.ok(html.includes('href="/styles/7ya-tokens.css?v=1"'));
+    assert.ok(html.indexOf('id="journey-public-echo"')<html.indexOf('id="seven"'));
+    assert.doesNotMatch(section,/<iframe\b/i, 'media must remain opt-in');
+    const cards=[...section.matchAll(/<article\b[^>]*data-journey-story="([^"]+)"[\s\S]*?<\/article>/g)];
+    const sources=cards.map(([,id,])=>id);
+    assert.deepEqual(sources,ids);
+    const links=cards.map(m=>m[0].match(/<a href="([^"]+)"/)?.[1]);
+    reference??=links;
+    assert.deepEqual(links,reference,'original source URLs match across locales');
+    for(const card of cards){
+      const id=card[1], video=videos[id];
+      if(video){
+        assert.ok(card[0].includes('https://www.youtube.com/watch?v='+video));
+        assert.ok(card[0].includes('youtube-nocookie.com/embed/'+video));
+        assert.ok(card[0].includes('/'+video+'.'));
+        assert.ok(card[0].includes('aria-controls="journey-video-'+id+'"'));
+      } else {
+        assert.doesNotMatch(card[0],/data-seven-play/);
+      }
+    }
+  }
+});
