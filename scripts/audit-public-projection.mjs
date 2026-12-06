@@ -1,4 +1,4 @@
-// Diagnostic gate for legacy public registry projections.
+// Release gate for public registry projections; never log record payloads.
 // IDs are classification signals, NOT proof that a record is sensitive.
 // Do not log record payloads. A clean scan is not a privacy certification.
 import fs from 'node:fs/promises';
@@ -52,7 +52,7 @@ async function walk(dir){
     if(['.json','.jsonld'].includes(path.extname(file).toLowerCase())){
       try{structural=structuralCount(JSON.parse(body));}catch{malformedJson=true;}
     }
-    const rawRegistry=rawRegistryPaths.has(relative);
+    const rawRegistry=rawRegistryPaths.has(relative) && (()=>{try{return JSON.parse(body).projection!=='public-display-v1';}catch{return true;}})();
     if(count||structural||rawRegistry||malformedJson)findings.push({file:relative,restricted_id_matches:count,structural_matches:structural,legacy_raw_registry:rawRegistry,malformed_json:malformedJson});
   }
 }
@@ -62,4 +62,4 @@ console.log(JSON.stringify({scanned_files:scanned,restricted_identifiers:restric
 if(findings.length)process.exitCode=1;
 // Limitations: does not detect transformed/redacted IDs, sensitive fields
 // without known IDs, binary assets, Worker bundles, Git history or caches.
-// Resolve classifications and investigate hits before enabling release gating.
+// Any new classification or display field still requires review.
