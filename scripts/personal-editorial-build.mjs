@@ -132,7 +132,8 @@ export function lifeMosaic(locale){
  const cards=mosaicSources.map(([id,publisher,date,poster],i)=>{
   const title=i<7?c[i+1]:extra[i-7];
   const href='https://www.youtube.com/watch?v='+id, image=poster||'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
-  return '<a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+title+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+title+'</strong><span aria-hidden="true">▶</span></span></a>';
+  const slot='life-mosaic-player-'+id, [play,close]=openingPlayerCopy[locale];
+  return '<article class="seven-life-mosaic__card" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+title+'"><a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+title+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+title+'</strong></span></a><div class="seven-editorial-opening__actions seven-life-mosaic__actions"><button type="button" data-seven-play data-seven-close="'+close+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+play+'</button><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+c[9]+' ↗</a></div><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  }).join('');
  return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a><nav class="seven-editorial-opening__links" aria-label="'+extra[5]+'"><a href="https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html">'+extra[2]+' ↗</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq">'+extra[3]+' ↗</a><a href="'+prefix+'research/">'+extra[4]+'</a><a href="'+prefix+'library/">'+extra[5]+'</a></nav></div>';
 }
@@ -167,15 +168,15 @@ const openingStyle=`<style data-7ya-editorial-opening-css>
 
 .seven-life-mosaic{margin:1.5rem 0 2rem}
 .seven-life-mosaic h3{font-size:clamp(1.35rem,3vw,2.2rem);margin:0 0 .8rem;color:#f1f0e9}
-.seven-life-mosaic__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,245px);gap:6px}
+.seven-life-mosaic__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:clamp(.65rem,1.5vw,1rem)}
 .seven-life-mosaic__tile{position:relative;display:block;overflow:hidden;min-width:0;background:#262522;color:#fff!important;border-radius:3px;isolation:isolate}
-.seven-life-mosaic__tile:first-child{grid-column:span 2;grid-row:span 2}
+.seven-life-mosaic__card{min-width:0}.seven-life-mosaic__card:first-child{grid-column:span 2}.seven-life-mosaic__card:has(button[aria-expanded="true"]){grid-column:1/-1}.seven-life-mosaic__tile{aspect-ratio:4/3}.seven-life-mosaic__card:first-child .seven-life-mosaic__tile{aspect-ratio:16/9}.seven-life-mosaic__actions{margin:.3rem 0}.seven-life-mosaic__card .seven-media-slot{max-width:64rem;margin:auto}.seven-life-mosaic__card:has(button[aria-expanded="true"]) .seven-life-mosaic__tile{max-width:28rem}
 .seven-life-mosaic__tile img{display:block;width:100%;height:100%;object-fit:cover;filter:none;opacity:1;visibility:visible}
 .seven-life-mosaic__tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.91),rgba(0,0,0,.18) 65%,transparent);pointer-events:none}
 .seven-life-mosaic__caption{position:absolute;inset-inline:0;bottom:0;padding:clamp(.55rem,1.2vw,1rem);display:grid;gap:.25rem;z-index:1;line-height:1.2}
 .seven-life-mosaic__caption small{color:#f3e4c9;font-size:.75rem}.seven-life-mosaic__caption strong{font-size:clamp(.95rem,1.7vw,1.45rem);color:#fff;overflow-wrap:anywhere}.seven-life-mosaic__caption>span{position:absolute;inset-inline-end:.65rem;inset-block-start:-1rem;font-size:1rem;background:#151513dd;padding:.35rem .55rem;border-radius:50%}
 .seven-life-mosaic__journey{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;text-decoration:underline!important;text-underline-offset:3px}
-@media(max-width:700px){.seven-life-mosaic__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px}.seven-life-mosaic__tile:first-child{grid-column:span 2;grid-row:span 2}.seven-life-mosaic__caption strong{font-size:1rem}}
+@media(max-width:700px){.seven-life-mosaic__grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.seven-life-mosaic__card:first-child{grid-column:1/-1}.seven-life-mosaic__caption strong{font-size:1rem}}
 
 /* Shared editorial palette within the existing homepage opening stylesheet. */
 body.home-page{--album-acid:#d8c9ac;--7ya-acid:#d8c9ac;--edition-lime:#d8c9ac;--album-bg:#151513;--album-panel:#23221f;--album-paper:#f1f0e9;--album-muted:#c5c0b5;--7ya-lime-soft:rgba(216,201,172,.12);font-size:16px;line-height:1.6;background:#151513;color:#f1f0e9}
