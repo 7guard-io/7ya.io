@@ -97,3 +97,12 @@ test('Meta standout collection uses nine distinct dated public posts without pro
  assert.equal(items.find(r=>r.id==='DQMkhhJjA_f').metrics.plays,133300);
  assert.ok(items.every(r=>r.metrics.views!==213000));
 });
+
+test('supportive comments are exact documented quotes from original public posts',async()=>{
+ const {collectMetaVoices}=await import('./impact-library-build.mjs');
+ const voices=collectMetaVoices(corpus.moments);
+ assert.equal(voices.length,3);
+ assert.equal(voices.flatMap(x=>x.quotes).length,8);
+ assert.ok(voices.every(x=>directPost(x.url)));
+ assert.throws(()=>collectMetaVoices([]),/Missing documented audience response/);
+});
