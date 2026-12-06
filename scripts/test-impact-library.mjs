@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {compileImpact,standout,directPost} from './impact-library-build.mjs';
-import {refreshPublishedTikTok,snapshotDate} from './metricool-public-refresh-20261206.mjs';
+import {refreshPublishedTikTok,refreshPublicSocialMetric,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../knowledge/'+f,import.meta.url),'utf8'));
 const dump=await read('impact-public-posts-20261205.json');
 const corpus=await read('social-corpus-20260918.json');
@@ -48,4 +48,19 @@ test('Metricool refresh preserves historic source and restricts updates to known
  const foreign={...original,url:'https://www.tiktok.com/@other/video/'+original.id};
  const external={...original,owned:false};
  assert.deepEqual(refreshPublishedTikTok([foreign,external]),[foreign,external]);
+});
+
+test('same post observation feeds editorial and impact projections without widening visibility',async()=>{
+ const extra=await read('verified-public-media-20261204.json');
+ const refreshed=refreshPublishedTikTok(dump.records);
+ for(const id of ['7704679704673996053','7700106827287022869']){
+  const old=extra.records.find(r=>r.url.endsWith('/'+id));
+  const next=refreshPublicSocialMetric(old);
+  const impact=refreshed.find(r=>r.id===id);
+  assert.deepEqual(next.metrics,impact.metrics);
+  assert.equal(next.metric_as_of,impact.asOf);
+  assert.equal(next.metric_source,impact.source);
+  assert.equal(next.url,old.url);
+  for(const excluded of [{...old,owned:false},{...old,archive_only:true},{...old,metric_as_of:'2026-12-07'}])assert.equal(refreshPublicSocialMetric(excluded),excluded);
+ }
 });
