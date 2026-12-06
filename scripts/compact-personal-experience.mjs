@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { lifePublications, albumStyle } from './life-publications.mjs';
 
 const copy={
  he:['לצפות, להאזין ולגלות','חפשו סרטון, נושא, שם או שנה','חיפוש','חיפוש בארכיון הציבורי','לא נמצאו תוצאות','לא ניתן לטעון את החיפוש כרגע','לארכיון המלא','עוד מהחיים שלי','הפרסומים והתגובות','המשך הסיפור והמקורות','הרחבת הארכיון והמדיה','פתיחת המקור','תוצאות','הסיפור שלי','המדיה שלי','העשייה שלי','דברו איתי'],
@@ -53,6 +54,7 @@ export function compactHomepage(html,locale){
   out+=body.slice(cursor,e.start);
   if(keep(e)){
    close();out+=body.slice(e.start,e.end);
+   if(/\bid=["']home["']/.test(e.opening))out+=lifePublications(locale);
    if(/\bid=["']editorial-opening["']/.test(e.opening))out+=tools(locale);
   }else{
    if(group===null){group=n++;out+='<details class="seven-compact-fold"><summary>'+esc(l[7+Math.min(group,3)])+'</summary><div class="seven-compact-content">';}
@@ -62,7 +64,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){

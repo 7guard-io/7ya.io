@@ -1,0 +1,7 @@
+{
+  "base": "9ce7c07091afcb1b0b2f24fa2ef9d5f4d541b582",
+  "surface": "Four localized homepages, directly after the portrait",
+  "sources": "Six public YouTube releases, linked by video ID. New WebP posters for v7158BaZkiQ, K2w_U45Q6ic and 3h-oEuW8GJI come from their publisher thumbnails. The 12-second silent Remotion sequence uses the same six release images, in display order.",
+  "validation": "Local release:gate and mobile Chromium verification of six decoded posters in each locale. Hosted deployment is verified separately.",
+  "rollback": "Revert this change or restore the previous Cloudflare deployment."
+}
