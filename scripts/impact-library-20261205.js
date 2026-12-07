@@ -37,7 +37,8 @@
   const browse=$('[data-impact-details]'),output=$('[data-impact-results]'),status=$('[data-impact-status]'),more=$('[data-impact-more]');
   const search=$('[data-impact-query]'),platform=$('[data-impact-platform]'),owner=$('[data-impact-owner]'),sort=$('[data-impact-sort]'),year=$('[data-impact-year]');
   const local=document.documentElement.lang||'en',fmt=new Intl.NumberFormat(local);
-  let records=null,pending=false,limit=12;
+  const pageSize=Number.isSafeInteger(c.pageSize)&&c.pageSize>=12&&c.pageSize<=24?c.pageSize:12;
+  let records=null,pending=false,limit=pageSize;
   const norm=s=>String(s).normalize('NFKC').toLocaleLowerCase();
   const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
   function render(){
@@ -45,7 +46,8 @@
     const q=norm(search.value).trim();
     const rows=records.filter(r=>(!platform.value||r.platform===platform.value)&&(!year?.value||(year.value==='unknown'?!r.date:r.date?.startsWith(year.value)))&&(!owner.value||r.owner===(owner.value==='original'))&&(!q||norm([r.title,r.platform,r.date,r.publisher,r.summary].filter(Boolean).join(' ')).includes(q)));
     const key=sort?.value||'date';
-    if(key!=='date')rows.sort((a,b)=>(b.metrics?.[key]??-1)-(a.metrics?.[key]??-1));
+    if(key==='visual')rows.sort((a,b)=>Number(Boolean(posterURL(b.media?.poster)))-Number(Boolean(posterURL(a.media?.poster))));
+    else if(key!=='date')rows.sort((a,b)=>(b.metrics?.[key]??-1)-(a.metrics?.[key]??-1));
     const previous=output.childElementCount,restore=document.activeElement===more;
     output.replaceChildren(...rows.slice(0,limit).map(r=>{
       const item=make('article',''),meta=make('p',[r.publisher||r.platform,r.owner?c.owner:c.external,r.date,Number.isSafeInteger(r.durationSeconds)&&r.durationSeconds>0?Math.floor(r.durationSeconds/60)+':'+String(r.durationSeconds%60).padStart(2,'0'):null].filter(Boolean).join(' · ')),title=make('h4',r.title),a=make('a',c.source+' ↗');
@@ -74,6 +76,6 @@
   }
   browse.addEventListener('toggle',load);
   if(browse.open)load();
-  for(const el of [search,platform,owner,sort,year].filter(Boolean))el.addEventListener(el===search?'input':'change',()=>{limit=12;render()});
-  more.addEventListener('click',()=>{limit+=12;render()});
+  for(const el of [search,platform,owner,sort,year].filter(Boolean))el.addEventListener(el===search?'input':'change',()=>{limit=pageSize;render()});
+  more.addEventListener('click',()=>{limit+=pageSize;render()});
 })();
