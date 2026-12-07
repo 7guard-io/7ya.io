@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {projectRegistries} from './public-registry-output.mjs';
+import path from 'node:path';
+import {projectRegistries,buildOnlyEvidencePaths,shouldCopyPublicSource} from './public-registry-output.mjs';
 
 test('public projection excludes restricted records and undeclared nested fields without mutating sources',()=>{
   const approved={id:'public',title:'Public title',url:'https://www.youtube.com/watch?v=fxFAUrb1h0M',source_class:'public-url',archive_only:false,metrics:{views:12,access_token:123,shares:-2},owner_notes:'OWNER_SENTINEL',future_field:{secret:'FUTURE_SENTINEL'}};
@@ -29,4 +30,15 @@ test('real source registry projections retain public media and internally consis
   assert.deepEqual(out.social.platforms,social.platforms);
   for(const r of [...out.master.records,...out.social.moments])assert.ok(r.url.startsWith('https://'));
   assert.ok(out.social.moments.some(r=>r.url.includes('youtube.com')));
+});
+
+
+test('build-only source evidence is excluded from recursive public copy',()=>{
+  const root=process.cwd();
+  assert.equal(buildOnlyEvidencePaths.length,2);
+  for(const relative of [...buildOnlyEvidencePaths,'knowledge/master-public-record-20260918.json','knowledge/social-corpus-20260918.json'])
+    assert.equal(shouldCopyPublicSource(root,path.resolve(root,relative)),false,relative);
+  assert.equal(shouldCopyPublicSource(root,path.resolve(root,'knowledge')),true);
+  assert.equal(shouldCopyPublicSource(root,path.resolve(root,'assets/example.webp')),true);
+  assert.equal(shouldCopyPublicSource(root,path.resolve(root,'knowledge/impact-public-posts-20261205.json')),true);
 });
