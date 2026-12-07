@@ -25,8 +25,9 @@ test('each homepage exposes the life album before the editorial opening', () => 
  for (const locale of ['he','en','ru','ar']) {
   const html = compactHomepage(source, locale);
   const children = topLevelChildren(html.match(/<main>([\s\S]*?)<\/main>/)[1]);
-  assert.match(children[1].opening, /id="life-publications"/);
-  assert.match(children[2].opening, /id="editorial-opening"/);
+  assert.match(children[1].opening, /id="mixed-life-mosaic"/);
+  assert.match(children[2].opening, /id="life-publications"/);
+  assert.match(children[3].opening, /id="editorial-opening"/);
   assert.equal((html.match(/class="album-frame"/g)||[]).length, 6);
   assert.ok(html.includes('preload="none"'));
  }
@@ -49,3 +50,14 @@ test('life mosaic offers nine opt-in players and matching public source links in
   assert.equal(topLevelChildren(html).length,1);
  }
 });
+
+ test('public reception connects actual sources and public profile links in all locales',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=mixedLifeMosaic(locale);
+  assert.equal((html.match(/data-meet-igor\b/g)||[]).length,1);
+  for(const value of ['5,132,419','129,731','Ugy3tte1OSYVqvpyD8V4AaABAg','https://www.hidabroot.org/article/1179015','https://www.youtube.com/channel/UCyxk2AupRjm7KQ5EeWrV1Fw','https://www.instagram.com/vepretski.igor/','https://www.facebook.com/vepretski7']) assert.ok(html.includes(value),value);
+  assert.ok(!html.includes('<iframe'));
+  assert.equal(topLevelChildren(html).length,1);
+ }
+ });
