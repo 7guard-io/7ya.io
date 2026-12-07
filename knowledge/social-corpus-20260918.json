@@ -1406,6 +1406,49 @@
       "metric_source": "LinkedIn public post via Firecrawl",
       "metric_as_of": "2026-12-06",
       "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "ig-public-C-Is_PmMEZB",
+      "platform": "Instagram",
+      "date": "2024-08-01",
+      "kind": "owner_post",
+      "title": "גובה והשפעתו על יחסים זוגיים",
+      "url": "https://www.instagram.com/reel/C-Is_PmMEZB/",
+      "owned": true,
+      "theme": "creation humor relationships",
+      "featured": true,
+      "metrics": {
+        "plays": 1200000,
+        "likes": 30700,
+        "comments": 1400
+      },
+      "metric_source": "vidIQ public Instagram reel listing · rounded counts (1.2M / 30.7K / 1.4K); playback not checked",
+      "metric_as_of": "2026-12-07",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "li-public-7016706339124965377",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "עבודה קשה, התמדה ואנשים",
+      "summary": "פרסום על קורס שיווק דיגיטלי והזדמנות מקצועית עם Jolt בתחילת 2023.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7016706339124965377/",
+      "owned": true,
+      "theme": "knowledge career",
+      "featured": false,
+      "source_note": "Public LinkedIn post indexed by web search; not a live metric observation"
+    },
+    {
+      "id": "li-public-7296848193462394880",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "StartOn — קול לנוער",
+      "summary": "פרסום היסטורי על גיוס להקמת חדר פודקאסט לנוער בג׳סי כהן; אין כאן קביעה שהגיוס עדיין פעיל.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7296848193462394880/",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "source_note": "Public LinkedIn post indexed by web search"
     }
   ],
   "source_notes": {
@@ -1415,6 +1458,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 72,
-  "total_record_count": 77
+  "public_projection_count": 75,
+  "total_record_count": 80
 }
