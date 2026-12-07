@@ -320,3 +320,25 @@ test('dated interview observations enrich the searchable archive without changin
  const again=mergeInterviewObservations([newer], [x])[0];
  assert.deepEqual(again.metrics,{views:600});assert.equal(again.asOf,'2026-12-08');
 });
+
+
+test('homepage gallery uses the existing full archive, all platform choices and dated filters',async()=>{
+ const {homeArchivePanel,withVisualMedia}=await import('./impact-library-build.mjs');
+ const {compactHomepage}=await import('./compact-personal-experience.mjs');
+ const sample=rows.map(withVisualMedia);
+ for(const l of ['he','en','ru','ar']){
+  const html=homeArchivePanel(sample,l);
+  assert.match(html,/id="home-media-archive"/);
+  assert.match(html,/data-impact-index="\/knowledge\/impact-archive-20261205.json"/);
+  assert.match(html,/data-impact-details open/);
+  for(const name of ['query','platform','owner','sort','year','results','status','more'])assert.ok(html.includes('data-impact-'+name),name);
+  assert.match(html,/<option value="visual">/);
+  assert.match(html,/<option value="YouTube">/);
+  assert.match(html,/<option value="LinkedIn">/);
+  assert.match(html,/pageSize&quot;:18/);
+  assert.doesNotMatch(html,/<iframe/);
+  const full=compactHomepage('<html><head></head><body><main><section id="home"></section>'+html+'<section id="editorial-opening"></section><section id="media"></section><section id="work"></section><section id="listen"></section></main></body></html>',l);
+  const top=full.match(/<main>([\s\S]*?)<\/main>/)[1];
+  assert.match(top,/<\/section><section id="home-media-archive"/);
+ }
+});
