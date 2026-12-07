@@ -97,6 +97,12 @@ Never publish without explicit, item-specific authorization:
 
 Use aggregation, redaction and privacy-by-default. Public transparency is not unlimited exposure.
 
+## 6a. Fast source retrieval (metadata first)
+
+Before searching from scratch, use `python scripts/public-record-lookup.py --stats`, then `--query`, `--platform`, `--url`, `--id`, `--dataset` or `--queue needs-reading`. It indexes the September master record, curated social corpus and December verified public media. Multiple observations may refer to the same post; never sum them as independent reach. The lookup does not download media, open original posts, or establish full-text review.
+
+For fresh evidence use authorized read-only provider connections: Metricool for connected TikTok and YouTube post metadata; EmbedSocial for connected feeds where populated; TubeAlfred for available public captions and channel listings; direct publisher pages and official owner exports for historical gaps. Prefer native source IDs and links, original captions/transcripts where authorized, source dates, and explicit availability/verification states. Keep private content, raw provider exports and access tokens out of the public repository and website. No automated posting, login circumvention or media downloads. A zero-row response is a coverage/access result, not proof of zero posts. Follow the December Metricool ADR before changing any public projection.
+
 ## 7. Architecture and modularity
 
 - Keep provider configuration separate from content.
