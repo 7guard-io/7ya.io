@@ -32,6 +32,12 @@ const stories=[
   ['אבהות היא להיות שם','Fatherhood means showing up','Быть отцом — значит быть рядом','الأبوّة تعني أن تكون حاضرًا'],
   ['הפרסום החיצוני שבו הסיפור על אבהות פגש קהל חדש.','The external post that brought the fatherhood story to a new audience.','Внешняя публикация, благодаря которой история об отцовстве нашла новую аудиторию.','المنشور الخارجي الذي نقل قصة الأبوّة إلى جمهور جديد.']]
 ];
+const startonChapter = [
+ ['פרק ראשון · ג׳סי כהן','לחזור לשכונה עם משהו לתת','בראשית הדרך של StartOn, חזרתי לשכונה שבה גדלתי עם שאלה: מה היה עוזר לי כאן כשהייתי נער? בראיון אני מספר מה הוביל אותי לשם. הכתבה של mynet מתעדת איך הרעיון נראה באותה תקופה.','מה אפשר לקחת מזה','חשבו על מקום שהיה חסר לכם בו משהו. כתבו מה הייתם רוצים שיהיה שם, ואז בחרו צעד קטן שאפשר לעשות עם עוד אדם השבוע.','להכיר את StartOn'],
+ ['Chapter one · Jesse Cohen','Returning with something to give','When StartOn was taking shape, I went back to the neighborhood where I grew up with a question: what would have helped me here as a teenager? I tell that story in the interview. The mynet article shows how the idea looked at the time.','What you can take from it','Think of a place where something was missing for you. Write down what you wish had been there, then pick one small step you can take with someone else this week.','Explore StartOn'],
+ ['Глава первая · Джесси Коэн','Вернуться, чтобы что-то дать','Когда StartOn только зарождался, я вернулся в район своего детства с вопросом: что помогло бы мне здесь в подростковом возрасте? Об этом я рассказываю в интервью. Статья mynet показывает, какой была идея в то время.','Что можно взять с собой','Вспомните место, где вам чего-то не хватало. Запишите, что вам хотелось бы там увидеть, и выберите один небольшой шаг, который на этой неделе можно сделать вместе с кем-то.','Узнать о StartOn'],
+ ['الفصل الأول · جيسي كوهين','العودة لأقدّم شيئًا للحيّ','عندما بدأت فكرة StartOn تتبلور، عدت إلى حيّ طفولتي ومعي سؤال: ما الذي كان سيساعدني هنا وأنا مراهق؟ أروي في المقابلة ما قادني إلى ذلك، وتوثّق مادة mynet كيف بدت الفكرة حينها.','ما الذي يمكنك أن تأخذه من القصة؟','فكّر في مكان افتقدت فيه شيئًا. اكتب ما تمنّيت أن تجده هناك، ثم اختر خطوة صغيرة يمكنك اتخاذها مع شخص آخر هذا الأسبوع.','تعرّف إلى StartOn']
+];
 const sourceLabels=[
  ['הערוץ שלי','סיקור חיצוני','פרסום בעמוד חיצוני','יצירה משותפת','להמשך במסלול','ראיונות והקלטות','מוזיקה מקורית','כתבות וסיקור','פורסם'],
  ['My channel','Independent coverage','Post on another page','Collaboration','Continue exploring','Interviews and recordings','Original music','Articles and coverage','Published'],
@@ -104,7 +110,14 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-video-frame:has(.seven-media-slot[hidden]) button::before{content:"▶";margin-inline-end:.45rem}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) img{display:none}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:var(--7ya-obsidian);padding:.3rem .65rem;margin-block-end:.35rem}
-#journey-public-echo{scroll-margin-block-start:4rem}
+#journey-public-echo,#jesse-cohen-starton{scroll-margin-block-start:4rem}
+.journey-chapter{margin-block:1.4rem 2.2rem;padding:clamp(.8rem,2.8vw,2rem);border:1px solid var(--7ya-editorial-rule);border-inline-start:.3rem solid var(--7ya-editorial-rust);border-radius:.3rem}
+.journey-chapter h3#journey-chapter-title{font-size:clamp(1.8rem,4vw,3.1rem);color:var(--7ya-obsidian)}
+.journey-chapter-evidence{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(.7rem,2vw,1.2rem);margin-block:1rem}
+.journey-chapter-evidence img{aspect-ratio:16/9}
+.journey-chapter-step{border-block-start:1px solid var(--7ya-editorial-rule);padding-block-start:.8rem}
+.journey-chapter-step h4{margin:0;color:var(--7ya-obsidian)}
+@media(max-width:560px){.journey-chapter-evidence{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
 `;
@@ -119,15 +132,19 @@ export async function installJourneyPublicStories(output){
   const prefix=lang==='he'?'':'/'+lang;
   const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/influence/#music-archive',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
   const [play,close]=playerLabels[i];
-  const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
+  const cards=new Map(edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
     const title=esc(t[i]);
     const playable=img&&url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
     const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:'';
     const box=playable?`<div class="journey-video-frame">${photo}<button type="button" data-seven-play data-seven-close="${esc(close)}" aria-expanded="false" aria-controls="journey-video-${id}" hidden>${esc(play)}</button><div id="journey-video-${id}" class="seven-media-slot" hidden></div></div>`:photo;
     const hook=playable?` data-seven-embed="https://www.youtube-nocookie.com/embed/${playable}" data-seven-player-title="${title}"`:'';
-    return `<article data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`;
-  }).join('');
-  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
+    return [id,`<article data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`];
+  }));
+  const [chapterKicker,chapterTitle,chapterIntro,stepTitle,stepText,startonLink]=startonChapter[i];
+  const chapter=`<div class="journey-chapter" id="jesse-cohen-starton" tabindex="-1" role="region" aria-labelledby="journey-chapter-title"><header><small>${esc(chapterKicker)}</small><h3 id="journey-chapter-title">${esc(chapterTitle)}</h3><p>${esc(chapterIntro)}</p></header><div class="journey-chapter-evidence">${cards.get('interview')}${cards.get('press')}</div><aside class="journey-chapter-step"><h4>${esc(stepTitle)}</h4><p>${esc(stepText)}</p><a href="${prefix}/starton/#igor-in-context">${esc(startonLink)} <span aria-hidden="true">↗</span></a></aside></div>`;
+  cards.delete('interview');
+  cards.delete('press');
+  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header>${chapter}<div class="journey-sources-grid">${[...cards.values()].join('')}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
   const old=/<section\b[^>]+id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/i;
