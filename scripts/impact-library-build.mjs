@@ -367,6 +367,22 @@ export function readingPanel(rows,l,c,prefix){
  return '<section class="yi yi-reading" id="professional-voices" aria-labelledby="reading-title"><header><h2 id="reading-title">'+esc(t[0])+'</h2><p>'+esc(t[3])+'</p></header><h3>'+esc(t[2])+'</h3><div class="yi-reading-press">'+press.map(r=>card(r,l,c)).join('')+'</div><h3>'+esc(t[1])+'</h3><div class="yi-reading-voices">'+voices.map(r=>card(r,l,c)).join('')+'</div><nav class="yi-path"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'starton/">'+esc(t[5])+' ↗</a></nav></section>';
 }
 
+const homeGalleryCopy={
+ he:['כל הארכיון, כאן בעמוד הבית','צפו, חפשו וגלו פרסומים מקוריים והופעות אצל אחרים.','פרסומים בארכיון','עם תמונת מקור','עם נגן זמין להטמעה','הצגת הארכיון','לארכיון המלא'],
+ en:['The full archive, right here','Watch, search and discover original publications and appearances on other pages.','archive entries','with source artwork','with an embed endpoint','Browse the archive','Full archive'],
+ ru:['Весь архив прямо здесь','Смотрите, ищите и открывайте оригинальные публикации и выступления у других авторов.','материалов','с изображением источника','с адресом плеера','Открыть архив','Весь архив'],
+ ar:['الأرشيف الكامل هنا','شاهد وابحث واكتشف المنشورات الأصلية والظهور لدى الآخرين.','مواد في الأرشيف','مع صورة من المصدر','مع رابط مشغّل','تصفح الأرشيف','الأرشيف الكامل']
+};
+export function homeArchivePanel(rows,l){
+ const t=homeGalleryCopy[l],c=copy[l],prefix=l==='he'?'/':'/'+l+'/';
+ const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l],impressionsCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:visualCopy[l][7],play:visualCopy[l][2],close:visualCopy[l][3],empty:c[23],posts:c[24],failure:c[27]}));
+ const counts=['YouTube','TikTok','Instagram','Facebook','LinkedIn','Press','Podcast'].map(p=>[p,rows.filter(r=>r.platform===p).length]);
+ const opts=counts.filter(([,n])=>n>0).map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
+ const sort=['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('');
+ const stats=[[rows.length,t[2]],[rows.filter(r=>r.media?.poster).length,t[3]],[rows.filter(r=>r.media?.embed).length,t[4]]];
+ return '<section id="home-media-archive" class="yi yi-home-gallery" aria-labelledby="home-media-archive-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="home-media-archive-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><ul class="yi-counts">'+stats.map(([n,label])=>'<li><strong>'+fmt(n,l)+'</strong> '+esc(label)+'</li>').join('')+'</ul><p>'+esc(c[12])+'</p><details data-impact-details open><summary>'+esc(t[5])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select>'+yearFilter(rows,l)+'<select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+sort+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button></details><p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
+}
+
 export async function installImpactLibrary(out){
   const read=async p=>JSON.parse(await fs.readFile(path.join(out,'knowledge',p),'utf8'));
   const {records}=await read(file);
@@ -408,7 +424,7 @@ export async function installImpactLibrary(out){
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
         if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261206-voices" defer></script></body>');
-        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261206-voices" defer></script></body>');
+        if(route==='')h=insertAfterHome(h,homeArchivePanel(rows,l)+viralPanel(rows,l,c,prefix,editorial)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261206-voices" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261206-voices">\n</head>');
       await fs.writeFile(target,h);
