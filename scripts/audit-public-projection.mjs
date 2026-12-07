@@ -4,6 +4,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {isPubliclyExposable} from './public-projection-policy.mjs';
+import {buildOnlyEvidencePaths} from './public-registry-output.mjs';
 
 const read=async file=>JSON.parse(await fs.readFile(file,'utf8'));
 const [master,social]=await Promise.all([
@@ -20,6 +21,10 @@ const root=await fs.lstat(output);
 if(!root.isDirectory()||root.isSymbolicLink())throw new Error('Expected a real dist directory');
 const textTypes=new Set(['.html','.htm','.json','.jsonld','.js','.mjs','.cjs','.css','.xml','.svg','.txt','.md','.csv','.tsv','.map','.webmanifest','.yaml','.yml','.ndjson']);
 const findings=[];
+for(const relative of buildOnlyEvidencePaths){
+  try {await fs.lstat(path.join(output,relative));findings.push({file:relative,build_only_evidence_exposed:true});}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+}
 const rawRegistryPaths=new Set(['knowledge/master-public-record-20260918.json','knowledge/social-corpus-20260918.json']);
 const forbiddenKeys=new Set(['private_note','private_notes','owner_note','owner_notes','password_hash','api_key','access_token','refresh_token']);
 const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
