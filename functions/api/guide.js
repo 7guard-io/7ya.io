@@ -19,7 +19,7 @@ const links = {
 
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers });
 const clean = (value, max = 1600) => String(value || '').trim().slice(0, max);
-const safePath = value => /^\/[a-z0-9/_#?-]*$/i.test(String(value || '')) ? String(value).slice(0, 220) : '/';
+const safePath = value => /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(String(value || '')) ? String(value).slice(0, 220) : '/';
 const localeOf = value => /^ru/i.test(String(value || '')) ? 'ru' : /^ar/i.test(String(value || '')) ? 'ar' : /^en/i.test(String(value || '')) ? 'en' : 'he';
 const modeOf = body => body.mode === 'creator' ? 'build' : 'guide';
 const providerKey = env => clean(env && (env.NVIDIA_NIM_API_KEY || env.NVIDIA_API_KEY), 1200);
@@ -34,10 +34,29 @@ const PUBLIC_VOICE_CORE = [
   { id:'fatherhood', terms:/fatherhood|father|parenting|אבהות|אבא|הורות|отец|отцовств|أبوة/i, source:'https://www.hidabroot.org/article/1179015', date:'2023-02-20', note:'External coverage of a personal post emphasizes presence and responsibility in fatherhood. Discuss the public principle without identifying children or disclosing family circumstances.' },
   { id:'action', terms:/build|create|mission|purpose|change|ליצור|לבנות|שינוי|מיזם|יזמות|созда|измен|تغيير|بناء/i, source:'https://www.youtube.com/watch?v=hDcKJ46PBJ4', date:'2022', note:'Public video description uses direct conversational questions, challenges complacency and invites a concrete contribution to the social initiative. Description reviewed; audio not transcribed.' },
 ];
+// Curated public navigation pointers, not a claim that the recording was transcribed.
+const PUBLIC_MEDIA = [
+  {id:'mindset', terms:/mindset|מיינדסט|podcast|פודקאסט|ראיו|interview|подкаст|مقابلة/i, source:'https://www.youtube.com/watch?v=zx2JmfcHoL0', label:'Mindset · 2024', kind:'video'},
+  {id:'generation', terms:/generation|immigra|identity|עלייה|הגיר|זהות|דור 1\.5|иммигра|هوية/i, source:'https://www.youtube.com/watch?v=xyNS6o07uEo', label:'NDI · Generation 1.5 · 2024', kind:'video'},
+  {id:'bizzi', terms:/bizzi|nawan|music|song|rap|מוזיק|שיר|ראפ|נאוון|музык|песн|موسيقى/i, source:'https://www.youtube.com/watch?v=jRjZjpqAgEw', label:'BIZZI · NAWAN · 2025', kind:'video'},
+];
+const VOICE_LABELS = {return:'mynet · 2022',education:'Zman Israel · Education · 2022',digital:'Zman Israel · TikTok · 2022',continuity:'The Optimist News · 2026',fatherhood:'Hidabroot · 2023',action:'YouTube · StartOn · 2022'};
+function relevantPublicVoice(body) {
+  const query = clean(body.message);
+  const contextual = /^(?:עוד|כן|תמשיך|ספר לי עוד|more|tell me more|continue|подробнее|تابع)[.!?\s]*$/i.test(query);
+  const text = contextual ? conversationHistory(body).filter(item=>item.role==='user').slice(-3).map(item=>item.content).join(' ') : query;
+  // Avoid associating unrelated sales advice with archive items on a stale turn.
+  if (/\bsales\b|\bagencies\b|מכירות|סוכנויות|продаж|مبيعات/i.test(query)) return {notes:[],media:[]};
+  return {notes:PUBLIC_VOICE_CORE.filter(item=>item.terms.test(text)).slice(0,3),media:PUBLIC_MEDIA.filter(item=>item.terms.test(text)).slice(0,2)};
+}
 function publicVoiceContext(body) {
-  const query = conversationHistory(body).filter(item => item.role === 'user').map(item => item.content).slice(-3).join(' ');
-  const matched = PUBLIC_VOICE_CORE.filter(item => item.terms.test(query)).slice(0, 3);
-  return matched.length ? ' Relevant public editorial notes (not verbatim quotes): ' + matched.map(item => item.date + ' | ' + item.source + ' | ' + item.note).join(' ; ') : '';
+  const {notes,media}=relevantPublicVoice(body);
+  return (notes.length?' Relevant public editorial notes (not verbatim quotes): '+notes.map(item=>item.date+' | '+item.source+' | '+item.note).join(' ; '):'')
+    +(media.length?' Related public media catalog entries (titles only; do not invent what is said in these recordings): '+media.map(item=>item.label+' | '+item.source).join(' ; '):'');
+}
+function publicSourceCards(body) {
+  const {notes,media}=relevantPublicVoice(body);
+  return [...notes.map(item=>({id:item.id,label:VOICE_LABELS[item.id],href:item.source,kind:item.id==='action'?'video':'article'})),...media.map(item=>({id:item.id,label:item.label,href:item.source,kind:item.kind}))].slice(0,4);
 }
 
 function providerInstructions(locale, creator, body = {}) {
@@ -292,7 +311,7 @@ function actionLinks(data, fallback) {
   const result = [];
   for (const item of Array.isArray(data.actions) ? data.actions : []) {
     const href = clean(item && item.href, 220);
-    if (/^\/[a-z0-9/_#?-]*$/i.test(href)) result.push({ label: clean(item.label, 80) || href, href });
+    if (/^\/(?!\/)[a-z0-9/_#?-]*$/i.test(href)) result.push({ label: clean(item.label, 80) || href, href });
   }
   for (const item of fallback) if (!result.some(existing => existing.href === item.href)) result.push(item);
   return result.slice(0, 3);
@@ -434,7 +453,8 @@ export async function onRequestPost({ request, env }) {
       const index=Object.values(links).findIndex(item=>item.href===link.href);
       return index<0?link:{...link,label:labels[locale][index]};
     });
-    return json({ ...result.payload, release: CHAT_RELEASE }, result.status);
+    const related_sources = result.status===200 && ['nvidia','cloudflare-ai'].includes(result.enginePath) && body.mode!=='creator' ? publicSourceCards(body) : [];
+    return json({ ...result.payload, related_sources, voice_revision: VOICE_STYLE_REVISION, release: CHAT_RELEASE }, result.status);
   } finally { release(); }
 }
 
