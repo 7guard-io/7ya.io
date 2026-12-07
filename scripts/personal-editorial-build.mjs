@@ -129,7 +129,7 @@ const mosaicExtra={
 };
 const interviewSources=[
  ['ASlpxqylMSg','Shahar Kaikov · YouTube','2022',''],
- ['fZklLCu7jKc','Shahar Kaikov · YouTube','2023',''],
+ ['fZklLCu7jKc','Shahar Kaikov · YouTube','',''],
  ['zx2JmfcHoL0','Mindset · YouTube','',''],
  ['qOt4MSs7aOg','Mind in Motion · YouTube','','']
 ];
@@ -140,14 +140,14 @@ const interviewCopy={
  ar:['تحطيم السقف الزجاجي — الحلقة 18: الشباب المعرضون للخطر','تحطيم السقف الزجاجي — الحلقة 54: حوار آخر','Mindset — من الطفولة إلى الريادة الاجتماعية','Mind in Motion — علم الجريمة والقيادة التربوية','مقالات ومقابلات إعلامية','الأبوة والحضور','من الشرطة إلى إنشاء مركز للشباب','العودة إلى جيسي كوهين','ما الذي يصنع التغيير في حياة الشباب','المصدر الصحفي']
 };
 const pressSources=[
- ['Hidabroot','2023-02-20','https://www.hidabroot.org/article/1179015'],
- ['13TV','2022-05-22','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/'],
- ['mynet Holon','2022-05-13','https://holon.mynet.co.il/local_news/article/hjxqegkiq'],
- ['The Optimist News','2026-09-22','https://theoptimist.news/the-door-is-digital-the-change-is-human/']
+ ['Hidabroot','','https://www.hidabroot.org/article/1179015',''],
+ ['13TV','2022-05-22','https://prod.13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/?pid=44',''],
+ ['mynet Holon','2022-05-13','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg'],
+ ['The Optimist News','2026-09-22','https://theoptimist.news/the-door-is-digital-the-change-is-human/','https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg']
 ];
 function pressMosaic(locale){
  const c=interviewCopy[locale];
- return '<section class="seven-press-mosaic" aria-labelledby="seven-press-mosaic-title"><h3 id="seven-press-mosaic-title">'+c[4]+'</h3><div class="seven-press-mosaic__grid">'+pressSources.map(([publisher,date,href],i)=>'<article><small><bdi>'+publisher+' · '+date+'</bdi></small><h4>'+c[i+5]+'</h4><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+c[9]+' ↗</a></article>').join('')+'</div></section>';
+ return '<section class="seven-press-mosaic" id="press-interviews" aria-labelledby="seven-press-mosaic-title"><h3 id="seven-press-mosaic-title">'+c[4]+'</h3><div class="seven-press-mosaic__grid">'+pressSources.map(([publisher,date,href,poster],i)=>'<article>'+(poster?'<a class="seven-press-mosaic__poster" href="'+href+'" target="_blank" rel="noopener noreferrer"><img src="'+poster+'" alt="'+c[i+5]+'" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+'<small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><h4>'+c[i+5]+'</h4><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+c[9]+' ↗</a></article>').join('')+'</div></section>';
 }
 export function lifeMosaic(locale){
  const c=mosaicCopy[locale], extra=mosaicExtra[locale], prefix=locale==='he'?'/':'/'+locale+'/';
@@ -157,7 +157,7 @@ export function lifeMosaic(locale){
   const slot='life-mosaic-player-'+id, [play,close]=openingPlayerCopy[locale];
   return '<article class="seven-life-mosaic__card" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+title+'"><a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+title+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+title+'</strong></span></a><div class="seven-editorial-opening__actions seven-life-mosaic__actions"><button type="button" data-seven-play data-seven-close="'+close+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+play+'</button><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+c[9]+' ↗</a></div><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  }).join('');
- return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a><nav class="seven-editorial-opening__links" aria-label="'+extra[5]+'"><a href="https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html">'+extra[2]+' ↗</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq">'+extra[3]+' ↗</a><a href="'+prefix+'research/">'+extra[4]+'</a><a href="'+prefix+'library/">'+extra[5]+'</a></nav>'+pressMosaic(locale)+'</div>';
+ return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a><nav class="seven-editorial-opening__links" aria-label="'+extra[5]+'"><a href="https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html">'+extra[2]+' ↗</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq">'+extra[3]+' ↗</a><a href="'+prefix+'research/">'+extra[4]+'</a><a href="'+prefix+'library/">'+extra[5]+'</a></nav></div>';
 }
 
 const openingStyle=`<style data-7ya-editorial-opening-css>
@@ -200,7 +200,7 @@ const openingStyle=`<style data-7ya-editorial-opening-css>
 .seven-life-mosaic__journey{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;text-decoration:underline!important;text-underline-offset:3px}
 @media(max-width:700px){.seven-life-mosaic__grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.seven-life-mosaic__card:first-child{grid-column:1/-1}.seven-life-mosaic__caption strong{font-size:1rem}}
 
-.seven-press-mosaic{margin:2rem 0}.seven-press-mosaic__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.seven-press-mosaic article{min-width:0;padding:1rem;border:1px solid #544f44;background:#23221f;border-radius:4px}.seven-press-mosaic small{color:#d8c9ac}.seven-press-mosaic h4{font-size:1.1rem;margin:.45rem 0;line-height:1.35;color:#f1f0e9}.seven-press-mosaic a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline!important;text-underline-offset:3px}@media(max-width:560px){.seven-press-mosaic__grid{grid-template-columns:minmax(0,1fr)}}
+.seven-press-mosaic{margin:2rem 0}.seven-press-mosaic__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.seven-press-mosaic article{min-width:0;padding:1rem;border:1px solid #544f44;background:#23221f;border-radius:4px}.seven-press-mosaic__poster{display:block!important;aspect-ratio:16/9;overflow:hidden;margin-bottom:.65rem;background:#23221f}.seven-press-mosaic__poster img{display:block;width:100%;height:100%;object-fit:cover}.seven-press-mosaic small{color:#d8c9ac}.seven-press-mosaic h4{font-size:1.1rem;margin:.45rem 0;line-height:1.35;color:#f1f0e9}.seven-press-mosaic a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline!important;text-underline-offset:3px}@media(max-width:560px){.seven-press-mosaic__grid{grid-template-columns:minmax(0,1fr)}}
 /* Shared editorial palette within the existing homepage opening stylesheet. */
 body.home-page{--album-acid:#d8c9ac;--7ya-acid:#d8c9ac;--edition-lime:#d8c9ac;--album-bg:#151513;--album-panel:#23221f;--album-paper:#f1f0e9;--album-muted:#c5c0b5;--7ya-lime-soft:rgba(216,201,172,.12);font-size:16px;line-height:1.6;background:#151513;color:#f1f0e9}
 body.home-page #home.hero[data-first-fold-life]{background:#181815!important;border-color:#4a4840!important}
@@ -227,7 +227,7 @@ export function addEditorialOpening(html,locale){
   const [play,close]=openingPlayerCopy[locale],slot='editorial-player-'+film.id,source='https://www.youtube.com/watch?v='+film.id;
   return '<article class="seven-editorial-opening__film" data-seven-embed="https://www.youtube-nocookie.com/embed/'+film.id+'" data-seven-player-title="'+name+'"><a class="seven-editorial-opening__poster" href="'+source+'" target="_blank" rel="noopener noreferrer" aria-label="'+watch+': '+name+'"><img src="'+film.image+'" alt="'+name+'" loading="lazy" decoding="async" width="640" height="400"><span class="seven-editorial-opening__play" aria-hidden="true">▶</span></a><h3><a href="'+prefix+film.route+'/">'+name+'</a></h3><p>'+caption+'</p><div class="seven-editorial-opening__actions"><button type="button" data-seven-play data-seven-close="'+close+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+play+'</button><a href="'+source+'" target="_blank" rel="noopener noreferrer">'+watch+' ↗</a></div><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  }).join('');
- const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a><a href="#public-post-edition">'+openingPostsCopy[locale]+' ↓</a></header><div class="seven-editorial-opening__films">'+films+'</div>'+lifeMosaic(locale)+'<nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
+ const section='<section class="seven-editorial-opening" id="editorial-opening" data-seven-editorial-opening lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="editorial-opening-title"><header class="seven-editorial-opening__head"><div><span class="seven-editorial-opening__kicker">IGOR VEPRETSKI · 7YA</span><h2 id="editorial-opening-title">'+title+'</h2><p>'+desc+'</p></div><a href="'+prefix+'influence/">'+impact+' ↗</a><a href="#public-post-edition">'+openingPostsCopy[locale]+' ↓</a><a href="#press-interviews">'+interviewCopy[locale][4]+' ↓</a></header><div class="seven-editorial-opening__films">'+films+'</div>'+pressMosaic(locale)+lifeMosaic(locale)+'<nav class="seven-editorial-opening__links" aria-label="'+title+'"><a href="'+prefix+'journey/">'+rest[6]+' →</a><a href="'+prefix+'media/">'+rest[7]+' →</a></nav></section>';
  const hero=/<section class="hero[^>]*id="home"[\s\S]*?<\/section>/i;
  assert.match(html,hero,'Missing editorial opening anchor: '+locale);
  assert.ok(!html.includes('data-seven-editorial-opening '));
