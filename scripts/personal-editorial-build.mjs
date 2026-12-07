@@ -127,15 +127,37 @@ const mosaicExtra={
  ru:['Об образовании, обществе и политике с Мишгалем','StartOn в резиденции президента — из архива','Статья-портрет 2011 года','Репортаж о возвращении в Джесси Коэн','Исследования и публикации','Библиотека статей и интервью'],
  ar:['حوار مع مشعال عن التعليم والمجتمع والسياسة','StartOn في مقر الرئيس — من الأرشيف','مقال تعريفي من 2011','تغطية العودة إلى جيسي كوهين','الأبحاث والكتابة','مكتبة المقالات والمقابلات']
 };
+const interviewSources=[
+ ['ASlpxqylMSg','Shahar Kaikov · YouTube','2022',''],
+ ['fZklLCu7jKc','Shahar Kaikov · YouTube','2023',''],
+ ['zx2JmfcHoL0','Mindset · YouTube','',''],
+ ['qOt4MSs7aOg','Mind in Motion · YouTube','','']
+];
+const interviewCopy={
+ he:['מנפצי תקרות הזכוכית — פרק 18: נוער בסיכון','מנפצי תקרות הזכוכית — פרק 54: שיחה נוספת','מיינדסט — מהילדות ליזמות חברתית','מוחות בתנועה — מקרימינולוגיה למנהיגות בחינוך','כתבות וראיונות בתקשורת','אבהות ונוכחות','מהמשטרה להקמת מרכז לנוער','בחזרה לג׳סי כהן','מה באמת יוצר שינוי בעבודה עם נוער','למקור העיתונאי'],
+ en:['Breaking Glass Ceilings — episode 18: youth at risk','Breaking Glass Ceilings — episode 54: another conversation','Mindset — from childhood to social entrepreneurship','Mind in Motion — criminology and educational leadership','Press and broadcast interviews','Fatherhood and being present','From policing to a youth center','Returning to Jesse Cohen','What makes change possible for young people','Publisher source'],
+ ru:['Разбивая стеклянные потолки — выпуск 18: подростки группы риска','Разбивая стеклянные потолки — выпуск 54: ещё одна беседа','Mindset — от детства к социальному предпринимательству','Mind in Motion — криминология и лидерство в образовании','Статьи и интервью в СМИ','Отцовство и присутствие рядом','От службы в полиции к молодёжному центру','Возвращение в Джесси Коэн','Что помогает изменить жизнь молодых людей','Источник публикации'],
+ ar:['تحطيم السقف الزجاجي — الحلقة 18: الشباب المعرضون للخطر','تحطيم السقف الزجاجي — الحلقة 54: حوار آخر','Mindset — من الطفولة إلى الريادة الاجتماعية','Mind in Motion — علم الجريمة والقيادة التربوية','مقالات ومقابلات إعلامية','الأبوة والحضور','من الشرطة إلى إنشاء مركز للشباب','العودة إلى جيسي كوهين','ما الذي يصنع التغيير في حياة الشباب','المصدر الصحفي']
+};
+const pressSources=[
+ ['Hidabroot','2023-02-20','https://www.hidabroot.org/article/1179015'],
+ ['13TV','2022-05-22','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/'],
+ ['mynet Holon','2022-05-13','https://holon.mynet.co.il/local_news/article/hjxqegkiq'],
+ ['The Optimist News','2026-09-22','https://theoptimist.news/the-door-is-digital-the-change-is-human/']
+];
+function pressMosaic(locale){
+ const c=interviewCopy[locale];
+ return '<section class="seven-press-mosaic" aria-labelledby="seven-press-mosaic-title"><h3 id="seven-press-mosaic-title">'+c[4]+'</h3><div class="seven-press-mosaic__grid">'+pressSources.map(([publisher,date,href],i)=>'<article><small><bdi>'+publisher+' · '+date+'</bdi></small><h4>'+c[i+5]+'</h4><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+c[9]+' ↗</a></article>').join('')+'</div></section>';
+}
 export function lifeMosaic(locale){
  const c=mosaicCopy[locale], extra=mosaicExtra[locale], prefix=locale==='he'?'/':'/'+locale+'/';
- const cards=mosaicSources.map(([id,publisher,date,poster],i)=>{
-  const title=i<7?c[i+1]:extra[i-7];
+ const cards=[...mosaicSources,...interviewSources].map(([id,publisher,date,poster],i)=>{
+  const title=i<7?c[i+1]:i<mosaicSources.length?extra[i-7]:interviewCopy[locale][i-mosaicSources.length];
   const href='https://www.youtube.com/watch?v='+id, image=poster||'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
   const slot='life-mosaic-player-'+id, [play,close]=openingPlayerCopy[locale];
   return '<article class="seven-life-mosaic__card" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+title+'"><a class="seven-life-mosaic__tile" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[9]+': '+title+'"><img src="'+image+'" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="seven-life-mosaic__caption"><small><bdi>'+publisher+(date?' · '+date:'')+'</bdi></small><strong>'+title+'</strong></span></a><div class="seven-editorial-opening__actions seven-life-mosaic__actions"><button type="button" data-seven-play data-seven-close="'+close+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+play+'</button><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+c[9]+' ↗</a></div><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  }).join('');
- return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a><nav class="seven-editorial-opening__links" aria-label="'+extra[5]+'"><a href="https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html">'+extra[2]+' ↗</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq">'+extra[3]+' ↗</a><a href="'+prefix+'research/">'+extra[4]+'</a><a href="'+prefix+'library/">'+extra[5]+'</a></nav></div>';
+ return '<div class="seven-life-mosaic" data-seven-life-mosaic><h3>'+c[0]+'</h3><div class="seven-life-mosaic__grid">'+cards+'</div><a class="seven-life-mosaic__journey" href="'+prefix+'journey/">'+c[8]+' ↗</a><nav class="seven-editorial-opening__links" aria-label="'+extra[5]+'"><a href="https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html">'+extra[2]+' ↗</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq">'+extra[3]+' ↗</a><a href="'+prefix+'research/">'+extra[4]+'</a><a href="'+prefix+'library/">'+extra[5]+'</a></nav>'+pressMosaic(locale)+'</div>';
 }
 
 const openingStyle=`<style data-7ya-editorial-opening-css>
@@ -178,6 +200,7 @@ const openingStyle=`<style data-7ya-editorial-opening-css>
 .seven-life-mosaic__journey{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;text-decoration:underline!important;text-underline-offset:3px}
 @media(max-width:700px){.seven-life-mosaic__grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.seven-life-mosaic__card:first-child{grid-column:1/-1}.seven-life-mosaic__caption strong{font-size:1rem}}
 
+.seven-press-mosaic{margin:2rem 0}.seven-press-mosaic__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.seven-press-mosaic article{min-width:0;padding:1rem;border:1px solid #544f44;background:#23221f;border-radius:4px}.seven-press-mosaic small{color:#d8c9ac}.seven-press-mosaic h4{font-size:1.1rem;margin:.45rem 0;line-height:1.35;color:#f1f0e9}.seven-press-mosaic a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline!important;text-underline-offset:3px}@media(max-width:560px){.seven-press-mosaic__grid{grid-template-columns:minmax(0,1fr)}}
 /* Shared editorial palette within the existing homepage opening stylesheet. */
 body.home-page{--album-acid:#d8c9ac;--7ya-acid:#d8c9ac;--edition-lime:#d8c9ac;--album-bg:#151513;--album-panel:#23221f;--album-paper:#f1f0e9;--album-muted:#c5c0b5;--7ya-lime-soft:rgba(216,201,172,.12);font-size:16px;line-height:1.6;background:#151513;color:#f1f0e9}
 body.home-page #home.hero[data-first-fold-life]{background:#181815!important;border-color:#4a4840!important}
