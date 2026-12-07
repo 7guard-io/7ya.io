@@ -44,8 +44,8 @@ def load(folder):
     return rows
 
 def is_external(row):
-    if "owned" in row:
-        return row["owned"] is False
+    if isinstance(row.get("owned"), bool):
+        return not row["owned"]
     relation = str(row.get("relationship", "")).strip().casefold()
     if re.match(r"owned\b|first.party\b|owner.published\b", relation):
         return False
