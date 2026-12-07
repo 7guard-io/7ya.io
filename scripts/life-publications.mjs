@@ -191,8 +191,8 @@ for(const r of ledgerRows)appendPublicMoment(r,'ledger');
 const observedUploads=readRegistry('impact-public-posts-20261205.json').records;
 const privateUploadTitle=/family|father|mother|daughter|son\b|children|kid\b|minor|birthday|medical|diagnosis|address|phone|password|אבא|אמא|אבהות|משפחה|הילדים שלי|הבן שלי|הבת שלי|יום הולדת|כתובת|טלפון|אבחון|ליאון|מיאל|טאי|семь[яи]|отец|папа|мама|сын|дочь|дети|день рождения/i;
 const reviewedUploads=observedUploads.filter(r=>['YouTube','TikTok'].includes(r.platform)&&
- ['YouTube via vidIQ','YouTube public counters','YouTube public uploads via vidIQ','TikTok via Metricool'].includes(r.source)&&
- /^\d{4}-\d{2}-\d{2}$/.test(r.asOf||'')&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')&&
+ ((['YouTube via vidIQ','YouTube public counters','YouTube public uploads via vidIQ','TikTok via Metricool'].includes(r.source)&&/^\d{4}-\d{2}-\d{2}$/.test(r.asOf||''))||(r.platform==='YouTube'&&r.metadataSource==='vidIQ exact public video ID'&&/^\d{4}-\d{2}-\d{2}$/.test(r.metadataAsOf||'')))&&
+ /^\d{4}-\d{2}-\d{2}$/.test(r.date||'')&&
  typeof r.title==='string'&&r.title.trim()&&!privateUploadTitle.test(r.title)&&
  (r.platform==='YouTube'?youtubeId(r.url)===r.id:/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/\d+\/?$/.test(r.url)&&r.url.includes('/'+r.id)));
 for(const r of reviewedUploads.sort((a,b)=>b.date.localeCompare(a.date))){
