@@ -249,3 +249,48 @@ test('expanded homepage exposes distinct dated public media, separating external
   assert.doesNotMatch(html,/<iframe/);
  }
 });
+
+test('recovered December 7 public media retains provenance and reaches the homepage selection',async()=>{
+ const {mergeVisualRows,viralSelection,viralPanel,collectMetaStandouts,collectEchoGroups}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const projected=projectRegistries(master,corpus);
+ const compiled=compileImpact(dump.records,projected.social.moments);
+ const ids=['uHDVdXr2zPQ','aujS3Zi37Os','u17wnYVB96o','TwU-ZUez9tQ','zGlti-jlGc0','Ar9G5kirHCA','0O3tpLwJg4Y','vgIdB58f8QA','OlRQXxjvTfA'];
+ for(const id of ids){
+  const matches=compiled.filter(r=>r.platform==='YouTube'&&r.id===id);
+  assert.equal(matches.length,1,id);
+  const [r]=matches;
+  assert.equal(r.url,'https://www.youtube.com/watch?v='+id);
+  assert.equal(r.owner,true);
+  assert.ok(Number.isSafeInteger(r.metrics?.views)&&r.metrics.views>0&&r.asOf&&r.source,id);
+ }
+ const reel=compiled.find(r=>r.platform==='Instagram'&&r.id==='C-Is_PmMEZB');
+ assert.ok(reel?.owner&&reel.asOf&&reel.source);
+ assert.ok(reel.metrics.plays>0);
+ assert.equal(reel.metrics.views,undefined);
+ if(reel.asOf==='2026-12-07'){
+  assert.equal(reel.metrics.plays,1200000);
+  assert.match(reel.source,/rounded counts/i);
+ }
+ for(const id of ['7016706339124965377','7296848193462394880']){
+  const r=compiled.find(r=>r.platform==='LinkedIn'&&r.id===id);
+  assert.ok(r?.owner&&r.summary,id);
+  assert.equal(r.url,'https://www.linkedin.com/feed/update/urn:li:activity:'+id+'/');
+  if(!r.asOf)assert.equal(r.metrics,undefined);
+ }
+ const merged=mergeVisualRows(compiled,collectMetaStandouts(compiled,projected.master.records),collectEchoGroups(projected.social.moments,projected.master.records));
+ assert.equal(new Set(merged.map(r=>r.platform+':'+r.id)).size,merged.length);
+ const selected=viralSelection(merged);
+ // If future dated public reels overtake this one, don't pin the ranking forever.
+ const higher=merged.filter(r=>r.platform==='Instagram'&&r.media?.embed&&r.metrics?.plays>reel.metrics.plays&&r.asOf&&r.source);
+ if(higher.length<3){
+  assert.ok(selected.some(r=>r.id===reel.id),'recovered reel absent from homepage selection');
+  for(const l of ['he','en','ru','ar']){
+   const html=viralPanel(merged,l,Array(28).fill('source'),l==='he'?'/':'/'+l+'/');
+   assert.ok(html.includes(reel.url),l);
+   assert.match(html,/data-yi-embed/);
+   assert.doesNotMatch(html,/<iframe/);
+  }
+ }
+});
