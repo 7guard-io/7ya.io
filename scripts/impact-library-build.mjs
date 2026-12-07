@@ -239,9 +239,45 @@ function visualMarkup(row,l){
  const t=visualCopy[l],p=row.media||withVisualMedia(row).media;if(!p)return '';
  return '<div class="yi-visual">'+(p.poster?'<img src="'+esc(p.poster)+'" alt="" width="480" height="360" loading="lazy" decoding="async">':'')+(p.embed?'<button type="button" data-yi-embed="'+esc(p.embed)+'" data-yi-close="'+esc(t[3])+'" aria-expanded="false" hidden>▶ '+esc(t[2])+'</button><div class="yi-player" hidden></div>':'')+'</div>';
 }
+
+const expandedViralCopy={
+ he:['עוד רגעים שהגיעו לקהל','הסרטונים שלי ב־TikTok','הסרטונים שלי ב־YouTube','Instagram · הסרטונים והפוסטים שלי','Facebook · הסרטונים והפוסטים שלי','הופעות אצל יוצרים ועמודים אחרים','כל קבוצה לפי מדד המקור שלה; אין דירוג משותף בין פלטפורמות.'],
+ en:['More moments that reached an audience','My TikTok videos','My YouTube videos','Instagram · my videos and posts','Facebook · my videos and posts','Appearances on other creators’ pages','Each group uses its own source metric; no cross-platform ranking.'],
+ ru:['Другие моменты, которые увидела аудитория','Мои видео в TikTok','Мои видео на YouTube','Instagram · мои видео и публикации','Facebook · мои видео и публикации','На страницах других авторов','Каждая группа использует свой показатель; общего рейтинга платформ нет.'],
+ ar:['لحظات أخرى وصلت إلى الجمهور','مقاطعي على تيك توك','مقاطعي على يوتيوب','إنستغرام · مقاطعي ومنشوراتي','فيسبوك · مقاطعي ومنشوراتي','ظهور لدى صنّاع محتوى آخرين','لكل مجموعة مؤشرها من المصدر؛ لا ترتيب مشترك بين المنصات.']
+};
+export function additionalViralGroups(rows){
+ const seen=new Set(viralSelection(rows).map(r=>r.platform+':'+r.id));
+ const eligible=r=>r.media?.embed&&r.asOf&&r.source&&r.metrics;
+ const groups=[];
+ const group=(owner,platform,metrics,limit)=>{
+  const selected=[];
+  for(const metric of metrics){
+   for(const r of rows.filter(r=>eligible(r)&&r.owner===owner&&r.platform===platform&&r.metrics[metric]>0).sort((a,b)=>b.metrics[metric]-a.metrics[metric])){
+    if(selected.length>=limit)break;
+    const key=r.platform+':'+r.id;
+    if(seen.has(key))continue;
+    seen.add(key);selected.push(r);
+   }
+  }
+  return selected;
+ };
+ groups.push(group(true,'TikTok',['views'],10));
+ groups.push(group(true,'YouTube',['views'],10));
+ groups.push(group(true,'Instagram',['plays','likes'],8));
+ groups.push(group(true,'Facebook',['views','reactions'],8));
+ groups.push([...group(false,'YouTube',['views'],8),...group(false,'Instagram',['likes','plays'],5),...group(false,'Facebook',['reactions','views'],5)]);
+ return groups;
+}
+function expandedViralMarkup(rows,l,c){
+ const t=expandedViralCopy[l];
+ const groups=additionalViralGroups(rows).map((items,i)=>items.length?'<section class="yi-more-viral" aria-labelledby="viral-more-'+i+'"><h3 id="viral-more-'+i+'">'+esc(t[i+1])+'</h3><div class="yi-grid">'+items.map(r=>card(r,l,c)).join('')+'</div></section>':'').join('');
+ return '<div id="viral-more"><h3>'+esc(t[0])+'</h3><p>'+esc(t[6])+'</p>'+groups+'</div>';
+}
+
 export function viralPanel(rows,l,c,prefix,editorial=[]){
  const t=visualCopy[l];
- return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div>'+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
+ return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div>'+expandedViralMarkup(rows,l,c)+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
 }
 function insertAfterHome(html,markup){
  const m=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);if(!m)throw Error('Missing homepage main');
