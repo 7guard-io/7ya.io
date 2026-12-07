@@ -222,3 +222,30 @@ test('reviewed professional discussions and publisher interviews use the existin
   if(l!=='he')assert.doesNotMatch(withoutAtlasOriginals(html).replace(/<[^>]+>/g,' '),/[\u0590-\u05ff]/u);
  }
 });
+
+test('expanded homepage exposes distinct dated public media, separating external publishers',async()=>{
+ const {additionalViralGroups,additionalExternalVideos,mergeVisualRows,viralSelection,viralPanel,collectEchoGroups,collectMetaStandouts}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const projection=projectRegistries(master,corpus);
+ const ledger=projection.master.records, source=projection.social.moments;
+ const selected=compileImpact(refreshPublishedTikTok(dump.records),source);
+ const external=additionalExternalVideos(ledger);
+ assert.ok(external.some(r=>r.url.endsWith('1kanO9dQCvU')));
+ assert.ok(external.every(r=>r.owner===false&&r.asOf&&r.source));
+ assert.deepEqual(additionalExternalVideos(ledger.map(r=>({...r,archive_only:true}))),[]);
+ const merged=mergeVisualRows(selected,collectMetaStandouts(selected,ledger),[...collectEchoGroups(source,ledger),external]);
+ const groups=additionalViralGroups(merged);
+ const all=[...viralSelection(merged),...groups.flat()];
+ assert.equal(new Set(all.map(r=>r.platform+':'+r.id)).size,all.length);
+ assert.ok(groups.flat().length>=18);
+ assert.ok(groups.slice(0,4).flat().every(r=>r.owner===true));
+ assert.ok(groups[4].every(r=>r.owner===false));
+ assert.ok(all.every(r=>r.asOf&&r.source&&r.metrics&&r.media.embed));
+ for(const l of ['he','en','ru','ar']){
+  const html=viralPanel(merged,l,Array(28).fill('source'),l==='he'?'/':'/'+l+'/');
+  assert.match(html,/id="viral-more"/);
+  assert.equal([...html.matchAll(/data-yi-embed=/g)].length,all.length);
+  assert.doesNotMatch(html,/<iframe/);
+ }
+});
