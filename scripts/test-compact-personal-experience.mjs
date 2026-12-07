@@ -92,3 +92,15 @@ test('first homepage mosaic has sixteen source-backed cards, four added intervie
   assert.doesNotThrow(()=>new Function(runtime));
  }
 });
+
+test('first mosaic exposes direct archive, search, journey and creation destinations in all locales', async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  const html=mixedLifeMosaic(locale);
+  const nav=html.match(/<nav class="mosaic-discovery"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);
+  for(const href of ['#home-media-archive','#seven-compact-title',prefix+'journey/',prefix+'create/']) assert.ok(nav.includes('href="'+href+'"'),href);
+  assert.ok(html.indexOf(nav)<html.indexOf('data-mosaic-filters'));
+ }
+});

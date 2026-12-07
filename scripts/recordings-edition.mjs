@@ -60,13 +60,15 @@ const serviceLabels = {
   ar: ['الدردشة مع إيغور AI', 'محاضرات ومقابلات']
 };
 const localRoot = locale => locale === 'he' ? '/' : '/' + locale + '/';
+const discoveryLabels={"he":["\u05d0\u05e8\u05db\u05d9\u05d5\u05df \u05db\u05dc \u05d4\u05e4\u05e8\u05e1\u05d5\u05de\u05d9\u05dd","\u05d7\u05d9\u05e4\u05d5\u05e9 \u05d1\u05ea\u05d5\u05db\u05df","\u05de\u05e1\u05e2 \u05d4\u05d7\u05d9\u05d9\u05dd","\u05db\u05dc\u05d9\u05dd \u05dc\u05d9\u05e6\u05d9\u05e8\u05d4"],"en":["Full publication archive","Search content","Life journey","Create tools"],"ru":["\u0410\u0440\u0445\u0438\u0432 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0439","\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u0430\u043c","\u0416\u0438\u0437\u043d\u0435\u043d\u043d\u044b\u0439 \u043f\u0443\u0442\u044c","\u0418\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b \u0442\u0432\u043e\u0440\u0447\u0435\u0441\u0442\u0432\u0430"],"ar":["\u0623\u0631\u0634\u064a\u0641 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0627\u062a","\u0627\u0644\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u062d\u062a\u0648\u0649","\u0645\u0633\u064a\u0631\u0629 \u0627\u0644\u062d\u064a\u0627\u0629","\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0625\u0628\u062f\u0627\u0639"]};
 function mobileNavigation(locale) {
   const [menu, nav, language, ...labels] = mobileHome[locale];
   const root = localRoot(locale);
   const routes = ['igor-vepretski/', 'media/', 'starton/', 'research/', 'evidence/', 'contact/'];
   const [chat, talks] = serviceLabels[locale];
-  const links = routes.map((route, i) => `<a href="${root}${route}">${escape(labels[i])}</a>`).join('') +
+  let links = routes.map((route, i) => `<a href="${root}${route}">${escape(labels[i])}</a>`).join('') +
     `<a href="${root}chat/" data-chat-entry>${escape(chat)}</a><a href="${root}talk/" data-talk-entry>${escape(talks)}</a>`;
+  links += ['journey/','create/'].map((route,i)=>`<a href="${root}${route}">${escape(discoveryLabels[locale][i+2])}</a>`).join('');
   const languageNames = {he:'עברית',en:'English',ru:'Русский',ar:'العربية'};
   const languagesMarkup = languages.map(l =>
     `<a lang="${l}" hreflang="${l}" href="${localRoot(l)}" aria-label="${languageNames[l]}"${l === locale ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`
