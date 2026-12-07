@@ -3,6 +3,15 @@ import path from 'node:path';
 import {isPubliclyExposable, allowedMetrics} from './public-projection-policy.mjs';
 
 export const publicRegistryPaths = ['knowledge/master-public-record-20260918.json','knowledge/social-corpus-20260918.json'];
+// Research inputs remain in the repository, never in the deployed public artifact.
+export const buildOnlyEvidencePaths = Object.freeze([
+  'knowledge/youtube-interview-observations-20261207.json',
+  'knowledge/journey-source-crosswalk-20261207.json'
+]);
+export function shouldCopyPublicSource(root,source){
+  const absolute=path.resolve(source);
+  return ![...publicRegistryPaths,...buildOnlyEvidencePaths].some(file=>path.resolve(root,file)===absolute);
+}
 
 // Explicit public display fields. Never spread a source record into a public file.
 const ledgerFields = ['id','chronology','year','object_type','relationship','platform','publisher','title','url','date','verification','political'];
