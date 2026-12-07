@@ -211,6 +211,17 @@ export function withVisualMedia(row){
  const pressPoster=row.url==='https://theoptimist.news/the-door-is-digital-the-change-is-human/'?'https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg':row.url==='https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00'?'https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg':row.url==='https://holon.mynet.co.il/local_news/article/hjxqegkiq'?'https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg':null;
  return {...row,...(p?{media:{embed:p.url,...(p.image?{poster:p.image}:{})}}:pressPoster?{media:{poster:pressPoster}}:{})};
 }
+
+export function additionalExternalVideos(ledger){
+ const ids=new Set(['DMG-025','DMG-024','DMG-015']);
+ return ledger.filter(r=>ids.has(r.id)&&r.archive_only===false&&r.source_class==='public-url'&&r.platform==='YouTube'&&r.relationship.startsWith('external ')&&r.verification==='COUNTER_FOUND').flatMap(r=>{
+  const asOf=String(r.date).match(/^captured (\d{4}-\d{2}-\d{2})$/)?.[1];
+  const parsed=directPost(r.url);
+  if(!asOf||!parsed||!r.publisher||!Number.isSafeInteger(r.metrics?.views)||r.metrics.views<=0)return [];
+  return [{id:r.id,title:r.title,platform:r.publisher,url:parsed[2],date:null,owner:false,asOf,source:'Historical public counter · '+r.verification,metrics:{views:r.metrics.views}}];
+ });
+}
+
 export function mergeVisualRows(rows,meta,echoes){
  const all=new Map(rows.map(r=>[r.platform+':'+r.id,r]));
  for(const r of [...meta,...echoes.flat().flatMap(r=>{
@@ -221,7 +232,7 @@ export function mergeVisualRows(rows,meta,echoes){
   const key=r.platform+':'+r.id,old=all.get(key);
   if(!old){all.set(key,r);continue;}
   const newer=r.asOf&&(!old.asOf||r.asOf>old.asOf);
-  all.set(key,{...old,...(r.publisher?{publisher:r.publisher}:{}),...(newer?{metrics:r.metrics,asOf:r.asOf,source:r.source}:{})});
+  all.set(key,{...old,...(r.publisher?{publisher:r.publisher}:{}),...(r.owner===false?{owner:false}:{}),...(newer?{metrics:r.metrics,asOf:r.asOf,source:r.source}:{})});
  }
  return [...all.values()].map(withVisualMedia);
 }
@@ -337,7 +348,7 @@ export async function installImpactLibrary(out){
   const meta=collectMetaStandouts(initialRows,ledger);
   const cross=collectCrossMedia(initialRows,corpus.moments,ledger);
   const echoes=collectEchoGroups(corpus.moments,ledger);
-  const rows=mergeVisualRows(initialRows,meta,echoes);
+  const rows=mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]);
   const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
   if(cross.flat().length!==16)throw Error('Cross-media collection incomplete');
   if(meta.length!==9)throw Error('Meta standout collection incomplete');
