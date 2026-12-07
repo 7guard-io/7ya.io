@@ -5,6 +5,12 @@
     if(!button||!slot)return;
     let u;try{u=new URL(card.dataset.sevenEmbed)}catch{return}
     if(u.protocol!=='https:'||u.username||u.password||u.port||!['www.youtube-nocookie.com','open.spotify.com'].includes(u.hostname)||!u.pathname.startsWith('/embed/'))return;
+    // Embedding explicitly disabled by the owner (production browser audit, 2026-12-08).
+    // Keep the existing original-source link; never open a known-dead player.
+    if(u.hostname==='www.youtube-nocookie.com' && u.pathname==='/embed/hDcKJ46PBJ4'){
+      button.hidden=true;
+      return;
+    }
     button.hidden=false;
     const playLabel=button.textContent;
     button.addEventListener('click',()=>{

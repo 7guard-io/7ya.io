@@ -146,6 +146,13 @@ const additionalLifeEntries=[
   }
 ];
 mosaicEntries.splice(2,0,...additionalLifeEntries);
+// Original public uploads documented in knowledge/verified-public-media-20261204.json.
+// Use original titles, not inferred descriptions; no audience claims.
+mosaicEntries.push(
+ {kind:'video',own:true,source:'Igor Vepretski · YouTube',id:'UfvyxFbILHc',image:'https://i.ytimg.com/vi/UfvyxFbILHc/hqdefault.jpg',titles:["איך כוכב TikTok משנה את העולם? — הרצאה בבית ספר הראל בלוד", "How does a TikTok star change the world? — Talk at Harel School in Lod", "Как звезда TikTok меняет мир? — Лекция в школе Харель в Лоде", "كيف يغيّر نجم تيك توك العالم؟ — محاضرة في مدرسة هارئيل في اللد"]},
+ {kind:'video',own:true,source:'Igor Vepretski · YouTube',id:'3mG7qVapcII',image:'https://i.ytimg.com/vi/3mG7qVapcII/hqdefault.jpg',titles:["אירועי 7/10 שינו את ה־DNA של עם ישראל", "October 7 changed the DNA of the people of Israel", "События 7 октября изменили ДНК народа Израиля", "أحداث 7 أكتوبر غيّرت الحمض النووي للشعب الإسرائيلي"]}
+);
+
 const mosaicSearchLabels={"he":["חיפוש ברגעים לפי שם, נושא או שנה","אין רגעים תואמים"],"en":["Search moments by title, topic or year","No matching moments"],"ru":["Поиск по названию, теме или году","Нет совпадений"],"ar":["ابحث بالعنوان أو الموضوع أو السنة","لا توجد نتائج مطابقة"]};
 const mosaicFilters={
  he:['כל הרגעים','ראיונות ופודקאסטים','כתבות','פוסטים','מוזיקה','סרטונים נוספים','סינון הפסיפס','פריטים'],
@@ -182,8 +189,8 @@ export function mixedLifeMosaic(locale){
  const cards=mosaicEntries.map((e,i)=>{
   const title=mEsc(e.titles[lang]),href=mEsc(e.url||'https://www.youtube.com/watch?v='+e.id),slot='mixed-life-player-'+i;
   const visual=e.image?'<img src="'+mEsc(e.image)+'" alt="'+title+'" width="480" height="270" '+(i<2?'loading="eager"':'loading="lazy"')+' decoding="async" referrerpolicy="no-referrer">':'';
-  const embed=e.id?' data-seven-embed="https://www.youtube-nocookie.com/embed/'+e.id+'" data-seven-player-title="'+title+'"':'';
-  const button=e.id?'<button type="button" data-seven-play data-seven-close="'+t[5]+'" aria-controls="'+slot+'" aria-expanded="false" hidden>'+t[4]+' ▶</button>':'';
+  const embed=e.id&&e.id!=='hDcKJ46PBJ4'?' data-seven-embed="https://www.youtube-nocookie.com/embed/'+e.id+'" data-seven-player-title="'+title+'"':'';
+  const button=e.id&&e.id!=='hDcKJ46PBJ4'?'<button type="button" data-seven-play data-seven-close="'+t[5]+'" aria-controls="'+slot+'" aria-expanded="false" hidden>'+t[4]+' ▶</button>':'';
   return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'" data-mosaic-kind="'+mosaicTag(e)+'"'+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+(e.year?' · '+e.year:'')+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+title+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
  return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p><nav class="mosaic-discovery" aria-label="'+mEsc(discoveryLabels[locale][0])+'">'+['#home-media-archive','#seven-compact-title',prefix+'journey/',prefix+'create/'].map((href,i)=>'<a href="'+href+'">'+mEsc(discoveryLabels[locale][i])+'</a>').join('')+'</nav></header>'+controls+'<div class="mixed-life-grid">'+cards+'</div>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a><script data-mosaic-runtime>(()=>{const root=document.getElementById("mixed-life-mosaic");if(!root)return;const bar=root.querySelector("[data-mosaic-filters]"),status=root.querySelector("[data-mosaic-count]"),buttons=[...bar.querySelectorAll("button")],cards=[...root.querySelectorAll("[data-mosaic-kind]")];const suffix='+JSON.stringify(filters[7]).replace(/</g,'\\u003c')+';const search=root.querySelector(".mixed-life-search"),input=search.querySelector("input");let active="all";const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase().trim();const set=key=>{active=key;const q=norm(input.value);let n=0;for(const card of cards){const show=(key==="all"||card.dataset.mosaicKind===key)&&(!q||norm(card.textContent+" "+card.dataset.mosaicKind).includes(q));if(!show){const open=card.querySelector("button[aria-expanded=true]");if(open)open.click();}card.hidden=!show;if(show)n++;}for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mosaicFilter===key));status.textContent=n+" "+suffix;};search.hidden=false;input.addEventListener("input",()=>set(active));bar.hidden=false;status.hidden=false;bar.addEventListener("click",e=>{const b=e.target.closest("button[data-mosaic-filter]");if(b)set(b.dataset.mosaicFilter);});set("all");})();</script></section>';

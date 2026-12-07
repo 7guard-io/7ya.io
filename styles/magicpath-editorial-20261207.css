@@ -61,3 +61,15 @@ html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-actions butt
 html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-filters button[aria-pressed="true"] {background:#f2efe8;color:#19231f;border-color:#f2efe8}
 html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card[hidden] {display:none!important}
 html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card:focus-within {outline:2px solid #9cba82;outline-offset:2px}
+
+/* Total Reality: preserve the face and expose the archive in the first mobile screen. */
+@media(max-width:760px){
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img{height:clamp(220px,35svh,310px)!important;object-position:center 35%!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{padding:20px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] h1{font-size:clamp(36px,9vw,48px)!important;margin:8px 0 10px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .lead{font-size:16px!important;line-height:1.5!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions{margin-top:12px!important}
+}
+body.home-page #mixed-life-mosaic .mixed-life-actions a{display:inline-flex;align-items:center;min-height:44px}
+body.home-page #mixed-life-mosaic :focus-visible{outline:3px solid #77995c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.home-page #mixed-life-mosaic *{animation:none!important;transition:none!important}}
