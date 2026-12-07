@@ -47,7 +47,7 @@ async function verifyPublicNavigation() {
   const origin = 'https://7ya.io';
   const entries = await fs.readdir(root, { recursive: true, withFileTypes: true });
   const files = new Set(entries.filter(entry => entry.isFile())
-    .map(entry => path.relative(root, path.join(entry.parentPath, entry.name))));
+    .map(entry => path.relative(root, path.join(entry.parentPath, entry.name)).split(path.sep).join('/')));
   const redirects = new Map((await fs.readFile(path.join(root, '_redirects'), 'utf8'))
     .split('\n').map(line => line.trim().split(/\s+/))
     .filter(([from, to]) => from.startsWith('/') && to?.startsWith('/')));
