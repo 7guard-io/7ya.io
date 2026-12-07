@@ -102,6 +102,11 @@ test('malformed provider reply cannot pass chat readiness', async () => {
 });
 
 test('burst limit returns 429 before another model invocation', async () => {
+  // Isolate this test's minute budget from the other chat scenarios.
+  const originalNow = Date.now;
+  const shiftedNow = originalNow() + 120000;
+  Date.now = () => shiftedNow;
+  try {
   let calls = 0;
   const env = { AI: { run: async () => { calls++; return { response: { reply: 'תשובה' } }; } } };
   for (let i = 0; i < 7; i++) {
@@ -111,4 +116,7 @@ test('burst limit returns 429 before another model invocation', async () => {
     else { assert.equal(response.status, 429); assert.equal(response.headers.get('retry-after'), '60'); }
   }
   assert.equal(calls, 6);
+  } finally {
+    Date.now = originalNow;
+  }
 });
