@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {publicUrl,isPubliclyExposable} from './public-projection-policy.mjs';
 const locales = ['he','en','ru','ar'];
 const heading = ['השנים שלי בפרסומים','My life in publications','Моя жизнь в публикациях','حياتي عبر منشوراتي'];
 const labels = {
@@ -160,6 +162,32 @@ const mosaicFilters={
  ru:['Все моменты','Интервью и подкасты','Пресса','Публикации','Музыка','Другие видео','Фильтр мозаики','материалов'],
  ar:['كل اللحظات','مقابلات وبودكاست','الصحافة','المنشورات','الموسيقى','فيديوهات أخرى','تصفية الفسيفساء','مواد']
 };
+// Grow the first mosaic from the already governed public registry, not a manually fixed quota.
+const readRegistry=name=>JSON.parse(readFileSync(new URL('../knowledge/'+name,import.meta.url),'utf8'));
+const youtubeId=url=>{try{const u=new URL(url);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be','music.youtube.com'].includes(u.hostname))return '';const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/shorts\/([\w-]{11})\/?$/)?.[1];return /^[\w-]{11}$/.test(id||'')?id:'';}catch{return ''}};
+const sourceKey=url=>{const id=youtubeId(url);if(id)return 'youtube:'+id;const u=new URL(url);u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|igsh|mibextid)/i.test(k))u.searchParams.delete(k);return u.hostname.replace(/^www\.|^m\./,'')+u.pathname.replace(/\/$/,'')+u.search;};
+const already=new Set(mosaicEntries.map(e=>sourceKey(e.url||'https://www.youtube.com/watch?v='+e.id)));
+const socialRows=[...readRegistry('social-corpus-20260918.json').moments,...readRegistry('verified-public-media-20261204.json').records];
+const ledgerRows=readRegistry('master-public-record-20260918.json').records;
+const exclusions=/snapshot|surface|catalog|distribution container|playlist|candidate|potential|unresolved identity|first-party email|native media child/i;
+const privateTopics=/family|fatherhood|grandmother|mial|abba.rusi|minor|childhood.photo/i;
+function appendPublicMoment(r,layer){
+ if(!isPubliclyExposable(r,layer)||!r.title||exclusions.test([r.kind,r.relationship,r.object_type].join(' '))||privateTopics.test([r.id,r.theme,r.title,r.relationship].join(' ')))return;
+ const url=publicUrl(r.url),yt=youtubeId(url);
+ // Only concrete media from the wider ledger; never generic profile or distribution nodes.
+ if(layer==='ledger'&&(!yt||! /^(owned |external )/i.test(r.relationship||'')))return;
+ if(layer==='social'&&typeof r.owned!=='boolean')return;
+ const key=sourceKey(url);if(already.has(key))return;already.add(key);
+ const k=String(r.kind||r.relationship||'');
+ const kind=/music|single/i.test(k)?'music':/podcast|interview/i.test(k)?'interview':r.platform==='Press'?'press':yt||/video|reel/i.test(k)?'video':'post';
+ const image=yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':undefined;
+ const date=/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date||'')?r.date:'';
+ mosaicEntries.push({kind,own:layer==='social'?r.owned:/^owned /i.test(r.relationship),source:r.platform||'YouTube',year:date,url,image,originalTitle:r.title,titles:[r.title,r.title,r.title,r.title]});
+}
+for(const r of socialRows.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))))appendPublicMoment(r,'social');
+for(const r of ledgerRows)appendPublicMoment(r,'ledger');
+const originalMarkup=(value)=>{const lang=/[\u0590-\u05ff]/u.test(value)?'he':/[\u0400-\u04ff]/u.test(value)?'ru':/[\u0600-\u06ff]/u.test(value)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+mEsc(value)+'</span>';};
+const moreCopy={he:'עוד רגעים',en:'More moments',ru:'Ещё моменты',ar:'المزيد من اللحظات'};
 const mosaicKeys=['all','interview','press','post','music','video'];
 const mosaicTag=e=>e.tag||(['K2w_U45Q6ic','xyNS6o07uEo'].includes(e.id)||e.kind==='podcast'?'interview':e.id==='jRjZjpqAgEw'?'music':e.kind);
 const mEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -188,12 +216,13 @@ export function mixedLifeMosaic(locale){
  const controls='<div class="mixed-life-search" hidden><input type="search" maxlength="120" aria-label="'+mEsc(mosaicSearchLabels[locale][0])+'" placeholder="'+mEsc(mosaicSearchLabels[locale][0])+'"></div><div class="mixed-life-filters" data-mosaic-filters hidden role="group" aria-label="'+mEsc(filters[6])+'">'+mosaicKeys.map((key,i)=>'<button type="button" data-mosaic-filter="'+key+'" aria-pressed="'+(i===0)+'">'+mEsc(filters[i])+' <span aria-hidden="true">'+counts[key]+'</span></button>').join('')+'</div><p class="mixed-life-count" data-mosaic-count role="status" hidden></p>';
  const cards=mosaicEntries.map((e,i)=>{
   const title=mEsc(e.titles[lang]),href=mEsc(e.url||'https://www.youtube.com/watch?v='+e.id),slot='mixed-life-player-'+i;
-  const visual=e.image?'<img src="'+mEsc(e.image)+'" alt="'+title+'" width="480" height="270" '+(i<2?'loading="eager"':'loading="lazy"')+' decoding="async" referrerpolicy="no-referrer">':'';
+  const displayedTitle=e.originalTitle?originalMarkup(e.originalTitle):title;
+  const visual=e.image?'<img src="'+mEsc(e.image)+'" alt="'+(e.originalTitle?'':title)+'" width="480" height="270" '+(i<2?'loading="eager"':'loading="lazy"')+' decoding="async" referrerpolicy="no-referrer">':'';
   const embed=e.id&&e.id!=='hDcKJ46PBJ4'?' data-seven-embed="https://www.youtube-nocookie.com/embed/'+e.id+'" data-seven-player-title="'+title+'"':'';
   const button=e.id&&e.id!=='hDcKJ46PBJ4'?'<button type="button" data-seven-play data-seven-close="'+t[5]+'" aria-controls="'+slot+'" aria-expanded="false" hidden>'+t[4]+' ▶</button>':'';
-  return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'" data-mosaic-kind="'+mosaicTag(e)+'"'+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+(e.year?' · '+e.year:'')+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+title+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+  return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'" data-mosaic-kind="'+mosaicTag(e)+'"'+(e.originalTitle?' data-registry-moment':'')+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+(e.year?' · '+e.year:'')+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+displayedTitle+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
- return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p><nav class="mosaic-discovery" aria-label="'+mEsc(discoveryLabels[locale][0])+'">'+['#home-media-archive','#seven-compact-title',prefix+'journey/',prefix+'create/'].map((href,i)=>'<a href="'+href+'">'+mEsc(discoveryLabels[locale][i])+'</a>').join('')+'</nav></header>'+controls+'<div class="mixed-life-grid">'+cards+'</div>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a><script data-mosaic-runtime>(()=>{const root=document.getElementById("mixed-life-mosaic");if(!root)return;const bar=root.querySelector("[data-mosaic-filters]"),status=root.querySelector("[data-mosaic-count]"),buttons=[...bar.querySelectorAll("button")],cards=[...root.querySelectorAll("[data-mosaic-kind]")];const suffix='+JSON.stringify(filters[7]).replace(/</g,'\\u003c')+';const search=root.querySelector(".mixed-life-search"),input=search.querySelector("input");let active="all";const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase().trim();const set=key=>{active=key;const q=norm(input.value);let n=0;for(const card of cards){const show=(key==="all"||card.dataset.mosaicKind===key)&&(!q||norm(card.textContent+" "+card.dataset.mosaicKind).includes(q));if(!show){const open=card.querySelector("button[aria-expanded=true]");if(open)open.click();}card.hidden=!show;if(show)n++;}for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mosaicFilter===key));status.textContent=n+" "+suffix;};search.hidden=false;input.addEventListener("input",()=>set(active));bar.hidden=false;status.hidden=false;bar.addEventListener("click",e=>{const b=e.target.closest("button[data-mosaic-filter]");if(b)set(b.dataset.mosaicFilter);});set("all");})();</script></section>';
+ return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p><nav class="mosaic-discovery" aria-label="'+mEsc(discoveryLabels[locale][0])+'">'+['#home-media-archive','#seven-compact-title',prefix+'journey/',prefix+'create/'].map((href,i)=>'<a href="'+href+'">'+mEsc(discoveryLabels[locale][i])+'</a>').join('')+'</nav></header>'+controls+'<div class="mixed-life-grid">'+cards+'</div><button class="mosaic-load-more" type="button" data-mosaic-more hidden>'+moreCopy[locale]+'</button>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a><script data-mosaic-runtime>(()=>{const root=document.getElementById("mixed-life-mosaic");if(!root)return;const bar=root.querySelector("[data-mosaic-filters]"),status=root.querySelector("[data-mosaic-count]"),buttons=[...bar.querySelectorAll("button")],cards=[...root.querySelectorAll("[data-mosaic-kind]")];const suffix='+JSON.stringify(filters[7]).replace(/</g,'\\u003c')+';const search=root.querySelector(".mixed-life-search"),input=search.querySelector("input");let active="all",limit=24;const more=root.querySelector("[data-mosaic-more]");const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase().trim();const set=key=>{active=key;const q=norm(input.value);let n=0,matched=0;for(const card of cards){const match=(key==="all"||card.dataset.mosaicKind===key)&&(!q||norm(card.textContent+" "+card.dataset.mosaicKind).includes(q));if(match)matched++;const show=match&&n<limit;if(!show){const open=card.querySelector("button[aria-expanded=true]");if(open)open.click();}card.hidden=!show;if(show)n++;}for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mosaicFilter===key));status.textContent=n+" / "+matched+" "+suffix;if(more)more.hidden=n>=matched;};search.hidden=false;input.addEventListener("input",()=>{limit=24;set(active)});bar.hidden=false;status.hidden=false;bar.addEventListener("click",e=>{const b=e.target.closest("button[data-mosaic-filter]");if(b){limit=24;set(b.dataset.mosaicFilter);}});if(more)more.addEventListener("click",()=>{limit+=24;set(active)});set("all");})();</script></section>';
 }
 export function lifePublications(locale) {
   const lang = locales.indexOf(locale);

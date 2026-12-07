@@ -73,3 +73,11 @@ html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card:focus-w
 body.home-page #mixed-life-mosaic .mixed-life-actions a{display:inline-flex;align-items:center;min-height:44px}
 body.home-page #mixed-life-mosaic :focus-visible{outline:3px solid #77995c;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.home-page #mixed-life-mosaic *{animation:none!important;transition:none!important}}
+
+/* Light editorial surface: retain readable controls in light and dark contexts. */
+body.home-page #mixed-life-mosaic .mosaic-discovery a{background:#f2efe8!important;color:#19231f!important;border-color:#829181!important;min-height:44px}
+body.home-page #mixed-life-mosaic .mixed-life-search input::placeholder{color:#586359;opacity:1}
+body.home-page #mixed-life-mosaic .mixed-life-count{color:#536256;background:#f2efe8;padding:.25rem .5rem;border-radius:3px;width:fit-content}
+body.home-page #mixed-life-mosaic .mixed-life-filters button[aria-pressed=true]{outline:2px solid #577047;outline-offset:2px}
+body.home-page #mixed-life-mosaic .mosaic-load-more{display:block;margin:1.25rem auto;min-height:48px;padding:.7rem 1.8rem;background:#19231f;color:#fff;border:1px solid #829181;border-radius:4px;font:inherit;cursor:pointer}
+body.home-page #mixed-life-mosaic .mosaic-load-more[hidden]{display:none!important}

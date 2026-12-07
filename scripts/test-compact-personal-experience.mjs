@@ -63,17 +63,18 @@ test('life mosaic offers thirteen distinct opt-in players and matching public so
  });
 
 
-test('first homepage mosaic has twenty-four source-backed cards, four added interviews and localized topic filters',async()=>{
+test('first homepage mosaic has expanding source-backed cards, four added interviews and localized topic filters',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  for(const locale of ['he','en','ru','ar']){
   const html=mixedLifeMosaic(locale);
   const kinds=[...html.matchAll(/data-mosaic-kind="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(kinds.length,24);
-  assert.equal(kinds.filter(x=>x==='interview').length,8);
-  assert.equal(kinds.filter(x=>x==='press').length,3);
-  assert.equal(kinds.filter(x=>x==='post').length,3);
-  assert.equal(kinds.filter(x=>x==='music').length,2);
-  assert.equal(kinds.filter(x=>x==='video').length,8);
+  assert.ok(kinds.length>=85, String(kinds.length));
+  assert.ok(html.includes("data-mosaic-more hidden"));
+  assert.ok(kinds.filter(x=>x==='interview').length>=8);
+  assert.ok(kinds.filter(x=>x==='press').length>=3);
+  assert.ok(kinds.filter(x=>x==='post').length>=3);
+  assert.ok(kinds.filter(x=>x==='music').length>=2);
+  assert.ok(kinds.filter(x=>x==='video').length>=8);
   assert.equal((html.match(/data-mosaic-filter="/g)||[]).length,6);
   assert.match(html,/data-mosaic-filter="all" aria-pressed="true"/);
   assert.match(html,/data-mosaic-filters hidden/);
