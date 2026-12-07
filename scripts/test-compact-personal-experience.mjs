@@ -68,7 +68,7 @@ test('first homepage mosaic has expanding source-backed cards, four added interv
  for(const locale of ['he','en','ru','ar']){
   const html=mixedLifeMosaic(locale);
   const kinds=[...html.matchAll(/data-mosaic-kind="([^"]+)"/g)].map(m=>m[1]);
-  assert.ok(kinds.length>=85, String(kinds.length));
+  assert.ok(kinds.length>=200, String(kinds.length));
   assert.ok(html.includes("data-mosaic-more hidden"));
   assert.ok(kinds.filter(x=>x==='interview').length>=8);
   assert.ok(kinds.filter(x=>x==='press').length>=3);

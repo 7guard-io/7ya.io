@@ -186,6 +186,19 @@ function appendPublicMoment(r,layer){
 }
 for(const r of socialRows.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))))appendPublicMoment(r,'social');
 for(const r of ledgerRows)appendPublicMoment(r,'ledger');
+// Dated public owner-upload observations already used by the impact library.
+// Exclude undated/unsourced records and titles with personal identifiers or family/private themes.
+const observedUploads=readRegistry('impact-public-posts-20261205.json').records;
+const privateUploadTitle=/family|father|mother|daughter|son\b|children|kid\b|minor|birthday|medical|diagnosis|address|phone|password|אבא|אמא|אבהות|משפחה|הילדים שלי|הבן שלי|הבת שלי|יום הולדת|כתובת|טלפון|אבחון|ליאון|מיאל|טאי|семь[яи]|отец|папа|мама|сын|дочь|дети|день рождения/i;
+const reviewedUploads=observedUploads.filter(r=>['YouTube','TikTok'].includes(r.platform)&&
+ ['YouTube via vidIQ','YouTube public counters','YouTube public uploads via vidIQ','TikTok via Metricool'].includes(r.source)&&
+ /^\d{4}-\d{2}-\d{2}$/.test(r.asOf||'')&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')&&
+ typeof r.title==='string'&&r.title.trim()&&!privateUploadTitle.test(r.title)&&
+ (r.platform==='YouTube'?youtubeId(r.url)===r.id:/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/\d+\/?$/.test(r.url)&&r.url.includes('/'+r.id)));
+for(const r of reviewedUploads.sort((a,b)=>b.date.localeCompare(a.date))){
+ appendPublicMoment({...r,owned:true,kind:'owner_video'},'social');
+}
+
 const originalMarkup=(value)=>{const lang=/[\u0590-\u05ff]/u.test(value)?'he':/[\u0400-\u04ff]/u.test(value)?'ru':/[\u0600-\u06ff]/u.test(value)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+mEsc(value)+'</span>';};
 const moreCopy={he:'עוד רגעים',en:'More moments',ru:'Ещё моменты',ar:'المزيد من اللحظات'};
 const mosaicKeys=['all','interview','press','post','music','video'];
