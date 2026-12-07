@@ -2,7 +2,9 @@
 """7YA public-record lookup. Read-only, metadata-only; no media downloads.
 
 Run from a checkout: python scripts/public-record-lookup.py --platform Facebook
-Use --query, --metric, --external, --queue, --id or --stats.
+Use --query, --metric, --external, --queue, --id, --url, --dataset or --stats.
+Rows are observations, not unique posts; do not sum cross-dataset metrics.
+Verified means the dataset records a check, not that this script opened media.
 This is a source locator, not proof of having read a full post.
 """
 import argparse
@@ -16,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     ("master", "master-public-record-20260918.json", "records"),
     ("curated", "social-corpus-20260918.json", "moments"),
+    ("verified", "verified-public-media-20261204.json", "records"),
 ]
 
 def canonical(value):
@@ -43,7 +46,12 @@ def load(folder):
 def is_external(row):
     if "owned" in row:
         return row["owned"] is False
-    return bool(re.search(r"external|third.party|syndicat|redistribut", str(row.get("relationship", "")), re.I))
+    relation = str(row.get("relationship", "")).strip().casefold()
+    if re.match(r"owned\b|first.party\b|owner.published\b", relation):
+        return False
+    if re.match(r"external\b|third.party\b", relation):
+        return True
+    return None  # unknown, never silently convert to owned or external
 
 def metric(row, key):
     value = (row.get("metrics") or {}).get(key)
@@ -60,6 +68,8 @@ def compact(row):
         "publisher": row.get("publisher"), "title": row.get("title"), "date": row.get("date"),
         "url": row.get("url"), "external": is_external(row), "metrics": row.get("metrics"),
         "metric_as_of": row.get("metric_as_of"), "metric_source": row.get("metric_source"),
+        "verification": row.get("verification"), "source_class": row.get("source_class"),
+        "archive_only": row.get("archive_only"), "relationship": row.get("relationship"),
         "archived_summary": row.get("summary"),
         "archived_comment_excerpt_count": len(row.get("audience_reactions") or []),
         "full_post_read": "not established by these indexes",
@@ -71,6 +81,8 @@ def main():
     p.add_argument("--folder", type=Path, default=ROOT / "knowledge")
     p.add_argument("--query", default="")
     p.add_argument("--platform")
+    p.add_argument("--dataset", choices=["master", "curated", "verified"])
+    p.add_argument("--url", help="Exact normalized source URL lookup")
     p.add_argument("--id")
     p.add_argument("--metric", choices=["views","reach","impressions","likes","reactions","likes_reactions","comments","shares","saves"])
     p.add_argument("--external", action="store_true")
@@ -82,7 +94,8 @@ def main():
     rows = load(args.folder)
     if args.stats:
         master = [r for r in rows if r["_dataset"] == "master"]
-        print(json.dumps({"master_rows": len(master), "curated_rows": len(rows)-len(master),
+        print(json.dumps({"master_rows": len(master), "curated_rows": sum(r["_dataset"] == "curated" for r in rows),
+            "verified_rows": sum(r["_dataset"] == "verified" for r in rows),
             "unique_source_urls": len({r["_canonical_url"] for r in rows if r["_canonical_url"]}),
             "master_by_platform": Counter(r.get("platform") or "unknown" for r in master),
             "master_missing_url": sum(not r["_canonical_url"] for r in master),
@@ -91,6 +104,8 @@ def main():
     rows = [r for r in rows if matches(r, args.query)
             and (not args.platform or str(r.get("platform", "")).casefold() == args.platform.casefold())
             and (not args.id or r.get("id") == args.id)
+            and (not args.dataset or r["_dataset"] == args.dataset)
+            and (not args.url or (canonical(args.url) is not None and r["_canonical_url"] == canonical(args.url)))
             and (not args.external or is_external(r))
             and (args.queue != "missing-url" or not r["_canonical_url"])
             and (args.queue != "needs-reading" or r["_canonical_url"])]
