@@ -72,6 +72,35 @@ export function compileImpact(uploads,corpus){
   }
   return [...posts.values()];
 }
+// Only these reviewed public interviews may enter this projection. Keep raw
+// evidence observations separate from the historical upload snapshot.
+const reviewedInterviewIds=new Map([
+ ['ASlpxqylMSg',false],['fZklLCu7jKc',false],
+ ['zx2JmfcHoL0',true],['qOt4MSs7aOg',true]
+]);
+export function mergeInterviewObservations(rows,observations){
+ const all=new Map(rows.map(r=>[r.platform+':'+r.id,r]));
+ for(const x of observations){
+  const p=directPost(x.url);
+  if(!p||p[0]!=='YouTube'||p[1]!==x.id||!reviewedInterviewIds.has(x.id)||
+     x.owned!==reviewedInterviewIds.get(x.id)||x.public_projection!=='pending release and media verification'||
+     x.verification?.method!=='public video metadata returned by exact ID; title, publisher, description and original thumbnail reference returned'||
+     x.verification?.checked_at!==x.metric_as_of||!/^\d{4}-\d{2}-\d{2}$/.test(x.metric_as_of??'')||
+     typeof x.title!=='string'||typeof x.publisher!=='string'||x.metric_source!=='vidIQ public YouTube video metadata by exact video ID')continue;
+  const metrics=Object.fromEntries(['views','likes','comments'].flatMap(k=>Number.isSafeInteger(x.metrics?.[k])&&x.metrics[k]>=0?[[k,x.metrics[k]]]:[]));
+  if(!Object.keys(metrics).length)continue;
+  const key='YouTube:'+x.id,old=all.get(key);
+  const date=/^\d{4}-\d{2}-\d{2}T/.test(x.published_at??'')?x.published_at.slice(0,10):null;
+  const d=String(x.duration??'').match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+  const durationSeconds=d?Number(d[1]||0)*3600+Number(d[2]||0)*60+Number(d[3]||0):0;
+  const newer=!old?.asOf||x.metric_as_of>old.asOf;
+  all.set(key,{...old,platform:'YouTube',id:x.id,url:p[2],title:x.title.slice(0,220),owner:x.owned,publisher:x.publisher.slice(0,100),
+    date:date||old?.date||null,...(durationSeconds>0?{durationSeconds}:{}),
+    ...(newer?{asOf:x.metric_as_of,source:x.metric_source,metrics}:{})});
+ }
+ return [...all.values()];
+}
+
 export function standout(rows){
   return [['TikTok','views'],['Instagram','plays'],['Facebook','reactions'],['YouTube','views']]
     .flatMap(([p,k])=>rows.filter(r=>r.platform===p&&r.metrics?.[k]>0).sort((a,b)=>b.metrics[k]-a.metrics[k]).slice(0,2));
@@ -343,7 +372,8 @@ export async function installImpactLibrary(out){
   const {records}=await read(file);
   const snapshot=snapshotDate;
   const corpus=await read('social-corpus-20260918.json');
-  const initialRows=compileImpact(refreshPublishedTikTok(records),corpus.moments);
+  const interviewEvidence=JSON.parse(await fs.readFile(new URL('../knowledge/youtube-interview-observations-20261207.json',import.meta.url),'utf8'));
+  const initialRows=mergeInterviewObservations(compileImpact(refreshPublishedTikTok(records),corpus.moments),interviewEvidence.records);
   const ledger=(await read('master-public-record-20260918.json')).records;
   const meta=collectMetaStandouts(initialRows,ledger);
   const cross=collectCrossMedia(initialRows,corpus.moments,ledger);
