@@ -1,4 +1,4 @@
-import { installPublicRegistries, publicRegistryPaths } from './public-registry-output.mjs';
+import { installPublicRegistries, shouldCopyPublicSource } from './public-registry-output.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -214,7 +214,7 @@ async function copyDirectory(relative) {
   const source = await requireRegularSource(relative);
   await fs.cp(source, path.join(output, relative), {
     recursive: true,
-    filter: source => !publicRegistryPaths.some(file => path.resolve(root,file) === path.resolve(source)),
+    filter: source => shouldCopyPublicSource(root,source),
     dereference: false,
     errorOnExist: false,
   });
