@@ -48,6 +48,22 @@ const mosaicEntries=[
  {kind:'video',own:true,source:'YouTube',year:'2023',id:'v7158BaZkiQ',image:'/assets/recordings/v7158BaZkiQ.webp',titles:spreads[1][3]},
  {kind:'press',own:false,source:'NRG / Makor Rishon',year:'2011',url:'https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html',titles:['כתבת פרופיל — מהילדות לשירות','Profile — from childhood to service','Статья-портрет — от детства к службе','مقال تعريفي — من الطفولة إلى الخدمة']}
 ];
+// The four interviews are reviewed public uploads in the December 7 evidence file.
+// Publication ownership refers to the uploader, not the interview guest.
+mosaicEntries.push(
+ {kind:'video',tag:'interview',own:false,source:'Shahar Kaikov · YouTube',year:'2022',id:'ASlpxqylMSg',image:'https://i.ytimg.com/vi/ASlpxqylMSg/hqdefault.jpg',titles:['מנפצי תקרות הזכוכית · נוער בסיכון','Breaking Glass Ceilings · youth at risk','Разбивая стеклянные потолки · подростки группы риска','تحطيم السقف الزجاجي · الشباب المعرضون للخطر']},
+ {kind:'video',tag:'interview',own:false,source:'Shahar Kaikov · YouTube',year:'2023',id:'fZklLCu7jKc',image:'https://i.ytimg.com/vi/fZklLCu7jKc/hqdefault.jpg',titles:['מנפצי תקרות הזכוכית · תלמדו להפגין נכון','Breaking Glass Ceilings · protesting effectively','Разбивая стеклянные потолки · как протестовать','تحطيم السقف الزجاجي · كيف نتظاهر بفاعلية']},
+ {kind:'video',tag:'interview',own:true,source:'Igor Vepretski · YouTube',year:'2024',id:'zx2JmfcHoL0',image:'https://i.ytimg.com/vi/zx2JmfcHoL0/hqdefault.jpg',titles:['מיינדסט · שיחה עם שלומי חסטר','Mindset · conversation with Shlomi Haster','Mindset · беседа со Шломи Хастером','Mindset · حوار مع شلومي هاستر']},
+ {kind:'video',tag:'interview',own:true,source:'Igor Vepretski · YouTube',year:'2024',id:'qOt4MSs7aOg',image:'https://i.ytimg.com/vi/qOt4MSs7aOg/hqdefault.jpg',titles:['מנער בסיכון לקרימינולוג ויזם חברתי','From youth at risk to criminologist and social entrepreneur','От подростка группы риска к криминологу и социальному предпринимателю','من شاب معرض للخطر إلى عالم جريمة ورائد اجتماعي']}
+);
+const mosaicFilters={
+ he:['כל הרגעים','ראיונות ופודקאסטים','כתבות','פוסטים','מוזיקה','סרטונים נוספים','סינון הפסיפס','פריטים'],
+ en:['All moments','Interviews and podcasts','Press','Posts','Music','More videos','Filter the mosaic','items'],
+ ru:['Все моменты','Интервью и подкасты','Пресса','Публикации','Музыка','Другие видео','Фильтр мозаики','материалов'],
+ ar:['كل اللحظات','مقابلات وبودكاست','الصحافة','المنشورات','الموسيقى','فيديوهات أخرى','تصفية الفسيفساء','مواد']
+};
+const mosaicKeys=['all','interview','press','post','music','video'];
+const mosaicTag=e=>e.tag||(['K2w_U45Q6ic','xyNS6o07uEo'].includes(e.id)||e.kind==='podcast'?'interview':e.id==='jRjZjpqAgEw'?'music':e.kind);
 const mEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const meetText={
@@ -69,14 +85,16 @@ export function meetIgor(locale){
 
 export function mixedLifeMosaic(locale){
  const lang=locales.indexOf(locale),t=mosaicLabels.map(x=>mEsc(x[lang])),prefix=locale==='he'?'/':'/'+locale+'/';
+ const filters=mosaicFilters[locale],counts=Object.fromEntries(mosaicKeys.map(key=>[key,mosaicEntries.filter(e=>key==='all'||mosaicTag(e)===key).length]));
+ const controls='<div class="mixed-life-filters" data-mosaic-filters hidden role="group" aria-label="'+mEsc(filters[6])+'">'+mosaicKeys.map((key,i)=>'<button type="button" data-mosaic-filter="'+key+'" aria-pressed="'+(i===0)+'">'+mEsc(filters[i])+' <span aria-hidden="true">'+counts[key]+'</span></button>').join('')+'</div><p class="mixed-life-count" data-mosaic-count role="status" hidden></p>';
  const cards=mosaicEntries.map((e,i)=>{
   const title=mEsc(e.titles[lang]),href=mEsc(e.url||'https://www.youtube.com/watch?v='+e.id),slot='mixed-life-player-'+i;
   const visual=e.image?'<img src="'+mEsc(e.image)+'" alt="'+title+'" width="480" height="270" '+(i<2?'loading="eager"':'loading="lazy"')+' decoding="async" referrerpolicy="no-referrer">':'';
   const embed=e.id?' data-seven-embed="https://www.youtube-nocookie.com/embed/'+e.id+'" data-seven-player-title="'+title+'"':'';
   const button=e.id?'<button type="button" data-seven-play data-seven-close="'+t[5]+'" aria-controls="'+slot+'" aria-expanded="false" hidden>'+t[4]+' ▶</button>':'';
-  return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'"'+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+' · '+e.year+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+title+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+  return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'" data-mosaic-kind="'+mosaicTag(e)+'"'+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+' · '+e.year+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+title+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
- return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p></header><div class="mixed-life-grid">'+cards+'</div>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a></section>';
+ return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p></header>'+controls+'<div class="mixed-life-grid">'+cards+'</div>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a><script data-mosaic-runtime>(()=>{const root=document.getElementById("mixed-life-mosaic");if(!root)return;const bar=root.querySelector("[data-mosaic-filters]"),status=root.querySelector("[data-mosaic-count]"),buttons=[...bar.querySelectorAll("button")],cards=[...root.querySelectorAll("[data-mosaic-kind]")];const suffix='+JSON.stringify(filters[7]).replace(/</g,'\\u003c')+';const set=key=>{let n=0;for(const card of cards){const show=key==="all"||card.dataset.mosaicKind===key;if(!show){const open=card.querySelector("button[aria-expanded=true]");if(open)open.click();}card.hidden=!show;if(show)n++;}for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mosaicFilter===key));status.textContent=n+" "+suffix;};bar.hidden=false;status.hidden=false;bar.addEventListener("click",e=>{const b=e.target.closest("button[data-mosaic-filter]");if(b)set(b.dataset.mosaicFilter);});set("all");})();</script></section>';
 }
 export function lifePublications(locale) {
   const lang = locales.indexOf(locale);
@@ -110,4 +128,5 @@ export const albumStyle = `<style>
 
 .meet-igor{padding:clamp(.8rem,2vw,1.5rem);margin:1.5rem 0;border:1px solid #746b56;border-radius:12px;background:#191b18;color:#f5f2e9}.meet-igor h3{font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.2;margin:0 0 .6rem}.meet-igor p{line-height:1.6;color:#e7e1d5}.meet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.meet-grid article{min-width:0;background:#282820;border-radius:8px;overflow:hidden}.meet-frame{display:block;position:relative;aspect-ratio:16/10}.meet-frame img{width:100%;height:100%;object-fit:cover;display:block}.meet-frame span{position:absolute;bottom:1rem;right:1rem;border-radius:50%;background:#171814de;color:#fff;padding:.65rem .85rem}.meet-copy{padding:1rem}.meet-copy h4{font-size:1.25rem;margin:.45rem 0}.meet-copy strong{font-size:clamp(1.45rem,3vw,2.1rem)}.meet-igor small{display:block;color:#d9caab;font-size:.82rem}.meet-igor a:not(.meet-frame){display:inline-flex;align-items:center;min-height:44px;color:#f5ead2!important;text-decoration:underline}.meet-voice blockquote{font-size:1.3rem;line-height:1.5;margin:.7rem 0;color:#f9e8c1}.meet-profiles-title{margin-top:1.5rem!important}.meet-links{display:flex;flex-wrap:wrap;gap:.35rem}.meet-links a{padding:.35rem .7rem;border:1px solid #82765b;border-radius:5px;text-decoration:none!important}.meet-igor summary{cursor:pointer;min-height:44px;padding:.7rem 0}.meet-igor :focus-visible{outline:3px solid #ead5a3;outline-offset:2px}@media(max-width:720px){.meet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.meet-voice{grid-column:1/-1}.meet-copy{padding:.75rem}}@media(max-width:360px){.meet-grid{grid-template-columns:1fr}}
 
+.mixed-life-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .65rem}.mixed-life-filters button{min-height:44px;border:1px solid #777062;background:#22231e;color:#f1f0e9;border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.9rem;cursor:pointer}.mixed-life-filters button[aria-pressed="true"]{background:#d8c9ac;color:#201c16;border-color:#d8c9ac;font-weight:700}.mixed-life-filters span{font-size:.78em;opacity:.8}.mixed-life-count{font-size:.85rem;color:#c5c0b5;margin:.25rem 0 .75rem}.mixed-life-card[data-mosaic-kind="interview"] .mixed-life-cover img{object-position:center}.mixed-life-card[hidden]{display:none!important}@media(max-width:700px){.mixed-life-filters{gap:.35rem}.mixed-life-filters button{padding:.4rem .65rem;font-size:.85rem}}
 </style>`;
