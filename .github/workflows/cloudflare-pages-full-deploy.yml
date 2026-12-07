@@ -1,5 +1,5 @@
 name: Cloudflare Pages Full Site Bootstrap
-# Recovery: 2026-12-07 owner-approved mosaic release; trigger production verification.
+# Recovery: 2026-12-08 owner-approved 297-moment release; trigger production verification.
 
 # Production deploys are normally handled directly by the Cloudflare GitHub App from main.
 # Recovery trigger refreshed 2026-11-23: merge this workflow change to main to execute one governed production deployment and verify the exact source commit.
