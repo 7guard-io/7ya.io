@@ -48,3 +48,16 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait {grid-area:1/1!important;max-width:none!important}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy {grid-area:2/1!important}
 }
+
+/* Continue the personal editorial language into the first, source-linked mosaic. */
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-search {margin:0 0 .8rem}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-search input {box-sizing:border-box;width:min(100%,36rem);min-height:48px;padding:.75rem 1rem;border:1px solid #9da992;border-radius:4px;background:#f2efe8;color:#19231f;font:inherit}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card {background:#f2efe8;border-color:#d5d3ca;color:#19231f;border-radius:4px}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-cover {color:#19231f!important}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-caption small {color:#49633e;font-weight:650}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-caption h3 {color:#19231f;font-family:Arial,sans-serif;line-height:1.35}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-actions a {color:#425047!important}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-actions button {background:#19231f;color:#fff}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-filters button[aria-pressed="true"] {background:#f2efe8;color:#19231f;border-color:#f2efe8}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card[hidden] {display:none!important}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card:focus-within {outline:2px solid #9cba82;outline-offset:2px}
