@@ -63,23 +63,23 @@ test('life mosaic offers thirteen distinct opt-in players and matching public so
  });
 
 
-test('first homepage mosaic has sixteen source-backed cards, four added interviews and localized topic filters',async()=>{
+test('first homepage mosaic has twenty-two source-backed cards, four added interviews and localized topic filters',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  for(const locale of ['he','en','ru','ar']){
   const html=mixedLifeMosaic(locale);
   const kinds=[...html.matchAll(/data-mosaic-kind="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(kinds.length,16);
-  assert.equal(kinds.filter(x=>x==='interview').length,7);
+  assert.equal(kinds.length,22);
+  assert.equal(kinds.filter(x=>x==='interview').length,8);
   assert.equal(kinds.filter(x=>x==='press').length,3);
   assert.equal(kinds.filter(x=>x==='post').length,3);
-  assert.equal(kinds.filter(x=>x==='music').length,1);
-  assert.equal(kinds.filter(x=>x==='video').length,2);
+  assert.equal(kinds.filter(x=>x==='music').length,2);
+  assert.equal(kinds.filter(x=>x==='video').length,6);
   assert.equal((html.match(/data-mosaic-filter="/g)||[]).length,6);
   assert.match(html,/data-mosaic-filter="all" aria-pressed="true"/);
   assert.match(html,/data-mosaic-filters hidden/);
   assert.match(html,/data-mosaic-count role="status" hidden/);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,9);
+  assert.equal(ids.length,15);
   assert.equal(new Set(ids).size,ids.length);
   for(const id of ['ASlpxqylMSg','fZklLCu7jKc','zx2JmfcHoL0','qOt4MSs7aOg']){
    assert.ok(ids.includes(id));
@@ -90,6 +90,9 @@ test('first homepage mosaic has sixteen source-backed cards, four added intervie
   assert.equal(topLevelChildren(html).length,1);
   const runtime=html.match(/<script data-mosaic-runtime>([\s\S]*?)<\/script>/)[1];
   assert.doesNotThrow(()=>new Function(runtime));
+  assert.match(html,/class="mixed-life-search" hidden/);
+  assert.match(runtime,/input.addEventListener\("input"/);
+  for(const id of ["fxFAUrb1h0M","ZbJOUaNPmD8","SOx8DUXFIEw","AE5hDzLM5XU","R58T4DQu33w","5qxA4hgUhV8"]) assert.ok(ids.includes(id),id);
  }
 });
 

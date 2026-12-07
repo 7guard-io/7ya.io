@@ -56,6 +56,97 @@ mosaicEntries.push(
  {kind:'video',tag:'interview',own:true,source:'Igor Vepretski · YouTube',year:'2024',id:'zx2JmfcHoL0',image:'https://i.ytimg.com/vi/zx2JmfcHoL0/hqdefault.jpg',titles:['מיינדסט · שיחה עם שלומי חסטר','Mindset · conversation with Shlomi Haster','Mindset · беседа со Шломи Хастером','Mindset · حوار مع شلومي هاستر']},
  {kind:'video',tag:'interview',own:true,source:'Igor Vepretski · YouTube',year:'2024',id:'qOt4MSs7aOg',image:'https://i.ytimg.com/vi/qOt4MSs7aOg/hqdefault.jpg',titles:['מנער בסיכון לקרימינולוג ויזם חברתי','From youth at risk to criminologist and social entrepreneur','От подростка группы риска к криминологу и социальному предпринимателю','من شاب معرض للخطر إلى عالم جريمة ورائد اجتماعي']}
 );
+// Existing public impact archive, with source-matched local posters.
+const additionalLifeEntries=[
+  {
+    "kind": "video",
+    "own": true,
+    "source": "YouTube",
+    "year": "2026",
+    "id": "fxFAUrb1h0M",
+    "image": "/assets/recordings/fxFAUrb1h0M.webp",
+    "titles": [
+      "הסיפור שלי בקול שלי",
+      "My story in my own words",
+      "Моя история моими словами",
+      "قصتي بكلماتي"
+    ]
+  },
+  {
+    "kind": "video",
+    "own": true,
+    "source": "YouTube",
+    "year": "2026",
+    "id": "ZbJOUaNPmD8",
+    "image": "/assets/recordings/ZbJOUaNPmD8.jpg",
+    "titles": [
+      "StartOn בבית הנשיא",
+      "StartOn at the President’s Residence",
+      "StartOn в резиденции президента",
+      "StartOn في مقر الرئيس"
+    ]
+  },
+  {
+    "kind": "video",
+    "own": true,
+    "source": "YouTube",
+    "year": "2026",
+    "id": "SOx8DUXFIEw",
+    "image": "/assets/recordings/SOx8DUXFIEw.webp",
+    "titles": [
+      "חללים אינטראקטיביים לנוער בסיכון",
+      "Interactive spaces for at-risk youth",
+      "Интерактивные пространства для подростков группы риска",
+      "مساحات تفاعلية للشباب المعرضين للخطر"
+    ]
+  },
+  {
+    "kind": "video",
+    "tag": "interview",
+    "own": true,
+    "source": "YouTube · Channel 13 interview",
+    "year": "",
+    "id": "AE5hDzLM5XU",
+    "image": "/assets/recordings/AE5hDzLM5XU.webp",
+    "titles": [
+      "בראיון לערוץ 13 על הונאת קשישים",
+      "Channel 13 interview on fraud against older people",
+      "Интервью 13-му каналу о мошенничестве против пожилых",
+      "مقابلة مع القناة 13 حول الاحتيال على كبار السن"
+    ]
+  },
+  {
+    "kind": "video",
+    "tag": "music",
+    "own": true,
+    "source": "YouTube",
+    "year": "2020",
+    "id": "R58T4DQu33w",
+    "image": "/assets/recordings/R58T4DQu33w.jpg",
+    "titles": [
+      "אני עידו · יצירה מוזיקלית",
+      "Ani Ido · original music",
+      "Ани Идо · авторская музыка",
+      "أنا عيدو · موسيقى أصلية"
+    ]
+  },
+  {
+    "kind": "video",
+    "own": true,
+    "source": "YouTube",
+    "year": "2020",
+    "id": "5qxA4hgUhV8",
+    "image": "/assets/recordings/5qxA4hgUhV8.jpg",
+    "titles": [
+      "חינוך רוסי · גם לצחוק על עצמנו",
+      "Russian upbringing · a moment of humor",
+      "Русское воспитание · юмор",
+      "التربية الروسية · لحظة فكاهة"
+    ]
+  }
+];
+mosaicEntries.splice(2,0,...additionalLifeEntries);
+const mosaicSearchLabels={"he":["חיפוש ברגעים לפי שם, נושא או שנה","אין רגעים תואמים"],"en":["Search moments by title, topic or year","No matching moments"],"ru":["Поиск по названию, теме или году","Нет совпадений"],"ar":["ابحث بالعنوان أو الموضوع أو السنة","لا توجد نتائج مطابقة"]};
 const mosaicFilters={
  he:['כל הרגעים','ראיונות ופודקאסטים','כתבות','פוסטים','מוזיקה','סרטונים נוספים','סינון הפסיפס','פריטים'],
  en:['All moments','Interviews and podcasts','Press','Posts','Music','More videos','Filter the mosaic','items'],
@@ -87,15 +178,15 @@ const discoveryLabels={"he":["\u05d0\u05e8\u05db\u05d9\u05d5\u05df \u05db\u05dc 
 export function mixedLifeMosaic(locale){
  const lang=locales.indexOf(locale),t=mosaicLabels.map(x=>mEsc(x[lang])),prefix=locale==='he'?'/':'/'+locale+'/';
  const filters=mosaicFilters[locale],counts=Object.fromEntries(mosaicKeys.map(key=>[key,mosaicEntries.filter(e=>key==='all'||mosaicTag(e)===key).length]));
- const controls='<div class="mixed-life-filters" data-mosaic-filters hidden role="group" aria-label="'+mEsc(filters[6])+'">'+mosaicKeys.map((key,i)=>'<button type="button" data-mosaic-filter="'+key+'" aria-pressed="'+(i===0)+'">'+mEsc(filters[i])+' <span aria-hidden="true">'+counts[key]+'</span></button>').join('')+'</div><p class="mixed-life-count" data-mosaic-count role="status" hidden></p>';
+ const controls='<div class="mixed-life-search" hidden><input type="search" maxlength="120" aria-label="'+mEsc(mosaicSearchLabels[locale][0])+'" placeholder="'+mEsc(mosaicSearchLabels[locale][0])+'"></div><div class="mixed-life-filters" data-mosaic-filters hidden role="group" aria-label="'+mEsc(filters[6])+'">'+mosaicKeys.map((key,i)=>'<button type="button" data-mosaic-filter="'+key+'" aria-pressed="'+(i===0)+'">'+mEsc(filters[i])+' <span aria-hidden="true">'+counts[key]+'</span></button>').join('')+'</div><p class="mixed-life-count" data-mosaic-count role="status" hidden></p>';
  const cards=mosaicEntries.map((e,i)=>{
   const title=mEsc(e.titles[lang]),href=mEsc(e.url||'https://www.youtube.com/watch?v='+e.id),slot='mixed-life-player-'+i;
   const visual=e.image?'<img src="'+mEsc(e.image)+'" alt="'+title+'" width="480" height="270" '+(i<2?'loading="eager"':'loading="lazy"')+' decoding="async" referrerpolicy="no-referrer">':'';
   const embed=e.id?' data-seven-embed="https://www.youtube-nocookie.com/embed/'+e.id+'" data-seven-player-title="'+title+'"':'';
   const button=e.id?'<button type="button" data-seven-play data-seven-close="'+t[5]+'" aria-controls="'+slot+'" aria-expanded="false" hidden>'+t[4]+' ▶</button>':'';
-  return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'" data-mosaic-kind="'+mosaicTag(e)+'"'+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+' · '+e.year+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+title+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+  return '<article class="mixed-life-card mixed-life-'+e.kind+(e.image?' has-photo':'')+'" data-mosaic-kind="'+mosaicTag(e)+'"'+embed+'><a class="mixed-life-cover" href="'+href+'" target="_blank" rel="noopener noreferrer">'+visual+'<div class="mixed-life-caption"><small><bdi>'+mEsc(e.source)+(e.year?' · '+e.year:'')+'</bdi> · '+t[e.own?2:3]+'</small><h3>'+title+'</h3></div></a><div class="mixed-life-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+t[6]+' ↗</a></div>'+(e.id?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
- return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p><nav class="mosaic-discovery" aria-label="'+mEsc(discoveryLabels[locale][0])+'">'+['#home-media-archive','#seven-compact-title',prefix+'journey/',prefix+'create/'].map((href,i)=>'<a href="'+href+'">'+mEsc(discoveryLabels[locale][i])+'</a>').join('')+'</nav></header>'+controls+'<div class="mixed-life-grid">'+cards+'</div>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a><script data-mosaic-runtime>(()=>{const root=document.getElementById("mixed-life-mosaic");if(!root)return;const bar=root.querySelector("[data-mosaic-filters]"),status=root.querySelector("[data-mosaic-count]"),buttons=[...bar.querySelectorAll("button")],cards=[...root.querySelectorAll("[data-mosaic-kind]")];const suffix='+JSON.stringify(filters[7]).replace(/</g,'\\u003c')+';const set=key=>{let n=0;for(const card of cards){const show=key==="all"||card.dataset.mosaicKind===key;if(!show){const open=card.querySelector("button[aria-expanded=true]");if(open)open.click();}card.hidden=!show;if(show)n++;}for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mosaicFilter===key));status.textContent=n+" "+suffix;};bar.hidden=false;status.hidden=false;bar.addEventListener("click",e=>{const b=e.target.closest("button[data-mosaic-filter]");if(b)set(b.dataset.mosaicFilter);});set("all");})();</script></section>';
+ return '<section id="mixed-life-mosaic" class="mixed-life-mosaic" aria-labelledby="mixed-life-title"><header><h2 id="mixed-life-title">'+t[0]+'</h2><p>'+t[1]+'</p><nav class="mosaic-discovery" aria-label="'+mEsc(discoveryLabels[locale][0])+'">'+['#home-media-archive','#seven-compact-title',prefix+'journey/',prefix+'create/'].map((href,i)=>'<a href="'+href+'">'+mEsc(discoveryLabels[locale][i])+'</a>').join('')+'</nav></header>'+controls+'<div class="mixed-life-grid">'+cards+'</div>'+meetIgor(locale)+'<a class="mixed-life-more" href="'+prefix+'media/">'+t[7]+' ↗</a><script data-mosaic-runtime>(()=>{const root=document.getElementById("mixed-life-mosaic");if(!root)return;const bar=root.querySelector("[data-mosaic-filters]"),status=root.querySelector("[data-mosaic-count]"),buttons=[...bar.querySelectorAll("button")],cards=[...root.querySelectorAll("[data-mosaic-kind]")];const suffix='+JSON.stringify(filters[7]).replace(/</g,'\\u003c')+';const search=root.querySelector(".mixed-life-search"),input=search.querySelector("input");let active="all";const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase().trim();const set=key=>{active=key;const q=norm(input.value);let n=0;for(const card of cards){const show=(key==="all"||card.dataset.mosaicKind===key)&&(!q||norm(card.textContent+" "+card.dataset.mosaicKind).includes(q));if(!show){const open=card.querySelector("button[aria-expanded=true]");if(open)open.click();}card.hidden=!show;if(show)n++;}for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mosaicFilter===key));status.textContent=n+" "+suffix;};search.hidden=false;input.addEventListener("input",()=>set(active));bar.hidden=false;status.hidden=false;bar.addEventListener("click",e=>{const b=e.target.closest("button[data-mosaic-filter]");if(b)set(b.dataset.mosaicFilter);});set("all");})();</script></section>';
 }
 export function lifePublications(locale) {
   const lang = locales.indexOf(locale);
