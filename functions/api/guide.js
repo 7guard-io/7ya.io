@@ -1,4 +1,4 @@
-const CHAT_RELEASE = '7ya-chat-20261009-v7';
+const CHAT_RELEASE = '7ya-chat-20261207-v8';
 const VOICE_STYLE_REVISION = '2026-12-07.1';
 const headers = {
   'content-type': 'application/json; charset=utf-8',
