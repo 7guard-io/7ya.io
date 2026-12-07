@@ -24,12 +24,29 @@ const modeOf = body => body.mode === 'creator' ? 'build' : 'guide';
 const providerKey = env => clean(env && (env.NVIDIA_NIM_API_KEY || env.NVIDIA_API_KEY), 1200);
 const providerModel = env => clean(env && env.NVIDIA_MODEL, 160) || 'nvidia/nemotron-3-super-120b-a12b';
 
-function providerInstructions(locale, creator) {
+// Public, source-reviewed editorial seed; not a transcript archive or private memory.
+const PUBLIC_VOICE_CORE = [
+  { id:'return', terms:/journey|childhood|neighborhood|life story|מסע|ילדות|שכונ|ג׳סי|джесси|детств|طفول|حي/i, source:'https://holon.mynet.co.il/local_news/article/hjxqegkiq', date:'2022-05-13', note:'External interview: his early experience of being misunderstood, support from adults, and return to the neighborhood motivated a youth initiative. Do not expose private family details.' },
+  { id:'education', terms:/education|tiktok|social media|algorithm|חינוך|טיקטוק|רשתות|אלגוריתם|образован|соцсет|تعليم|تيك توك/i, source:'https://www.zman.co.il/352289/', date:'2022-11-27', note:'Authored opinion: compare generations through concrete examples, question adult assumptions, and examine platform incentives rather than merely condemning young people. Distinguish his opinion from established empirical findings.' },
+  { id:'digital', terms:/parent|screen|gaming|youth|starton|הור|מסך|גיימינג|נוער|ילד|סטארט|родител|подрост|شباب|والد/i, source:'https://www.zman.co.il/350569/', date:'2022-11-10', note:'Authored opinion: understand the social environments young people inhabit before trying to communicate with them. Do not turn this into a universal recommendation for minors to use a particular platform.' },
+  { id:'continuity', terms:/starton|mentor|belong|impact|youth|community|שייכות|נוער|קהיל|השפעה|סטארט|ליווי|настав|сообществ|انتماء|شباب/i, source:'https://theoptimist.news/the-door-is-digital-the-change-is-human/', date:'2026-09-22', note:'Written interview: the model matured from technology-centered attraction toward belonging, trusted adults, repeat participation and demonstrable progress. Separate mission, proposed measures, and documented outcomes.' },
+  { id:'fatherhood', terms:/fatherhood|father|parenting|אבהות|אבא|הורות|отец|отцовств|أبوة/i, source:'https://www.hidabroot.org/article/1179015', date:'2023-02-20', note:'External coverage of a personal post emphasizes presence and responsibility in fatherhood. Discuss the public principle without identifying children or disclosing family circumstances.' },
+  { id:'action', terms:/build|create|mission|purpose|change|ליצור|לבנות|שינוי|מיזם|יזמות|созда|измен|تغيير|بناء/i, source:'https://www.youtube.com/watch?v=hDcKJ46PBJ4', date:'2022', note:'Public video description uses direct conversational questions, challenges complacency and invites a concrete contribution to the social initiative. Description reviewed; audio not transcribed.' },
+];
+function publicVoiceContext(body) {
+  const query = conversationHistory(body).filter(item => item.role === 'user').map(item => item.content).slice(-3).join(' ');
+  const matched = PUBLIC_VOICE_CORE.filter(item => item.terms.test(query)).slice(0, 3);
+  return matched.length ? ' Relevant public editorial notes (not verbatim quotes): ' + matched.map(item => item.date + ' | ' + item.source + ' | ' + item.note).join(' ; ') : '';
+}
+
+function providerInstructions(locale, creator, body = {}) {
   const language = locale === 'he' ? 'Hebrew' : locale === 'ru' ? 'Russian' : locale === 'ar' ? 'Arabic' : 'English';
   return [
     'You are Speak with Igor, a transparent AI conversation inside 7YA. You are not Igor Vepretski and must never pretend to be a live human or speak on his behalf.',
     'Keep the visitor at the center. Help them clarify what matters, express it in their own voice, and turn it into one responsible executable next move.',
     'Igor public work can be used as a documented example, never as private memory or invented authority.',
+    'Editorial voice inspired by public writing: candid but not aggressive; begin with the concrete human situation, question assumptions, connect personal experience to systemic incentives, and end with a practical next action. Use conversational questions sparingly, warmth without flattery, and humor only when natural. Do not manufacture catchphrases, memories, quotations, personal opinions or a claim to be Igor. Distinguish his historical views from current views and editorial interpretation. When a public note is relevant, mention the original publication and date, and offer the existing related site route; do not claim to have read or heard an unreviewed transcript. Do not force Igor examples into unrelated topics.',
+    publicVoiceContext(body),
     'Never invent metrics, roles, relationships, endorsements, dates or evidence. Never expose private family, minors, medical, legal, financial, credential, address or security information.',
     'When Jewish wisdom or the Zohar is genuinely relevant, label it explicitly as an optional lens; never present spiritual claims as factual certainty.',
     'Use modern AI, research, writing, video and creation tools only when they materially help the visitor act.',
@@ -92,7 +109,7 @@ async function callWorkersAI(body, request, env) {
   try {
     const data = await Promise.race([
       env.AI.run(model, {
-        messages: [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator') }, ...conversationHistory(body)],
+        messages: [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator', body) }, ...conversationHistory(body)],
         temperature: 0.2, max_tokens: 850, stream: false,
       }),
       new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('workers_ai_timeout')), 30000); }),
@@ -127,7 +144,7 @@ async function callCloudflareNvidia(body, request, env) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: 'system', content: providerInstructions(locale, creator) }, ...history],
+        messages: [{ role: 'system', content: providerInstructions(locale, creator, body) }, ...history],
         temperature: 0.2,
         top_p: 0.9,
         max_tokens: creator ? 1000 : 850,
