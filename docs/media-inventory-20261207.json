@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "scope": "Public existing repository sources plus indexed external discovery. Not proof of playback, rights, full coverage or unique works. Different platform publications remain separate. No raw private records or audience comments.",
+  "summary": {
+    "source_rows": 994,
+    "source_rows_included": 0,
+    "excluded_or_missing_url": 994,
+    "unique_keys": 0,
+    "existing_public_sources": 0,
+    "discovered_links": 22,
+    "new_candidates": 22,
+    "with_explicit_image_ref": 0,
+    "with_dated_metric_ref": 0,
+    "types": {}
+  },
+  "sourceStats": [
+    {
+      "path": "knowledge/master-public-record-20260918.json",
+      "sha": "042e5e0db9cc5d80b8ee2a38583e3c9656ef5b87",
+      "rows": 434,
+      "included": 0
+    },
+    {
+      "path": "knowledge/social-corpus-20260918.json",
+      "sha": "b2fa2e70aa4895e1f49d21dfb13d4f4a6486d5f5",
+      "rows": 77,
+      "included": 0
+    },
+    {
+      "path": "knowledge/verified-public-media-20261204.json",
+      "sha": "d79d49a1730a7b384c5858747bf8c93f372f191b",
+      "rows": 22,
+      "included": 0
+    },
+    {
+      "path": "knowledge/impact-public-posts-20261205.json",
+      "sha": "cbc4b10c33bbe1c1873f686dc4477a3e130cfcc1",
+      "rows": 457,
+      "included": 0
+    },
+    {
+      "path": "knowledge/metricool-public-tiktok-snapshot-20261204.json",
+      "sha": "8ac9645e5821bafd2cd84f37ccf47cecc8314f3a",
+      "rows": 4,
+      "included": 0
+    }
+  ],
+  "discovery_sources": [
+    "https://www.izi.co.il/site/vepretski",
+    "https://linktr.ee/igor.vepretski",
+    "https://www.izi.co.il/site/starton",
+    "https://www.youtube.com/channel/UCyxk2AupRjm7KQ5EeWrV1Fw"
+  ],
+  "blockers": [
+    "TubeAlfred: zero credits; channel request not executed",
+    "EmbedSocial all-time item query returned 0",
+    "Remote computer and original private photo/video archives not scanned in this pass",
+    "YouTube embed playback and external publisher images not verified",
+    "Unresolved ownership, dates and archive-only rows require review; no public projection from this file"
+  ],
+  "records": []
+}
