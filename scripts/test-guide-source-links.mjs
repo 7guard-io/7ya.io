@@ -60,3 +60,21 @@ test('Russian contextual turn keeps public biography sources',async()=>{
   const data=await answer({message:'Что было после его переезда?',locale:'ru',messages:[{role:'user',content:'Расскажи об Игоре'}]});
   assert.ok(data.links.some(link=>link.href==='/igor-vepretski/'));
 });
+
+test('public education question returns original article pointers',async()=>{
+  const data=await answer({message:'מה איגור כתב על חינוך וטיקטוק?',locale:'he'});
+  assert.ok(data.related_sources.some(x=>x.href==='https://www.zman.co.il/352289/'));
+  assert.equal(typeof data.voice_revision,'string');
+});
+test('music request returns a public video pointer, not invented facts',async()=>{
+  const data=await answer({message:'Show me music by Igor',locale:'en'});
+  assert.ok(data.related_sources.some(x=>x.href==='https://www.youtube.com/watch?v=jRjZjpqAgEw' && x.kind==='video'));
+});
+test('unrelated sales topic does not surface stale archive cards',async()=>{
+  const data=await answer({message:'How do I sell to agencies?',locale:'en',messages:[{role:'user',content:'Tell me about Igor and StartOn'}]});
+  assert.deepEqual(data.related_sources,[]);
+});
+test('casual joke is not automatically linked to the archive',async()=>{
+  const data=await answer({message:'תצחיק אותי קצת',locale:'he'});
+  assert.deepEqual(data.related_sources,[]);
+});

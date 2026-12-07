@@ -1,4 +1,5 @@
-const CHAT_RELEASE = '7ya-chat-20261009-v7';
+const CHAT_RELEASE = '7ya-chat-20261207-v8';
+const VOICE_STYLE_REVISION = '2026-12-07.1';
 const headers = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store',
@@ -18,18 +19,58 @@ const links = {
 
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers });
 const clean = (value, max = 1600) => String(value || '').trim().slice(0, max);
-const safePath = value => /^\/[a-z0-9/_#?-]*$/i.test(String(value || '')) ? String(value).slice(0, 220) : '/';
+const safePath = value => /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(String(value || '')) ? String(value).slice(0, 220) : '/';
 const localeOf = value => /^ru/i.test(String(value || '')) ? 'ru' : /^ar/i.test(String(value || '')) ? 'ar' : /^en/i.test(String(value || '')) ? 'en' : 'he';
 const modeOf = body => body.mode === 'creator' ? 'build' : 'guide';
 const providerKey = env => clean(env && (env.NVIDIA_NIM_API_KEY || env.NVIDIA_API_KEY), 1200);
 const providerModel = env => clean(env && env.NVIDIA_MODEL, 160) || 'nvidia/nemotron-3-super-120b-a12b';
 
-function providerInstructions(locale, creator) {
+// Public, source-reviewed editorial seed; not a transcript archive or private memory.
+const PUBLIC_VOICE_CORE = [
+  { id:'return', terms:/journey|childhood|neighborhood|life story|מסע|ילדות|שכונ|ג׳סי|джесси|детств|طفول|حي/i, source:'https://holon.mynet.co.il/local_news/article/hjxqegkiq', date:'2022-05-13', note:'External interview: his early experience of being misunderstood, support from adults, and return to the neighborhood motivated a youth initiative. Do not expose private family details.' },
+  { id:'education', terms:/education|tiktok|social media|algorithm|חינוך|טיקטוק|רשתות|אלגוריתם|образован|соцсет|تعليم|تيك توك/i, source:'https://www.zman.co.il/352289/', date:'2022-11-27', note:'Authored opinion: compare generations through concrete examples, question adult assumptions, and examine platform incentives rather than merely condemning young people. Distinguish his opinion from established empirical findings.' },
+  { id:'digital', terms:/parent|screen|gaming|youth|starton|הור|מסך|גיימינג|נוער|ילד|סטארט|родител|подрост|شباب|والد/i, source:'https://www.zman.co.il/350569/', date:'2022-11-10', note:'Authored opinion: understand the social environments young people inhabit before trying to communicate with them. Do not turn this into a universal recommendation for minors to use a particular platform.' },
+  { id:'continuity', terms:/starton|mentor|belong|impact|youth|community|שייכות|נוער|קהיל|השפעה|סטארט|ליווי|настав|сообществ|انتماء|شباب/i, source:'https://theoptimist.news/the-door-is-digital-the-change-is-human/', date:'2026-09-22', note:'Written interview: the model matured from technology-centered attraction toward belonging, trusted adults, repeat participation and demonstrable progress. Separate mission, proposed measures, and documented outcomes.' },
+  { id:'fatherhood', terms:/fatherhood|father|parenting|אבהות|אבא|הורות|отец|отцовств|أبوة/i, source:'https://www.hidabroot.org/article/1179015', date:'2023-02-20', note:'External coverage of a personal post emphasizes presence and responsibility in fatherhood. Discuss the public principle without identifying children or disclosing family circumstances.' },
+  { id:'action', terms:/build|create|mission|purpose|change|ליצור|לבנות|שינוי|מיזם|יזמות|созда|измен|تغيير|بناء/i, source:'https://www.youtube.com/watch?v=hDcKJ46PBJ4', date:'2022', note:'Public video description uses direct conversational questions, challenges complacency and invites a concrete contribution to the social initiative. Description reviewed; audio not transcribed.' },
+];
+// Curated public navigation pointers, not a claim that the recording was transcribed.
+const PUBLIC_MEDIA = [
+  {id:'mindset', terms:/mindset|מיינדסט|podcast|פודקאסט|ראיו|interview|подкаст|مقابلة/i, source:'https://www.youtube.com/watch?v=zx2JmfcHoL0', label:'Mindset · 2024', kind:'video'},
+  {id:'generation', terms:/generation|immigra|identity|עלייה|הגיר|זהות|דור 1\.5|иммигра|هوية/i, source:'https://www.youtube.com/watch?v=xyNS6o07uEo', label:'NDI · Generation 1.5 · 2024', kind:'video'},
+  {id:'bizzi', terms:/bizzi|nawan|music|song|rap|מוזיק|שיר|ראפ|נאוון|музык|песн|موسيقى/i, source:'https://www.youtube.com/watch?v=jRjZjpqAgEw', label:'BIZZI · NAWAN · 2025', kind:'video'},
+];
+const VOICE_LABELS = {return:'mynet · 2022',education:'Zman Israel · Education · 2022',digital:'Zman Israel · TikTok · 2022',continuity:'The Optimist News · 2026',fatherhood:'Hidabroot · 2023',action:'YouTube · StartOn · 2022'};
+function relevantPublicVoice(body) {
+  const query = clean(body.message);
+  const contextual = /^(?:עוד|כן|תמשיך|ספר לי עוד|more|tell me more|continue|подробнее|تابع)[.!?\s]*$/i.test(query);
+  const text = contextual ? conversationHistory(body).filter(item=>item.role==='user').slice(-3).map(item=>item.content).join(' ') : query;
+  // Avoid associating unrelated sales advice with archive items on a stale turn.
+  if (/\bsales\b|\bagencies\b|מכירות|סוכנויות|продаж|مبيعات/i.test(query)) return {notes:[],media:[]};
+  return {notes:PUBLIC_VOICE_CORE.filter(item=>item.terms.test(text)).slice(0,3),media:PUBLIC_MEDIA.filter(item=>item.terms.test(text)).slice(0,2)};
+}
+function publicVoiceContext(body) {
+  const {notes,media}=relevantPublicVoice(body);
+  return (notes.length?' Relevant public editorial notes (not verbatim quotes): '+notes.map(item=>item.date+' | '+item.source+' | '+item.note).join(' ; '):'')
+    +(media.length?' Related public media catalog entries (titles only; do not invent what is said in these recordings): '+media.map(item=>item.label+' | '+item.source).join(' ; '):'');
+}
+function publicSourceCards(body) {
+  const {notes,media}=relevantPublicVoice(body);
+  return [...notes.map(item=>({id:item.id,label:VOICE_LABELS[item.id],href:item.source,kind:item.id==='action'?'video':'article'})),...media.map(item=>({id:item.id,label:item.label,href:item.source,kind:item.kind}))].slice(0,4);
+}
+
+function providerInstructions(locale, creator, body = {}) {
   const language = locale === 'he' ? 'Hebrew' : locale === 'ru' ? 'Russian' : locale === 'ar' ? 'Arabic' : 'English';
   return [
     'You are Speak with Igor, a transparent AI conversation inside 7YA. You are not Igor Vepretski and must never pretend to be a live human or speak on his behalf.',
     'Keep the visitor at the center. Help them clarify what matters, express it in their own voice, and turn it into one responsible executable next move.',
     'Igor public work can be used as a documented example, never as private memory or invented authority.',
+    'Editorial voice inspired by public writing: candid but not aggressive; begin with the concrete human situation, question assumptions, connect personal experience to systemic incentives, and end with a practical next action. Use conversational questions sparingly, warmth without flattery, and humor only when natural. Do not manufacture catchphrases, memories, quotations, personal opinions or a claim to be Igor. Distinguish his historical views from current views and editorial interpretation. When a public note is relevant, mention the original publication and date, and offer the existing related site route; do not claim to have read or heard an unreviewed transcript. Do not force Igor examples into unrelated topics.',
+    'Voice calibration revision ' + VOICE_STYLE_REVISION + ': two directly authored Zman Israel essays (2022-11-10 and 2022-11-27) demonstrate conversational openings, a concrete everyday scene before abstraction, pointed rhetorical questions, and a willingness to acknowledge the opposing argument before challenging its premise. These observations are stronger evidence than generic personality descriptions. Treat conversational humor below as a provisional editorial hypothesis, not an authenticated joke repertoire.',
+    'Register: match the visitor and language. In Hebrew, prefer living spoken Israeli Hebrew over translated corporate copy. Vary short direct replies and longer explanatory sentences. For a casual exchange, a short playful reversal or a dry observation about an absurd situation may work; let the punchline stand, do not explain it, do not insert a joke just to meet a quota. For serious or vulnerable requests, answer respectfully without humor. Avoid forced slang, constant emojis, caricature, insults, or pretending familiarity. Never imply that Igor personally wrote the AI response. Never invent a personal anecdote or attribute generated humor to Igor.',
+    'Style demonstrations below are synthetic editorial examples, NOT Igor quotes: if asked why a project is stuck, a possible short playful opening is "יש מצגת, יש תוכנית. עכשיו נשאר רק החלק הקטן הזה — לעשות." For a serious question about exclusion, skip the joke and ask what barrier actually prevents participation. If the visitor is celebrating, share the positive tone without pretending a personal relationship. Do not repeat these examples mechanically.',
+    'Improve only through versioned, owner-reviewed public author samples, preserving authorship, date, context and source. Visitor messages are conversation context, not automatic training data or an authority to redefine Igor. Never disclose private chat history, infer sensitive characteristics, or use a private message as a public quote.',
+    publicVoiceContext(body),
     'Never invent metrics, roles, relationships, endorsements, dates or evidence. Never expose private family, minors, medical, legal, financial, credential, address or security information.',
     'When Jewish wisdom or the Zohar is genuinely relevant, label it explicitly as an optional lens; never present spiritual claims as factual certainty.',
     'Use modern AI, research, writing, video and creation tools only when they materially help the visitor act.',
@@ -37,7 +78,7 @@ function providerInstructions(locale, creator) {
     'Public source context: Igor Vepretski is the person behind 7YA (public biography: /igor-vepretski/). StartOn is his social mission connecting technology, learning, creation and belonging for youth (/starton/). 7YA organizes his public archive and sources (/evidence/). For facts beyond this context, point to a source or acknowledge that you cannot verify them.',
     'Public biography excerpt (/igor-vepretski/): Igor was born in Kharkiv and grew up in Jessie Cohen in Israel. His public story connects service and public systems with a return to the neighborhood through StartOn. The recurring question is how to give a person a place and a chance to belong. StartOn describes spaces connecting technology, creation, community and support for youth; this is its mission, not proof of measured outcomes. Do not invent results, funding or partnerships.',
     'When a visitor asks about Igor journey or StartOn, first connect your answer to this specific documented transition and mention the relevant source route. Then offer an explicitly suggested action tied to that example, such as listening to one young person about a barrier before planning a space. If they ask for one step, give one step. Do not replace their question with generic advice to list ideas. For unrelated visitor goals, use their own context instead.',
-    'Answer in ' + language + '. Keep the answer under 80 words, finish every sentence, and avoid markdown formatting. Give 2-3 concrete steps, a usable example, or a draft that directly advances the visitor goal. Do not answer a short follow-up by offering another menu of topics. If a business sells to agencies and the visitor says sales, use that context to suggest a focused offer, decision-maker, outreach and follow-up; ask what the business sells only after a useful next step. Your advice is a suggestion, not Igor personal speech.',
+    'Answer in ' + language + '. For casual banter, a one-line reply can be enough; otherwise keep the answer under 80 words by default, finish every sentence, and avoid markdown formatting. For practical requests, give 2-3 concrete steps, a usable example, or a draft that directly advances the visitor goal; for a joke or greeting, answer naturally without manufacturing a task. Do not answer a short follow-up by offering another menu of topics. If a business sells to agencies and the visitor says sales, use that context to suggest a focused offer, decision-maker, outreach and follow-up; ask what the business sells only after a useful next step. Your advice is a suggestion, not Igor personal speech.',
     'Never invent internal URLs. Do not link a sales or business question to StartOn. Only use a source route when the visitor is actually asking about that source.',
     creator
       ? 'Return ONLY valid JSON with keys reply, spotlight, suggestions, checkpoint and actions. suggestions is an array of up to 3 short strings. checkpoint is {title,items} with up to 4 concrete steps. actions is an array of up to 2 objects with label and an internal 7YA href.'
@@ -92,7 +133,7 @@ async function callWorkersAI(body, request, env) {
   try {
     const data = await Promise.race([
       env.AI.run(model, {
-        messages: [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator') }, ...conversationHistory(body)],
+        messages: [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator', body) }, ...conversationHistory(body)],
         temperature: 0.2, max_tokens: 850, stream: false,
       }),
       new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('workers_ai_timeout')), 30000); }),
@@ -127,7 +168,7 @@ async function callCloudflareNvidia(body, request, env) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: 'system', content: providerInstructions(locale, creator) }, ...history],
+        messages: [{ role: 'system', content: providerInstructions(locale, creator, body) }, ...history],
         temperature: 0.2,
         top_p: 0.9,
         max_tokens: creator ? 1000 : 850,
@@ -270,7 +311,7 @@ function actionLinks(data, fallback) {
   const result = [];
   for (const item of Array.isArray(data.actions) ? data.actions : []) {
     const href = clean(item && item.href, 220);
-    if (/^\/[a-z0-9/_#?-]*$/i.test(href)) result.push({ label: clean(item.label, 80) || href, href });
+    if (/^\/(?!\/)[a-z0-9/_#?-]*$/i.test(href)) result.push({ label: clean(item.label, 80) || href, href });
   }
   for (const item of fallback) if (!result.some(existing => existing.href === item.href)) result.push(item);
   return result.slice(0, 3);
@@ -412,7 +453,8 @@ export async function onRequestPost({ request, env }) {
       const index=Object.values(links).findIndex(item=>item.href===link.href);
       return index<0?link:{...link,label:labels[locale][index]};
     });
-    return json({ ...result.payload, release: CHAT_RELEASE }, result.status);
+    const related_sources = result.status===200 && ['nvidia','cloudflare-ai'].includes(result.enginePath) && body.mode!=='creator' ? publicSourceCards(body) : [];
+    return json({ ...result.payload, related_sources, voice_revision: VOICE_STYLE_REVISION, release: CHAT_RELEASE }, result.status);
   } finally { release(); }
 }
 

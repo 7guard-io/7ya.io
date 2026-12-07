@@ -21,8 +21,8 @@
       ariaOpen: 'פתחו שיחה עם איגור AI',
       ariaPanel: 'שיחה עם איגור AI',
       eyebrow: 'IGOR VEPRETSKI · 7YA',
-      title: 'דברו עם איגור',
-      hello: 'ספרו לי מה אתם מנסים להבין, לבנות, לומר או לשנות. השיחה תעזור לזקק את מה שחשוב לכם, למצוא את הקול שלכם ולהפוך אותו לצעד הבא שאפשר לבצע.',
+      title: 'דברו עם איגור AI',
+      hello: 'אז מה הסיפור? בא לכם לדבר, לצחוק קצת, להכיר את הדרך של איגור או להפוך רעיון למשהו שקורה באמת?',
       placeholder: 'מה עובר עליכם, ומה הייתם רוצים שיקרה מכאן?',
       send: 'שליחה',
       label: 'ההודעה שלכם',
@@ -41,7 +41,7 @@
       ariaOpen: 'Open Speak with Igor AI',
       ariaPanel: 'Speak with Igor AI',
       eyebrow: 'IGOR VEPRETSKI · 7YA',
-      title: 'Speak with Igor',
+      title: 'Speak with Igor AI',
       hello: 'Tell me what you are trying to understand, build, say, or change. This conversation will help clarify what matters, strengthen your own voice, and turn it into a next move you can actually take.',
       placeholder: 'What is on your mind, and what would you like to happen next?',
       send: 'Send',
@@ -61,7 +61,7 @@
       ariaOpen: 'Открыть разговор с Игорем AI',
       ariaPanel: 'Разговор с Игорем AI',
       eyebrow: 'IGOR VEPRETSKI · 7YA',
-      title: 'Поговорить с Игорем',
+      title: 'Поговорить с Игорем AI',
       hello: 'Расскажите, что вы пытаетесь понять, создать, сказать или изменить. Этот разговор поможет прояснить главное, усилить ваш собственный голос и превратить его в следующий реальный шаг.',
       placeholder: 'Что сейчас у вас в голове и чего вы хотите добиться дальше?',
       send: 'Отправить',
@@ -81,7 +81,7 @@
       ariaOpen: 'افتح حوارًا مع إيغور AI',
       ariaPanel: 'حوار مع إيغور AI',
       eyebrow: 'IGOR VEPRETSKI · 7YA',
-      title: 'تحدّث مع إيغور',
+      title: 'تحدّث مع إيغور AI',
       hello: 'أخبرني ما الذي تحاول فهمه أو بناؤه أو التعبير عنه أو تغييره. تساعدك هذه المحادثة على توضيح ما يهمك، وتقوية صوتك الخاص، وتحويله إلى خطوة تالية قابلة للتنفيذ.',
       placeholder: 'ما الذي يشغلك الآن، وما الذي تريد أن يحدث بعد ذلك؟',
       send: 'إرسال',
@@ -108,7 +108,7 @@
   }
 
   function safeInternalHref(value) {
-    return typeof value === 'string' && /^\/[a-z0-9/_#?-]*$/i.test(value) ? value : null;
+    return typeof value === 'string' && /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(value) ? value : null;
   }
 
   function routePrompts() {
@@ -120,7 +120,7 @@
 
   const root = element('section', 'ya-signal-key');
   root.dir = rtl ? 'rtl' : 'ltr';
-  root.dataset.yaSignalKey = '7ya-chat-20261009-v7';
+  root.dataset.yaSignalKey = '7ya-chat-20261207-v8';
 
   const launcher = element('button', 'ya-signal-launcher');
   launcher.type = 'button';
@@ -202,9 +202,41 @@
     if (row.childElementCount) messages.append(row);
   }
 
+  const extras = {
+    he: { reset:'שיחה חדשה', sources:'להכיר דרך המקורות', joke:'תצחיק אותי קצת', media:'תראה לי ראיון או מוזיקה של איגור', copied:'הועתק', copy:'העתקה' },
+    en: { reset:'New chat', sources:'Explore the original sources', joke:'Make me laugh', media:'Show me an Igor interview or music', copied:'Copied', copy:'Copy' },
+    ru: { reset:'Новый чат', sources:'Оригинальные источники', joke:'Рассмеши меня', media:'Покажи интервью или музыку Игоря', copied:'Скопировано', copy:'Копировать' },
+    ar: { reset:'محادثة جديدة', sources:'استكشف المصادر الأصلية', joke:'أضحكني قليلًا', media:'أرني مقابلة أو موسيقى لإيغور', copied:'تم النسخ', copy:'نسخ' },
+  }[locale];
+  const publicSourceHosts = new Set(['holon.mynet.co.il','www.zman.co.il','theoptimist.news','www.hidabroot.org','www.youtube.com']);
+  function addPublicSources(items) {
+    if (!Array.isArray(items)) return;
+    const row = element('div','ya-signal-links ya-signal-original-sources');
+    for (const item of items.slice(0,4)) {
+      let url;
+      try { url = new URL(item.href); } catch { continue; }
+      if (url.protocol !== 'https:' || url.username || url.password || url.port || !publicSourceHosts.has(url.hostname)) continue;
+      const a = element('a','', (item.kind==='video'?'▶ ':'↗ ') + String(item.label || url.hostname).slice(0,120));
+      a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer';
+      row.append(a);
+    }
+    if (row.childElementCount) {
+      messages.append(element('div','ya-signal-source-label',extras.sources),row);
+    }
+  }
+  const reset = element('button','ya-signal-reset',extras.reset);
+  reset.type='button';
+  reset.addEventListener('click',()=>{
+    if(busy) return;
+    conversation.length=0; companionState=null; input.value='';
+    messages.replaceChildren(element('div','ya-signal-message bot',c.hello));
+    updateQuickPrompts(); input.focus();
+  });
+  footer.prepend(reset);
+
   function updateQuickPrompts() {
     quick.replaceChildren();
-    routePrompts().forEach((prompt) => {
+    [...routePrompts(), ...(canonicalPath()==='/' || /^\/chat\/?$/.test(canonicalPath()) ? [extras.joke,extras.media] : [])].forEach((prompt) => {
       const button = element('button', '', prompt);
       button.type = 'button';
       button.dataset.prompt = prompt;
@@ -234,6 +266,7 @@
     const message = String(text || '').trim();
     if (busy || !message) return;
     busy = true;
+    reset.disabled = true;
     input.disabled = true;
     submit.disabled = true;
     const last = conversation[conversation.length - 1];
@@ -265,6 +298,18 @@
         ? data.actions.map(action => ({ href: action && action.href, label: action && action.label }))
         : data.links;
       addLinks(actionLinks);
+      addPublicSources(data.related_sources);
+      if (navigator.clipboard?.writeText) {
+        const copyRow=element('div','ya-signal-links');
+        const copyButton=element('button','ya-signal-copy',extras.copy);
+        copyButton.type='button';
+        copyButton.addEventListener('click',async()=>{
+          try { await navigator.clipboard.writeText(answer); copyButton.textContent=extras.copied; }
+          catch { copyButton.textContent=extras.copy; }
+        });
+        copyRow.append(copyButton); messages.append(copyRow);
+      }
+      messages.scrollTop=messages.scrollHeight;
       conversation.push({ role: 'assistant', content: answer.slice(0, 1800) });
       while (conversation.length > 10) conversation.shift();
     } catch (error) {
@@ -274,6 +319,7 @@
       console.warn('Speak with Igor continuity fallback', error && error.message ? error.message : error);
     } finally {
       busy = false;
+      reset.disabled = false;
       input.disabled = false;
       submit.disabled = false;
       input.value = succeeded ? '' : message;

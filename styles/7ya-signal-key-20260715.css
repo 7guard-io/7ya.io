@@ -12,3 +12,11 @@
   .ya-signal-key{pointer-events:none}
   .ya-signal-key .ya-signal-launcher,.ya-signal-key .ya-signal-panel{pointer-events:auto}
 }
+
+/* Conversation controls and original archive references */
+.ya-signal-source-label{color:#d9b86c;font-size:11px;font-weight:650;text-align:start}
+.ya-signal-original-sources a{border-radius:10px;line-height:1.45;overflow-wrap:anywhere}
+.ya-signal-reset,.ya-signal-copy{border:1px solid rgba(255,255,255,.22);border-radius:9px;background:transparent;color:#e6e1d8;padding:6px 10px;font:inherit;font-size:11px;cursor:pointer;align-self:flex-start;white-space:nowrap}
+.ya-signal-reset:disabled{opacity:.45;cursor:wait}
+.ya-signal-footer{flex-wrap:wrap;align-items:flex-start}
+@media(max-width:620px){.ya-signal-reset{min-height:32px}.ya-signal-source-label{font-size:12px}}
