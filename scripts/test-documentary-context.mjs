@@ -29,7 +29,7 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
+  const ids=['interview','press','life','roots','service','identity','fraud','fatherhood','radio','music'];
   const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
@@ -58,5 +58,17 @@ test('Journey is a source-led documentary in all four public editions', async ()
         assert.doesNotMatch(card[0],/data-seven-play/);
       }
     }
+  }
+});
+
+test('Jesse Cohen chapter starts with real evidence and offers an independent next step', async () => {
+  for (const language of ['', 'en/', 'ru/', 'ar/']) {
+    const home=await fs.readFile('dist/'+language+'index.html','utf8');
+    const journey=await fs.readFile('dist/'+language+'journey/index.html','utf8');
+    assert.ok(home.includes('href="/'+language+'journey/#jesse-cohen-starton"'));
+    assert.equal(journey.match(/id="jesse-cohen-starton"/g)?.length,1);
+    const chapter=journey.slice(journey.indexOf('id="jesse-cohen-starton"'),journey.indexOf('class="journey-sources-grid"'));
+    for(const fragment of ['hDcKJ46PBJ4.jpg','watch?v=hDcKJ46PBJ4','holon.mynet.co.il/local_news/article/hjxqegkiq','class="journey-chapter-step"','href="/'+language+'starton/#igor-in-context"']) assert.ok(chapter.includes(fragment),language+fragment);
+    assert.doesNotMatch(chapter,/<(?:iframe|form)\b/i);
   }
 });
