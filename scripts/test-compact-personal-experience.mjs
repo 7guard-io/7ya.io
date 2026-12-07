@@ -33,14 +33,14 @@ test('each homepage exposes the life album before the editorial opening', () => 
  }
 });
 
-test('life mosaic offers nine opt-in players and matching public source links in every locale',async()=>{
+test('life mosaic offers thirteen distinct opt-in players and matching public source links in every locale',async()=>{
  const {lifeMosaic}=await import('./personal-editorial-build.mjs');
  for(const locale of ['he','en','ru','ar']){
   const html=lifeMosaic(locale);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,9);
-  assert.equal(new Set(ids).size,9);
-  assert.equal((html.match(/data-seven-play\b/g)||[]).length,9);
+  assert.equal(ids.length,13);
+  assert.equal(new Set(ids).size,13);
+  assert.equal((html.match(/data-seven-play\b/g)||[]).length,13);
   assert.ok(!html.includes('<iframe'));
   for(const id of ids){
    assert.ok(html.includes('href="https://www.youtube.com/watch?v='+id+'"'));
