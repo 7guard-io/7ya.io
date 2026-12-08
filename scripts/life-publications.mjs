@@ -201,6 +201,20 @@ for(const r of reviewedUploads.sort((a,b)=>b.date.localeCompare(a.date))){
  appendPublicMoment({...r,owned:true,kind:'owner_video'},'social');
 }
 
+// Reviewed source-cover recovery, 2026-12-08. Match exact public URLs, never a generic topic.
+const reviewedLinkedIn=new Map([
+ ['https://www.linkedin.com/feed/update/urn:li:share:7504811986866794496','linkedin-starton-20260913'],
+ ['https://www.linkedin.com/feed/update/urn:li:share:7504087285517336576','linkedin-identity-20260911']
+]);
+const spotifyShowArt=new Set(['https://open.spotify.com/episode/42PO14etZLk1D1hvkTUP1h','https://open.spotify.com/episode/7pp988VKcWZDrpACnGxC4U','https://open.spotify.com/show/6NAWKyKNuPC0AvWzLfb1Dh']);
+for(const e of mosaicEntries){
+ if(e.image||!e.own||!e.url)continue;
+ const record=socialRows.find(x=>x.owned===true&&reviewedLinkedIn.get(e.url)===x.id&&publicUrl(x.url)===e.url&&typeof x.image==='string'&&x.image.startsWith('https://media.licdn.com/dms/image/'));
+ if(record)e.image=record.image;
+ // Shared official podcast artwork, not an episode-specific still.
+ if(spotifyShowArt.has(e.url))e.image='https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1ffdcbc024002b66c1cb894735';
+}
+
 const originalMarkup=(value)=>{const lang=/[\u0590-\u05ff]/u.test(value)?'he':/[\u0400-\u04ff]/u.test(value)?'ru':/[\u0600-\u06ff]/u.test(value)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+mEsc(value)+'</span>';};
 const moreCopy={he:'עוד רגעים',en:'More moments',ru:'Ещё моменты',ar:'المزيد من اللحظات'};
 const mosaicKeys=['all','interview','press','post','music','video'];
