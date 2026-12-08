@@ -364,4 +364,25 @@ html[data-7ya-locale] body.home-page #mixed-life-mosaic .mosaic-find-panel[open]
 }
 @media(prefers-reduced-motion:reduce){.human-reel *{animation:none!important;transition:none!important}}
 
+/* Visitor-first mobile edition: real portrait, readable editorial copy and no dead vertical space. */
+@media(max-width:760px){
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{--hc-ink:#20271f;--hc-paper:#f6f1e6;--hc-accent:#dce9ca;--hc-muted:#495447;background:#f6f1e6!important;color:#20271f!important;width:calc(100% - 1rem)!important;padding:10px!important;gap:8px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait{background:#252d25!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img{height:clamp(200px,29svh,265px)!important;object-fit:cover!important;object-position:50% 26%!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait figcaption{background:#252d25!important;color:#f6f1e6!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{padding:6px 8px!important;color:#20271f!important;justify-content:flex-start!important;gap:0!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy h1{font:800 clamp(32px,9vw,50px)/1.12 Arial,sans-serif!important;letter-spacing:normal!important;color:#20271f!important;margin:4px 0 6px!important;text-shadow:none!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .eyebrow{color:#486039!important;text-decoration:none!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-deck{color:#20271f!important;font-size:19px!important;line-height:1.35!important;margin:0 0 5px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .mobile-home-intro,html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-bio,html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-bio summary{color:#495447!important;font-size:14px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions{margin-top:8px!important;gap:6px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions>.btn{color:#20271f!important;border-color:#62705e!important;background:transparent!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions>.btn.primary{color:#fff!important;background:#354b32!important;border-color:#354b32!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-paths{margin-top:0!important;gap:4px 12px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-paths a{color:#354b32!important;font-size:14px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-paths small{color:#495447!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-reel .human-scene{background:#252d25!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-reel .human-scene img{aspect-ratio:4/3;object-fit:contain}
+}
+
 </style>`;
