@@ -235,3 +235,21 @@ test('service archive shows genuine reviewed photo and original cropped certific
  const {serviceArchive}=await import('./service-archive-20261208.mjs');
  for(const l of ['he','en','ru','ar']){const h=serviceArchive(l);assert.ok(h.includes('id="service-archive"'));assert.equal((h.match(/class="service-exhibit"/g)||[]).length,2);for(const x of ['police-archive.webp','officer-course-excerpt.webp','kS2CRiqRaXo','ART2/235/169.html','journey/'])assert.ok(h.includes(x));assert.ok(!h.includes('.pdf'));assert.ok(!h.includes('drive.google.com'));}
 });
+
+
+test('Living Human Experience exposes seven localized paths without JavaScript or new external requests',async()=>{
+ const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  const html=livingWorlds(locale);
+  assert.equal((html.match(/data-world="/g)||[]).length,7);
+  for(const target of [prefix+'journey/','#service-archive','#mixed-life-mosaic',prefix+'media/',prefix+'starton/',prefix+'research/',prefix+'create/'])assert.ok(html.includes('href="'+target+'"'),target);
+  assert.ok(!html.includes('<script'));
+  assert.equal(topLevelChildren(html).length,1);
+  const fixture='<html><head></head><body><main><section id="home"></section><section id="editorial-opening"></section><section id="media"></section><section id="work"></section><section id="listen"></section></main></body></html>';
+  const page=compactHomepage(fixture,locale);
+  assert.match(page,/data-living-human-experience/);
+  assert.match(page,/prefers-reduced-motion:reduce/);
+  assert.match(page,/object-fit:contain!important/);
+ }
+});
