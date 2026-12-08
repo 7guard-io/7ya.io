@@ -12,6 +12,7 @@
   const journeyStatus = document.querySelector('#journeyStatus');
   const journeySelections = {};
   let mode = 'clarify';
+  const conversation = [];
 
   const escapeHtml = value => String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -59,8 +60,9 @@
     const evidence = Array.isArray(data?.evidence_notes) && data.evidence_notes.length
       ? `<section><b>בדיקת אמת</b><ul>${data.evidence_notes.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`
       : '';
+    const safeLinks = Array.isArray(data?.links) ? data.links.filter(item => /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(String(item?.href || ''))) : [];
     const answerLinks = Array.isArray(data?.links)
-      ? `<div class="answer-links">${data.links.slice(0, 3).map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</div>`
+      ? `<div class="answer-links">${safeLinks.slice(0, 3).map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</div>`
       : '';
     const seed = data?.content_seed && (data.content_seed.hook || data.content_seed.angle || outline)
       ? `<section><b>זרע לתוכן</b>${data.content_seed.hook ? `<p><strong>Hook:</strong> ${escapeHtml(data.content_seed.hook)}</p>` : ''}${data.content_seed.angle ? `<p><strong>זווית:</strong> ${escapeHtml(data.content_seed.angle)}</p>` : ''}${outline}</section>`
@@ -68,6 +70,7 @@
 
     article.innerHTML = `
       <span>7YA · WITH IGOR VEPRETSKI · ${escapeHtml(data.mode || 'local-coach')}</span>
+      ${data.reply ? `<section><b>התוצר שלכם</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(data.reply)}</p><button type="button" class="copy-draft">העתקת התוצר</button><span class="copy-status" role="status"></span></section>` : ''}
       <p>${escapeHtml(data.reflection || 'הכוונה ברורה. עכשיו הופכים אותה לצעד.')}</p>
       <div class="answer-grid">
         <section><b>המטרה</b><p>${escapeHtml(data.goal || 'לזקק מסר אחד שניתן ליצור ולפרסם.')}</p></section>
@@ -78,6 +81,11 @@
         ${evidence}
       </div>
       ${answerLinks}`;
+    article.querySelector('.copy-draft')?.addEventListener('click', async () => {
+      const status = article.querySelector('.copy-status');
+      try { await navigator.clipboard.writeText(String(data.reply)); status.textContent = ' הועתק'; }
+      catch { status.textContent = ' לא ניתן להעתיק אוטומטית; אפשר לבחור את הטקסט ולהעתיק ידנית.'; }
+    });
     log.append(article);
     log.scrollTop = log.scrollHeight;
   }
@@ -195,7 +203,7 @@
     const response = await fetch('/api/guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, path: location.pathname, mode: 'creator', creator_mode: selectedMode }),
+      body: JSON.stringify({ message, path: location.pathname, mode: 'creator', creator_mode: selectedMode, locale: document.documentElement.lang, messages: conversation.slice(-8) }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
@@ -208,6 +216,7 @@
       if (!input) return;
       input.value = button.dataset.prompt || '';
       input.focus();
+      input.scrollIntoView({block: 'center'});
     });
   });
 
@@ -270,12 +279,19 @@
     }
   }
 
+  input?.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && !send?.disabled) {
+      event.preventDefault();
+      form?.requestSubmit();
+    }
+  });
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     const message = normalize(input?.value);
     if (!message || !input || !send) return;
 
     appendUser(message);
+    conversation.push({role:'user', content:message});
     input.value = '';
     input.disabled = true;
     send.disabled = true;
@@ -285,6 +301,8 @@
       const data = await askApi(message, mode);
       waiting?.remove();
       renderAnswer(data);
+      conversation.push({role:'assistant',content:String(data.reply || data.reflection || '').slice(0,1200)});
+      if (conversation.length > 8) conversation.splice(0, conversation.length - 8);
     } catch (error) {
       console.warn('7YA Create local fallback', error);
       waiting?.remove();
