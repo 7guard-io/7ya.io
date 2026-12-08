@@ -130,3 +130,23 @@ test('documentary opening elevates the first-person film and keeps a stable, loc
  assert.ok(albumStyle.includes('data-editorial-rank="1"'));
  assert.ok(albumStyle.includes('@media(max-width:760px)'));
 });
+
+
+test('editorial mobile opening stacks original portrait above copy and expands the canonical archive in all locales', async()=>{
+ const {mixedLifeMosaic,albumStyle}=await import('./life-publications.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=mixedLifeMosaic(locale);
+  assert.match(html,/<details class="mosaic-find-panel" open>/);
+  const runtime=html.match(/<script data-mosaic-runtime>([\s\S]*?)<\/script>/)[1];
+  assert.match(runtime,/let active="all",limit=36/);
+  assert.match(runtime,/limit\+=36;set\(active\)/);
+  assert.doesNotThrow(()=>new Function(runtime));
+  const urls=[...html.matchAll(/class="mixed-life-cover" href="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(urls.length>=297, String(urls.length));
+  assert.equal(new Set(urls).size,urls.length);
+ }
+ assert.match(albumStyle,/grid-template-columns:minmax\(0,1fr\)!important;grid-template-rows:auto auto!important/);
+ assert.match(albumStyle,/\.hero-copy\{grid-area:2\/1!important/);
+ assert.match(albumStyle,/\.portrait\{grid-area:1\/1!important/);
+ assert.match(albumStyle,/\.mixed-life-cover img\{aspect-ratio:16\/10;object-fit:contain/);
+});
