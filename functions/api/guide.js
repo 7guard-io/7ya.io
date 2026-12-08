@@ -130,22 +130,36 @@ async function callWorkersAI(body, request, env) {
   if (!env?.AI?.run) return null;
   const model = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
   const startedAt = Date.now();
-  let timeout;
-  try {
-    const data = await Promise.race([
-      env.AI.run(model, {
-        messages: [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator', body) }, ...conversationHistory(body)],
-        temperature: 0.2, max_tokens: 850, stream: false,
-      }),
-      new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('workers_ai_timeout')), 30000); }),
-    ]);
-    const output = data?.response;
-    if (!output) throw new Error('workers_ai_empty');
-    const payload = parseProviderPayload(output, body);
-    payload.model = model;
-    payload.provider = 'cloudflare-ai';
-    return { data: payload, latencyMs: Date.now() - startedAt };
-  } finally { clearTimeout(timeout); }
+  const messages = [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator', body) }, ...conversationHistory(body)];
+
+  // A single transient Workers AI error must not break a public conversation.
+  // Keep both attempts within the widget's 50-second request deadline, even
+  // after NVIDIA's separate (13.5-second) attempt.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let timeout;
+    try {
+      const data = await Promise.race([
+        env.AI.run(model, {
+          messages,
+          temperature: 0.2, max_tokens: 850, stream: false,
+        }),
+        new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('workers_ai_timeout')), 17000); }),
+      ]);
+      const output = data?.response;
+      if (!output) throw new Error('workers_ai_empty');
+      const payload = parseProviderPayload(output, body);
+      payload.model = model;
+      payload.provider = 'cloudflare-ai';
+      return { data: payload, latencyMs: Date.now() - startedAt };
+    } catch (error) {
+      const detail = String(error?.message || '');
+      const transient = /timeout|temporar|overload|unavailable|internal|network|capacity|502|503|504|empty|provider_empty_reply/i.test(detail);
+      if (attempt === 1 || !transient) throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  return null;
 }
 
 async function callCloudflareNvidia(body, request, env) {

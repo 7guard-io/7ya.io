@@ -25,6 +25,30 @@ test('short sales follow-up reaches AI with prior question and business context'
   assert.deepEqual(data.links, [], 'unrelated sales advice must not link to Igor sources');
 });
 
+test('transient Workers AI failure retries once without losing context', async () => {
+  let calls = 0;
+  const env = { AI: { run: async (_, input) => {
+    calls++;
+    assert.deepEqual(input.messages.slice(1), messages);
+    if (calls === 1) throw new Error('temporarily unavailable');
+    return { response: 'המערכת התאוששה והשיחה נמשכת.' };
+  } } };
+  const response = await onRequestPost({ request: request(body), env });
+  assert.equal(response.status, 200);
+  assert.equal(calls, 2);
+  assert.match((await response.json()).answer, /התאוששה/);
+});
+
+test('permanent Workers AI errors are not retried', async () => {
+  let calls = 0;
+  const response = await onRequestPost({
+    request: request(body),
+    env: { AI: { run: async () => { calls++; throw new Error('invalid binding configuration'); } } },
+  });
+  assert.equal(response.status, 503);
+  assert.equal(calls, 1);
+});
+
 test('journey answers include clickable source routes with localized labels', async () => {
   const env={AI:{run:async()=>({response:'Igor grew up in Jessie Cohen. Start with one conversation.'})}};
   const response=await onRequestPost({request:request({message:'What can I learn from Igor journey?',locale:'en'}),env});
@@ -78,6 +102,11 @@ test('malformed provider reply cannot pass chat readiness', async () => {
 });
 
 test('burst limit returns 429 before another model invocation', async () => {
+  // Isolate this test's minute budget from the other chat scenarios.
+  const originalNow = Date.now;
+  const shiftedNow = originalNow() + 120000;
+  Date.now = () => shiftedNow;
+  try {
   let calls = 0;
   const env = { AI: { run: async () => { calls++; return { response: { reply: 'תשובה' } }; } } };
   for (let i = 0; i < 7; i++) {
@@ -87,4 +116,7 @@ test('burst limit returns 429 before another model invocation', async () => {
     else { assert.equal(response.status, 429); assert.equal(response.headers.get('retry-after'), '60'); }
   }
   assert.equal(calls, 6);
+  } finally {
+    Date.now = originalNow;
+  }
 });
