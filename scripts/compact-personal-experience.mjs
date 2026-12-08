@@ -67,9 +67,26 @@ const worldTargets=[
  ['mind','research/','#8395b0'],
  ['create','create/','#d6c29c']
 ];
+const worldImages=[
+ ['/assets/recordings/xyNS6o07uEo.webp','NDI · YouTube'],
+ ['/assets/service-archive-20261208/police-archive.webp','7YA · Archive'],
+ ['/assets/recordings/5qxA4hgUhV8.jpg','Igor Vepretski · YouTube'],
+ ['/assets/personal-moments-20261204/jRjZjpqAgEw.webp','BIZZI · NAWAN'],
+ ['/assets/personal-moments-20261204/SOx8DUXFIEw.webp','StartOn · YouTube'],
+ ['/assets/personal-hero-20260716/igor-executive.webp','7YA · Archive']
+];
+const worldDescriptions={
+ he:['לגדול, להשתנות ולמצוא את המקום שלי.','רגעים ותעודות משנות השירות.','הומור, אנשים והחיים שבין הכותרות.','הקול שלי, גם מחוץ למילים.','מהשכונה בחזרה אל הקהילה.','רעיונות, שאלות ומחקר פתוח.','קחו השראה והפכו אותה ליצירה משלכם.'],
+ en:['Growing up, changing and finding my place.','Moments and records from the years of service.','Humor, people and life between the headlines.','My voice, beyond words.','From my neighborhood back to the community.','Ideas, questions and open research.','Turn inspiration into something of your own.'],
+ ru:['Взрослеть, меняться и искать своё место.','Моменты и документы из лет службы.','Юмор, люди и жизнь между заголовками.','Мой голос за пределами слов.','Из своего района — обратно к людям.','Идеи, вопросы и открытые исследования.','Превратите вдохновение в собственное творчество.'],
+ ar:['النمو والتغيير والعثور على مكاني.','لحظات ووثائق من سنوات الخدمة.','الفكاهة والناس والحياة بين العناوين.','صوتي خارج حدود الكلمات.','من الحي إلى المجتمع من جديد.','أفكار وأسئلة وأبحاث مفتوحة.','حوّلوا الإلهام إلى إبداعكم الخاص.']
+};
 export function livingWorlds(locale){
- const l=worldsCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
- return '<nav class="living-worlds" data-living-worlds aria-label="'+esc(l[0])+'"><h2>'+esc(l[0])+'</h2><div class="living-worlds-track">'+worldTargets.map(([key,target],i)=>'<a data-world="'+key+'" href="'+(target.startsWith('#')?target:prefix+target)+'"><span aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(l[i+1])+'</strong><b aria-hidden="true">↗</b></a>').join('')+'</div></nav>';
+ const l=worldsCopy[locale],desc=worldDescriptions[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ return '<nav class="living-worlds" data-living-worlds aria-label="'+esc(l[0])+'"><h2>'+esc(l[0])+'</h2><div class="living-worlds-track">'+worldTargets.map(([key,target],i)=>{
+ const source=worldImages[i],visual=source?'<figure class="living-world-image"><img src="'+source[0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(source[1])+'</bdi></figcaption></figure>':'<div class="living-world-signature" aria-hidden="true">7YA<span>CREATE</span></div>';
+ return '<a data-world="'+key+'" href="'+(target.startsWith('#')?target:prefix+target)+'">'+visual+'<div class="living-world-copy"><strong>'+esc(l[i+1])+'</strong><span>'+esc(desc[i])+'</span><b aria-hidden="true">↗</b></div></a>';
+ }).join('')+'</div></nav>';
 }
 const livingStyle=`<style data-living-human-experience>
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{
@@ -126,6 +143,29 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
  html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-worlds{grid-area:4/1!important;padding:16px 12px}
  .living-worlds-track{display:flex;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;padding:4px 3px 9px;gap:8px}
  .living-worlds-track a{flex:0 0 clamp(118px,38%,160px);scroll-snap-align:start;min-height:76px}
+}
+/* An editorial chapter index rather than seven utility buttons. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-worlds{padding:clamp(1rem,3vw,2.1rem)!important}
+.living-worlds-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.living-worlds-track a{display:flex;flex-direction:column;gap:0;padding:0;min-height:0;overflow:hidden;border:1px solid #c8c1b4;border-block-start:3px solid var(--world);border-radius:10px;background:#fffaf0}
+.living-worlds-track a[data-world=roots]{grid-column:span 2}
+.living-world-image{position:relative;display:block;margin:0!important;width:100%;min-width:0;background:#232923;overflow:hidden}
+.living-world-image img{display:block;width:100%;height:clamp(100px,13vw,180px);object-fit:contain;background:#232923;object-position:center}
+.living-world-image figcaption{position:relative!important;display:block;padding:5px 9px!important;background:#232923!important;color:#f4efe5!important;font:500 10px/1.4 Arial,sans-serif!important;overflow-wrap:anywhere}
+.living-world-copy{position:relative;display:grid;gap:4px;padding:12px 13px 15px;align-content:start;flex:1}
+.living-world-copy strong{font-size:clamp(1.05rem,1.7vw,1.45rem)!important;color:#222b25!important;line-height:1.2}
+.living-world-copy span{font-size:.83rem!important;color:#475246!important;line-height:1.5;padding-inline-end:18px}
+.living-world-copy b{position:absolute;inset-inline-end:12px;inset-block-end:12px}
+.living-world-signature{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:clamp(100px,13vw,180px);background:#354a32;color:#f4efe5;font:800 clamp(2rem,5vw,4rem)/1 Arial,sans-serif;letter-spacing:.06em}
+.living-world-signature span{color:#f4efe5!important;letter-spacing:.22em;font-size:.65rem!important;margin-top:8px}
+@media(max-width:760px){
+ .living-worlds-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;gap:8px;padding:0}
+ .living-worlds-track a[data-world=create]{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .living-world-image img{height:108px}
+ .living-worlds-track a[data-world=roots] img{height:145px}
+ .living-world-copy{padding:9px 10px 12px}
+ .living-world-copy strong{font-size:1rem!important}
+ .living-world-copy span{font-size:.77rem!important}
 }
 @media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
 </style>`;
