@@ -43,6 +43,27 @@ function runtime(locale){
  const l=copy[locale];
  return '<script data-seven-compact-runtime>(()=>{const openHash=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}if(!id)return;const target=document.getElementById(id);if(!target)return;let e=target;while(e){if(e.matches("details.seven-compact-fold"))e.open=true;e=e.parentElement;}requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));};addEventListener("hashchange",openHash);openHash();document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.origin===location.origin&&u.hash===location.hash)openHash();});const f=document.querySelector("[data-seven-compact-search]"),list=document.querySelector("[data-seven-compact-results]"),status=document.querySelector("[data-seven-compact-status]");if(!f||!list||!status)return;let data;const norm=x=>String(x||"").normalize("NFKC").toLocaleLowerCase();const c='+JSON.stringify([l[4],l[5],l[11],l[12]]).replace(/</g,'\\u003c')+';f.addEventListener("submit",async e=>{e.preventDefault();list.replaceChildren();const q=norm(f.elements.q.value).trim();if(!q)return;status.textContent="…";try{if(!data){const r=await fetch("/knowledge/impact-archive-20261205.json");if(!r.ok)throw Error();data=(await r.json()).records;}const tokens=q.split(/\\s+/),hits=data.filter(r=>tokens.every(t=>norm([r.title,r.platform,r.date].join(" ")).includes(t)));status.textContent=hits.length+" "+c[3];if(!hits.length){status.textContent=c[0];return;}for(const r of hits.slice(0,12)){let u;try{u=new URL(r.url)}catch{continue}if(u.protocol!=="https:"||!["www.youtube.com","www.tiktok.com","www.instagram.com","www.facebook.com","youtube.com","tiktok.com","instagram.com","facebook.com","youtu.be"].includes(u.hostname))continue;const li=document.createElement("li"),a=document.createElement("a"),small=document.createElement("small");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=r.title||c[2];a.dir="auto";small.textContent=[r.platform,r.date].filter(Boolean).join(" · ");li.append(a,small);list.append(li);}}catch{status.textContent=c[1];}});})();</script>';
 }
+
+const humanCopy={
+ he:['איגור ופרצקי','מהשכונה אל הבמה. מהבמה אל העשייה.','הסיפור בקולי','מוזיקה','הומור','StartOn','שאלו את איגור','AI מבוסס מקורות ציבוריים'],
+ en:['Igor Vepretski','From the neighborhood to the stage. From the stage to action.','My story, in my voice','Music','Humor','StartOn','Ask Igor','AI grounded in public sources'],
+ ru:['Игорь Вепрецкий','От своего района к сцене. От сцены к делу.','Моя история моим голосом','Музыка','Юмор','StartOn','Спросите Игоря','ИИ на основе публичных источников'],
+ ar:['إيغور فيبريتسكي','من الحي إلى المسرح. ومن المسرح إلى العمل.','قصتي بصوتي','موسيقى','فكاهة','StartOn','اسأل إيغور','ذكاء اصطناعي يستند إلى مصادر عامة']
+};
+export function humanOpening(hero,locale){
+ if(!hero.includes('data-first-fold-life'))return hero;
+ const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ const tile=(id,ext,label)=>'<a class="human-scene" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a>';
+ const montage='<div class="human-reel" data-human-reel>'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
+ const extra='<div class="human-paths"><a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
+ return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
+ .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
+ .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
+ .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
+ .replace(/(<\/div>)(<figure class="portrait">)/,extra+'$1$2')
+ .replace('</figure>','</figure>'+montage);
+}
+
 export function compactHomepage(html,locale){
  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
  if(!main)throw Error('Missing homepage main '+locale);
@@ -53,8 +74,8 @@ export function compactHomepage(html,locale){
  for(const e of children){
   out+=body.slice(cursor,e.start);
   if(keep(e)){
-   close();out+=body.slice(e.start,e.end);
-   if(/\bid=["']home["']/.test(e.opening))out+=lifePublications(locale);
+   close();const isHome=/\bid=["']home["']/.test(e.opening);out+=isHome?humanOpening(body.slice(e.start,e.end),locale):body.slice(e.start,e.end);
+   if(isHome)out+=lifePublications(locale);
    if(/\bid=["']editorial-opening["']/.test(e.opening))out+=tools(locale);
   }else{
    if(group===null){group=n++;out+='<details class="seven-compact-fold"><summary>'+esc(l[7+Math.min(group,3)])+'</summary><div class="seven-compact-content">';}
