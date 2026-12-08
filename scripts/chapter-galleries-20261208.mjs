@@ -1,0 +1,74 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {readFileSync} from 'node:fs';
+import {serviceArchive,serviceStyle} from './service-archive-20261208.mjs';
+import {topLevelChildren} from './compact-personal-experience.mjs';
+const locales=['he','en','ru','ar'];
+const texts={
+he:['המדיה שלי, מקרוב','ראיונות, יצירה ומוזיקה מתוך הפרסומים המקוריים.','המוזיקה שלי','עטיפות מקוריות של סינגלים ויצירות שיצאו לאור.','StartOn — הרעיון בקול שלי','החזון, הדרך והפעילות החברתית מתוך הסרטונים המקוריים.','למקור','לצפייה / האזנה','סגירה','שנות השירות'],
+en:['My media, up close','Interviews, creative work and music from original publications.','My music','Original artwork for published singles and releases.','StartOn — in my own words','The vision, journey and social initiative through original recordings.','Original source','Watch / listen','Close','Years of service'],
+ru:['Мои медиа крупным планом','Интервью, творчество и музыка из оригинальных публикаций.','Моя музыка','Оригинальные обложки выпущенных синглов и записей.','StartOn — моими словами','Идея, путь и общественная инициатива в оригинальных записях.','Источник','Смотреть / слушать','Закрыть','Годы службы'],
+ar:['أعمالي الإعلامية عن قرب','مقابلات وإبداع وموسيقى من المنشورات الأصلية.','موسيقاي','الأغلفة الأصلية للأغاني والإصدارات المنشورة.','StartOn — بصوتي','الرؤية والمسيرة والمبادرة الاجتماعية من التسجيلات الأصلية.','المصدر الأصلي','شاهد / استمع','إغلاق','سنوات الخدمة']
+};
+const records=JSON.parse(readFileSync(new URL('../knowledge/reviewed-media-chapters-20261208.json',import.meta.url),'utf8')).records;
+const startonIds=new Set(['cRdXv2txHwA','s8aZjA0Kc2o','hMe1S0F_9EA','vGLT5uKnll0']);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=`<style data-seven-chapter-gallery>
+.seven-chapter-gallery{box-sizing:border-box;margin:1.25rem auto 2.5rem;width:min(100% - 1.5rem,74rem);padding:clamp(1rem,3vw,2.5rem);background:#f6f1e6;color:#20271f;border-radius:12px;scroll-margin-top:5rem}
+.seven-chapter-gallery *{box-sizing:border-box}
+.seven-chapter-gallery h2{font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.15;margin:0;color:#20271f!important;letter-spacing:normal}
+.seven-chapter-gallery header p{margin:.65rem 0 1.4rem;color:#495343!important;line-height:1.6}
+.seven-chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.seven-chapter-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fffdf7;border:1px solid #d8d3c7;border-radius:8px}
+.seven-chapter-card>a:first-child{display:block;background:#252921}
+.seven-chapter-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;opacity:1!important;filter:none!important}
+.seven-chapter-card[data-release] img{aspect-ratio:1;object-fit:contain}
+.seven-chapter-copy{padding:1rem;flex:1;display:flex;flex-direction:column;gap:.6rem}
+.seven-chapter-copy small{font-size:.76rem;color:#56624c!important}
+.seven-chapter-copy h3{font-size:clamp(1rem,2vw,1.3rem);line-height:1.4;letter-spacing:normal;color:#20271f!important;margin:0;overflow-wrap:anywhere}
+.seven-chapter-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.seven-chapter-actions :is(a,button){display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:.86rem;padding:.45rem .6rem;border-radius:4px}
+.seven-chapter-actions a{color:#354b32!important;text-decoration:underline}
+.seven-chapter-actions button{color:#fffdf7;background:#252f23;border:1px solid #252f23;cursor:pointer}
+.seven-chapter-gallery [hidden]{display:none!important}
+.seven-chapter-gallery iframe{width:100%;display:block;border:0;min-height:160px;aspect-ratio:16/9}
+.seven-chapter-card[data-release] iframe{aspect-ratio:auto;height:352px}
+.seven-chapter-gallery :focus-visible{outline:3px solid #52664c;outline-offset:3px}
+@media(max-width:850px){.seven-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.seven-chapter-grid{grid-template-columns:minmax(0,1fr)}.seven-chapter-gallery{padding:.85rem}.seven-chapter-copy{padding:.85rem}}
+</style>`;
+export function chapterGallery(locale,route){
+ const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):records;
+ const offset=route==='influence'?2:route==='starton'?4:0;
+ const id='original-'+route+'-gallery';
+ const cards=selection.map((r,i)=>{
+  const slot=id+'-'+i,href=esc(r.url),title=esc(r.title),image=esc(r.image);
+  const lang=/[\u0590-\u05ff]/u.test(r.title)?'he':/[\u0400-\u04ff]/u.test(r.title)?'ru':/[\u0600-\u06ff]/u.test(r.title)?'ar':'en';
+  const original='<span data-ya-original lang="'+lang+'" dir="auto">'+title+'</span>';
+  const accessible=esc(t[7]+' ? '+r.platform);
+  const player=r.player?' data-seven-embed="'+esc(r.player)+'" data-seven-player-title="'+accessible+'"':'';
+  const button=r.player?'<button type="button" data-seven-play data-seven-close="'+esc(t[8])+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(t[7])+' ▶</button>':'';
+  return '<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+player+'><a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a><div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+r.account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3><div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+ }).join('');
+ return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(t[offset])+'</h2><p>'+esc(t[offset+1])+'</p></header><div class="seven-chapter-grid">'+cards+'</div></section>';
+}
+export async function installChapterGalleries(out){
+ for(const locale of locales){
+  for(const route of ['media','influence','starton','journey']){
+   const f=path.join(out,locale==='he'?'':locale,route,'index.html');let h=await fs.readFile(f,'utf8');
+   if(!/<main\b[^>]*>/.test(h)||!h.includes('</head>'))throw Error('Missing chapter target '+locale+'/'+route);
+   const gallery=route==='journey'?serviceArchive(locale):chapterGallery(locale,route);
+   if(route==='journey'&&h.includes('id="service-archive"'))continue;
+   // Insert at a balanced top-level boundary, never inside an existing section.
+   const main=h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+   if(!main)throw Error('Missing main body '+locale+'/'+route);
+   const body=main[1];let at=0;
+   try{at=topLevelChildren(body)[0]?.end||0;}catch{at=0;}
+   const offset=main.index+main[0].indexOf('>')+1+at;
+   h=h.slice(0,offset)+gallery+h.slice(offset);
+   const runtime=h.includes('/scripts/media-facades-20261204.js')?'':'<script src="/scripts/media-facades-20261204.js" defer></script>';
+   h=h.replace('</head>',(route==='journey'?serviceStyle:css)+runtime+'</head>');
+   await fs.writeFile(f,h,'utf8');
+  }
+ }
+}

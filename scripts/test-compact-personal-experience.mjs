@@ -240,3 +240,8 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
  const {mixedLifeMosaic}=await import('./life-publications.mjs');const {records,tiktok_players}=JSON.parse((await import('node:fs')).readFileSync(new URL('../knowledge/reviewed-media-chapters-20261208.json',import.meta.url),'utf8'));assert.equal(records.length,15);assert.equal(tiktok_players.length,9);
  for(const locale of ['he','en','ru','ar']){const h=mixedLifeMosaic(locale),cards=[...h.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);for(const r of records){const c=cards.find(c=>c.includes('href="'+r.url+'"'));assert.ok(c,r.id);assert.ok(c.includes(r.image));if(r.player)assert.ok(c.includes(r.player));assert.ok(cards.indexOf(c)<36);}for(const r of tiktok_players){const c=cards.find(c=>c.includes('href="'+r.url+'"'));assert.ok(c?.includes('data-seven-embed="https://www.tiktok.com/player/v1/'+r.id+'"'));assert.ok(!c.includes('<iframe'));}}
 });
+
+test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ for(const l of ['he','en','ru','ar'])for(const [route,count] of [['media',15],['influence',6],['starton',4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,count);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+});
