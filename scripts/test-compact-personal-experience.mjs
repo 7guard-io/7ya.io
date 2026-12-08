@@ -165,3 +165,25 @@ test('Human Cut opening exposes actual archive media, human story and localized 
   assert.equal(topLevelChildren(html).length,1);
  }
 });
+
+test('publication year filter exposes only explicit dates and keeps undated items',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=mixedLifeMosaic(locale);
+  const select=html.match(/<select data-mosaic-year>([\s\S]*?)<\/select>/)?.[1];
+  assert.ok(select);
+  const years=[...select.matchAll(/<option value="(\d{4})">/g)].map(x=>x[1]);
+  assert.ok(years.length>=3);
+  assert.deepEqual(years,[...new Set(years)].sort().reverse());
+  assert.match(select,/value="all"/);
+  assert.match(select,/value="undated"/);
+  const dates=[...html.matchAll(/data-mosaic-year-value="([^"]*)"/g)].map(x=>x[1]);
+  assert.equal(dates.length,(html.match(/data-mosaic-kind="/g)||[]).length);
+  assert.ok(dates.includes(''));
+  assert.ok(dates.every(d=>d===''||years.includes(d)));
+  const runtime=html.match(/<script data-mosaic-runtime>([\s\S]*?)<\/script>/)[1];
+  assert.match(runtime,/year.addEventListener\("change"/);
+  assert.match(runtime,/card.dataset.mosaicYearValue===year.value/);
+  assert.doesNotThrow(()=>new Function(runtime));
+ }
+});
