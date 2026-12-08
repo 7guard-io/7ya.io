@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compactHomepage,topLevelChildren} from './compact-personal-experience.mjs';
+import {compactHomepage,topLevelChildren,humanOpening} from './compact-personal-experience.mjs';
 test('retain original sections and deep anchor IDs while grouping nonessential homepage material',()=>{
  const source='<html><head></head><body><main><section id="home"><h1>Person</h1></section><section id="editorial-opening"><img src="/real.webp"><h2>Media</h2></section><section id="media"><div id="nested"><p>Original content</p></div><script>const x="<div>";</script></section><section id="work">Original work</section><section id="listen"><audio controls></audio></section></main></body></html>';
  for(const l of ['he','en','ru','ar']){
@@ -136,7 +136,7 @@ test('editorial mobile opening stacks original portrait above copy and expands t
  const {mixedLifeMosaic,albumStyle}=await import('./life-publications.mjs');
  for(const locale of ['he','en','ru','ar']){
   const html=mixedLifeMosaic(locale);
-  assert.match(html,/<details class="mosaic-find-panel" open>/);
+  assert.match(html,/<details class="mosaic-find-panel">/);
   const runtime=html.match(/<script data-mosaic-runtime>([\s\S]*?)<\/script>/)[1];
   assert.match(runtime,/let active="all",limit=36/);
   assert.match(runtime,/limit\+=36;set\(active\)/);
@@ -146,7 +146,22 @@ test('editorial mobile opening stacks original portrait above copy and expands t
   assert.equal(new Set(urls).size,urls.length);
  }
  assert.match(albumStyle,/grid-template-columns:minmax\(0,1fr\)!important;grid-template-rows:auto auto!important/);
- assert.match(albumStyle,/\.hero-copy\{grid-area:2\/1!important/);
+ assert.match(albumStyle,/\.hero-copy\{grid-area:3\/1!important/);
  assert.match(albumStyle,/\.portrait\{grid-area:1\/1!important/);
  assert.match(albumStyle,/\.mixed-life-cover img\{aspect-ratio:16\/10;object-fit:contain/);
+});
+
+test('Human Cut opening exposes actual archive media, human story and localized paths',()=>{
+ const hero='<section data-first-fold-life id="home"><div class="hero-copy"><p class="eyebrow">Intro</p><h1 id="home-title">Person</h1><p class="mobile-home-intro">Original intro</p><div class="actions"><a href="#watch-my-story">Story</a></div></div><figure class="portrait"><img src="/assets/igor-home-portrait-20260712.webp"></figure></section>';
+ for(const locale of ['he','en','ru','ar']){
+  const html=humanOpening(hero,locale),prefix=locale==='he'?'/':'/'+locale+'/';
+  assert.match(html,/data-human-cut="v3"/);
+  assert.equal((html.match(/class="human-scene"/g)||[]).length,3);
+  for(const id of ['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8'])assert.ok(html.includes('https://www.youtube.com/watch?v='+id));
+  assert.ok(html.includes('href="'+prefix+'starton/"'));
+  assert.ok(html.includes('href="'+prefix+'chat/"'));
+  assert.ok(html.includes('Original intro'));
+  assert.ok(html.includes('href="#watch-my-story"'));
+  assert.equal(topLevelChildren(html).length,1);
+ }
 });
