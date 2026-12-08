@@ -187,3 +187,21 @@ test('publication year filter exposes only explicit dates and keeps undated item
   assert.doesNotThrow(()=>new Function(runtime));
  }
 });
+
+test('reviewed public covers match their exact source URLs and exclude placeholder art',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const cards=[...mixedLifeMosaic(locale).matchAll(/<article class="mixed-life-card[^>]*>([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  for(const id of ['7504811986866794496','7504087285517336576']){
+   const card=cards.find(c=>c.includes('href="https://www.linkedin.com/feed/update/urn:li:share:'+id+'"'));
+   assert.ok(card?.includes('<img src="https://media.licdn.com/dms/image/'));
+  }
+  for(const id of ['42PO14etZLk1D1hvkTUP1h','7pp988VKcWZDrpACnGxC4U','6NAWKyKNuPC0AvWzLfb1Dh']){
+   const card=cards.find(c=>c.includes('/'+id+'"'));
+   assert.ok(card?.includes('<img src="https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1ffdcbc024002b66c1cb894735"'));
+  }
+  const rejected=cards.find(c=>c.includes('7503449606756925440'));
+  assert.ok(rejected&&!rejected.includes('<img '));
+  assert.equal(cards.length,297);
+ }
+});
