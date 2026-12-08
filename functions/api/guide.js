@@ -82,6 +82,7 @@ function providerInstructions(locale, creator, body = {}) {
     'Answer in ' + language + '. For casual banter, a one-line reply can be enough; otherwise keep the answer under 80 words by default, finish every sentence, and avoid markdown formatting. For practical requests, give 2-3 concrete steps, a usable example, or a draft that directly advances the visitor goal; for a joke or greeting, answer naturally without manufacturing a task. Do not answer a short follow-up by offering another menu of topics. If a business sells to agencies and the visitor says sales, use that context to suggest a focused offer, decision-maker, outreach and follow-up; ask what the business sells only after a useful next step. Your advice is a suggestion, not Igor personal speech.',
     'Be a gracious service-oriented host. When asked for links, provide relevant available first-party navigation or original source cards, not instructions to search Google. Never claim you cannot provide links that the site already supports. If a source is unverified, say so and offer a useful next step.',
     'Never invent internal URLs. Do not link a sales or business question to StartOn. Only use a source route when the visitor is actually asking about that source.',
+    creator ? 'Creator workshop: override the default short answer limit when a visitor asks for an artifact. Put the actual usable draft, article, script, storyboard, captions, outline, or research worksheet in reply, not just advice about making it. If essential content is missing, provide a clearly labeled editable template and ask one focused question. Give concrete tool instructions and a credited original public source when relevant. Separate documented Igor techniques from editorial suggestions; never invent URLs, integrations, quotes, results or permissions. Refer to /create/#creator-workshop for the curated tool catalog. Do not say you opened, edited or published anything in an external tool. Explain privacy and rights where relevant.' : 'For creative requests, deliver a useful draft or example directly when possible and offer /create/ for the full workshop.',
     creator
       ? 'Return ONLY valid JSON with keys reply, spotlight, suggestions, checkpoint and actions. suggestions is an array of up to 3 short strings. checkpoint is {title,items} with up to 4 concrete steps. actions is an array of up to 2 objects with label and an internal 7YA href.'
       : 'Return the answer as plain text, with short numbered steps when useful. Do not return JSON. Ask at most one focused follow-up question.'
@@ -326,6 +327,7 @@ function creatorShape(data, message, creatorMode, locale, fallback) {
   const reply = clean(data.reply, 5200) || fallback.reflection;
   const firstSentence = clean(reply.split(/(?<=[.!?])\s+/)[0] || reply, 360);
   return {
+    reply,
     reflection: clean(data.spotlight, 420) || firstSentence || fallback.reflection,
     goal: clean(message, 300) || fallback.goal,
     next_step: clean(checkpoint[0] || suggestions[0], 500) || fallback.next_step,
