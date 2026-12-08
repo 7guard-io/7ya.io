@@ -114,3 +114,19 @@ test('first mosaic exposes direct archive, search, journey and creation destinat
   assert.ok(html.indexOf(nav)<html.indexOf('data-mosaic-filters'));
  }
 });
+
+
+test('documentary opening elevates the first-person film and keeps a stable, localized editorial rank',async()=>{
+ const {mixedLifeMosaic,albumStyle}=await import('./life-publications.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=mixedLifeMosaic(locale);
+  const ranks=[...html.matchAll(/data-editorial-rank="(\d+)"/g)].map(m=>Number(m[1]));
+  assert.ok(ranks.length>=200);
+  assert.deepEqual(ranks,Array.from({length:ranks.length},(_,i)=>i+1));
+  const first=html.match(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/)[0];
+  assert.ok(first.includes('https://www.youtube.com/watch?v=fxFAUrb1h0M'));
+  assert.ok(html.includes('card.dataset.editorialRank=String(n)'));
+ }
+ assert.ok(albumStyle.includes('data-editorial-rank="1"'));
+ assert.ok(albumStyle.includes('@media(max-width:760px)'));
+});
