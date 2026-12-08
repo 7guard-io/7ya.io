@@ -206,13 +206,15 @@ test('reviewed public covers match their exact source URLs and exclude placehold
  }
 });
 
-test('original Meta covers are exact-source portraits from both Instagram accounts',async()=>{
+test('native Meta embeds retain exact source links from both Instagram accounts',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  for(const locale of ['he','en','ru','ar']){
   const html=mixedLifeMosaic(locale);
   for(const id of ['Df6R0B_gAf8','DfZteNqAR1n','DgHYVMmgbuz','DbqUcI1Mwj9','Dbdgi9TMR2n']){
    const card=[...html.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].find(x=>x[0].includes('/reel/'+id+'/'))?.[0];
-   assert.ok(card?.includes('/assets/meta-original-covers-20261208/'+id+'.jpg'));
+   assert.ok(card?.includes('data-seven-embed="https://www.instagram.com/reel/'+id+'/embed/"'));
+   assert.ok(!card.includes('<iframe'));
+   assert.ok(!card.includes('/assets/meta-original-covers-20261208/'));
    assert.ok(card.includes('meta-portrait'));
   }
   assert.ok(html.includes('Instagram @vepretski.igor'));
