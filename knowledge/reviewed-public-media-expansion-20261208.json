@@ -163,6 +163,50 @@
       "date": "2025-05-04",
       "player": "https://www.instagram.com/reel/DJP8IEvC4GT/embed/",
       "evidence": "Official public Instagram embed matched exact object and uploader; ledger context; playback not verified"
+    },
+    {
+      "id": "2104798440468728",
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/vepretski7/videos/2104798440468728/",
+      "title": "#7ya move",
+      "account": "/vepretski7",
+      "kind": "video",
+      "date": "",
+      "player": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fvepretski7%2Fvideos%2F2104798440468728%2F&show_text=false",
+      "evidence": "Canonical owner archive ledger; official Facebook video plugin HTTP 200, exact video ID and video data present; playback unverified"
+    },
+    {
+      "id": "2540787639682821",
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/vepretski7/videos/2540787639682821/",
+      "title": "#7ya 11:11",
+      "account": "/vepretski7",
+      "kind": "video",
+      "date": "2026-08-17",
+      "player": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fvepretski7%2Fvideos%2F2540787639682821%2F&show_text=false",
+      "evidence": "Canonical owner archive ledger; official Facebook video plugin HTTP 200, exact video ID and video data present; playback unverified"
+    },
+    {
+      "id": "2880007062346246",
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/vepretski7/videos/2880007062346246/",
+      "title": "11:22 #7ya",
+      "account": "/vepretski7",
+      "kind": "video",
+      "date": "2026-05-28",
+      "player": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fvepretski7%2Fvideos%2F2880007062346246%2F&show_text=false",
+      "evidence": "Canonical owner archive ledger; official Facebook video plugin HTTP 200, exact video ID and video data present; playback unverified"
+    },
+    {
+      "id": "1570058141427278",
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/vepretski7/videos/1570058141427278/",
+      "title": "Facebook Reels - June 2026",
+      "account": "/vepretski7",
+      "kind": "video",
+      "date": "",
+      "player": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fvepretski7%2Fvideos%2F1570058141427278%2F&show_text=false",
+      "evidence": "Canonical owner archive ledger; official Facebook video plugin HTTP 200, exact video ID and video data present; playback unverified"
     }
   ]
 }
