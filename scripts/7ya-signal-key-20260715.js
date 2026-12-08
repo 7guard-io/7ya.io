@@ -208,8 +208,8 @@
 
   function addLinks(links) {
     if (!Array.isArray(links) || !links.length) return;
-    const row = element('div', 'ya-signal-links');
-    links.slice(0, 3).forEach((link) => {
+    const row = element('div', 'ya-signal-links ya-signal-navigation');
+    links.slice(0, 6).forEach((link) => {
       const href = safeInternalHref(link && link.href);
       if (!href) return;
       const anchor = element('a', '', link.label || href);
