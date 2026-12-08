@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const files = {
   widget: fs.readFileSync('scripts/7ya-signal-key-20260715.js', 'utf8'),
@@ -58,11 +59,39 @@ forbidText('widget', 'innerHTML', 'public guide must not render model output thr
 requireText('style', '@media(max-width:620px)', 'mobile layout contract missing');
 requireText('style', 'prefers-reduced-motion', 'reduced-motion contract missing');
 requireText('build', 'enhancePublicHtml', 'artifact-wide guide injection missing');
-requireText('build', 'v=20261207-chat8', 'chat runtime cache-bust missing from artifact build');
-requireText('serviceWorker', '7ya-shell-20261207-chat8', 'stale chat service-worker cache invalidation missing');
+requireText('build', 'v=20261208-chat9', 'chat runtime cache-bust missing from artifact build');
+requireText('serviceWorker', '7ya-shell-20261208-chat9', 'stale chat service-worker cache invalidation missing');
 requireText('proxy', 'enhanceHtml', 'edge-wide guide injection missing');
 requireText('contract', "'7ya-signal-key-20260715.css'", 'guide stylesheet absent from site contract');
 requireText('contract', "'7ya-signal-key-20260715.js'", 'guide script absent from site contract');
+
+// Exercise the actual keyboard listener, not a separately reimplemented shortcut.
+const keyboard = files.widget.match(/input\.addEventListener\('keydown', event => \{([\s\S]*?)\n  \}\);/);
+if (!keyboard) failures.push('Enter keyboard listener missing');
+else {
+  const context = {busy:false, input:{value:'שלום'}, sends:0};
+  context.form = {requestSubmit(){context.sends++;}};
+  const listener = vm.runInNewContext('(event => {' + keyboard[1] + '})', context);
+  const scenarios = [
+    ['Enter sends',{},false,'שלום',1,true],
+    ['Shift+Enter keeps newline',{shiftKey:true},false,'שלום',0,false],
+    ['IME composition',{isComposing:true},false,'שלום',0,false],
+    ['IME legacy keyCode',{keyCode:229},false,'שלום',0,false],
+    ['Busy blocks duplicate',{},true,'שלום',0,true],
+    ['Empty blocks send',{},false,'  ',0,true],
+    ['Held Enter blocks repeat',{repeat:true},false,'שלום',0,true],
+    ['Ctrl+Enter unaffected',{ctrlKey:true},false,'שלום',0,false],
+    ['Other keys unaffected',{key:'a'},false,'שלום',0,false]
+  ];
+  for(const [name,props,busy,value,sends,prevented] of scenarios) {
+    context.busy=busy; context.input.value=value; context.sends=0;
+    let preventedActual=false;
+    listener({key:'Enter',preventDefault(){preventedActual=true;},...props});
+    if(context.sends!==sends || preventedActual!==prevented) failures.push('keyboard: '+name);
+  }
+}
+requireText('widget', "input.setAttribute('enterkeyhint', 'send')", 'mobile keyboard send hint missing');
+requireText('style', '.ya-signal-quick[hidden]{display:none}', 'quick suggestions must yield transcript space');
 
 if (failures.length) {
   failures.forEach(message => console.error(`FAIL ${message}`));
