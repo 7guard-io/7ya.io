@@ -137,6 +137,7 @@ function parseProviderPayload(text, body) {
     : [];
   return {
     reply: clean(source.reply, 5200) || raw,
+    creator_plain: body.mode==='creator' && !validObject,
     spotlight: clean(source.spotlight, 420),
     suggestions,
     actions,
@@ -363,7 +364,7 @@ function creatorShape(data, message, creatorMode, locale, fallback) {
   const tools=workshopTools(message,locale);
   const asksArtifact=/מאמר|תסריט|קרוסלה|טיוטה|article|script|carousel|draft/i.test(message);
   // A short instruction-only reply is not a draft. Supply a labeled editable starter.
-  if(asksArtifact && !/\[[^\]]+\]|\n.{1,120}\n|^.{0,100}:\s*\S/m.test(reply)) reply += '\n\n'+creatorTemplate(message,locale);
+  if(asksArtifact && (data.creator_plain || !/\[[^\]]+\]|\n.{1,120}\n|^.{0,100}:\s*\S/m.test(reply))) reply += '\n\n'+creatorTemplate(message,locale);
 
   const firstSentence = clean(reply.split(/(?<=[.!?])\s+/)[0] || reply, 360);
   return {
