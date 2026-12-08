@@ -88,3 +88,32 @@ test('burst limit returns 429 before another model invocation', async () => {
   }
   assert.equal(calls, 6);
 });
+
+test('creator strips pseudo metadata and invented routes, supplies a template and curated tool', async () => {
+  const env={AI:{run:async()=>({response:'Start by writing an article. See /create/article-template.\nSpotlight: invented\nActions: []'})}};
+  const response=await onRequestPost({request:request({message:'Draft an article about creative learning',locale:'en',mode:'creator',creator_mode:'create'}),env});
+  const data=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(data.provider,'cloudflare-ai');
+  assert.doesNotMatch(data.reply,/article-template|Spotlight:|Actions:/);
+  assert.match(data.reply,/Editable template/);
+  assert.ok(data.links.some(link=>link.href==='/create/#creator-workshop'));
+  assert.ok(data.tools.some(tool=>tool.href==='https://docs.google.com/'));
+});
+test('creator preserves structured draft and only offers curated navigation', async () => {
+  const draft='Title: Learning through practice\nOpening: [your real example]\nConclusion: try one small experiment.';
+  const env={AI:{run:async()=>({response:{reply:draft,actions:[{label:'Unknown',href:'/not-a-real-route/'},{label:'Workshop',href:'/create/#creator-workshop'}]}})}};
+  const response=await onRequestPost({request:request({message:'Draft an article',locale:'en',mode:'creator'}),env});
+  const data=await response.json();
+  assert.equal(data.reply,draft);
+  assert.ok(data.links.some(link=>link.href==='/create/#creator-workshop'));
+  assert.ok(data.links.every(link=>link.href!=='/not-a-real-route/'));
+});
+test('creator without AI is a clearly labeled editable local template with thematic links', async () => {
+  const response=await onRequestPost({request:request({message:'Make a carousel',locale:'en',mode:'creator'}),env:{}});
+  const data=await response.json();
+  assert.equal(data.degraded,true);
+  assert.match(data.reply,/Editable template/);
+  assert.match(data.reply,/Slide 7/);
+  assert.ok(data.tools.some(tool=>tool.href==='https://www.canva.com/'));
+});
