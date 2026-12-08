@@ -21,7 +21,7 @@ test('short sales follow-up reaches AI with prior question and business context'
   const data = await response.json();
   assert.equal(data.provider, 'cloudflare-ai');
   assert.match(data.answer, /סוכנויות/);
-  assert.equal(data.release, '7ya-chat-20261207-v8');
+  assert.equal(data.release, '7ya-chat-20261208-v9');
   assert.deepEqual(data.links, [], 'unrelated sales advice must not link to Igor sources');
 });
 

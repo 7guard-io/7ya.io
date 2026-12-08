@@ -78,3 +78,30 @@ test('casual joke is not automatically linked to the archive',async()=>{
   const data=await answer({message:'תצחיק אותי קצת',locale:'he'});
   assert.deepEqual(data.related_sources,[]);
 });
+
+
+test('screenshot exact Hebrew request returns direct clickable directory',async()=>{
+  const data=await answer({message:'\u05ea\u05d1\u05d9\u05d0 \u05e7\u05d9\u05e9\u05d5\u05e8\u05d9\u05dd \u05ea\u05d4\u05d9\u05d4 \u05d9\u05e2\u05d9\u05dc',locale:'he'});
+  assert.equal(data.provider,'7ya-directory');
+  assert.ok(data.links.some(x=>x.href==='/starton/'));
+  assert.ok(data.links.some(x=>x.href==='/igor-vepretski/'));
+  assert.ok(data.links.some(x=>x.href==='/create/'));
+});
+test('direct StartOn link request is useful even without an AI provider',async()=>{
+  const {onRequestPost}=await import('../functions/api/guide.js?directory-offline');
+  const response=await onRequestPost({request:new Request('https://7ya.io/api/guide',{method:'POST',body:JSON.stringify({message:'Give me links to StartOn',locale:'en'})}),env:{}});
+  assert.equal(response.status,200);
+  const data=await response.json();
+  assert.equal(data.provider,'7ya-directory');
+  assert.equal(data.links[0].href,'/starton/');
+});
+test('generic link follow-up does not substitute archive for unrelated advice',async()=>{
+  const data=await answer({message:'Give me links',locale:'en',messages:[{role:'user',content:'How do I sell to agencies?'}]});
+  assert.equal(data.provider,'cloudflare-ai');
+  assert.deepEqual(data.links,[]);
+});
+
+test('a question about a link is not mistaken for a directory command',async()=>{
+  const data=await answer({message:'Why do links to Igor matter?',locale:'en'});
+  assert.equal(data.provider,'cloudflare-ai');
+});

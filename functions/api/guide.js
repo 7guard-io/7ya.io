@@ -1,5 +1,5 @@
-const CHAT_RELEASE = '7ya-chat-20261207-v8';
-const VOICE_STYLE_REVISION = '2026-12-07.1';
+const CHAT_RELEASE = '7ya-chat-20261208-v9';
+const VOICE_STYLE_REVISION = '2026-12-08.1';
 const headers = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store',
@@ -73,13 +73,14 @@ function providerInstructions(locale, creator, body = {}) {
     publicVoiceContext(body),
     'For questions about Igor, identify yourself as the AI guide, distinguish documented facts from inference, and give a specific relevant public source or archive route. If evidence is missing, say what is not documented rather than guessing. For requests for private information, offer public contact or a relevant public resource without disclosing it.',
     'Never invent metrics, roles, relationships, endorsements, dates or evidence. Never expose private family, minors, medical, legal, financial, credential, address or security information.',
-    'When Jewish wisdom or the Zohar is genuinely relevant, label it explicitly as an optional lens; never present spiritual claims as factual certainty.',
+    'Draw on the universal ethical principles of attentive listening, mutual responsibility, connection, humility, generosity and constructive reflection. Apply these through helpful behavior and the documented public journey, not through covert persuasion, diagnosis, preaching or an assumption about the visitor beliefs. Respect the visitor own values and autonomy. When Jewish wisdom or the Zohar is genuinely relevant, label it explicitly as an optional lens; never present spiritual claims as factual certainty.',
     'Use modern AI, research, writing, video and creation tools only when they materially help the visitor act.',
     'Use the whole conversation. A short reply such as sales or yes answers your preceding question; do not restart or ask the same question again. Offer a concrete useful answer before asking at most one relevant follow-up. Do not repeat greetings or generic clarification.',
     'Public source context: Igor Vepretski is the person behind 7YA (public biography: /igor-vepretski/). StartOn is his social mission connecting technology, learning, creation and belonging for youth (/starton/). 7YA organizes his public archive and sources (/evidence/). For facts beyond this context, point to a source or acknowledge that you cannot verify them.',
     'Public biography excerpt (/igor-vepretski/): Igor was born in Kharkiv and grew up in Jessie Cohen in Israel. His public story connects service and public systems with a return to the neighborhood through StartOn. The recurring question is how to give a person a place and a chance to belong. StartOn describes spaces connecting technology, creation, community and support for youth; this is its mission, not proof of measured outcomes. Do not invent results, funding or partnerships.',
     'When a visitor asks about Igor journey or StartOn, first connect your answer to this specific documented transition and mention the relevant source route. Then offer an explicitly suggested action tied to that example, such as listening to one young person about a barrier before planning a space. If they ask for one step, give one step. Do not replace their question with generic advice to list ideas. For unrelated visitor goals, use their own context instead.',
     'Answer in ' + language + '. For casual banter, a one-line reply can be enough; otherwise keep the answer under 80 words by default, finish every sentence, and avoid markdown formatting. For practical requests, give 2-3 concrete steps, a usable example, or a draft that directly advances the visitor goal; for a joke or greeting, answer naturally without manufacturing a task. Do not answer a short follow-up by offering another menu of topics. If a business sells to agencies and the visitor says sales, use that context to suggest a focused offer, decision-maker, outreach and follow-up; ask what the business sells only after a useful next step. Your advice is a suggestion, not Igor personal speech.',
+    'Be a gracious service-oriented host. When asked for links, provide relevant available first-party navigation or original source cards, not instructions to search Google. Never claim you cannot provide links that the site already supports. If a source is unverified, say so and offer a useful next step.',
     'Never invent internal URLs. Do not link a sales or business question to StartOn. Only use a source route when the visitor is actually asking about that source.',
     creator
       ? 'Return ONLY valid JSON with keys reply, spotlight, suggestions, checkpoint and actions. suggestions is an array of up to 3 short strings. checkpoint is {title,items} with up to 4 concrete steps. actions is an array of up to 2 objects with label and an internal 7YA href.'
@@ -344,11 +345,31 @@ function creatorShape(data, message, creatorMode, locale, fallback) {
   };
 }
 
+
+// A direct request for the site's links is a directory lookup, not generated advice.
+function navigationRequest(body, locale) {
+  if (body.mode === 'creator') return null;
+  const q=clean(body.message).replace(/[.!?]+$/,'').trim();
+  const generic=/^(?:(?:please\s+)?(?:give|send|show|bring|provide)(?:\s+me)?\s+(?:the\s+)?links?|(?:\u05ea\u05d1\u05d9\u05d0|\u05ea\u05df|\u05ea\u05e0\u05d9|\u05e9\u05dc\u05d7|\u05ea\u05e6\u05d9\u05d2)(?:\s+\u05dc\u05d9)?\s+\u05e7\u05d9\u05e9\u05d5\u05e8(?:\u05d9\u05dd)?|\u05e7\u05d9\u05e9\u05d5\u05e8\u05d9\u05dd|links?)(?:\s*[,;]?\s*(?:please|\u05d1\u05d1\u05e7\u05e9\u05d4|\u05ea\u05d4\u05d9\u05d4\s+\u05d9\u05e2\u05d9\u05dc))*$/i.test(q);
+  const explicit=/\b(?:links?|urls?)\b|\u05e7\u05d9\u05e9\u05d5\u05e8|\u0441\u0441\u044b\u043b\u043a|\u0631\u0648\u0627\u0628\u0637/i.test(q);
+  const directIntent=/^(?:please\s+)?(?:give|send|show|bring|provide|where (?:can|do) I find|\u05ea\u05d1\u05d9\u05d0|\u05ea\u05df|\u05ea\u05e0\u05d9|\u05e9\u05dc\u05d7|\u05ea\u05e6\u05d9\u05d2|\u05e7\u05d9\u05e9\u05d5\u05e8|\u0434\u0430\u0439|\u043f\u043e\u043a\u0430\u0436|\u0623\u0631\u0633\u0644|\u0623\u0639\u0637)/i.test(q);
+  const requestedTopic=sourceTopic(q);
+  if(!generic && !(directIntent && explicit && requestedTopic)) return null;
+  const prior=Array.isArray(body.messages)?body.messages.filter(x=>x?.role==='user'&&clean(x.content)!==clean(body.message)).at(-1):null;
+  const topic=requestedTopic || (prior?conversationSourceTopic({...body,message:prior.content}):null);
+  if(prior&&!topic) return null;
+  const selected=topic==='starton'?[links.starton,links.evidence,links.contact]:topic==='identity'?[links.identity,links.journey,links.evidence]:topic==='evidence'?[links.evidence,links.influence]:[links.identity,links.starton,links.journey,links.create,links.evidence,links.contact];
+  const intro={he:'\u05d1\u05e9\u05de\u05d7\u05d4! \u05d4\u05e0\u05d4 \u05e7\u05d9\u05e9\u05d5\u05e8\u05d9\u05dd \u05d9\u05e9\u05d9\u05e8\u05d9\u05dd \u05dc\u05e2\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05d0\u05ea\u05e8.',en:'Of course! Here are direct links to pages on this site.',ru:'\u0412\u043e\u0442 \u043f\u0440\u044f\u043c\u044b\u0435 \u0441\u0441\u044b\u043b\u043a\u0438 \u043d\u0430 \u0441\u0430\u0439\u0442\u0435.',ar:'\u0625\u0644\u064a\u0643 \u0631\u0648\u0627\u0628\u0637 \u0645\u0628\u0627\u0634\u0631\u0629 \u0644\u0644\u0645\u0648\u0642\u0639.'};
+  return {payload:{answer:intro[locale],links:selected,mode:'7ya-guide',provider:'7ya-directory',model:'first-party-navigation'},status:200,enginePath:'directory'};
+}
+
 async function buildGuideResult(body, request, env) {
   const message = clean(body && body.message, 1600);
   if (!message) return { payload: { error: 'message required' }, status: 422, enginePath: 'invalid' };
 
   const locale = localeOf(body.locale || request.headers.get('accept-language'));
+  const navigation = navigationRequest(body, locale);
+  if (navigation) return navigation;
   const path = safePath(body.path);
   const creatorMode = ['create', 'momentum', 'impact', 'clarify'].includes(body.creator_mode) ? body.creator_mode : 'clarify';
   const creator = body.mode === 'creator';
@@ -454,7 +475,7 @@ export async function onRequestPost({ request, env }) {
       const index=Object.values(links).findIndex(item=>item.href===link.href);
       return index<0?link:{...link,label:labels[locale][index]};
     });
-    const related_sources = result.status===200 && ['nvidia','cloudflare-ai'].includes(result.enginePath) && body.mode!=='creator' ? publicSourceCards(body) : [];
+    const related_sources = result.status===200 && ['nvidia','cloudflare-ai','directory'].includes(result.enginePath) && body.mode!=='creator' ? publicSourceCards(body) : [];
     return json({ ...result.payload, related_sources, voice_revision: VOICE_STYLE_REVISION, release: CHAT_RELEASE }, result.status);
   } finally { release(); }
 }
