@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { lifePublications, albumStyle } from './life-publications.mjs';
+import { serviceArchive, serviceStyle, serviceJump } from './service-archive-20261208.mjs';
 
 const copy={
  he:['לצפות, להאזין ולגלות','חפשו סרטון, נושא, שם או שנה','חיפוש','חיפוש בארכיון הציבורי','לא נמצאו תוצאות','לא ניתן לטעון את החיפוש כרגע','לארכיון המלא','עוד מהחיים שלי','הפרסומים והתגובות','המשך הסיפור והמקורות','הרחבת הארכיון והמדיה','פתיחת המקור','תוצאות','הסיפור שלי','המדיה שלי','העשייה שלי','דברו איתי'],
@@ -55,7 +56,7 @@ export function humanOpening(hero,locale){
  const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
  const tile=(id,ext,label)=>'<a class="human-scene" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a>';
  const montage='<div class="human-reel" data-human-reel>'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
- const extra='<div class="human-paths"><a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
+ const extra='<div class="human-paths">'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
@@ -75,7 +76,7 @@ export function compactHomepage(html,locale){
   out+=body.slice(cursor,e.start);
   if(keep(e)){
    close();const isHome=/\bid=["']home["']/.test(e.opening);out+=isHome?humanOpening(body.slice(e.start,e.end),locale):body.slice(e.start,e.end);
-   if(isHome)out+=lifePublications(locale);
+   if(isHome)out+=serviceArchive(locale)+lifePublications(locale);
    if(/\bid=["']editorial-opening["']/.test(e.opening))out+=tools(locale);
   }else{
    if(group===null){group=n++;out+='<details class="seven-compact-fold"><summary>'+esc(l[7+Math.min(group,3)])+'</summary><div class="seven-compact-content">';}
@@ -85,7 +86,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){
