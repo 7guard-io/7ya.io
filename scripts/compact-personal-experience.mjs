@@ -76,6 +76,25 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{
  --living-ink:#222b25;--living-paper:#f4efe5;--living-gold:#bba17c;
  background:var(--living-paper)!important;isolation:isolate;grid-template-rows:auto auto auto!important;border-radius:18px!important;overflow:hidden;
 }
+/* Light-surface contrast must win against the legacy dark desktop hero. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{
+ color:#222b25!important; background:transparent!important; text-shadow:none!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy :is(h1,.human-deck,.lead,.mobile-home-intro,.hero-bio,summary,.source-note,.eyebrow){
+ color:#222b25!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy h1{
+ font-family:Arial,sans-serif!important;font-weight:800!important;background:none!important;letter-spacing:-.035em!important;line-height:1.1!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .eyebrow{color:#496044!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions .btn{
+ color:#222b25!important;-webkit-text-fill-color:currentColor!important;border-color:#68775e!important;background:#f4efe5!important;min-height:44px;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions .btn.primary{background:#354a32!important;color:#fff!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .human-paths a{color:#354a32!important;-webkit-text-fill-color:currentColor!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .human-paths small{color:#455349!important}
+@keyframes living-arrival{from{transform:translateY(6px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{animation:living-arrival .45s ease-out both}}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait{
  background:#222b25!important;display:flex!important;flex-direction:column;justify-content:center;
 }
