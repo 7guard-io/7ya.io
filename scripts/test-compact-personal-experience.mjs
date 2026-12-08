@@ -203,7 +203,7 @@ test('reviewed public covers match their exact source URLs and exclude placehold
   }
   const rejected=cards.find(c=>c.includes('7503449606756925440'));
   assert.ok(rejected&&!rejected.includes('<img '));
-  assert.equal(cards.length,331);
+  assert.equal(cards.length,336);
  }
 });
 
@@ -224,10 +224,10 @@ test('native Meta embeds retain exact source links from both Instagram accounts'
  }
 });
 
-test('eighteen additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
+test('twenty-three additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  const records=JSON.parse((await import('node:fs')).readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
- assert.equal(records.length,18);
+ assert.equal(records.length,23);
  for(const locale of ['he','en','ru','ar']){const html=mixedLifeMosaic(locale);for(const r of records){const card=[...html.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].find(x=>x[0].includes('href="'+r.url+'"'))?.[0];assert.ok(card,r.id);assert.ok(card.includes('data-seven-embed="'+r.player.replaceAll('&','&amp;')+'"'));if(r.image)assert.ok(card.includes(r.image));}}
 });
 
