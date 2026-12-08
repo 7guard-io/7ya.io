@@ -253,3 +253,19 @@ test('Living Human Experience exposes seven localized paths without JavaScript o
   assert.match(page,/object-fit:contain!important/);
  }
 });
+
+
+test('seven worlds use six distinct existing archive previews and a non-photographic creation tile',async()=>{
+ const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=livingWorlds(locale);
+  const images=[...html.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(images.length,6);
+  assert.equal(new Set(images).size,6);
+  assert.ok(images.every(x=>x.startsWith('/assets/')));
+  assert.equal((html.match(/<figcaption>/g)||[]).length,6);
+  assert.equal((html.match(/class="living-world-copy"/g)||[]).length,7);
+  assert.equal((html.match(/class="living-world-signature"/g)||[]).length,1);
+  assert.equal((html.match(/loading="lazy"/g)||[]).length,6);
+ }
+});
