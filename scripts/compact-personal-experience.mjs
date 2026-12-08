@@ -160,12 +160,20 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
 .living-world-signature span{color:#f4efe5!important;letter-spacing:.22em;font-size:.65rem!important;margin-top:8px}
 @media(max-width:760px){
  .living-worlds-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;gap:8px;padding:0}
- .living-worlds-track a[data-world=create]{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .living-worlds-track a[data-world=create]{grid-column:auto;display:flex;flex-direction:column}
+ .living-world-signature{min-height:122px}
  .living-world-image img{height:108px}
  .living-worlds-track a[data-world=roots] img{height:145px}
  .living-world-copy{padding:9px 10px 12px}
  .living-world-copy strong{font-size:1rem!important}
  .living-world-copy span{font-size:.77rem!important}
+}
+@supports (animation-timeline: view()){
+ @media(prefers-reduced-motion:no-preference){
+  @keyframes living-chapter-in{from{opacity:.88;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  .living-worlds-track a{animation:living-chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .living-worlds-track a:focus-visible{animation:none}
+ }
 }
 @media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
 </style>`;
