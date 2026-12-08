@@ -356,4 +356,13 @@ html[data-7ya-locale] body.home-page #mixed-life-mosaic .mosaic-find-panel[open]
  html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card[data-editorial-rank="1"] .mixed-life-cover img{aspect-ratio:16/9!important}
 }
 
+
+@media(max-width:760px){
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .source-note{display:none!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .eyebrow{padding:0!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions>.btn{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;height:auto!important;min-height:44px!important;max-height:none!important;aspect-ratio:auto!important;line-height:1.3!important;margin:0!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .hero-bio summary{min-height:36px!important}
+}
+
 </style>`;
