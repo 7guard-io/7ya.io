@@ -81,7 +81,7 @@ test('first homepage mosaic has expanding source-backed cards, four added interv
   assert.match(html,/data-mosaic-filters hidden/);
   assert.match(html,/data-mosaic-count role="status" hidden/);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,25);
+  assert.equal(ids.length,34);
   assert.equal(new Set(ids).size,ids.length);
   assert.ok(!ids.includes('hDcKJ46PBJ4'),'Known blocked embed must not be offered');
   assert.ok(html.includes('https://www.youtube.com/watch?v=hDcKJ46PBJ4'));
@@ -203,7 +203,7 @@ test('reviewed public covers match their exact source URLs and exclude placehold
   }
   const rejected=cards.find(c=>c.includes('7503449606756925440'));
   assert.ok(rejected&&!rejected.includes('<img '));
-  assert.equal(cards.length,316);
+  assert.equal(cards.length,331);
  }
 });
 
@@ -234,4 +234,9 @@ test('eighteen additional exact public source objects are visible in archive wit
 test('service archive shows genuine reviewed photo and original cropped certificate across four locales',async()=>{
  const {serviceArchive}=await import('./service-archive-20261208.mjs');
  for(const l of ['he','en','ru','ar']){const h=serviceArchive(l);assert.ok(h.includes('id="service-archive"'));assert.equal((h.match(/class="service-exhibit"/g)||[]).length,2);for(const x of ['police-archive.webp','officer-course-excerpt.webp','kS2CRiqRaXo','ART2/235/169.html','journey/'])assert.ok(h.includes(x));assert.ok(!h.includes('.pdf'));assert.ok(!h.includes('drive.google.com'));}
+});
+
+test('additional visual media from YouTube, Spotify and Apple Music plus exact TikTok players',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');const {records,tiktok_players}=JSON.parse((await import('node:fs')).readFileSync(new URL('../knowledge/reviewed-media-chapters-20261208.json',import.meta.url),'utf8'));assert.equal(records.length,15);assert.equal(tiktok_players.length,9);
+ for(const locale of ['he','en','ru','ar']){const h=mixedLifeMosaic(locale),cards=[...h.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);for(const r of records){const c=cards.find(c=>c.includes('href="'+r.url+'"'));assert.ok(c,r.id);assert.ok(c.includes(r.image));if(r.player)assert.ok(c.includes(r.player));assert.ok(cards.indexOf(c)<36);}for(const r of tiktok_players){const c=cards.find(c=>c.includes('href="'+r.url+'"'));assert.ok(c?.includes('data-seven-embed="https://www.tiktok.com/player/v1/'+r.id+'"'));assert.ok(!c.includes('<iframe'));}}
 });
