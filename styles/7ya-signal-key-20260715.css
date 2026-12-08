@@ -20,3 +20,30 @@
 .ya-signal-reset:disabled{opacity:.45;cursor:wait}
 .ya-signal-footer{flex-wrap:wrap;align-items:flex-start}
 @media(max-width:620px){.ya-signal-reset{min-height:32px}.ya-signal-source-label{font-size:12px}}
+
+/* Chat-first layout: preserve the original visual identity and disclosure. */
+.ya-signal-panel{width:min(520px,calc(100vw - 36px))}
+.ya-signal-header{padding:12px 14px 10px;align-items:center}
+.ya-signal-close{min-width:44px;min-height:44px}
+.ya-signal-messages{padding:12px 14px;gap:9px}
+.ya-signal-message{max-width:94%;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.ya-signal-message.bot,.ya-signal-message.waiting{align-self:flex-end}
+.ya-signal-quick[hidden]{display:none}
+.ya-signal-form{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding:8px 12px;gap:6px}
+.ya-signal-form textarea{box-sizing:border-box;min-width:0;min-height:44px;max-height:120px;padding:10px 12px;line-height:1.4;overflow-y:auto}
+.ya-signal-form button{min-height:44px;align-self:end;padding-inline:15px}
+.ya-signal-keyboard-hint{grid-column:1/-1;font-size:10px;color:#bbb5a9;text-align:start}
+.ya-signal-footer{gap:5px 10px;padding:0 12px 9px;line-height:1.35;color:#b6b1a8}
+.ya-signal-footer>span{flex:1 1 100%}
+@media(max-width:620px){
+  .ya-signal-panel,.ya-signal-key[dir=ltr] .ya-signal-panel{
+    inset:auto 8px calc(8px + env(safe-area-inset-bottom) + var(--chat-keyboard,0px)) 8px;
+    width:auto;height:calc(var(--chat-height,100dvh) - 24px - env(safe-area-inset-bottom));
+    max-height:calc(var(--chat-height,100dvh) - 24px - env(safe-area-inset-bottom));border-radius:18px
+  }
+  .ya-signal-header{padding:7px 12px}
+  .ya-signal-keyboard-hint{font-size:9px}
+  .ya-signal-footer{flex-direction:row;flex-wrap:wrap;font-size:10px}
+  .ya-signal-footer>span{flex-basis:100%}
+  .ya-signal-message{font-size:15px}
+}
