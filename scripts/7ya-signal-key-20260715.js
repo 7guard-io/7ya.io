@@ -120,7 +120,7 @@
 
   const root = element('section', 'ya-signal-key');
   root.dir = rtl ? 'rtl' : 'ltr';
-  root.dataset.yaSignalKey = '7ya-chat-20261207-v8';
+  root.dataset.yaSignalKey = '7ya-chat-20261208-v9';
 
   const launcher = element('button', 'ya-signal-launcher');
   launcher.type = 'button';
@@ -159,12 +159,28 @@
   const input = document.createElement('textarea');
   input.id = 'ya-signal-input';
   input.name = 'message';
-  input.rows = 3;
+  input.rows = 1;
+  input.setAttribute('enterkeyhint', 'send');
+  input.dir = 'auto';
   input.maxLength = 1600;
   input.placeholder = c.placeholder;
   const submit = element('button', '', c.send);
   submit.type = 'submit';
-  form.append(label, input, submit);
+  const keyboardHint = element('span', 'ya-signal-keyboard-hint', {he:'Enter לשליחה · Shift+Enter לשורה חדשה',en:'Enter to send · Shift+Enter for a new line',ru:'Enter — отправить · Shift+Enter — новая строка',ar:'Enter للإرسال · Shift+Enter لسطر جديد'}[locale]);
+  keyboardHint.id = 'ya-signal-keyboard-hint';
+  input.setAttribute('aria-describedby', keyboardHint.id);
+  form.append(label, input, submit, keyboardHint);
+
+  function resizeInput() {
+    input.style.height = 'auto';
+    input.style.height = Math.min(120, Math.max(44, input.scrollHeight + 2)) + 'px';
+  }
+  input.addEventListener('input', resizeInput);
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!busy && !event.repeat && input.value.trim()) form.requestSubmit();
+  });
 
   const footer = element('footer', 'ya-signal-footer');
   const provider = element('span', '', c.engine);
@@ -179,7 +195,8 @@
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
     root.classList.toggle('open', open);
-    if (open) setTimeout(() => input.focus(), reduceMotion ? 0 : 80);
+    if (open) setTimeout(() => { if (!panel.hidden) { resizeInput(); input.focus({preventScroll:true}); } }, reduceMotion ? 0 : 80);
+    else launcher.focus({preventScroll:true});
   }
 
   function addMessage(text, kind = 'bot') {
@@ -229,6 +246,7 @@
   reset.addEventListener('click',()=>{
     if(busy) return;
     conversation.length=0; companionState=null; input.value='';
+    resizeInput(); quick.hidden = false;
     messages.replaceChildren(element('div','ya-signal-message bot',c.hello));
     updateQuickPrompts(); input.focus();
   });
@@ -269,6 +287,10 @@
     reset.disabled = true;
     input.disabled = true;
     submit.disabled = true;
+    quick.hidden = true;
+    input.value = '';
+    resizeInput();
+    messages.setAttribute('aria-busy', 'true');
     const last = conversation[conversation.length - 1];
     if (!last || last.role !== 'user' || last.content !== message) {
       addMessage(message, 'user');
@@ -323,7 +345,9 @@
       input.disabled = false;
       submit.disabled = false;
       input.value = succeeded ? '' : message;
-      input.focus();
+      messages.setAttribute('aria-busy', 'false');
+      resizeInput();
+      if (!panel.hidden) input.focus({preventScroll:true});
     }
   }
 
@@ -371,7 +395,8 @@
     const seed = String((event.detail && event.detail.prompt) || '').trim();
     setOpen(true);
     input.value = seed;
-    input.focus();
+    resizeInput();
+    input.focus({preventScroll:true});
   });
 
   updateQuickPrompts();
