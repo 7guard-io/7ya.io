@@ -243,7 +243,7 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
 
 test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
- for(const l of ['he','en','ru','ar'])for(const [route,count] of [['media',18],['influence',6],['starton',4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,count);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+ for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',41,27],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
 
 
@@ -345,5 +345,20 @@ test('opening film reel stops the previous player without disturbing independent
   assert.equal(new Set(hrefs).size,11);assert.equal((html.match(/class="living-memory-group"/g)||[]).length,3);
   assert.ok(worlds.includes(html));assert.ok(!html.includes('<script'));assert.equal(topLevelChildren(worlds).length,1);
   assert.ok(worlds.includes('BIZZI'));assert.ok(worlds.includes('SUPERNOAH'));assert.ok(worlds.includes('StartOn'));
+ }
+});
+
+
+test('recognition precedes the archive grid and the reviewed media collection is complete',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const reviewed=JSON.parse(await readFile(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
+ for(const locale of ['he','en','ru','ar']){
+  const mosaic=mixedLifeMosaic(locale),media=chapterGallery(locale,'media');
+  assert.ok(mosaic.indexOf('id="recognition"')>=0);
+  assert.ok(mosaic.indexOf('id="recognition"')<mosaic.indexOf('class="mixed-life-grid"'));
+  for(const record of reviewed) assert.ok(media.includes(record.url.replaceAll('&','&amp;')),record.id);
+  assert.ok(!media.includes('src="undefined"'));
  }
 });
