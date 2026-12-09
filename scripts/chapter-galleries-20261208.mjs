@@ -11,6 +11,7 @@ ru:['Мои медиа крупным планом','Интервью, твор�
 ar:['أعمالي الإعلامية عن قرب','مقابلات وإبداع وموسيقى من المنشورات الأصلية.','موسيقاي','الأغلفة الأصلية للأغاني والإصدارات المنشورة.','StartOn — بصوتي','الرؤية والمسيرة والمبادرة الاجتماعية من التسجيلات الأصلية.','المصدر الأصلي','شاهد / استمع','إغلاق','سنوات الخدمة']
 };
 const records=JSON.parse(readFileSync(new URL('../knowledge/reviewed-media-chapters-20261208.json',import.meta.url),'utf8')).records;
+const featuredOriginals=JSON.parse(readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records.filter(r=>r.featured===true&&r.platform==='YouTube');
 const startonIds=new Set(['cRdXv2txHwA','s8aZjA0Kc2o','hMe1S0F_9EA','vGLT5uKnll0']);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=`<style data-seven-chapter-gallery>
@@ -38,7 +39,7 @@ const css=`<style data-seven-chapter-gallery>
 @media(max-width:520px){.seven-chapter-grid{grid-template-columns:minmax(0,1fr)}.seven-chapter-gallery{padding:.85rem}.seven-chapter-copy{padding:.85rem}}
 </style>`;
 export function chapterGallery(locale,route){
- const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):records;
+ const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records];
  const offset=route==='influence'?2:route==='starton'?4:0;
  const id='original-'+route+'-gallery';
  const cards=selection.map((r,i)=>{
