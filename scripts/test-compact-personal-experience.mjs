@@ -269,3 +269,22 @@ test('seven worlds use six distinct existing archive previews and a non-photogra
   assert.equal((html.match(/loading="lazy"/g)||[]).length,6);
  }
 });
+
+
+test('opening films preserve three direct source links and expose only opt-in localized players',()=>{
+ const hero='<section data-first-fold-life id="home"><div class="hero-copy"><p class="eyebrow">Intro</p><h1 id="home-title">Person</h1><p class="mobile-home-intro">Original intro</p></div><figure class="portrait"><img src="/assets/igor-home-portrait-20260712.webp"></figure></section>';
+ for(const locale of ['he','en','ru','ar']){
+  const html=humanOpening(hero,locale);
+  const ids=['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8'];
+  assert.equal((html.match(/class="human-screening"/g)||[]).length,3);
+  assert.equal((html.match(/data-seven-play\b/g)||[]).length,3);
+  for(const id of ids){
+   assert.ok(html.includes('href="https://www.youtube.com/watch?v='+id+'"'));
+   assert.ok(html.includes('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"'));
+   assert.ok(html.includes('aria-controls="human-reel-player-'+id+'" hidden'));
+   assert.ok(html.includes('id="human-reel-player-'+id+'" class="seven-media-slot" hidden'));
+  }
+  assert.ok(!html.includes('<iframe'));
+  assert.equal(topLevelChildren(html).length,1);
+ }
+});
