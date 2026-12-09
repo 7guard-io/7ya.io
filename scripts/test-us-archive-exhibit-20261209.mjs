@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {test} from 'node:test';
-import {archiveExhibit} from './us-archive-exhibit-20261209.mjs';
+import {archiveExhibit,archiveTeaser} from './us-archive-exhibit-20261209.mjs';
 const ids=['visual-us-archive-18032304761301023','visual-us-archive-17907797633972264','visual-us-archive-18052090372710357'];
 for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  const markup=archiveExhibit(locale);
@@ -13,4 +13,12 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  const page=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'journey/index.html','utf8');
  assert.equal((page.match(/id="us-archive"/g)||[]).length,1);
  assert.ok(page.includes(markup));
+ assert.ok(page.indexOf('id="chapter-miami"')<page.indexOf('id="us-archive"'));
+ assert.ok(page.indexOf('id="us-archive"')<page.indexOf('id="chapter-police"'));
+ const home=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'index.html','utf8');
+ const teaser=archiveTeaser(locale);
+ assert.ok(home.includes(teaser));
+ assert.equal((teaser.match(/<img /g)||[]).length,3);
+ assert.ok(teaser.includes((locale==='he'?'/':'/'+locale+'/')+'journey/#us-archive'));
+ assert.equal((home.match(/data-us-archive-teaser>/g)||[]).length,1);
 });
