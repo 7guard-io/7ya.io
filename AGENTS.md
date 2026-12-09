@@ -27,7 +27,7 @@ Read `docs/CONTROL_PLANE_STATE.json` and the newest release receipts before depl
 
 ## 3. Verification state
 
-The Cloudflare Pages homepage and `/api/health` were directly observed on October 9, 2026. The canonical domain returned HTTP 502 / connection refused in this execution environment; this does not prove a worldwide outage. Verify canonical-domain acceptance separately and never infer it from a Pages-domain success.
+On 2026-12-08, independent cache-busted deployment metadata requests from the owner's authorized Windows device returned HTTP 200 on both origins and matched main commit `6fc084bffc3070050d94e0a6237e5aa79f9e32ed`. This is a dated deployment-identity observation, not browser or feature acceptance. The October 9 domain failure is historical. Always verify current canonical-domain acceptance separately; never infer it from the Pages origin.
 
 GitHub Actions may be blocked by organization billing. Distinguish a skipped or blocked runner from a failed code test. The Cloudflare Git integration is the normal production deployment path. Use `deploy-meta.json` to compare the actual live source commit with the intended commit; a valid-looking manifest alone is insufficient.
 
@@ -104,6 +104,8 @@ Before searching from scratch, use `python scripts/public-record-lookup.py --sta
 For fresh evidence use authorized read-only provider connections: Metricool for connected TikTok and YouTube post metadata; EmbedSocial for connected feeds where populated; TubeAlfred for available public captions and channel listings; direct publisher pages and official owner exports for historical gaps. Prefer native source IDs and links, original captions/transcripts where authorized, source dates, and explicit availability/verification states. Keep private content, raw provider exports and access tokens out of the public repository and website. No automated posting, login circumvention or media downloads. A zero-row response is a coverage/access result, not proof of zero posts. Follow the December Metricool ADR before changing any public projection.
 
 ## 7. Architecture and modularity
+
+The owner-issued Integrated System Directive (2026-12-08) is incorporated into [One Corpus → One Projection → Many Experiences](docs/architecture/2026-09-10-one-corpus-one-projection.md). It governs all agents: human first, visual first, evidence first. Follow DISCOVER → VERIFY → RESOLVE → MAP → DESIGN → BUILD → TEST → REVIEW → PUBLISH → VERIFY PRODUCTION. Do not start a framework migration or a second production environment without a measured benefit, an ADR, and an approved rollback plan. Never substitute source-less quotations or invented audience reactions for original public material. Maintain an explicit acceptance receipt for the visitor experience, not just a build receipt.
 
 - Keep provider configuration separate from content.
 - Preserve source-linked archive routes and public media.

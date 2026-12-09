@@ -1,6 +1,6 @@
 {
-  "schema_version": 11,
-  "updated_at": "2026-10-09T17:38:34.880774+00:00",
+  "schema_version": 12,
+  "updated_at": "2026-12-08",
   "owner": "Igor Vepretski",
   "public_domain": "https://7ya.io/",
   "canonical_repository": {
@@ -41,10 +41,10 @@
     "project": "7ya-io",
     "source_repository": "7guard-io/7ya.io",
     "source_ref": "main",
-    "status": "READY_ON_PAGES_DOMAIN",
+    "status": "BOTH_ORIGINS_DEPLOYMENT_IDENTITY_VERIFIED",
     "pages_domain": "https://7ya-io.pages.dev/",
     "canonical_domain": "https://7ya.io/",
-    "canonical_probe": "DNS_NXDOMAIN_REGISTRAR_RECOVERY_REQUIRED",
+    "canonical_probe": "HTTP_200_MATCHING_MAIN_SHA_2026_12_08",
     "release": "7ya-chat-20261007-v4",
     "build_command": "npm run build:cloudflare",
     "output_directory": "dist",
@@ -58,10 +58,11 @@
       "source_commit": "5955ad63021c3f51e965670fbb7e7de366c63a04",
       "live_ui_verification": "PASS: submitted a Hebrew question and received a response on the Pages origin on 2026-10-09"
     },
-    "source_commit_observed": "700fa11918cff8941f91ef04786917e95989b440",
-    "desired_source_commit": "d4b170d9fb971c6df5c237a8a0907b268beb49a6",
+    "source_commit_observed": "6fc084bffc3070050d94e0a6237e5aa79f9e32ed",
+    "desired_source_commit": "6fc084bffc3070050d94e0a6237e5aa79f9e32ed",
     "publication_blocker": null,
-    "deployment_path": "Cloudflare Pages Git integration; GitHub Actions bootstrap is separately blocked"
+    "deployment_path": "Cloudflare Pages Git integration; GitHub Actions bootstrap is separately blocked",
+    "release_status_scope": "Historical release and chat fields below/above are October 2026 observations, not claims about the current chat runtime."
   },
   "source_reconciliation": {
     "canonical_source": "7guard-io/7ya.io@main",
@@ -74,18 +75,18 @@
   },
   "runtime_health": {
     "pages_domain_http": 200,
-    "pages_health_provider": "cloudflare-pages",
-    "pages_artifact_manifest_present": true,
-    "canonical_probe": "Google Public DNS returns NXDOMAIN for apex NS/A and www A; Pages origin resolves and renders",
-    "ask_igor_path": "Cloudflare Pages Function -> optional NVIDIA NIM -> deterministic first-party fallback",
+    "canonical_domain_http": 200,
+    "probe_scope": "cache-busted GET /deploy-meta.json on both origins, Windows device",
+    "source_commit": "6fc084bffc3070050d94e0a6237e5aa79f9e32ed",
+    "feature_acceptance": "NOT_TESTED_IN_THIS_OBSERVATION",
     "external_runtime_dependency_on_appdeploy": false
   },
   "domain_state": {
-    "7ya.io": "NXDOMAIN; registrar recovery required",
-    "www.7ya.io": "NXDOMAIN",
-    "pages_domain": "LIVE: personal-home release, four language routes, health ok and chat response verified",
+    "7ya.io": "HTTP 200 deployment metadata matched main on 2026-12-08",
+    "www.7ya.io": "NOT_TESTED_IN_THIS_OBSERVATION",
+    "pages_domain": "HTTP 200 deployment metadata matched main on 2026-12-08",
     "dns_changed_in_this_change": false,
-    "recovery_required": "Registrar must restore registration/delegation before the canonical domain can serve the existing Pages deployment"
+    "recovery_required": null
   },
   "scheduler_reconciliation": {
     "source_active_jobs": [
@@ -119,7 +120,8 @@
     ],
     "content_deleted": false,
     "routes_deleted": false,
-    "chat_engine_changed": false
+    "chat_engine_changed": false,
+    "observation_role": "Historical October 2026 release scope; does not describe current deployment acceptance."
   },
   "public_experience_contract": {
     "primary_navigation": [
@@ -160,5 +162,47 @@
     "No private family, medical, legal or financial information",
     "No credentials, tokens or private connector data",
     "No operational-security or protected-case information"
-  ]
+  ],
+  "latest_verified_observation": {
+    "date": "2026-12-08",
+    "method": "Independent HTTP GET from owner-authorized Windows device, unique query parameter per origin",
+    "expected_main_sha": "6fc084bffc3070050d94e0a6237e5aa79f9e32ed",
+    "canonical": {
+      "url": "https://7ya.io/deploy-meta.json",
+      "http": 200,
+      "source_commit": "6fc084bffc3070050d94e0a6237e5aa79f9e32ed"
+    },
+    "pages": {
+      "url": "https://7ya-io.pages.dev/deploy-meta.json",
+      "http": 200,
+      "source_commit": "6fc084bffc3070050d94e0a6237e5aa79f9e32ed"
+    },
+    "limits": [
+      "No independent pixel-level or playback acceptance in this observation",
+      "No current AI-provider health assertion",
+      "No dashboard configuration inspection"
+    ]
+  },
+  "historical_observation_20261009": {
+    "observed_at": "2026-10-09T17:38:34.880774+00:00",
+    "production_status": "READY_ON_PAGES_DOMAIN",
+    "canonical_probe": "DNS_NXDOMAIN_REGISTRAR_RECOVERY_REQUIRED",
+    "source_commit_observed": "700fa11918cff8941f91ef04786917e95989b440",
+    "desired_source_commit": "d4b170d9fb971c6df5c237a8a0907b268beb49a6",
+    "domain_state": {
+      "7ya.io": "NXDOMAIN; registrar recovery required",
+      "www.7ya.io": "NXDOMAIN",
+      "pages_domain": "LIVE: personal-home release, four language routes, health ok and chat response verified",
+      "dns_changed_in_this_change": false,
+      "recovery_required": "Registrar must restore registration/delegation before the canonical domain can serve the existing Pages deployment"
+    },
+    "runtime_health": {
+      "pages_domain_http": 200,
+      "pages_health_provider": "cloudflare-pages",
+      "pages_artifact_manifest_present": true,
+      "canonical_probe": "Google Public DNS returns NXDOMAIN for apex NS/A and www A; Pages origin resolves and renders",
+      "ask_igor_path": "Cloudflare Pages Function -> optional NVIDIA NIM -> deterministic first-party fallback",
+      "external_runtime_dependency_on_appdeploy": false
+    }
+  }
 }
