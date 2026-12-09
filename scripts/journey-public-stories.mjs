@@ -159,7 +159,7 @@ export async function installJourneyPublicStories(output){
   const prefix=lang==='he'?'':'/'+lang;
   const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/influence/#music-archive',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
   const [play,close]=playerLabels[i];
-  const renderScene=(([id,url,img,w,h,source,date,action,t,d])=>{
+  const renderScene=([id,url,img,w,h,source,date,action,t,d])=>{
     const title=esc(t[i]);
     const playable=img&&url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
     const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:'';
