@@ -37,9 +37,9 @@ for(const locale of locales)test('Built living media: '+locale,async()=>{
   }
   counts.items+=items;counts.images+=images;counts.players+=controls.length;
  }
- assert.deepEqual(counts,{items:75,images:47,players:51},'Unexpected media coverage in '+locale);
- assert.equal(exhibitIds.length,23);
- assert.equal(new Set(exhibitIds).size,23);
+ assert.deepEqual(counts,{items:99,images:71,players:75},'Unexpected media coverage in '+locale);
+ assert.equal(exhibitIds.length,47);
+ assert.equal(new Set(exhibitIds).size,47);
  assert.ok(localAssets.has('/assets/recordings/life-album-2022-2025-poster.webp'));
  assert.ok(localAssets.has('/assets/recordings/life-album-2022-2025.mp4'));
  for(const url of localAssets){

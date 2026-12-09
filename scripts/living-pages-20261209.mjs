@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
-import { publicUrl } from './public-projection-policy.mjs';
+import { publicUrl, isPubliclyExposable } from './public-projection-policy.mjs';
 import path from 'node:path';
 import { topLevelChildren } from './compact-personal-experience.mjs';
 
@@ -115,8 +115,70 @@ function reviewedExhibit(id){
  if(!r||!r.title||!r.evidence||!publicUrl(r.url))throw Error('Unreviewed living exhibit: '+id);
  return {id,title:r.title,url:r.url,image:r.image,credit:[r.platform,r.account,r.date].filter(Boolean).join(' · '),player:r.player};
 }
+// Curated additional recordings from the already public source registries.
+const archiveByRoute={
+ "igor-vepretski": [
+  "DMG-292",
+  "DMG-341"
+ ],
+ "journey": [
+  "youtube-first-upload-20111027",
+  "DMG-293"
+ ],
+ "starton": [
+  "DMG-086",
+  "DMG-088"
+ ],
+ "media": [
+  "DMG-120",
+  "DMG-081"
+ ],
+ "influence": [
+  "DMG-087",
+  "DMG-089",
+  "DMG-016"
+ ],
+ "museum": [
+  "DMG-082",
+  "DMG-176"
+ ],
+ "history": [
+  "DMG-093",
+  "youtube-collab-20260606"
+ ],
+ "library": [
+  "DMG-021"
+ ],
+ "research": [
+  "DMG-294"
+ ],
+ "speaker": [
+  "DMG-026",
+  "DMG-027"
+ ],
+ "talk": [
+  "DMG-020"
+ ],
+ "create": [
+  "DMG-018",
+  "DMG-322"
+ ],
+ "7ya": [
+  "DMG-326",
+  "DMG-327"
+ ]
+};
+const archiveLedger=JSON.parse(readFileSync(new URL('../knowledge/master-public-record-20260918.json',import.meta.url),'utf8')).records;
+const archiveSocial=JSON.parse(readFileSync(new URL('../knowledge/social-corpus-20260918.json',import.meta.url),'utf8')).moments;
+function archiveExhibit(id){
+ const ledger=id.startsWith('DMG-'),r=(ledger?archiveLedger:archiveSocial).find(x=>x.id===id);
+ if(!r||!r.title||r.political===true||!isPubliclyExposable(r,ledger?'ledger':'social'))throw Error('Ineligible archive exhibit '+id);
+ const v=r.url.match(/(?:watch\?v=|shorts\/)([\w-]{11})(?:[?&#/]|$)/)?.[1];
+ if(!v||v==='hDcKJ46PBJ4')throw Error('Invalid archive video '+id);
+ return {id,title:r.title,url:r.url,image:'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg',credit:['YouTube',r.publisher||(r.owned===true?'Igor Vepretski':''),r.date].filter(Boolean).join(' · '),player:'https://www.youtube-nocookie.com/embed/'+v};
+}
 function sceneItems(route){
- const base=profiles[route][2],extra=(relatedByRoute[route]||[]).map(reviewedExhibit);
+ const base=profiles[route][2],extra=[...(relatedByRoute[route]||[]).map(reviewedExhibit),...(archiveByRoute[route]||[]).map(archiveExhibit)];
  const urls=new Set(base.map(item=>item.url));return [...base,...extra.filter(item=>{if(urls.has(item.url))return false;urls.add(item.url);return true;})];
 }
 const playText={he:['לצפייה / האזנה כאן','סגירת נגן'],en:['Watch / listen here','Close player'],ru:['Смотреть / слушать здесь','Закрыть плеер'],ar:['شاهد / استمع هنا','أغلق المشغّل']};

@@ -30,8 +30,11 @@ test('distinct media routes retain their content, working sources and no new hom
    assert.match(await get('entity'),/UCyxk2AupRjm7KQ5EeWrV1Fw/);
    const pages=await Promise.all(routes.filter(Boolean).map(get));
    const exhibits=pages.flatMap(h=>[...h.matchAll(/data-life-exhibit="([^"]+)"/g)].map(m=>m[1]));
-   assert.equal(exhibits.length,23);
-   assert.equal(new Set(exhibits).size,23);
+   assert.equal(exhibits.length,47);
+   assert.equal(new Set(exhibits).size,47);
+   assert.match(await get('journey'),/feGSc663qww/);
+   assert.match(await get('influence'),/AE5hDzLM5XU/);
+   assert.match(await get('media'),/2HGMUN2jDwQ/);
    assert.match(await get('influence'),/2104798440468728/);
    assert.match(await get('history'),/2880007062346246/);
    assert.match(await get('research'),/DTCDBnmjCwg/);
