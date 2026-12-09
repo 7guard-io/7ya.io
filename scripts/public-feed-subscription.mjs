@@ -42,7 +42,7 @@ export function visitorGiftText(locale){
 export function renderVisitorGift(locale){
  const g=visitorGifts[locale];
  if(!g)throw Error('Unknown gift locale');
- return '<section data-visitor-gift lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" style="max-width:70rem;margin:1.5rem auto;padding:1rem;box-sizing:border-box;line-height:1.6;border-block:1px solid currentColor"><h2 style="font-size:1.25rem">'+esc(g.name)+'</h2><p>'+esc(g.intro)+'</p><div style="display:flex;flex-wrap:wrap;gap:1rem"><a style="display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline" href="/assets/7ya-creative-worksheet-'+locale+'.txt" download>'+esc(g.download)+'</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/create/">'+esc(g.next)+'</a></div></section>';
+ return '<section data-visitor-gift lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" style="max-width:70rem;margin:1.5rem auto;padding:1rem;box-sizing:border-box;line-height:1.6;border-block:1px solid currentColor"><h2 style="font-size:1.25rem">'+esc(g.name)+'</h2><p>'+esc(g.intro)+'</p><div style="display:flex;flex-wrap:wrap;gap:1rem"><a style="display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline" href="/assets/7ya-creative-worksheet-'+locale+'.txt" download>'+esc(g.download)+'</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="'+(locale==='he'?'/':'/'+locale+'/')+'create/">'+esc(g.next)+'</a></div></section>';
 }
 
 export async function installPublicFeedSubscription(out){
