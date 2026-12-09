@@ -1,4 +1,6 @@
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
+import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
+import { installLivingPages } from './living-pages-20261209.mjs';
 import { installPublicRegistries, shouldCopyPublicSource } from './public-registry-output.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -32,7 +34,6 @@ import { installSpeakerRecording } from './speaker-leadership-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 import { installCompactExperience } from './compact-personal-experience.mjs';
 import { installChapterGalleries } from './chapter-galleries-20261208.mjs';
-import { installLivingPages } from './living-pages-20261209.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
 
 const root = process.cwd();
@@ -355,6 +356,7 @@ await installLocaleSectionContinuity(output);
 await installCompactExperience(output);
 await installChapterGalleries(output);
 await installOriginalChapterIndex(output);
+await installUsArchive(output);
 await installLivingPages(output);
 await installPublicFeedSubscription(output);
 

@@ -243,7 +243,7 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
 
 test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
- for(const l of ['he','en','ru','ar'])for(const [route,count] of [['media',18],['influence',6],['starton',4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,count);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+ for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',94,61],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
 
 
@@ -386,5 +386,32 @@ test('the lead recognition image uses the exact first-party packaged poster',()=
  for(const locale of ['he','en','ru','ar']){
   const first=recognitionPanel(locale).split('<details')[0];
   assert.match(first,/src="\/assets\/recordings\/k9haTADKG3M\.jpg"/);
+ }
+});
+
+test('recognition precedes the archive grid and the reviewed media collection is complete',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const reviewed=JSON.parse(await readFile(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
+ for(const locale of ['he','en','ru','ar']){
+  const mosaic=mixedLifeMosaic(locale),media=chapterGallery(locale,'media');
+  assert.ok(mosaic.indexOf('id="recognition"')>=0);
+  assert.ok(mosaic.indexOf('id="recognition"')<mosaic.indexOf('class="mixed-life-grid"'));
+  for(const record of reviewed) assert.ok(media.includes(record.url.replaceAll('&','&amp;')),record.id);
+  assert.ok(!media.includes('src="undefined"'));
+ }
+});
+
+
+test('expanded gallery presents unique registry videos and native opt-in players',async()=>{
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ const expected=["SOx8DUXFIEw","fxFAUrb1h0M","dhIiamSyKZk","jRjZjpqAgEw","k9haTADKG3M","iJyEgWnGA5M","feGSc663qww","SOpAglwkJ8I","s6aTBikwhKk","3XxoBtSL2pg","U2d_hulZAC0","rQbAXagOZBU","qOt4MSs7aOg","eOFZPvUa-Z0","ByBQX5K9z6U","EsaD-lVsKHc","ASlpxqylMSg","fZklLCu7jKc","OHp0meapudc","5F8-g_ACPlk","O3v309CA4ao","DHxxrglp1Gk","mXAGZawQUPM","FyWSwDXX47A","2HGMUN2jDwQ","R58T4DQu33w","pGABP5n6DnM","5th6T8wIYWk","MoCZ9TlT1rA","AE5hDzLM5XU","K2w_U45Q6ic","WArv9mnBmGE","vgIdB58f8QA","7704679704673996053","7701782471444024596","7701344075357752597","7700168727408446741","7700106827287022869","7699822085950049556","7699394131935644949","7699135814269160724","7698735988335594772","7698721094726847765","7698000665896946964","7697619969307135252","7696990562976550164","7696901039320042753","7695486363172441364","7633532135948700949","7633393184558664980","7633376290632125717","7630592258869349653","zx2JmfcHoL0"];
+ for(const locale of ['he','en','ru','ar']){
+  const html=chapterGallery(locale,'media');
+  const embeds=[...html.matchAll(/data-seven-embed="([^"]+)"/g)].map(m=>m[1]);
+  for(const id of expected){const matches=embeds.filter(v=>v.endsWith('/'+id));assert.equal(matches.length,1,id);}
+  assert.ok(!html.includes('<iframe'));
+  assert.ok(html.includes('class="seven-archive-count">94 · '));
  }
 });
