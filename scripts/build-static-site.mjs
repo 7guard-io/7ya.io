@@ -32,6 +32,7 @@ import { installPublicationAtlas } from './publication-atlas-build.mjs';
 import { installCompactExperience } from './compact-personal-experience.mjs';
 import { installChapterGalleries } from './chapter-galleries-20261208.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
+import { installLivingPages } from './living-pages-20261209.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
@@ -352,6 +353,7 @@ await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
 await installCompactExperience(output);
 await installChapterGalleries(output);
+await installLivingPages(output);
 await installPublicFeedSubscription(output);
 
 const deploymentMeta = {
