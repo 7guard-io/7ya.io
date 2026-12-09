@@ -359,12 +359,25 @@ test('recognition is visible in the human opening with dated external evidence a
   assert.ok(panel.includes('human-recognition-note'));
   for(const href of ['https://www.youtube.com/shorts/k9haTADKG3M','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://www.hidabroot.org/article/1179015','https://www.tiktok.com/@igor.vepretski',prefix+'influence/'])assert.ok(panel.includes('href="'+href+'"'),href);
   assert.equal((panel.match(/<img /g)||[]).length,5);
-  assert.equal((panel.match(/<li>/g)||[]).length,8);
   for(const id of ['AE5hDzLM5XU','O3v309CA4ao','2HGMUN2jDwQ']) {
    assert.ok(panel.includes('https://www.youtube.com/watch?v='+id));
    assert.ok(panel.includes('/assets/recordings/'+id+'.webp'));
   }
   assert.ok(panel.includes('lan2lan.sta2sim'));
   assert.equal(topLevelChildren(html).length,1);
+ }
+});
+
+test('recognition answers the visitor before exposing the full source trail',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  const panel=recognitionPanel(locale), at=panel.indexOf('<details');
+  assert.ok(at>0,'expand the remaining sources on demand');
+  const primary=panel.slice(0,at);
+  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/','https://www.youtube.com/shorts/k9haTADKG3M'])assert.ok(primary.includes(url),url);
+  assert.equal((primary.match(/<li>/g)||[]).length,3);
+  assert.ok(panel.includes('https://www.tiktok.com/@igor.vepretski/video/7704679704673996053'));
+  for(const href of ['influence/#meta-standouts','influence/#external-echoes','library/#publication-atlas','go/#public-profiles'])assert.ok(panel.includes('href="'+prefix+href+'"'),href);
+  assert.equal((panel.match(/<li>/g)||[]).length,11);
  }
 });
