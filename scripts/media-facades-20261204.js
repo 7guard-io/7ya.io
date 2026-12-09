@@ -1,5 +1,36 @@
 (() => {
   'use strict';
+  document.querySelectorAll('[data-seven-media-filters]').forEach(filters => {
+    const gallery=filters.closest('.seven-chapter-gallery');
+    if(!gallery)return;
+    const cards=[...gallery.querySelectorAll('[data-seven-platform]')];
+    const controls=[...filters.querySelectorAll('[data-seven-filter]')];
+    const status=filters.querySelector('[data-seven-filter-status]');
+    const section=gallery.querySelector('#seven-on-demand-publications');
+    const visualJump=gallery.querySelector('a[href="#seven-visual-publications"]');
+    const demandJump=gallery.querySelector('a[href="#seven-on-demand-publications"]');
+    const normalize=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().trim();
+    function apply(){
+      const values=Object.fromEntries(controls.map(c=>[c.dataset.sevenFilter,c.value]));
+      const words=normalize(values.query).split(/\s+/u).filter(Boolean);
+      let visible=0,visual=0,demand=0;
+      for(const card of cards){
+        const {sevenPlatform,sevenYear,sevenFormat}=card.dataset;
+        const matches=(!values.platform||sevenPlatform===values.platform)&&(!values.year||sevenYear===values.year)&&(!values.format||(values.format==='player'?card.hasAttribute('data-seven-embed'):sevenFormat===values.format))&&words.every(w=>normalize(card.textContent).includes(w));
+        if(!matches&&card.querySelector('[data-seven-play][aria-expanded="true"]'))card.querySelector('[data-seven-play]').click();
+        card.hidden=!matches;
+        if(matches){visible++;if(sevenFormat==='preview')visual++;else demand++;}
+      }
+      if(section)section.hidden=demand===0;
+      if(visualJump)visualJump.hidden=visual===0;
+      if(demandJump)demandJump.hidden=demand===0;
+      if(status)status.textContent=status.dataset.label+': '+visible+' / '+cards.length;
+    }
+    controls.forEach(c=>c.addEventListener(c.type==='search'?'input':'change',apply));
+    filters.querySelector('[data-seven-filter-reset]')?.addEventListener('click',()=>{controls.forEach(c=>{c.value=''});apply();controls[0]?.focus();});
+    filters.hidden=false;
+    apply();
+  });
   const activeReels=new WeakMap();
   document.querySelectorAll('[data-seven-embed]').forEach(card => {
     const button=card.querySelector('[data-seven-play]'), slot=card.querySelector('.seven-media-slot');
