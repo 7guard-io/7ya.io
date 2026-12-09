@@ -10,6 +10,7 @@
     const visualJump=gallery.querySelector('a[href="#seven-visual-publications"]');
     const demandJump=gallery.querySelector('a[href="#seven-on-demand-publications"]');
     const normalize=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().trim();
+    const updateJump=(link,count)=>{if(!link)return;link.hidden=count===0;link.textContent=link.textContent.replace(/^\d+\s*·/,count+' ·');};
     function apply(){
       const values=Object.fromEntries(controls.map(c=>[c.dataset.sevenFilter,c.value]));
       const words=normalize(values.query).split(/\s+/u).filter(Boolean);
@@ -22,8 +23,8 @@
         if(matches){visible++;if(sevenFormat==='preview')visual++;else demand++;}
       }
       if(section)section.hidden=demand===0;
-      if(visualJump)visualJump.hidden=visual===0;
-      if(demandJump)demandJump.hidden=demand===0;
+      updateJump(visualJump,visual);
+      updateJump(demandJump,demand);
       if(status)status.textContent=status.dataset.label+': '+visible+' / '+cards.length;
     }
     controls.forEach(c=>c.addEventListener(c.type==='search'?'input':'change',apply));
