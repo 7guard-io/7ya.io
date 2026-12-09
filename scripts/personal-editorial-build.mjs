@@ -99,7 +99,7 @@ const openingPlayerCopy={
  ar:['شاهد هنا','إغلاق المشغّل']
 };
 const openingFilms=[
- {image:'/assets/personal-moments-20261204/fxFAUrb1h0M.webp',id:'fxFAUrb1h0M',route:'journey'},
+ {image:'/assets/personal-moments-20261204/fxFAUrb1h0M.webp',id:'fxFAUrb1h0M',route:'journey',anchor:'#journey-scene-life'},
  {image:'/assets/personal-moments-20261204/SOx8DUXFIEw.webp',id:'SOx8DUXFIEw',route:'starton'},
  {image:'/assets/personal-moments-20261204/jRjZjpqAgEw.webp',id:'jRjZjpqAgEw',route:'media'}
 ];
@@ -218,6 +218,31 @@ body.home-page :is(.launch-nav a,.feed-controls button,.archive-link,.life-album
 body.home-page :is(a,button):focus-visible{outline:2px solid #d8c9ac;outline-offset:3px}
 @media(max-width:700px){body.home-page .life-album-chapters{grid-auto-columns:minmax(145px,1fr)}body.home-page .hero .btn{font-size:15px!important;min-height:48px}body.home-page .seven-editorial-opening__film p{font-size:1rem}body.home-page .seven-editorial-opening__actions button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.seven-editorial-opening__poster img{transition:none}.seven-editorial-opening__poster:hover img{transform:none}}
+/* A documentary print-edition contrast to the dark opening portrait. Keep original imagery uncropped. */
+body.home-page .seven-editorial-opening{width:min(calc(100% - 1.25rem),1320px);padding:clamp(1rem,4vw,3.5rem);background:#f5efe4;color:#26241f;border:0;border-radius:0}
+body.home-page .seven-editorial-opening :is(h2,h3,h4){color:#26241f!important}
+body.home-page .seven-editorial-opening__head p,body.home-page .seven-editorial-opening__film p{color:#554b3e!important}
+body.home-page .seven-editorial-opening__kicker{color:#69543b}
+body.home-page .seven-editorial-opening a{color:#493a29}
+body.home-page .seven-editorial-opening__head{border-block-end:1px solid #b8aa94;padding-block-end:1.4rem}
+body.home-page .seven-editorial-opening__head h2{font-size:clamp(2.1rem,5vw,4.7rem);letter-spacing:-.04em}
+body.home-page .seven-editorial-opening__films{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem)}
+body.home-page .seven-editorial-opening__poster img{object-fit:contain;background:#26241f}
+body.home-page .seven-editorial-opening__film:first-child .seven-editorial-opening__poster{aspect-ratio:16/9}
+body.home-page .seven-editorial-opening__film:first-child h3{font-size:clamp(1.6rem,3vw,2.8rem)}
+body.home-page .seven-editorial-opening__actions button{background:#493a29;color:#fff8eb}
+body.home-page .seven-editorial-opening__links{border-color:#b8aa94}
+body.home-page .seven-press-mosaic article{background:#e8ddc9;border:0;border-radius:0}
+body.home-page .seven-press-mosaic small{color:#544431}
+body.home-page .seven-life-mosaic__tile img{object-fit:contain;background:#26241f}
+body.home-page .seven-life-mosaic__caption{position:relative;background:#26241f;min-height:4.5rem}
+body.home-page .seven-life-mosaic__tile{aspect-ratio:auto}
+body.home-page .seven-life-mosaic__tile img{aspect-ratio:4/3;height:auto}
+body.home-page .seven-life-mosaic__tile:after{display:none}
+body.home-page .seven-life-mosaic__card:first-child .seven-life-mosaic__tile{aspect-ratio:auto}
+body.home-page .seven-life-mosaic__card:first-child .seven-life-mosaic__tile img{aspect-ratio:16/9}
+body.home-page .seven-editorial-opening :is(a,button):focus-visible{outline:3px solid #69543b;outline-offset:3px}
+@media(max-width:700px){body.home-page .seven-editorial-opening__films{grid-template-columns:minmax(0,1fr)}body.home-page .seven-editorial-opening__film:first-child{grid-row:auto}body.home-page .seven-life-mosaic__grid{grid-template-columns:minmax(0,1fr)}body.home-page .seven-life-mosaic__card:first-child{grid-column:auto}}
 </style>`;
 export function addEditorialOpening(html,locale){
  const prefix=locale==='he'?'/':'/'+locale+'/';
