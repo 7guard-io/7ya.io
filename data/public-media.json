@@ -515,6 +515,66 @@
       ],
       "impact": null,
       "sha256": "64b72ade1ca2716223f6e59dc45600b42835a19336c84db2d168b3b0285e56b2"
+    },
+    {
+      "id": "research-conversation",
+      "src": "/assets/recordings/qOt4MSs7aOg.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/qOt4MSs7aOg.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה ב-Minds in Motion",
+      "caption_en": "Minds in Motion conversation",
+      "caption_ru": "Беседа в Minds in Motion",
+      "caption_ar": "حوار في Minds in Motion",
+      "alt": "שיחה ב-Minds in Motion",
+      "source": "https://www.youtube.com/watch?v=qOt4MSs7aOg",
+      "rights": "external-citation",
+      "credit": "Minds in Motion / Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "dbe460244c867c966ccf7e3a344f79c1c91ce9068e00711b061d8eb83c300fa7"
+    },
+    {
+      "id": "first-person-recording",
+      "src": "/assets/recordings/fxFAUrb1h0M.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/fxFAUrb1h0M.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "הקלטה בגוף ראשון",
+      "caption_en": "First-person recording",
+      "caption_ru": "Запись от первого лица",
+      "caption_ar": "تسجيل بصوت صاحب القصة",
+      "alt": "הקלטה בגוף ראשון",
+      "source": "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "c649741880c557593d57f3292488360edfad8815fd80e7833d8188d11b6a5f9d"
     }
   ]
 }
