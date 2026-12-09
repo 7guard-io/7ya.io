@@ -203,7 +203,7 @@ test('reviewed public covers match their exact source URLs and exclude placehold
   }
   const rejected=cards.find(c=>c.includes('7503449606756925440'));
   assert.ok(rejected&&!rejected.includes('<img '));
-  assert.equal(cards.length,336);
+  assert.equal(cards.length,339);
  }
 });
 
@@ -224,7 +224,7 @@ test('native Meta embeds retain exact source links from both Instagram accounts'
  }
 });
 
-test('twenty-three additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
+test('twenty-six additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  const records=JSON.parse((await import('node:fs')).readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
  assert.equal(records.length,26);
