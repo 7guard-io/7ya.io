@@ -342,6 +342,32 @@ function fallbackCreator(message, creatorMode, locale) {
   };
 }
 
+const museumStops={
+  growing:{href:'/journey/#film-growing',labels:{he:'פרק ההתבגרות בג׳סי כהן',en:'Growing up in Jesse Cohen',ru:'Взросление в Джесси Коэне',ar:'فصل النشأة في جيسي كوهين'}},
+  creation:{href:'/journey/#film-creation',labels:{he:'פרק היצירה והמוזיקה',en:'Creation and music chapter',ru:'Глава о творчестве и музыке',ar:'فصل الإبداع والموسيقى'}},
+  academy:{href:'/research/#academy',labels:{he:'האקדמיה וארון המחקר',en:'Academy and research',ru:'Академия и исследования',ar:'الأكاديمية والبحث'}},
+  future:{href:'/journey/#film-future',labels:{he:'פרק העתיד: ממסך ליצירה',en:'Future chapter: from screen time to making',ru:'Глава будущего: от экранного времени к творчеству',ar:'فصل المستقبل: من وقت الشاشة إلى الإبداع'}},
+  workshop:{href:'/create/#creator-workshop',labels:{he:'לסדנה: בנו מפגש ראשון',en:'Workshop: design a first session',ru:'Мастерская: разработайте первую встречу',ar:'الورشة: صمّموا اللقاء الأول'}},
+};
+function museumStopFor(body,locale){
+  if(body.mode==='creator')return null;
+  const q=clean(body.message).normalize('NFKC');
+  if(/\b(?:sales|sell|business|agenc(?:y|ies))\b|מכירות|למכור|עסק|סוכנויות|продаж|бизнес|агентств|مبيعات|بيع|وكالات/i.test(q))return null;
+  const youthDesign=/\b(?:teens?|teenagers?|young people|youth)\b|נוער|подрост|молод[её]ж|مراهق|شباب/i.test(q)
+    &&/\b(?:digital|screen time|gaming)\b|דיגיטל|זמן מסך|цифров|экранн|رقمي|وقت الشاشة/i.test(q)
+    &&/\b(?:make|build|design|plan|create)\b|לבנות|לבניית|לתכנן|созда|постро|проектир|أبني|أنشئ|صمّم/i.test(q);
+  if(youthDesign)return ['future','workshop'].map(key=>({href:museumStops[key].href,label:museumStops[key].labels[locale]}));
+  const owned=/\b(?:igor|7ya|starton)\b|איגור|סטארט\s*און|игор|стартон|إيغور|إيجور/i.test(q);
+  const key=/jess(?:e|ie)\s+cohen|ג[׳'’]?סי\s+כהן|джесси\s+коэн|جيسي\s+كوهين/i.test(q)?'growing'
+    :owned&&/\b(?:academy|research)\b|אקדמי|מחקר|академ|исследован|أكاديمي|البحث/i.test(q)?'academy'
+    :owned&&/\b(?:music|song|rap|bizzi|creation)\b|מוזיק|שיר|יציר|музык|творчеств|موسيق|إبداع/i.test(q)?'creation':null;
+  return key?[{href:museumStops[key].href,label:museumStops[key].labels[locale]}]:null;
+}
+function museumActionLinks(data,fallback,stop){
+  const links=actionLinks(data,fallback);
+  return stop?[...stop,...links.filter(link=>!stop.some(item=>item.href===link.href))].slice(0,3):links;
+}
+
 function actionLinks(data, fallback) {
   const result = [];
   for (const item of Array.isArray(data.actions) ? data.actions : []) {
@@ -419,6 +445,7 @@ async function buildGuideResult(body, request, env) {
   const creator = body.mode === 'creator';
   const fallback = creator ? fallbackCreator(message, creatorMode, locale) : fallbackGuide(message, path, locale);
   const sourceLinks = conversationSourceLinks(body);
+  const museumStop = museumStopFor(body,locale);
 
   let directError = null;
   try {
@@ -429,7 +456,7 @@ async function buildGuideResult(body, request, env) {
         ? creatorShape(data, message, creatorMode, locale, fallback)
         : {
             answer: clean(data.reply, 5200) || fallback.answer,
-            links: actionLinks(data, sourceLinks),
+            links: museumActionLinks(data, sourceLinks, museumStop),
             mode: '7ya-guide',
             provider: 'nvidia',
             model: clean(data.model, 120) || providerModel(env),
@@ -449,7 +476,7 @@ async function buildGuideResult(body, request, env) {
     if (worker) {
       const data = worker.data;
       const payload = creator ? creatorShape(data, message, creatorMode, locale, fallback) : {
-        answer: data.reply, links: actionLinks(data, sourceLinks), mode: '7ya-guide',
+        answer: data.reply, links: museumActionLinks(data, sourceLinks, museumStop), mode: '7ya-guide',
         provider: 'cloudflare-ai', model: data.model, state: null,
       };
       return { payload, status: 200, enginePath: 'cloudflare-ai', engineDetail: 'workers_ai_ok', engineLatencyMs: worker.latencyMs };

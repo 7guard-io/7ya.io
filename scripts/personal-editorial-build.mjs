@@ -1,3 +1,4 @@
+import {addResearchOpening} from './research-documentary-opening.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -260,16 +261,30 @@ const chatCopy={
  ru:['Диалог с Игорем AI','Цифровой помощник на основе публичной работы Игоря, а не личный разговор с ним.','Открыть цифрового помощника','Связаться с Игорем лично','Публичные источники','Если помощник не загрузился, воспользуйтесь ссылками ниже. Не сообщайте конфиденциальные данные.'],
  ar:['محادثة مع إيغور AI','مساعد رقمي يستند إلى أعمال إيغور العامة، وليس محادثة مع إيغور نفسه.','افتح المساعد الرقمي','تواصل مع إيغور شخصياً','المصادر العامة','إذا لم يعمل المساعد، استخدم الروابط أدناه. لا تشارك معلومات حساسة.']
 };
+const chatTourRoutes=[['journey/#film-growing','starton/'],['journey/#film-creation','media/#original-media-gallery'],['research/#academy','create/#creator-workshop']];
+const chatTourCopy={
+ he:['בחרו מסלול במוזיאון',['מהשכונה לעשייה','פרק ההתבגרות','היוזמה StartOn'],['לשמוע את היצירה','פרק היצירה','גלריית המדיה'],['ללמוד וליצור בעצמכם','האקדמיה והמחקר','סדנת היצירה']],
+ en:['Choose a museum route',['From neighborhood to action','The growing-up chapter','The StartOn initiative'],['Hear the creative work','The creation chapter','The media gallery'],['Learn and make something','Academy and research','The creator workshop']],
+ ru:['Выберите маршрут по музею',['От района к делу','Глава о взрослении','Инициатива StartOn'],['Услышать творчество','Глава о творчестве','Медиагалерея'],['Учиться и создавать','Академия и исследования','Творческая мастерская']],
+ ar:['اختاروا مسارًا في المتحف',['من الحي إلى العمل','فصل النشأة','مبادرة StartOn'],['استمعوا إلى الأعمال الإبداعية','فصل الإبداع','معرض الوسائط'],['تعلّموا وابتكروا بأنفسكم','الأكاديمية والبحث','ورشة الإبداع']],
+};
+export function chatMuseumTours(locale){
+ const [heading,...labels]=chatTourCopy[locale];
+ const prefix=locale==='he'?'/':'/'+locale+'/';
+ const tours=chatTourRoutes.map((routes,i)=>'<li><strong>'+p1Escape(labels[i][0])+'</strong><div>'+routes.map((route,j)=>'<a href="'+prefix+route+'">'+p1Escape(labels[i][j+1])+'</a>').join(' · ')+'</div></li>');
+ return '<nav class="chat-museum-tours" data-chat-museum-tours aria-labelledby="chat-museum-tours-title"><h2 id="chat-museum-tours-title">'+p1Escape(heading)+'</h2><ol>'+tours.join('')+'</ol></nav>';
+}
+const chatTourStyle='<style>.chat-museum-tours{margin:1.4rem auto;text-align:start;max-width:62ch}.chat-museum-tours h2{font-size:clamp(1.15rem,3vw,1.55rem);margin:0 0 .7rem}.chat-museum-tours ol{padding-inline-start:1.35rem;margin:0}.chat-museum-tours li{padding:.4rem 0;border-block-end:1px solid currentColor}.chat-museum-tours a{display:inline-flex;min-height:44px;align-items:center;margin-inline:0 .25rem}.chat-museum-tours a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>';
 export function repairChatEntry(html,locale){
  const prefix=locale==='he'?'/':'/'+locale+'/';
  const [title,lead,open,contact,sources,note]=chatCopy[locale];
  const entry=/<section\b[^>]*class="chat-entry"[^>]*>[\s\S]*?<\/section>/i;
  assert.match(html,entry,'Missing chat entry: '+locale);
- const markup='<section class="chat-entry" data-chat-experience="Speak with Igor" aria-labelledby="chat-title" lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'"><small>IGOR VEPRETSKI · 7YA</small><h1 id="chat-title">'+title+'</h1><p id="chat-lead">'+lead+'</p><button type="button" data-open-digital-guide hidden style="margin:1rem auto;padding:.85rem 1.25rem;border:1px solid currentColor;border-radius:.5rem;background:transparent;color:inherit;font:inherit;cursor:pointer">'+open+'</button><p>'+note+'</p><a href="'+prefix+'contact/">'+contact+'</a> · <a href="'+prefix+'evidence/">'+sources+'</a></section>';
+ const markup='<section class="chat-entry" data-chat-experience="Speak with Igor" aria-labelledby="chat-title" lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'"><small>IGOR VEPRETSKI · 7YA</small><h1 id="chat-title">'+title+'</h1><p id="chat-lead">'+lead+'</p><button type="button" data-open-digital-guide hidden style="margin:1rem auto;padding:.85rem 1.25rem;border:1px solid currentColor;border-radius:.5rem;background:transparent;color:inherit;font:inherit;cursor:pointer">'+open+'</button>'+chatMuseumTours(locale)+'<p>'+note+'</p><a href="'+prefix+'contact/">'+contact+'</a> · <a href="'+prefix+'evidence/">'+sources+'</a></section>';
  // Remove only the obsolete copy-replacement script; the existing guide runtime stays intact.
  const next=html.replace(entry,()=>markup).replace(/<script>\s*\(\(\) => \{(?:(?!<\/script>)[\s\S])*?document\.querySelector\('#chat-title'\)\.textContent = copy\[0\];(?:(?!<\/script>)[\s\S])*?<\/script>/g,'');
  const hook='<script defer src="/scripts/chat-entry-repair-20261205.js"></script>';
- return next.replace('</body>',hook+'</body>');
+ return next.replace('</head>',chatTourStyle+'</head>').replace('</body>',hook+'</body>');
 }
 
 export async function installPersonalEditorial(output){
@@ -296,6 +311,8 @@ export async function installPersonalEditorial(output){
  for(const locale of langs){
   const file=path.join(output,locale==='he'?'':locale,'chat','index.html');
   await fs.writeFile(file,repairChatEntry(await fs.readFile(file,'utf8'),locale),'utf8');
+  const research=path.join(output,locale==='he'?'':locale,'research','index.html');
+  await fs.writeFile(research,addResearchOpening(await fs.readFile(research,'utf8'),locale),'utf8');
  }
  await fs.writeFile(path.join(output,'llms-full.txt'),archiveSummary(registry,master,social,supplemental),'utf8');
  console.log('PERSONAL_EDITORIAL: eight identity graphs, four visitor paths, generated archive summary');

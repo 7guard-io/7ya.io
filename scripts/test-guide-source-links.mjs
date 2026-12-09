@@ -105,3 +105,28 @@ test('a question about a link is not mistaken for a directory command',async()=>
   const data=await answer({message:'Why do links to Igor matter?',locale:'en'});
   assert.equal(data.provider,'cloudflare-ai');
 });
+
+for(const [locale,message,href] of [
+ ['he','מה קרה לאיגור בג׳סי כהן?','/journey/#film-growing'],
+ ['en','Show me music by Igor','/journey/#film-creation'],
+ ['ru','Покажи исследовательскую академию Игоря','/research/#academy'],
+ ['ar','أين نشأ إيغور في جيسي كوهين؟','/journey/#film-growing'],
+])test(locale+' museum guide links the relevant chapter first',async()=>{
+ const data=await answer({locale,message});
+ assert.equal(data.links[0]?.href,href);
+ assert.ok(data.links.length<=3);
+});
+test('unrelated sales question that names Igor does not receive a music chapter',async()=>{
+ const data=await answer({locale:'en',message:'How can I sell music to Igor through agencies?'});
+ assert.ok(!data.links.some(link=>link.href.includes('#film-')));
+});
+
+for(const [locale,message] of [
+ ['en','How do I make a digital space for teens that offers more than screen time?'],
+ ['he','איך לבנות מרחב דיגיטלי לבני נוער שלא יהיה רק זמן מסך?'],
+ ['ru','Как создать цифровое пространство для подростков, не только для экранного времени?'],
+ ['ar','كيف أبني مساحة رقمية للمراهقين تقدم أكثر من وقت الشاشة؟'],
+])test(locale+' design request points to the Future exhibit and creation workshop',async()=>{
+ const data=await answer({locale,message});
+ assert.deepEqual(data.links.slice(0,2).map(l=>l.href),['/journey/#film-future','/create/#creator-workshop']);
+});
