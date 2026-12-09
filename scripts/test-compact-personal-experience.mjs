@@ -331,7 +331,7 @@ test('opening film reel stops the previous player without disturbing independent
   const home=[...mixedLifeMosaic(locale).matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
   const media=[...chapterGallery(locale,'media').matchAll(/<article class="seven-chapter-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
   for(const id of expected){const url='https://www.youtube.com/watch?v='+id;
-   for(const [cards,limit] of [[home,14],[media,3]]){const matches=cards.filter(c=>c.includes('href="'+url+'"'));assert.equal(matches.length,1,id);assert.ok(cards.indexOf(matches[0])<limit,id);assert.ok(matches[0].includes('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'));assert.ok(matches[0].includes('https://www.youtube-nocookie.com/embed/'+id));assert.ok(!matches[0].includes('<iframe'));}
+   for(const [cards,limit] of [[home,5],[media,3]]){const matches=cards.filter(c=>c.includes('href="'+url+'"'));assert.equal(matches.length,1,id);assert.ok(cards.indexOf(matches[0])<limit,id);assert.ok(matches[0].includes('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'));assert.ok(matches[0].includes('https://www.youtube-nocookie.com/embed/'+id));assert.ok(!matches[0].includes('<iframe'));}
   }
  }
 });
