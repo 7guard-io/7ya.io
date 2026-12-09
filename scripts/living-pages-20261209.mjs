@@ -1,4 +1,6 @@
 import fs from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { publicUrl } from './public-projection-policy.mjs';
 import path from 'node:path';
 import { topLevelChildren } from './compact-personal-experience.mjs';
 
@@ -51,6 +53,78 @@ const profiles={
  evidence:['reading',['מקור לפני מסקנה','Source before conclusion','Источник прежде вывода','المصدر قبل الاستنتاج'],[certificate,press,essay],'verify'],
  entity:['portrait',['זהות דרך מקורות פתוחים','Identity through open sources','Личность через открытые источники','الهوية عبر المصادر المفتوحة'],[source('Igor Vepretski · YouTube','https://www.youtube.com/channel/UCyxk2AupRjm7KQ5EeWrV1Fw','Official channel'),source('Igor Vepretski · Facebook','https://www.facebook.com/vepretski7','Official profile'),source('Igor Vepretski · Instagram','https://www.instagram.com/igor.vepretski/','Official profile')],'evidence']
 };
+// Additional context-specific exhibits reuse the reviewed canonical registries.
+// These are existing public objects newly surfaced here, not newly discovered posts.
+const reviewedRecords=[
+ ...JSON.parse(readFileSync(new URL('../knowledge/reviewed-media-chapters-20261208.json',import.meta.url),'utf8')).records,
+ ...JSON.parse(readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records
+];
+const relatedByRoute={
+ "igor-vepretski": [
+  "hisArYLNszw",
+  "eIH_vuc1cO0"
+ ],
+ "journey": [
+  "3u9j0U6ugf0"
+ ],
+ "starton": [
+  "s8aZjA0Kc2o"
+ ],
+ "media": [
+  "DZL8R4mIsNx",
+  "1747103464"
+ ],
+ "influence": [
+  "2104798440468728",
+  "2540787639682821",
+  "DUtryxIDLQ2",
+  "DZxDp1UAO0k"
+ ],
+ "museum": [
+  "1723819112"
+ ],
+ "history": [
+  "2880007062346246",
+  "1570058141427278"
+ ],
+ "library": [
+  "1606899778",
+  "4LjSps93LnMe1c1uYIfb2L"
+ ],
+ "research": [
+  "DTCDBnmjCwg"
+ ],
+ "speaker": [
+  "oytW85dTp0g"
+ ],
+ "talk": [
+  "lAYAUIhniw8",
+  "3_op69h6fbE"
+ ],
+ "create": [
+  "tL8ofb9d2dY",
+  "DbsmmH6MJD9"
+ ],
+ "7ya": [
+  "DXp34xCjA6D",
+  "DJP8IEvC4GT"
+ ]
+};
+function reviewedExhibit(id){
+ const r=reviewedRecords.find(x=>x.id===id);
+ if(!r||!r.title||!r.evidence||!publicUrl(r.url))throw Error('Unreviewed living exhibit: '+id);
+ return {id,title:r.title,url:r.url,image:r.image,credit:[r.platform,r.account,r.date].filter(Boolean).join(' · '),player:r.player};
+}
+function sceneItems(route){
+ const base=profiles[route][2],extra=(relatedByRoute[route]||[]).map(reviewedExhibit);
+ const urls=new Set();return [...base,...extra].filter(item=>{if(urls.has(item.url))return false;urls.add(item.url);return true;});
+}
+const playText={he:['לצפייה / האזנה כאן','סגירת נגן'],en:['Watch / listen here','Close player'],ru:['Смотреть / слушать здесь','Закрыть плеер'],ar:['شاهد / استمع هنا','أغلق المشغّل']};
+function playerFor(item){
+ if(item.player)return item.player;
+ const match=item.url.match(/^https:\/\/www\.youtube\.com\/(?:watch\?v=|shorts\/)([\w-]{11})$/);
+ return match&&match[1]!=='hDcKJ46PBJ4'?'https://www.youtube-nocookie.com/embed/'+match[1]:'';
+}
 const labels={
  he:['מקורות מהחיים','פתיחת המקור','המשך המסע','הסיפור','המדיה','היצירה','יצירת קשר','המחקר','המקורות','המוזיאון','שיחה עם AI','הארכיון','StartOn','אימות','ההשפעה','ההיסטוריה','הכתיבה'],
  en:['Original public material','Open source','Continue exploring','Life story','Media','Create','Contact','Research','Evidence','Museum','AI guide','Archive','StartOn','Verification','Public impact','History','Articles'],
@@ -78,15 +152,24 @@ const css=String.raw`<style data-living-page-style="20261209">
 .life-scene[data-mode="reels"]{--scene-paper:#242521;--scene-ink:#f7efdc;--scene-soft:#d0c6b0;--scene-line:#716a58}.life-scene[data-mode="reels"] img{aspect-ratio:4/5}.life-scene[data-mode="workshop"]{--scene-paper:#e5e9dc;--scene-ink:#233628;--scene-line:#a8b3a0}.life-scene[data-mode="workshop"] .life-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
 .life-scene .life-note{max-width:56ch;font-size:1rem;line-height:1.55;margin:.7rem 0;color:var(--scene-soft)}.life-scene .life-reel{padding:0;margin:0 0 1.25rem}.life-scene .life-reel video{width:100%;height:auto;max-height:65vh;background:#23231f;display:block}.life-scene .life-reel figcaption{padding:.65rem 0;color:var(--scene-soft);line-height:1.5}.life-scene .life-reel a{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:700px){.life-scene{width:calc(100% - 1.2rem);padding:1rem}.life-scene .life-items,.life-scene[data-mode] .life-items{grid-template-columns:1fr}.life-scene[data-mode="field"] .life-item:first-child{grid-row:auto}.life-scene[data-mode="reading"] .life-item,.life-scene[data-mode="timeline"] .life-item{grid-template-columns:1fr}.life-scene[data-mode="reels"] img{aspect-ratio:16/10}.life-scene[data-mode="exhibit"] img,.life-scene[data-mode="portrait"] .life-item:nth-child(2) img{aspect-ratio:4/3}}
+.life-scene .life-play{min-height:44px;width:fit-content;max-width:100%;padding:.5rem .8rem;font:inherit;color:var(--scene-ink);background:transparent;border:1px solid currentColor;border-radius:4px;cursor:pointer;text-align:start}
+.life-scene [hidden]{display:none!important}.life-scene .seven-media-slot{grid-column:1/-1;width:100%;min-width:0}
+.life-scene .seven-media-slot iframe{display:block;width:100%;min-height:180px;aspect-ratio:16/9;border:0}
+.life-scene .life-item:has(.seven-media-slot:not([hidden])){grid-column:1/-1;grid-template-columns:minmax(0,1fr)}
+.life-scene .life-item[data-seven-embed*="instagram.com"] iframe{height:min(650px,80vh);aspect-ratio:auto}
+.life-scene .life-item[data-seven-embed*="open.spotify.com"] iframe{height:352px;aspect-ratio:auto}
 </style>`;
 function scene(route,locale){
- const [mode,titles,items,next]=profiles[route],l=labels[locale],id='life-scene-'+route;
+ const [mode,titles,,next]=profiles[route],items=sceneItems(route),l=labels[locale],id='life-scene-'+route;
  const note=roomText[locale]?.[route],filmUrl='/assets/recordings/life-album-2022-2025.mp4';
  const moving=route==='museum'?'<figure class="life-reel"><video controls playsinline muted preload="none" poster="/assets/recordings/life-album-2022-2025-poster.webp" width="640" height="360" aria-label="'+esc(note[0])+'"><source src="'+filmUrl+'" type="video/mp4"></video><figcaption>'+esc(note.join(' · '))+' · <a href="'+filmUrl+'">'+esc(l[1])+' ↗</a></figcaption></figure>':'';
 
- return '<section class="life-scene" data-living-page="'+route+'" data-mode="'+mode+'" aria-labelledby="'+id+'"><header><p class="life-kicker">'+esc(l[0])+'</p><h2 id="'+id+'">'+esc(titles[locales.indexOf(locale)])+'</h2>'+(note&&route!=='museum'?'<p class="life-note">'+esc(note[0])+'</p>':'')+'</header>'+moving+'<div class="life-items">'+items.map((item,index)=>{
+ return '<section class="life-scene" data-human-reel data-living-page="'+route+'" data-mode="'+mode+'" aria-labelledby="'+id+'"><header><p class="life-kicker">'+esc(l[0])+'</p><h2 id="'+id+'">'+esc(titles[locales.indexOf(locale)])+'</h2>'+(note&&route!=='museum'?'<p class="life-note">'+esc(note[0])+'</p>':'')+'</header>'+moving+'<div class="life-items">'+items.map((item,index)=>{
  const url=esc(href(item.url,locale)),ext=item.url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'';
- return '<article class="life-item">'+(item.image?'<a class="life-image" href="'+url+'"'+ext+' aria-labelledby="'+id+'-source-'+index+'"><img src="'+esc(item.image)+'" alt="" width="480" height="360" loading="lazy" decoding="async"></a>':'')+'<div class="life-copy"><span class="life-credit" dir="auto">'+esc(item.credit)+'</span><h3 id="'+id+'-source-'+index+'"><span data-ya-original lang="'+(/[\u0590-\u05ff]/u.test(item.title)?'he':/[\u0400-\u04ff]/u.test(item.title)?'ru':'en')+'" dir="auto">'+esc(item.title)+'</span></h3><a class="life-source" href="'+url+'"'+ext+'>'+esc(l[1])+' ↗</a></div></article>';
+ const player=playerFor(item),slot=id+'-player-'+index,[play,close]=playText[locale];
+ const playerAttrs=player?' data-seven-embed="'+esc(player)+'" data-seven-player-title="'+esc(item.title)+'"':'';
+ const playerControl=player?'<button class="life-play" type="button" data-seven-play data-seven-close="'+esc(close)+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(play)+' ▶</button>':'';
+ return '<article class="life-item"'+playerAttrs+(item.id?' data-life-exhibit="'+esc(item.id)+'"':'')+'>'+(item.image?'<a class="life-image" href="'+url+'"'+ext+' aria-labelledby="'+id+'-source-'+index+'"><img src="'+esc(item.image)+'" alt="" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+'<div class="life-copy"><span class="life-credit" dir="auto">'+esc(item.credit)+'</span><h3 id="'+id+'-source-'+index+'"><span data-ya-original lang="'+(/[\u0590-\u05ff]/u.test(item.title)?'he':/[\u0400-\u04ff]/u.test(item.title)?'ru':'en')+'" dir="auto">'+esc(item.title)+'</span></h3><a class="life-source" href="'+url+'"'+ext+'>'+esc(l[1])+' ↗</a>'+playerControl+'</div>'+(player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('')+'</div><a class="life-next" href="'+prefix(locale)+next+'/">'+esc(l[2]+' · '+l[routeLabel[next]])+' →</a></section>';
 }
 export async function installLivingPages(out){
@@ -102,7 +185,8 @@ export async function installLivingPages(out){
   // after the first complete top-level section, never inside a player or form.
   const at=main.index+main[0].indexOf('>')+1+children[0].end;
   html=html.slice(0,at)+scene(route,locale)+html.slice(at);
-  html=html.replace('</head>',css+'</head>');
+  const runtime=html.includes('/scripts/media-facades-20261204.js')?'':'<script src="/scripts/media-facades-20261204.js" defer></script>';
+  html=html.replace('</head>',css+runtime+'</head>');
   await fs.writeFile(file,html,'utf8');
  }
 }
