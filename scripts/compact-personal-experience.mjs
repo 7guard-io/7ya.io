@@ -215,6 +215,20 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
 @media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
 </style>`;
 
+
+const recognitionCopy={
+ he:['הפנים מוכרות לכם?','אולי נפגשנו כבר — דרך סרטון, ראיון בטלוויזיה, פוסט ששיתפתם או מוזיקה. אלה כמה מהמקומות שבהם הסיפור שלי הגיע לקהלים שונים.','Joy stick · NAWAN1','5,132,419 צפיות בפרסום חיצוני שבו אני מתויג · צילום מצב 7.12.2026 (vidIQ).','חדשות 13','ראיון על המעבר מהמשטרה להקמת מרכז לנוער · 2022.','אבהות ברשת','סיפור אישי שהגיע לכתבה בהידברות · 20.2.2023.','TikTok · הערוץ שלי','סרטונים, הומור ושיחות עם הקהל.','לכל הפרסומים וההופעות','צפיות אינן אנשים ייחודיים; המקורות אינם מוכיחים מדוע אדם מסוים מזהה אותי.'],
+ en:['Do I look familiar?','Maybe we have crossed paths through a video, a TV interview, a shared post or music. Here are some of the places my story reached different audiences.','Joy stick · NAWAN1','5,132,419 views on an external post tagging me · snapshot 7 Dec 2026 (vidIQ).','Channel 13 News','Interview about leaving the police to establish a youth center · 2022.','Fatherhood online','A personal story covered by Hidabroot · 20 Feb 2023.','TikTok · my channel','Videos, humor and conversations with viewers.','Explore all publications and appearances','Views are not unique people; these sources cannot establish why a particular person recognizes me.'],
+ ru:['Лицо кажется знакомым?','Возможно, мы уже встречались через видео, телеинтервью, публикацию или музыку. Вот некоторые источники, через которые моя история дошла до разных аудиторий.','Joy stick · NAWAN1','5 132 419 просмотров внешней публикации с моей отметкой · снимок на 7.12.2026 (vidIQ).','Новости 13-го канала','Интервью об уходе из полиции и создании центра для молодёжи · 2022.','Отцовство в сети','Личная история в публикации Hidabroot · 20.02.2023.','TikTok · мой канал','Видео, юмор и общение с аудиторией.','Все публикации и выступления','Просмотры не равны числу уникальных людей; источники не доказывают, почему конкретный человек узнаёт меня.'],
+ ar:['هل يبدو وجهي مألوفًا؟','ربما التقينا من قبل عبر فيديو أو مقابلة تلفزيونية أو منشور مشترك أو الموسيقى. هذه بعض المصادر التي وصلت قصتي من خلالها إلى جماهير مختلفة.','Joy stick · NAWAN1','5,132,419 مشاهدة لمنشور خارجي يشير إليّ · لقطة 7 ديسمبر 2026 (vidIQ).','أخبار القناة 13','مقابلة عن ترك الشرطة وتأسيس مركز للشباب · 2022.','الأبوة على الإنترنت','قصة شخصية تناولها موقع Hidabroot · 20 فبراير 2023.','TikTok · قناتي','فيديوهات وفكاهة وحوارات مع الجمهور.','كل المنشورات والظهور الإعلامي','المشاهدات لا تعني عدد أشخاص فريدين، ولا تثبت المصادر سبب تعرّف شخص معين إليّ.']
+};
+const recognitionSources=['https://www.youtube.com/shorts/k9haTADKG3M','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/','https://www.hidabroot.org/article/1179015','https://www.tiktok.com/@igor.vepretski'];
+export function recognitionPanel(locale){
+ const t=recognitionCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ return '<section class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><ul>'+recognitionSources.map((url,i)=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(t[2+i*2])+' <span aria-hidden="true">↗</span></strong><small>'+esc(t[3+i*2])+'</small></a></li>').join('')+'</ul><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></section>';
+}
+const recognitionStyle='<style data-human-recognition-style>.human-recognition{margin:1.15rem 0;padding:clamp(.75rem,2vw,1.1rem);border:1px solid #bcb4a4;border-radius:12px;background:#fffaf0;color:#222b25;text-align:start;min-width:0}.human-recognition h2{font-size:clamp(1.35rem,2.6vw,2rem)!important;line-height:1.2;margin:0 0 .5rem!important;color:#222b25!important;letter-spacing:normal}.human-recognition p{font-size:.94rem;line-height:1.55;margin:.35rem 0 .7rem;color:#344438!important}.human-recognition ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;list-style:none;margin:0 0 .7rem;padding:0}.human-recognition li{min-width:0;margin:0}.human-recognition li a{display:flex;flex-direction:column;gap:.25rem;min-height:44px;padding:.55rem .6rem;border:1px solid #d4cbbb;border-radius:7px;text-decoration:none;color:#354a32!important;overflow-wrap:anywhere}.human-recognition strong{font-size:.92rem;line-height:1.3;color:#354a32!important}.human-recognition small{font-size:.8rem;line-height:1.4;color:#475246!important}.human-recognition a:hover{text-decoration:underline}.human-recognition a:focus-visible{outline:3px solid #456243;outline-offset:2px}.human-recognition-more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#354a32!important}.human-recognition p.human-recognition-note{font-size:.75rem;margin:0;color:#475246!important}@media(max-width:380px){.human-recognition ul{grid-template-columns:1fr}}</style>';
+
 export function humanOpening(hero,locale){
  if(!hero.includes('data-first-fold-life'))return hero;
  const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
@@ -229,7 +243,7 @@ export function humanOpening(hero,locale){
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
- .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
+ .replace(/(<p class="mobile-home-intro">)/, (_,intro)=>'<p class="human-deck">'+esc(l[1])+'</p>'+recognitionPanel(locale)+intro)
  .replace(/(<\/div>)(<figure class="portrait">)/,extra+'$1$2')
  .replace('</figure>','</figure>'+montage+livingWorlds(locale));
 }
@@ -255,7 +269,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+recognitionStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){
