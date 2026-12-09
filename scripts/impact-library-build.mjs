@@ -383,6 +383,38 @@ export function homeArchivePanel(rows,l){
  return '<section id="home-media-archive" class="yi yi-home-gallery" aria-labelledby="home-media-archive-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="home-media-archive-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><ul class="yi-counts">'+stats.map(([n,label])=>'<li><strong>'+fmt(n,l)+'</strong> '+esc(label)+'</li>').join('')+'</ul><p>'+esc(c[12])+'</p><details data-impact-details open><summary>'+esc(t[5])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select>'+yearFilter(rows,l)+'<select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+sort+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button></details><p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
 }
 
+// Legacy observations record a UTC calendar date, not a provider observation instant.
+// Use the end of that date as the latest possible instant: never claim staleness prematurely.
+export function metricoolStaleAfter(date){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid Metricool snapshot date');
+  const start=Date.parse(date+'T00:00:00Z');
+  if(!Number.isFinite(start)||new Date(start).toISOString().slice(0,10)!==date)throw Error('Invalid Metricool snapshot date');
+  return start+72*60*60*1000;
+}
+const staleCopy={
+  he:'נתונים מיושנים: לא אומתה תצפית חדשה במשך יותר מ־48 שעות.',
+  en:'Stale data: no newer observation verified for over 48 hours.',
+  ru:'Данные устарели: новое наблюдение не подтверждено более 48 часов.',
+  ar:'بيانات قديمة: لم يتم التحقق من رصد أحدث منذ أكثر من 48 ساعة.'
+};
+export function metricoolFreshnessMarkup(date,locale,now=Date.now()){
+  const after=metricoolStaleAfter(date);
+  if(!staleCopy[locale]||!Number.isFinite(now))throw Error('Invalid Metricool freshness context');
+  return '<span data-metricool-stale-after="'+after+'"'+(now<=after?' hidden':'')+'> · '+esc(staleCopy[locale])+'</span>';
+}
+export function metricoolSummaryTotals(sample){
+  if(sample.length!==118||new Set(sample.map(r=>r.id)).size!==118)throw Error('Metricool approved sample incomplete or duplicated');
+  const totals={};
+  for(const k of ['views','likes','comments','shares']){
+    totals[k]=sample.reduce((n,r)=>{
+      const v=r.metrics?.[k];
+      if(!Number.isSafeInteger(v)||v<0||!Number.isSafeInteger(n+v))throw Error('Invalid Metricool counter: '+k);
+      return n+v;
+    },0);
+  }
+  return totals;
+}
+
 export async function installImpactLibrary(out){
   const read=async p=>JSON.parse(await fs.readFile(path.join(out,'knowledge',p),'utf8'));
   const {records}=await read(file);
@@ -402,7 +434,8 @@ export async function installImpactLibrary(out){
   if(rows.filter(r=>r.platform==='YouTube').length<330||rows.filter(r=>r.platform==='TikTok').length<110)throw new Error('Impact archive incomplete');
   await fs.writeFile(path.join(out,'knowledge',prepared),JSON.stringify({snapshot,records:rows}));
   const sample=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshot&&r.source==='TikTok via Metricool');
-  const sum=k=>sample.reduce((n,r)=>n+(r.metrics?.[k]??0),0);
+  const totals=metricoolSummaryTotals(sample);
+  const sum=k=>totals[k];
   const counts=['TikTok','YouTube','Instagram','Facebook','LinkedIn','Press','Podcast'].map(p=>[p,rows.filter(r=>r.platform===p).length]);
   for(const [l,c] of Object.entries(copy)){
     const prefix=l==='he'?'/':'/'+l+'/';const folder=path.join(out,l==='he'?'':l);
@@ -410,21 +443,21 @@ export async function installImpactLibrary(out){
       const target=path.join(folder,route,'index.html');let h=await fs.readFile(target,'utf8');
       const [metaTitle,metaNote,metaLink]=metaCopy[l];
       const metaSection='<section id="meta-standouts" class="yi" aria-labelledby="meta-standouts-title"><h3 id="meta-standouts-title">'+esc(metaTitle)+'</h3><p>'+esc(metaNote)+'</p><div class="yi-grid">'+meta.map(r=>card(r,l,c)).join('')+'</div>'+voicesPanel(voices,l)+placesPanel(l)+'</section>'+crossMediaPanel(cross,l,c,prefix)+echoesPanel(echoes,l,c);
-      const summary='<p data-metricool-summary><strong>'+esc(sampleCopy[l])+'</strong> · '+fmt(sample.length,l)+' TikTok · '+['views','likes','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+' · <time datetime="'+esc(snapshot)+'">'+esc(snapshot)+'</time> · Metricool</p>';
+      const summary='<p data-metricool-summary><strong>'+esc(sampleCopy[l])+'</strong> · '+fmt(sample.length,l)+' TikTok · '+['views','likes','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+' · <time datetime="'+esc(snapshot)+'">'+esc(snapshot)+'</time> · Metricool'+metricoolFreshnessMarkup(snapshot,l)+'</p>';
       if(route==='influence'){
         const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
         const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l],impressionsCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:visualCopy[l][7],play:visualCopy[l][2],close:visualCopy[l][3],empty:c[23],posts:c[24],failure:c[27]}));
         const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header><ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
         const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
-        h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261207-home-gallery" defer></script>\n</body>');
+        h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script>\n</body>');
       }else{
         const link='<nav class="yi-path" aria-label="'+esc(c[2])+'"><a href="'+prefix+'influence/#public-impact">'+esc(c[2])+' ↗</a>'+(route===''?'<a href="'+prefix+'influence/#meta-standouts">'+esc(metaLink)+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(voicesCopy[l][0])+' ↗</a><a href="'+prefix+'influence/#meta-activity-map">'+esc(voicesCopy[l][2])+' ↗</a><a href="'+prefix+'influence/#cross-media">'+esc(mediaCopy[l][0])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(echoCopy[l][7])+' ↗</a>'+summary:'<a href="'+prefix+'influence/#cross-media">'+esc(mediaCopy[l][0])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(echoCopy[l][7])+' ↗</a>')+'<a href="'+prefix+'articles/#professional-voices">'+esc(readingCopy[l][0])+' ↗</a></nav>';
         const mount=route===''?/<section\b[^>]*\bid="publication-atlas"/i:/<main\b[^>]*>/i;
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
-        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261207-home-gallery" defer></script></body>');
-        if(route==='')h=insertAfterHome(h,homeArchivePanel(rows,l)+viralPanel(rows,l,c,prefix,editorial)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261207-home-gallery" defer></script></body>');
+        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script></body>');
+        if(route==='')h=insertAfterHome(h,homeArchivePanel(rows,l)+viralPanel(rows,l,c,prefix,editorial)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261206-voices">\n</head>');
       await fs.writeFile(target,h);
