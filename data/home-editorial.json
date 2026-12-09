@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "chapters": [
+    {
+      "id": "immigration",
+      "label_he": "הגירה ושייכות",
+      "label_en": "Migration and belonging",
+      "label_ru": "Переезд и принадлежность",
+      "label_ar": "الهجرة والانتماء",
+      "items": [
+        "roots"
+      ]
+    },
+    {
+      "id": "jersey",
+      "label_he": "ג׳סי כהן וחולון",
+      "label_en": "Jesse Cohen and Holon",
+      "label_ru": "Джесси Коэн и Холон",
+      "label_ar": "جيسي كوهين وحولون",
+      "items": [
+        "interview-nx",
+        "return-interview",
+        "yt-hisArYLNszw"
+      ]
+    },
+    {
+      "id": "police",
+      "label_he": "משטרת ישראל",
+      "label_en": "Israel Police",
+      "label_ru": "Полиция Израиля",
+      "label_ar": "شرطة إسرائيل",
+      "items": [
+        "police-photo"
+      ]
+    },
+    {
+      "id": "starton",
+      "label_he": "StartOn",
+      "label_en": "StartOn",
+      "label_ru": "StartOn",
+      "label_ar": "StartOn",
+      "items": [
+        "starton",
+        "starton-video",
+        "yt-hkz2hKD3RnE",
+        "yt-cRdXv2txHwA",
+        "yt-s8aZjA0Kc2o",
+        "yt-hMe1S0F_9EA"
+      ]
+    },
+    {
+      "id": "now",
+      "label_he": "קול ציבורי",
+      "label_en": "Public voice",
+      "label_ru": "Публичный голос",
+      "label_ar": "الصوت العام",
+      "items": [
+        "podcast",
+        "studio-portrait",
+        "channel13-interview",
+        "yt-iTIibRHEEDo",
+        "yt-qj6HcVSw8_Q",
+        "yt-sJhjAUaNF20"
+      ]
+    },
+    {
+      "id": "now",
+      "label_he": "מוזיקה ויצירה",
+      "label_en": "Music and creation",
+      "label_ru": "Музыка и творчество",
+      "label_ar": "الموسيقى والإبداع",
+      "items": [
+        "music-excel"
+      ]
+    }
+  ]
+}

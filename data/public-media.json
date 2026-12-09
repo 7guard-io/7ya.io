@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed public archive; original publication thumbnails with source attribution, no private original files",
+  "records": [
+    {
+      "id": "roots",
+      "src": "/assets/recordings/xyNS6o07uEo.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/xyNS6o07uEo.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2024-09-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה על ילדות, הגירה ושייכות",
+      "caption_en": "A conversation about childhood, migration and belonging",
+      "caption_ru": "Разговор о детстве, переезде и принадлежности",
+      "caption_ar": "حوار عن الطفولة والهجرة والانتماء",
+      "alt": "שיחה על ילדות, הגירה ושייכות",
+      "source": "https://www.youtube.com/watch?v=xyNS6o07uEo",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "immigration"
+      ],
+      "chapters": [
+        "immigration"
+      ],
+      "impact": null,
+      "sha256": "c685478ab567c7739ae88e1f43ab60c10a9134e59426e83706194f16bed55a25"
+    },
+    {
+      "id": "neighborhood",
+      "src": "/assets/recordings/hDcKJ46PBJ4.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hDcKJ46PBJ4.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2022-09-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "איך סיפור החיים הוביל ל־StartOn",
+      "caption_en": "How the life story led to StartOn",
+      "caption_ru": "Как жизненный путь привёл к StartOn",
+      "caption_ar": "كيف قادت قصة الحياة إلى StartOn",
+      "alt": "איך סיפור החיים הוביל ל־StartOn",
+      "source": "https://www.youtube.com/watch?v=hDcKJ46PBJ4",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "jersey",
+        "starton"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "d5a7133370c8d431f6a977eef0c63549db4ddb167ec09cafe6ce2d9561f48c9a"
+    },
+    {
+      "id": "interview-nx",
+      "src": "/assets/recordings/NX5NHRfDNUQ.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/NX5NHRfDNUQ.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ראיון עם שלומי חסטר — מנער בסיכון ליזם חברתי",
+      "caption_en": "Interview with Shlomi Haster: from at-risk youth to social entrepreneur",
+      "caption_ru": "Интервью со Шломи Хастером: от подростка в группе риска до социального предпринимателя",
+      "caption_ar": "مقابلة مع شلومي هاستر: من شاب معرض للخطر إلى رائد أعمال اجتماعي",
+      "alt": "ראיון עם שלומי חסטר — מנער בסיכון ליזם חברתי",
+      "source": "https://www.youtube.com/watch?v=NX5NHRfDNUQ",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "jersey",
+        "starton"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "b80309aa32ebfe2e0be3cb4949079ce3675442de4084c1cea6162f63ab37f307"
+    },
+    {
+      "id": "police-voice",
+      "src": "/assets/personal-moments-20261204/kS2CRiqRaXo.webp",
+      "srcset": null,
+      "poster": "/assets/personal-moments-20261204/kS2CRiqRaXo.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "למה עזבתי את המשטרה",
+      "caption_en": "Why I left the police",
+      "caption_ru": "Почему я ушёл из полиции",
+      "caption_ar": "لماذا غادرت الشرطة",
+      "alt": "למה עזבתי את המשטרה",
+      "source": "https://www.youtube.com/watch?v=kS2CRiqRaXo",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "a1d4729c96525e4274ae91cff42d8add6419ee0739ca42b36d34fddcda7b38ff"
+    },
+    {
+      "id": "starton",
+      "src": "/assets/recordings/vGLT5uKnll0.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/vGLT5uKnll0.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "StartOn — חללים אינטראקטיביים לנוער בסיכון",
+      "caption_en": "StartOn — interactive spaces for at-risk youth",
+      "caption_ru": "StartOn — интерактивные пространства для подростков в группе риска",
+      "caption_ar": "StartOn — مساحات تفاعلية للشباب المعرضين للخطر",
+      "alt": "StartOn — חללים אינטראקטיביים לנוער בסיכון",
+      "source": "https://www.youtube.com/watch?v=vGLT5uKnll0",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "2684a1fa7c5e316ab01fbcd3b4d4d2727e53d6b39997465e4805f346e2d9de2f"
+    },
+    {
+      "id": "podcast",
+      "src": "/assets/recordings/D8E876SaWpI.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/D8E876SaWpI.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "פודקאסט מוחות בתנועה",
+      "caption_en": "Brains in Motion podcast",
+      "caption_ru": "Подкаст «Мозги в движении»",
+      "caption_ar": "بودكاست عقول في حركة",
+      "alt": "פודקאסט מוחות בתנועה",
+      "source": "https://www.youtube.com/watch?v=D8E876SaWpI",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "972f737bd9336fb987d592946982a1db128fd2cfb7301197a39892b9f6198e2a"
+    },
+    {
+      "id": "radio",
+      "src": "/assets/recordings/KFbjQv243x8.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/KFbjQv243x8.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2025-08-14",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה עם ברק סרי, 103FM",
+      "caption_en": "Conversation with Barak Seri, 103FM",
+      "caption_ru": "Разговор с Бараком Сери, 103FM",
+      "caption_ar": "حوار مع باراك سيري، 103FM",
+      "alt": "שיחה עם ברק סרי, 103FM",
+      "source": "https://www.youtube.com/watch?v=KFbjQv243x8",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "4715e673197583d96e7808b7679f21539f41698ac71d4695fb8dc2a1d356aab4"
+    },
+    {
+      "id": "music-excel",
+      "src": "/assets/recordings/2HGMUN2jDwQ.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/2HGMUN2jDwQ.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2019-02-20",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מת על אקסל — פרסום מוזיקלי",
+      "caption_en": "Met Al Excel — music release",
+      "caption_ru": "Met Al Excel — музыкальный релиз",
+      "caption_ar": "Met Al Excel — إصدار موسيقي",
+      "alt": "מת על אקסל — פרסום מוזיקלי",
+      "source": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "eedeed9c76ea4af7c05880eb3fa6bbb4e90e4a694f2b70e9dd0d8b2bf25d94ca"
+    },
+    {
+      "id": "music-bizzi",
+      "src": "/assets/recordings/jRjZjpqAgEw.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/jRjZjpqAgEw.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2025-08-15",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "BIZZI עם NAWAN",
+      "caption_en": "BIZZI with NAWAN",
+      "caption_ru": "BIZZI с NAWAN",
+      "caption_ar": "BIZZI مع NAWAN",
+      "alt": "BIZZI עם NAWAN",
+      "source": "https://www.youtube.com/watch?v=jRjZjpqAgEw",
+      "rights": "external-citation",
+      "credit": "NAWAN feat. VEPRETSKI · YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "688ca809cf230839f54b22542a831cb4269b8aa1624ad92926eaee47d858c7fd"
+    },
+    {
+      "id": "music-supa",
+      "src": "/assets/recordings/aFGLZHqwAXw.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/aFGLZHqwAXw.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "СупаПорп עם NAWAN ו־Papipablo",
+      "caption_en": "СупаПорп with NAWAN and Papipablo",
+      "caption_ru": "СупаПорп с NAWAN и Papipablo",
+      "caption_ar": "СупаПорп مع NAWAN وPapipablo",
+      "alt": "СупаПорп עם NAWAN ו־Papipablo",
+      "source": "https://www.youtube.com/watch?v=aFGLZHqwAXw",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b9c17fd5fc2cd2977440a02d81c34f1e9feae0598b2ea80befb8252cc664aa83"
+    },
+    {
+      "id": "vibe",
+      "src": "/assets/recordings/tL8ofb9d2dY.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/tL8ofb9d2dY.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "Pimp My Vibe — פרק 1",
+      "caption_en": "Pimp My Vibe — episode 1",
+      "caption_ru": "Pimp My Vibe — эпизод 1",
+      "caption_ar": "Pimp My Vibe — الحلقة 1",
+      "alt": "Pimp My Vibe — פרק 1",
+      "source": "https://www.youtube.com/watch?v=tL8ofb9d2dY",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "1c6e8c1bc279e0d80ebfb64548d29568c49e14808cf5ead034152f4aca3d59d3"
+    },
+    {
+      "id": "police-photo",
+      "src": "/assets/service-archive-20261208/police-archive.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1120,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תצלום מן הארכיון האישי בשנות המשטרה",
+      "caption_en": "Personal archival photograph from the police years",
+      "caption_ru": "Личная архивная фотография периода службы в полиции",
+      "caption_ar": "صورة من الأرشيف الشخصي خلال سنوات الشرطة",
+      "alt": "תצלום מן הארכיון האישי בשנות המשטרה",
+      "source": "https://7ya.io/assets/service-archive-20261208/police-archive.webp",
+      "rights": "owned",
+      "credit": "Personal archive",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "906b6688a4e588302ce8f3481eea9393daa982b45c712bd0029fb2b5b600a3ae"
+    },
+    {
+      "id": "police-cert",
+      "src": "/assets/service-archive-20261208/officer-course-excerpt.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1152,
+      "height": 613,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קטע מתעודת הכשרת קצינים — ללא פרטים מוגנים",
+      "caption_en": "Excerpt from police officer training certificate — protected details omitted",
+      "caption_ru": "Фрагмент свидетельства о подготовке офицеров — личные данные исключены",
+      "caption_ar": "مقتطف من شهادة تأهيل الضباط دون بيانات محمية",
+      "alt": "קטע מתעודת הכשרת קצינים — ללא פרטים מוגנים",
+      "source": "https://7ya.io/assets/service-archive-20261208/officer-course-excerpt.webp",
+      "rights": "external-citation",
+      "credit": "National Police College · redacted original excerpt",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "f077398ff68fd65dfc2f80561b6f66f9d881fb9bbefeb68f5fdfa7a07236fd5d"
+    },
+    {
+      "id": "studio-portrait",
+      "src": "/assets/igor-home-portrait-20260712.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1600,
+      "height": 1600,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "דיוקן באולפן",
+      "caption_en": "Studio portrait",
+      "caption_ru": "Студийный портрет",
+      "caption_ar": "صورة في الاستوديو",
+      "alt": "דיוקן באולפן",
+      "source": "https://commons.wikimedia.org/w/index.php?title=File:Igor_vepretski-_Israeli_entrepreneur_and_founder_of_Starton_nonprofit_organisation.png&oldid=912124419",
+      "rights": "cc0",
+      "credit": "Wikimedia Commons / Igorvepretski / CC0",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "5403ce8a82baf1e0440ab238702e4398b36ec595389e196e0ed24ff3ccb00ef4"
+    },
+    {
+      "id": "starton-video",
+      "src": "/assets/recordings/SOx8DUXFIEw.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/SOx8DUXFIEw.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "StartOn בווידאו",
+      "caption_en": "StartOn on video",
+      "caption_ru": "StartOn на видео",
+      "caption_ar": "StartOn في الفيديو",
+      "alt": "StartOn בווידאו",
+      "source": "https://www.youtube.com/watch?v=SOx8DUXFIEw",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / StartOn / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "ad91af005224ce52720be8b01ff1a0ffc2753ecec972d50d7f1057dcaf331cfc"
+    },
+    {
+      "id": "return-interview",
+      "src": "/assets/recordings/O3v309CA4ao.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/O3v309CA4ao.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ריאיון על החזרה לג׳סי כהן",
+      "caption_en": "Interview about returning to Jesse Cohen",
+      "caption_ru": "Интервью о возвращении в Джесси Коэн",
+      "caption_ar": "مقابلة عن العودة إلى جيسي كوهين",
+      "alt": "ריאיון על החזרה לג׳סי כהן",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 / YouTube",
+      "tags": [
+        "jersey"
+      ],
+      "chapters": [
+        "jersey"
+      ],
+      "impact": null,
+      "sha256": "d52484ec265d676970aa4b124ab3674cc27b59bfe22c7fce3d900c117dbe1c37"
+    },
+    {
+      "id": "channel13-interview",
+      "src": "/assets/recordings/AE5hDzLM5XU.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/AE5hDzLM5XU.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ריאיון בערוץ 13",
+      "caption_en": "Channel 13 interview",
+      "caption_ru": "Интервью на 13-м канале",
+      "caption_ar": "مقابلة على القناة 13",
+      "alt": "ריאיון בערוץ 13",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 / Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "64b72ade1ca2716223f6e59dc45600b42835a19336c84db2d168b3b0285e56b2"
+    },
+    {
+      "id": "research-conversation",
+      "src": "/assets/recordings/qOt4MSs7aOg.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/qOt4MSs7aOg.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה ב-Minds in Motion",
+      "caption_en": "Minds in Motion conversation",
+      "caption_ru": "Беседа в Minds in Motion",
+      "caption_ar": "حوار في Minds in Motion",
+      "alt": "שיחה ב-Minds in Motion",
+      "source": "https://www.youtube.com/watch?v=qOt4MSs7aOg",
+      "rights": "external-citation",
+      "credit": "Minds in Motion / Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "dbe460244c867c966ccf7e3a344f79c1c91ce9068e00711b061d8eb83c300fa7"
+    },
+    {
+      "id": "first-person-recording",
+      "src": "/assets/recordings/fxFAUrb1h0M.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/fxFAUrb1h0M.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "הקלטה בגוף ראשון",
+      "caption_en": "First-person recording",
+      "caption_ru": "Запись от первого лица",
+      "caption_ar": "تسجيل بصوت صاحب القصة",
+      "alt": "הקלטה בגוף ראשון",
+      "source": "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "c649741880c557593d57f3292488360edfad8815fd80e7833d8188d11b6a5f9d"
+    },
+    {
+      "id": "yt-hkz2hKD3RnE",
+      "src": "/assets/recordings/hkz2hKD3RnE-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hkz2hKD3RnE-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ילדים, מסכים וטכנולוגיה",
+      "caption_en": "Children, screens and technology",
+      "caption_ru": "Дети, экраны и технологии",
+      "caption_ar": "الأطفال والشاشات والتكنولوجيا",
+      "alt": "ילדים, מסכים וטכנולוגיה",
+      "source": "https://www.youtube.com/watch?v=hkz2hKD3RnE",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "3ff576f6555fee68984a1ab99d7bb522c9ca132515fdbfa450f16a7dfdefeabf"
+    },
+    {
+      "id": "yt-cRdXv2txHwA",
+      "src": "/assets/recordings/cRdXv2txHwA-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/cRdXv2txHwA-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "יזמות חברתית",
+      "caption_en": "Social entrepreneurship",
+      "caption_ru": "Социальное предпринимательство",
+      "caption_ar": "ريادة الأعمال الاجتماعية",
+      "alt": "יזמות חברתית",
+      "source": "https://www.youtube.com/watch?v=cRdXv2txHwA",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "e13d130a4e0e57dc859e1420caaa505e94ceb71b4aeaaccf49e8d84b0f5e1678"
+    },
+    {
+      "id": "yt-s8aZjA0Kc2o",
+      "src": "/assets/recordings/s8aZjA0Kc2o-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/s8aZjA0Kc2o-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קריאה לעזרה עבור פרויקט StartOn",
+      "caption_en": "Appeal for the StartOn project",
+      "caption_ru": "Обращение в поддержку StartOn",
+      "caption_ar": "نداء لدعم مشروع StartOn",
+      "alt": "קריאה לעזרה עבור פרויקט StartOn",
+      "source": "https://www.youtube.com/watch?v=s8aZjA0Kc2o",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "292c488acc89381335e958fae5c1b324a7afa53b83f4fb1ad1e409ba27953966"
+    },
+    {
+      "id": "yt-hMe1S0F_9EA",
+      "src": "/assets/recordings/hMe1S0F_9EA-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hMe1S0F_9EA-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מטרות והעצמת נוער",
+      "caption_en": "Goals and youth empowerment",
+      "caption_ru": "Цели и поддержка молодёжи",
+      "caption_ar": "الأهداف وتمكين الشباب",
+      "alt": "מטרות והעצמת נוער",
+      "source": "https://www.youtube.com/watch?v=hMe1S0F_9EA",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "ef7468992b0443832c3d20f78360058fd89baf77a00dda2a38fd6761121b0a18"
+    },
+    {
+      "id": "yt-3u9j0U6ugf0",
+      "src": "/assets/recordings/3u9j0U6ugf0-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/3u9j0U6ugf0-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מתחם טכנולוגי בשכונות מצוקה",
+      "caption_en": "Technology space in disadvantaged neighborhoods",
+      "caption_ru": "Технологическое пространство в неблагополучных районах",
+      "caption_ar": "مساحة تكنولوجية في الأحياء المحرومة",
+      "alt": "מתחם טכנולוגי בשכונות מצוקה",
+      "source": "https://www.youtube.com/watch?v=3u9j0U6ugf0",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "2900d776a13e77d1e8f7792ecd2decf5e9c05e18a4c88b60dbe59defa09a644e"
+    },
+    {
+      "id": "yt-hisArYLNszw",
+      "src": "/assets/recordings/hisArYLNszw-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hisArYLNszw-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה על ילדות ועוני",
+      "caption_en": "A reflection on childhood and poverty",
+      "caption_ru": "Размышление о детстве и бедности",
+      "caption_ar": "حديث عن الطفولة والفقر",
+      "alt": "שיחה על ילדות ועוני",
+      "source": "https://www.youtube.com/watch?v=hisArYLNszw",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "jersey"
+      ],
+      "chapters": [
+        "jersey"
+      ],
+      "impact": null,
+      "sha256": "5fd1151fca2529993e18bec37c1383cf45b1c803e83ac532e7eb88fec7b4d59b"
+    },
+    {
+      "id": "yt-iTIibRHEEDo",
+      "src": "/assets/recordings/iTIibRHEEDo-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/iTIibRHEEDo-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קטע מפודקאסט על חלום",
+      "caption_en": "Podcast excerpt about a dream",
+      "caption_ru": "Фрагмент подкаста о мечте",
+      "caption_ar": "مقطع من بودكاست عن حلم",
+      "alt": "קטע מפודקאסט על חלום",
+      "source": "https://www.youtube.com/watch?v=iTIibRHEEDo",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "f172761e3c8198859731688b8326446b2ca728704b0b1f63025360231a8b38df"
+    },
+    {
+      "id": "yt-qj6HcVSw8_Q",
+      "src": "/assets/recordings/qj6HcVSw8_Q-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/qj6HcVSw8_Q-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "Pimp My Vibe – פרק 2",
+      "caption_en": "Pimp My Vibe – episode 2",
+      "caption_ru": "Pimp My Vibe – эпизод 2",
+      "caption_ar": "Pimp My Vibe – الحلقة 2",
+      "alt": "Pimp My Vibe – פרק 2",
+      "source": "https://www.youtube.com/watch?v=qj6HcVSw8_Q",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "77f57a64f561825665ff01be18f452fb5d65e5166edb2319ad740c7eefe48bea"
+    },
+    {
+      "id": "yt-sJhjAUaNF20",
+      "src": "/assets/recordings/sJhjAUaNF20-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/sJhjAUaNF20-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "Joy-Stick – סרטון יצירה",
+      "caption_en": "Joy-Stick – creative video",
+      "caption_ru": "Joy-Stick – творческое видео",
+      "caption_ar": "Joy-Stick – فيديو إبداعي",
+      "alt": "Joy-Stick – סרטון יצירה",
+      "source": "https://www.youtube.com/watch?v=sJhjAUaNF20",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "7035700c10fec7d081e7e1a73274ae31345c8f74914a496fd4de52298191e8c3"
+    },
+    {
+      "id": "yt-nEowNMk5IDc",
+      "src": "/assets/recordings/nEowNMk5IDc-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/nEowNMk5IDc-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קטע ריאיון עם Henry",
+      "caption_en": "Interview excerpt with Henry",
+      "caption_ru": "Фрагмент интервью с Henry",
+      "caption_ar": "مقطع مقابلة مع Henry",
+      "alt": "קטע ריאיון עם Henry",
+      "source": "https://www.youtube.com/watch?v=nEowNMk5IDc",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "7c4d546ac77a89d84b45943edbcc5f7402aa9162e12593c47dae369126897258"
+    },
+    {
+      "id": "yt-3_op69h6fbE",
+      "src": "/assets/recordings/3_op69h6fbE-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/3_op69h6fbE-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שידור חי על החיים בישראל",
+      "caption_en": "Live broadcast about life in Israel",
+      "caption_ru": "Прямой эфир о жизни в Израиле",
+      "caption_ar": "بث مباشر عن الحياة في إسرائيل",
+      "alt": "שידור חי על החיים בישראל",
+      "source": "https://www.youtube.com/watch?v=3_op69h6fbE",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "f09428973ce61ddeb07febf52031e5d6ab319fd34b04c4424ada3689efb14d47"
+    }
+  ]
+}
