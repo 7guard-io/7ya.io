@@ -82,7 +82,7 @@ const css=String.raw`<style data-living-page-style="20261209">
 function scene(route,locale){
  const [mode,titles,items,next]=profiles[route],l=labels[locale],id='life-scene-'+route;
  const note=roomText[locale]?.[route],filmUrl='/assets/recordings/life-album-2022-2025.mp4';
- const moving=route==='museum'?'<figure class="life-reel"><video controls playsinline muted preload="none" width="640" height="360" aria-label="'+esc(note[0])+'"><source src="'+filmUrl+'" type="video/mp4"></video><figcaption>'+esc(note.join(' · '))+' · <a href="'+filmUrl+'">'+esc(l[1])+' ↗</a></figcaption></figure>':'';
+ const moving=route==='museum'?'<figure class="life-reel"><video controls playsinline muted preload="none" poster="/assets/recordings/life-album-2022-2025-poster.webp" width="640" height="360" aria-label="'+esc(note[0])+'"><source src="'+filmUrl+'" type="video/mp4"></video><figcaption>'+esc(note.join(' · '))+' · <a href="'+filmUrl+'">'+esc(l[1])+' ↗</a></figcaption></figure>':'';
 
  return '<section class="life-scene" data-living-page="'+route+'" data-mode="'+mode+'" aria-labelledby="'+id+'"><header><p class="life-kicker">'+esc(l[0])+'</p><h2 id="'+id+'">'+esc(titles[locales.indexOf(locale)])+'</h2>'+(note&&route!=='museum'?'<p class="life-note">'+esc(note[0])+'</p>':'')+'</header>'+moving+'<div class="life-items">'+items.map((item,index)=>{
  const url=esc(href(item.url,locale)),ext=item.url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'';

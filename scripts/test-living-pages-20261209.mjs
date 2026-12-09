@@ -20,6 +20,7 @@ test('distinct media routes retain their content, working sources and no new hom
    for(const r of routes.filter(Boolean)){const h=await get(r);assert.ok(h.includes('data-living-page="'+r+'"'));assert.ok(h.includes('id="keep"'));assert.ok(h.indexOf('id="hero"')<h.indexOf('data-living-page='));assert.ok(!h.includes('<iframe'));}
    assert.match(await get('museum'),/<video[^>]+controls[^>]+preload="none"/);
    assert.match(await get('museum'),/life-album-2022-2025\.mp4/);
+   assert.match(await get('museum'),/poster="\/assets\/recordings\/life-album-2022-2025-poster\.webp"/);
    assert.match(await get('talk'),/podbean\.com\/player-v2/);
    assert.match(await get('speaker'),/ByBQX5K9z6U/);
    assert.match(await get('research'),/theoptimist\.news\/the-door-is-digital-the-change-is-human/);
