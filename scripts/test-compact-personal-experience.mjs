@@ -358,7 +358,13 @@ test('recognition is visible in the human opening with dated external evidence a
   assert.ok(panel.includes('vidIQ'));
   assert.ok(panel.includes('human-recognition-note'));
   for(const href of ['https://www.youtube.com/shorts/k9haTADKG3M','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://www.hidabroot.org/article/1179015','https://www.tiktok.com/@igor.vepretski',prefix+'influence/'])assert.ok(panel.includes('href="'+href+'"'),href);
-  assert.equal((panel.match(/<img /g)||[]).length,2);
+  assert.equal((panel.match(/<img /g)||[]).length,5);
+  assert.equal((panel.match(/<li>/g)||[]).length,8);
+  for(const id of ['AE5hDzLM5XU','O3v309CA4ao','2HGMUN2jDwQ']) {
+   assert.ok(panel.includes('https://www.youtube.com/watch?v='+id));
+   assert.ok(panel.includes('/assets/recordings/'+id+'.webp'));
+  }
+  assert.ok(panel.includes('lan2lan.sta2sim'));
   assert.equal(topLevelChildren(html).length,1);
  }
 });
