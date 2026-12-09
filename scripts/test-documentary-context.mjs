@@ -29,8 +29,8 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
-  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
+  const ids=['life','roots','values','service','interview','press','technology','identity','fraud','fatherhood','radio','music'];
+  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',values:'hisArYLNszw',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',technology:'3u9j0U6ugf0',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
     const html=await fs.readFile('dist/'+language+'journey/index.html','utf8');
@@ -44,6 +44,10 @@ test('Journey is a source-led documentary in all four public editions', async ()
     const cards=[...section.matchAll(/<article\b[^>]*data-journey-story="([^"]+)"[\s\S]*?<\/article>/g)];
     const sources=cards.map(([,id,])=>id);
     assert.deepEqual(sources,ids);
+    assert.deepEqual([...section.matchAll(/href="#journey-scene-([^"]+)"/g)].map(m=>m[1]),ids,'every scene has a working jump link');
+    for(const id of ids) assert.equal([...html.matchAll(new RegExp('id="journey-scene-'+id+'"','g'))].length,1,'unique scene anchor '+id);
+    const home=await fs.readFile('dist/'+language+'index.html','utf8');
+    assert.ok(home.includes('href="/'+language+'journey/#journey-scene-life"'),'homepage links directly to the opening film');
     const links=cards.map(m=>m[0].match(/<a href="([^"]+)"/)?.[1]);
     reference??=links;
     assert.deepEqual(links,reference,'original source URLs match across locales');
