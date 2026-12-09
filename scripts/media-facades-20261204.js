@@ -9,7 +9,8 @@
     const oldPlayer=['www.youtube-nocookie.com','open.spotify.com'].includes(u.hostname)&&u.pathname.startsWith('/embed/');
     const instagram=u.hostname==='www.instagram.com'&&/^\/(?:reel|p)\/[A-Za-z0-9_-]{11}\/embed\/$/.test(u.pathname)&&!u.search&&!u.hash;
     const facebook=u.hostname==='www.facebook.com'&&u.pathname==='/plugins/video.php'&&u.searchParams.get('show_text')==='false'&&[...u.searchParams.keys()].length===2&&/^https:\/\/www\.facebook\.com\/(vepretski|vepretski7)\/videos\/[0-9]+\/$/.test(u.searchParams.get('href')||'')&&!u.hash;
-    if(!oldPlayer&&!instagram&&!facebook)return;
+    const tiktok=u.hostname==='www.tiktok.com'&&/^\/player\/v1\/[0-9]{19}$/.test(u.pathname)&&!u.search&&!u.hash;
+    if(!oldPlayer&&!instagram&&!facebook&&!tiktok)return;
     // Embedding explicitly disabled by the owner (production browser audit, 2026-12-08).
     // Keep the existing original-source link; never open a known-dead player.
     if(u.hostname==='www.youtube-nocookie.com' && u.pathname==='/embed/hDcKJ46PBJ4'){

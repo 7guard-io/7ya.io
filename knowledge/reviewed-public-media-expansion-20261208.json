@@ -207,6 +207,61 @@
       "date": "",
       "player": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fvepretski7%2Fvideos%2F1570058141427278%2F&show_text=false",
       "evidence": "Canonical owner archive ledger; official Facebook video plugin HTTP 200, exact video ID and video data present; playback unverified"
+    },
+    {
+      "id": "DUtryxIDLQ2",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/reel/DUtryxIDLQ2/",
+      "title": "#7ya — Dennis Charkov, Semion Grafman, Mishel",
+      "account": "@vepretski.igor",
+      "kind": "video",
+      "date": "",
+      "player": "https://www.instagram.com/reel/DUtryxIDLQ2/embed/",
+      "evidence": "Official Instagram public embed matched exact object and uploader; canonical archive ledger title; playback unverified"
+    },
+    {
+      "id": "DZxDp1UAO0k",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/reel/DZxDp1UAO0k/",
+      "title": "#7ya — סמיון גרפמן",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "player": "https://www.instagram.com/reel/DZxDp1UAO0k/embed/",
+      "evidence": "Official Instagram public embed matched exact object and uploader; canonical archive ledger title; playback unverified"
+    },
+    {
+      "id": "Db-wVycs-oE",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/reel/Db-wVycs-oE/",
+      "title": "Current 7YA political reel",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "player": "https://www.instagram.com/reel/Db-wVycs-oE/embed/",
+      "evidence": "Official Instagram public embed matched exact object and uploader; canonical archive ledger title; playback unverified"
+    },
+    {
+      "id": "DFTHCdLilhm",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/reel/DFTHCdLilhm/",
+      "title": "Current 7YA civic/political Instagram reel",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "player": "https://www.instagram.com/reel/DFTHCdLilhm/embed/",
+      "evidence": "Official Instagram public embed matched exact object and uploader; canonical archive ledger title; playback unverified"
+    },
+    {
+      "id": "DNulVGVWOO7",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/p/DNulVGVWOO7/",
+      "title": "Happy birthday G — Nawan #7YA",
+      "account": "@igor.vepretski",
+      "kind": "post",
+      "date": "2025-08-23",
+      "player": "https://www.instagram.com/p/DNulVGVWOO7/embed/",
+      "evidence": "Official Instagram public embed matched exact object and uploader; canonical archive ledger title; playback unverified"
     }
   ]
 }
