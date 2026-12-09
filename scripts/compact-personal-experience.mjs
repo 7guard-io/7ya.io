@@ -76,17 +76,32 @@ const worldImages=[
  ['/assets/personal-hero-20260716/igor-executive.webp','7YA · Archive']
 ];
 const worldDescriptions={
- he:['לגדול, להשתנות ולמצוא את המקום שלי.','רגעים ותעודות משנות השירות.','הומור, אנשים והחיים שבין הכותרות.','הקול שלי, גם מחוץ למילים.','מהשכונה בחזרה אל הקהילה.','רעיונות, שאלות ומחקר פתוח.','קחו השראה והפכו אותה ליצירה משלכם.'],
- en:['Growing up, changing and finding my place.','Moments and records from the years of service.','Humor, people and life between the headlines.','My voice, beyond words.','From my neighborhood back to the community.','Ideas, questions and open research.','Turn inspiration into something of your own.'],
- ru:['Взрослеть, меняться и искать своё место.','Моменты и документы из лет службы.','Юмор, люди и жизнь между заголовками.','Мой голос за пределами слов.','Из своего района — обратно к людям.','Идеи, вопросы и открытые исследования.','Превратите вдохновение в собственное творчество.'],
- ar:['النمو والتغيير والعثور على مكاني.','لحظات ووثائق من سنوات الخدمة.','الفكاهة والناس والحياة بين العناوين.','صوتي خارج حدود الكلمات.','من الحي إلى المجتمع من جديد.','أفكار وأسئلة وأبحاث مفتوحة.','حوّلوا الإلهام إلى إبداعكم الخاص.']
+ he:['מחרקיב וג׳סי כהן אל הדרך שבחרתי.','צה״ל, השירות במיאמי, המשטרה והשירות העירוני — עם תיעוד מקורי.','רגעים, ראיונות, הומור, פרסומים ותגובות מתוך החיים.','מהיצירה הראשונה עד BIZZI — להאזין ולראות את המקור.','לחזור לשכונה עם StartOn: טכנולוגיה, למידה ושייכות.','קרימינולוגיה, אדם, זהות דיגיטלית ומחקר SUPERNOAH.','מהניסיון שלי אל הרעיון שלכם: כתיבה, מדיה וצעדים מעשיים.'],
+ en:['From Kharkiv and Jesse Cohen to the path I chose.','Military service, Miami, police and municipal service — original records.','Moments, interviews, humor, publications and responses from life.','From early music to BIZZI — listen and open the original sources.','Back to the neighborhood with StartOn: technology, learning and belonging.','Criminology, humanity, digital identity and SUPERNOAH research.','From my experience to your idea: writing, media and practical steps.'],
+ ru:['Из Харькова и Джесси Коэн — к выбранному мной пути.','Армия, служба в Майами, полиция и муниципальная служба — оригинальные материалы.','Моменты жизни, интервью, юмор, публикации и отклики.','От первых записей до BIZZI — слушайте и открывайте оригиналы.','Возвращение в район со StartOn: технологии, обучение и сопричастность.','Криминология, человек, цифровая идентичность и исследования SUPERNOAH.','От моего опыта к вашей идее: тексты, медиа и практические шаги.'],
+ ar:['من خاركيف وجيسي كوهين إلى المسار الذي اخترته.','الخدمة العسكرية وميامي والشرطة والعمل البلدي — وثائق أصلية.','لحظات الحياة والمقابلات والفكاهة والمنشورات وردود الفعل.','من البدايات الموسيقية إلى BIZZI — استمعوا وافتحوا المصادر الأصلية.','العودة إلى الحي مع StartOn: التقنية والتعلم والانتماء.','علم الجريمة والإنسان والهوية الرقمية وأبحاث SUPERNOAH.','من تجربتي إلى فكرتكم: الكتابة والوسائط والخطوات العملية.']
 };
+const memoryPaths=[
+ ['library/','history/','museum/'],
+ ['media/','influence/','articles/'],
+ ['chat/','create/','research/','evidence/','go/']
+];
+const memoryCopy={
+ he:['הזיכרון שלי, פתוח בפניכם','הספריות והכלים שכבר בנינו — מהמסע האישי אל המקור, ומהמקור אל היצירה שלכם.',['לגלות את הזיכרונות','הספרייה החיה','שיר ההיסטוריה','מוזיאון התוכן'],['לראות ולשמוע','ראיונות ומוזיקה','פרסומים ותגובות','כתבות וטורים'],['ללמוד, ליצור ולשאול','שאלו את איגור · AI','אקדמיית היצירה','ספריית המחקר','ראיות ומקורות','כל הפרופילים']],
+ en:['My memory, open to you','The libraries and tools we have built — from my journey to the source, and from the source to your creation.',['Discover the memories','Living library','History Song','Content museum'],['Watch and listen','Interviews and music','Posts and responses','Articles and columns'],['Learn, create and ask','Ask Igor · AI','Creation academy','Research library','Evidence and sources','All profiles']],
+ ru:['Моя память открыта вам','Наши библиотеки и инструменты — от жизненного пути к источнику и от источника к вашему творчеству.',['Открыть воспоминания','Живая библиотека','Песня истории','Музей контента'],['Смотреть и слушать','Интервью и музыка','Публикации и отклики','Статьи и колонки'],['Учиться, создавать и спрашивать','Спросите Игоря · ИИ','Академия творчества','Библиотека исследований','Доказательства и источники','Все профили']],
+ ar:['ذاكرتي مفتوحة أمامكم','المكتبات والأدوات التي بنيناها — من مسيرتي إلى المصدر، ومن المصدر إلى إبداعكم.',['اكتشفوا الذكريات','المكتبة الحية','أغنية التاريخ','متحف المحتوى'],['شاهدوا واستمعوا','المقابلات والموسيقى','المنشورات وردود الفعل','المقالات والأعمدة'],['تعلموا وأبدعوا واسألوا','اسأل إيغور · ذكاء اصطناعي','أكاديمية الإبداع','مكتبة الأبحاث','الأدلة والمصادر','جميع الحسابات']]
+};
+export function memoryNavigation(locale){
+ const t=memoryCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ return '<div class="living-memory" id="living-memory" aria-labelledby="living-memory-title"><h3 id="living-memory-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="living-memory-grid">'+memoryPaths.map((routes,i)=>'<section class="living-memory-group"><h4>'+esc(t[i+2][0])+'</h4><ul>'+routes.map((route,j)=>'<li><a href="'+prefix+route+'">'+esc(t[i+2][j+1])+' <b aria-hidden="true">↗</b></a></li>').join('')+'</ul></section>').join('')+'</div></div>';
+}
 export function livingWorlds(locale){
  const l=worldsCopy[locale],desc=worldDescriptions[locale],prefix=locale==='he'?'/':'/'+locale+'/';
  return '<nav class="living-worlds" data-living-worlds aria-label="'+esc(l[0])+'"><h2>'+esc(l[0])+'</h2><div class="living-worlds-track">'+worldTargets.map(([key,target],i)=>{
  const source=worldImages[i],visual=source?'<figure class="living-world-image"><img src="'+source[0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(source[1])+'</bdi></figcaption></figure>':'<div class="living-world-signature" aria-hidden="true">7YA<span>CREATE</span></div>';
  return '<a data-world="'+key+'" href="'+(target.startsWith('#')?target:prefix+target)+'">'+visual+'<div class="living-world-copy"><strong>'+esc(l[i+1])+'</strong><span>'+esc(desc[i])+'</span><b aria-hidden="true">↗</b></div></a>';
- }).join('')+'</div></nav>';
+ }).join('')+'</div>'+memoryNavigation(locale)+'</nav>';
 }
 const livingStyle=`<style data-living-human-experience>
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{
@@ -176,6 +191,18 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
  }
 }
 /* Original-source links remain usable without JavaScript; the shared facade loads media only on demand. */
+.living-memory{margin-block-start:clamp(1.3rem,3vw,2.25rem);border-block-start:1px solid #bcb4a4;padding-block-start:1.2rem;scroll-margin-top:5rem}
+.living-memory h3{color:#222b25!important;font-size:clamp(1.4rem,2.8vw,2.15rem)!important;letter-spacing:normal;margin:0 0 .45rem!important;line-height:1.2}
+.living-memory p{margin:0 0 1rem;color:#475246!important;line-height:1.55;font-size:.95rem}
+.living-memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.living-memory-group{min-width:0;background:#fffaf0;border:1px solid #c8c1b4;border-radius:8px;padding:.8rem 1rem}
+.living-memory-group h4{color:#354a32!important;font-size:1.03rem!important;line-height:1.4;letter-spacing:normal;margin:0 0 .45rem!important}
+.living-memory-group ul{margin:0;padding:0;list-style:none}
+.living-memory-group li+li{border-block-start:1px solid #d8d0c1}
+.living-memory-group a{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:44px;color:#354a32!important;text-decoration:none!important;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.living-memory-group a:hover{text-decoration:underline!important;text-underline-offset:3px}
+.living-memory-group a:focus-visible{outline:3px solid #456243;outline-offset:2px}
+@media(max-width:760px){.living-memory-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}.living-memory-group{padding:.7rem .85rem}}
 .human-screening{display:flex;flex-direction:column;gap:8px;min-width:0}
 .human-screening .human-scene{flex:1}
 .human-screening-play{font:inherit;font-weight:650;line-height:1.3;min-height:44px;padding:7px 9px;border:1px solid #bba17c;background:#f4efe5;color:#222b25;border-radius:6px;cursor:pointer}
