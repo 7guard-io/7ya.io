@@ -73,7 +73,8 @@ const worldImages=[
  ['/assets/recordings/5qxA4hgUhV8.jpg','Igor Vepretski · YouTube'],
  ['/assets/personal-moments-20261204/jRjZjpqAgEw.webp','BIZZI · NAWAN'],
  ['/assets/personal-moments-20261204/SOx8DUXFIEw.webp','StartOn · YouTube'],
- ['/assets/personal-hero-20260716/igor-executive.webp','7YA · Archive']
+ ['/assets/recordings/qOt4MSs7aOg.jpg','Minds in Motion · YouTube'],
+ ['/assets/recordings/tL8ofb9d2dY.webp','Pimp My Vibe · Igor Vepretski']
 ];
 const worldDescriptions={
  he:['מחרקיב וג׳סי כהן אל הדרך שבחרתי.','צה״ל, השירות במיאמי, המשטרה והשירות העירוני — עם תיעוד מקורי.','רגעים, ראיונות, הומור, פרסומים ותגובות מתוך החיים.','מהיצירה הראשונה עד BIZZI — להאזין ולראות את המקור.','לחזור לשכונה עם StartOn: טכנולוגיה, למידה ושייכות.','קרימינולוגיה, אדם, זהות דיגיטלית ומחקר SUPERNOAH.','מהניסיון שלי אל הרעיון שלכם: כתיבה, מדיה וצעדים מעשיים.'],
@@ -92,18 +93,29 @@ const memoryCopy={
  ru:['Моя память открыта вам','Наши библиотеки и инструменты — от жизненного пути к источнику и от источника к вашему творчеству.',['Открыть воспоминания','Живая библиотека','Песня истории','Музей контента'],['Смотреть и слушать','Интервью и музыка','Публикации и отклики','Статьи и колонки'],['Учиться, создавать и спрашивать','Спросите Игоря · ИИ','Академия творчества','Библиотека исследований','Доказательства и источники','Все профили']],
  ar:['ذاكرتي مفتوحة أمامكم','المكتبات والأدوات التي بنيناها — من مسيرتي إلى المصدر، ومن المصدر إلى إبداعكم.',['اكتشفوا الذكريات','المكتبة الحية','أغنية التاريخ','متحف المحتوى'],['شاهدوا واستمعوا','المقابلات والموسيقى','المنشورات وردود الفعل','المقالات والأعمدة'],['تعلموا وأبدعوا واسألوا','اسأل إيغور · ذكاء اصطناعي','أكاديمية الإبداع','مكتبة الأبحاث','الأدلة والمصادر','جميع الحسابات']]
 };
+const memoryImages=[
+ ['/assets/recordings/hisArYLNszw-reviewed.jpg','Igor Vepretski · YouTube'],
+ ['/assets/recordings/KFbjQv243x8.webp','103FM · YouTube'],
+ ['/assets/recordings/D8E876SaWpI.webp','Minds in Motion · YouTube']
+];
 export function memoryNavigation(locale){
  const t=memoryCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
- return '<div class="living-memory" id="living-memory" aria-labelledby="living-memory-title"><h3 id="living-memory-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="living-memory-grid">'+memoryPaths.map((routes,i)=>'<section class="living-memory-group"><h4>'+esc(t[i+2][0])+'</h4><ul>'+routes.map((route,j)=>'<li><a href="'+prefix+route+'">'+esc(t[i+2][j+1])+' <b aria-hidden="true">↗</b></a></li>').join('')+'</ul></section>').join('')+'</div></div>';
+ return '<div class="living-memory" id="living-memory" aria-labelledby="living-memory-title"><h3 id="living-memory-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="living-memory-grid">'+memoryPaths.map((routes,i)=>'<section class="living-memory-group"><figure class="living-memory-media"><img src="'+memoryImages[i][0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(memoryImages[i][1])+'</bdi></figcaption></figure><h4>'+esc(t[i+2][0])+'</h4><ul>'+routes.map((route,j)=>'<li><a href="'+prefix+route+'">'+esc(t[i+2][j+1])+' <b aria-hidden="true">↗</b></a></li>').join('')+'</ul></section>').join('')+'</div></div>';
 }
 export function livingWorlds(locale){
  const l=worldsCopy[locale],desc=worldDescriptions[locale],prefix=locale==='he'?'/':'/'+locale+'/';
  return '<nav class="living-worlds" data-living-worlds aria-label="'+esc(l[0])+'"><h2>'+esc(l[0])+'</h2><div class="living-worlds-track">'+worldTargets.map(([key,target],i)=>{
- const source=worldImages[i],visual=source?'<figure class="living-world-image"><img src="'+source[0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(source[1])+'</bdi></figcaption></figure>':'<div class="living-world-signature" aria-hidden="true">7YA<span>CREATE</span></div>';
+ const source=worldImages[i];
+ if(!source)throw Error('Missing documentary media for world '+key);
+ const visual='<figure class="living-world-image"><img src="'+source[0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(source[1])+'</bdi></figcaption></figure>';
  return '<a data-world="'+key+'" href="'+(target.startsWith('#')?target:prefix+target)+'">'+visual+'<div class="living-world-copy"><strong>'+esc(l[i+1])+'</strong><span>'+esc(desc[i])+'</span><b aria-hidden="true">↗</b></div></a>';
  }).join('')+'</div>'+memoryNavigation(locale)+'</nav>';
 }
 const livingStyle=`<style data-living-human-experience>
+.living-memory-media{margin:0 0 .75rem!important;display:block;overflow:hidden;border-radius:8px;background:#272e27;color:#f4efe5}
+.living-memory-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain!important;opacity:1!important;filter:none!important}
+.living-memory-media figcaption{padding:.35rem .6rem;font-size:.72rem;color:#f4efe5!important;line-height:1.3}
+
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{
  --living-ink:#222b25;--living-paper:#f4efe5;--living-gold:#bba17c;
  background:var(--living-paper)!important;isolation:isolate;grid-template-rows:auto auto auto!important;border-radius:18px!important;overflow:hidden;
@@ -253,7 +265,7 @@ export function recognitionPanel(locale){
  const records=recognitionSources.map((url,i)=>[url,recognitionImages[i],t[2+i*2],t[3+i*2]]).concat(recognitionExtraSources.map(([url,img],i)=>[url,img,...recognitionExtra[locale][i]]));
  const a=recognitionArchive[locale];
  const featured=recognitionArchiveSources.map((url,i)=>[url,'',a[i*2],a[i*2+1]]);
- const lead=[records[0],featured[0],featured[1]],rest=[records[7],records[2],featured[2],records[4],records[5],records[1],records[6],records[3]];
+ const lead=[records[0],records[4],records[6],featured[0],featured[1]],rest=[records[7],records[2],featured[2],records[5],records[1],records[3]];
  const card=([url,img,title,desc])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+(img?'<img src="'+img+'" alt="" width="480" height="360" loading="lazy" decoding="async">':'')+'<strong>'+esc(title)+' <span aria-hidden="true">↗</span></strong><small>'+esc(desc)+'</small></a></li>';
  return '<aside class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><ul>'+lead.map(card).join('')+'</ul><details><summary>'+esc(a[6])+'</summary><ul>'+rest.map(card).join('')+'</ul></details><nav aria-label="'+esc(t[10])+'">'+recognitionArchivePaths.map((path,i)=>'<a href="'+prefix+path+'">'+esc(a[7+i])+' ↗</a>').join('')+'</nav><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></aside>';
 }
