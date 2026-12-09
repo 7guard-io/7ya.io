@@ -37,6 +37,29 @@ const css=`<style data-seven-chapter-gallery>
 .seven-chapter-gallery :focus-visible{outline:3px solid #52664c;outline-offset:3px}
 @media(max-width:850px){.seven-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.seven-chapter-grid{grid-template-columns:minmax(0,1fr)}.seven-chapter-gallery{padding:.85rem}.seven-chapter-copy{padding:.85rem}}
+
+/* Editorial screening room: keep the existing gallery, but give the newly surfaced films a cinematic lead. */
+#original-media-gallery{background:#24241f;color:#f5f0e6;border:1px solid #5a5145;border-radius:12px}
+#original-media-gallery h2,#original-media-gallery .seven-chapter-copy h3{color:#f5f0e6!important}
+#original-media-gallery header p,#original-media-gallery .seven-chapter-copy small{color:#d3c6b2!important}
+#original-media-gallery .seven-chapter-card{background:#302e28;border-color:#655c4e}
+#original-media-gallery .seven-chapter-card>a:first-child{background:#181815}
+#original-media-gallery .seven-chapter-actions a{color:#f0dfbf!important}
+#original-media-gallery .seven-chapter-actions button{background:#e1cba5;color:#252119;border-color:#e1cba5}
+#original-media-gallery .seven-chapter-card[data-featured-original] img{aspect-ratio:16/9;object-fit:contain}
+#original-media-gallery .seven-chapter-card[data-featured-original] h3{font-size:clamp(1.15rem,2.1vw,1.7rem)}
+#original-media-gallery .seven-chapter-card[data-featured-original] .seven-chapter-copy{padding:clamp(.85rem,2vw,1.5rem)}
+#original-media-gallery .seven-chapter-card:has(button[aria-expanded="true"]){grid-column:1/-1}
+#original-media-gallery .seven-chapter-card:has(button[aria-expanded="true"]) .seven-media-slot{max-width:62rem;width:100%;margin:auto}
+#original-media-gallery :focus-visible{outline-color:#e1cba5}
+@media(min-width:851px){
+ #original-media-gallery .seven-chapter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #original-media-gallery .seven-chapter-card[data-featured-original]:first-child{grid-column:span 2;grid-row:span 2}
+ #original-media-gallery .seven-chapter-card[data-featured-original]:nth-child(2),#original-media-gallery .seven-chapter-card[data-featured-original]:nth-child(3){grid-column:span 2}
+ #original-media-gallery .seven-chapter-card[data-featured-original]:not(:first-child) .seven-chapter-copy{padding:.85rem 1rem}
+ #original-media-gallery .seven-chapter-card[data-featured-original]:first-child:has(button[aria-expanded="true"]){grid-column:1/-1;grid-row:auto}
+ #original-media-gallery .seven-chapter-card[data-featured-original]:nth-child(n+2):has(button[aria-expanded="true"]){grid-column:1/-1}
+}
 </style>`;
 export function chapterGallery(locale,route){
  const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records];
@@ -49,7 +72,7 @@ export function chapterGallery(locale,route){
   const accessible=esc(t[7]+' ? '+r.platform);
   const player=r.player?' data-seven-embed="'+esc(r.player)+'" data-seven-player-title="'+accessible+'"':'';
   const button=r.player?'<button type="button" data-seven-play data-seven-close="'+esc(t[8])+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(t[7])+' ▶</button>':'';
-  return '<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+player+'><a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a><div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+r.account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3><div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+  return '<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+(r.featured===true?' data-featured-original':'')+player+'><a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a><div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+r.account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3><div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
  return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(t[offset])+'</h2><p>'+esc(t[offset+1])+'</p></header><div class="seven-chapter-grid">'+cards+'</div></section>';
 }
