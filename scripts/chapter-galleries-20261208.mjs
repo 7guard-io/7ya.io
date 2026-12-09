@@ -61,6 +61,7 @@ const css=`<style data-seven-chapter-gallery>
 .seven-chapter-actions :is(a,button){display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:.86rem;padding:.45rem .6rem;border-radius:4px}
 .seven-chapter-actions a{color:#354b32!important;text-decoration:underline}
 .seven-chapter-actions button{color:#fffdf7;background:#252f23;border:1px solid #252f23;cursor:pointer}
+.seven-gallery-jumps{display:flex;flex-wrap:wrap;gap:.65rem;margin:0 0 1rem}.seven-gallery-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem;color:#f0dfbf!important;border:1px solid #8a795e;text-decoration:underline;border-radius:4px}.seven-gallery-section{grid-column:1/-1;scroll-margin-top:5rem;font-size:clamp(1.25rem,3vw,2rem);color:#f5f0e6!important;margin:.7rem 0 0;padding:.5rem 0;border-bottom:1px solid #655c4e}
 .seven-chapter-gallery [hidden]{display:none!important}
 .seven-chapter-gallery iframe{width:100%;display:block;border:0;min-height:160px;aspect-ratio:16/9}
 .seven-chapter-card[data-release] iframe{aspect-ratio:auto;height:352px}
@@ -92,7 +93,11 @@ const css=`<style data-seven-chapter-gallery>
 }
 </style>`;
 export function chapterGallery(locale,route){
- const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals];
+ const t=texts[locale], candidates=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals];
+ const selection=route==='media'?[...candidates.filter(r=>r.image),...candidates.filter(r=>!r.image)]:candidates;
+ const previewCount=selection.filter(r=>r.image).length;
+ const splitCopy={he:['תמונות וקטעי וידאו','פרסומים נוספים לצפייה לפי דרישה'],en:['Images and films','More publications on demand'],ru:['Изображения и видео','Другие публикации по запросу'],ar:['صور ومقاطع فيديو','منشورات إضافية عند الطلب']}[locale];
+ const mediaNav=route==='media'?'<nav class="seven-gallery-jumps" aria-label="'+esc(archiveCountCopy[locale])+'"><a href="#seven-visual-publications">'+previewCount+' · '+esc(splitCopy[0])+'</a><a href="#seven-on-demand-publications">'+(selection.length-previewCount)+' · '+esc(splitCopy[1])+'</a></nav>':'';
  const offset=route==='influence'?2:route==='starton'?4:0;
  const id='original-'+route+'-gallery';
  const cards=selection.map((r,i)=>{
@@ -102,9 +107,9 @@ export function chapterGallery(locale,route){
   const accessible=esc(t[7]+' ? '+r.platform);
   const player=r.player?' data-seven-embed="'+esc(r.player)+'" data-seven-player-title="'+accessible+'"':'';
   const button=r.player?'<button type="button" data-seven-play data-seven-close="'+esc(t[8])+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(t[7])+' ▶</button>':'';
-  return '<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+(r.featured===true?' data-featured-original':'')+player+'>'+(r.image?'<a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a>':'<a class="seven-source-only" href="'+href+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.platform)+'</span><small>'+esc(sourceOnlyCopy[locale])+' ↗</small></a>')+'<div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+r.account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3><div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+  return (route==='media'&&(i===0||i===previewCount)?'<h3 class="seven-gallery-section" id="'+(i===0?'seven-visual-publications':'seven-on-demand-publications')+'">'+esc(splitCopy[i===0?0:1])+'</h3>':'')+'<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+(r.featured===true?' data-featured-original':'')+player+'>'+(r.image?'<a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a>':'<a class="seven-source-only" href="'+href+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.platform)+'</span><small>'+esc(sourceOnlyCopy[locale])+' ↗</small></a>')+'<div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+r.account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3><div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
- return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(t[offset])+'</h2><p>'+esc(t[offset+1])+'</p>'+(route==='media'?'<p class="seven-archive-count">'+selection.length+' · '+esc(archiveCountCopy[locale])+'</p>':'')+'</header><div class="seven-chapter-grid">'+cards+'</div></section>';
+ return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(t[offset])+'</h2><p>'+esc(t[offset+1])+'</p>'+(route==='media'?'<p class="seven-archive-count">'+selection.length+' · '+esc(archiveCountCopy[locale])+'</p>':'')+mediaNav+'</header><div class="seven-chapter-grid">'+cards+'</div></section>';
 }
 export async function installChapterGalleries(out){
  for(const locale of locales){
