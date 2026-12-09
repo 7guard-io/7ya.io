@@ -342,3 +342,26 @@ test('homepage gallery uses the existing full archive, all platform choices and 
   assert.match(top,/<\/section><section id="home-media-archive"/);
  }
 });
+
+test('Metricool date-only freshness is conservative and localized',async()=>{
+  const {metricoolStaleAfter,metricoolFreshnessMarkup}=await import('./impact-library-build.mjs');
+  const after=Date.parse('2026-12-09T00:00:00Z');
+  assert.equal(metricoolStaleAfter('2026-12-06'),after);
+  for(const locale of ['he','en','ru','ar']){
+    assert.match(metricoolFreshnessMarkup('2026-12-06',locale,after),/ hidden>/);
+    assert.doesNotMatch(metricoolFreshnessMarkup('2026-12-06',locale,after+1),/ hidden>/);
+  }
+  assert.throws(()=>metricoolStaleAfter('2026-02-30'));
+  assert.throws(()=>metricoolStaleAfter('unknown'));
+});
+test('Metricool totals fail closed for missing, invalid or duplicate observations',async()=>{
+  const {metricoolSummaryTotals}=await import('./impact-library-build.mjs');
+  const sample=Array.from({length:118},(_,i)=>({id:String(i),metrics:{views:1,likes:0,comments:0,shares:0}}));
+  assert.deepEqual(metricoolSummaryTotals(sample),{views:118,likes:0,comments:0,shares:0});
+  assert.throws(()=>metricoolSummaryTotals(sample.slice(1)));
+  assert.throws(()=>metricoolSummaryTotals([sample[1],...sample.slice(1)]));
+  for(const bad of [null,undefined,-1,1.5,'0']){
+    const broken=[{...sample[0],metrics:{...sample[0].metrics,views:bad}},...sample.slice(1)];
+    assert.throws(()=>metricoolSummaryTotals(broken));
+  }
+});
