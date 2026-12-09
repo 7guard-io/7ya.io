@@ -175,14 +175,29 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
   .living-worlds-track a:focus-visible{animation:none}
  }
 }
+/* Original-source links remain usable without JavaScript; the shared facade loads media only on demand. */
+.human-screening{display:flex;flex-direction:column;gap:8px;min-width:0}
+.human-screening .human-scene{flex:1}
+.human-screening-play{font:inherit;font-weight:650;line-height:1.3;min-height:44px;padding:7px 9px;border:1px solid #bba17c;background:#f4efe5;color:#222b25;border-radius:6px;cursor:pointer}
+.human-screening-play[hidden],.human-screening .seven-media-slot[hidden]{display:none!important}
+.human-screening-play:focus-visible{outline:3px solid #f4efe5;outline-offset:3px}
+.human-screening .seven-media-slot{width:100%;min-width:0}
+.human-screening .seven-media-slot iframe{width:100%;height:auto;aspect-ratio:16/9;display:block;border:0}
+@supports selector(:has(*)){.human-screening:has(.seven-media-slot:not([hidden])){grid-column:1/-1}}
+@media(max-width:760px){.human-screening-play{font-size:.8rem;padding:6px 3px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
 </style>`;
 
 export function humanOpening(hero,locale){
  if(!hero.includes('data-first-fold-life'))return hero;
  const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
- const tile=(id,ext,label)=>'<a class="human-scene" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a>';
- const montage='<div class="human-reel" data-human-reel>'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
+ const playerCopy={he:['לצפייה כאן','סגירת נגן','שלושה רגעים מתוך החיים'],en:['Watch here','Close player','Three moments from life'],ru:['Смотреть здесь','Закрыть плеер','Три момента жизни'],ar:['شاهد هنا','إغلاق المشغّل','ثلاث لحظات من الحياة']};
+ const [play,close,reelLabel]=playerCopy[locale];
+ const tile=(id,ext,label)=>{
+  const slot='human-reel-player-'+id,source='https://www.youtube.com/watch?v='+id;
+  return '<article class="human-screening" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+esc(label)+'"><a class="human-scene" href="'+source+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" loading="lazy" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a><button class="human-screening-play" type="button" data-seven-play data-seven-close="'+esc(close)+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(play)+'</button><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
+ };
+ const montage='<div class="human-reel" data-human-reel role="group" aria-label="'+esc(reelLabel)+'">'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
  const extra='<div class="human-paths">'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
