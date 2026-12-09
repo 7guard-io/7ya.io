@@ -225,7 +225,8 @@ export function humanOpening(hero,locale){
   return '<article class="human-screening" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+esc(label)+'"><a class="human-scene" href="'+source+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" loading="lazy" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a><button class="human-screening-play" type="button" data-seven-play data-seven-close="'+esc(close)+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(play)+'</button><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  };
  const montage='<div class="human-reel" data-human-reel role="group" aria-label="'+esc(reelLabel)+'">'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
- const extra='<div class="human-paths">'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
+ const recognitionLabel={he:'מאיפה אתם מכירים אותי?',en:'Where might you know me from?',ru:'Откуда вы можете меня знать?',ar:'من أين قد تعرفونني؟'}[locale];
+ const extra='<div class="human-paths"><a href="#recognition">'+esc(recognitionLabel)+' ↓</a>'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
