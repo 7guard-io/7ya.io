@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const activeReels=new WeakMap();
   document.querySelectorAll('[data-seven-embed]').forEach(card => {
     const button=card.querySelector('[data-seven-play]'), slot=card.querySelector('.seven-media-slot');
     if(!button||!slot)return;
@@ -17,8 +18,14 @@
     }
     button.hidden=false;
     const playLabel=button.textContent;
+    const reel=card.closest('[data-human-reel]');
+    const close=()=>{
+      slot.replaceChildren();slot.hidden=true;button.setAttribute('aria-expanded','false');button.textContent=playLabel;
+      if(reel&&activeReels.get(reel)===close)activeReels.delete(reel);
+    };
     button.addEventListener('click',()=>{
-      if(!slot.hidden){slot.replaceChildren();slot.hidden=true;button.setAttribute('aria-expanded','false');button.textContent=playLabel;return}
+      if(!slot.hidden){close();return}
+      if(reel){activeReels.get(reel)?.();activeReels.set(reel,close);}
       const iframe=document.createElement('iframe');
       iframe.title=card.dataset.sevenPlayerTitle;
       iframe.src=u.href;
