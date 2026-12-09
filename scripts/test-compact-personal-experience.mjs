@@ -81,7 +81,7 @@ test('first homepage mosaic has expanding source-backed cards, four added interv
   assert.match(html,/data-mosaic-filters hidden/);
   assert.match(html,/data-mosaic-count role="status" hidden/);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,34);
+  assert.equal(ids.length,37);
   assert.equal(new Set(ids).size,ids.length);
   assert.ok(!ids.includes('hDcKJ46PBJ4'),'Known blocked embed must not be offered');
   assert.ok(html.includes('https://www.youtube.com/watch?v=hDcKJ46PBJ4'));
@@ -227,7 +227,7 @@ test('native Meta embeds retain exact source links from both Instagram accounts'
 test('twenty-three additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  const records=JSON.parse((await import('node:fs')).readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
- assert.equal(records.length,23);
+ assert.equal(records.length,26);
  for(const locale of ['he','en','ru','ar']){const html=mixedLifeMosaic(locale);for(const r of records){const card=[...html.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].find(x=>x[0].includes('href="'+r.url+'"'))?.[0];assert.ok(card,r.id);assert.ok(card.includes('data-seven-embed="'+r.player.replaceAll('&','&amp;')+'"'));if(r.image)assert.ok(card.includes(r.image));}}
 });
 
@@ -243,7 +243,7 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
 
 test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
- for(const l of ['he','en','ru','ar'])for(const [route,count] of [['media',15],['influence',6],['starton',4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,count);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+ for(const l of ['he','en','ru','ar'])for(const [route,count] of [['media',18],['influence',6],['starton',4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,count);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
 
 
@@ -322,4 +322,16 @@ test('opening film reel stops the previous player without disturbing independent
  c.button.click();assert.equal(b.slot.hidden,true);assert.equal(c.slot.hidden,false);
  c.button.click();assert.equal(c.slot.hidden,true);assert.equal(c.attributes['aria-expanded'],'false');
  a.button.click();assert.equal(a.slot.hidden,false);assert.equal(outside.slot.hidden,false);
+});
+
+ test('three newly surfaced originals appear near the top of the existing home mosaic and media gallery without duplicate cards',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ const expected=["3u9j0U6ugf0","hisArYLNszw","nEowNMk5IDc"];
+ for(const locale of ['he','en','ru','ar']){
+  const home=[...mixedLifeMosaic(locale).matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
+  const media=[...chapterGallery(locale,'media').matchAll(/<article class="seven-chapter-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
+  for(const id of expected){const url='https://www.youtube.com/watch?v='+id;
+   for(const [cards,limit] of [[home,14],[media,3]]){const matches=cards.filter(c=>c.includes('href="'+url+'"'));assert.equal(matches.length,1,id);assert.ok(cards.indexOf(matches[0])<limit,id);assert.ok(matches[0].includes('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'));assert.ok(matches[0].includes('https://www.youtube-nocookie.com/embed/'+id));assert.ok(!matches[0].includes('<iframe'));}
+  }
+ }
 });
