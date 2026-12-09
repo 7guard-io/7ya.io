@@ -157,7 +157,7 @@ test('Human Cut opening exposes actual archive media, human story and localized 
  for(const locale of ['he','en','ru','ar']){
   const html=humanOpening(hero,locale),prefix=locale==='he'?'/':'/'+locale+'/';
   assert.match(html,/data-human-cut="v3"/);
-  assert.equal((html.match(/class="human-scene"/g)||[]).length,6);
+  assert.equal((html.match(/class="human-scene"/g)||[]).length,5);
   for(const id of ['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8','ZbJOUaNPmD8','SOx8DUXFIEw','AE5hDzLM5XU'])assert.ok(html.includes('https://www.youtube.com/watch?v='+id));
   assert.ok(html.includes('href="'+prefix+'starton/"'));
   assert.ok(html.includes('href="'+prefix+'chat/"'));
@@ -286,8 +286,9 @@ test('opening films preserve six direct source links and expose only opt-in loca
  for(const locale of ['he','en','ru','ar']){
   const html=humanOpening(hero,locale);
   const ids=['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8','ZbJOUaNPmD8','SOx8DUXFIEw','AE5hDzLM5XU'];
-  assert.equal((html.match(/class="human-screening"/g)||[]).length,6);
+  assert.equal((html.match(/class="human-screening"/g)||[]).length,5);
   assert.equal((html.match(/data-seven-play\b/g)||[]).length,6);
+  assert.equal((html.match(/data-film-stage/g)||[]).length,1);
   for(const id of ids){
    assert.ok(html.includes('href="https://www.youtube.com/watch?v='+id+'"'));
    assert.ok(html.includes('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"'));

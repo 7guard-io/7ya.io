@@ -19,7 +19,7 @@
     }
     button.hidden=false;
     const playLabel=button.textContent;
-    const reel=card.closest('[data-human-reel]');
+    const reel=card.closest('[data-home-cinema]')??card.closest('[data-human-reel]');
     const close=()=>{
       slot.replaceChildren();slot.hidden=true;button.setAttribute('aria-expanded','false');button.textContent=playLabel;
       if(reel&&activeReels.get(reel)===close)activeReels.delete(reel);

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { test } from 'node:test';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { installJourneyPublicStories } from './journey-public-stories.mjs';
 import { contexts } from './igor-context-build.mjs';
 
 for (const [route, [scene]] of Object.entries(contexts)) {
@@ -29,7 +32,7 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','identity','service','interview','press','starton','music','supaporp','pmv1','pmv2','fraud','tv','fatherhood','radio'];
+  const ids=['life','roots','identity','mindset102','service','interview','press','starton','optimist','music','supaporp','pmv1','pmv2','fraud','tv','fatherhood','radio'];
   const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',starton:'SOx8DUXFIEw',tv:'AE5hDzLM5XU',supaporp:'aFGLZHqwAXw',pmv1:'tL8ofb9d2dY',pmv2:'qj6HcVSw8_Q'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
@@ -71,4 +74,40 @@ test('Journey is a source-led documentary in all four public editions', async ()
       }
     }
   }
+});
+
+test('new oral-history and written-Q&A links are localized and source-only in an isolated Journey fixture',async(t)=>{
+  const temp=await fs.mkdtemp(path.join(tmpdir(),'7ya-journey-'));
+  t.after(()=>fs.rm(temp,{recursive:true,force:true}));
+  const fixture='<html><head></head><body><section aria-labelledby="hero-title"><div class="actions"><a class="btn primary" href="#seven">Continue</a></div></section><section id="journey-public-echo"></section><section id="seven"></section></body></html>';
+  const module=await fs.readFile(new URL('./journey-public-stories.mjs',import.meta.url),'utf8');
+  for(const [,asset] of module.matchAll(/'(\/assets\/[^']+)'/g)){
+    const file=path.join(temp,asset.slice(1));await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,'');
+  }
+  for(const lang of ['', 'en', 'ru', 'ar']){
+    const dir=path.join(temp,lang,'journey');await fs.mkdir(dir,{recursive:true});await fs.writeFile(path.join(dir,'index.html'),fixture);
+  }
+  await installJourneyPublicStories(temp);
+  const localTitles=new Set();
+  for(const lang of ['', 'en', 'ru', 'ar']){
+    const html=await fs.readFile(path.join(temp,lang,'journey','index.html'),'utf8');
+    const growing=html.slice(html.indexOf('id="film-growing"'),html.indexOf('id="film-service"'));
+    const change=html.slice(html.indexOf('id="film-change"'),html.indexOf('id="film-creation"'));
+    const future=html.slice(html.indexOf('id="film-future"'));
+    for(const [chapter,id,source,date] of [
+      [growing,'mindset102','https://mindsetisreal.podbean.com/e/igor-vepretzki-102/','2022-09-20'],
+      [change,'optimist','https://theoptimist.news/the-door-is-digital-the-change-is-human/','2026-09-22']
+    ]){
+      const start=chapter.indexOf('<article data-journey-story="'+id+'">');
+      const end=chapter.indexOf('</article>',start);
+      assert.ok(start>=0&&end>start,lang+' '+id);
+      const card=chapter.slice(start,end);
+      assert.ok(card.includes('href="'+source+'"')&&card.includes('datetime="'+date+'"'));
+      assert.doesNotMatch(card,/<(?:img|iframe)\b|data-seven-play/);
+      localTitles.add(card.match(/<h3>(.*?)<\/h3>/)[1]);
+    }
+    assert.ok(future.includes('href="'+(lang?'/'+lang:'')+'/chat/"'));
+    assert.match(html,/prefers-reduced-motion:reduce/);
+  }
+  assert.equal(localTitles.size,8);
 });

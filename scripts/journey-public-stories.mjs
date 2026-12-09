@@ -5,10 +5,10 @@ import { serviceArchive, serviceStyle } from './service-archive-20261208.mjs';
 
 const langs=['he','en','ru','ar'];
 const intro=[
- ['המסע דרך המקורות','כאן אפשר לראות ולשמוע אותי, ולקרוא גם איך אחרים תיעדו את הדרך. התמונות הן מהסרטונים שאליהם הן מקשרות.','לסיפורים ולווידאו','לסרטון','לכתבה','לפוסט'],
- ['The story in its own words','Watch and hear me tell the story, then see how others covered it. Video images are from the original releases.','Stories and video','Watch video','Read coverage','Open post'],
- ['История в первоисточниках','Посмотрите и послушайте мой рассказ, а затем узнайте, как эту историю рассказывали другие. Изображения взяты из оригинальных видео.','Истории и видео','Смотреть видео','Читать статью','Открыть публикацию'],
- ['المسار في مصادره الأصلية','شاهدني وأنت تستمع إلى روايتي، ثم اقرأ كيف وثّقها آخرون. صور الفيديو مأخوذة من المقاطع الأصلية.','القصص والفيديو','شاهد الفيديو','اقرأ التغطية','افتح المنشور']
+ ['המסע דרך המקורות','כאן אפשר לראות ולשמוע אותי, ולקרוא גם איך אחרים תיעדו את הדרך. התמונות הן מהסרטונים שאליהם הן מקשרות.','לסיפורים ולווידאו','לסרטון','לכתבה','לפוסט','לפרק המקורי'],
+ ['The story in its own words','Watch and hear me tell the story, then see how others covered it. Video images are from the original releases.','Stories and video','Watch video','Read coverage','Open post','Go to the original episode'],
+ ['История в первоисточниках','Посмотрите и послушайте мой рассказ, а затем узнайте, как эту историю рассказывали другие. Изображения взяты из оригинальных видео.','Истории и видео','Смотреть видео','Читать статью','Открыть публикацию','К оригинальному выпуску'],
+ ['المسار في مصادره الأصلية','شاهدني وأنت تستمع إلى روايتي، ثم اقرأ كيف وثّقها آخرون. صور الفيديو مأخوذة من المقاطع الأصلية.','القصص والفيديو','شاهد الفيديو','اقرأ التغطية','افتح المنشور','انتقل إلى الحلقة الأصلية']
 ];
 const stories=[
  ['interview','https://www.youtube.com/watch?v=hDcKJ46PBJ4','/assets/recordings/hDcKJ46PBJ4.jpg',320,180,'YouTube','2022-09-09',0,
@@ -67,11 +67,19 @@ const extraStories=[
  ['ראיון על הגנה על קשישים','An interview about protecting older people','Интервью о защите пожилых людей','مقابلة حول حماية كبار السن'],
  ['קטע ששודר בחדשות 13, כפי שפורסם בערוץ שלי.','A Channel 13 segment, as published on my channel.','Сюжет 13-го канала, опубликованный на моём канале.','مقطع من القناة 13 منشور على قناتي.']]
 ];
+const journalSources=[
+ ['mindset102','https://mindsetisreal.podbean.com/e/igor-vepretzki-102/',null,0,0,'Mindset · Podbean','2022-09-20',3,
+  ['הילדות בג׳סי כהן, בקול שלי','Childhood in Jesse Cohen, in my own voice','Детство в Джесси Коэн — мой рассказ','طفولتي في جيسي كوهين، بصوتي'],
+  ['בתיאור המקורי של פרק 102, המארח מחבר בין העלייה והילדות בג׳סי כהן, הקושי להשתייך למערכות והדרך לעשייה עם בני נוער.','The host’s notes for episode 102 connect immigration and childhood in Jesse Cohen, difficulty finding a place in institutions, and the path to working with young people.','В описании выпуска № 102 ведущий связывает репатриацию и детство в Джесси Коэн, трудности адаптации к учреждениям и путь к работе с подростками.','يربط وصف المضيف للحلقة 102 بين الهجرة والطفولة في جيسي كوهين وصعوبة الانتماء إلى المؤسسات والطريق إلى العمل مع الشباب.']],
+ ['optimist','https://theoptimist.news/the-door-is-digital-the-change-is-human/',null,0,0,'The Optimist News · Tanusha Narula','2026-09-22',1,
+  ['הטכנולוגיה פותחת את הדלת. מה קורה אחר כך?','Technology opens the door. What comes next?','Технологии открывают дверь. Что дальше?','التقنية تفتح الباب. ماذا بعدها؟'],
+  ['בראיון הכתוב עם טנושה נרולה, אני מסביר מה השתנה בתפיסה שלי: הקשבה, ליווי עקבי והזדמנות ליצור, לא רק לצרוך. אלה עקרונות לעבודה, לא תוצאות שנמדדו.','In a written Q&A with Tanusha Narula, I explain what changed in my thinking: listening, consistent mentoring and the chance to create rather than only consume. These are working principles, not measured outcomes.','В письменном интервью Тануше Наруле я объясняю, как изменился мой подход: слушать, обеспечить постоянное наставничество и дать возможность создавать, а не только потреблять. Это принципы работы, а не измеренные результаты.','في مقابلة مكتوبة مع تانوشا نارولا، أشرح ما تغيّر في تفكيري: الإصغاء والإرشاد المستمر وإتاحة فرصة للإبداع بدل الاكتفاء بالاستهلاك. هذه مبادئ للعمل وليست نتائج مقاسة.']]
+];
 const chapters=[
  ['roots',['שורשים','Roots','Корни','الجذور'],['life','roots']],
- ['growing',['התבגרות ושייכות','Growing up and belonging','Взросление и принадлежность','النشأة والانتماء'],['identity']],
+ ['growing',['התבגרות ושייכות','Growing up and belonging','Взросление и принадлежность','النشأة والانتماء'],['identity','mindset102']],
  ['service',['שירות','Service','Служба','الخدمة'],['service']],
- ['change',['שינוי ו־StartOn','Change and StartOn','Перемены и StartOn','التغيير وStartOn'],['interview','press','starton']],
+ ['change',['שינוי ו־StartOn','Change and StartOn','Перемены и StartOn','التغيير وStartOn'],['interview','press','starton','optimist']],
  ['creation',['יצירה','Creation','Творчество','الإبداع'],['music','supaporp','pmv1','pmv2']],
  ['influence',['השפעה וקול ציבורי','Influence and public voice','Влияние и общественный голос','التأثير والصوت العام'],['fraud','tv','fatherhood','radio']],
  ['future',['העתיד','The future','Будущее','المستقبل'],[]]
@@ -86,12 +94,12 @@ const chapterIntroductions=[
  ['הפרק הפתוח: לקרוא מחקרים, ליצור ולשאול שאלות בעזרת כלי האתר.','The open chapter: explore research, create and ask questions with the site’s tools.','Открытая глава: читать исследования, создавать и задавать вопросы с помощью инструментов сайта.','الفصل المفتوح: استكشف الأبحاث وأبدع واطرح الأسئلة بأدوات الموقع.']
 ];
 const sequence=chapters.flatMap(c=>c[2]);
-const edition=sequence.map(id=>[...stories,...addedStories,...extraStories].find(r=>r[0]===id));
+const edition=sequence.map(id=>[...stories,...addedStories,...extraStories,...journalSources].find(r=>r[0]===id));
 const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
  ['Смотреть здесь','Закрыть плеер'],['شغّل هنا','أغلق المشغّل'],
 ];
-const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3,starton:0,tv:0,supaporp:0,pmv1:0,pmv2:0};
+const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3,starton:0,tv:0,supaporp:0,pmv1:0,pmv2:0,mindset102:1,optimist:1};
 const css=`
 /* Documentary reading and cinema; reuse the V3 primitives, not a new palette. */
 main>.hero{min-block-size:0;align-items:center;padding-block-end:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,4rem)}
@@ -148,6 +156,18 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-chapter-nav bdi{font-size:.75em;color:var(--7ya-editorial-rust)}
 .journey-chapter{scroll-margin-block-start:5rem;padding-block:clamp(2rem,6vw,5rem);border-block-start:1px solid var(--7ya-editorial-rule)}
 .journey-chapter-heading{display:flex;gap:1rem;align-items:baseline;margin-block-end:1.5rem}
+/* Vary the visual rhythm without animation or a change in reading contrast. */
+.journey-chapter[data-documentary-chapter]{--chapter-ink:#593628}
+.journey-chapter[data-documentary-chapter="growing"]{--chapter-ink:#613647}
+.journey-chapter[data-documentary-chapter="service"]{--chapter-ink:#34445c}
+.journey-chapter[data-documentary-chapter="change"]{--chapter-ink:#385243}
+.journey-chapter[data-documentary-chapter="creation"]{--chapter-ink:#553a64}
+.journey-chapter[data-documentary-chapter="influence"]{--chapter-ink:#6d402c}
+.journey-chapter[data-documentary-chapter="future"]{--chapter-ink:#19534f}
+.journey-chapter .journey-chapter-heading>small{color:var(--chapter-ink);background:#fffdf7;border-block-end:2px solid currentColor;padding:.2em .4em;white-space:nowrap}
+.journey-chapter[data-documentary-chapter="growing"] .journey-chapter-intro,.journey-chapter[data-documentary-chapter="future"] .journey-chapter-intro{max-inline-size:52ch}
+.journey-chapter[data-documentary-chapter="growing"] [data-journey-story="mindset102"],.journey-chapter[data-documentary-chapter="change"] [data-journey-story="optimist"]{padding-block:.75rem;border-inline-start-color:var(--chapter-ink)}
+@media(prefers-reduced-motion:reduce){.journey-sources,.journey-sources *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .journey-chapter-heading h3{font-size:clamp(2rem,5vw,4.5rem);line-height:1.12;margin:0}
 .journey-sources article[data-journey-story],.journey-sources article[data-journey-story][data-seven-embed]{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3rem);border:0;border-radius:0;background:transparent;color:inherit;padding:0;margin-block:1.5rem 3rem;box-shadow:none}
 .journey-sources article[data-journey-story][data-seven-embed] small,.journey-sources article[data-journey-story][data-seven-embed] a{color:var(--7ya-editorial-rust)}
@@ -195,7 +215,7 @@ export async function installJourneyPublicStories(output){
   const futureLinks=[
     ['/research/',['מחקר','Research','Исследования','البحث']],
     ['/create/',['כלי יצירה','Creation tools','Инструменты творчества','أدوات الإبداع']],
-    ['/talk/',['Ask Igor · בינה מלאכותית','Ask Igor · AI','Ask Igor · ИИ','Ask Igor · الذكاء الاصطناعي']]
+    ['/chat/',['Ask Igor · בינה מלאכותית','Ask Igor · AI','Ask Igor · ИИ','Ask Igor · الذكاء الاصطناعي']]
   ].map(([url,label])=>`<a href="${prefix+url}">${esc(label[i])} ↗</a>`).join('');
   const cards=chapters.map(([key,labels,ids],n)=>`<div class="journey-chapter" id="film-${key}" data-documentary-chapter="${key}"><header class="journey-chapter-heading"><small><bdi>${String(n+1).padStart(2,'0')} / 07</bdi></small><h3>${esc(labels[i])}</h3></header><p class="journey-chapter-intro">${esc(chapterIntroductions[n][i])}</p>${key==='service'?serviceArchive(lang,{documentary:true}):''}${ids.length?ids.map(id=>renderScene(edition.find(row=>row[0]===id))).join(''):`<nav class="journey-future" aria-label="${esc(labels[i])}">${futureLinks}</nav>`}</div>`).join('');
   const block=`<section class="journey-sources" id="journey-public-echo" data-human-reel tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><nav class="journey-chapter-nav" aria-label="${esc(jump)}">${chapterNav}</nav><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
