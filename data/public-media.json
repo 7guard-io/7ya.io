@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Reviewed public archive, including previously published portrait and recording stills; no new private originals claimed",
+  "scope": "Reviewed public archive; original publication thumbnails with source attribution, no private original files",
   "records": [
     {
       "id": "roots",
@@ -575,6 +575,336 @@
       ],
       "impact": null,
       "sha256": "c649741880c557593d57f3292488360edfad8815fd80e7833d8188d11b6a5f9d"
+    },
+    {
+      "id": "yt-hkz2hKD3RnE",
+      "src": "/assets/recordings/hkz2hKD3RnE-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hkz2hKD3RnE-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ילדים, מסכים וטכנולוגיה",
+      "caption_en": "Children, screens and technology",
+      "caption_ru": "Дети, экраны и технологии",
+      "caption_ar": "الأطفال والشاشات والتكنولوجيا",
+      "alt": "ילדים, מסכים וטכנולוגיה",
+      "source": "https://www.youtube.com/watch?v=hkz2hKD3RnE",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "3ff576f6555fee68984a1ab99d7bb522c9ca132515fdbfa450f16a7dfdefeabf"
+    },
+    {
+      "id": "yt-cRdXv2txHwA",
+      "src": "/assets/recordings/cRdXv2txHwA-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/cRdXv2txHwA-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "יזמות חברתית",
+      "caption_en": "Social entrepreneurship",
+      "caption_ru": "Социальное предпринимательство",
+      "caption_ar": "ريادة الأعمال الاجتماعية",
+      "alt": "יזמות חברתית",
+      "source": "https://www.youtube.com/watch?v=cRdXv2txHwA",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "e13d130a4e0e57dc859e1420caaa505e94ceb71b4aeaaccf49e8d84b0f5e1678"
+    },
+    {
+      "id": "yt-s8aZjA0Kc2o",
+      "src": "/assets/recordings/s8aZjA0Kc2o-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/s8aZjA0Kc2o-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קריאה לעזרה עבור פרויקט StartOn",
+      "caption_en": "Appeal for the StartOn project",
+      "caption_ru": "Обращение в поддержку StartOn",
+      "caption_ar": "نداء لدعم مشروع StartOn",
+      "alt": "קריאה לעזרה עבור פרויקט StartOn",
+      "source": "https://www.youtube.com/watch?v=s8aZjA0Kc2o",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "292c488acc89381335e958fae5c1b324a7afa53b83f4fb1ad1e409ba27953966"
+    },
+    {
+      "id": "yt-hMe1S0F_9EA",
+      "src": "/assets/recordings/hMe1S0F_9EA-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hMe1S0F_9EA-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מטרות והעצמת נוער",
+      "caption_en": "Goals and youth empowerment",
+      "caption_ru": "Цели и поддержка молодёжи",
+      "caption_ar": "الأهداف وتمكين الشباب",
+      "alt": "מטרות והעצמת נוער",
+      "source": "https://www.youtube.com/watch?v=hMe1S0F_9EA",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "ef7468992b0443832c3d20f78360058fd89baf77a00dda2a38fd6761121b0a18"
+    },
+    {
+      "id": "yt-3u9j0U6ugf0",
+      "src": "/assets/recordings/3u9j0U6ugf0-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/3u9j0U6ugf0-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מתחם טכנולוגי בשכונות מצוקה",
+      "caption_en": "Technology space in disadvantaged neighborhoods",
+      "caption_ru": "Технологическое пространство в неблагополучных районах",
+      "caption_ar": "مساحة تكنولوجية في الأحياء المحرومة",
+      "alt": "מתחם טכנולוגי בשכונות מצוקה",
+      "source": "https://www.youtube.com/watch?v=3u9j0U6ugf0",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "2900d776a13e77d1e8f7792ecd2decf5e9c05e18a4c88b60dbe59defa09a644e"
+    },
+    {
+      "id": "yt-hisArYLNszw",
+      "src": "/assets/recordings/hisArYLNszw-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hisArYLNszw-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה על ילדות ועוני",
+      "caption_en": "A reflection on childhood and poverty",
+      "caption_ru": "Размышление о детстве и бедности",
+      "caption_ar": "حديث عن الطفولة والفقر",
+      "alt": "שיחה על ילדות ועוני",
+      "source": "https://www.youtube.com/watch?v=hisArYLNszw",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "jersey"
+      ],
+      "chapters": [
+        "jersey"
+      ],
+      "impact": null,
+      "sha256": "5fd1151fca2529993e18bec37c1383cf45b1c803e83ac532e7eb88fec7b4d59b"
+    },
+    {
+      "id": "yt-iTIibRHEEDo",
+      "src": "/assets/recordings/iTIibRHEEDo-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/iTIibRHEEDo-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קטע מפודקאסט על חלום",
+      "caption_en": "Podcast excerpt about a dream",
+      "caption_ru": "Фрагмент подкаста о мечте",
+      "caption_ar": "مقطع من بودكاست عن حلم",
+      "alt": "קטע מפודקאסט על חלום",
+      "source": "https://www.youtube.com/watch?v=iTIibRHEEDo",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "f172761e3c8198859731688b8326446b2ca728704b0b1f63025360231a8b38df"
+    },
+    {
+      "id": "yt-qj6HcVSw8_Q",
+      "src": "/assets/recordings/qj6HcVSw8_Q-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/qj6HcVSw8_Q-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "Pimp My Vibe – פרק 2",
+      "caption_en": "Pimp My Vibe – episode 2",
+      "caption_ru": "Pimp My Vibe – эпизод 2",
+      "caption_ar": "Pimp My Vibe – الحلقة 2",
+      "alt": "Pimp My Vibe – פרק 2",
+      "source": "https://www.youtube.com/watch?v=qj6HcVSw8_Q",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "77f57a64f561825665ff01be18f452fb5d65e5166edb2319ad740c7eefe48bea"
+    },
+    {
+      "id": "yt-sJhjAUaNF20",
+      "src": "/assets/recordings/sJhjAUaNF20-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/sJhjAUaNF20-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "Joy-Stick – סרטון יצירה",
+      "caption_en": "Joy-Stick – creative video",
+      "caption_ru": "Joy-Stick – творческое видео",
+      "caption_ar": "Joy-Stick – فيديو إبداعي",
+      "alt": "Joy-Stick – סרטון יצירה",
+      "source": "https://www.youtube.com/watch?v=sJhjAUaNF20",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "7035700c10fec7d081e7e1a73274ae31345c8f74914a496fd4de52298191e8c3"
+    },
+    {
+      "id": "yt-nEowNMk5IDc",
+      "src": "/assets/recordings/nEowNMk5IDc-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/nEowNMk5IDc-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קטע ריאיון עם Henry",
+      "caption_en": "Interview excerpt with Henry",
+      "caption_ru": "Фрагмент интервью с Henry",
+      "caption_ar": "مقطع مقابلة مع Henry",
+      "alt": "קטע ריאיון עם Henry",
+      "source": "https://www.youtube.com/watch?v=nEowNMk5IDc",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "7c4d546ac77a89d84b45943edbcc5f7402aa9162e12593c47dae369126897258"
+    },
+    {
+      "id": "yt-3_op69h6fbE",
+      "src": "/assets/recordings/3_op69h6fbE-reviewed.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/3_op69h6fbE-reviewed.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שידור חי על החיים בישראל",
+      "caption_en": "Live broadcast about life in Israel",
+      "caption_ru": "Прямой эфир о жизни в Израиле",
+      "caption_ar": "بث مباشر عن الحياة في إسرائيل",
+      "alt": "שידור חי על החיים בישראל",
+      "source": "https://www.youtube.com/watch?v=3_op69h6fbE",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "f09428973ce61ddeb07febf52031e5d6ab319fd34b04c4424ada3689efb14d47"
     }
   ]
 }
