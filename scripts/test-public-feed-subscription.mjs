@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {refreshCuratedFeed,renderRss} from './public-feed-subscription.mjs';
+import {refreshCuratedFeed,renderRss,visitorGiftText,renderVisitorGift} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
  const feed=await read('api/feed.json'),social=await read('knowledge/social-corpus-20260918.json');
@@ -27,4 +27,16 @@ test('RSS escapes XML and preserves stable GUIDs and source URLs',()=>{
  assert.match(xml,/7ya:a/);
  assert.ok(xml.includes('&lt;script&gt;text&lt;/script&gt;'));
  assert.ok(!xml.includes('<script>'));
+});
+
+test('visitor gift is downloadable, localized and not gated on data collection',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const text=visitorGiftText(locale), html=renderVisitorGift(locale);
+  assert.equal(text.split('\n').filter(l=>/^[1-7]\. /.test(l)).length,7);
+  assert.ok(html.includes('href="/assets/7ya-creative-worksheet-'+locale+'.txt" download'));
+  assert.ok(html.includes('href="/create/"'));
+  assert.ok(html.includes('dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'"'));
+  assert.doesNotMatch(html,/<(?:form|input|script)\b/i);
+ }
+ assert.throws(()=>visitorGiftText('unknown'));
 });
