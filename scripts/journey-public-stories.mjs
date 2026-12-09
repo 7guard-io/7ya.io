@@ -4,10 +4,10 @@ import { journeyTranslations } from './journey-translations.mjs';
 
 const langs=['he','en','ru','ar'];
 const intro=[
- ['המסע דרך המקורות','כאן אפשר לראות ולשמוע אותי, ולקרוא גם איך אחרים תיעדו את הדרך. התמונות הן מהסרטונים שאליהם הן מקשרות.','לסיפורים ולווידאו','לסרטון','לכתבה','לפוסט'],
- ['The story in its own words','Watch and hear me tell the story, then see how others covered it. Video images are from the original releases.','Stories and video','Watch video','Read coverage','Open post'],
- ['История в первоисточниках','Посмотрите и послушайте мой рассказ, а затем узнайте, как эту историю рассказывали другие. Изображения взяты из оригинальных видео.','Истории и видео','Смотреть видео','Читать статью','Открыть публикацию'],
- ['المسار في مصادره الأصلية','شاهدني وأنت تستمع إلى روايتي، ثم اقرأ كيف وثّقها آخرون. صور الفيديو مأخوذة من المقاطع الأصلية.','القصص والفيديو','شاهد الفيديو','اقرأ التغطية','افتح المنشور']
+ ['שבעה פרקים. לא רשת כרטיסיות.','כל סצנה כאן היא מקור שכבר פורסם. מה שאין לו מקור לא מוצג כרגע חי.','לפרקים','לסרטון','לכתבה','לפוסט'],
+ ['Seven chapters. Not a card grid.','Every scene is a source that was already published. Nothing without a source is shown as a life moment.','Open the chapters','Watch video','Read coverage','Open post'],
+ ['Семь глав. Не сетка карточек.','Каждая сцена — уже опубликованный источник. То, чему нет источника, не выдаётся за момент жизни.','К главам','Смотреть видео','Читать статью','Открыть публикацию'],
+ ['سبعة فصول. ليست شبكة بطاقات.','كل مشهد مصدر نُشر من قبل. ما لا مصدر له لا يُعرض كلحظة حياة.','إلى الفصول','شاهد الفيديو','اقرأ التغطية','افتح المنشور']
 ];
 const stories=[
  ['interview','https://www.youtube.com/watch?v=hDcKJ46PBJ4','/assets/recordings/hDcKJ46PBJ4.jpg',320,180,'YouTube','2022-09-09',0,
@@ -49,7 +49,47 @@ const addedStories=[
   ['BIZZI עם NAWAN','BIZZI with NAWAN','BIZZI с NAWAN','BIZZI مع NAWAN'],
   ['קליפ מקורי שיצרנו יחד; המקור כאן הוא הפרסום בערוץ של NAWAN.','An original collaboration; this is the release on NAWAN’s channel.','Совместный оригинальный клип в публикации на канале NAWAN.','مقطع أصلي مشترك، والرابط يقود إلى الإصدار على قناة NAWAN.']]
 ];
-const sequence=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
+const chapters=[
+ {id:'roots',stories:['roots','life'],copy:[
+  ['שורשים','חרקוב, העלייה והילדות. רק מה שנאמר במקור.'],
+  ['Roots','Kharkiv, immigration and childhood. Only what the source says.'],
+  ['Корни','Харьков, репатриация и детство. Только то, что сказано в источнике.'],
+  ['الجذور','خاركيف والهجرة والطفولة. ما يقوله المصدر فقط.']]},
+ {id:'adolescence',stories:['identity'],copy:[
+  ['התבגרות','ג׳סי כהן ושייכות. אין אלבום ילדות נפרד; יש פרסום על מוצא שהופך לתווית.'],
+  ['Growing up','Jesse Cohen and belonging. No separate childhood album; a post about origin turned into a label.'],
+  ['Взросление','Джесси Коэн и принадлежность. Отдельного детского альбома нет; есть публикация о происхождении, которое превращают в ярлык.'],
+  ['النشأة','جيسي كوهين والانتماء. لا ألبوم طفولة منفصل؛ هناك منشور عن أصل يتحوّل إلى وصمة.']]},
+ {id:'service',stories:['service'],copy:[
+  ['שירות','השירות הציבורי, במילים שלי. תמונות ותעודות מהארכיון נמצאות למעלה בעמוד.'],
+  ['Service','Public service, in my own words. Archive photos and documents are higher on this page.'],
+  ['Служба','Государственная служба, моими словами. Фото и документы архива — выше на этой странице.'],
+  ['الخدمة','الخدمة العامة بكلماتي. صور الأرشيف والوثائق أعلى هذه الصفحة.']]},
+ {id:'change',stories:['interview','press'],copy:[
+  ['שינוי','החזרה לקהילה ו־StartOn, כפי שסופרו בראיון ובכתבה. לא תוצאה מוכחת.'],
+  ['Change','The return to the community and StartOn, as told in an interview and an article. Not a proven outcome.'],
+  ['Перемена','Возвращение в сообщество и StartOn — так, как об этом сказано в интервью и статье. Не доказанный результат.'],
+  ['التغيير','العودة إلى المجتمع وStartOn كما رُويا في مقابلة ومقال. ليست نتيجة مثبتة.']]},
+ {id:'creation',stories:['music'],copy:[
+  ['יצירה','מוזיקה שפורסמה. הומור או אמנות בלי מקור מקושר לא נכנסים לפרק.'],
+  ['Creation','Music that was published. Humor or art without a linked source is not a scene.'],
+  ['Творчество','Опубликованная музыка. Юмор или искусство без связанного источника не становятся сценой.'],
+  ['الإبداع','موسيقى نُشرت. الفكاهة أو الفن بلا مصدر مرتبط ليسا مشهداً.']]},
+ {id:'influence',stories:['radio','fraud','fatherhood'],copy:[
+  ['השפעה','שידור, מקרה ציבורי, ואבהות כסיפור שפורסם. בלי מדדי קהל.'],
+  ['Influence','A broadcast, a public case, and fatherhood as a published story. No audience metrics.'],
+  ['Влияние','Эфир, публичный случай и отцовство как опубликованная история. Без метрик аудитории.'],
+  ['الأثر','بث، حالة عامة، والأبوّة كقصة منشورة. بلا أرقام جمهور.']]},
+ {id:'future',stories:[],links:[
+  ['/research/',['למחקר','Research','Исследования','البحث']],
+  ['/evidence/',['לארכיון הראיות','Evidence archive','Архив источников','أرشيف الأدلة']]
+ ],copy:[
+  ['העתיד','אין כאן סצנה מומצאת. מה שנבנה עכשיו נמצא במחקר ובארכיון.'],
+  ['What comes next','No invented scene. What is being built now lives in the research and the archive.'],
+  ['Дальше','Здесь нет выдуманной сцены. То, что строится сейчас, — в исследованиях и в архиве.'],
+  ['ما يأتي','لا مشهد مخترع هنا. ما يُبنى الآن موجود في البحث والأرشيف.']]}
+];
+const sequence=chapters.flatMap(chapter=>chapter.stories);
 const edition=sequence.map(id=>[...stories,...addedStories].find(r=>r[0]===id));
 const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
@@ -79,14 +119,19 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-sources h3{color:inherit;line-height:1.25;font-size:clamp(1.2rem,2vw,1.55rem);margin:.5rem 0;overflow-wrap:anywhere}
 .journey-sources p{color:inherit;margin:.35rem 0;line-height:1.6}
 .journey-sources small{font-size:.82rem;color:var(--7ya-editorial-rust);overflow-wrap:anywhere}
-.journey-sources-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem);margin-block-start:1.5rem}
+.journey-chapter{margin-block-start:clamp(1.75rem,4vw,3.25rem);padding-block-start:clamp(1rem,3vw,1.75rem);border-block-start:1px solid var(--7ya-editorial-rule)}
+.journey-chapter-index{color:var(--7ya-editorial-rust);font-size:.78rem;letter-spacing:.16em}
+.journey-chapter-title{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;margin:.25rem 0 .4rem;letter-spacing:-.03em}
+.journey-sources .journey-chapter-title{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em}
+.journey-chapter-lead{max-inline-size:62ch;font-size:clamp(1rem,1.4vw,1.15rem)}
+.journey-chapter-scenes{display:grid;gap:clamp(.75rem,2vw,1.25rem);margin-block-start:1rem}
+.journey-chapter-scenes[data-count="1"] article,.journey-chapter-scenes[data-count="3"] article:first-child{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(16rem,.85fr);gap:clamp(.75rem,2vw,1.25rem);align-items:center}
+.journey-chapter-scenes[data-count="2"]{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr)}
+.journey-chapter-next{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block-start:.75rem}
 .journey-sources article{min-inline-size:0;display:flex;flex-direction:column;padding:clamp(.75rem,2vw,1.25rem);border:1px solid var(--7ya-editorial-rule);border-radius:.25rem;overflow-wrap:anywhere}
 .journey-sources article[data-seven-embed]{background:var(--7ya-elevated);color:var(--7ya-human);border-color:var(--7ya-olive)}
 .journey-sources article[data-seven-embed] small,.journey-sources article[data-seven-embed] a{color:var(--7ya-gold)}
-.journey-sources article[data-journey-story="life"]{grid-column:span 2}
-.journey-sources article[data-journey-story="life"] h3{font-size:clamp(1.45rem,3vw,2.4rem)}
-.journey-sources img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--7ya-obsidian);border-radius:.2rem}
-.journey-sources article[data-journey-story="life"] img{aspect-ratio:16/9}
+.journey-sources img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--7ya-obsidian);border-radius:.2rem}
 .journey-sources a,.journey-sources-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;max-width:100%;overflow-wrap:anywhere}
 .journey-sources a{margin-top:auto;color:var(--7ya-editorial-rust)}
 .journey-sources a:focus-visible{outline:3px solid var(--7ya-editorial-rust);outline-offset:3px}
@@ -105,8 +150,8 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) img{display:none}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:var(--7ya-obsidian);padding:.3rem .65rem;margin-block-end:.35rem}
 #journey-public-echo{scroll-margin-block-start:4rem}
-@media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
+@media(max-width:800px){.journey-chapter-scenes[data-count="1"] article,.journey-chapter-scenes[data-count="2"],.journey-chapter-scenes[data-count="3"] article:first-child{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
 `;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
@@ -119,15 +164,24 @@ export async function installJourneyPublicStories(output){
   const prefix=lang==='he'?'':'/'+lang;
   const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/influence/#music-archive',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
   const [play,close]=playerLabels[i];
-  const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
+  const byId=Object.fromEntries(edition.map(row=>[row[0],row]));
+  const renderCard=([id,url,img,w,h,source,date,action,t,d])=>{
     const title=esc(t[i]);
     const playable=img&&url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
     const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:'';
     const box=playable?`<div class="journey-video-frame">${photo}<button type="button" data-seven-play data-seven-close="${esc(close)}" aria-expanded="false" aria-controls="journey-video-${id}" hidden>${esc(play)}</button><div id="journey-video-${id}" class="seven-media-slot" hidden></div></div>`:photo;
     const hook=playable?` data-seven-embed="https://www.youtube-nocookie.com/embed/${playable}" data-seven-player-title="${title}"`:'';
     return `<article data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`;
+  };
+  const chapterBlocks=chapters.map((chapter,index)=>{
+    const [name,lead]=chapter.copy[i];
+    const scenes=chapter.stories.map(id=>renderCard(byId[id])).join('');
+    const sceneWrap=scenes?`<div class="journey-chapter-scenes" data-count="${chapter.stories.length}">${scenes}</div>`:'';
+    const next=(chapter.links||[]).map(([href,labels])=>`<a href="${prefix}${href}">${esc(labels[i])} <span aria-hidden="true">↗</span></a>`).join('');
+    const nextNav=next?`<nav class="journey-chapter-next" aria-label="${esc(name)}">${next}</nav>`:'';
+    return `<div class="journey-chapter" id="chapter-${chapter.id}"><span class="journey-chapter-index">0${index+1} / 07</span><h3 class="journey-chapter-title">${esc(name)}</h3><p class="journey-chapter-lead">${esc(lead)}</p>${sceneWrap}${nextNav}</div>`;
   }).join('');
-  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
+  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header>${chapterBlocks}<nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
   const old=/<section\b[^>]+id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/i;
