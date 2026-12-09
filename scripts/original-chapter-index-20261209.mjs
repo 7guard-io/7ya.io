@@ -93,8 +93,14 @@ export async function installOriginalChapterIndex(out){
    // Never use an unrelated portrait as a filler for a source gap.
    const contextual={story:['roots','return-interview'],work:['starton-video','research-conversation'],topics:['yt-hkz2hKD3RnE','research-conversation'],writing:['research-conversation'], 'start-here':['first-person-recording']};
    for(const [id,ids] of Object.entries(contextual)){
-    const pattern=new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?<\\/section>','i');
-    h=h.replace(pattern,section=>/<(?:img|video|iframe)\\b/i.test(section)?section:section.replace(/<\\/section>$/i,'<div class="seven-inline-context">'+ids.map(inlineMedia).join('')+'</div></section>'));
+    const opening=new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>','i').exec(h);
+    if(!opening)continue;
+    const tags=/<\/?section\b[^>]*>/gi;tags.lastIndex=opening.index;
+    let depth=0,m,end=-1;
+    while((m=tags.exec(h))){depth+=m[0].startsWith('</')?-1:1;if(depth===0){end=m.index;break;}}
+    assert.ok(end>=0,'unbalanced section '+id);
+    const section=h.slice(opening.index,end);
+    if(!/<(?:img|video|iframe)\b/i.test(section))h=h.slice(0,end)+'<div class="seven-inline-context">'+ids.map(inlineMedia).join('')+'</div>'+h.slice(end);
    }
   }
   h=h.replace('</head>',inlineCss+'</head>');
