@@ -56,7 +56,11 @@ test('Journey is a source-led documentary in all four public editions', async ()
       if(video){
         assert.ok(card[0].includes('https://www.youtube.com/watch?v='+video));
         assert.ok(card[0].includes('youtube-nocookie.com/embed/'+video));
-        assert.ok(card[0].includes('/'+video+'.'));
+        if (id === 'values' || id === 'technology') {
+          assert.ok(card[0].includes('https://i.ytimg.com/vi/'+video+'/hqdefault.jpg'), 'exact public source thumbnail '+id);
+        } else {
+          assert.ok(card[0].includes('/'+video+'.'), 'original local poster '+id);
+        }
         assert.ok(card[0].includes('aria-controls="journey-video-'+id+'"'));
       } else {
         assert.doesNotMatch(card[0],/data-seven-play/);
