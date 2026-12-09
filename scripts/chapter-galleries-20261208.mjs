@@ -3,6 +3,8 @@ import path from 'node:path';
 import {readFileSync} from 'node:fs';
 import {serviceArchive,serviceStyle} from './service-archive-20261208.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
+import {isPubliclyExposable} from './public-projection-policy.mjs';
+import {playerFor} from './publication-atlas-build.mjs';
 const locales=['he','en','ru','ar'];
 const texts={
 he:['המדיה שלי, מקרוב','ראיונות, יצירה ומוזיקה מתוך הפרסומים המקוריים.','המוזיקה שלי','עטיפות מקוריות של סינגלים ויצירות שיצאו לאור.','StartOn — הרעיון בקול שלי','החזון, הדרך והפעילות החברתית מתוך הסרטונים המקוריים.','למקור','לצפייה / האזנה','סגירה','שנות השירות'],
@@ -14,7 +16,32 @@ const records=JSON.parse(readFileSync(new URL('../knowledge/reviewed-media-chapt
 const expandedOriginals=JSON.parse(readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
 const featuredOriginals=expandedOriginals.filter(r=>r.featured===true&&r.platform==='YouTube');
 const additionalOriginals=expandedOriginals.filter(r=>!featuredOriginals.some(x=>x.id===r.id)&&!records.some(x=>x.id===r.id));
+
+ // Expand from already-public registry sources, never raw private exports.
+ // Exact editorial allowlist; platform previews are source-linked, not downloaded.
+ const selectedLedgerIds=new Set(["DMG-086","DMG-088","DMG-089","DMG-093","DMG-120","DMG-292","DMG-322","DMG-349","DMG-024","DMG-026","DMG-027","DMG-173","DMG-176","DMG-001","DMG-016","DMG-018","DMG-020","DMG-021","DMG-022","DMG-081","DMG-082","DMG-293","DMG-326","DMG-327","DMG-333","DMG-087","DMG-294","DMG-083","DMG-341"]);
+ const selectedSocialIds=new Set(["youtube-starton-20260213","youtube-story-20260421","youtube-collab-20260606","youtube-bizzi-2025","youtube-nawan-external-2025","youtube-owned-nawan-2025","youtube-first-upload-20111027"]);
+ const readRegistry=name=>JSON.parse(readFileSync(new URL('../knowledge/'+name,import.meta.url),'utf8'));
+ const gallerySeen=new Set([...records,...expandedOriginals].map(r=>r.id));
+ const archiveCandidates=[
+  ...readRegistry('social-corpus-20260918.json').moments.filter(r=>selectedSocialIds.has(r.id)&&r.political!==true&&isPubliclyExposable(r,'social')).map(r=>[r,'social']),
+  ...readRegistry('master-public-record-20260918.json').records.filter(r=>selectedLedgerIds.has(r.id)&&r.political===false&&isPubliclyExposable(r,'ledger')).map(r=>[r,'ledger']),
+  ...readRegistry('verified-public-media-20261204.json').records.filter(r=>isPubliclyExposable(r,'social')&&(r.id==='youtube-verified-zx2JmfcHoL0'||(r.platform==='TikTok'&&r.owned===true&&r.verification?.method?.includes('matching player video ID')&&r.verification?.checked_at==='2026-12-04'))).map(r=>[r,'social'])
+ ];
+ const archiveOriginals=archiveCandidates.flatMap(([r,layer])=>{
+  const p=playerFor(r.url);if(!p)return [];
+  const u=new URL(p.url);
+  const yt=u.hostname==='www.youtube-nocookie.com'&&u.pathname.match(/^\/embed\/([\w-]{11})$/);
+  const tk=u.hostname==='www.tiktok.com'&&u.pathname.match(/^\/player\/v1\/(\d{19})$/)&&/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/\d{19}\/?$/.test(r.url);
+  const id=yt?.[1]||tk?.[1];
+  if(!id||gallerySeen.has(id)||id==='hDcKJ46PBJ4')return [];
+  gallerySeen.add(id);
+  // TikTok records lack cleared stills: keep opt-in native player and the original link.
+  return [{id,platform:yt?'YouTube':'TikTok',kind:'video',account:r.publisher||(layer==='social'&&r.owned===true?'Igor Vepretski':''),title:r.title,date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:'',url:r.url,player:p.url,image:yt?p.image:undefined}];
+ });
+
 const sourceOnlyCopy={he:'לפרסום המקורי · אין תמונת תצוגה מאושרת',en:'Original publication · no cleared preview image',ru:'Первоисточник · нет разрешённого изображения',ar:'المنشور الأصلي · لا توجد صورة معاينة مجازة'};
+const archiveCountCopy={"he":"פרסומים מקוריים · תמונות מקור ונגנים לפי זמינות","en":"Original publications · previews and players where available","ru":"Оригинальные публикации · превью и плееры при наличии","ar":"منشورات أصلية · صور معاينة ومشغلات عند توفرها"};
 const startonIds=new Set(['cRdXv2txHwA','s8aZjA0Kc2o','hMe1S0F_9EA','vGLT5uKnll0']);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=`<style data-seven-chapter-gallery>
@@ -65,7 +92,7 @@ const css=`<style data-seven-chapter-gallery>
 }
 </style>`;
 export function chapterGallery(locale,route){
- const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals];
+ const t=texts[locale], selection=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals];
  const offset=route==='influence'?2:route==='starton'?4:0;
  const id='original-'+route+'-gallery';
  const cards=selection.map((r,i)=>{
@@ -77,7 +104,7 @@ export function chapterGallery(locale,route){
   const button=r.player?'<button type="button" data-seven-play data-seven-close="'+esc(t[8])+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(t[7])+' ▶</button>':'';
   return '<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+(r.featured===true?' data-featured-original':'')+player+'>'+(r.image?'<a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a>':'<a class="seven-source-only" href="'+href+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.platform)+'</span><small>'+esc(sourceOnlyCopy[locale])+' ↗</small></a>')+'<div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+r.account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3><div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
- return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(t[offset])+'</h2><p>'+esc(t[offset+1])+'</p></header><div class="seven-chapter-grid">'+cards+'</div></section>';
+ return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(t[offset])+'</h2><p>'+esc(t[offset+1])+'</p>'+(route==='media'?'<p class="seven-archive-count">'+selection.length+' · '+esc(archiveCountCopy[locale])+'</p>':'')+'</header><div class="seven-chapter-grid">'+cards+'</div></section>';
 }
 export async function installChapterGalleries(out){
  for(const locale of locales){
