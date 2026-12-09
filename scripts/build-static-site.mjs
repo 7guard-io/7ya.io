@@ -1,3 +1,4 @@
+import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
 import { installPublicRegistries, shouldCopyPublicSource } from './public-registry-output.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -352,6 +353,7 @@ await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
 await installCompactExperience(output);
 await installChapterGalleries(output);
+await installOriginalChapterIndex(output);
 await installPublicFeedSubscription(output);
 
 const deploymentMeta = {
