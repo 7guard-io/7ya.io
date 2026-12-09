@@ -215,6 +215,50 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
 @media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
 </style>`;
 
+
+const recognitionCopy={
+ he:['הפנים מוכרות לכם?','אולי נפגשנו כבר — דרך סרטון, ראיון בטלוויזיה, פוסט ששיתפתם או מוזיקה. אלה כמה מהמקומות שבהם הסיפור שלי הגיע לקהלים שונים.','Joy stick · NAWAN1','5,132,419 צפיות בפרסום חיצוני שבו אני מתויג · צילום מצב 7.12.2026 (vidIQ).','mynet חולון','כתבה על החזרה לג׳סי כהן · 13.5.2022 · צילום: קובי קואנקס.','אבהות ברשת','סיפור אישי שהגיע לכתבה בהידברות.','TikTok · הערוץ שלי','סרטונים, הומור ושיחות עם הקהל.','לכל הפרסומים וההופעות','צפיות אינן אנשים ייחודיים; המקורות אינם מוכיחים מדוע אדם מסוים מזהה אותי.'],
+ en:['Do I look familiar?','Maybe we have crossed paths through a video, a TV interview, a shared post or music. Here are some of the places my story reached different audiences.','Joy stick · NAWAN1','5,132,419 views on an external post tagging me · snapshot 7 Dec 2026 (vidIQ).','mynet Holon','Coverage of the return to Jesse Cohen · 13 May 2022 · photo: Kobi Koanx.','Fatherhood online','A personal story covered by Hidabroot.','TikTok · my channel','Videos, humor and conversations with viewers.','Explore all publications and appearances','Views are not unique people; these sources cannot establish why a particular person recognizes me.'],
+ ru:['Лицо кажется знакомым?','Возможно, мы уже встречались через видео, телеинтервью, публикацию или музыку. Вот некоторые источники, через которые моя история дошла до разных аудиторий.','Joy stick · NAWAN1','5 132 419 просмотров внешней публикации с моей отметкой · снимок на 7.12.2026 (vidIQ).','mynet Холон','Материал о возвращении в Джесси Коэн · 13.05.2022 · фото: Коби Коанкс.','Отцовство в сети','Личная история в публикации Hidabroot.','TikTok · мой канал','Видео, юмор и общение с аудиторией.','Все публикации и выступления','Просмотры не равны числу уникальных людей; источники не доказывают, почему конкретный человек узнаёт меня.'],
+ ar:['هل يبدو وجهي مألوفًا؟','ربما التقينا من قبل عبر فيديو أو مقابلة تلفزيونية أو منشور مشترك أو الموسيقى. هذه بعض المصادر التي وصلت قصتي من خلالها إلى جماهير مختلفة.','Joy stick · NAWAN1','5,132,419 مشاهدة لمنشور خارجي يشير إليّ · لقطة 7 ديسمبر 2026 (vidIQ).','mynet حولون','تغطية العودة إلى جيسي كوهين · 13 مايو 2022 · تصوير: كوبي كوانكس.','الأبوة على الإنترنت','قصة شخصية تناولها موقع Hidabroot.','TikTok · قناتي','فيديوهات وفكاهة وحوارات مع الجمهور.','كل المنشورات والظهور الإعلامي','المشاهدات لا تعني عدد أشخاص فريدين، ولا تثبت المصادر سبب تعرّف شخص معين إليّ.']
+};
+const recognitionSources=['https://www.youtube.com/shorts/k9haTADKG3M','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://www.hidabroot.org/article/1179015','https://www.tiktok.com/@igor.vepretski'];
+const recognitionImages=['/assets/recordings/k9haTADKG3M.jpg','https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg'];
+const recognitionExtra={
+ he:[['ערוץ 13','ריאיון על הונאת קשישים'],['ערוץ 14','הריאיון על החזרה לג׳סי כהן'],['מת על אקסל','129,731 צפיות · שיתוף פעולה מוזיקלי · 7.12.2026 (vidIQ)'],['פייסבוק · אבהות','4,124 סימוני רגש, 148 תגובות ו־26 שיתופים · פרסום חיצוני, צילום מצב בארכיון (מועד לא צוין)']],
+ en:[['Channel 13','Interview on fraud against older people'],['Channel 14','Interview about returning to Jesse Cohen'],['Met Al Excel','129,731 views · music collaboration · 7 Dec 2026 (vidIQ)'],['Facebook · fatherhood','4,124 reactions, 148 comments and 26 shares · external post, archived snapshot (undated)']],
+ ru:[['13-й канал','Интервью о мошенничестве против пожилых'],['14-й канал','Интервью о возвращении в Джесси Коэн'],['Met Al Excel','129 731 просмотр · музыкальная работа · 7.12.2026 (vidIQ)'],['Facebook · отцовство','4 124 реакции, 148 комментариев и 26 репостов · внешняя публикация, архивный снимок без даты']],
+ ar:[['القناة 13','مقابلة عن الاحتيال على كبار السن'],['القناة 14','مقابلة عن العودة إلى جيسي كوهين'],['Met Al Excel','129,731 مشاهدة · تعاون موسيقي · 7 ديسمبر 2026 (vidIQ)'],['Facebook · الأبوّة','4,124 تفاعلًا و148 تعليقًا و26 مشاركة · منشور خارجي، لقطة أرشيفية غير مؤرخة']]
+};
+const recognitionExtraSources=[
+ ['https://www.youtube.com/watch?v=AE5hDzLM5XU','/assets/recordings/AE5hDzLM5XU.webp'],
+ ['https://www.youtube.com/watch?v=O3v309CA4ao','/assets/recordings/O3v309CA4ao.webp'],
+ ['https://www.youtube.com/watch?v=2HGMUN2jDwQ','/assets/recordings/2HGMUN2jDwQ.webp'],
+ ['https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0icaS4EV3EFHPbtTaexx3X4Lo9UGQD22Nvm8xzkpJRqiJSLro9D3zNp1PX6SJ26iPl','']
+];
+const recognitionArchive={
+ he:['אינסטגרם · גובה וזוגיות','כ־1.2 מיליון הפעלות · צילום מצב מעוגל, 7.12.2026 (vidIQ).','חדשות 13 · הדרך ל־StartOn','כתבת ״העולם הבוקר״ על העזיבה מהמשטרה והחזרה לשכונה · 22.5.2022.','TikTok · עברית וקווקזית','סרטון מקורי · 91,170 צפיות בצילום המצב של Metricool מ־6.12.2026.','עוד רגעים מוכרים','פוסטים ותגובות','סיקור והפצות','כל ארכיון הפרסומים','כל הפרופילים'],
+ en:['Instagram · Height and dating','About 1.2 million plays, rounded snapshot on 7 Dec 2026 (vidIQ).','Channel 13 News · The road to StartOn','Morning show coverage of leaving the police and returning to the neighborhood · 22 May 2022.','TikTok · Hebrew and Caucasian languages','Original video · 91,170 views in the 6 Dec 2026 Metricool snapshot.','More familiar moments','Posts and comments','Coverage and reposts','Full publication archive','All profiles'],
+ ru:['Instagram · Рост и отношения','Около 1,2 млн воспроизведений, округлённые данные на 7.12.2026 (vidIQ).','Новости 13-го канала · Путь к StartOn','Сюжет об уходе из полиции и возвращении в родной район · 22.05.2022.','TikTok · Иврит и кавказская речь','Моё видео · 91 170 просмотров по данным Metricool на 6.12.2026.','Другие знакомые эпизоды','Публикации и комментарии','СМИ и перепубликации','Полный архив публикаций','Все профили'],
+ ar:['إنستغرام · الطول والعلاقات','نحو 1.2 مليون تشغيل، رقم تقريبي في 7 ديسمبر 2026 (vidIQ).','أخبار القناة 13 · الطريق إلى StartOn','تقرير عن مغادرة الشرطة والعودة إلى الحي · 22 مايو 2022.','تيك توك · العبرية ولهجات القوقاز','فيديو أصلي · 91,170 مشاهدة في لقطة Metricool بتاريخ 6 ديسمبر 2026.','لحظات أخرى مألوفة','المنشورات والتعليقات','التغطية وإعادة النشر','أرشيف المنشورات الكامل','كل الحسابات']
+};
+const recognitionArchiveSources=[
+ 'https://www.instagram.com/reel/C-Is_PmMEZB/',
+ 'https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/',
+ 'https://www.tiktok.com/@igor.vepretski/video/7704679704673996053',
+];
+const recognitionArchivePaths=['influence/#meta-standouts','influence/#external-echoes','library/#publication-atlas','go/#public-profiles'];
+export function recognitionPanel(locale){
+ const t=recognitionCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ const records=recognitionSources.map((url,i)=>[url,recognitionImages[i],t[2+i*2],t[3+i*2]]).concat(recognitionExtraSources.map(([url,img],i)=>[url,img,...recognitionExtra[locale][i]]));
+ const a=recognitionArchive[locale];
+ const featured=recognitionArchiveSources.map((url,i)=>[url,'',a[i*2],a[i*2+1]]);
+ const lead=[records[0],featured[0],featured[1]],rest=[records[7],records[2],featured[2],records[4],records[5],records[1],records[6],records[3]];
+ const card=([url,img,title,desc])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+(img?'<img src="'+img+'" alt="" width="480" height="360" loading="lazy" decoding="async">':'')+'<strong>'+esc(title)+' <span aria-hidden="true">↗</span></strong><small>'+esc(desc)+'</small></a></li>';
+ return '<aside class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><ul>'+lead.map(card).join('')+'</ul><details><summary>'+esc(a[6])+'</summary><ul>'+rest.map(card).join('')+'</ul></details><nav aria-label="'+esc(t[10])+'">'+recognitionArchivePaths.map((path,i)=>'<a href="'+prefix+path+'">'+esc(a[7+i])+' ↗</a>').join('')+'</nav><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></aside>';
+}
+const recognitionStyle='<style data-human-recognition-style>.human-recognition{margin:1.15rem 0;padding:clamp(.75rem,2vw,1.1rem);border:1px solid #bcb4a4;border-radius:12px;background:#fffaf0;color:#222b25;text-align:start;min-width:0}.human-recognition h2{font-size:clamp(1.35rem,2.6vw,2rem)!important;line-height:1.2;margin:0 0 .5rem!important;color:#222b25!important;letter-spacing:normal}.human-recognition p{font-size:.94rem;line-height:1.55;margin:.35rem 0 .7rem;color:#344438!important}.human-recognition ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;list-style:none;margin:0 0 .7rem;padding:0}.human-recognition li{min-width:0;margin:0}.human-recognition li a{display:flex;flex-direction:column;gap:.25rem;min-height:44px;padding:.55rem .6rem;border:1px solid #d4cbbb;border-radius:7px;text-decoration:none;color:#354a32!important;overflow-wrap:anywhere}.human-recognition li img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#e7e0d4;border-radius:4px;display:block}.human-recognition li:first-child strong{font-size:1.06rem}.human-recognition li:first-child a{border-color:#8c9a7e;background:#eef2e7}.human-recognition strong{font-size:.92rem;line-height:1.3;color:#354a32!important}.human-recognition small{font-size:.8rem;line-height:1.4;color:#475246!important}.human-recognition a:hover{text-decoration:underline}.human-recognition a:focus-visible{outline:3px solid #456243;outline-offset:2px}.human-recognition-more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#354a32!important}.human-recognition p.human-recognition-note{font-size:.75rem;margin:0;color:#475246!important}.human-recognition details summary{cursor:pointer;padding:.58rem 0;min-height:44px;font-weight:700}.human-recognition nav{display:flex;flex-wrap:wrap;gap:0 .7rem;margin-top:.3rem}.human-recognition nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.83rem;text-decoration:underline;color:#354a32!important}.human-recognition summary:focus-visible{outline:3px solid #456243;outline-offset:2px}@media(max-width:700px){.human-recognition ul{grid-template-columns:1fr}.human-recognition li a:has(img){display:grid;grid-template-columns:minmax(72px,30%) minmax(0,1fr);align-items:start;column-gap:.6rem}.human-recognition li img{grid-row:1/span 2}.human-recognition li strong,.human-recognition li small{min-width:0}}</style>';
+
 export function humanOpening(hero,locale){
  if(!hero.includes('data-first-fold-life'))return hero;
  const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
@@ -225,11 +269,11 @@ export function humanOpening(hero,locale){
   return '<article class="human-screening" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+esc(label)+'"><a class="human-scene" href="'+source+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" loading="lazy" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a><button class="human-screening-play" type="button" data-seven-play data-seven-close="'+esc(close)+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(play)+'</button><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  };
  const montage='<div class="human-reel" data-human-reel role="group" aria-label="'+esc(reelLabel)+'">'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
- const recognitionLabel={he:'מאיפה אתם מכירים אותי?',en:'Where might you know me from?',ru:'Откуда вы можете меня знать?',ar:'من أين قد تعرفونني؟'}[locale];
- const extra='<div class="human-paths"><a href="#recognition">'+esc(recognitionLabel)+' ↓</a>'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
+ const extra='<div class="human-paths">'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
+ .replace(/(<\/h1>)/, '$1'+recognitionPanel(locale))
  .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
  .replace(/(<\/div>)(<figure class="portrait">)/,extra+'$1$2')
  .replace('</figure>','</figure>'+montage+livingWorlds(locale));
@@ -256,7 +300,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+recognitionStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compactHomepage,topLevelChildren,humanOpening} from './compact-personal-experience.mjs';
+import {compactHomepage,topLevelChildren,humanOpening,recognitionPanel} from './compact-personal-experience.mjs';
 test('retain original sections and deep anchor IDs while grouping nonessential homepage material',()=>{
  const source='<html><head></head><body><main><section id="home"><h1>Person</h1></section><section id="editorial-opening"><img src="/real.webp"><h2>Media</h2></section><section id="media"><div id="nested"><p>Original content</p></div><script>const x="<div>";</script></section><section id="work">Original work</section><section id="listen"><audio controls></audio></section></main></body></html>';
  for(const l of ['he','en','ru','ar']){
@@ -348,6 +348,46 @@ test('opening film reel stops the previous player without disturbing independent
  }
 });
 
+test('recognition is visible in the human opening with dated external evidence and original source links in all locales',()=>{
+ const hero='<section data-first-fold-life id="home"><div class="hero-copy"><p class="eyebrow">Intro</p><h1 id="home-title">Person</h1><p class="mobile-home-intro">Original intro</p></div><figure class="portrait"><img src="/assets/igor-home-portrait-20260712.webp"></figure></section>';
+ for(const locale of ['he','en','ru','ar']){
+  const panel=recognitionPanel(locale),html=humanOpening(hero,locale),prefix=locale==='he'?'/':'/'+locale+'/';
+  assert.ok(html.includes(panel));
+  assert.ok(html.indexOf('data-human-recognition')<html.indexOf('mobile-home-intro'));
+  assert.match(panel,/5[, ]132[, ]419/);
+  assert.ok(panel.includes('vidIQ'));
+  assert.ok(panel.includes('human-recognition-note'));
+  for(const href of ['https://www.youtube.com/shorts/k9haTADKG3M','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://www.hidabroot.org/article/1179015','https://www.tiktok.com/@igor.vepretski',prefix+'influence/'])assert.ok(panel.includes('href="'+href+'"'),href);
+  assert.equal((panel.match(/<img /g)||[]).length,5);
+  for(const id of ['AE5hDzLM5XU','O3v309CA4ao','2HGMUN2jDwQ']) {
+   assert.ok(panel.includes('https://www.youtube.com/watch?v='+id));
+   assert.ok(panel.includes('/assets/recordings/'+id+'.webp'));
+  }
+  assert.ok(panel.includes('lan2lan.sta2sim'));
+  assert.equal(topLevelChildren(html).length,1);
+ }
+});
+
+test('recognition answers the visitor before exposing the full source trail',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  const panel=recognitionPanel(locale), at=panel.indexOf('<details');
+  assert.ok(at>0,'expand the remaining sources on demand');
+  const primary=panel.slice(0,at);
+  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/','https://www.youtube.com/shorts/k9haTADKG3M'])assert.ok(primary.includes(url),url);
+  assert.equal((primary.match(/<li>/g)||[]).length,3);
+  assert.ok(panel.includes('https://www.tiktok.com/@igor.vepretski/video/7704679704673996053'));
+  for(const href of ['influence/#meta-standouts','influence/#external-echoes','library/#publication-atlas','go/#public-profiles'])assert.ok(panel.includes('href="'+prefix+href+'"'),href);
+  assert.equal((panel.match(/<li>/g)||[]).length,11);
+ }
+});
+
+test('the lead recognition image uses the exact first-party packaged poster',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const first=recognitionPanel(locale).split('<details')[0];
+  assert.match(first,/src="\/assets\/recordings\/k9haTADKG3M\.jpg"/);
+ }
+});
 
 test('recognition precedes the archive grid and the reviewed media collection is complete',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
