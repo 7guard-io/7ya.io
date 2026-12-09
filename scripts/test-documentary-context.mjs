@@ -29,7 +29,7 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
+  const ids=['roots','life','identity','service','interview','press','music','radio','fraud','fatherhood'];
   const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
@@ -37,6 +37,7 @@ test('Journey is a source-led documentary in all four public editions', async ()
     const matches=html.match(/<section\b[^>]*id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/g)||[];
     assert.equal(matches.length,1,language+' single documentary section');
     const section=matches[0];
+    assert.equal((section.match(/class="journey-chapter"/g)||[]).length,7,language+' seven directed chapters');
     assert.deepEqual([...section.matchAll(/data-journey-story="([^"]+)"/g)].map(m=>m[1]),ids);
     assert.ok(html.includes('href="/styles/7ya-tokens.css?v=1"'));
     assert.ok(html.indexOf('id="journey-public-echo"')<html.indexOf('id="seven"'));
