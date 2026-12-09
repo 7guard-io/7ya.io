@@ -427,3 +427,17 @@ test('expanded gallery presents unique registry videos and native opt-in players
 });
 
  test('next creator cohort uses exact source IDs and opt-in reels from both profiles',async()=>{const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');for(const locale of ['he','en','ru','ar']){const html=chapterGallery(locale,'media');for(const id of ["ZRrVRuSF4cA","eDtVMFWmf1I","C0v8GwOoXoQ","cScvxSNbutk","d3Lz-UkVvr4","lLOTStCqRpI","BzKzKyicLE4","n9Xyx-96bNw","jE97U69fmEc","RNWrGvipAqY","M25mWyG7TLg","Xsea3ePcDDw","C_gIXXaeasI","aoV7Geh2Lus","TkLu_dOWKB8","1xKnaonFb-4","zaMtD5ZrKF0","2fTGH_s_btw","RZZ2SdCSGac","yxa7rtDrnfs","xYkj997RRMg"])assert.equal(html.split('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"').length-1,1,id);for(const id of ["Df6R0B_gAf8","DfZteNqAR1n","DgHYVMmgbuz","DbqUcI1Mwj9","Dbdgi9TMR2n"])assert.equal(html.split('data-seven-embed="https://www.instagram.com/reel/'+id+'/embed/"').length-1,1,id);assert.ok(html.includes('@vepretski.igor'));assert.ok(!html.includes('<iframe'));}});
+
+
+test('documentary scenes use a large lead photograph and full-width mobile sequence',()=>{
+ const fixture='<html><head></head><body><main><section id="home"></section><section id="editorial-opening"></section><section id="media"></section></main></body></html>';
+ for(const locale of ['he','en','ru','ar']){
+  const page=compactHomepage(fixture,locale);
+  const css=page.match(/<style data-living-human-experience>([\s\S]*?)<\/style>/)?.[1];
+  assert.ok(css);
+  assert.match(css,/\.living-worlds-track a\[data-world=roots\]\{grid-column:1\/-1;display:grid;grid-template-columns:minmax\(0,3fr\) minmax\(0,2fr\)/);
+  assert.match(css,/\.living-world-image img\{display:block;width:100%;height:auto;aspect-ratio:16\/10;object-fit:contain!important/);
+  assert.match(css,/\.living-worlds-track\{display:grid;grid-template-columns:minmax\(0,1fr\);overflow:visible;scroll-snap-type:none;gap:1\.6rem/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
+ }
+});
