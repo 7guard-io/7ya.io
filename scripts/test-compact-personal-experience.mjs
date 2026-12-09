@@ -157,8 +157,8 @@ test('Human Cut opening exposes actual archive media, human story and localized 
  for(const locale of ['he','en','ru','ar']){
   const html=humanOpening(hero,locale),prefix=locale==='he'?'/':'/'+locale+'/';
   assert.match(html,/data-human-cut="v3"/);
-  assert.equal((html.match(/class="human-scene"/g)||[]).length,3);
-  for(const id of ['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8'])assert.ok(html.includes('https://www.youtube.com/watch?v='+id));
+  assert.equal((html.match(/class="human-scene"/g)||[]).length,6);
+  for(const id of ['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8','ZbJOUaNPmD8','SOx8DUXFIEw','AE5hDzLM5XU'])assert.ok(html.includes('https://www.youtube.com/watch?v='+id));
   assert.ok(html.includes('href="'+prefix+'starton/"'));
   assert.ok(html.includes('href="'+prefix+'chat/"'));
   assert.ok(html.includes('Original intro'));
@@ -281,13 +281,13 @@ test('seven worlds use six distinct existing archive previews and a non-photogra
 });
 
 
-test('opening films preserve three direct source links and expose only opt-in localized players',()=>{
+test('opening films preserve six direct source links and expose only opt-in localized players',()=>{
  const hero='<section data-first-fold-life id="home"><div class="hero-copy"><p class="eyebrow">Intro</p><h1 id="home-title">Person</h1><p class="mobile-home-intro">Original intro</p></div><figure class="portrait"><img src="/assets/igor-home-portrait-20260712.webp"></figure></section>';
  for(const locale of ['he','en','ru','ar']){
   const html=humanOpening(hero,locale);
-  const ids=['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8'];
-  assert.equal((html.match(/class="human-screening"/g)||[]).length,3);
-  assert.equal((html.match(/data-seven-play\b/g)||[]).length,3);
+  const ids=['fxFAUrb1h0M','R58T4DQu33w','5qxA4hgUhV8','ZbJOUaNPmD8','SOx8DUXFIEw','AE5hDzLM5XU'];
+  assert.equal((html.match(/class="human-screening"/g)||[]).length,6);
+  assert.equal((html.match(/data-seven-play\b/g)||[]).length,6);
   for(const id of ids){
    assert.ok(html.includes('href="https://www.youtube.com/watch?v='+id+'"'));
    assert.ok(html.includes('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"'));
