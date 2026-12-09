@@ -32,6 +32,11 @@ export async function installOriginalChapterIndex(out){
  const figure=(id,chapter,isHome,featured=false)=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l],target=isHome?prefix+'journey/#chapter-'+chapter.id:r.source,ext=!isHome&&target.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'';
   return '<figure data-media-kind="'+escape(r.kind)+'" data-original-media-id="'+escape(id)+'"><a href="'+escape(target)+'"'+ext+'><img src="'+escape(r.src)+'" alt="'+escape(cap)+'" width="'+r.width+'" height="'+r.height+'" loading="'+(featured?'eager':'lazy')+'" decoding="async"></a><figcaption><strong>'+escape(isHome?chapter['label_'+l]:cap)+'</strong><span class="chapter-credit" dir="auto">'+escape(isHome?cap:r.credit+(r.date?' · '+r.date:''))+'</span><a href="'+escape(target)+'"'+ext+'>'+escape(isHome?t[3]:t[2])+' ↗</a></figcaption></figure>';
  };
+
+ // Contextual source media belongs beside the narrative, not only in the archive.
+ const relatedLabel={he:'מקור מצולם קשור',en:'Related visual source',ru:'Связанный визуальный источник',ar:'مصدر مرئي ذو صلة'}[l];
+ const inlineMedia=(id)=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l];return '<figure class="seven-inline-documentary" data-inline-media-id="'+escape(id)+'"><a href="'+escape(r.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(cap)+'" loading="lazy" decoding="async"><figcaption><small>'+escape(relatedLabel)+'</small><strong>'+escape(cap)+' ↗</strong><small dir="auto">'+escape(r.credit)+'</small></figcaption></a></figure>';};
+ const inlineCss='<style data-seven-inline-documentary-css>.seven-inline-documentary{box-sizing:border-box;display:block;min-width:0;margin:0 0 1rem;padding:0;background:transparent;text-align:start}.seven-inline-documentary a{display:block;text-decoration:none;color:inherit!important}.seven-inline-documentary img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:340px;object-fit:contain!important;background:#151917;filter:none!important;opacity:1!important}.seven-inline-documentary figcaption{padding:.65rem;line-height:1.4;color:inherit!important;overflow-wrap:anywhere}.seven-inline-documentary figcaption strong,.seven-inline-documentary figcaption small{display:block;color:inherit!important}.seven-inline-documentary figcaption small{font-size:.78rem;opacity:.9}.seven-inline-documentary a:focus-visible{outline:3px solid #bd8f42;outline-offset:2px}#seven .story-card .seven-inline-documentary{margin:0}#seven .story-card .seven-inline-documentary figcaption{color:#f4efdf!important}.seven-inline-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1.25rem 0}.seven-inline-context .seven-inline-documentary{max-width:34rem}</style>';
  for(const isHome of [true,false]){
   const file=path.join(out,l==='he'?'':l,isHome?'':'journey','index.html');let h=await fs.readFile(file,'utf8');
   const rows=isHome?'<div class="chapter-grid">'+home.chapters.flatMap((c,i)=>c.items.map((id,j)=>figure(id,c,true,i===0&&j===0))).join('')+'</div>':journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.map(id=>figure(id,c,false)).join('')+'</div>':'<p class="chapter-gap">'+escape(t[4])+'</p>')+'</div>').join('');
@@ -72,6 +77,27 @@ export async function installOriginalChapterIndex(out){
   }else{
    h=(h.slice(0,boundary)+block+h.slice(boundary)).replace(/<main\b[^>]*>/i,m=>m+front).replace('</head>',css+frontCss+'</head>');
   }
+
+  if(!isHome){
+   // Seven legacy narrative cards: seven distinct approved records, in reading order.
+   const chapterSources=['roots','yt-hisArYLNszw','police-photo','channel13-interview','starton-video','radio','research-conversation'];
+   let count=0;
+   h=h.replace(/<article class="story-card">/g,opening=>{assert.ok(count<chapterSources.length,'unexpected story card');return opening+inlineMedia(chapterSources[count++]);});
+   assert.equal(count,chapterSources.length,'all seven story cards must contain source media: '+l);
+   // Identity lanes describe different entities; pair each with its own source.
+   const laneSources=['studio-portrait','starton','first-person-recording'];let lane=0;
+   h=h.replace(/<article class="identity-lane">/g,opening=>{assert.ok(lane<laneSources.length);return opening+inlineMedia(laneSources[lane++]);});
+   assert.equal(lane,laneSources.length,'identity lanes missing: '+l);
+  }else{
+   // Only enrich sections with a known thematic match and no existing image/player.
+   // Never use an unrelated portrait as a filler for a source gap.
+   const contextual={story:['roots','return-interview'],work:['starton-video','research-conversation'],topics:['yt-hkz2hKD3RnE','research-conversation'],writing:['research-conversation'], 'start-here':['first-person-recording']};
+   for(const [id,ids] of Object.entries(contextual)){
+    const pattern=new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?<\\/section>','i');
+    h=h.replace(pattern,section=>/<(?:img|video|iframe)\\b/i.test(section)?section:section.replace(/<\\/section>$/i,'<div class="seven-inline-context">'+ids.map(inlineMedia).join('')+'</div></section>'));
+   }
+  }
+  h=h.replace('</head>',inlineCss+'</head>');
   await fs.writeFile(file,h,'utf8');
  }
  const routeMap={"museum":["gallery","roots","police-photo","starton-video","music-bizzi","studio-portrait","channel13-interview","yt-hkz2hKD3RnE","yt-cRdXv2txHwA","yt-s8aZjA0Kc2o","yt-hMe1S0F_9EA","yt-3u9j0U6ugf0","yt-hisArYLNszw","yt-iTIibRHEEDo","yt-qj6HcVSw8_Q","yt-sJhjAUaNF20","yt-nEowNMk5IDc","yt-3_op69h6fbE"],"igor-vepretski":["feature","studio-portrait","first-person-recording","police-photo","return-interview"],"starton":["feature","return-interview","starton-video","starton","neighborhood","yt-hkz2hKD3RnE","yt-cRdXv2txHwA","yt-s8aZjA0Kc2o","yt-hMe1S0F_9EA","yt-3u9j0U6ugf0"],"speaker":["feature","channel13-interview","podcast","radio","interview-nx"],"media":["gallery","channel13-interview","podcast","radio","music-bizzi","music-excel","vibe","yt-iTIibRHEEDo","yt-qj6HcVSw8_Q","yt-sJhjAUaNF20","yt-nEowNMk5IDc","yt-3_op69h6fbE"],"library":["gallery","roots","interview-nx","research-conversation","first-person-recording","channel13-interview","radio","yt-hkz2hKD3RnE","yt-cRdXv2txHwA","yt-s8aZjA0Kc2o","yt-hMe1S0F_9EA","yt-3u9j0U6ugf0","yt-hisArYLNszw","yt-iTIibRHEEDo","yt-qj6HcVSw8_Q","yt-sJhjAUaNF20","yt-nEowNMk5IDc","yt-3_op69h6fbE"],"history":["feature","roots","first-person-recording","police-photo","neighborhood","yt-hisArYLNszw"],"influence":["gallery","channel13-interview","radio","return-interview","music-bizzi","vibe"],"evidence":["evidence","police-cert","police-photo"],"ledger":["evidence","police-cert","police-photo"],"research":["feature","research-conversation","podcast"],"articles":["gallery","channel13-interview","radio","interview-nx"],"go":["gallery","studio-portrait","starton-video","music-bizzi"],"entity":["feature","studio-portrait","first-person-recording"],"7ya":["feature","first-person-recording","studio-portrait","music-bizzi"],"talk":["feature","podcast","radio","channel13-interview"]};
