@@ -81,7 +81,7 @@ test('first homepage mosaic has expanding source-backed cards, four added interv
   assert.match(html,/data-mosaic-filters hidden/);
   assert.match(html,/data-mosaic-count role="status" hidden/);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,37);
+  assert.equal(ids.length,42);
   assert.equal(new Set(ids).size,ids.length);
   assert.ok(!ids.includes('hDcKJ46PBJ4'),'Known blocked embed must not be offered');
   assert.ok(html.includes('https://www.youtube.com/watch?v=hDcKJ46PBJ4'));
