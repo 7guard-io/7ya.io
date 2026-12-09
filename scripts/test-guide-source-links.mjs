@@ -120,3 +120,13 @@ test('unrelated sales question that names Igor does not receive a music chapter'
  const data=await answer({locale:'en',message:'How can I sell music to Igor through agencies?'});
  assert.ok(!data.links.some(link=>link.href.includes('#film-')));
 });
+
+for(const [locale,message] of [
+ ['en','How do I make a digital space for teens that offers more than screen time?'],
+ ['he','איך לבנות מרחב דיגיטלי לבני נוער שלא יהיה רק זמן מסך?'],
+ ['ru','Как создать цифровое пространство для подростков, не только для экранного времени?'],
+ ['ar','كيف أبني مساحة رقمية للمراهقين تقدم أكثر من وقت الشاشة؟'],
+])test(locale+' design request points to the Future exhibit and creation workshop',async()=>{
+ const data=await answer({locale,message});
+ assert.deepEqual(data.links.slice(0,2).map(l=>l.href),['/journey/#film-future','/create/#creator-workshop']);
+});

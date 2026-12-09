@@ -32,8 +32,8 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','identity','mindset102','service','interview','press','starton','optimist','music','supaporp','pmv1','pmv2','fraud','tv','fatherhood','radio'];
-  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',starton:'SOx8DUXFIEw',tv:'AE5hDzLM5XU',supaporp:'aFGLZHqwAXw',pmv1:'tL8ofb9d2dY',pmv2:'qj6HcVSw8_Q'};
+  const ids=['life','roots','identity','mindset102','service','interview','press','starton','optimist','music','supaporp','pmv1','pmv2','fraud','tv','fatherhood','radio','zman'];
+  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',starton:'SOx8DUXFIEw',tv:'AE5hDzLM5XU',supaporp:'aFGLZHqwAXw',pmv1:'tL8ofb9d2dY',pmv2:'qj6HcVSw8_Q'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
     const html=await fs.readFile('dist/'+language+'journey/index.html','utf8');
@@ -76,7 +76,7 @@ test('Journey is a source-led documentary in all four public editions', async ()
   }
 });
 
-test('new oral-history and written-Q&A links are localized and source-only in an isolated Journey fixture',async(t)=>{
+test('new oral-history, Q&A and future exhibits are localized and source-led in an isolated Journey fixture',async(t)=>{
   const temp=await fs.mkdtemp(path.join(tmpdir(),'7ya-journey-'));
   t.after(()=>fs.rm(temp,{recursive:true,force:true}));
   const fixture='<html><head></head><body><section aria-labelledby="hero-title"><div class="actions"><a class="btn primary" href="#seven">Continue</a></div></section><section id="journey-public-echo"></section><section id="seven"></section></body></html>';
@@ -96,18 +96,31 @@ test('new oral-history and written-Q&A links are localized and source-only in an
     const future=html.slice(html.indexOf('id="film-future"'));
     for(const [chapter,id,source,date] of [
       [growing,'mindset102','https://mindsetisreal.podbean.com/e/igor-vepretzki-102/','2022-09-20'],
-      [change,'optimist','https://theoptimist.news/the-door-is-digital-the-change-is-human/','2026-09-22']
+      [change,'optimist','https://theoptimist.news/the-door-is-digital-the-change-is-human/','2026-09-22'],
+      [future,'zman','https://www.zman.co.il/350569/','2022-11-10']
     ]){
-      const start=chapter.indexOf('<article data-journey-story="'+id+'">');
+      const start=chapter.indexOf('<article data-journey-story="'+id+'"');
       const end=chapter.indexOf('</article>',start);
       assert.ok(start>=0&&end>start,lang+' '+id);
       const card=chapter.slice(start,end);
       assert.ok(card.includes('href="'+source+'"')&&card.includes('datetime="'+date+'"'));
       assert.doesNotMatch(card,/<(?:img|iframe)\b|data-seven-play/);
+      if(id==='mindset102'){
+        assert.ok(card.includes('href="https://www.podbean.com/player-v2/?i=yhr5m-12c1569&amp;square=1"'));
+        assert.equal((card.match(/<a href=/g)||[]).length,2);
+        assert.ok(card.includes(({'':'להאזנה לפרק','en':'Listen to the episode','ru':'Слушать выпуск','ar':'استمع إلى الحلقة'})[lang]));
+      }
       localTitles.add(card.match(/<h3>(.*?)<\/h3>/)[1]);
     }
-    assert.ok(future.includes('href="'+(lang?'/'+lang:'')+'/chat/"'));
+    const prefix=lang?'/'+lang:'';
+    for(const target of ['#journey-source-optimist',prefix+'/research/#academy',prefix+'/research/#research-library',prefix+'/create/#creator-workshop',prefix+'/chat/'])
+      assert.ok(future.includes('href="'+target+'"'),lang+' missing '+target);
+    assert.equal((change.match(/id="journey-source-optimist"/g)||[]).length,1);
+    assert.ok(future.includes('class="journey-future-practice"'));
+    const interview=change.match(/<article data-journey-story="interview"[\s\S]*?<\/article>/)?.[0];
+    assert.ok(interview?.includes('href="https://www.youtube.com/watch?v=hDcKJ46PBJ4"'));
+    assert.doesNotMatch(interview,/data-seven-(?:play|embed)|<iframe|journey-video-interview/);
     assert.match(html,/prefers-reduced-motion:reduce/);
   }
-  assert.equal(localTitles.size,8);
+  assert.equal(localTitles.size,12);
 });

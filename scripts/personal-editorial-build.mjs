@@ -1,3 +1,4 @@
+import {addResearchOpening} from './research-documentary-opening.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -310,6 +311,8 @@ export async function installPersonalEditorial(output){
  for(const locale of langs){
   const file=path.join(output,locale==='he'?'':locale,'chat','index.html');
   await fs.writeFile(file,repairChatEntry(await fs.readFile(file,'utf8'),locale),'utf8');
+  const research=path.join(output,locale==='he'?'':locale,'research','index.html');
+  await fs.writeFile(research,addResearchOpening(await fs.readFile(research,'utf8'),locale),'utf8');
  }
  await fs.writeFile(path.join(output,'llms-full.txt'),archiveSummary(registry,master,social,supplemental),'utf8');
  console.log('PERSONAL_EDITORIAL: eight identity graphs, four visitor paths, generated archive summary');
