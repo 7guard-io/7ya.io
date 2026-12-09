@@ -50,6 +50,15 @@ const addedStories=[
   ['קליפ מקורי שיצרנו יחד; המקור כאן הוא הפרסום בערוץ של NAWAN.','An original collaboration; this is the release on NAWAN’s channel.','Совместный оригинальный клип в публикации на канале NAWAN.','مقطع أصلي مشترك، والرابط يقود إلى الإصدار على قناة NAWAN.']]
 ];
 const extraStories=[
+ ['supaporp','https://www.youtube.com/watch?v=aFGLZHqwAXw','/assets/recordings/aFGLZHqwAXw.jpg',320,180,'YouTube','',0,
+ ['СупаПорп · NAWAN & Papipablo','СупаПорп · NAWAN & Papipablo','СупаПорп · NAWAN & Papipablo','СупаПорп · NAWAN & Papipablo'],
+ ['יצירה מוזיקלית משותפת מתוך הערוץ המקורי.','Music collaboration from the original channel.','Совместная музыкальная работа с оригинального канала.','عمل موسيقي مشترك من القناة الأصلية.']],
+ ['pmv1','https://www.youtube.com/watch?v=tL8ofb9d2dY','/assets/recordings/tL8ofb9d2dY.webp',480,360,'YouTube','',0,
+ ['Pimp My Vibe · EP.1','Pimp My Vibe · EP.1','Pimp My Vibe · EP.1','Pimp My Vibe · EP.1'],
+ ['פרק ראשון בסדרת Pimp My Vibe.','First episode of Pimp My Vibe.','Первый выпуск Pimp My Vibe.','الحلقة الأولى من Pimp My Vibe.']],
+ ['pmv2','https://www.youtube.com/watch?v=qj6HcVSw8_Q','/assets/recordings/qj6HcVSw8_Q.webp',480,360,'YouTube','',0,
+ ['Pimp My Vibe · EP.2 — Ape Shit','Pimp My Vibe · EP.2 — Ape Shit','Pimp My Vibe · EP.2 — Ape Shit','Pimp My Vibe · EP.2 — Ape Shit'],
+ ['פרק תגובה לאלבום מתוך הערוץ המקורי.','An album-reaction episode from the original channel.','Реакция на альбом с оригинального канала.','حلقة تفاعل مع ألبوم من القناة الأصلية.']],
  ['starton','https://www.youtube.com/watch?v=SOx8DUXFIEw','/assets/recordings/SOx8DUXFIEw.webp',480,360,'StartOn · YouTube','',0,
  ['StartOn בשטח','StartOn in action','StartOn в действии','StartOn على أرض الواقع'],
  ['סרטון מהערוץ שלי על מרחבים אינטראקטיביים לנוער.','A video from my channel about interactive spaces for young people.','Видео моего канала об интерактивных пространствах для подростков.','فيديو من قناتي عن المساحات التفاعلية للشباب.']],
@@ -62,7 +71,7 @@ const chapters=[
  ['growing',['התבגרות ושייכות','Growing up and belonging','Взросление и принадлежность','النشأة والانتماء'],['identity']],
  ['service',['שירות','Service','Служба','الخدمة'],['service']],
  ['change',['שינוי ו־StartOn','Change and StartOn','Перемены и StartOn','التغيير وStartOn'],['interview','press','starton']],
- ['creation',['יצירה','Creation','Творчество','الإبداع'],['music']],
+ ['creation',['יצירה','Creation','Творчество','الإبداع'],['music','supaporp','pmv1','pmv2']],
  ['influence',['השפעה וקול ציבורי','Influence and public voice','Влияние и общественный голос','التأثير والصوت العام'],['fraud','tv','fatherhood','radio']],
  ['future',['העתיד','The future','Будущее','المستقبل'],[]]
 ];
@@ -72,7 +81,7 @@ const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
  ['Смотреть здесь','Закрыть плеер'],['شغّل هنا','أغلق المشغّل'],
 ];
-const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3,starton:0,tv:0};
+const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3,starton:0,tv:0,supaporp:0,pmv1:0,pmv2:0};
 const css=`
 /* Documentary reading and cinema; reuse the V3 primitives, not a new palette. */
 main>.hero{min-block-size:0;align-items:center;padding-block-end:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,4rem)}

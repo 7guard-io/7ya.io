@@ -29,8 +29,8 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','identity','service','interview','press','starton','music','fraud','tv','fatherhood','radio'];
-  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',starton:'SOx8DUXFIEw',tv:'AE5hDzLM5XU'};
+  const ids=['life','roots','identity','service','interview','press','starton','music','supaporp','pmv1','pmv2','fraud','tv','fatherhood','radio'];
+  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',starton:'SOx8DUXFIEw',tv:'AE5hDzLM5XU',supaporp:'aFGLZHqwAXw',pmv1:'tL8ofb9d2dY',pmv2:'qj6HcVSw8_Q'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
     const html=await fs.readFile('dist/'+language+'journey/index.html','utf8');
