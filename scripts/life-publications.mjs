@@ -235,6 +235,19 @@ for(const r of readRegistry('reviewed-public-media-expansion-20261208.json').rec
  if(r.platform==='YouTube')e.image=r.image;
 }
 
+// Source-checked public interviews, music releases and native short-video players.
+const chapterMedia=readRegistry('reviewed-media-chapters-20261208.json');
+for(const r of chapterMedia.records){
+ const before=mosaicEntries.length;
+ appendPublicMoment({...r,owned:true,kind:r.kind==='music'?'music':r.kind==='interview'?'interview':'owner_video'},'social');
+ if(mosaicEntries.length===before)continue;
+ const e=mosaicEntries.at(-1);e.source=r.platform+' '+r.account;e.image=r.image;e.metaEmbed=r.player;e.chapterMedia=true;
+}
+for(const r of chapterMedia.tiktok_players){
+ const e=mosaicEntries.find(e=>e.own&&e.url===r.url);if(!e)continue;
+ e.metaEmbed='https://www.tiktok.com/player/v1/'+r.id;e.metaPortrait=true;
+}
+
 const originalMarkup=(value)=>{const lang=/[\u0590-\u05ff]/u.test(value)?'he':/[\u0400-\u04ff]/u.test(value)?'ru':/[\u0600-\u06ff]/u.test(value)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+mEsc(value)+'</span>';};
 const moreCopy={he:'עוד רגעים',en:'More moments',ru:'Ещё моменты',ar:'المزيد من اللحظات'};
 const mosaicKeys=['all','interview','press','post','music','video'];
@@ -267,7 +280,7 @@ export function mixedLifeMosaic(locale){
  const controls='<div class="mixed-life-search" hidden><input type="search" maxlength="120" aria-label="'+mEsc(mosaicSearchLabels[locale][0])+'" placeholder="'+mEsc(mosaicSearchLabels[locale][0])+'">'+yearControl+'</div><div class="mixed-life-filters" data-mosaic-filters hidden role="group" aria-label="'+mEsc(filters[6])+'">'+mosaicKeys.map((key,i)=>'<button type="button" data-mosaic-filter="'+key+'" aria-pressed="'+(i===0)+'">'+mEsc(filters[i])+' <span aria-hidden="true">'+counts[key]+'</span></button>').join('')+'</div><p class="mixed-life-count" data-mosaic-count role="status" hidden></p>';
  // The opening is an editorial sequence, not the order in which sources were ingested.
  const opening=['fxFAUrb1h0M','hDcKJ46PBJ4','jRjZjpqAgEw','xyNS6o07uEo','R58T4DQu33w','5qxA4hgUhV8','K2w_U45Q6ic','ZbJOUaNPmD8','SOx8DUXFIEw'];
- const priority=e=>e.url===urls.press?3:opening.includes(e.id)?[0,1,2,4,5,6,7,8,9][opening.indexOf(e.id)]:e.freshMedia?10:e.metaPortrait?11:99;
+ const priority=e=>e.url===urls.press?3:opening.includes(e.id)?[0,1,2,4,5,6,7,8,9][opening.indexOf(e.id)]:e.chapterMedia?9.5:e.freshMedia?10:e.metaPortrait?11:99;
  const ordered=[...mosaicEntries].sort((a,b)=>priority(a)-priority(b));
  const cards=ordered.map((e,i)=>{
   const title=mEsc(e.titles[lang]),href=mEsc(e.url||'https://www.youtube.com/watch?v='+e.id),slot='mixed-life-player-'+i;
@@ -296,7 +309,7 @@ export function lifePublications(locale) {
   return mixedLifeMosaic(locale)+'<section id="life-publications" aria-labelledby="album-title"><h2 id="album-title">'+heading[lang]+'</h2>'+film+'<div class="album-grid">'+cards+'</div></section>';
 }
 export const albumStyle = `<style>
-.mixed-life-mosaic .meta-portrait .seven-media-slot iframe{width:min(100%,420px)!important;aspect-ratio:auto!important;height:680px!important;display:block;margin:auto;}
+.mixed-life-mosaic .mixed-life-music img{object-fit:contain!important;background:#20271f;aspect-ratio:1/1!important}.mixed-life-mosaic .meta-portrait .seven-media-slot iframe{width:min(100%,420px)!important;aspect-ratio:auto!important;height:680px!important;display:block;margin:auto;}
 .mosaic-discovery{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}.mosaic-discovery a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .65rem;border:1px solid #82765b;border-radius:5px;color:#f5ead2!important;text-decoration:none!important;font-size:.9rem}.mosaic-discovery a:first-child{background:#d8c9ac;color:#201c16!important;border-color:#d8c9ac}.mosaic-discovery a:focus-visible{outline:3px solid #ead5a3;outline-offset:2px}#home-media-archive,#seven-compact-title{scroll-margin-block-start:5rem}
 .mixed-life-mosaic{box-sizing:border-box;width:min(calc(100% - 2rem),78rem);margin:1.5rem auto 3rem;color:#f1f0e9}.mixed-life-mosaic *{box-sizing:border-box}.mixed-life-mosaic header h2{font-size:clamp(1.65rem,4vw,3.2rem);line-height:1.15;margin:0 0 .45rem}.mixed-life-mosaic header p{font-size:1rem;color:#c5c0b5;margin:0 0 1rem}.mixed-life-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.55rem,1.2vw,1rem);align-items:stretch}.mixed-life-card{grid-column:span 4;min-width:0;background:#25241f;border:1px solid #565247;display:flex;flex-direction:column;border-radius:6px;overflow:hidden}.mixed-life-card:first-child,.mixed-life-card:nth-child(2){grid-column:span 6}.mixed-life-cover{position:relative;display:flex;flex-direction:column;flex:1;color:#f5f3eb!important;text-decoration:none!important;min-height:9rem;overflow:hidden}.mixed-life-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;filter:none!important;opacity:1!important;visibility:visible!important}.mixed-life-caption{padding:.75rem;overflow-wrap:anywhere}.mixed-life-caption small{font-size:.76rem;line-height:1.45;color:#d8c9ac}.mixed-life-caption h3{font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.3;margin:.35rem 0;color:inherit}.mixed-life-card:not(.has-photo) .mixed-life-caption{margin:auto 0}.mixed-life-card:not(.has-photo) .mixed-life-caption h3{font-size:clamp(1.2rem,2vw,1.8rem)}.mixed-life-actions{display:flex;flex-wrap:wrap;gap:.35rem .75rem;align-items:center;padding:.25rem .75rem .6rem}.mixed-life-actions a,.mixed-life-more{color:#e7dfcf!important;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline!important;text-underline-offset:3px}.mixed-life-actions button{min-height:44px;border:0;border-radius:4px;background:#d8c9ac;color:#201c16;font:inherit;padding:.45rem .75rem;cursor:pointer}.mixed-life-card:has(button[aria-expanded="true"]){grid-column:1/-1}.mixed-life-card iframe{width:100%!important;aspect-ratio:16/9;height:auto!important;border:0}.mixed-life-mosaic [hidden]{display:none!important}.mixed-life-mosaic :focus-visible{outline:3px solid #d8c9ac;outline-offset:-3px}.mixed-life-more{margin-top:1rem}@media(max-width:700px){.mixed-life-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mixed-life-card:nth-child(n){grid-column:span 1}.mixed-life-card:first-child,.mixed-life-card:has(button[aria-expanded="true"]){grid-column:1/-1}.mixed-life-actions{padding:.15rem .5rem}.mixed-life-caption{padding:.5rem}.mixed-life-caption h3{font-size:1rem}.mixed-life-card:not(.has-photo) .mixed-life-caption h3{font-size:1.15rem}}
 
