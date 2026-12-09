@@ -265,18 +265,24 @@ test('Living Human Experience exposes seven localized paths without JavaScript o
 });
 
 
-test('seven worlds use six distinct existing archive previews and a non-photographic creation tile',async()=>{
+test('seven worlds and three memory groups have distinct existing documentary previews, without signature placeholders',async()=>{
  const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const registry=JSON.parse(await readFile(new URL('../data/public-media.json',import.meta.url),'utf8'));
+ const allowed=new Set(registry.records.map(r=>r.src));
  for(const locale of ['he','en','ru','ar']){
   const html=livingWorlds(locale);
   const images=[...html.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(images.length,6);
-  assert.equal(new Set(images).size,6);
+  assert.equal(images.length,10);
+  assert.equal(new Set(images).size,10);
   assert.ok(images.every(x=>x.startsWith('/assets/')));
-  assert.equal((html.match(/<figcaption>/g)||[]).length,6);
+  assert.ok(images.includes('/assets/recordings/tL8ofb9d2dY.webp'));
+  for(const x of images.filter(x=>x.includes('tL8ofb9d2dY')||x.includes('qOt4MSs7aOg')||x.includes('hisArYLNszw')||x.includes('KFbjQv243x8')||x.includes('D8E876SaWpI')))assert.ok(allowed.has(x),x);
+  assert.equal((html.match(/<figcaption>/g)||[]).length,10);
   assert.equal((html.match(/class="living-world-copy"/g)||[]).length,7);
-  assert.equal((html.match(/class="living-world-signature"/g)||[]).length,1);
-  assert.equal((html.match(/loading="lazy"/g)||[]).length,6);
+  assert.equal((html.match(/class="living-memory-media"/g)||[]).length,3);
+  assert.ok(!html.includes('class="living-world-signature"'));
+  assert.equal((html.match(/loading="lazy"/g)||[]).length,10);
  }
 });
 
