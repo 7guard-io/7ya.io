@@ -265,18 +265,24 @@ test('Living Human Experience exposes seven localized paths without JavaScript o
 });
 
 
-test('seven worlds use six distinct existing archive previews and a non-photographic creation tile',async()=>{
+test('seven worlds and three memory groups have distinct existing documentary previews, without signature placeholders',async()=>{
  const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const registry=JSON.parse(await readFile(new URL('../data/public-media.json',import.meta.url),'utf8'));
+ const allowed=new Set(registry.records.map(r=>r.src));
  for(const locale of ['he','en','ru','ar']){
   const html=livingWorlds(locale);
   const images=[...html.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(images.length,6);
-  assert.equal(new Set(images).size,6);
+  assert.equal(images.length,10);
+  assert.equal(new Set(images).size,10);
   assert.ok(images.every(x=>x.startsWith('/assets/')));
-  assert.equal((html.match(/<figcaption>/g)||[]).length,6);
+  assert.ok(images.includes('/assets/recordings/tL8ofb9d2dY.webp'));
+  for(const x of images.filter(x=>x.includes('tL8ofb9d2dY')||x.includes('qOt4MSs7aOg')||x.includes('hisArYLNszw')||x.includes('KFbjQv243x8')||x.includes('D8E876SaWpI')))assert.ok(allowed.has(x),x);
+  assert.equal((html.match(/<figcaption>/g)||[]).length,10);
   assert.equal((html.match(/class="living-world-copy"/g)||[]).length,7);
-  assert.equal((html.match(/class="living-world-signature"/g)||[]).length,1);
-  assert.equal((html.match(/loading="lazy"/g)||[]).length,6);
+  assert.equal((html.match(/class="living-memory-media"/g)||[]).length,3);
+  assert.ok(!html.includes('class="living-world-signature"'));
+  assert.equal((html.match(/loading="lazy"/g)||[]).length,10);
  }
 });
 
@@ -375,7 +381,9 @@ test('recognition answers the visitor before exposing the full source trail',()=
   assert.ok(at>0,'expand the remaining sources on demand');
   const primary=panel.slice(0,at);
   for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/','https://www.youtube.com/shorts/k9haTADKG3M'])assert.ok(primary.includes(url),url);
-  assert.equal((primary.match(/<li>/g)||[]).length,3);
+  assert.equal((primary.match(/<li>/g)||[]).length,5);
+  assert.equal((primary.match(/<img /g)||[]).length,3);
+  for(const id of ['AE5hDzLM5XU','2HGMUN2jDwQ'])assert.ok(primary.includes('https://www.youtube.com/watch?v='+id));
   assert.ok(panel.includes('https://www.tiktok.com/@igor.vepretski/video/7704679704673996053'));
   for(const href of ['influence/#meta-standouts','influence/#external-echoes','library/#publication-atlas','go/#public-profiles'])assert.ok(panel.includes('href="'+prefix+href+'"'),href);
   assert.equal((panel.match(/<li>/g)||[]).length,11);
