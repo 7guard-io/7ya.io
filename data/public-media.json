@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "scope": "Existing reviewed public archive; no new original files claimed",
+  "records": [
+    {
+      "id": "roots",
+      "src": "/assets/recordings/xyNS6o07uEo.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/xyNS6o07uEo.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2024-09-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה על ילדות, הגירה ושייכות",
+      "caption_en": "A conversation about childhood, migration and belonging",
+      "caption_ru": "Разговор о детстве, переезде и принадлежности",
+      "caption_ar": "حوار عن الطفولة والهجرة والانتماء",
+      "alt": "שיחה על ילדות, הגירה ושייכות",
+      "source": "https://www.youtube.com/watch?v=xyNS6o07uEo",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "immigration"
+      ],
+      "chapters": [
+        "immigration"
+      ],
+      "impact": null,
+      "sha256": "c685478ab567c7739ae88e1f43ab60c10a9134e59426e83706194f16bed55a25"
+    },
+    {
+      "id": "neighborhood",
+      "src": "/assets/recordings/hDcKJ46PBJ4.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/hDcKJ46PBJ4.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2022-09-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "איך סיפור החיים הוביל ל־StartOn",
+      "caption_en": "How the life story led to StartOn",
+      "caption_ru": "Как жизненный путь привёл к StartOn",
+      "caption_ar": "كيف قادت قصة الحياة إلى StartOn",
+      "alt": "איך סיפור החיים הוביל ל־StartOn",
+      "source": "https://www.youtube.com/watch?v=hDcKJ46PBJ4",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "jersey",
+        "starton"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "d5a7133370c8d431f6a977eef0c63549db4ddb167ec09cafe6ce2d9561f48c9a"
+    },
+    {
+      "id": "interview-nx",
+      "src": "/assets/recordings/NX5NHRfDNUQ.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/NX5NHRfDNUQ.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ראיון עם שלומי חסטר — מנער בסיכון ליזם חברתי",
+      "caption_en": "Interview with Shlomi Haster: from at-risk youth to social entrepreneur",
+      "caption_ru": "Интервью со Шломи Хастером: от подростка в группе риска до социального предпринимателя",
+      "caption_ar": "مقابلة مع شلومي هاستر: من شاب معرض للخطر إلى رائد أعمال اجتماعي",
+      "alt": "ראיון עם שלומי חסטר — מנער בסיכון ליזם חברתי",
+      "source": "https://www.youtube.com/watch?v=NX5NHRfDNUQ",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "jersey",
+        "starton"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "b80309aa32ebfe2e0be3cb4949079ce3675442de4084c1cea6162f63ab37f307"
+    },
+    {
+      "id": "police-voice",
+      "src": "/assets/personal-moments-20261204/kS2CRiqRaXo.webp",
+      "srcset": null,
+      "poster": "/assets/personal-moments-20261204/kS2CRiqRaXo.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "למה עזבתי את המשטרה",
+      "caption_en": "Why I left the police",
+      "caption_ru": "Почему я ушёл из полиции",
+      "caption_ar": "لماذا غادرت الشرطة",
+      "alt": "למה עזבתי את המשטרה",
+      "source": "https://www.youtube.com/watch?v=kS2CRiqRaXo",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "a1d4729c96525e4274ae91cff42d8add6419ee0739ca42b36d34fddcda7b38ff"
+    },
+    {
+      "id": "starton",
+      "src": "/assets/recordings/vGLT5uKnll0.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/vGLT5uKnll0.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "StartOn — חללים אינטראקטיביים לנוער בסיכון",
+      "caption_en": "StartOn — interactive spaces for at-risk youth",
+      "caption_ru": "StartOn — интерактивные пространства для подростков в группе риска",
+      "caption_ar": "StartOn — مساحات تفاعلية للشباب المعرضين للخطر",
+      "alt": "StartOn — חללים אינטראקטיביים לנוער בסיכון",
+      "source": "https://www.youtube.com/watch?v=vGLT5uKnll0",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "2684a1fa7c5e316ab01fbcd3b4d4d2727e53d6b39997465e4805f346e2d9de2f"
+    },
+    {
+      "id": "podcast",
+      "src": "/assets/recordings/D8E876SaWpI.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/D8E876SaWpI.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "פודקאסט מוחות בתנועה",
+      "caption_en": "Brains in Motion podcast",
+      "caption_ru": "Подкаст «Мозги в движении»",
+      "caption_ar": "بودكاست عقول في حركة",
+      "alt": "פודקאסט מוחות בתנועה",
+      "source": "https://www.youtube.com/watch?v=D8E876SaWpI",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "972f737bd9336fb987d592946982a1db128fd2cfb7301197a39892b9f6198e2a"
+    },
+    {
+      "id": "radio",
+      "src": "/assets/recordings/KFbjQv243x8.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/KFbjQv243x8.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2025-08-14",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחה עם ברק סרי, 103FM",
+      "caption_en": "Conversation with Barak Seri, 103FM",
+      "caption_ru": "Разговор с Бараком Сери, 103FM",
+      "caption_ar": "حوار مع باراك سيري، 103FM",
+      "alt": "שיחה עם ברק סרי, 103FM",
+      "source": "https://www.youtube.com/watch?v=KFbjQv243x8",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "4715e673197583d96e7808b7679f21539f41698ac71d4695fb8dc2a1d356aab4"
+    },
+    {
+      "id": "music-excel",
+      "src": "/assets/recordings/2HGMUN2jDwQ.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/2HGMUN2jDwQ.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2019-02-20",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מת על אקסל — פרסום מוזיקלי",
+      "caption_en": "Met Al Excel — music release",
+      "caption_ru": "Met Al Excel — музыкальный релиз",
+      "caption_ar": "Met Al Excel — إصدار موسيقي",
+      "alt": "מת על אקסל — פרסום מוזיקלי",
+      "source": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "eedeed9c76ea4af7c05880eb3fa6bbb4e90e4a694f2b70e9dd0d8b2bf25d94ca"
+    },
+    {
+      "id": "music-bizzi",
+      "src": "/assets/recordings/jRjZjpqAgEw.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/jRjZjpqAgEw.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2025-08-15",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "BIZZI עם NAWAN",
+      "caption_en": "BIZZI with NAWAN",
+      "caption_ru": "BIZZI с NAWAN",
+      "caption_ar": "BIZZI مع NAWAN",
+      "alt": "BIZZI עם NAWAN",
+      "source": "https://www.youtube.com/watch?v=jRjZjpqAgEw",
+      "rights": "external-citation",
+      "credit": "NAWAN feat. VEPRETSKI · YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "688ca809cf230839f54b22542a831cb4269b8aa1624ad92926eaee47d858c7fd"
+    },
+    {
+      "id": "music-supa",
+      "src": "/assets/recordings/aFGLZHqwAXw.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/aFGLZHqwAXw.jpg",
+      "width": 320,
+      "height": 180,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "СупаПорп עם NAWAN ו־Papipablo",
+      "caption_en": "СупаПорп with NAWAN and Papipablo",
+      "caption_ru": "СупаПорп с NAWAN и Papipablo",
+      "caption_ar": "СупаПорп مع NAWAN وPapipablo",
+      "alt": "СупаПорп עם NAWAN ו־Papipablo",
+      "source": "https://www.youtube.com/watch?v=aFGLZHqwAXw",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b9c17fd5fc2cd2977440a02d81c34f1e9feae0598b2ea80befb8252cc664aa83"
+    },
+    {
+      "id": "vibe",
+      "src": "/assets/recordings/tL8ofb9d2dY.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/tL8ofb9d2dY.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "Pimp My Vibe — פרק 1",
+      "caption_en": "Pimp My Vibe — episode 1",
+      "caption_ru": "Pimp My Vibe — эпизод 1",
+      "caption_ar": "Pimp My Vibe — الحلقة 1",
+      "alt": "Pimp My Vibe — פרק 1",
+      "source": "https://www.youtube.com/watch?v=tL8ofb9d2dY",
+      "rights": "external-citation",
+      "credit": "YouTube · original publication",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "1c6e8c1bc279e0d80ebfb64548d29568c49e14808cf5ead034152f4aca3d59d3"
+    },
+    {
+      "id": "police-photo",
+      "src": "/assets/service-archive-20261208/police-archive.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1120,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תצלום מן הארכיון האישי בשנות המשטרה",
+      "caption_en": "Personal archival photograph from the police years",
+      "caption_ru": "Личная архивная фотография периода службы в полиции",
+      "caption_ar": "صورة من الأرشيف الشخصي خلال سنوات الشرطة",
+      "alt": "תצלום מן הארכיון האישי בשנות המשטרה",
+      "source": "https://7ya.io/assets/service-archive-20261208/police-archive.webp",
+      "rights": "owned",
+      "credit": "Personal archive",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "906b6688a4e588302ce8f3481eea9393daa982b45c712bd0029fb2b5b600a3ae"
+    },
+    {
+      "id": "police-cert",
+      "src": "/assets/service-archive-20261208/officer-course-excerpt.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1152,
+      "height": 613,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "קטע מתעודת הכשרת קצינים — ללא פרטים מוגנים",
+      "caption_en": "Excerpt from police officer training certificate — protected details omitted",
+      "caption_ru": "Фрагмент свидетельства о подготовке офицеров — личные данные исключены",
+      "caption_ar": "مقتطف من شهادة تأهيل الضباط دون بيانات محمية",
+      "alt": "קטע מתעודת הכשרת קצינים — ללא פרטים מוגנים",
+      "source": "https://7ya.io/assets/service-archive-20261208/officer-course-excerpt.webp",
+      "rights": "external-citation",
+      "credit": "National Police College · redacted original excerpt",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "f077398ff68fd65dfc2f80561b6f66f9d881fb9bbefeb68f5fdfa7a07236fd5d"
+    }
+  ]
+}

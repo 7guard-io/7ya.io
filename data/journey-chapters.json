@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "chapters": [
+    {
+      "id": "immigration",
+      "label_he": "הגירה ושייכות",
+      "label_en": "Migration and belonging",
+      "label_ru": "Переезд и принадлежность",
+      "label_ar": "الهجرة والانتماء",
+      "items": [
+        "roots"
+      ]
+    },
+    {
+      "id": "jersey",
+      "label_he": "ג׳סי כהן וחולון",
+      "label_en": "Jesse Cohen and Holon",
+      "label_ru": "Джесси Коэн и Холон",
+      "label_ar": "جيسي كوهين وحولون",
+      "items": [
+        "neighborhood",
+        "interview-nx"
+      ]
+    },
+    {
+      "id": "service",
+      "label_he": "השירות הצבאי",
+      "label_en": "Military service",
+      "label_ru": "Военная служба",
+      "label_ar": "الخدمة العسكرية",
+      "items": []
+    },
+    {
+      "id": "miami",
+      "label_he": "מיאמי",
+      "label_en": "Miami",
+      "label_ru": "Майами",
+      "label_ar": "ميامي",
+      "items": []
+    },
+    {
+      "id": "police",
+      "label_he": "משטרת ישראל",
+      "label_en": "Israel Police",
+      "label_ru": "Полиция Израиля",
+      "label_ar": "شرطة إسرائيل",
+      "items": [
+        "police-photo",
+        "police-cert",
+        "police-voice"
+      ]
+    },
+    {
+      "id": "starton",
+      "label_he": "StartOn",
+      "label_en": "StartOn",
+      "label_ru": "StartOn",
+      "label_ar": "StartOn",
+      "items": [
+        "starton",
+        "neighborhood",
+        "interview-nx"
+      ]
+    },
+    {
+      "id": "now",
+      "label_he": "יצירה, קול ציבורי והיום",
+      "label_en": "Creation, public voice and today",
+      "label_ru": "Творчество, публичный голос и сегодня",
+      "label_ar": "الإبداع والصوت العام واليوم",
+      "items": [
+        "podcast",
+        "radio",
+        "music-excel",
+        "music-bizzi",
+        "music-supa",
+        "vibe"
+      ]
+    }
+  ]
+}
