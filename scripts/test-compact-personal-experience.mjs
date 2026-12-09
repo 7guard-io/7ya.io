@@ -311,7 +311,7 @@ test('opening film reel stops the previous player without disturbing independent
   return {button,slot,attributes,dataset:{sevenEmbed:'https://www.youtube-nocookie.com/embed/'+id,sevenPlayerTitle:id},closest:()=>group,querySelector:s=>s==='[data-seven-play]'?button:slot};
  };
  const a=make('fxFAUrb1h0M',reel),b=make('R58T4DQu33w',reel),c=make('5qxA4hgUhV8',reel),outside=make('fxFAUrb1h0M',null),blocked=make('hDcKJ46PBJ4',reel);
- runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a,b,c,outside,blocked],createElement:()=>({})}});
+ runInNewContext(runtime,{URL,document:{querySelectorAll:s=>s==='[data-seven-embed]'?[a,b,c,outside,blocked]:[],createElement:()=>({})}});
  assert.equal(blocked.button.hidden,true);
  for(const item of [a,b,c,outside]){assert.equal(item.button.hidden,false);assert.equal(item.slot.hidden,true);assert.equal(item.slot.children.length,0);}
  outside.button.click();a.button.click();
@@ -436,4 +436,28 @@ test('all original media are filterable by platform, year and presentation in fo
   assert.ok(!html.includes('<iframe'));
   for(const route of ['starton','influence'])assert.ok(!chapterGallery(locale,route).includes('data-seven-media-filters'));
  }
+});
+
+test('archive filters synchronize counts, reset, empty states and original source visibility',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {runInNewContext}=await import('node:vm');
+ const runtime=await readFile(new URL('./media-facades-20261204.js',import.meta.url),'utf8');
+ const makeControl=(key,type='select-one')=>({dataset:{sevenFilter:key},value:'',type,addEventListener(_,fn){this.change=fn},focus(){this.focused=true}});
+ const controls=[makeControl('query','search'),makeControl('platform'),makeControl('year'),makeControl('format')];
+ const card=(platform,year,format,text,embed=false)=>({dataset:{sevenPlatform:platform,sevenYear:year,sevenFormat:format},textContent:text,hidden:false,hasAttribute:()=>embed,querySelector:()=>null});
+ const cards=[card('Facebook','2023','preview','אבהות',true),card('Instagram','2024','player','מוזיקה',true),card('YouTube','undated','source','ראיון')];
+ const status={dataset:{label:'Results'}},visual={textContent:'1 · Images'},demand={textContent:'2 · On demand'},section={},reset={addEventListener(_,fn){this.click=fn}};
+ const gallery={querySelectorAll:()=>cards,querySelector:s=>s==='#seven-on-demand-publications'?section:s.includes('#seven-visual-publications')?visual:demand};
+ const filters={hidden:true,closest:()=>gallery,querySelectorAll:()=>controls,querySelector:s=>s==='[data-seven-filter-status]'?status:reset};
+ runInNewContext(runtime,{URL,document:{querySelectorAll:s=>s==='[data-seven-media-filters]'?[filters]:[]}});
+ assert.equal(filters.hidden,false);assert.equal(status.textContent,'Results: 3 / 3');
+ controls[0].value='אבהות';controls[0].change();
+ assert.deepEqual(cards.map(c=>c.hidden),[false,true,true]);assert.equal(status.textContent,'Results: 1 / 3');assert.equal(demand.hidden,true);assert.equal(visual.textContent,'1 · Images');
+ controls[1].value='Instagram';controls[1].change();
+ assert.equal(status.textContent,'Results: 0 / 3');assert.equal(visual.hidden,true);assert.equal(section.hidden,true);
+ reset.click();assert.equal(status.textContent,'Results: 3 / 3');assert.equal(demand.textContent,'2 · On demand');assert.equal(controls[0].focused,true);
+ controls[3].value='player';controls[3].change();
+ assert.deepEqual(cards.map(c=>c.hidden),[false,false,true]);assert.equal(demand.textContent,'1 · On demand');assert.equal(visual.textContent,'1 · Images');
+ controls[2].value='2024';controls[2].change();
+ assert.deepEqual(cards.map(c=>c.hidden),[true,false,true]);assert.equal(status.textContent,'Results: 1 / 3');
 });
