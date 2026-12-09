@@ -40,6 +40,30 @@ const additionalOriginals=expandedOriginals.filter(r=>!featuredOriginals.some(x=
   return [{id,platform:yt?'YouTube':'TikTok',kind:'video',account:r.publisher||(layer==='social'&&r.owned===true?'Igor Vepretski':''),title:r.title,date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:'',url:r.url,player:p.url,image:yt?p.image:undefined}];
  });
 
+
+ // Previously published, exact-ID metadata-backed creator recordings; use provider-hosted previews only.
+ const creatorVideoIds=new Set(["ZRrVRuSF4cA","eDtVMFWmf1I","C0v8GwOoXoQ","cScvxSNbutk","d3Lz-UkVvr4","lLOTStCqRpI","BzKzKyicLE4","n9Xyx-96bNw","jE97U69fmEc","RNWrGvipAqY","M25mWyG7TLg","Xsea3ePcDDw","C_gIXXaeasI","aoV7Geh2Lus","TkLu_dOWKB8","1xKnaonFb-4","zaMtD5ZrKF0","2fTGH_s_btw","RZZ2SdCSGac","yxa7rtDrnfs","xYkj997RRMg"]);
+ const creatorVideos=readRegistry('impact-public-posts-20261205.json').records.flatMap(r=>{
+  if(r.platform!=='YouTube'||!creatorVideoIds.has(r.id)||r.metadataSource!=='YouTube via vidIQ'||r.metadataAsOf!=='2026-12-06'||r.url!=='https://www.youtube.com/watch?v='+r.id||gallerySeen.has(r.id)||!r.title)return [];
+  const p=playerFor(r.url);if(!p?.image)return [];
+  gallerySeen.add(r.id);
+  return [{id:r.id,platform:'YouTube',kind:'video',account:'',title:r.title,date:r.date,url:r.url,player:p.url,image:p.image}];
+ });
+ // Native Instagram reels previously checked for exact uploader and video ID.
+ const creatorReelIds=new Set(["Df6R0B_gAf8","DfZteNqAR1n","DgHYVMmgbuz","DbqUcI1Mwj9","Dbdgi9TMR2n"]);
+ const ownerPosts=readRegistry('social-corpus-20260918.json').moments;
+ const rootPost=readRegistry('meta-source-ledger-20260917.json').reconciled_records.find(r=>r.id==='meta-src-root-testimony-20260731'&&r.evidence_state==='FIRST_PARTY');
+ const creatorReels=readRegistry('meta-reviewed-covers-20261208.json').records.flatMap(r=>{
+  const id=r.url.match(/^https:\/\/www\.instagram\.com\/reel\/([\w-]{11})\/$/)?.[1];
+  if(!id||!creatorReelIds.has(id)||gallerySeen.has(id)||!['@igor.vepretski','@vepretski.igor'].includes(r.account)||r.checked_at!=='2026-12-08'||!r.method.includes('exact reel ID and uploader matched'))return [];
+  const post=ownerPosts.find(x=>x.url===r.url&&x.owned===true&&x.political!==true&&isPubliclyExposable(x,'social'));
+  const root=rootPost?.url===r.url&&rootPost.account===r.account?rootPost:null;
+  if(!post&&!root)return [];
+  const p=playerFor(r.url);if(!p?.social)return [];
+  gallerySeen.add(id);
+  return [{id,platform:'Instagram',kind:'video',account:r.account,title:post?.title||'First-person testimony · עדות בגוף ראשון',date:post?.date||root.published_at.slice(0,10),url:r.url,player:p.url}];
+ });
+
 const sourceOnlyCopy={he:'לפרסום המקורי · אין תמונת תצוגה מאושרת',en:'Original publication · no cleared preview image',ru:'Первоисточник · нет разрешённого изображения',ar:'المنشور الأصلي · لا توجد صورة معاينة مجازة'};
 const archiveCountCopy={"he":"פרסומים מקוריים · תמונות מקור ונגנים לפי זמינות","en":"Original publications · previews and players where available","ru":"Оригинальные публикации · превью и плееры при наличии","ar":"منشورات أصلية · صور معاينة ومشغلات عند توفرها"};
 const startonIds=new Set(['cRdXv2txHwA','s8aZjA0Kc2o','hMe1S0F_9EA','vGLT5uKnll0']);
@@ -93,7 +117,7 @@ const css=`<style data-seven-chapter-gallery>
 }
 </style>`;
 export function chapterGallery(locale,route){
- const t=texts[locale], candidates=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals];
+ const t=texts[locale], candidates=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals,...creatorVideos,...creatorReels];
  const selection=route==='media'?[...candidates.filter(r=>r.image),...candidates.filter(r=>!r.image)]:candidates;
  const previewCount=selection.filter(r=>r.image).length;
  const splitCopy={he:['תמונות וקטעי וידאו','פרסומים נוספים לצפייה לפי דרישה'],en:['Images and films','More publications on demand'],ru:['Изображения и видео','Другие публикации по запросу'],ar:['صور ومقاطع فيديو','منشورات إضافية عند الطلب']}[locale];
