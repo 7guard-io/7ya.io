@@ -1,3 +1,4 @@
+import { installPublicConversation } from './public-conversation-pilot.mjs';
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
 import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
 import { installPublicRegistries, shouldCopyPublicSource } from './public-registry-output.mjs';
@@ -357,6 +358,7 @@ await installChapterGalleries(output);
 await installOriginalChapterIndex(output);
 await installUsArchive(output);
 await installPublicFeedSubscription(output);
+await installPublicConversation(output);
 
 const deploymentMeta = {
   schema_version: 1,
