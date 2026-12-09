@@ -60,3 +60,19 @@ test('Journey is a source-led documentary in all four public editions', async ()
     }
   }
 });
+
+test('route scene captions are direct children of their figures in all public editions', async () => {
+  for (const language of ['', 'en/', 'ru/', 'ar/']) {
+    const targets = await fs.readdir('dist/'+language, {withFileTypes:true});
+    let count=0;
+    for (const entry of targets) {
+      if (!entry.isDirectory()) continue;
+      const html=await fs.readFile('dist/'+language+entry.name+'/index.html','utf8').catch(()=> '');
+      for (const [scene] of html.matchAll(/<figure data-route-media-id="[\s\S]*?<\/figure>/g)) {
+        assert.match(scene, /<a\b[^>]*>[\s\S]*?<img\b[^>]*><\/a><figcaption>[\s\S]*?<\/figcaption><\/figure>$/, language+entry.name);
+        count++;
+      }
+    }
+    assert.ok(count>=100,language+' expected site-wide original media scenes');
+  }
+});

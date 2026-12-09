@@ -380,7 +380,7 @@ test('recognition answers the visitor before exposing the full source trail',()=
   const panel=recognitionPanel(locale), at=panel.indexOf('<details');
   assert.ok(at>0,'expand the remaining sources on demand');
   const primary=panel.slice(0,at);
-  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M','https://www.youtube.com/watch?v=2HGMUN2jDwQ','https://www.tiktok.com/@igor.vepretski/video/7704679704673996053',prefix+'influence/#meta-standouts','lan2lan.sta2sim'])assert.ok(primary.includes(url),url);
+  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M','https://www.youtube.com/watch?v=2HGMUN2jDwQ','https://www.tiktok.com/@igor.vepretski/video/7704679704673996053',prefix+'influence/#archive-search','lan2lan.sta2sim'])assert.ok(primary.includes(url),url);
   assert.equal((primary.match(/<li>/g)||[]).length,6);
   for(const metric of [/5[, ]132[, ]272/,/213[, ]000/,/129[, ]728/,/4[, ]124/,/91[, ]170/])assert.match(primary,metric);
   assert.ok(primary.includes('VIRAL ALL TIME'));
