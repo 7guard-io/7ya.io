@@ -417,3 +417,23 @@ test('expanded gallery presents unique registry videos and native opt-in players
 });
 
  test('next creator cohort uses exact source IDs and opt-in reels from both profiles',async()=>{const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');for(const locale of ['he','en','ru','ar']){const html=chapterGallery(locale,'media');for(const id of ["ZRrVRuSF4cA","eDtVMFWmf1I","C0v8GwOoXoQ","cScvxSNbutk","d3Lz-UkVvr4","lLOTStCqRpI","BzKzKyicLE4","n9Xyx-96bNw","jE97U69fmEc","RNWrGvipAqY","M25mWyG7TLg","Xsea3ePcDDw","C_gIXXaeasI","aoV7Geh2Lus","TkLu_dOWKB8","1xKnaonFb-4","zaMtD5ZrKF0","2fTGH_s_btw","RZZ2SdCSGac","yxa7rtDrnfs","xYkj997RRMg"])assert.equal(html.split('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"').length-1,1,id);for(const id of ["Df6R0B_gAf8","DfZteNqAR1n","DgHYVMmgbuz","DbqUcI1Mwj9","Dbdgi9TMR2n"])assert.equal(html.split('data-seven-embed="https://www.instagram.com/reel/'+id+'/embed/"').length-1,1,id);assert.ok(html.includes('@vepretski.igor'));assert.ok(!html.includes('<iframe'));}});
+
+test('all original media are filterable by platform, year and presentation in four locales',async()=>{
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=chapterGallery(locale,'media');
+  for(const key of ['query','platform','year','format'])assert.ok(html.includes('data-seven-filter="'+key+'"'));
+  assert.ok(html.includes('data-seven-media-filters hidden'));
+  assert.ok(html.includes('data-seven-filter-reset'));
+  assert.ok(html.includes('role="status" data-seven-filter-status'));
+  for(const platform of ['Facebook','YouTube','Instagram','TikTok'])assert.ok(html.includes('data-seven-platform="'+platform+'"'));
+  const cards=[...html.matchAll(/<article class="seven-chapter-card"[^>]*>/g)];
+  assert.equal(cards.length,120);
+  for(const [card] of cards){
+   assert.match(card,/data-seven-year="(?:\d{4}|undated)"/);
+   assert.match(card,/data-seven-format="(?:preview|player|source)"/);
+  }
+  assert.ok(!html.includes('<iframe'));
+  for(const route of ['starton','influence'])assert.ok(!chapterGallery(locale,route).includes('data-seven-media-filters'));
+ }
+});
