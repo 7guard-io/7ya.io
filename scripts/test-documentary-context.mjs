@@ -29,14 +29,18 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
-  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
+  const ids=['life','roots','identity','service','interview','press','starton','music','fraud','tv','fatherhood','radio'];
+  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',starton:'SOx8DUXFIEw',tv:'AE5hDzLM5XU'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
     const html=await fs.readFile('dist/'+language+'journey/index.html','utf8');
     const matches=html.match(/<section\b[^>]*id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/g)||[];
     assert.equal(matches.length,1,language+' single documentary section');
     const section=matches[0];
+    const chapters=['roots','growing','service','change','creation','influence','future'];
+    assert.deepEqual([...section.matchAll(/data-documentary-chapter="([^"]+)"/g)].map(m=>m[1]),chapters);
+    for(const key of chapters)assert.ok(section.includes('href="#film-'+key+'"')&&section.includes('id="film-'+key+'"'));
+    assert.ok(section.includes('class="journey-future"'));
     assert.deepEqual([...section.matchAll(/data-journey-story="([^"]+)"/g)].map(m=>m[1]),ids);
     assert.ok(html.includes('href="/styles/7ya-tokens.css?v=1"'));
     assert.ok(html.indexOf('id="journey-public-echo"')<html.indexOf('id="seven"'));

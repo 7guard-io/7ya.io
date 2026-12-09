@@ -49,13 +49,30 @@ const addedStories=[
   ['BIZZI עם NAWAN','BIZZI with NAWAN','BIZZI с NAWAN','BIZZI مع NAWAN'],
   ['קליפ מקורי שיצרנו יחד; המקור כאן הוא הפרסום בערוץ של NAWAN.','An original collaboration; this is the release on NAWAN’s channel.','Совместный оригинальный клип в публикации на канале NAWAN.','مقطع أصلي مشترك، والرابط يقود إلى الإصدار على قناة NAWAN.']]
 ];
-const sequence=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
-const edition=sequence.map(id=>[...stories,...addedStories].find(r=>r[0]===id));
+const extraStories=[
+ ['starton','https://www.youtube.com/watch?v=SOx8DUXFIEw','/assets/recordings/SOx8DUXFIEw.webp',480,360,'StartOn · YouTube','',0,
+ ['StartOn בשטח','StartOn in action','StartOn в действии','StartOn على أرض الواقع'],
+ ['סרטון מהערוץ שלי על מרחבים אינטראקטיביים לנוער.','A video from my channel about interactive spaces for young people.','Видео моего канала об интерактивных пространствах для подростков.','فيديو من قناتي عن المساحات التفاعلية للشباب.']],
+ ['tv','https://www.youtube.com/watch?v=AE5hDzLM5XU','/assets/recordings/AE5hDzLM5XU.webp',480,360,'Channel 13 · YouTube','',0,
+ ['ראיון על הגנה על קשישים','An interview about protecting older people','Интервью о защите пожилых людей','مقابلة حول حماية كبار السن'],
+ ['קטע ששודר בחדשות 13, כפי שפורסם בערוץ שלי.','A Channel 13 segment, as published on my channel.','Сюжет 13-го канала, опубликованный на моём канале.','مقطع من القناة 13 منشور على قناتي.']]
+];
+const chapters=[
+ ['roots',['שורשים','Roots','Корни','الجذور'],['life','roots']],
+ ['growing',['התבגרות ושייכות','Growing up and belonging','Взросление и принадлежность','النشأة والانتماء'],['identity']],
+ ['service',['שירות','Service','Служба','الخدمة'],['service']],
+ ['change',['שינוי ו־StartOn','Change and StartOn','Перемены и StartOn','التغيير وStartOn'],['interview','press','starton']],
+ ['creation',['יצירה','Creation','Творчество','الإبداع'],['music']],
+ ['influence',['השפעה וקול ציבורי','Influence and public voice','Влияние и общественный голос','التأثير والصوت العام'],['fraud','tv','fatherhood','radio']],
+ ['future',['העתיד','The future','Будущее','المستقبل'],[]]
+];
+const sequence=chapters.flatMap(c=>c[2]);
+const edition=sequence.map(id=>[...stories,...addedStories,...extraStories].find(r=>r[0]===id));
 const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
  ['Смотреть здесь','Закрыть плеер'],['شغّل هنا','أغلق المشغّل'],
 ];
-const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3};
+const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3,starton:0,tv:0};
 const css=`
 /* Documentary reading and cinema; reuse the V3 primitives, not a new palette. */
 main>.hero{min-block-size:0;align-items:center;padding-block-end:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,4rem)}
@@ -104,7 +121,30 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-video-frame:has(.seven-media-slot[hidden]) button::before{content:"▶";margin-inline-end:.45rem}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) img{display:none}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:var(--7ya-obsidian);padding:.3rem .65rem;margin-block-end:.35rem}
+/* Chapter sequence: full-width documentary scenes, not a tiled catalogue. */
+.journey-sources{width:min(100% - 2rem,86rem);padding:clamp(1rem,4vw,3.5rem)}
+.journey-sources-grid{display:block;margin-block-start:0}
+.journey-chapter-nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-block:1.5rem 2rem;border-block:1px solid var(--7ya-editorial-rule);padding-block:.5rem}
+.journey-chapter-nav a{margin:0;font-weight:650}
+.journey-chapter-nav bdi{font-size:.75em;color:var(--7ya-editorial-rust)}
+.journey-chapter{scroll-margin-block-start:5rem;padding-block:clamp(2rem,6vw,5rem);border-block-start:1px solid var(--7ya-editorial-rule)}
+.journey-chapter-heading{display:flex;gap:1rem;align-items:baseline;margin-block-end:1.5rem}
+.journey-chapter-heading h3{font-size:clamp(2rem,5vw,4.5rem);line-height:1.12;margin:0}
+.journey-sources article,.journey-sources article[data-seven-embed]{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3rem);border:0;border-radius:0;background:transparent;color:inherit;padding:0;margin-block:1.5rem 3rem;box-shadow:none}
+.journey-sources article[data-seven-embed] small,.journey-sources article[data-seven-embed] a{color:var(--7ya-editorial-rust)}
+.journey-sources article:not([data-seven-embed]){display:block;max-inline-size:65ch;border-inline-start:2px solid var(--7ya-editorial-rule);padding-inline-start:1.25rem}
+.journey-sources article[data-seven-embed]:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+.journey-sources article[data-seven-embed]:nth-of-type(even) .journey-video-frame{grid-column:2;grid-row:1}
+.journey-sources article[data-seven-embed]:nth-of-type(even) .journey-scene-copy{grid-column:1;grid-row:1}
+.journey-sources article[data-journey-story="life"]{display:block;max-inline-size:70rem}
+.journey-sources article[data-journey-story="life"] .journey-scene-copy{max-inline-size:68ch}
+.journey-sources img{aspect-ratio:16/9;object-fit:contain}
+.journey-scene-copy h3{font-size:clamp(1.45rem,3vw,2.6rem)}
+.journey-video-frame{margin:0;min-inline-size:0}
+.journey-future{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.journey-sources article[data-seven-embed] a:focus-visible{outline-color:var(--7ya-editorial-rust)}
 #journey-public-echo{scroll-margin-block-start:4rem}
+@media(max-width:700px){.journey-sources article[data-seven-embed],.journey-sources article[data-seven-embed]:nth-of-type(even){display:flex;flex-direction:column;align-items:stretch;gap:1rem}.journey-chapter-heading{gap:.6rem}.journey-sources article:not([data-seven-embed]){padding-inline-start:.8rem}}
 @media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
 `;
@@ -119,15 +159,22 @@ export async function installJourneyPublicStories(output){
   const prefix=lang==='he'?'':'/'+lang;
   const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/influence/#music-archive',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
   const [play,close]=playerLabels[i];
-  const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
+  const renderScene=(([id,url,img,w,h,source,date,action,t,d])=>{
     const title=esc(t[i]);
     const playable=img&&url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
     const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:'';
     const box=playable?`<div class="journey-video-frame">${photo}<button type="button" data-seven-play data-seven-close="${esc(close)}" aria-expanded="false" aria-controls="journey-video-${id}" hidden>${esc(play)}</button><div id="journey-video-${id}" class="seven-media-slot" hidden></div></div>`:photo;
     const hook=playable?` data-seven-embed="https://www.youtube-nocookie.com/embed/${playable}" data-seven-player-title="${title}"`:'';
-    return `<article data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`;
-  }).join('');
-  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
+    return `<article data-journey-story="${id}"${hook}>${box}<div class="journey-scene-copy"><small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></div></article>`;
+  };
+  const chapterNav=chapters.map(([key,labels],n)=>`<a href="#film-${key}"><bdi>${String(n+1).padStart(2,'0')}</bdi> ${esc(labels[i])}</a>`).join('');
+  const futureLinks=[
+    ['/research/',['מחקר','Research','Исследования','البحث']],
+    ['/create/',['כלי יצירה','Creation tools','Инструменты творчества','أدوات الإبداع']],
+    ['/talk/',['Ask Igor · בינה מלאכותית','Ask Igor · AI','Ask Igor · ИИ','Ask Igor · الذكاء الاصطناعي']]
+  ].map(([url,label])=>`<a href="${prefix+url}">${esc(label[i])} ↗</a>`).join('');
+  const cards=chapters.map(([key,labels,ids],n)=>`<div class="journey-chapter" id="film-${key}" data-documentary-chapter="${key}"><header class="journey-chapter-heading"><small><bdi>${String(n+1).padStart(2,'0')} / 07</bdi></small><h3>${esc(labels[i])}</h3></header>${ids.length?ids.map(id=>renderScene(edition.find(row=>row[0]===id))).join(''):`<nav class="journey-future" aria-label="${esc(labels[i])}">${futureLinks}</nav>`}</div>`).join('');
+  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><nav class="journey-chapter-nav" aria-label="${esc(jump)}">${chapterNav}</nav><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
   const old=/<section\b[^>]+id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/i;
