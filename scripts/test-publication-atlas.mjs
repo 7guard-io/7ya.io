@@ -112,11 +112,30 @@ test('a family post keeps a public source without amplifying a child name or emb
 });
 
 
-test('Hebrew personal moments have seven real media previews before introductory cards',()=>{
+test('personal moments preserve their seven original previews and three distinct source-linked interviews',()=>{
   const html=fs.readFileSync('index.html','utf8');
   const section=html.match(/<section class="personal-moments"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
-  assert.equal((section.match(/<img\b/g)||[]).length,7);
+  const supplemental = /<a\b[^>]*data-recognition-source="[^"]+"[\s\S]*?<\/a>/g;
+  assert.equal((section.replace(supplemental,'').match(/<img\b/g)||[]).length,7);
+  for (const locale of ['', 'en/', 'ru/', 'ar/']) {
+    const document=fs.readFileSync(locale+'index.html','utf8');
+    const block=document.match(/<section class="personal-moments"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(block,locale);
+    const interviews=[...block.matchAll(supplemental)].map(m=>m[0]);
+    const ids=['AE5hDzLM5XU','3h-oEuW8GJI','EsaD-lVsKHc'];
+    assert.deepEqual(interviews.map(m=>m.match(/data-recognition-source="([^"]+)"/)[1]),ids,locale);
+    for (const [i,id] of ids.entries()) {
+      assert.ok(interviews[i].includes('https://www.youtube.com/watch?v='+id),locale+id);
+      assert.ok(interviews[i].includes('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'),locale+id);
+      if(locale) assert.doesNotMatch(interviews[i],/[\u0590-\u05ff]/u,locale+id);
+    }
+    const external=document.match(/<a class="audience-pulse-card" href="https:\/\/www\.youtube\.com\/shorts\/k9haTADKG3M"[^>]*>[\s\S]*?<\/a>/g);
+    assert.equal(external?.length,1,locale);
+    assert.match(external[0],/Nawan1|NAWAN1/);
+    assert.match(external[0],/17\.08\.2026|17 Aug 2026/);
+    if(locale) assert.doesNotMatch(external[0],/[\u0590-\u05ff]/u,locale+' external snapshot');
+  }
   assert.ok(html.indexOf(section)<html.indexOf('id="start-here"'));
   assert.equal((html.match(/id="personal-moments"/g)||[]).length,1);
 });
