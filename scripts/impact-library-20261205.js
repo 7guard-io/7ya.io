@@ -20,6 +20,15 @@
     return null;
   }
   function enablePlayers(scope){scope.querySelectorAll('[data-yi-embed]').forEach(b=>{if(embedURL(b.dataset.yiEmbed))b.hidden=false;});}
+  // Never hide a server-rendered stale notice; a visitor clock may be wrong.
+  function showStaleMetricool(){
+    document.querySelectorAll('[data-metricool-stale-after]').forEach(el=>{
+      const after=Number(el.dataset.metricoolStaleAfter);
+      if(Number.isFinite(after)&&Date.now()>after)el.hidden=false;
+    });
+  }
+  showStaleMetricool();
+  document.addEventListener('visibilitychange',showStaleMetricool);
   enablePlayers(document);
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('[data-yi-embed]');if(!b)return;
