@@ -262,6 +262,48 @@
       "date": "2025-08-23",
       "player": "https://www.instagram.com/p/DNulVGVWOO7/embed/",
       "evidence": "Official Instagram public embed matched exact object and uploader; canonical archive ledger title; playback unverified"
+    },
+    {
+      "id": "3u9j0U6ugf0",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=3u9j0U6ugf0",
+      "title": "איגור ופרצקי - מתחם טכנולוגי בשכונות מצוקה 🚀",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "image": "https://i.ytimg.com/vi/3u9j0U6ugf0/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/3u9j0U6ugf0",
+      "checked_at": "2026-12-09",
+      "featured": true,
+      "evidence": "Existing public owner-upload archive and official YouTube oEmbed exact title, author, thumbnail URL and embed ID matched; visual thumbnail review and playback pending"
+    },
+    {
+      "id": "hisArYLNszw",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=hisArYLNszw",
+      "title": "כילד שגדל בעוני היה לי ולהורים שלי נוח שלא אראה ערך בחומריות!",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "image": "https://i.ytimg.com/vi/hisArYLNszw/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/hisArYLNszw",
+      "checked_at": "2026-12-09",
+      "featured": true,
+      "evidence": "Existing public owner-upload archive and official YouTube oEmbed exact title, author, thumbnail URL and embed ID matched; visual thumbnail review and playback pending"
+    },
+    {
+      "id": "nEowNMk5IDc",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=nEowNMk5IDc",
+      "title": "הראיון המלא בערוץ היטיוב - אלוף אמיתי! 🇮🇱🏆 @Henry_legless",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "image": "https://i.ytimg.com/vi/nEowNMk5IDc/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/nEowNMk5IDc",
+      "checked_at": "2026-12-09",
+      "featured": true,
+      "evidence": "Existing public owner-upload archive and official YouTube oEmbed exact title, author, thumbnail URL and embed ID matched; visual thumbnail review and playback pending"
     }
   ]
 }
