@@ -31,6 +31,7 @@ import { installSpeakerRecording } from './speaker-leadership-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
 import { installCompactExperience } from './compact-personal-experience.mjs';
 import { installChapterGalleries } from './chapter-galleries-20261208.mjs';
+import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
 
 const root = process.cwd();
@@ -352,6 +353,7 @@ await installPersonalEditorial(output);
 await installLocaleSectionContinuity(output);
 await installCompactExperience(output);
 await installChapterGalleries(output);
+await installUsArchive(output);
 await installPublicFeedSubscription(output);
 
 const deploymentMeta = {
