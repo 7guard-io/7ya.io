@@ -381,3 +381,10 @@ test('recognition answers the visitor before exposing the full source trail',()=
   assert.equal((panel.match(/<li>/g)||[]).length,11);
  }
 });
+
+test('the lead recognition image uses the exact first-party packaged poster',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const first=recognitionPanel(locale).split('<details')[0];
+  assert.match(first,/src="\/assets\/recordings\/k9haTADKG3M\.jpg"/);
+ }
+});
