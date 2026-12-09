@@ -49,7 +49,7 @@
     "deploy:personal-static": "bash scripts/deploy-personal-static.sh",
     "build:meta-projection": "node scripts/build-meta-projection.mjs",
     "check:cloudflare-pages": "node scripts/check-cloudflare-pages-artifact.mjs",
-    "build:cloudflare": "npm run check-guide && npm run test:chat && npm run test:publication-atlas && node --test scripts/test-impact-library.mjs scripts/test-compact-personal-experience.mjs scripts/test-public-feed-subscription.mjs && npm run build:site && node --test scripts/test-us-archive-exhibit-20261209.mjs && npm run check:locale-routes && npm run check:cloudflare-pages && npm run check:artifact && npm run verify:artifact && node scripts/audit-public-projection.mjs",
+    "build:cloudflare": "npm run check-guide && npm run test:chat && npm run test:publication-atlas && node --test scripts/test-impact-library.mjs scripts/test-compact-personal-experience.mjs scripts/test-public-feed-subscription.mjs && npm run build:site && node --test scripts/test-us-archive-exhibit-20261209.mjs scripts/test-living-pages-20261209.mjs scripts/test-living-pages-artifact-20261209.mjs && npm run check:locale-routes && npm run check:cloudflare-pages && npm run check:artifact && npm run verify:artifact && node scripts/audit-public-projection.mjs",
     "check-content-os": "node scripts/check-content-os.mjs",
     "ci:full": "npm run ci:local",
     "build:ts": "tsc -p tsconfig.json",
