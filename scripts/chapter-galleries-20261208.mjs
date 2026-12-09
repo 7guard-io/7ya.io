@@ -32,7 +32,7 @@ const additionalOriginals=expandedOriginals.filter(r=>!featuredOriginals.some(x=
   const p=playerFor(r.url);if(!p)return [];
   const u=new URL(p.url);
   const yt=u.hostname==='www.youtube-nocookie.com'&&u.pathname.match(/^\/embed\/([\w-]{11})$/);
-  const tk=u.hostname==='www.tiktok.com'&&u.pathname.match(/^\/player\/v1\/(\d{19})$/)&&/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/\d{19}\/?$/.test(r.url);
+  const tk=u.hostname==='www.tiktok.com'&&/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/\d{19}\/?$/.test(r.url)&&u.pathname.match(/^\/player\/v1\/(\d{19})$/);
   const id=yt?.[1]||tk?.[1];
   if(!id||gallerySeen.has(id)||id==='hDcKJ46PBJ4')return [];
   gallerySeen.add(id);
