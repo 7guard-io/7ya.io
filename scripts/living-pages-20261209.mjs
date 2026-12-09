@@ -117,7 +117,7 @@ function reviewedExhibit(id){
 }
 function sceneItems(route){
  const base=profiles[route][2],extra=(relatedByRoute[route]||[]).map(reviewedExhibit);
- const urls=new Set();return [...base,...extra].filter(item=>{if(urls.has(item.url))return false;urls.add(item.url);return true;});
+ const urls=new Set(base.map(item=>item.url));return [...base,...extra.filter(item=>{if(urls.has(item.url))return false;urls.add(item.url);return true;})];
 }
 const playText={he:['לצפייה / האזנה כאן','סגירת נגן'],en:['Watch / listen here','Close player'],ru:['Смотреть / слушать здесь','Закрыть плеер'],ar:['شاهد / استمع هنا','أغلق المشغّل']};
 function playerFor(item){
