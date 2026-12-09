@@ -41,6 +41,14 @@ test('Journey is a source-led documentary in all four public editions', async ()
     assert.deepEqual([...section.matchAll(/data-documentary-chapter="([^"]+)"/g)].map(m=>m[1]),chapters);
     for(const key of chapters)assert.ok(section.includes('href="#film-'+key+'"')&&section.includes('id="film-'+key+'"'));
     assert.ok(section.includes('class="journey-future"'));
+    assert.equal((section.match(/class="journey-chapter-intro"/g)||[]).length,7);
+    const serviceChapter=section.slice(section.indexOf('id="film-service"'),section.indexOf('id="film-change"'));
+    assert.ok(serviceChapter.includes('id="service-archive"'));
+    assert.equal((html.match(/id="service-archive"/g)||[]).length,1);
+    assert.equal((serviceChapter.match(/class="service-exhibit"/g)||[]).length,2);
+    for(const asset of ['police-archive.webp','officer-course-excerpt.webp','ART2/235/169.html'])assert.ok(serviceChapter.includes(asset));
+    assert.ok(!serviceChapter.includes('class="service-film"'),'avoid repeating the documentary player');
+    assert.doesNotMatch(serviceChapter,/drive\.google\.com|\.pdf/);
     assert.deepEqual([...section.matchAll(/data-journey-story="([^"]+)"/g)].map(m=>m[1]),ids);
     assert.ok(html.includes('href="/styles/7ya-tokens.css?v=1"'));
     assert.ok(html.indexOf('id="journey-public-echo"')<html.indexOf('id="seven"'));

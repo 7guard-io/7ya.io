@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { journeyTranslations } from './journey-translations.mjs';
+import { serviceArchive, serviceStyle } from './service-archive-20261208.mjs';
 
 const langs=['he','en','ru','ar'];
 const intro=[
@@ -75,6 +76,15 @@ const chapters=[
  ['influence',['השפעה וקול ציבורי','Influence and public voice','Влияние и общественный голос','التأثير والصوت العام'],['fraud','tv','fatherhood','radio']],
  ['future',['העתיד','The future','Будущее','المستقبل'],[]]
 ];
+const chapterIntroductions=[
+ ['עדות מאוחרת על ראשית הדרך; התמונות כאן לקוחות מהראיונות, לא מאלבום הילדות.','Later testimony about the beginning; these images are from interviews, not a childhood album.','Поздние рассказы о начале пути; изображения из интервью, а не детского альбома.','شهادات لاحقة عن بداية المسيرة؛ الصور من المقابلات لا من ألبوم الطفولة.'],
+ ['איך שייכות וזהות קיבלו ביטוי בסיפור שפורסם לציבור.','How belonging and identity found expression in a publicly shared story.','Как принадлежность и идентичность отразились в публичной истории.','كيف ظهرت الهوية والانتماء في قصة نُشرت للجمهور.'],
+ ['תצלום במדים, תעודה מקורית מצומצמת ועדות אישית על המעבר לפרק הבא.','An archival uniform photograph, an original certificate excerpt and personal testimony about the next chapter.','Архивное фото в форме, фрагмент подлинного свидетельства и личный рассказ о следующем этапе.','صورة أرشيفية بالزي الرسمي ومقتطف من شهادة أصلية ورواية شخصية عن المرحلة التالية.'],
+ ['הדרך אל StartOn דרך הראיון, הסיקור החיצוני והסרטון על המרחבים לנוער.','The path to StartOn through an interview, independent coverage and a film about youth spaces.','Путь к StartOn через интервью, независимую публикацию и видео о пространствах для молодёжи.','الطريق إلى StartOn من خلال مقابلة وتغطية مستقلة وفيديو عن مساحات الشباب.'],
+ ['מוזיקה, שיתופי פעולה ותרבות — לא רק התפקידים הרשמיים.','Music, collaborations and culture — beyond formal roles.','Музыка, сотрудничество и культура — не только официальные роли.','الموسيقى والتعاون والثقافة، لا الأدوار الرسمية فقط.'],
+ ['איך סיפור אישי פוגש שיחה ציבורית. הופעה בתקשורת אינה כשלעצמה מדד להשפעה.','How a personal story meets public conversation. Media coverage alone is not a measure of impact.','Как личная история становится частью публичного разговора. Публикация сама по себе не измеряет влияние.','كيف تلتقي القصة الشخصية بالنقاش العام. التغطية الإعلامية وحدها ليست مقياساً للتأثير.'],
+ ['הפרק הפתוח: לקרוא מחקרים, ליצור ולשאול שאלות בעזרת כלי האתר.','The open chapter: explore research, create and ask questions with the site’s tools.','Открытая глава: читать исследования, создавать и задавать вопросы с помощью инструментов сайта.','الفصل المفتوح: استكشف الأبحاث وأبدع واطرح الأسئلة بأدوات الموقع.']
+];
 const sequence=chapters.flatMap(c=>c[2]);
 const edition=sequence.map(id=>[...stories,...addedStories,...extraStories].find(r=>r[0]===id));
 const playerLabels=[
@@ -106,17 +116,17 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-sources p{color:inherit;margin:.35rem 0;line-height:1.6}
 .journey-sources small{font-size:.82rem;color:var(--7ya-editorial-rust);overflow-wrap:anywhere}
 .journey-sources-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem);margin-block-start:1.5rem}
-.journey-sources article{min-inline-size:0;display:flex;flex-direction:column;padding:clamp(.75rem,2vw,1.25rem);border:1px solid var(--7ya-editorial-rule);border-radius:.25rem;overflow-wrap:anywhere}
-.journey-sources article[data-seven-embed]{background:var(--7ya-elevated);color:var(--7ya-human);border-color:var(--7ya-olive)}
-.journey-sources article[data-seven-embed] small,.journey-sources article[data-seven-embed] a{color:var(--7ya-gold)}
-.journey-sources article[data-journey-story="life"]{grid-column:span 2}
-.journey-sources article[data-journey-story="life"] h3{font-size:clamp(1.45rem,3vw,2.4rem)}
-.journey-sources img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--7ya-obsidian);border-radius:.2rem}
-.journey-sources article[data-journey-story="life"] img{aspect-ratio:16/9}
+.journey-sources article[data-journey-story]{min-inline-size:0;display:flex;flex-direction:column;padding:clamp(.75rem,2vw,1.25rem);border:1px solid var(--7ya-editorial-rule);border-radius:.25rem;overflow-wrap:anywhere}
+.journey-sources article[data-journey-story][data-seven-embed]{background:var(--7ya-elevated);color:var(--7ya-human);border-color:var(--7ya-olive)}
+.journey-sources article[data-journey-story][data-seven-embed] small,.journey-sources article[data-journey-story][data-seven-embed] a{color:var(--7ya-gold)}
+.journey-sources article[data-journey-story][data-journey-story="life"]{grid-column:span 2}
+.journey-sources article[data-journey-story][data-journey-story="life"] h3{font-size:clamp(1.45rem,3vw,2.4rem)}
+.journey-sources .journey-video-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--7ya-obsidian);border-radius:.2rem}
+.journey-sources article[data-journey-story][data-journey-story="life"] img{aspect-ratio:16/9}
 .journey-sources a,.journey-sources-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;max-width:100%;overflow-wrap:anywhere}
 .journey-sources a{margin-top:auto;color:var(--7ya-editorial-rust)}
 .journey-sources a:focus-visible{outline:3px solid var(--7ya-editorial-rust);outline-offset:3px}
-.journey-sources article[data-seven-embed] a:focus-visible,main>.hero a:focus-visible{outline:3px solid var(--7ya-signal);outline-offset:3px}
+.journey-sources article[data-journey-story][data-seven-embed] a:focus-visible,main>.hero a:focus-visible{outline:3px solid var(--7ya-signal);outline-offset:3px}
 .journey-source-path{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .85rem;border-block-start:1px solid var(--7ya-editorial-rule);margin-block-start:1.5rem;padding-block-start:.75rem}
 .journey-source-path strong{width:100%;color:var(--7ya-obsidian)}
 .journey-video-frame{position:relative;margin-block-end:.75rem}
@@ -139,23 +149,28 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-chapter{scroll-margin-block-start:5rem;padding-block:clamp(2rem,6vw,5rem);border-block-start:1px solid var(--7ya-editorial-rule)}
 .journey-chapter-heading{display:flex;gap:1rem;align-items:baseline;margin-block-end:1.5rem}
 .journey-chapter-heading h3{font-size:clamp(2rem,5vw,4.5rem);line-height:1.12;margin:0}
-.journey-sources article,.journey-sources article[data-seven-embed]{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3rem);border:0;border-radius:0;background:transparent;color:inherit;padding:0;margin-block:1.5rem 3rem;box-shadow:none}
-.journey-sources article[data-seven-embed] small,.journey-sources article[data-seven-embed] a{color:var(--7ya-editorial-rust)}
-.journey-sources article:not([data-seven-embed]){display:block;max-inline-size:65ch;border-inline-start:2px solid var(--7ya-editorial-rule);padding-inline-start:1.25rem}
-.journey-sources article[data-seven-embed]:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
-.journey-sources article[data-seven-embed]:nth-of-type(even) .journey-video-frame{grid-column:2;grid-row:1}
-.journey-sources article[data-seven-embed]:nth-of-type(even) .journey-scene-copy{grid-column:1;grid-row:1}
-.journey-sources article[data-journey-story="life"]{display:block;max-inline-size:70rem}
-.journey-sources article[data-journey-story="life"] .journey-scene-copy{max-inline-size:68ch}
-.journey-sources img{aspect-ratio:16/9;object-fit:contain}
+.journey-sources article[data-journey-story],.journey-sources article[data-journey-story][data-seven-embed]{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3rem);border:0;border-radius:0;background:transparent;color:inherit;padding:0;margin-block:1.5rem 3rem;box-shadow:none}
+.journey-sources article[data-journey-story][data-seven-embed] small,.journey-sources article[data-journey-story][data-seven-embed] a{color:var(--7ya-editorial-rust)}
+.journey-sources article[data-journey-story]:not([data-seven-embed]){display:block;max-inline-size:65ch;border-inline-start:2px solid var(--7ya-editorial-rule);padding-inline-start:1.25rem}
+.journey-sources article[data-journey-story][data-seven-embed]:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+.journey-sources article[data-journey-story][data-seven-embed]:nth-of-type(even) .journey-video-frame{grid-column:2;grid-row:1}
+.journey-sources article[data-journey-story][data-seven-embed]:nth-of-type(even) .journey-scene-copy{grid-column:1;grid-row:1}
+.journey-sources article[data-journey-story][data-journey-story="life"]{display:block;max-inline-size:70rem}
+.journey-sources article[data-journey-story][data-journey-story="life"] .journey-scene-copy{max-inline-size:68ch}
+.journey-sources .journey-video-frame img{aspect-ratio:16/9;object-fit:contain}
 .journey-scene-copy h3{font-size:clamp(1.45rem,3vw,2.6rem)}
 .journey-video-frame{margin:0;min-inline-size:0}
 .journey-future{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
-.journey-sources article[data-seven-embed] a:focus-visible{outline-color:var(--7ya-editorial-rust)}
+.journey-sources article[data-journey-story][data-seven-embed] a:focus-visible{outline-color:var(--7ya-editorial-rust)}
+.journey-chapter-intro{max-inline-size:65ch;margin-block:-.5rem 2rem!important;font-size:clamp(1rem,1.6vw,1.2rem)}
+.journey-chapter .service-archive{width:100%;margin-block:1rem 2.5rem;border:0;padding:0;background:transparent}
+.journey-chapter .service-archive .service-exhibit{background:#fffdf7}
+.journey-chapter .service-archive .service-exhibit-image{display:block;margin:0}
+.journey-chapter .service-archive .service-exhibit-image img{aspect-ratio:auto}
 #journey-public-echo{scroll-margin-block-start:4rem}
-@media(max-width:700px){.journey-sources article[data-seven-embed],.journey-sources article[data-seven-embed]:nth-of-type(even){display:flex;flex-direction:column;align-items:stretch;gap:1rem}.journey-chapter-heading{gap:.6rem}.journey-sources article:not([data-seven-embed]){padding-inline-start:.8rem}}
+@media(max-width:700px){.journey-sources article[data-journey-story][data-seven-embed],.journey-sources article[data-journey-story][data-seven-embed]:nth-of-type(even){display:flex;flex-direction:column;align-items:stretch;gap:1rem}.journey-chapter-heading{gap:.6rem}.journey-sources article[data-journey-story]:not([data-seven-embed]){padding-inline-start:.8rem}}
 @media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
+@media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story][data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
 `;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
@@ -182,7 +197,7 @@ export async function installJourneyPublicStories(output){
     ['/create/',['כלי יצירה','Creation tools','Инструменты творчества','أدوات الإبداع']],
     ['/talk/',['Ask Igor · בינה מלאכותית','Ask Igor · AI','Ask Igor · ИИ','Ask Igor · الذكاء الاصطناعي']]
   ].map(([url,label])=>`<a href="${prefix+url}">${esc(label[i])} ↗</a>`).join('');
-  const cards=chapters.map(([key,labels,ids],n)=>`<div class="journey-chapter" id="film-${key}" data-documentary-chapter="${key}"><header class="journey-chapter-heading"><small><bdi>${String(n+1).padStart(2,'0')} / 07</bdi></small><h3>${esc(labels[i])}</h3></header>${ids.length?ids.map(id=>renderScene(edition.find(row=>row[0]===id))).join(''):`<nav class="journey-future" aria-label="${esc(labels[i])}">${futureLinks}</nav>`}</div>`).join('');
+  const cards=chapters.map(([key,labels,ids],n)=>`<div class="journey-chapter" id="film-${key}" data-documentary-chapter="${key}"><header class="journey-chapter-heading"><small><bdi>${String(n+1).padStart(2,'0')} / 07</bdi></small><h3>${esc(labels[i])}</h3></header><p class="journey-chapter-intro">${esc(chapterIntroductions[n][i])}</p>${key==='service'?serviceArchive(lang,{documentary:true}):''}${ids.length?ids.map(id=>renderScene(edition.find(row=>row[0]===id))).join(''):`<nav class="journey-future" aria-label="${esc(labels[i])}">${futureLinks}</nav>`}</div>`).join('');
   const block=`<section class="journey-sources" id="journey-public-echo" data-human-reel tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><nav class="journey-chapter-nav" aria-label="${esc(jump)}">${chapterNav}</nav><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
@@ -195,7 +210,7 @@ export async function installJourneyPublicStories(output){
   const translate=fragment=>fragment.replace(/>([^<]+)</g,(whole,value)=>words.has(value.trim())?'> '+esc(words.get(value.trim()))+' <':whole)
      .replace(/aria-label="שבעת פרקי המסע"/g,()=>`aria-label="${esc(words.get('שבעת פרקי המסע'))}"`);
   const local=words?s.replace(/<section\b[^>]*id="(?:seven|work)"[^>]*>[\s\S]*?<\/section>/gi,translate):s;
-  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace(/<a class="btn primary" href="#seven">[^<]*<\/a>/,`<a class="btn primary journey-sources-jump" href="#journey-public-echo">${jump} ↓</a>`))+block).replace('</head>',`<link rel="stylesheet" href="/styles/7ya-tokens.css?v=1"><style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
+  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace(/<a class="btn primary" href="#seven">[^<]*<\/a>/,`<a class="btn primary journey-sources-jump" href="#journey-public-echo">${jump} ↓</a>`))+block).replace('</head>',`<link rel="stylesheet" href="/styles/7ya-tokens.css?v=1">${serviceStyle}<style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
   await fs.writeFile(file,next);
  }
 }
