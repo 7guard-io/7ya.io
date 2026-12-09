@@ -19,7 +19,8 @@
       "label_ar": "جيسي كوهين وحولون",
       "items": [
         "neighborhood",
-        "interview-nx"
+        "interview-nx",
+        "return-interview"
       ]
     },
     {
@@ -59,7 +60,8 @@
       "items": [
         "starton",
         "neighborhood",
-        "interview-nx"
+        "interview-nx",
+        "starton-video"
       ]
     },
     {
@@ -74,7 +76,9 @@
         "music-excel",
         "music-bizzi",
         "music-supa",
-        "vibe"
+        "vibe",
+        "studio-portrait",
+        "channel13-interview"
       ]
     }
   ]

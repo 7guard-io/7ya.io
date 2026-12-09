@@ -18,7 +18,8 @@
       "label_ru": "Джесси Коэн и Холон",
       "label_ar": "جيسي كوهين وحولون",
       "items": [
-        "interview-nx"
+        "interview-nx",
+        "return-interview"
       ]
     },
     {
@@ -38,7 +39,8 @@
       "label_ru": "StartOn",
       "label_ar": "StartOn",
       "items": [
-        "starton"
+        "starton",
+        "starton-video"
       ]
     },
     {
@@ -48,7 +50,9 @@
       "label_ru": "Публичный голос",
       "label_ar": "الصوت العام",
       "items": [
-        "podcast"
+        "podcast",
+        "studio-portrait",
+        "channel13-interview"
       ]
     },
     {

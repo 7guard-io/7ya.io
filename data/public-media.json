@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Existing reviewed public archive; no new original files claimed",
+  "scope": "Reviewed public archive, including previously published portrait and recording stills; no new private originals claimed",
   "records": [
     {
       "id": "roots",
@@ -395,6 +395,126 @@
       ],
       "impact": null,
       "sha256": "f077398ff68fd65dfc2f80561b6f66f9d881fb9bbefeb68f5fdfa7a07236fd5d"
+    },
+    {
+      "id": "studio-portrait",
+      "src": "/assets/igor-home-portrait-20260712.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1600,
+      "height": 1600,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "דיוקן באולפן",
+      "caption_en": "Studio portrait",
+      "caption_ru": "Студийный портрет",
+      "caption_ar": "صورة في الاستوديو",
+      "alt": "דיוקן באולפן",
+      "source": "https://commons.wikimedia.org/w/index.php?title=File:Igor_vepretski-_Israeli_entrepreneur_and_founder_of_Starton_nonprofit_organisation.png&oldid=912124419",
+      "rights": "cc0",
+      "credit": "Wikimedia Commons / Igorvepretski / CC0",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "5403ce8a82baf1e0440ab238702e4398b36ec595389e196e0ed24ff3ccb00ef4"
+    },
+    {
+      "id": "starton-video",
+      "src": "/assets/recordings/SOx8DUXFIEw.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/SOx8DUXFIEw.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "StartOn בווידאו",
+      "caption_en": "StartOn on video",
+      "caption_ru": "StartOn на видео",
+      "caption_ar": "StartOn في الفيديو",
+      "alt": "StartOn בווידאו",
+      "source": "https://www.youtube.com/watch?v=SOx8DUXFIEw",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / StartOn / YouTube",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "ad91af005224ce52720be8b01ff1a0ffc2753ecec972d50d7f1057dcaf331cfc"
+    },
+    {
+      "id": "return-interview",
+      "src": "/assets/recordings/O3v309CA4ao.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/O3v309CA4ao.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ריאיון על החזרה לג׳סי כהן",
+      "caption_en": "Interview about returning to Jesse Cohen",
+      "caption_ru": "Интервью о возвращении в Джесси Коэн",
+      "caption_ar": "مقابلة عن العودة إلى جيسي كوهين",
+      "alt": "ריאיון על החזרה לג׳סי כהן",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 / YouTube",
+      "tags": [
+        "jersey"
+      ],
+      "chapters": [
+        "jersey"
+      ],
+      "impact": null,
+      "sha256": "d52484ec265d676970aa4b124ab3674cc27b59bfe22c7fce3d900c117dbe1c37"
+    },
+    {
+      "id": "channel13-interview",
+      "src": "/assets/recordings/AE5hDzLM5XU.webp",
+      "srcset": null,
+      "poster": "/assets/recordings/AE5hDzLM5XU.webp",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ריאיון בערוץ 13",
+      "caption_en": "Channel 13 interview",
+      "caption_ru": "Интервью на 13-м канале",
+      "caption_ar": "مقابلة على القناة 13",
+      "alt": "ריאיון בערוץ 13",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 / Igor Vepretski / YouTube",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "64b72ade1ca2716223f6e59dc45600b42835a19336c84db2d168b3b0285e56b2"
     }
   ]
 }
