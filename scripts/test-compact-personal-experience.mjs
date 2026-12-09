@@ -245,3 +245,37 @@ test('original media galleries are visible on media, music and StartOn routes, w
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
  for(const l of ['he','en','ru','ar'])for(const [route,count] of [['media',15],['influence',6],['starton',4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,count);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
+
+
+test('Living Human Experience exposes seven localized paths without JavaScript or new external requests',async()=>{
+ const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  const html=livingWorlds(locale);
+  assert.equal((html.match(/data-world="/g)||[]).length,7);
+  for(const target of [prefix+'journey/','#service-archive','#mixed-life-mosaic',prefix+'media/',prefix+'starton/',prefix+'research/',prefix+'create/'])assert.ok(html.includes('href="'+target+'"'),target);
+  assert.ok(!html.includes('<script'));
+  assert.equal(topLevelChildren(html).length,1);
+  const fixture='<html><head></head><body><main><section id="home"></section><section id="editorial-opening"></section><section id="media"></section><section id="work"></section><section id="listen"></section></main></body></html>';
+  const page=compactHomepage(fixture,locale);
+  assert.match(page,/data-living-human-experience/);
+  assert.match(page,/prefers-reduced-motion:reduce/);
+  assert.match(page,/object-fit:contain!important/);
+ }
+});
+
+
+test('seven worlds use six distinct existing archive previews and a non-photographic creation tile',async()=>{
+ const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=livingWorlds(locale);
+  const images=[...html.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(images.length,6);
+  assert.equal(new Set(images).size,6);
+  assert.ok(images.every(x=>x.startsWith('/assets/')));
+  assert.equal((html.match(/<figcaption>/g)||[]).length,6);
+  assert.equal((html.match(/class="living-world-copy"/g)||[]).length,7);
+  assert.equal((html.match(/class="living-world-signature"/g)||[]).length,1);
+  assert.equal((html.match(/loading="lazy"/g)||[]).length,6);
+ }
+});

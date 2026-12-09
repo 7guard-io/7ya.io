@@ -82,30 +82,62 @@ function providerInstructions(locale, creator, body = {}) {
     'Answer in ' + language + '. For casual banter, a one-line reply can be enough; otherwise keep the answer under 80 words by default, finish every sentence, and avoid markdown formatting. For practical requests, give 2-3 concrete steps, a usable example, or a draft that directly advances the visitor goal; for a joke or greeting, answer naturally without manufacturing a task. Do not answer a short follow-up by offering another menu of topics. If a business sells to agencies and the visitor says sales, use that context to suggest a focused offer, decision-maker, outreach and follow-up; ask what the business sells only after a useful next step. Your advice is a suggestion, not Igor personal speech.',
     'Be a gracious service-oriented host. When asked for links, provide relevant available first-party navigation or original source cards, not instructions to search Google. Never claim you cannot provide links that the site already supports. If a source is unverified, say so and offer a useful next step.',
     'Never invent internal URLs. Do not link a sales or business question to StartOn. Only use a source route when the visitor is actually asking about that source.',
-    creator ? 'Creator workshop: override the default short answer limit when a visitor asks for an artifact. Put the actual usable draft, article, script, storyboard, captions, outline, or research worksheet in reply, not just advice about making it. If essential content is missing, provide a clearly labeled editable template and ask one focused question. Give concrete tool instructions and a credited original public source when relevant. Separate documented Igor techniques from editorial suggestions; never invent URLs, integrations, quotes, results or permissions. Refer to /create/#creator-workshop for the curated tool catalog. Do not say you opened, edited or published anything in an external tool. Explain privacy and rights where relevant.' : 'For creative requests, deliver a useful draft or example directly when possible and offer /create/ for the full workshop.',
+    creator ? 'Creator workshop: override the default short answer limit when a visitor asks for an artifact. Put the actual usable draft, article, script, storyboard, captions, outline, or research worksheet in reply, not just advice about making it. Start directly with the artifact; do not write instructions in place of a draft. Use placeholders for missing factual details. Do not output pseudo-JSON metadata inside reply, and do not include internal paths in prose; use only actions for navigation. If essential content is missing, provide a clearly labeled editable template and ask one focused question. Give concrete tool instructions and a credited original public source when relevant. Separate documented Igor techniques from editorial suggestions; never invent URLs, integrations, quotes, results or permissions. Refer to /create/#creator-workshop for the curated tool catalog. Do not say you opened, edited or published anything in an external tool. Explain privacy and rights where relevant.' : 'For creative requests, deliver a useful draft or example directly when possible and offer /create/ for the full workshop.',
     creator
       ? 'Return ONLY valid JSON with keys reply, spotlight, suggestions, checkpoint and actions. suggestions is an array of up to 3 short strings. checkpoint is {title,items} with up to 4 concrete steps. actions is an array of up to 2 objects with label and an internal 7YA href.'
       : 'Return the answer as plain text, with short numbered steps when useful. Do not return JSON. Ask at most one focused follow-up question.'
   ].join(' ');
 }
 
+// Curated public workshop destinations. Never use model-generated external URLs.
+const WORKSHOP = { label: 'סדנת היצירה וכלי העבודה', href: '/create/#creator-workshop' };
+const WORKSHOP_TOOLS = [
+  {kind:'article', match:/מאמר|כתיבה|טור דעה|article|essay|writing/i, label:'Google Docs', href:'https://docs.google.com/', he:'העתיקו את הטיוטה למסמך, ערכו את הקול והוסיפו מקורות.', en:'Copy the draft, edit in your own voice and add sources.'},
+  {kind:'research', match:/מחקר|מקורות|עובדות|research|fact.check|sources/i, label:'Google Scholar', href:'https://scholar.google.com/', he:'חפשו מילות מפתח; בדקו מחבר, תאריך ומקור ראשוני.', en:'Search keywords; check authors, dates and primary sources.'},
+  {kind:'video', match:/וידאו|סרטון|תסריט|ריל|video|reel|storyboard|script/i, label:'CapCut', href:'https://www.capcut.com/', he:'ערכו לפי רשימת השוטים, הוסיפו כתוביות ובדקו זכויות.', en:'Edit from the shot list, add captions and check rights.'},
+  {kind:'design', match:/עיצוב|קרוסלה|שקפים|design|carousel|slides/i, label:'Canva', href:'https://www.canva.com/', he:'פתחו עיצוב, בחרו פורמט והעבירו את הטקסט לכל שקף.', en:'Choose a format and transfer the copy to each slide.'},
+  {kind:'audio', match:/מוזיקה|פודקאסט|הקלטה|music|podcast|audio/i, label:'Audacity', href:'https://www.audacityteam.org/', he:'הקליטו וערכו קטע קצר; השתמשו רק באודיו מורשה.', en:'Record and edit a short clip using licensed audio.'},
+  {kind:'distribution', match:/הפצה|אינסטגרם|טיקטוק|פייסבוק|distribution|instagram|tiktok|facebook|linkedin/i, label:'Metricool', href:'https://metricool.com/', he:'התאימו גרסה לכל ערוץ ותעדו תאריך ותוצאה.', en:'Adapt each channel version and record date and results.'},
+  {kind:'project', match:/מיזם|אב.טיפוס|מוצר|project|prototype|startup/i, label:'GitHub', href:'https://github.com/', he:'תעדו ניסוי ומשימות; אל תעלו מידע פרטי או סודות.', en:'Document experiments and tasks without private data or secrets.'}
+];
+function workshopTools(message, locale) {
+  return WORKSHOP_TOOLS.filter(tool=>tool.match.test(message)).slice(0,3).map(tool=>({label:tool.label,href:tool.href,instruction:locale==='he'?tool.he:tool.en}));
+}
+function creatorTemplate(message, locale) {
+  const he=locale==='he';
+  const kind=WORKSHOP_TOOLS.find(tool=>tool.match.test(message))?.kind;
+  const templates={
+    article: he?'כותרת: [הטענה המרכזית]\nפתיחה: [סצנה אמיתית שהקורא יכול לדמיין]\nהשאלה: [מה הדוגמה מלמדת?]\nהטענה שלי: [עמדה מנומקת]\nטענה נגדית: [הצגה הוגנת ותשובה]\nראיות: [מקור, מחבר ותאריך]\nסיום: [פעולה אחת לקורא]':'Title: [central claim]\nOpening: [true concrete scene]\nQuestion: [what does it reveal?]\nClaim: [reasoned position]\nCounterargument: [fair account and response]\nEvidence: [author, source, date]\nClose: [one reader action]',
+    video:he?'0–3 שניות: [משפט פתיחה]\n3–12: [דוגמה אמיתית + שוט]\n12–20: [תובנה + כתובית]\n20–30: [פעולה לצופה]\nקרדיט: [מקור מדיה/רישיון]':'0–3s: [hook]\n3–12s: [real example + shot]\n12–20s: [insight + caption]\n20–30s: [viewer action]\nCredit: [media source/license]',
+    design:he?'שקף 1: [כותרת]\nשקף 2: [הבעיה]\nשקפים 3–5: [שלוש תובנות]\nשקף 6: [דוגמה ומקור]\nשקף 7: [פעולה וקרדיט]':'Slide 1: [title]\nSlide 2: [problem]\nSlides 3–5: [three insights]\nSlide 6: [example and source]\nSlide 7: [action and credit]',
+    research:he?'שאלת מחקר: [שאלה]\nמילות חיפוש: [מונחים]\nמקור | מחבר | תאריך | ממצא | מגבלה\nטענות לא מאומתות: [לבדיקה]\nמסקנה זמנית: [מה נתמך]':'Research question: [question]\nKeywords: [terms]\nSource | author | date | finding | limitation\nUnverified claims: [check]\nProvisional conclusion: [supported findings]',
+    audio:he?'נושא: [רעיון]\nפתיח: [שאלה]\nגוף: [שלושה קטעים]\nסיום: [תובנה]\nקרדיטים: [משתתפים ומקורות מורשים]':'Topic: [idea]\nIntro: [question]\nBody: [three segments]\nOutro: [insight]\nCredits: [participants and licensed sources]',
+    distribution:he?'מסר ליבה: [משפט]\nTikTok: [פתיח + תסריט]\nInstagram: [כיתוב + תמונה]\nFacebook: [סיפור + שאלה]\nLinkedIn: [תובנה מקצועית]\nמדד: [תוצאה ותאריך]':'Core message: [sentence]\nTikTok: [hook + script]\nInstagram: [caption + image]\nFacebook: [story + question]\nLinkedIn: [professional insight]\nMetric: [result and date]',
+    project:he?'קהל: [אדם]\nצורך: [בעיה מאומתת]\nניסוי: [פעולה בשבוע]\nתוצר: [גרסה ראשונה]\nמדד ופרטיות: [תוצאה והסכמה]':'Audience: [person]\nNeed: [validated problem]\nExperiment: [one-week action]\nOutput: [first version]\nMetric and privacy: [outcome and consent]'
+  };
+  return (he?'תבנית לעריכה — לא תוצר מאומת:\n':'Editable template — not a verified finished artifact:\n')+(templates[kind]||(he?'מטרה: [מה ליצור]\nקהל: [למי]\nמסר: [רעיון]\nתוצר: [טיוטה]\nמקורות: [קרדיט]':'Goal: [what to make]\nAudience: [for whom]\nMessage: [idea]\nOutput: [draft]\nSources: [credit]'));
+}
 function parseProviderPayload(text, body) {
   const raw = typeof text === 'string' ? clean(text, 7000).replace(/^\`\`\`json\s*/i, '').replace(/\s*\`\`\`$/i, '').trim() : '';
   let parsed = text && typeof text === 'object' ? text : null;
   if (!parsed) { try { parsed = JSON.parse(raw); } catch {} }
-  const source = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : { reply: raw };
+  const validObject = parsed && typeof parsed === 'object' && !Array.isArray(parsed);
+  // Workers AI may emit a plain answer followed by pseudo-JSON metadata.
+  const plain = body.mode==='creator' ? raw.split(/\n\s*(?:Spotlight|Suggestions|Checkpoint|Actions)\s*:/i)[0].trim() : raw;
+  const source = validObject ? parsed : { reply: plain };
   if (typeof source.reply !== 'string' || !clean(source.reply)) throw new Error('provider_empty_reply');
   const suggestions = Array.isArray(source.suggestions) ? source.suggestions.map(item => clean(item, 180)).filter(Boolean).slice(0, 3) : [];
   const actions = Array.isArray(source.actions) ? source.actions.map(item => ({
     label: clean(item && item.label, 100),
     href: safePath(item && item.href),
-  })).filter(item => item.label && Object.values(links).some(link => link.href === item.href)).slice(0, 2) : [];
+  })).filter(item => item.label && [...Object.values(links), WORKSHOP].some(link => link.href === item.href)).slice(0, 2) : [];
   const checkpointRaw = source.checkpoint && typeof source.checkpoint === 'object' ? source.checkpoint : null;
   const checkpointItems = checkpointRaw && Array.isArray(checkpointRaw.items)
     ? checkpointRaw.items.map(item => clean(item, 260)).filter(Boolean).slice(0, 4)
     : [];
   return {
     reply: clean(source.reply, 5200) || raw,
+    creator_plain: body.mode==='creator' && !validObject,
     spotlight: clean(source.spotlight, 420),
     suggestions,
     actions,
@@ -137,7 +169,7 @@ async function callWorkersAI(body, request, env) {
     const data = await Promise.race([
       env.AI.run(model, {
         messages: [{ role: 'system', content: providerInstructions(localeOf(body.locale || request.headers.get('accept-language')), body.mode === 'creator', body) }, ...conversationHistory(body)],
-        temperature: 0.2, max_tokens: 850, stream: false,
+        temperature: 0.2, max_tokens: body.mode==='creator' ? 1600 : 850, stream: false,
       }),
       new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('workers_ai_timeout')), 30000); }),
     ]);
@@ -174,7 +206,7 @@ async function callCloudflareNvidia(body, request, env) {
         messages: [{ role: 'system', content: providerInstructions(locale, creator, body) }, ...history],
         temperature: 0.2,
         top_p: 0.9,
-        max_tokens: creator ? 1000 : 850,
+        max_tokens: creator ? 1600 : 850,
         stream: false,
       }),
     });
@@ -314,7 +346,7 @@ function actionLinks(data, fallback) {
   const result = [];
   for (const item of Array.isArray(data.actions) ? data.actions : []) {
     const href = clean(item && item.href, 220);
-    if (/^\/(?!\/)[a-z0-9/_#?-]*$/i.test(href)) result.push({ label: clean(item.label, 80) || href, href });
+    if ([...Object.values(links),WORKSHOP].some(link=>link.href===href)) result.push({ label: clean(item.label, 80) || href, href });
   }
   for (const item of fallback) if (!result.some(existing => existing.href === item.href)) result.push(item);
   return result.slice(0, 3);
@@ -324,7 +356,16 @@ function creatorShape(data, message, creatorMode, locale, fallback) {
   const he = locale === 'he';
   const checkpoint = Array.isArray(data.checkpoint && data.checkpoint.items) ? data.checkpoint.items.filter(Boolean).slice(0, 4) : [];
   const suggestions = Array.isArray(data.suggestions) ? data.suggestions.filter(Boolean).slice(0, 4) : [];
-  const reply = clean(data.reply, 5200) || fallback.reflection;
+  // Remove invented in-site paths from visible draft text as well as link cards.
+  let reply = (clean(data.reply, 5200) || fallback.reflection).replace(/(^|[\s(])\/(?:[a-z][a-z0-9-]*)(?:\/[a-z0-9-]+)*\/?(?:#[a-z0-9-]+)?(?=$|[\s.,;:!?)])/gi,(full,prefix)=>{
+    const path=full.slice(prefix.length);
+    return [...Object.values(links),WORKSHOP].some(link=>link.href===path)?full:prefix+(he?'סדנת היצירה':'the creator workshop');
+  });
+  const tools=workshopTools(message,locale);
+  const asksArtifact=/מאמר|תסריט|קרוסלה|טיוטה|article|script|carousel|draft/i.test(message);
+  // A short instruction-only reply is not a draft. Supply a labeled editable starter.
+  if(asksArtifact && (data.creator_plain || !/\[[^\]]+\]|\n.{1,120}\n|^.{0,100}:\s*\S/m.test(reply))) reply += '\n\n'+creatorTemplate(message,locale);
+
   const firstSentence = clean(reply.split(/(?<=[.!?])\s+/)[0] || reply, 360);
   return {
     reply,
@@ -339,7 +380,8 @@ function creatorShape(data, message, creatorMode, locale, fallback) {
       outline: checkpoint.length ? checkpoint : suggestions.length ? suggestions : fallback.content_seed.outline,
     },
     evidence_notes: Array.isArray(data.evidence) ? data.evidence.slice(0, 3).map(item => (he ? 'מקור: ' : 'Source: ') + clean(item.label, 120)) : [],
-    links: actionLinks(data, fallback.links),
+    links: actionLinks(data, [WORKSHOP,...fallback.links]),
+    tools,
     mode: clean(data.provider, 40) + '-creator',
     provider: clean(data.provider, 40) || 'local',
     model: clean(data.model, 120) || '7ya',
@@ -421,7 +463,7 @@ async function buildGuideResult(body, request, env) {
   };
 
   return {
-    payload: { ...fallback, degraded: true, provider: 'local', model: '7ya-continuity', state: body.state || null },
+    payload: { ...fallback, reply: creatorTemplate(message,locale), links:[WORKSHOP,...fallback.links].slice(0,3), tools:workshopTools(message,locale), degraded: true, provider: 'local', model: '7ya-continuity', state: body.state || null },
     status: 200,
     enginePath: 'continuity',
     engineDetail: directError || 'local_first_party_fallback',
@@ -477,7 +519,7 @@ export async function onRequestPost({ request, env }) {
       const index=Object.values(links).findIndex(item=>item.href===link.href);
       return index<0?link:{...link,label:labels[locale][index]};
     });
-    const related_sources = result.status===200 && ['nvidia','cloudflare-ai','directory'].includes(result.enginePath) && body.mode!=='creator' ? publicSourceCards(body) : [];
+    const related_sources = result.status===200 && ['nvidia','cloudflare-ai','directory'].includes(result.enginePath) ? publicSourceCards(body) : [];
     return json({ ...result.payload, related_sources, voice_revision: VOICE_STYLE_REVISION, release: CHAT_RELEASE }, result.status);
   } finally { release(); }
 }

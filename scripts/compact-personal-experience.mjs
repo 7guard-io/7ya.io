@@ -51,6 +51,133 @@ const humanCopy={
  ru:['Игорь Вепрецкий','От своего района к сцене. От сцены к делу.','Моя история моим голосом','Музыка','Юмор','StartOn','Спросите Игоря','ИИ на основе публичных источников'],
  ar:['إيغور فيبريتسكي','من الحي إلى المسرح. ومن المسرح إلى العمل.','قصتي بصوتي','موسيقى','فكاهة','StartOn','اسأل إيغور','ذكاء اصطناعي يستند إلى مصادر عامة']
 };
+
+const worldsCopy={
+ he:['שבעה עולמות. סיפור חיים אחד.','שורשים','השירות','רגעי החיים','מוזיקה','עשייה חברתית','מחשבה ומחקר','יצירה משלכם'],
+ en:['Seven worlds. One life story.','Roots','Service','Life moments','Music','Social action','Thought and research','Create your own'],
+ ru:['Семь миров. Одна история жизни.','Истоки','Служба','Моменты жизни','Музыка','Общественные дела','Мысль и исследования','Ваше творчество'],
+ ar:['سبعة عوالم. قصة حياة واحدة.','الجذور','الخدمة','لحظات الحياة','الموسيقى','العمل الاجتماعي','الفكر والبحث','إبداعكم']
+};
+const worldTargets=[
+ ['roots','journey/','#a68b65'],
+ ['service','#service-archive','#69795d'],
+ ['moments','#mixed-life-mosaic','#a7765d'],
+ ['vibe','media/','#b98a74'],
+ ['impact','starton/','#658b81'],
+ ['mind','research/','#8395b0'],
+ ['create','create/','#d6c29c']
+];
+const worldImages=[
+ ['/assets/recordings/xyNS6o07uEo.webp','NDI · YouTube'],
+ ['/assets/service-archive-20261208/police-archive.webp','7YA · Archive'],
+ ['/assets/recordings/5qxA4hgUhV8.jpg','Igor Vepretski · YouTube'],
+ ['/assets/personal-moments-20261204/jRjZjpqAgEw.webp','BIZZI · NAWAN'],
+ ['/assets/personal-moments-20261204/SOx8DUXFIEw.webp','StartOn · YouTube'],
+ ['/assets/personal-hero-20260716/igor-executive.webp','7YA · Archive']
+];
+const worldDescriptions={
+ he:['לגדול, להשתנות ולמצוא את המקום שלי.','רגעים ותעודות משנות השירות.','הומור, אנשים והחיים שבין הכותרות.','הקול שלי, גם מחוץ למילים.','מהשכונה בחזרה אל הקהילה.','רעיונות, שאלות ומחקר פתוח.','קחו השראה והפכו אותה ליצירה משלכם.'],
+ en:['Growing up, changing and finding my place.','Moments and records from the years of service.','Humor, people and life between the headlines.','My voice, beyond words.','From my neighborhood back to the community.','Ideas, questions and open research.','Turn inspiration into something of your own.'],
+ ru:['Взрослеть, меняться и искать своё место.','Моменты и документы из лет службы.','Юмор, люди и жизнь между заголовками.','Мой голос за пределами слов.','Из своего района — обратно к людям.','Идеи, вопросы и открытые исследования.','Превратите вдохновение в собственное творчество.'],
+ ar:['النمو والتغيير والعثور على مكاني.','لحظات ووثائق من سنوات الخدمة.','الفكاهة والناس والحياة بين العناوين.','صوتي خارج حدود الكلمات.','من الحي إلى المجتمع من جديد.','أفكار وأسئلة وأبحاث مفتوحة.','حوّلوا الإلهام إلى إبداعكم الخاص.']
+};
+export function livingWorlds(locale){
+ const l=worldsCopy[locale],desc=worldDescriptions[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ return '<nav class="living-worlds" data-living-worlds aria-label="'+esc(l[0])+'"><h2>'+esc(l[0])+'</h2><div class="living-worlds-track">'+worldTargets.map(([key,target],i)=>{
+ const source=worldImages[i],visual=source?'<figure class="living-world-image"><img src="'+source[0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(source[1])+'</bdi></figcaption></figure>':'<div class="living-world-signature" aria-hidden="true">7YA<span>CREATE</span></div>';
+ return '<a data-world="'+key+'" href="'+(target.startsWith('#')?target:prefix+target)+'">'+visual+'<div class="living-world-copy"><strong>'+esc(l[i+1])+'</strong><span>'+esc(desc[i])+'</span><b aria-hidden="true">↗</b></div></a>';
+ }).join('')+'</div></nav>';
+}
+const livingStyle=`<style data-living-human-experience>
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{
+ --living-ink:#222b25;--living-paper:#f4efe5;--living-gold:#bba17c;
+ background:var(--living-paper)!important;isolation:isolate;grid-template-rows:auto auto auto!important;border-radius:18px!important;overflow:hidden;
+}
+/* Light-surface contrast must win against the legacy dark desktop hero. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{
+ color:#222b25!important; background:transparent!important; text-shadow:none!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy :is(h1,.human-deck,.lead,.mobile-home-intro,.hero-bio,summary,.source-note,.eyebrow){
+ color:#222b25!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy h1{
+ font-family:Arial,sans-serif!important;font-weight:800!important;background:none!important;letter-spacing:-.035em!important;line-height:1.1!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .eyebrow{color:#496044!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions .btn{
+ color:#222b25!important;-webkit-text-fill-color:currentColor!important;border-color:#68775e!important;background:#f4efe5!important;min-height:44px;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions .btn.primary{background:#354a32!important;color:#fff!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .human-paths a{color:#354a32!important;-webkit-text-fill-color:currentColor!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .human-paths small{color:#455349!important}
+@keyframes living-arrival{from{transform:translateY(6px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{animation:living-arrival .45s ease-out both}}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait{
+ background:#222b25!important;display:flex!important;flex-direction:column;justify-content:center;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img{
+ object-fit:contain!important;object-position:center!important;min-height:0!important;height:auto!important;max-height:65vh!important;width:100%!important;aspect-ratio:1!important;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait figcaption{position:relative!important;background:#222b25!important;padding:10px 16px!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-reel{
+ grid-area:2/1/3/3!important;padding:clamp(.65rem,2vw,1.5rem);gap:clamp(.4rem,1vw,.8rem);background:#242c26;box-sizing:border-box
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-scene{border-radius:10px;outline:1px solid #ffffff20;outline-offset:-1px}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-scene img{aspect-ratio:16/10;object-fit:contain;background:#161b17}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-scene span{padding:10px;color:#f4efe5!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-scene b{color:#ddc39b}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-worlds{grid-area:3/1/4/3!important;min-width:0;max-width:100%;box-sizing:border-box;padding:clamp(1rem,3vw,2rem);background:#f4efe5;color:#222b25}
+.living-worlds h2{color:#222b25!important;font-size:clamp(1.15rem,2.4vw,1.8rem)!important;line-height:1.35;margin:0 0 .8rem!important;letter-spacing:normal!important}
+.living-worlds-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.living-worlds-track a{--world:#a68b65;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:.3rem;min-height:88px;padding:12px 9px;border:1px solid #c8c1b4;border-block-start:4px solid var(--world);border-radius:6px;background:#fffaf0;color:#222b25!important;text-decoration:none!important}
+.living-worlds-track a[data-world=service]{--world:#69795d}.living-worlds-track a[data-world=moments]{--world:#a7765d}.living-worlds-track a[data-world=vibe]{--world:#b98a74}.living-worlds-track a[data-world=impact]{--world:#658b81}.living-worlds-track a[data-world=mind]{--world:#8395b0}.living-worlds-track a[data-world=create]{--world:#d6c29c}
+.living-worlds-track a span{font-size:.72rem;color:#586056;font-variant-numeric:tabular-nums;grid-column:1/-1}.living-worlds-track a strong{font-size:clamp(.8rem,1.25vw,1rem);line-height:1.35;overflow-wrap:anywhere}.living-worlds-track a b{color:#57614f}
+.living-worlds-track a:focus-visible,.human-reel a:focus-visible{outline:3px solid #456243!important;outline-offset:3px!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.living-worlds-track a,.human-reel a{transition:transform .22s ease,box-shadow .22s ease}.living-worlds-track a:hover,.human-reel a:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0002}}
+@media(prefers-reduced-motion:no-preference){.human-reel .human-scene img{transition:filter .3s ease,transform .35s ease}.human-reel .human-scene:focus-visible img{filter:brightness(1.08)}}
+@media(max-width:1000px){.living-worlds-track{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life]{grid-template-rows:auto auto auto auto!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img{max-height:36svh!important;max-width:100%;aspect-ratio:1}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .human-reel{grid-area:3/1!important;gap:5px;padding:8px}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-worlds{grid-area:4/1!important;padding:16px 12px}
+ .living-worlds-track{display:flex;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;padding:4px 3px 9px;gap:8px}
+ .living-worlds-track a{flex:0 0 clamp(118px,38%,160px);scroll-snap-align:start;min-height:76px}
+}
+/* An editorial chapter index rather than seven utility buttons. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-worlds{padding:clamp(1rem,3vw,2.1rem)!important}
+.living-worlds-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.living-worlds-track a{display:flex;flex-direction:column;gap:0;padding:0;min-height:0;overflow:hidden;border:1px solid #c8c1b4;border-block-start:3px solid var(--world);border-radius:10px;background:#fffaf0}
+.living-worlds-track a[data-world=roots]{grid-column:span 2}
+.living-world-image{position:relative;display:block;margin:0!important;width:100%;min-width:0;background:#232923;overflow:hidden}
+.living-world-image img{display:block;width:100%;height:clamp(100px,13vw,180px);object-fit:contain;background:#232923;object-position:center}
+.living-world-image figcaption{position:relative!important;display:block;padding:5px 9px!important;background:#232923!important;color:#f4efe5!important;font:500 10px/1.4 Arial,sans-serif!important;overflow-wrap:anywhere}
+.living-world-copy{position:relative;display:grid;gap:4px;padding:12px 13px 15px;align-content:start;flex:1}
+.living-world-copy strong{font-size:clamp(1.05rem,1.7vw,1.45rem)!important;color:#222b25!important;line-height:1.2}
+.living-world-copy span{font-size:.83rem!important;color:#475246!important;line-height:1.5;padding-inline-end:18px}
+.living-world-copy b{position:absolute;inset-inline-end:12px;inset-block-end:12px}
+.living-world-signature{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:clamp(100px,13vw,180px);background:#354a32;color:#f4efe5;font:800 clamp(2rem,5vw,4rem)/1 Arial,sans-serif;letter-spacing:.06em}
+.living-world-signature span{color:#f4efe5!important;letter-spacing:.22em;font-size:.65rem!important;margin-top:8px}
+@media(max-width:760px){
+ .living-worlds-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;gap:8px;padding:0}
+ .living-worlds-track a[data-world=create]{grid-column:auto;display:flex;flex-direction:column}
+ .living-world-signature{min-height:122px}
+ .living-world-image img{height:108px}
+ .living-worlds-track a[data-world=roots] img{height:145px}
+ .living-world-copy{padding:9px 10px 12px}
+ .living-world-copy strong{font-size:1rem!important}
+ .living-world-copy span{font-size:.77rem!important}
+}
+@supports (animation-timeline: view()){
+ @media(prefers-reduced-motion:no-preference){
+  @keyframes living-chapter-in{from{opacity:.88;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  .living-worlds-track a{animation:living-chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .living-worlds-track a:focus-visible{animation:none}
+ }
+}
+@media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
+</style>`;
+
 export function humanOpening(hero,locale){
  if(!hero.includes('data-first-fold-life'))return hero;
  const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
@@ -62,7 +189,7 @@ export function humanOpening(hero,locale){
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
  .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
  .replace(/(<\/div>)(<figure class="portrait">)/,extra+'$1$2')
- .replace('</figure>','</figure>'+montage);
+ .replace('</figure>','</figure>'+montage+livingWorlds(locale));
 }
 
 export function compactHomepage(html,locale){
@@ -86,7 +213,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){

@@ -64,13 +64,19 @@
     const answerLinks = Array.isArray(data?.links)
       ? `<div class="answer-links">${safeLinks.slice(0, 3).map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</div>`
       : '';
+    const approvedTools = new Set(['https://docs.google.com/','https://scholar.google.com/','https://www.capcut.com/','https://www.canva.com/','https://www.audacityteam.org/','https://metricool.com/','https://github.com/']);
+    const approvedSources = new Set(['https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://www.zman.co.il/352289/','https://www.zman.co.il/350569/','https://theoptimist.news/the-door-is-digital-the-change-is-human/','https://www.hidabroot.org/article/1179015','https://www.youtube.com/watch?v=hDcKJ46PBJ4','https://www.youtube.com/watch?v=zx2JmfcHoL0','https://www.youtube.com/watch?v=xyNS6o07uEo','https://www.youtube.com/watch?v=jRjZjpqAgEw']);
+    const toolCards = (Array.isArray(data.tools)?data.tools:[]).filter(item=>approvedTools.has(item?.href)).slice(0,3);
+    const sourceCards = (Array.isArray(data.related_sources)?data.related_sources:[]).filter(item=>approvedSources.has(item?.href)).slice(0,4);
+    const resources = (toolCards.length?'<section><b>כלים לביצוע</b>'+toolCards.map(item=>`<p><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)} ↗</a> · ${escapeHtml(item.instruction)}</p>`).join('')+'<small>כלים חיצוניים; בדקו עלות, פרטיות והרשאות.</small></section>':'')+
+      (sourceCards.length?'<section><b>מקורות ציבוריים והשראה</b>'+sourceCards.map(item=>`<p><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)} ↗</a></p>`).join('')+'<small>קישור למקור אינו הוכחה שכל התוכן שנוצר מבוסס עליו.</small></section>':'');
     const seed = data?.content_seed && (data.content_seed.hook || data.content_seed.angle || outline)
       ? `<section><b>זרע לתוכן</b>${data.content_seed.hook ? `<p><strong>Hook:</strong> ${escapeHtml(data.content_seed.hook)}</p>` : ''}${data.content_seed.angle ? `<p><strong>זווית:</strong> ${escapeHtml(data.content_seed.angle)}</p>` : ''}${outline}</section>`
       : '';
 
     article.innerHTML = `
       <span>7YA · WITH IGOR VEPRETSKI · ${escapeHtml(data.mode || 'local-coach')}</span>
-      ${data.reply ? `<section><b>התוצר שלכם</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(data.reply)}</p><button type="button" class="copy-draft">העתקת התוצר</button><span class="copy-status" role="status"></span></section>` : ''}
+      ${data.reply ? `<section><b>${data.degraded ? 'תבנית מקומית לעריכה' : 'התוצר שלכם · טיוטה לעריכה'}</b><textarea class="editable-draft" aria-label="טיוטה לעריכה" rows="10" style="width:100%;box-sizing:border-box;resize:vertical;white-space:pre-wrap">${escapeHtml(data.reply)}</textarea><button type="button" class="copy-draft">העתקת התוצר</button><span class="copy-status" role="status"></span></section>` : ''}
       <p>${escapeHtml(data.reflection || 'הכוונה ברורה. עכשיו הופכים אותה לצעד.')}</p>
       <div class="answer-grid">
         <section><b>המטרה</b><p>${escapeHtml(data.goal || 'לזקק מסר אחד שניתן ליצור ולפרסם.')}</p></section>
@@ -80,10 +86,11 @@
         ${seed}
         ${evidence}
       </div>
+      ${resources}
       ${answerLinks}`;
     article.querySelector('.copy-draft')?.addEventListener('click', async () => {
       const status = article.querySelector('.copy-status');
-      try { await navigator.clipboard.writeText(String(data.reply)); status.textContent = ' הועתק'; }
+      try { await navigator.clipboard.writeText(article.querySelector('.editable-draft')?.value || String(data.reply)); status.textContent = ' הועתק'; }
       catch { status.textContent = ' לא ניתן להעתיק אוטומטית; אפשר לבחור את הטקסט ולהעתיק ידנית.'; }
     });
     log.append(article);
