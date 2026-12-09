@@ -335,3 +335,15 @@ test('opening film reel stops the previous player without disturbing independent
   }
  }
 });
+
+ test('personal opening connects all eleven existing library and tool destinations in every locale',async()=>{
+ const {livingWorlds,memoryNavigation}=await import('./compact-personal-experience.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'/':'/'+locale+'/';const html=memoryNavigation(locale),worlds=livingWorlds(locale);
+  const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(hrefs,['library/','history/','museum/','media/','influence/','articles/','chat/','create/','research/','evidence/','go/'].map(r=>prefix+r));
+  assert.equal(new Set(hrefs).size,11);assert.equal((html.match(/class="living-memory-group"/g)||[]).length,3);
+  assert.ok(worlds.includes(html));assert.ok(!html.includes('<script'));assert.equal(topLevelChildren(worlds).length,1);
+  assert.ok(worlds.includes('BIZZI'));assert.ok(worlds.includes('SUPERNOAH'));assert.ok(worlds.includes('StartOn'));
+ }
+});
