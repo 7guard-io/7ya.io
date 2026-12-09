@@ -288,3 +288,28 @@ test('opening films preserve three direct source links and expose only opt-in lo
   assert.equal(topLevelChildren(html).length,1);
  }
 });
+
+test('opening film reel stops the previous player without disturbing independent media',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {runInNewContext}=await import('node:vm');
+ const runtime=await readFile(new URL('./media-facades-20261204.js',import.meta.url),'utf8');
+ const reel={};
+ const make=(id,group)=>{
+  const attributes={};
+  const button={hidden:true,textContent:'Play',dataset:{sevenClose:'Close'},setAttribute:(k,v)=>attributes[k]=v,addEventListener:(_,fn)=>button.click=fn};
+  const slot={hidden:true,children:[],replaceChildren(...children){this.children=children;}};
+  return {button,slot,attributes,dataset:{sevenEmbed:'https://www.youtube-nocookie.com/embed/'+id,sevenPlayerTitle:id},closest:()=>group,querySelector:s=>s==='[data-seven-play]'?button:slot};
+ };
+ const a=make('fxFAUrb1h0M',reel),b=make('R58T4DQu33w',reel),c=make('5qxA4hgUhV8',reel),outside=make('fxFAUrb1h0M',null),blocked=make('hDcKJ46PBJ4',reel);
+ runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a,b,c,outside,blocked],createElement:()=>({})}});
+ assert.equal(blocked.button.hidden,true);
+ for(const item of [a,b,c,outside]){assert.equal(item.button.hidden,false);assert.equal(item.slot.hidden,true);assert.equal(item.slot.children.length,0);}
+ outside.button.click();a.button.click();
+ assert.equal(a.attributes['aria-expanded'],'true');
+ b.button.click();
+ assert.equal(a.slot.hidden,true);assert.equal(a.slot.children.length,0);assert.equal(a.button.textContent,'Play');assert.equal(a.attributes['aria-expanded'],'false');
+ assert.equal(b.slot.hidden,false);assert.equal(outside.slot.hidden,false);
+ c.button.click();assert.equal(b.slot.hidden,true);assert.equal(c.slot.hidden,false);
+ c.button.click();assert.equal(c.slot.hidden,true);assert.equal(c.attributes['aria-expanded'],'false');
+ a.button.click();assert.equal(a.slot.hidden,false);assert.equal(outside.slot.hidden,false);
+});
