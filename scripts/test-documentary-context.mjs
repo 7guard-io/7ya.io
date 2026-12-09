@@ -60,3 +60,25 @@ test('Journey is a source-led documentary in all four public editions', async ()
     }
   }
 });
+
+
+test('Seven narrative cards and identity lanes have inline source-linked media in every locale',async()=>{
+ const manifest=JSON.parse(await fs.readFile('data/public-media.json','utf8'));
+ const byId=new Map(manifest.records.map(r=>[r.id,r]));
+ const expected=['roots','yt-hisArYLNszw','police-photo','channel13-interview','starton-video','radio','research-conversation'];
+ for(const language of ['', 'en/', 'ru/', 'ar/']){
+  const page=await fs.readFile('dist/'+language+'journey/index.html','utf8');
+  const cards=[...page.matchAll(/<article class="story-card">[\s\S]*?<\/article>/g)].map(m=>m[0]);
+  assert.equal(cards.length,7);
+  for(const [i,card] of cards.entries()){
+   const id=expected[i],r=byId.get(id);
+   assert.ok(card.includes('data-inline-media-id="'+id+'"'));
+   assert.ok(card.includes('src="'+r.src+'"'));
+   assert.ok(card.includes('href="'+r.source.replaceAll('&','&amp;')+'"'));
+   await fs.access('dist'+r.src);
+  }
+  const lanes=[...page.matchAll(/<article class="identity-lane">[\s\S]*?<\/article>/g)];
+  assert.equal(lanes.length,3);
+  assert.ok(lanes.every(m=>m[0].includes('data-inline-media-id=')));
+ }
+});
