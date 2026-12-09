@@ -174,7 +174,7 @@ export async function installJourneyPublicStories(output){
     ['/talk/',['Ask Igor · בינה מלאכותית','Ask Igor · AI','Ask Igor · ИИ','Ask Igor · الذكاء الاصطناعي']]
   ].map(([url,label])=>`<a href="${prefix+url}">${esc(label[i])} ↗</a>`).join('');
   const cards=chapters.map(([key,labels,ids],n)=>`<div class="journey-chapter" id="film-${key}" data-documentary-chapter="${key}"><header class="journey-chapter-heading"><small><bdi>${String(n+1).padStart(2,'0')} / 07</bdi></small><h3>${esc(labels[i])}</h3></header>${ids.length?ids.map(id=>renderScene(edition.find(row=>row[0]===id))).join(''):`<nav class="journey-future" aria-label="${esc(labels[i])}">${futureLinks}</nav>`}</div>`).join('');
-  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><nav class="journey-chapter-nav" aria-label="${esc(jump)}">${chapterNav}</nav><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
+  const block=`<section class="journey-sources" id="journey-public-echo" data-human-reel tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><nav class="journey-chapter-nav" aria-label="${esc(jump)}">${chapterNav}</nav><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
   const old=/<section\b[^>]+id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/i;
@@ -186,7 +186,7 @@ export async function installJourneyPublicStories(output){
   const translate=fragment=>fragment.replace(/>([^<]+)</g,(whole,value)=>words.has(value.trim())?'> '+esc(words.get(value.trim()))+' <':whole)
      .replace(/aria-label="שבעת פרקי המסע"/g,()=>`aria-label="${esc(words.get('שבעת פרקי המסע'))}"`);
   const local=words?s.replace(/<section\b[^>]*id="(?:seven|work)"[^>]*>[\s\S]*?<\/section>/gi,translate):s;
-  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace('</div>',`<a class="btn journey-sources-jump" href="#journey-public-echo">${jump} ↓</a></div>`))+block).replace('</head>',`<link rel="stylesheet" href="/styles/7ya-tokens.css?v=1"><style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
+  const next=local.replace(old,'').replace(hero,m=>m.replace(actionGroup,group=>group.replace(/<a class="btn primary" href="#seven">[^<]*<\/a>/,`<a class="btn primary journey-sources-jump" href="#journey-public-echo">${jump} ↓</a>`))+block).replace('</head>',`<link rel="stylesheet" href="/styles/7ya-tokens.css?v=1"><style data-journey-public-stories>${css}</style></head>`).replace('</body>','<script defer src="/scripts/media-facades-20261204.js"></script></body>');
   await fs.writeFile(file,next);
  }
 }
