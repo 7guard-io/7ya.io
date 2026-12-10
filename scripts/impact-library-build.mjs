@@ -102,7 +102,7 @@ export function mergeInterviewObservations(rows,observations){
 }
 
 export function standout(rows){
-  return [['TikTok','views'],['Instagram','plays'],['Facebook','reactions'],['YouTube','views']]
+  return [['Facebook','reactions'],['Instagram','plays'],['TikTok','views'],['YouTube','views'],['LinkedIn','comments']]
     .flatMap(([p,k])=>rows.filter(r=>r.platform===p&&r.metrics?.[k]>0).sort((a,b)=>b.metrics[k]-a.metrics[k]).slice(0,2));
 }
 
@@ -157,6 +157,53 @@ export function voicesPanel(items,l){
  const [title,note]=voicesCopy[l];
  return '<section id="meta-voices" aria-labelledby="meta-voices-title"><h3 id="meta-voices-title">'+esc(title)+'</h3><p>'+esc(note)+'</p><div class="yi-grid">'+items.map(r=>'<article><small>'+esc(r.platform)+'</small>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(voicesCopy[l][5])+' ↗</a></article>').join('')+'</div></section>';
 }
+
+/* Shared editorial projection from the canonical impact archive and reviewed public comments.
+   No cross-platform scores, inferred sentiment, or invented metrics. */
+const conversationOrder=[['Facebook','reactions','comments','views'],['Instagram','plays','likes','comments'],['TikTok','views','comments','shares'],['YouTube','views','comments','likes'],['LinkedIn','comments','reactions','impressions']];
+const facebookOpening=[['facebook-fatherhood-statusim','סטטוסים מצייצים'],['facebook-mial-hohavim','Hohavim'],['facebook-mial-newsonline','NewsOnlineIL']];
+const conversationQuotes={...metaVoices,'facebook-mial-newsonline':['אח יקר אבא מושלם','מקסים ומרגש','כל הכבוד על הגישה!!!!'],'instagram-road-remembers-20251227':['אגדה של בן אדם']};
+const conversationCopy={
+ he:['הפוסטים שהפכו לשיחה','Facebook ראשון. עוגנים מתועדים ומבחר לפי מדד בכל רשת. לא דירוג היסטורי ממצה; תגובות נבחרות אינן מדגם מייצג.','קולות אוהדים מהקהל','לא נבחרו ציטוטים לפרסום זה; אפשר לפתוח את השיחה במקור.','לכל השיחה והמדדים','אבהות, חינוך ושייכות','פרסומים בולטים לפי מדדי המקור'],
+ en:['Posts that became conversations','Facebook first. Documented highlights and selected leaders by individual network metric. Not an exhaustive all-time ranking; selected comments are not representative.','Selected supportive voices','No excerpts selected for this post; open the original discussion.','Explore discussions and metrics','Fatherhood, education and belonging','Standout posts by source metric'],
+ ru:['Публикации, ставшие диалогом','Сначала Facebook. Документированные публикации и лидеры по отдельным показателям каждой сети. Не полный исторический рейтинг; выбранные комментарии не репрезентативны.','Избранные поддерживающие комментарии','Цитаты для этой публикации не отобраны; откройте исходное обсуждение.','Обсуждения и показатели','Отцовство, воспитание и принадлежность','Заметные публикации по показателям источника'],
+ ar:['منشورات تحولت إلى حوار','فيسبوك أولاً. منشورات موثقة ومختارات وفق مؤشرات كل منصة. ليس ترتيباً تاريخياً شاملاً؛ التعليقات المختارة لا تمثل جميع الردود.','تعليقات داعمة مختارة','لم تُختَر اقتباسات لهذا المنشور؛ افتح النقاش الأصلي.','النقاشات والمؤشرات','الأبوة والتربية والانتماء','أبرز المنشورات وفق مؤشر المصدر']
+};
+export function conversationLeaders(rows,corpus){
+ const eligible=rows.filter(r=>r.asOf&&r.source&&r.metrics&&directPost(r.url)?.[0]===r.platform);
+ const valid=new Map(eligible.map(r=>[r.platform+':'+r.id,r]));
+ const voices=new Map();
+ for(const item of corpus){
+  if(item.archive_only||!Object.hasOwn(conversationQuotes,item.id))continue;
+  const p=directPost(item.url);if(!p)continue;
+  const quotes=conversationQuotes[item.id];
+  if(!quotes.every(q=>item.audience_reactions?.includes(q)))throw Error('Missing reviewed public response '+item.id);
+  voices.set(p[0]+':'+p[1],quotes);
+ }
+ return conversationOrder.map(([platform,...metrics])=>{
+  const picked=new Map();
+  const add=(r,extra={})=>{if(!r)return;const key=r.platform+':'+r.id;if(!picked.has(key))picked.set(key,{...r,...extra,quotes:voices.get(key)||[]});};
+  if(platform==='Facebook')for(const [id,publisher] of facebookOpening){
+   const item=corpus.find(r=>r.id===id&&!r.archive_only);
+   const p=item&&directPost(item.url);const row=p&&valid.get(p[0]+':'+p[1]);
+   if(row&&row.owner===false)add(row,{publisher,title:id==='facebook-fatherhood-statusim'?row.title:'תחילת השבוע הגננת מתקשרת',sourceOnly:true});
+  }
+  const pool=eligible.filter(r=>r.platform===platform);
+  for(const metric of metrics){
+   const ranked=pool.filter(r=>Number.isSafeInteger(r.metrics[metric])&&r.metrics[metric]>0).sort((a,b)=>b.metrics[metric]-a.metrics[metric]||a.id.localeCompare(b.id));
+   for(const r of ranked.slice(0,2)){if(picked.size>=6)break;add(r);}
+  }
+  return {platform,records:[...picked.values()]};
+ }).filter(g=>g.records.length);
+}
+export function conversationPanel(rows,corpus,l,c,prefix){
+ const t=conversationCopy[l],groups=conversationLeaders(rows,corpus);
+ return '<div class="yi-conversation" data-conversation-first><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+groups.map(({platform,records})=>'<section class="yi-more-viral" data-conversation-platform="'+esc(platform)+'"><h4>'+esc(platform)+' · '+esc(platform==='Facebook'?t[5]:t[6])+'</h4><div class="yi-grid">'+records.map(r=>{
+  const voices=r.quotes.length?'<div class="yi-conversation-voices"><b>'+esc(t[2])+'</b>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'</div>':'<p class="yi-meta">'+esc(t[3])+'</p>';
+  return card(r,l,c).replace('</article>',()=>voices+'</article>');
+ }).join('')+'</div></section>').join('')+'<nav class="yi-path"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a></nav></div>';
+}
+
 export function placesPanel(l){
  const c=voicesCopy[l];
  return '<section id="meta-activity-map" aria-labelledby="meta-map-title"><h3 id="meta-map-title">'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><div class="yi-grid">'+activityPlaces.map(([city,lat,lon,source],i)=>'<article><h4>'+esc(c[6+i])+'</h4><a href="https://www.openstreetmap.org/?mlat='+lat+'&amp;mlon='+lon+'#map=12/'+lat+'/'+lon+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+' ↗</a> · <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[5])+' ↗</a></article>').join('')+'</div></section>';
@@ -276,6 +323,7 @@ export function viralSelection(rows){
  return [...output.values()];
 }
 function visualMarkup(row,l){
+ if(row.sourceOnly)return '';
  const t=visualCopy[l],p=row.media||withVisualMedia(row).media;if(!p)return '';
  return '<div class="yi-visual">'+(p.poster?'<img src="'+esc(p.poster)+'" alt="" width="480" height="360" loading="lazy" decoding="async">':'')+(p.embed?'<button type="button" data-yi-embed="'+esc(p.embed)+'" data-yi-close="'+esc(t[3])+'" aria-expanded="false" hidden>▶ '+esc(t[2])+'</button><div class="yi-player" hidden></div>':'')+'</div>';
 }
@@ -315,9 +363,9 @@ function expandedViralMarkup(rows,l,c){
  return '<div id="viral-more"><h3>'+esc(t[0])+'</h3><p>'+esc(t[6])+'</p>'+groups+'</div>';
 }
 
-export function viralPanel(rows,l,c,prefix,editorial=[]){
+export function viralPanel(rows,l,c,prefix,editorial=[],corpus=[]){
  const t=visualCopy[l];
- return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div>'+expandedViralMarkup(rows,l,c)+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
+ return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+conversationPanel(rows,corpus,l,c,prefix)+'<div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div>'+expandedViralMarkup(rows,l,c)+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
 }
 function insertAfterHome(html,markup){
  const m=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);if(!m)throw Error('Missing homepage main');
@@ -447,7 +495,7 @@ export async function installImpactLibrary(out){
       if(route==='influence'){
         const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
         const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l],impressionsCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:visualCopy[l][7],play:visualCopy[l][2],close:visualCopy[l][3],empty:c[23],posts:c[24],failure:c[27]}));
-        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header><ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
+        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header>'+conversationPanel(rows,corpus.moments,l,c,prefix)+'<ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
         const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
         h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script>\n</body>');
       }else{
@@ -457,9 +505,9 @@ export async function installImpactLibrary(out){
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
         if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script></body>');
-        if(route==='')h=insertAfterHome(h,homeArchivePanel(rows,l)+viralPanel(rows,l,c,prefix,editorial)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script></body>');
+        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261209-metricool-freshness" defer></script></body>');
       }
-      h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261206-voices">\n</head>');
+      h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261210-conversation">\n</head>');
       await fs.writeFile(target,h);
     }
   }
