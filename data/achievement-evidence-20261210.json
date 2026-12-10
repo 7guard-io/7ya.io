@@ -1,0 +1,87 @@
+{
+  "release": "2026-12-10",
+  "classification": "PUBLIC_REDACTED_EXCERPTS",
+  "records": [
+    {
+      "id": "achievement-20261210-1",
+      "sourceDate": "2021-07",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/academic-results.png",
+      "sha256": "5ebd7f489d6cc1a11e772a62674eace6da17a92d2ad4aabd4d179cf55099afa7",
+      "sourceType": "Official Hebrew University grade report, final results only",
+      "publicationNote": "Public raster excerpt only; private original not included."
+    },
+    {
+      "id": "achievement-20261210-2",
+      "sourceDate": "2024-10-07",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/professional-recommendation.webp",
+      "sha256": "33aae2d20b75b57f6d884dd46aff126302eadb14554dec6b88214b514c60e62a",
+      "sourceType": "Original professional recommendation letter, issuer/date/body only",
+      "publicationNote": "Public raster excerpt only; private original not included."
+    },
+    {
+      "id": "achievement-20261210-3",
+      "sourceDate": "2024-10-07",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/municipal-role.webp",
+      "sha256": "5222905680fa9ea02ae0b12d171e4023b9f88e2553a9a8a1b8547dac5f6290ba",
+      "sourceType": "Original Herzliya HR confirmation, redacted ID and internal reference; footer and signature excluded",
+      "publicationNote": "Public raster excerpt only; private original not included."
+    },
+    {
+      "id": "jolt-dm",
+      "sourceDate": "2023-08-08",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/jolt-dm.webp",
+      "sha256": "a02be6fff9c88c8bbf8fa4087837b39ba085acbf1173cba8435fdb9779707d18",
+      "sourceType": "Original Jolt credential received directly via email: Digital Marketing Manager",
+      "publicationNote": "Raster copy; signatures or credential verification codes omitted. Issuer URL not independently accessible."
+    },
+    {
+      "id": "jolt-meta",
+      "sourceDate": "2023-08-08",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/jolt-meta.webp",
+      "sha256": "82ff465e1ba4195da9c4d6c8f78b5e081711edd26073be026aa38f19f2c92e19",
+      "sourceType": "Original Jolt credential received directly via email: Meta Ads unit",
+      "publicationNote": "Raster copy; signatures or credential verification codes omitted. Issuer URL not independently accessible."
+    },
+    {
+      "id": "jolt-google",
+      "sourceDate": "2023-08-08",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/jolt-google.webp",
+      "sha256": "a851c118eb27b8ed958e228610e47275404e08890983d93cbe2742b0a25f0155",
+      "sourceType": "Original Jolt credential received directly via email: Google Ads unit",
+      "publicationNote": "Raster copy; signatures or credential verification codes omitted. Issuer URL not independently accessible."
+    },
+    {
+      "id": "academic-reference",
+      "sourceDate": "2022-03-20",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/academic-reference.webp",
+      "sha256": "59d114614fefa175b1361af722e5ab8138579191f0ef5cc7e18eafeb69aa0e08",
+      "sourceType": "Original academic reference: ranking and research-track suitability only",
+      "publicationNote": "Raster crop; identification and signature regions excluded."
+    },
+    {
+      "id": "academic-courses-1",
+      "sourceDate": "2021-06-28",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/academic-courses-1.webp",
+      "sha256": "1f9cc3d7b2d12c01aadfd2656cab6f6521e2e3ce6c30d930f8ba2691f807997b",
+      "sourceType": "Official grade report, course results page 1",
+      "publicationNote": "Raster crop; identification and signature regions excluded."
+    },
+    {
+      "id": "academic-courses-2",
+      "sourceDate": "2021-06-28",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/academic-courses-2.webp",
+      "sha256": "b76a5a6b94271dd77d886957b60d16df7aebc90afb45a07652ae18aaba9f4edc",
+      "sourceType": "Official grade report, course results page 2",
+      "publicationNote": "Raster crop; identification and signature regions excluded."
+    }
+  ]
+}

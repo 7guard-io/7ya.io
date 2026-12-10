@@ -46,6 +46,28 @@ const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות
 const extraVideoIds=['hDcKJ46PBJ4','qOt4MSs7aOg','AE5hDzLM5XU','kS2CRiqRaXo','O3v309CA4ao','EsaD-lVsKHc','rQbAXagOZBU','2HGMUN2jDwQ','K2w_U45Q6ic'];
 const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
 const number=(v,l)=>new Intl.NumberFormat(l).format(v);
+// Explicit archive tags drive localized editorial cross-links; never infer a
+// person's story from an unclassified source or from metrics.
+export function contextualRoutes(theme){
+  const tags=new Set(String(theme||'').toLowerCase().split(/[^a-z0-9_]+/).filter(Boolean));
+  const groups=[
+    ['journey',['life','fatherhood','identity','public_service']],
+    ['starton',['starton']],
+    ['research',['research']],
+    ['media',['music']],
+    ['influence',['impact','external_amplification']],
+    ['create',['creation']]
+  ];
+  return groups.filter(([,keys])=>keys.some(key=>tags.has(key))).map(([route])=>route).slice(0,3);
+}
+function contextLinks(row,l,c){
+  const prefix=l==='he'?'/':'/'+l+'/';
+  const impact={he:'השפעה ציבורית',en:'Public impact',ru:'Публичное влияние',ar:'التأثير العام'};
+  const creation={he:'כלים ליצירה',en:'Creation tools',ru:'Инструменты творчества',ar:'أدوات الإبداع'};
+  const labels={journey:c.life,starton:c.mission,research:c.research,media:c.music,influence:impact[l],create:creation[l]};
+  const routes=contextualRoutes(row.theme);
+  return routes.length?'<div class="ya-context-links">'+routes.map(route=>'<a data-ya-context="'+route+'" href="'+prefix+route+'/">'+esc(labels[route])+' →</a>').join(' · ')+'</div>':'';
+}
 function card(row,l,c,visual=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.external?c.external:c.unknown;
@@ -55,7 +77,7 @@ function card(row,l,c,visual=false){
   const playLabel=player?.social?loadPost+' · '+row.platform:c.play;
   const media=player?'<div class="ya-media'+(player.social?' ya-social-on-demand':player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(playLabel)+'"><span>'+(player.social?'↗ ':'▶ ')+esc(playLabel)+'</span></button></div>':'';
   const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>ALLOWED_METRIC_KEYS.includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
-  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a></div></article>';
+  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a>'+contextLinks(row,l,c)+'</div></article>';
 }
 export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const c={...copy[l],...labels[l]}, prefix=l==='he'?'/':'/'+l+'/';
