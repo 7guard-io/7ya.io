@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const activeReels=new WeakMap();
+  const reviewedFacebookVideos=new Set(["https://www.facebook.com/lan2lan.sta2sim/videos/1236100457341531/","https://www.facebook.com/igor7vepretski/videos/1069464309366360/","https://www.facebook.com/Dennischarkov/videos/%D7%A4%D7%99%D7%A6%D7%95%D7%A5-%D7%A9%D7%9C-%D7%9E%D7%AA%D7%99%D7%97%D7%94-semion-grafman-%D7%A1%D7%9E%D7%99%D7%95%D7%9F-%D7%92%D7%A8%D7%A4%D7%9E%D7%9Fido-vepretski%D7%AA%D7%95%D7%93%D7%94-%D7%A2%D7%A0%D7%A7%D7%99%D7%AA-%D7%9C-%D7%A2%D7%A0%D7%A7-%D7%94%D7%A8%D7%9B%D7%91%D7%99%D7%9D-%D7%A9%D7%96/731638290351809/","https://www.facebook.com/kostya.kolganov/videos/nawan-bizzi/751802867623766/","https://www.facebook.com/vepretski7/videos/1247048263980665/","https://www.facebook.com/igor.vepretski/videos/221123750227575/","https://www.facebook.com/igor.vepretski/videos/876372697314475/","https://www.facebook.com/vepretski7/videos/2104798440468728/"]);
   document.querySelectorAll('[data-seven-embed]').forEach(card => {
     const button=card.querySelector('[data-seven-play]'), slot=card.querySelector('.seven-media-slot');
     if(!button||!slot)return;
@@ -8,7 +9,7 @@
     if(u.protocol!=='https:'||u.username||u.password||u.port)return;
     const oldPlayer=['www.youtube-nocookie.com','open.spotify.com'].includes(u.hostname)&&u.pathname.startsWith('/embed/');
     const instagram=u.hostname==='www.instagram.com'&&/^\/(?:reel|p)\/[A-Za-z0-9_-]{11}\/embed\/$/.test(u.pathname)&&!u.search&&!u.hash;
-    const facebook=u.hostname==='www.facebook.com'&&u.pathname==='/plugins/video.php'&&u.searchParams.get('show_text')==='false'&&[...u.searchParams.keys()].length===2&&/^https:\/\/www\.facebook\.com\/(vepretski|vepretski7)\/videos\/[0-9]+\/$/.test(u.searchParams.get('href')||'')&&!u.hash;
+    const facebook=u.hostname==='www.facebook.com'&&u.pathname==='/plugins/video.php'&&u.searchParams.get('show_text')==='false'&&[...u.searchParams.keys()].length===2&&(/^https:\/\/www\.facebook\.com\/(vepretski|vepretski7)\/videos\/[0-9]+\/$/.test(u.searchParams.get('href')||'')||reviewedFacebookVideos.has(u.searchParams.get('href')))&&!u.hash;
     const tiktok=u.hostname==='www.tiktok.com'&&/^\/player\/v1\/[0-9]{19}$/.test(u.pathname)&&!u.search&&!u.hash;
     if(!oldPlayer&&!instagram&&!facebook&&!tiktok)return;
     // Embedding explicitly disabled by the owner (production browser audit, 2026-12-08).

@@ -60,5 +60,15 @@ export async function installUsArchive(output){
   if(!homeAnchor.test(homePage)||homePage.includes('data-us-archive-teaser>')||!homePage.includes('</head>'))throw Error('US archive homepage placement missing '+locale);
   homePage=homePage.replace(homeAnchor,m=>m+archiveTeaser(locale)).replace('</head>',teaserStyle+'</head>');
   await fs.writeFile(home,homePage);
+  // Reuse owner-cleared photographs on the relevant life and archive pages.
+  // Keep the exhibit canonical on Journey; these are lightweight navigational previews.
+  for(const route of ['igor-vepretski','museum','history','library']){
+   const file=path.join(output,prefix,route,'index.html');
+   let html=await fs.readFile(file,'utf8');
+   const section=/<section\b[^>]*data-seven-route-editorial[^>]*><h2[^>]*>[\s\S]*?<\/h2>/;
+   if(!section.test(html)||html.includes('data-us-archive-teaser>')||!html.includes('</head>'))throw Error('US archive contextual placement missing '+locale+'/'+route);
+   html=html.replace(section,m=>m+archiveTeaser(locale)).replace('</head>',teaserStyle+'</head>');
+   await fs.writeFile(file,html,'utf8');
+  }
  }
 }

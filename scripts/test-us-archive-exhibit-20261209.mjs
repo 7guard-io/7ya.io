@@ -24,4 +24,11 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  assert.equal((teaser.match(/<img /g)||[]).length,3);
  assert.ok(teaser.includes((locale==='he'?'/':'/'+locale+'/')+'journey/#us-archive'));
  assert.equal((home.match(/data-us-archive-teaser>/g)||[]).length,1);
+ for(const route of ['igor-vepretski','museum','history','library']){
+  const html=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+route+'/index.html','utf8');
+  assert.ok(html.includes(teaser),route+' missing archive preview');
+  assert.equal((html.match(/data-us-archive-teaser>/g)||[]).length,1,route);
+  assert.ok(html.includes('data-us-archive-teaser-css'),route+' missing responsive styles');
+ }
+
 });
