@@ -1,0 +1,33 @@
+{
+  "release": "2026-12-10",
+  "classification": "PUBLIC_REDACTED_EXCERPTS",
+  "records": [
+    {
+      "id": "achievement-20261210-1",
+      "sourceDate": "2021-07",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/academic-results.png",
+      "sha256": "5ebd7f489d6cc1a11e772a62674eace6da17a92d2ad4aabd4d179cf55099afa7",
+      "sourceType": "Official Hebrew University grade report, final results only",
+      "publicationNote": "Public raster excerpt only; private original not included."
+    },
+    {
+      "id": "achievement-20261210-2",
+      "sourceDate": "2024-10-07",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/professional-recommendation.webp",
+      "sha256": "33aae2d20b75b57f6d884dd46aff126302eadb14554dec6b88214b514c60e62a",
+      "sourceType": "Original professional recommendation letter, issuer/date/body only",
+      "publicationNote": "Public raster excerpt only; private original not included."
+    },
+    {
+      "id": "achievement-20261210-3",
+      "sourceDate": "2024-10-07",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/municipal-role.webp",
+      "sha256": "5222905680fa9ea02ae0b12d171e4023b9f88e2553a9a8a1b8547dac5f6290ba",
+      "sourceType": "Original Herzliya HR confirmation, redacted ID and internal reference; footer and signature excluded",
+      "publicationNote": "Public raster excerpt only; private original not included."
+    }
+  ]
+}
