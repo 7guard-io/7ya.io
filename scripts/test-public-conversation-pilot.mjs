@@ -60,3 +60,19 @@ test('production artifact renders a single Facebook-first conversation projectio
   }
  }
 });
+
+test('built archive and public pages include reviewed Facebook media plus original indexed links',async()=>{
+ const data=JSON.parse(await fs.readFile('dist/knowledge/impact-archive-20261205.json','utf8'));
+ const fb=data.records.filter(r=>r.platform==='Facebook'&&r.recovery==='reviewed-media');
+ assert.equal(fb.length,4);
+ assert.ok(fb.every(r=>r.media?.embed&&!r.sourceOnly));
+ for(const lang of ['he','en','ru','ar']){
+  const prefix=lang==='he'?'':lang+'/';
+  for(const route of ['','influence/']){
+   const html=await fs.readFile('dist/'+prefix+route+'index.html','utf8');
+   assert.equal((html.match(/data-recovered-media(?=[\s>])/g)||[]).length,1);
+   assert.ok(html.includes('data-recovery-platform="Facebook"'));
+   assert.ok(fb.every(r=>html.includes(r.url)));
+  }
+ }
+});
