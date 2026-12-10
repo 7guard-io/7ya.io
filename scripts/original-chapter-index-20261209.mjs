@@ -54,7 +54,7 @@ export async function installOriginalChapterIndex(out){
  'DMG-341':['רק ילדי שנות התשעים יבינו','Only children of the nineties will understand','Поймут только дети девяностых','لن يفهم إلا أبناء التسعينيات']
  };
  const filmRoutes={
- '':['082','079','001','294','120','349'],
+ '':['001','082','079','294','120','349'],
  journey:['082','341','093','294','024','120'],
  museum:['082','341','079','071','120','001'],
  history:['341','082','024','120'],
@@ -84,22 +84,27 @@ export async function installOriginalChapterIndex(out){
  };
  // Period sources are public links, not cleared personal military photographs.
  const serviceSources={
- he:['השירות הצבאי — עדויות מהתקופה','26.4.2011 · כתבת פרופיל מתקופת השירות','13.5.2022 · ראיון על הדרך לפלס״ר שריון','לתצלומים ולתעודות מהמשטרה','לפרסומים ולהד הציבורי'],
- en:['Military service — documented sources','26 Apr 2011 · Profile published during service','13 May 2022 · Retrospective on armored reconnaissance','Police photographs and certificates','Publications and public response'],
- ru:['Военная служба — документальные источники','26.04.2011 · Статья периода службы','13.05.2022 · Интервью о пути в бронетанковую разведку','Фотографии и документы полиции','Публикации и отклик аудитории'],
- ar:['الخدمة العسكرية — مصادر موثقة','26.4.2011 · تقرير خلال فترة الخدمة','13.5.2022 · مقابلة عن المسار في استطلاع المدرعات','صور الشرطة والشهادات','المنشورات وتفاعل الجمهور']
+ he:['שנות השירות · פרק בתמונות','26.4.2011 · כתבת פרופיל מתקופת השירות הצבאי','13.5.2022 · הדרך מהצבא למיאמי ולמשטרה','לתצלומים ולתעודות מהמשטרה','לפרסומים ולהד הציבורי','השירות הצבאי: המקור המצולם נמצא בכתבה המקורית. אין כאן תצלום צבאי בבעלות מאומתת.','משטרת ישראל · ארכיון אישי','עדות אישית · וידאו'],
+ en:['Years of service · A chapter in pictures','26 Apr 2011 · Profile from the military years','13 May 2022 · From the army to Miami and the police','Police photographs and certificates','Publications and public response','Military years: the historical photograph is in the original article. No cleared owned military photograph is presented here.','Israel Police · Personal archive','First-person testimony · Video'],
+ ru:['Годы службы · Глава в фотографиях','26.04.2011 · Статья периода военной службы','13.05.2022 · От армии к Майами и полиции','Фотографии и документы полиции','Публикации и отклик аудитории','Армейский снимок находится в оригинальной статье. Собственная армейская фотография с подтверждёнными правами пока не представлена.','Полиция Израиля · Личный архив','Личный рассказ · Видео'],
+ ar:['سنوات الخدمة · فصل بالصور','26.4.2011 · تقرير خلال فترة الخدمة العسكرية','13.5.2022 · من الجيش إلى ميامي والشرطة','صور الشرطة والشهادات','المنشورات وتفاعل الجمهور','الصورة العسكرية التاريخية موجودة في المقال الأصلي؛ لا تُعرض هنا صورة عسكرية شخصية مجازة.','شرطة إسرائيل · الأرشيف الشخصي','شهادة شخصية · فيديو']
  };
  const serviceSourceRail=(l,isHome)=>{
   const c=serviceSources[l],prefix=l==='he'?'/':'/'+l+'/';
   const links=[
    ['https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html',c[1],true],
-   ['https://user-oqw6j7d.cld.bz/khvlvn-13-05-22',c[2],true],
+   ['https://holon.mynet.co.il/local_news/article/hjxqegkiq',c[2],true],
    [prefix+'journey/#chapter-police',c[3],false],
    [prefix+'influence/',c[4],false]
   ];
-  return '<aside class="service-source-rail" data-service-source-rail="'+(isHome?'home':'chapter')+'"><h3>'+escape(c[0])+'</h3><div>'+links.map(([url,label,ext])=>'<a href="'+escape(url)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+escape(label)+' ↗</a>').join('')+'</div></aside>';
+  const visuals=isHome?'<div class="service-visuals">'+['police-photo','police-cert','police-voice'].map((id,i)=>{
+   const r=map.get(id);assert.ok(r,id);
+   const href=i===2?r.source:prefix+'journey/#chapter-police';
+   return '<a class="service-visual" href="'+escape(href)+'"'+(i===2?' target="_blank" rel="noopener noreferrer"':'')+'><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(r['caption_'+l])+'" loading="lazy" decoding="async"><span>'+escape(i===2?c[7]:r['caption_'+l])+'</span></a>';
+  }).join('')+'</div>':'';
+  return '<aside class="service-source-rail" data-service-source-rail="'+(isHome?'home':'chapter')+'"><h3>'+escape(c[0])+'</h3>'+visuals+'<p>'+escape(c[5])+'</p><div class="service-source-links">'+links.map(([url,label,ext])=>'<a href="'+escape(url)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+escape(label)+' ↗</a>').join('')+'</div></aside>';
  };
- const serviceSourceCss='<style data-service-source-rail-css>.service-source-rail{margin-block:1rem 1.75rem;padding:clamp(.9rem,2vw,1.5rem);border-block-start:1px solid #847051;background:#202825;color:#f4efdf}.service-source-rail h3{font-size:clamp(1.1rem,2vw,1.65rem);margin:0 0 .65rem}.service-source-rail>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.2rem}.service-source-rail a{min-height:44px;display:flex!important;align-items:center;overflow-wrap:anywhere;text-decoration:underline!important;text-underline-offset:4px}.service-source-rail a:focus-visible{outline:3px solid #f1cb81;outline-offset:3px}@media(max-width:700px){.service-source-rail>div{grid-template-columns:1fr}}</style>';
+ const serviceSourceCss='<style data-service-source-rail-css>.service-source-rail{margin-block:1rem 1.75rem;padding:clamp(.9rem,2vw,1.5rem);border-block-start:1px solid #847051;background:#202825;color:#f4efdf}.service-source-rail h3{font-size:clamp(1.1rem,2vw,1.65rem);margin:0 0 .65rem}.service-source-rail .service-source-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.2rem}.service-source-rail a{min-height:44px;display:flex!important;align-items:center;overflow-wrap:anywhere;text-decoration:underline!important;text-underline-offset:4px}.service-source-rail a:focus-visible{outline:3px solid #f1cb81;outline-offset:3px}.service-visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-block:1rem}.service-visuals .service-visual{display:block!important;text-decoration:none!important}.service-visuals img{width:100%;height:clamp(180px,28vw,320px);object-fit:contain;aspect-ratio:auto!important;background:#131817}.service-visual span{display:block;padding:.5rem 0}.original-chapter-index .film-metrics{display:flex;flex-wrap:wrap;gap:.25rem .8rem;color:#f1cb81;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:.35rem}.original-chapter-index .film-metrics span{white-space:nowrap}.original-chapter-index .film-metric-date{display:block;font-size:.72rem;color:#c5cec8!important;margin-top:.2rem}@media(max-width:700px){.service-source-rail .service-source-links{grid-template-columns:1fr}.service-visuals{grid-template-columns:repeat(2,minmax(0,1fr))}.service-visuals .service-visual:first-child{grid-column:1/-1}.service-visuals .service-visual:first-child img{height:auto;max-height:440px}}</style>';
  const filmCopy={
  he:['עוד מקורות מצולמים','תצוגות מקדימות של פרסומים מקוריים. הן מספקות הקשר, לא אימות עצמאי.','פתיחת הסרטון המקורי'],
  en:['More original films','Previews of original publications for context, not independent verification.','Open the original film'],
@@ -110,6 +115,23 @@ export async function installOriginalChapterIndex(out){
  const ledger=JSON.parse(await fs.readFile(path.join(out,'knowledge/master-public-record-20260918.json'),'utf8'));
  const ledgerMap=new Map(ledger.records.map(r=>[r.id,r]));
  assert.deepEqual(Object.keys(filmRoutes).sort(),[...canonicalRoutes].sort(),'Every canonical world must have contextual publications');
+ const impact=JSON.parse(await fs.readFile(new URL('../knowledge/impact-public-posts-20261205.json',import.meta.url),'utf8')).records;
+ const snapshots=new Map();
+ for(const r of impact){
+  if(r.platform!=='YouTube'||!/^\d{4}-\d{2}-\d{2}$/.test(r.asOf||'')||r.url!=='https://www.youtube.com/watch?v='+r.id||!r.metrics)continue;
+  const old=snapshots.get(r.url);if(!old||old.asOf<r.asOf)snapshots.set(r.url,r);
+ }
+ // The external appearance is a separately dated public counter, never owned reach.
+ const external=ledgerMap.get('DMG-001');
+ if(external?.date==='captured 2026-08-19'&&external.verification==='COUNTER_FOUND')snapshots.set(external.url,{asOf:'2026-08-19',metrics:{views:external.metrics.views,likes:external.metrics.likes_reactions,comments:external.metrics.comments},external:true});
+ const metricWords={he:['צפיות','לייקים','תגובות','נמדד','הפצה חיצונית'],en:['views','likes','comments','Snapshot','External publication'],ru:['просмотров','лайков','комментариев','Снимок','Внешняя публикация'],ar:['مشاهدات','إعجابات','تعليقات','لقطة بتاريخ','نشر خارجي']};
+ const metricHtml=(url,l)=>{
+  const row=snapshots.get(url);if(!row)return '';
+  const w=metricWords[l],keys=['views','likes','comments'];
+  const parts=keys.flatMap((k,i)=>Number.isSafeInteger(row.metrics[k])&&row.metrics[k]>=0?['<span>'+new Intl.NumberFormat(l).format(row.metrics[k])+' '+escape(w[i])+'</span>']:[]);
+  if(!parts.length)return '';
+  return '<span class="film-metrics">'+parts.join('')+'</span><small class="film-metric-date">'+escape(w[3]+' '+row.asOf+(row.external?' · '+w[4]:''))+'</small>';
+ };
  const filmIndex=new Map();
  for(const [id,captions] of Object.entries(filmLabels)){
    const row=ledgerMap.get(id);assert.ok(row&&row.archive_only===false&&row.source_class==='public-url'&&row.political===false&&row.platform==='YouTube',id+' public non-political source required');
@@ -128,7 +150,7 @@ export async function installOriginalChapterIndex(out){
    const cards=ids.map(id=>{
      const v=filmIndex.get(id);assert.ok(v,id);
      const cap=v.captions[locales.indexOf(l)];
-     return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small></span></a>';
+     return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small>'+metricHtml(v.url,l)+'</span></a>';
    }).join('');
    return '<div class="seven-context-films" data-seven-context-films aria-label="'+escape(copy[0])+'"><h3>'+escape(copy[0])+'</h3><p>'+escape(copy[1])+'</p><div class="film-strip">'+cards+'</div></div>';
  };
@@ -137,7 +159,7 @@ export async function installOriginalChapterIndex(out){
  for(const l of locales){
  const prefix=l==='he'?'/':'/'+l+'/', t=labels[l];
  const figure=(id,chapter,isHome,featured=false)=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l],target=isHome?prefix+'journey/#chapter-'+chapter.id:r.source,ext=!isHome&&target.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'';
-  return '<figure data-media-kind="'+escape(r.kind)+'" data-original-media-id="'+escape(id)+'"><a href="'+escape(target)+'"'+ext+'><img src="'+escape(r.src)+'" alt="'+escape(cap)+'" width="'+r.width+'" height="'+r.height+'" loading="'+(featured?'eager':'lazy')+'" decoding="async"></a><figcaption><strong>'+escape(isHome?chapter['label_'+l]:cap)+'</strong><span class="chapter-credit" dir="auto">'+escape(isHome?cap:r.credit+(r.date?' · '+r.date:''))+'</span><a href="'+escape(target)+'"'+ext+'>'+escape(isHome?t[3]:t[2])+' ↗</a></figcaption></figure>';
+  return '<figure data-media-kind="'+escape(r.kind)+'" data-original-media-id="'+escape(id)+'"><a href="'+escape(target)+'"'+ext+'><img src="'+escape(r.src)+'" alt="'+escape(cap)+'" width="'+r.width+'" height="'+r.height+'" loading="'+(featured?'eager':'lazy')+'" decoding="async"></a><figcaption><strong>'+escape(isHome?chapter['label_'+l]:cap)+'</strong><span class="chapter-credit" dir="auto">'+escape(isHome?cap:r.credit+(r.date?' · '+r.date:''))+'</span>'+metricHtml(r.source,l)+'<a href="'+escape(target)+'"'+ext+'>'+escape(isHome?t[3]:t[2])+' ↗</a></figcaption></figure>';
  };
  for(const isHome of [true,false]){
   const file=path.join(out,l==='he'?'':l,isHome?'':'journey','index.html');let h=await fs.readFile(file,'utf8');
