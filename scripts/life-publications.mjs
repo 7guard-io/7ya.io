@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {recoveredRecordings} from './archive-recovery-20261209.mjs';
 import {publicUrl,isPubliclyExposable} from './public-projection-policy.mjs';
 const locales = ['he','en','ru','ar'];
 const heading = ['השנים שלי בפרסומים','My life in publications','Моя жизнь в публикациях','حياتي عبر منشوراتي'];
@@ -248,6 +249,12 @@ for(const r of chapterMedia.tiktok_players){
  e.metaEmbed='https://www.tiktok.com/player/v1/'+r.id;e.metaPortrait=true;
 }
 
+// Restore opt-in players only for exact, already-public archive recordings.
+for(const r of recoveredRecordings){
+ const e=mosaicEntries.find(e=>sourceKey(e.url||'https://www.youtube.com/watch?v='+e.id)===sourceKey(r.url));
+ if(e){e.metaEmbed=r.player;e.image=r.image;e.recoveredRecording=true;}
+}
+
 const originalMarkup=(value)=>{const lang=/[\u0590-\u05ff]/u.test(value)?'he':/[\u0400-\u04ff]/u.test(value)?'ru':/[\u0600-\u06ff]/u.test(value)?'ar':'en';return '<span data-ya-original lang="'+lang+'" dir="auto">'+mEsc(value)+'</span>';};
 const moreCopy={he:'עוד רגעים',en:'More moments',ru:'Ещё моменты',ar:'المزيد من اللحظات'};
 const mosaicKeys=['all','interview','press','post','music','video'];
@@ -280,7 +287,7 @@ export function mixedLifeMosaic(locale){
  const controls='<div class="mixed-life-search" hidden><input type="search" maxlength="120" aria-label="'+mEsc(mosaicSearchLabels[locale][0])+'" placeholder="'+mEsc(mosaicSearchLabels[locale][0])+'">'+yearControl+'</div><div class="mixed-life-filters" data-mosaic-filters hidden role="group" aria-label="'+mEsc(filters[6])+'">'+mosaicKeys.map((key,i)=>'<button type="button" data-mosaic-filter="'+key+'" aria-pressed="'+(i===0)+'">'+mEsc(filters[i])+' <span aria-hidden="true">'+counts[key]+'</span></button>').join('')+'</div><p class="mixed-life-count" data-mosaic-count role="status" hidden></p>';
  // The opening is an editorial sequence, not the order in which sources were ingested.
  const opening=['fxFAUrb1h0M','hDcKJ46PBJ4','jRjZjpqAgEw','xyNS6o07uEo','R58T4DQu33w','5qxA4hgUhV8','K2w_U45Q6ic','ZbJOUaNPmD8','SOx8DUXFIEw'];
- const priority=e=>e.url===urls.press?3:opening.includes(e.id)?[0,1,2,4,5,6,7,8,9][opening.indexOf(e.id)]:e.featuredOriginal?1.5:e.chapterMedia?9.5:e.freshMedia?10:e.metaPortrait?11:99;
+ const priority=e=>e.url===urls.press?3:opening.includes(e.id)?[0,1,2,4,5,6,7,8,9][opening.indexOf(e.id)]:e.featuredOriginal?1.5:e.chapterMedia?9.5:e.recoveredRecording?9.75:e.freshMedia?10:e.metaPortrait?11:99;
  const ordered=[...mosaicEntries].sort((a,b)=>priority(a)-priority(b));
  const cards=ordered.map((e,i)=>{
   const title=mEsc(e.titles[lang]),href=mEsc(e.url||'https://www.youtube.com/watch?v='+e.id),slot='mixed-life-player-'+i;
