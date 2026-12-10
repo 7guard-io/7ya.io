@@ -48,7 +48,7 @@ export async function installOriginalChapterIndex(out){
  'DMG-021':['Mindset — פרק 102','Mindset — episode 102','Mindset — выпуск 102','Mindset — الحلقة 102'],
  'DMG-082':['אני עידו','I am Ido','Я Идо','أنا عيدو'],
  'DMG-293':['משברים ועיצוב דמות המנהיג','Crises and the development of leadership','Кризисы и становление лидера','الأزمات وتشكيل القيادة'],
- 'DMG-294':['אורן אגמון: מנער בסיכון ליזם חברתי','Oren Agmon: from at-risk youth to social entrepreneur','Орен Агмон: от подростка группы риска к социальному предпринимателю','أورين أغمون: من شاب معرض للخطر إلى رائد اجتماعي'],
+ 'DMG-294':['איגור ופרצקי: מנער בסיכון ליזם חברתי — בשיחה עם אורן אגמון','Igor Vepretski: from at-risk youth to social entrepreneur — in conversation with Oren Agmon','Игорь Вепрецкий: от подростка группы риска к социальному предпринимателю — беседа с Ореном Агмоном','إيغور فيبريتسكي: من شاب معرض للخطر إلى رائد اجتماعي — في حوار مع أورين أغמון'],
  'DMG-071':['פיצוץ של מתיחה','A prank video','Видео с розыгрышем','فيديو مقلب'],
  'DMG-084':['הפוזה לא משתלמת','Showing off does not pay','Показуха не окупается','التباهي لا يستحق'],
  'DMG-341':['רק ילדי שנות התשעים יבינו','Only children of the nineties will understand','Поймут только дети девяностых','لن يفهم إلا أبناء التسعينيات']
