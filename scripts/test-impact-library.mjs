@@ -397,3 +397,28 @@ test('conversation ranking ignores undated counts and rejects altered reviewed q
  const bad=corpus.moments.find(r=>r.id==='facebook-fatherhood-statusim');
  assert.throws(()=>conversationLeaders([],[{...bad,audience_reactions:['invented']}]),/Missing reviewed public response/);
 });
+
+test('reviewed source recovery joins the existing index without new counters or duplicate identities',async()=>{
+ const {mergeRecoveredPublicMedia,recoveredMediaPanel}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const review=await read('reviewed-public-media-expansion-20261208.json');
+ const p=projectRegistries(master,corpus);
+ const base=compileImpact(dump.records,p.social.moments);
+ const result=mergeRecoveredPublicMedia(base,review.records,p.master.records);
+ assert.equal(new Set(result.map(r=>r.platform+':'+r.id)).size,result.length);
+ assert.equal(result.filter(r=>r.platform==='Facebook'&&r.recovery==='reviewed-media').length,4);
+ assert.ok(result.filter(r=>r.recovery==='indexed-source').length>=12);
+ for(const r of result){const old=base.find(x=>x.platform===r.platform&&x.id===r.id);assert.deepEqual(r.metrics,old?.metrics);}
+ assert.ok(result.find(r=>r.id==='894091596665017').sourceOnly);
+ assert.equal(result.find(r=>r.id==='894091596665017').media,undefined);
+ const fb=review.records.find(r=>r.platform==='Facebook');
+ assert.equal(mergeRecoveredPublicMedia([],[{...fb,player:'https://evil.example/'}],[]).length,0);
+ for(const l of ['he','en','ru','ar']){
+  const html=recoveredMediaPanel(result,l,Array(28).fill('source'));
+  assert.ok(html.indexOf('data-recovery-platform="Facebook"')<html.indexOf('data-recovery-platform="Instagram"'));
+  assert.ok(html.includes('data-yi-embed'));
+  assert.doesNotMatch(html,/<iframe/);
+  assert.ok(html.includes(fb.url));
+ }
+});

@@ -61,7 +61,7 @@
     output.replaceChildren(...rows.slice(0,limit).map(r=>{
       const item=make('article',''),meta=make('p',[r.publisher||r.platform,r.owner?c.owner:c.external,r.date,Number.isSafeInteger(r.durationSeconds)&&r.durationSeconds>0?Math.floor(r.durationSeconds/60)+':'+String(r.durationSeconds%60).padStart(2,'0'):null].filter(Boolean).join(' · ')),title=make('h4',r.title),a=make('a',c.source+' ↗');
       meta.className='yi-meta';title.dir='auto';a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
-      if(r.media&&(embedURL(r.media.embed)||posterURL(r.media.poster))){
+      if(!r.sourceOnly&&r.media&&(embedURL(r.media.embed)||posterURL(r.media.poster))){
         const visual=make('div',''),slot=make('div',''),button=make('button','▶ '+c.play);visual.className='yi-visual';slot.className='yi-player';slot.hidden=true;button.type='button';button.dataset.yiEmbed=r.media.embed;button.dataset.yiClose=c.close;button.setAttribute('aria-expanded','false');
         const poster=posterURL(r.media.poster);if(poster){const img=document.createElement('img');img.src=poster;img.alt='';img.width=480;img.height=360;img.loading='lazy';img.decoding='async';visual.append(img);}
         if(embedURL(r.media.embed))visual.append(button,slot);item.append(visual);
@@ -69,6 +69,7 @@
       item.append(meta,title);if(r.summary){const summary=make('p',r.summary);summary.dir='auto';item.append(summary);}
       if(r.metrics){item.append(make('p',c.keys.flatMap((key,i)=>Number.isInteger(r.metrics[key])?[fmt.format(r.metrics[key])+' '+c.labels[i]]:[]).join(' · ')),make('p',r.asOf+' · '+r.source));}
       else item.append(make('p',c.fallback));
+      if(r.recovery){const labels={he:['נגן מקור נבדק · 08.12.2026 · הפעלה לא אומתה','קישור ארכיוני · הפעלה לא אומתה'],en:['Source embed reviewed · 2026-12-08 · playback unverified','Indexed source · playback unverified'],ru:['Адрес плеера проверен · 08.12.2026 · воспроизведение не подтверждено','Архивная ссылка · воспроизведение не проверено'],ar:['رابط المشغّل مراجع · 08.12.2026 · التشغيل غير مؤكد','رابط مؤرشف · التشغيل غير مؤكد']};const note=make('p',(labels[local]||labels.en)[r.recovery==='reviewed-media'?0:1]);note.className='yi-meta';item.append(note);}
       item.append(a);return item;
     }));
     status.textContent=rows.length?fmt.format(rows.length)+' '+c.posts:c.empty;
