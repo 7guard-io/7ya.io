@@ -127,6 +127,84 @@ const researchDetails={
 };
 const researchLabels=[["שאלת המחקר","בסיס העבודה ומגבלות"],["Research question","Evidence basis and limits"],["Исследовательский вопрос","Основание и ограничения"],["سؤال البحث","أساس العمل وحدوده"]];
 function renderResearchDetails(key,col){return '<dl class="research-detail">'+researchDetails[key][col].map((v,i)=>'<div><dt>'+esc(researchLabels[col][i])+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';}
+
+// Related public posts are context, not validation of research claims. No expiring social CDN thumbnails.
+const publicContext={
+  "supernoah-research": [
+    [
+      "LinkedIn · 09.09.2026",
+      "https://www.linkedin.com/feed/update/urn:li:share:7503449606756925440",
+      [
+        "מנהיגות בעידן האלגוריתמי",
+        "Leadership for the algorithmic age",
+        "Лидерство в эпоху алгоритмов",
+        "القيادة في عصر الخوارزميات"
+      ]
+    ]
+  ],
+  "supernoah-founder": [
+    [
+      "YouTube · StartOn",
+      "https://www.youtube.com/watch?v=SOx8DUXFIEw",
+      [
+        "StartOn — מהרעיון לעשייה",
+        "StartOn — from idea to action",
+        "StartOn — от идеи к действию",
+        "StartOn — من الفكرة إلى العمل"
+      ]
+    ],
+    [
+      "LinkedIn · 13.09.2026",
+      "https://www.linkedin.com/feed/update/urn:li:share:7504811986866794496",
+      [
+        "טכנולוגיה לבדה אינה ההתערבות",
+        "Technology alone is not the intervention",
+        "Технология сама по себе не является вмешательством",
+        "التقنية وحدها ليست التدخل"
+      ]
+    ]
+  ],
+  "resonant-self": [
+    [
+      "Zman Israel · 10.11.2022",
+      "https://www.zman.co.il/350569/",
+      [
+        "לבן שלי אין טיקטוק!",
+        "My son doesn't have TikTok!",
+        "У моего сына нет TikTok!",
+        "ابني لا يستخدم تيك توك!"
+      ]
+    ],
+    [
+      "Zman Israel · 27.11.2022",
+      "https://www.zman.co.il/352289/",
+      [
+        "כללי המשחק השתנו",
+        "The rules of the game have changed",
+        "Правила игры изменились",
+        "تغيرت قواعد اللعبة"
+      ]
+    ]
+  ],
+  "power-media-identity": [
+    [
+      "LinkedIn · 11.09.2026",
+      "https://www.linkedin.com/feed/update/urn:li:share:7504087285517336576",
+      [
+        "אני האדם. המערכות הן הכלים.",
+        "I am the person. Systems are tools.",
+        "Я — человек. Системы — инструменты.",
+        "أنا الإنسان. الأنظمة أدوات."
+      ]
+    ]
+  ]
+};
+const exhibitLabels=[["הקשר ציבורי","תיעוד קשור, לא ראיה לאימות התיאוריה","ארכיון אישי · לא עטיפת המחקר","החיים הם המעבדה","המחקר הוא הדרך להבין אותם.","מקור התיעוד"],["Public context","Related public material, not empirical validation","Personal archive · not the research cover","Life is the laboratory","Research is how we understand it.","Media source"],["Публичный контекст","Связанные публикации, не эмпирическая проверка","Личный архив · не обложка исследования","Жизнь — лаборатория","Исследование — способ понять её.","Источник материала"],["السياق العام","مواد عامة ذات صلة وليست تحققاً تجريبياً","أرشيف شخصي · ليس غلاف البحث","الحياة هي المختبر","البحث طريق لفهمها.","مصدر الوسائط"]];
+const archiveMedia={"supernoah-founder":["/assets/personal-moments-20261204/SOx8DUXFIEw.webp","https://www.youtube.com/watch?v=SOx8DUXFIEw","StartOn · YouTube"],"strategic-sedation":["/assets/service-archive-20261208/police-archive.webp","/journey/","7YA · Service archive"],"power-media-identity":["/assets/recordings/qOt4MSs7aOg.jpg","https://www.youtube.com/watch?v=qOt4MSs7aOg","Minds in Motion · YouTube"]};
+const originalDesigns={"supernoah-research":[["supernoah-core-v1.1.webp","Research Core Protocol v1.1 · 02.06.2026"],["supernoah-seven-layer.webp","Seven-layer protocol · conceptual illustration"]],"supernoah-founder":[["supernoah-global-v0.1.webp","Global Edition v0.1 · June 2026 (related edition)"],["supernoah-data-flood.webp","After the Data Flood · conceptual illustration"],["supernoah-ark.webp","Ark · conceptual illustration"]]};
+const designRoot='/assets/research-original-20261210/';
+function renderContext(key,col){const items=publicContext[key]||[];const t=exhibitLabels[col];return items.length?'<aside class="research-context"><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p>'+items.map(([source,url,copy])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span><small>'+esc(source)+'</small><strong>'+esc(copy[col])+'</strong></span><span aria-hidden="true">↗</span></a>').join('')+'</aside>':'';}
+function renderMedia(key,col,available){const t=exhibitLabels[col];const originals=(originalDesigns[key]||[]).filter(([name])=>available.has(name));if(originals.length)return '<div class="research-artwork">'+originals.map(([name,caption])=>'<figure><a href="'+designRoot+esc(name)+'"><img src="'+designRoot+esc(name)+'" alt="'+esc(caption)+'" loading="lazy" decoding="async"></a><figcaption>'+esc(caption)+'</figcaption></figure>').join('')+'</div>';const m=archiveMedia[key];return m?'<figure class="research-archive"><a href="'+esc(m[1])+'"><img src="'+esc(m[0])+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></a><figcaption>'+esc(m[2])+' · '+esc(t[2])+'</figcaption></figure>':'';}
 const profile='https://independentresearcher.academia.edu/vepretski';
 const publisher='https://www.academia.edu/';
 const locales=['he','en','ru','ar'];
@@ -164,7 +242,12 @@ const kinds=['preprint','book','paper','manuscript','attribution-review'];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const old='https://igorvepretski.academia.edu/';
 const css='.research-library{margin:clamp(1.2rem,4vw,4rem) auto;max-width:66rem;padding:clamp(.9rem,4vw,2.1rem);background:#121617;color:#f5f0e4;border-radius:1rem}.research-library header{margin-block-end:1rem}.research-library h2,.research-library h3{color:inherit;margin:.35rem 0}.research-library p{line-height:1.55;color:#ded9ca}.research-library .research-detail{margin:1rem 0;display:grid;gap:.7rem}.research-library .research-detail div{border-inline-start:2px solid #c7a76e;padding-inline-start:.7rem}.research-library .research-detail dt{font-size:.78rem;font-weight:700;color:#e3c990}.research-library .research-detail dd{margin:.25rem 0 0;line-height:1.55}.research-library .research-grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}.research-library article{border:1px solid #77786f;border-radius:.7rem;padding:.85rem;min-width:0;overflow-wrap:anywhere}.research-library small{color:#e3c990}.research-library a,.research-library summary{display:inline-flex;min-height:44px;align-items:center;color:#f3d883;text-underline-offset:.24em}.research-library :is(a,summary):focus-visible{outline:2px solid #f3d883;outline-offset:2px}.research-library summary{cursor:pointer}.research-library details ol{margin-block:0;padding-inline-start:1.2rem}@media(max-width:650px){.research-library .research-grid{grid-template-columns:minmax(0,1fr)}}';
+const exhibitCSS=".research-library{max-width:78rem;background:#10191e;border:1px solid #36464e;border-radius:0;padding:clamp(1rem,4vw,3rem)}.research-library .research-exhibit-hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-bottom:2rem;border-bottom:1px solid #4b5555;padding-bottom:2rem}.research-library .research-exhibit-hero h2{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.04;font-weight:600}.research-library figure{margin:0}.research-library figure img{display:block;width:100%;height:auto}.research-library figcaption{font-size:.72rem;color:#b9c0bc;line-height:1.5;margin-top:.5rem}.research-exhibit-hero figure img{aspect-ratio:4/3;object-fit:cover;object-position:50% 35%}.research-library .research-grid{gap:1.4rem}.research-library .research-grid article{background:#162329;border:1px solid #46585b;border-radius:0;padding:clamp(1rem,2.5vw,1.6rem);scroll-margin-top:6rem}.research-library .research-grid article h3{font-family:Georgia,serif;font-size:clamp(1.45rem,2.4vw,2.1rem);line-height:1.12;margin:.65rem 0}.research-library .research-archive{margin-bottom:1rem}.research-library .research-archive img{aspect-ratio:16/9;object-fit:cover}.research-library .research-artwork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:1rem;align-items:start}.research-library .research-artwork img{max-height:26rem;object-fit:contain;background:#0a141b}.research-library .research-context{margin:1.1rem 0;padding:.9rem;background:#0b151b;border-inline-start:2px solid #d3ac66}.research-library .research-context h4{margin:0 0 .35rem;font-size:1rem}.research-library .research-context p{font-size:.8rem}.research-library .research-context a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1px solid #3d494e;text-decoration:none}.research-library .research-context a strong{display:block;font-size:.95rem}.research-library .research-context a:hover strong{text-decoration:underline}.research-library .academy-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.research-library .academy-track>div{border-top:1px solid #7c7155;padding:.6rem;min-width:0}.research-library .academy-track ul{padding-inline-start:1rem}.research-library a:focus-visible{outline:2px solid #f3d883;outline-offset:4px}@media(max-width:650px){.research-library .research-exhibit-hero,.research-library .academy-track{grid-template-columns:minmax(0,1fr)}.research-library .research-exhibit-hero figure img{aspect-ratio:16/10}.research-library .research-artwork{gap:.5rem}}";
 export async function installResearchLibrary(output) {
+ const availableDesigns=new Set();
+ for(const [name] of Object.values(originalDesigns).flat()){try{await fs.access(path.join(output,designRoot.slice(1),name));availableDesigns.add(name);}catch(e){if(e.code!=='ENOENT')throw e;}}
+ for(const [url] of Object.values(archiveMedia)) await fs.access(path.join(output,url.slice(1)));
+ await fs.access(path.join(output,'assets/personal-hero-20260716/igor-executive.webp'));
  const seen=new Set();
  for(const item of publications) for(const slug of item.urls){const id=slug.split('/')[0];if(!/^\d{6,}$/.test(id)||seen.has(id))throw Error('Invalid or repeated publisher record');seen.add(id);}
  for(const path of readingPaths) for(const key of path.keys) if(!publications.some(p=>p.key===key))throw Error('Unknown reading path work: '+key);
@@ -173,11 +256,13 @@ export async function installResearchLibrary(output) {
  await fs.writeFile(sourcePath,JSON.stringify({schema:1,source_profile:profile,description_kind:'7YA editorial catalog descriptions, not full manuscripts',full_texts_hosted:publications.filter(x=>x.local_text_completeness==='complete').length,partial_texts_hosted:publications.filter(x=>x.local_text_completeness==='partial').length,works:publications.map(({urls,summary,...v})=>({...v,source_urls:urls.map(x=>publisher+x),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,summary[i]])),editorial_research_details:Object.fromEntries(locales.map((lang,i)=>[lang,{question:researchDetails[v.key][i][0],basis_and_limits:researchDetails[v.key][i][1]}]))}))},null,2)+'\n');
  for(const [col,l] of locales.entries()){
   const [title,desc,source,versions,save,...status]=ui[col];
-  const card=publications.map(v=>`<article id="work-${v.key}" data-research-work tabindex="-1"><small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${renderResearchDetails(v.key,col)}${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</article>`).join('');
+  const card=publications.map(v=>`<article id="work-${v.key}" data-research-work tabindex="-1">${renderMedia(v.key,col,availableDesigns)}<small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${renderResearchDetails(v.key,col)}${renderContext(v.key,col)}${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</article>`).join('');
   const [guideTitle,guideIntro,guideLink]=guides[col];
   const paths=readingPaths.map(({keys,copy})=>{const [name,lead,...labels]=copy[col];return `<div><h4>${esc(name)}</h4><p>${esc(lead)}</p><ul>${keys.map((key,i)=>`<li><a href="#work-${key}">${esc(labels[i])} ↓</a></li>`).join('')}</ul></div>`;}).join('');
   const guide=`<nav id="academy" tabindex="-1" class="academy-paths" aria-labelledby="academy-title"><h3 id="academy-title">${esc(guideTitle)}</h3><p>${esc(guideIntro)}</p><div class="academy-track">${paths}</div></nav>`;
-  const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title"><header><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header>${guide}<div class="research-grid">${card}</div></section>`;
+  const exhibit=exhibitLabels[col];
+  const intro=`<div class="research-exhibit-hero"><figure><img src="/assets/personal-hero-20260716/igor-executive.webp" alt="Igor Vepretski" decoding="async" loading="lazy"><figcaption>IGOR VEPRETSKI · 7YA ARCHIVE</figcaption></figure><div><small>7YA / INTELLECTUAL ARCHIVE</small><h2>${esc(exhibit[3])}</h2><p>${esc(exhibit[4])}</p></div></div>`;
+  const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title">${intro}<header><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header>${guide}<div class="research-grid">${card}</div></section>`;
   const file=path.join(output,...(l==='he'?[]:[l]),'research','index.html');
   const html=await fs.readFile(file,'utf8');
   const anchor=/<section class="section[^"]*"[^>]*>/i;
@@ -185,6 +270,6 @@ export async function installResearchLibrary(output) {
   const hero=/<section\b[^>]*class="[^"]*hero[^"]*"[^>]*>[\s\S]*?<\/section>/i;
   if(!hero.test(html))throw Error('Missing Academy entry point: '+l);
   const linked=html.replace(hero,m=>m.replace('</section>',`<p class="academy-jump"><a href="#academy">${esc(guideLink)} ↓</a></p></section>`));
-  await fs.writeFile(file,linked.replace(anchor,m=>section+'\n'+m).replaceAll(old,profile).replace('</head>',`<style>${css}</style></head>`));
+  await fs.writeFile(file,linked.replace(anchor,m=>section+'\n'+m).replaceAll(old,profile).replace('</head>',`<style>${css}${exhibitCSS}</style></head>`));
  }
 }
