@@ -82,6 +82,24 @@ export async function installOriginalChapterIndex(out){
  control:['176','086'],
  'delta-audit':['086','088']
  };
+ // Period sources are public links, not cleared personal military photographs.
+ const serviceSources={
+ he:['השירות הצבאי — עדויות מהתקופה','26.4.2011 · כתבת פרופיל מתקופת השירות','13.5.2022 · ראיון על הדרך לפלס״ר שריון','לתצלומים ולתעודות מהמשטרה','לפרסומים ולהד הציבורי'],
+ en:['Military service — documented sources','26 Apr 2011 · Profile published during service','13 May 2022 · Retrospective on armored reconnaissance','Police photographs and certificates','Publications and public response'],
+ ru:['Военная служба — документальные источники','26.04.2011 · Статья периода службы','13.05.2022 · Интервью о пути в бронетанковую разведку','Фотографии и документы полиции','Публикации и отклик аудитории'],
+ ar:['الخدمة العسكرية — مصادر موثقة','26.4.2011 · تقرير خلال فترة الخدمة','13.5.2022 · مقابلة عن المسار في استطلاع المدرعات','صور الشرطة والشهادات','المنشورات وتفاعل الجمهور']
+ };
+ const serviceSourceRail=(l,isHome)=>{
+  const c=serviceSources[l],prefix=l==='he'?'/':'/'+l+'/';
+  const links=[
+   ['https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html',c[1],true],
+   ['https://user-oqw6j7d.cld.bz/khvlvn-13-05-22',c[2],true],
+   [prefix+'journey/#chapter-police',c[3],false],
+   [prefix+'influence/',c[4],false]
+  ];
+  return '<aside class="service-source-rail" data-service-source-rail="'+(isHome?'home':'chapter')+'"><h3>'+escape(c[0])+'</h3><div>'+links.map(([url,label,ext])=>'<a href="'+escape(url)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+escape(label)+' ↗</a>').join('')+'</div></aside>';
+ };
+ const serviceSourceCss='<style data-service-source-rail-css>.service-source-rail{margin-block:1rem 1.75rem;padding:clamp(.9rem,2vw,1.5rem);border-block-start:1px solid #847051;background:#202825;color:#f4efdf}.service-source-rail h3{font-size:clamp(1.1rem,2vw,1.65rem);margin:0 0 .65rem}.service-source-rail>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.2rem}.service-source-rail a{min-height:44px;display:flex!important;align-items:center;overflow-wrap:anywhere;text-decoration:underline!important;text-underline-offset:4px}.service-source-rail a:focus-visible{outline:3px solid #f1cb81;outline-offset:3px}@media(max-width:700px){.service-source-rail>div{grid-template-columns:1fr}}</style>';
  const filmCopy={
  he:['עוד מקורות מצולמים','תצוגות מקדימות של פרסומים מקוריים. הן מספקות הקשר, לא אימות עצמאי.','פתיחת הסרטון המקורי'],
  en:['More original films','Previews of original publications for context, not independent verification.','Open the original film'],
@@ -128,8 +146,8 @@ export async function installOriginalChapterIndex(out){
   assert.equal(homeLeads.length,home.chapters.length);
   assert.ok(home.chapters.every((c,i)=>c.items.includes(homeLeads[i])));
   const homeExtra=home.chapters.flatMap((c,i)=>c.items.filter(id=>id!==homeLeads[i]).map(id=>figure(id,c,false)));
-  const rows=isHome?'<div class="chapter-grid chapter-leads">'+home.chapters.map((c,i)=>figure(homeLeads[i],c,true,i===0)).join('')+'</div>'+(homeExtra.length?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+homeExtra.length+')</summary><div class="chapter-grid">'+homeExtra.join('')+'</div></details>':''):journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.map(id=>figure(id,c,false)).join('')+'</div>':'<p class="chapter-gap">'+escape(t[4])+'</p>')+'</div>').join('');
-  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+rows+filmStrip(isHome?'':'journey',l)+'</section>';
+  const rows=isHome?'<div class="chapter-grid chapter-leads">'+home.chapters.map((c,i)=>figure(homeLeads[i],c,true,i===0)).join('')+'</div>'+(homeExtra.length?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+homeExtra.length+')</summary><div class="chapter-grid">'+homeExtra.join('')+'</div></details>':''):journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.map(id=>figure(id,c,false)).join('')+'</div>':'<p class="chapter-gap">'+escape(t[4])+'</p>'+(c.id==='service'?serviceSourceRail(l,false):''))+'</div>').join('');
+  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+(isHome?serviceSourceRail(l,true):'')+rows+filmStrip(isHome?'':'journey',l)+'</section>';
   assert.ok(h.includes('</main>')&&h.includes('</head>'));
   assert.ok(!h.includes('id="original-chapters"'));
   // Place the originals directly after the existing hero, without cutting nested sections.
@@ -144,9 +162,9 @@ export async function installOriginalChapterIndex(out){
   // The four original album scenes remain available in the journey and the chapter index.
   if(isHome){
    assert.ok(h.includes('data-human-recognition'),'Canonical homepage recognition must remain');
-   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace('</head>',css+filmCss+'</head>');
+   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace('</head>',css+filmCss+serviceSourceCss+'</head>');
   }else{
-   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace(/<main\b[^>]*>/i,m=>m+front).replace('</head>',css+frontCss+filmCss+'</head>');
+   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace(/<main\b[^>]*>/i,m=>m+front).replace('</head>',css+frontCss+filmCss+serviceSourceCss+'</head>');
   }
   await fs.writeFile(file,h,'utf8');
  }
