@@ -25,3 +25,15 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  assert.ok(teaser.includes((locale==='he'?'/':'/'+locale+'/')+'journey/#us-archive'));
  assert.equal((home.match(/data-us-archive-teaser>/g)||[]).length,1);
 });
+
+
+import {insertEditorialScene} from './original-chapter-index-20261209.mjs';
+test('Personal opening remains first and nested media stays intact',()=>{
+ const prior='<section id="prior"><section class="hero"><h2>Nested</h2></section></section>';
+ const hero='<section class="hero"><h1>My life</h1><section><p>Original</p></section></section>';
+ const addition='<section data-seven-route-editorial>Media</section>';
+ const html='<main>'+prior+hero+'</main>';
+ for(const route of ['starton','igor-vepretski','media']) assert.equal(insertEditorialScene(html,addition,route),'<main>'+hero+'\n'+addition+'\n'+prior+'</main>');
+ assert.equal(insertEditorialScene(html,addition,'research'),'<main>'+addition+prior+hero+'</main>');
+ assert.equal(insertEditorialScene('<main>'+prior+'</main>',addition,'media'),'<main>'+addition+prior+'</main>');
+});
