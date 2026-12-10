@@ -391,6 +391,43 @@ for (const locale of ['en','ru','ar']) {
   }
 }
 
+
+// Trust to action: reuse existing localized destinations and original archive stills.
+// Keep the documentary opening and all existing archive sections intact.
+const actionBridgeCopy = {
+  he: {heading:'מה תרצו לבנות עכשיו?', intro:'הסיפור שלי הוא נקודת פתיחה. בחרו את הצעד הבא שמתאים לכם.', source:'למקור', cards:[['הרצאה או סדנה','לתאם שיחה על הקהל, המטרה והפורמט.','לגלות את ההרצאות'],['StartOn','לבחון פיילוט לנוער או שותפות קהילתית.','להכיר את המיזם'],['יצירה משלכם','לגלות כלים לפיתוח רעיון, תוכן ופרויקט.','להתחיל ליצור'],['שיחה עם AI','לחקור את הידע הציבורי ולחשוב על צעד מעשי.','לפתוח שיחה']]},
+  en: {heading:'What would you like to build next?',intro:'My story is a starting point. Choose a practical next step for yours.',source:'Original source',cards:[['Talk or workshop','Discuss your audience, goal and format.','Explore talks'],['StartOn','Explore a youth pilot or community partnership.','Explore StartOn'],['Create your own','Discover tools for ideas, content and projects.','Start creating'],['Talk with AI','Explore public knowledge and consider a practical next step.','Open AI chat']]},
+  ru: {heading:'Что вы хотите создать дальше?',intro:'Моя история — отправная точка. Выберите свой следующий практический шаг.',source:'Первоисточник',cards:[['Лекция или семинар','Обсудим аудиторию, цель и формат.','Узнать о выступлениях'],['StartOn','Изучите возможность пилота для молодёжи или партнёрства.','Узнать о StartOn'],['Создавайте своё','Инструменты для идей, контента и проектов.','Начать создавать'],['Разговор с ИИ','Изучите открытые материалы и найдите практический шаг.','Открыть чат']]},
+  ar: {heading:'ماذا تريد أن تبني الآن؟',intro:'قصتي نقطة بداية. اختر الخطوة العملية التالية التي تناسبك.',source:'المصدر الأصلي',cards:[['محاضرة أو ورشة','ناقش الجمهور والهدف وصيغة اللقاء.','استكشف المحاضرات'],['StartOn','استكشف مشروعاً تجريبياً للشباب أو شراكة مجتمعية.','تعرّف على StartOn'],['اصنع مشروعك','اكتشف أدوات لتطوير الأفكار والمحتوى والمشاريع.','ابدأ الإبداع'],['حوار مع الذكاء الاصطناعي','استكشف المعرفة العامة وفكّر في خطوة عملية.','افتح المحادثة']]}
+};
+const actionBridgeMedia = [
+  {route:'talk',image:'NX5NHRfDNUQ.webp',video:'NX5NHRfDNUQ'},
+  {route:'starton',image:'SOx8DUXFIEw.webp',video:'SOx8DUXFIEw'},
+  {route:'create',image:'qj6HcVSw8_Q-reviewed.jpg',video:'qj6HcVSw8_Q'},
+  {route:'chat',image:'D8E876SaWpI.webp',video:'D8E876SaWpI'}
+];
+const actionBridgeStyle = '<style data-trust-to-action-style>.trust-action{max-width:1280px;margin:clamp(1.5rem,4vw,4rem) auto;padding:clamp(1rem,3vw,2rem);color:inherit;scroll-margin-top:6rem}.trust-action header{max-width:65ch;margin-block-end:1.25rem}.trust-action h2{font-size:clamp(1.65rem,4vw,3rem);line-height:1.15;margin:.45rem 0}.trust-action p{line-height:1.55;margin:.6rem 0}.trust-action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}.trust-action-card{display:flex;flex-direction:column;min-width:0;border:1px solid #48544f;border-radius:1rem;overflow:hidden;background:#101a17;color:#f6faf8}.trust-action-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.trust-action-body{display:flex;flex:1;flex-direction:column;padding:1rem}.trust-action-body h3{font-size:1.15rem;margin:.2rem 0}.trust-action-body p{color:#d0ddd7}.trust-action-link{margin-block-start:auto;display:block;padding:.75rem;border-radius:.5rem;background:#ccebd8;color:#12221b;text-decoration:none;font-weight:700;text-align:center;min-height:44px}.trust-action-source{display:inline-block;color:#c3ded2;font-size:.85rem;padding:.65rem 0}.trust-action a:focus-visible{outline:3px solid #f9dc91;outline-offset:-3px}</style>';
+for (const locale of ['he','en','ru','ar']) {
+  const prefix = locale === 'he' ? '/' : '/'+locale+'/';
+  const home = path.join(output,locale === 'he' ? '' : locale,'index.html');
+  const copy = actionBridgeCopy[locale];
+  let html = await fs.readFile(home,'utf8');
+  const hero = /<section\b[^>]*\bid="home"[^>]*>[\s\S]*?<\/section>/i;
+  if (!hero.test(html) || html.includes('id="trust-to-action"')) throw Error('Action bridge home anchor: '+locale);
+  const cards = copy.cards.map(([title,description,cta],i)=>{
+    const item=actionBridgeMedia[i];
+    return '<article class="trust-action-card"><img src="/assets/recordings/'+item.image+'" alt="" loading="lazy" decoding="async"><div class="trust-action-body"><h3>'+title+'</h3><p>'+description+'</p><a class="trust-action-link" href="'+prefix+item.route+'/">'+cta+' ↗</a><a class="trust-action-source" href="https://www.youtube.com/watch?v='+item.video+'">'+copy.source+' ↗</a></div></article>';
+  }).join('');
+  const markup='<section class="trust-action" id="trust-to-action" lang="'+locale+'" dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'" aria-labelledby="trust-action-title"><header><small>7YA · FROM TRUST TO ACTION</small><h2 id="trust-action-title">'+copy.heading+'</h2><p>'+copy.intro+'</p></header><div class="trust-action-grid">'+cards+'</div></section>';
+  for (const item of actionBridgeMedia) {
+    await fs.access(path.join(output,'assets','recordings',item.image));
+    await fs.access(path.join(output,locale==='he'?'':locale,item.route,'index.html'));
+  }
+  html=html.replace(hero,m=>m+'\n'+markup).replace('</head>',actionBridgeStyle+'\n</head>');
+  if (!html.includes('data-trust-to-action-style')) throw Error('Missing action bridge style: '+locale);
+  await fs.writeFile(home,html,'utf8');
+}
+
 const deploymentMeta = {
   schema_version: 1,
   artifact: '7ya-static-site',
