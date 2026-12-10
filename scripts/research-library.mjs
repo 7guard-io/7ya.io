@@ -146,7 +146,7 @@ const publicContext={
   "supernoah-founder": [
     [
       "YouTube · StartOn",
-      "https://www.youtube.com/watch?v=SOx8DUXFIEw",
+      "https://www.youtube.com/watch?v=hDcKJ46PBJ4",
       [
         "StartOn — מהרעיון לעשייה",
         "StartOn — from idea to action",
@@ -201,8 +201,10 @@ const publicContext={
   ]
 };
 publicContext['strategic-sedation']=[['Instagram · @vepretski.igor · 03.01.2026','https://www.instagram.com/p/DTCDBnmjCwg/',['הפצת המחקר באינסטגרם','Research distribution on Instagram','Публикация исследования в Instagram','نشر البحث على إنستغرام']]];
+publicContext['supernoah-founder'].push(['mynet Holon · 2022','https://holon.mynet.co.il/local_news/article/hjxqegkiq',['השורשים של StartOn בג׳סי כהן','StartOn’s roots in Jesse Cohen','Истоки StartOn в Джесси Коэн','جذور StartOn في جيسي كوهين']]);
+publicContext['resonant-self'].push(['YouTube · Minds in Motion','https://www.youtube.com/watch?v=qOt4MSs7aOg',['מנער בסיכון לקרימינולוג ויזם חברתי','From youth at risk to criminologist and social entrepreneur','От подростка группы риска к криминологу и социальному предпринимателю','من شاب في ظروف صعبة إلى متخصص في علم الجريمة ورائد اجتماعي']]);
 const exhibitLabels=[["הקשר ציבורי","תיעוד קשור, לא ראיה לאימות התיאוריה","ארכיון אישי · לא עטיפת המחקר","החיים הם המעבדה","המחקר הוא הדרך להבין אותם.","מקור התיעוד"],["Public context","Related public material, not empirical validation","Personal archive · not the research cover","Life is the laboratory","Research is how we understand it.","Media source"],["Публичный контекст","Связанные публикации, не эмпирическая проверка","Личный архив · не обложка исследования","Жизнь — лаборатория","Исследование — способ понять её.","Источник материала"],["السياق العام","مواد عامة ذات صلة وليست تحققاً تجريبياً","أرشيف شخصي · ليس غلاف البحث","الحياة هي المختبر","البحث طريق لفهمها.","مصدر الوسائط"]];
-const archiveMedia={"supernoah-founder":["/assets/personal-moments-20261204/SOx8DUXFIEw.webp","https://www.youtube.com/watch?v=SOx8DUXFIEw","StartOn · YouTube"],"strategic-sedation":["/assets/service-archive-20261208/police-archive.webp","/journey/","7YA · Service archive"],"power-media-identity":["/assets/recordings/qOt4MSs7aOg.jpg","https://www.youtube.com/watch?v=qOt4MSs7aOg","Minds in Motion · YouTube"]};
+const archiveMedia={"supernoah-founder":["/assets/recordings/hDcKJ46PBJ4.jpg","https://www.youtube.com/watch?v=hDcKJ46PBJ4","StartOn · YouTube"],"strategic-sedation":["/assets/service-archive-20261208/police-archive.webp","/journey/","7YA · Service archive"],"power-media-identity":["/assets/recordings/qOt4MSs7aOg.jpg","https://www.youtube.com/watch?v=qOt4MSs7aOg","Minds in Motion · YouTube"]};
 const originalDesigns={"supernoah-research":[["supernoah-core-v1.1.webp","Research Core Protocol v1.1 · 02.06.2026"],["supernoah-seven-layer.webp","Seven-layer protocol · conceptual illustration"]],"supernoah-founder":[["supernoah-global-v0.1.webp","Global Edition v0.1 · June 2026 (related edition)"],["supernoah-data-flood.webp","After the Data Flood · conceptual illustration"],["supernoah-ark.webp","Ark · conceptual illustration"]]};
 originalDesigns['strategic-sedation']=[['strategic-sedation-release.jpg','Original release graphic · 03.01.2026'],['strategic-sedation-manuscript.jpg','Original manuscript announcement · 03.01.2026']];
 originalDesigns['resonant-self']=[['resonant-self-cover.jpg','Original publication graphic · 26.03.2025']];
@@ -232,7 +234,7 @@ const additionalPrograms=[
     "links": [
       [
         "YouTube · StartOn",
-        "https://www.youtube.com/watch?v=SOx8DUXFIEw"
+        "https://www.youtube.com/watch?v=hDcKJ46PBJ4"
       ],
       [
         "LinkedIn · 13.09.2026",
@@ -243,7 +245,7 @@ const additionalPrograms=[
         "https://www.tiktok.com/@igor.vepretski/video/7650534474920332565"
       ]
     ],
-    "photo": "/assets/personal-moments-20261204/SOx8DUXFIEw.webp"
+    "photo": "/assets/recordings/hDcKJ46PBJ4.jpg"
   },
   {
     "key": "evidence-governance",
@@ -354,13 +356,12 @@ export async function installResearchLibrary(output) {
  const availableDesigns=new Set();
  for(const [name] of Object.values(originalDesigns).flat()){try{await fs.access(path.join(output,designRoot.slice(1),name));availableDesigns.add(name);}catch(e){if(e.code!=='ENOENT')throw e;}}
  for(const [url] of Object.values(archiveMedia)) await fs.access(path.join(output,url.slice(1)));
- await fs.access(path.join(output,'assets/personal-hero-20260716/igor-executive.webp'));
  const seen=new Set();
  for(const item of publications) for(const slug of item.urls){const id=slug.split('/')[0];if(!/^\d{6,}$/.test(id)||seen.has(id))throw Error('Invalid or repeated publisher record');seen.add(id);}
  for(const path of readingPaths) for(const key of path.keys) if(!publications.some(p=>p.key===key))throw Error('Unknown reading path work: '+key);
  const sourcePath=path.join(output,'knowledge','research-library-20261204.json');
  for(const item of publications) if(item.local_text) await fs.access(path.join(output,item.local_text.slice(1)));
- await fs.writeFile(sourcePath,JSON.stringify({schema:1,source_profile:profile,description_kind:'7YA editorial catalog descriptions, not full manuscripts',full_texts_hosted:publications.filter(x=>x.local_text_completeness==='complete').length,partial_texts_hosted:publications.filter(x=>x.local_text_completeness==='partial').length,works:publications.map(({urls,summary,...v})=>({...v,source_urls:urls.map(x=>publisher+x),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,summary[i]])),editorial_research_details:Object.fromEntries(locales.map((lang,i)=>[lang,{question:researchDetails[v.key][i][0],basis_and_limits:researchDetails[v.key][i][1]}]))}))},null,2)+'\n');
+ await fs.writeFile(sourcePath,JSON.stringify({schema:1,source_profile:profile,description_kind:'7YA editorial catalog descriptions, not full manuscripts',full_texts_hosted:publications.filter(x=>x.local_text_completeness==='complete').length,partial_texts_hosted:publications.filter(x=>x.local_text_completeness==='partial').length,works:publications.map(({urls,summary,...v})=>({...v,source_urls:urls.map(x=>publisher+x),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,summary[i]])),editorial_research_details:Object.fromEntries(locales.map((lang,i)=>[lang,{question:researchDetails[v.key][i][0],basis_and_limits:researchDetails[v.key][i][1]}])),public_context:(publicContext[v.key]||[]).map(([source,url,labels])=>({source,url,labels:Object.fromEntries(locales.map((lang,i)=>[lang,labels[i]])),relationship:'context-not-validation'})),original_artwork:v.key==='supernoah-research'?carouselSlides.map(([id,labels])=>({url:designRoot+carouselFile(id),labels:Object.fromEntries(locales.map((lang,i)=>[lang,labels[i]])),kind:'conceptual-illustration'})):(originalDesigns[v.key]||[]).filter(([name])=>availableDesigns.has(name)).map(([name,caption])=>({url:designRoot+name,caption,kind:'publication-artwork'})),related_archive_media:archiveMedia[v.key]?{image:archiveMedia[v.key][0],source_url:archiveMedia[v.key][1],caption:archiveMedia[v.key][2],relationship:'context-not-validation'}:null})),programs:additionalPrograms.map(v=>({key:v.key,title:v.title,status:Object.fromEntries(locales.map((lang,i)=>[lang,v.status[i]])),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,v.desc[i]])),public_context:v.links.map(([source,url])=>({source,url})),related_archive_media:v.photo||null})),vna_codebook:vnaAxes.map(([letter,title,description])=>({letter,title,description})),provenance_urls:[designRoot+'carousel-provenance.json',designRoot+'publication-art-provenance.json']},null,2)+'\n');
  for(const [col,l] of locales.entries()){
   const [title,desc,source,versions,save,...status]=ui[col];
   const card=storyChapters.map((chapter,i)=>{const v=publications.find(p=>p.key===chapter.key);return `<article id="work-${v.key}" data-research-work data-story-chapter tabindex="-1"><div class="research-chapter-head"><small>${esc(storyCopy[col][5])} ${String(i+1).padStart(2,'0')} · ${esc(chapter.year)}</small><h2>${esc(chapter.name[col])}</h2><p>${esc(chapter.lead[col])}</p></div><div class="research-chapter-body"><div class="research-chapter-media">${v.key==='supernoah-research'?renderCarousel(col):renderMedia(v.key,col,availableDesigns)}</div><div class="research-chapter-copy"><small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${renderResearchDetails(v.key,col)}${renderContext(v.key,col)}${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</div></div></article>`;}).join('');
@@ -368,7 +369,6 @@ export async function installResearchLibrary(output) {
   const paths=readingPaths.map(({keys,copy})=>{const [name,lead,...labels]=copy[col];return `<div><h4>${esc(name)}</h4><p>${esc(lead)}</p><ul>${keys.map((key,i)=>`<li><a href="#work-${key}">${esc(labels[i])} ↓</a></li>`).join('')}</ul></div>`;}).join('');
   const guide=`<nav id="academy" tabindex="-1" class="academy-paths" aria-labelledby="academy-title"><h3 id="academy-title">${esc(guideTitle)}</h3><p>${esc(guideIntro)}</p><div class="academy-track">${paths}</div></nav>`;
   const exhibit=exhibitLabels[col];
-  const intro=`<div class="research-exhibit-hero"><figure><img src="/assets/personal-hero-20260716/igor-executive.webp" alt="Igor Vepretski" decoding="async" loading="lazy"><figcaption>IGOR VEPRETSKI · 7YA ARCHIVE</figcaption></figure><div><small>7YA / INTELLECTUAL ARCHIVE</small><h2>${esc(exhibit[3])}</h2><p>${esc(exhibit[4])}</p></div></div>`;
   const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title"><header class="research-archive-head"><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header>${renderStoryIndex(col)}<div class="research-grid">${card}</div>${renderPrograms(col)}${renderVna(col)}${guide}</section>`;
   const file=path.join(output,...(l==='he'?[]:[l]),'research','index.html');
   const html=await fs.readFile(file,'utf8');
