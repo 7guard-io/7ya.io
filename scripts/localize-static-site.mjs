@@ -3500,6 +3500,7 @@ async function writeSitemap(output){
       urls.push('  <url><loc>https://7ya.io'+routePath(locale,route)+'</loc><lastmod>'+buildDateIso+'</lastmod>'+alternates+xdefault+'</url>');
     }
   }
+  urls.push('  <url><loc>https://7ya.io/articles/starton-institutional-catch22.html</loc><lastmod>2026-12-10</lastmod></url>');
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.join('\n')+'\n</urlset>\n';
   await fs.writeFile(path.join(output,'sitemap.xml'),xml,'utf8');
 }
@@ -3520,6 +3521,23 @@ export async function localizeStaticSite(output){
         : base;
       await fs.writeFile(target,applyLocale(localeBase,locale,route),'utf8');
     }
+  }
+  // A Hebrew editorial is a single canonical asset, not four fabricated translations.
+  const editorialPath='/articles/starton-institutional-catch22.html';
+  const editorialLabels={
+    he:['מלכוד 22 של היזמות החברתית','מאמר עומק בעברית · StartOn · ריאיון, מקורות ותרשימים','לקריאה'],
+    en:['The institutional Catch-22 of social entrepreneurship','Hebrew edition · StartOn · interview, sources and diagrams','Read in Hebrew'],
+    ru:['Институциональная ловушка социальной инициативы','На иврите · StartOn · интервью, источники и схемы','Читать на иврите'],
+    ar:['المأزق المؤسسي لريادة الأعمال الاجتماعية','باللغة العبرية · StartOn · مقابلة ومصادر ورسوم توضيحية','اقرأ بالعبرية']
+  };
+  for(const locale of allLocales){
+    const base=locale==='he'?'':locale;
+    const file=path.join(output,base,'starton','index.html');
+    const page=await fs.readFile(file,'utf8');
+    const [title,desc,cta]=editorialLabels[locale];
+    const feature='<section class="section light" id="starton-field-notes" aria-labelledby="starton-field-title"><header class="section-head"><p class="eyebrow">7YA / FIELD NOTES</p><h2 id="starton-field-title">'+esc(title)+'</h2><p>'+esc(desc)+'</p></header><div class="sources"><a class="source wide media" href="'+editorialPath+'" hreflang="he"><img src="/assets/recordings/ASlpxqylMSg.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><h3>'+esc(title)+'</h3><b>'+esc(cta)+' ↗</b></a></div></section>';
+    if(!page.includes('</main>')||page.includes('id="starton-field-notes"'))throw Error('Invalid StartOn editorial mount: '+locale);
+    await fs.writeFile(file,page.replace('</main>',feature+'</main>'),'utf8');
   }
   await writeSitemap(output);
   console.log('LOCALE_PROJECTION: PASS (he/en/ru/ar · clean paths · hreflang · sitemap)');
