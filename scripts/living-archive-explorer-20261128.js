@@ -38,6 +38,20 @@
     domain:text(item.act||item.theme||item.themes?.[0]||'archive')
   });
   const action=(name,label)=>`<button type="button" data-explorer-action="${name}">${esc(label)}</button>`;
+  // Bounded automatic continuation preserves access to the footer and manual keyboard navigation.
+  let autoBudget=2;
+  let moreObserver=null;
+  function observeMore(){
+    moreObserver?.disconnect();moreObserver=null;
+    const button=ui.grid.querySelector('[data-explorer-action="more"]');
+    if(!button||autoBudget<=0||typeof IntersectionObserver==='undefined')return;
+    const observer=new IntersectionObserver(entries=>{
+      if(moreObserver!==observer||!entries.some(entry=>entry.isIntersecting)||state.phase!=='ready'||document.activeElement===button||autoBudget<=0)return;
+      observer.disconnect();
+      autoBudget--;state.limit+=24;render(true);
+    },{rootMargin:'0px 0px 200px 0px'});
+    moreObserver=observer;observer.observe(button);
+  }
   function render(append=false){
     if(state.phase!=='ready')return;
     const query=normalize(state.query).trim();
@@ -53,6 +67,7 @@
       ui.grid.innerHTML=shown.length?cards:`<div class="living-explorer__notice"><p>${esc(copy.empty)}</p>${action('clear',copy.clear)}</div>`;
     }
     if(items.length>shown.length)ui.grid.insertAdjacentHTML('beforeend',action('more',copy.more));
+    observeMore();
   }
   function options(){
     const years=[...new Set(state.records.map(x=>x.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
@@ -63,6 +78,7 @@
   let pending;
   async function load(id){
     const c=collections.get(id);if(!c)return;
+    moreObserver?.disconnect();moreObserver=null;autoBudget=2;
     pending?.abort();const current=new AbortController();pending=current;
     Object.assign(state,{collection:id,records:[],year:'all',domain:'all',platform:'all',limit:24,phase:'loading'});
     options();
@@ -83,18 +99,18 @@
     }finally{if(pending===current)ui.grid.setAttribute('aria-busy','false');}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>load(b.dataset.archiveCollection)));
-  ui.search.addEventListener('input',e=>{state.query=e.target.value;state.limit=24;render();});
-  ui.year.addEventListener('change',e=>{state.year=e.target.value;state.limit=24;render();});
-  ui.domain.addEventListener('change',e=>{state.domain=e.target.value;state.limit=24;render();});
-  ui.platform.addEventListener('change',e=>{state.platform=e.target.value;state.limit=24;render();});
+  ui.search.addEventListener('input',e=>{state.query=e.target.value;state.limit=24;autoBudget=2;render();});
+  ui.year.addEventListener('change',e=>{state.year=e.target.value;state.limit=24;autoBudget=2;render();});
+  ui.domain.addEventListener('change',e=>{state.domain=e.target.value;state.limit=24;autoBudget=2;render();});
+  ui.platform.addEventListener('change',e=>{state.platform=e.target.value;state.limit=24;autoBudget=2;render();});
   ui.grid.addEventListener('click',e=>{
     const a=e.target.closest('[data-explorer-action]');if(!a)return;
     if(a.dataset.explorerAction==='retry'){buttons.find(b=>b.dataset.archiveCollection===state.collection)?.focus();load(state.collection);return;}
     if(a.dataset.explorerAction==='clear'){
-      state.query='';state.year='all';state.domain='all';state.platform='all';state.limit=24;ui.search.value='';ui.year.value='all';ui.domain.value='all';ui.platform.value='all';render();ui.search.focus();
+      state.query='';state.year='all';state.domain='all';state.platform='all';state.limit=24;autoBudget=2;ui.search.value='';ui.year.value='all';ui.domain.value='all';ui.platform.value='all';render();ui.search.focus();
     }
     if(a.dataset.explorerAction==='more'){
-      const before=ui.grid.querySelectorAll('article').length;state.limit+=24;render(true);
+      const before=ui.grid.querySelectorAll('article').length;autoBudget=0;state.limit+=24;render(true);
       ui.grid.querySelectorAll('article')[before]?.focus();
     }
   });
