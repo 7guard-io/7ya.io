@@ -21,8 +21,10 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  const home=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'index.html','utf8');
  const teaser=archiveTeaser(locale);
  assert.ok(home.includes(teaser));
- const service=home.match(/<aside class="service-source-rail" data-service-source-rail="home">[\s\S]*?<\/aside>/)?.[0];
+ const service=home.match(/<aside class="service-source-rail" id="service-visual-gallery" data-service-source-rail="home">[\s\S]*?<\/aside>/)?.[0];
  assert.ok(service,'Homepage service gallery missing '+locale);
+ assert.equal((home.match(/id="service-visual-gallery"/g)||[]).length,1);
+ assert.match(home,/<a class="human-service-preview" href="#service-visual-gallery"><img src="\/assets\/service-archive-20261208\/police-archive\.webp"/);
  assert.equal((service.match(/<img /g)||[]).length,3);
  for(const file of ['police-archive.webp','officer-course-excerpt.webp','kS2CRiqRaXo.webp'])assert.ok(service.includes(file),file);
  assert.ok(service.includes('ART2/235/169.html'));
