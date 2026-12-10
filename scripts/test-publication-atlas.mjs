@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildAtlas,publicUrl,playerFor,withoutAtlasOriginals,isPubliclyExposable,allowedMetrics} from './publication-atlas-build.mjs';
+import {contextualRoutes,buildAtlas,publicUrl,playerFor,withoutAtlasOriginals,isPubliclyExposable,allowedMetrics} from './publication-atlas-build.mjs';
 const social=JSON.parse(fs.readFileSync('knowledge/social-corpus-20260918.json','utf8'));
 const master=JSON.parse(fs.readFileSync('knowledge/master-public-record-20260918.json','utf8'));
 test('source URLs and player endpoints are constrained',()=>{
@@ -191,4 +191,19 @@ test('atlas eligibility fails closed for omitted layers, ambiguous flags and unr
   assert.equal(isPubliclyExposable({...row,source_class:'owner-evidence'},'social'),false);
   assert.equal(isPubliclyExposable({...row,source_class:'public-url',archive_only:false},'ledger'),true);
   for(const url of ['https://localhost/x','https://127.0.0.1/x','https://notion.so/private','https://www.youtube.com.evil.test/x','http://www.youtube.com/x','data:text/plain,x','https://drive.google.com/x'])assert.equal(publicUrl(url),'');
+});
+
+
+test('explicit archive themes link to localized story routes without inventing unknown contexts',()=>{
+  assert.deepEqual(contextualRoutes('impact fatherhood'),['journey','influence']);
+  assert.deepEqual(contextualRoutes('starton press'),['starton']);
+  assert.deepEqual(contextualRoutes('music impact archive'),['media','influence']);
+  assert.deepEqual(contextualRoutes('archive analytics'),[]);
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const prefix=locale==='he'?'/':'/'+locale+'/';
+    for(const route of ['journey','starton','media','influence','research','create']){
+      assert.ok(html.includes('data-ya-context="'+route+'" href="'+prefix+route+'/"'),locale+' '+route);
+    }
+  }
 });
