@@ -1,6 +1,7 @@
 import { installPublicConversation } from './public-conversation-pilot.mjs';
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
 import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
+import { installLivingPages } from './living-pages-20261209.mjs';
 import { installPublicRegistries, shouldCopyPublicSource } from './public-registry-output.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -357,6 +358,7 @@ await installCompactExperience(output);
 await installChapterGalleries(output);
 await installOriginalChapterIndex(output);
 await installUsArchive(output);
+await installLivingPages(output);
 await installPublicFeedSubscription(output);
 await installPublicConversation(output);
 
