@@ -60,3 +60,29 @@ test('Journey is a source-led documentary in all four public editions', async ()
     }
   }
 });
+
+
+test('Historical impact timeline preserves ten source-led entries and five original posters in every locale', async () => {
+  let sources;
+  for(const prefix of ['', 'en/', 'ru/', 'ar/']){
+    const html=await fs.readFile('dist/'+prefix+'influence/index.html','utf8');
+    const sections=html.match(/<section id="social-impact-timeline"[\s\S]*?<\/section>/g)||[];
+    assert.equal(sections.length,1,prefix);
+    const section=sections[0];
+    assert.equal((section.match(/data-impact-year="/g)||[]).length,10);
+    const years=[...section.matchAll(/data-impact-year="(\d{4})"/g)].map(m=>m[1]);
+    assert.deepEqual(years,[...years].sort());
+    const posters=[...section.matchAll(/<a class="impact-history-visual" href="([^"]+)"[^>]*><img src="([^"]+)"/g)];
+    assert.equal(posters.length,5);
+    const pairs=posters.map(m=>[m[1],m[2]]);
+    sources??=pairs;
+    assert.deepEqual(pairs,sources);
+    assert.equal(new Set(pairs.map(p=>p[1])).size,5);
+    for(const [url,src] of pairs){
+      assert.equal(new URL(url).hostname,'www.youtube.com');
+      assert.ok(src.startsWith('/assets/recordings/'));
+      assert.ok((await fs.stat('dist'+src)).size>0);
+    }
+    assert.doesNotMatch(section,/<iframe\b/i);
+  }
+});
