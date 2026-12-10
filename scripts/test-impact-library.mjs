@@ -20,7 +20,7 @@ test('preserves dates and source of metric, does not promote profiles or merge m
  const ig=rows.find(r=>r.id==='DQMkhhJjA_f');assert.equal(ig.metrics.plays,133300);assert.equal(ig.metrics.views,undefined);
  assert.ok(rows.flatMap(r=>r.metrics?.views??[]).every(n=>n!==213000));
  assert.ok(rows.every(r=>!r.metrics||(r.asOf&&r.source)));
- assert.deepEqual([...new Set(standout(rows).map(r=>r.platform))],['TikTok','Instagram','Facebook','YouTube']);
+ assert.deepEqual([...new Set(standout(rows).map(r=>r.platform))],['Facebook','Instagram','TikTok','YouTube','LinkedIn']);
 });
 test('snapshot source coverage is bounded and TikTok totals count posts, not people',()=>{
  const t=rows.filter(r=>r.platform==='TikTok'&&r.source==='TikTok via Metricool');
@@ -364,4 +364,28 @@ test('Metricool totals fail closed for missing, invalid or duplicate observation
     const broken=[{...sample[0],metrics:{...sample[0].metrics,views:bad}},...sample.slice(1)];
     assert.throws(()=>metricoolSummaryTotals(broken));
   }
+});
+
+test('shared conversation projection is Facebook first, sourced, deduplicated and privacy-conscious',async()=>{
+ const {conversationLeaders,conversationPanel,mergeVisualRows,collectMetaStandouts,collectEchoGroups}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const master=await read('master-public-record-20260918.json');
+ const p=projectRegistries(master,corpus),source=p.social.moments;
+ const base=compileImpact(dump.records,source);
+ const merged=mergeVisualRows(base,collectMetaStandouts(base,p.master.records),collectEchoGroups(source,p.master.records));
+ const groups=conversationLeaders(merged,source);
+ assert.deepEqual(groups.map(g=>g.platform),['Facebook','Instagram','TikTok','YouTube','LinkedIn']);
+ const all=groups.flatMap(g=>g.records);
+ assert.equal(new Set(all.map(r=>r.platform+':'+r.id)).size,all.length);
+ assert.ok(all.every(r=>r.asOf&&r.source&&r.metrics));
+ const father=groups[0].records.find(r=>r.publisher==='סטטוסים מצייצים');
+ assert.ok(father&&father.owner===false&&father.sourceOnly);
+ assert.ok(father.quotes.includes('פוסט מעולה. חזק'));
+ for(const r of all)for(const q of r.quotes)assert.ok(source.some(s=>directPost(s.url)?.[1]===r.id&&directPost(s.url)?.[0]===r.platform&&s.audience_reactions?.includes(q)));
+ for(const l of ['he','en','ru','ar']){
+  const html=conversationPanel(merged,source,l,Array(28).fill('source'),l==='he'?'/':'/'+l+'/');
+  assert.ok(html.indexOf('data-conversation-platform="Facebook"')<html.indexOf('data-conversation-platform="Instagram"'));
+  assert.doesNotMatch(html,/<iframe/);
+  assert.ok(html.includes(father.url));
+ }
 });

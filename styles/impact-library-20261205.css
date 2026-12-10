@@ -37,3 +37,5 @@
 .yi-reading-voices article{break-inside:avoid;padding:1rem 0;border-top:1px solid #6e7062}
 .yi-reading-voices article p{max-width:65ch}.yi-reading .yi-path{margin-top:2rem}
 @media(max-width:650px){.yi-reading-press{grid-template-columns:1fr}.yi-reading-voices{columns:1}.yi-reading-press .yi-visual img{max-height:340px}}
+
+.yi-conversation{margin-block:1.5rem 2.5rem}.yi-conversation [data-conversation-platform]{margin-block:1.5rem}.yi-conversation [data-conversation-platform]>h4{font-size:clamp(1.15rem,2.6vw,1.65rem);margin:0 0 .8rem}.yi-conversation-voices{border-inline-start:3px solid currentColor;padding-inline-start:.9rem;margin-top:1rem}.yi-conversation-voices blockquote{margin:.55rem 0;font-size:1rem;line-height:1.5}.yi-conversation-voices b{font-size:.8rem;opacity:.85}.yi-conversation .yi-grid article{min-width:0;overflow-wrap:anywhere}
