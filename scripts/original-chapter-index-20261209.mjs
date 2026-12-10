@@ -92,15 +92,16 @@ export async function installOriginalChapterIndex(out){
  const ledger=JSON.parse(await fs.readFile(path.join(out,'knowledge/master-public-record-20260918.json'),'utf8'));
  const ledgerMap=new Map(ledger.records.map(r=>[r.id,r]));
  assert.deepEqual(Object.keys(filmRoutes).sort(),[...canonicalRoutes].sort(),'Every canonical world must have contextual publications');
- const originalVideoIds=new Set(manifest.records.flatMap(r=>{try{const u=new URL(r.source);return u.hostname==='www.youtube.com'?[u.searchParams.get('v')]:[];}catch{return [];}}));
  const filmIndex=new Map();
  for(const [id,captions] of Object.entries(filmLabels)){
    const row=ledgerMap.get(id);assert.ok(row&&row.archive_only===false&&row.source_class==='public-url'&&row.political===false&&row.platform==='YouTube',id+' public non-political source required');
    const u=new URL(row.url),video=u.searchParams.get('v');
    assert.ok(u.protocol==='https:'&&u.hostname==='www.youtube.com'&&u.pathname==='/watch'&&!u.username&&!u.password&&!u.port&&/^[A-Za-z0-9_-]{11}$/.test(video),id+' exact YouTube source');
-   assert.ok(!originalVideoIds.has(video),id+' should extend the visual catalogue, not duplicate its manifest');
+   // Prefer the existing canonical poster if a future media recovery adds this film.
+   const canonical=manifest.records.find(r=>r.source===row.url);
+   const poster=canonical?.src||'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg';
    assert.equal(captions.length,locales.length);
-   filmIndex.set(id,{url:row.url,video,captions});
+   filmIndex.set(id,{url:row.url,video,captions,poster});
  }
  const filmStrip=(route,l)=>{
    const copy=filmCopy[l], ids=filmRoutes[route].map(x=>'DMG-'+x);
@@ -109,7 +110,7 @@ export async function installOriginalChapterIndex(out){
    const cards=ids.map(id=>{
      const v=filmIndex.get(id);assert.ok(v,id);
      const cap=v.captions[locales.indexOf(l)];
-     return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="https://i.ytimg.com/vi/'+v.video+'/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small></span></a>';
+     return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small></span></a>';
    }).join('');
    return '<div class="seven-context-films" data-seven-context-films aria-label="'+escape(copy[0])+'"><h3>'+escape(copy[0])+'</h3><p>'+escape(copy[1])+'</p><div class="film-strip">'+cards+'</div></div>';
  };
@@ -143,7 +144,7 @@ export async function installOriginalChapterIndex(out){
   // The four original album scenes remain available in the journey and the chapter index.
   if(isHome){
    assert.ok(h.includes('data-human-recognition'),'Canonical homepage recognition must remain');
-   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace('</head>',css+'</head>');
+   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace('</head>',css+filmCss+'</head>');
   }else{
    h=(h.slice(0,boundary)+block+h.slice(boundary)).replace(/<main\b[^>]*>/i,m=>m+front).replace('</head>',css+frontCss+filmCss+'</head>');
   }
