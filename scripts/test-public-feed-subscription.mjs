@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {refreshCuratedFeed,renderRss} from './public-feed-subscription.mjs';
+import os from 'node:os';
+import path from 'node:path';
+import {refreshCuratedFeed,renderRss,visitorGiftText,renderVisitorGift,installPublicFeedSubscription} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
  const feed=await read('api/feed.json'),social=await read('knowledge/social-corpus-20260918.json');
@@ -27,4 +29,47 @@ test('RSS escapes XML and preserves stable GUIDs and source URLs',()=>{
  assert.match(xml,/7ya:a/);
  assert.ok(xml.includes('&lt;script&gt;text&lt;/script&gt;'));
  assert.ok(!xml.includes('<script>'));
+});
+
+test('visitor gift is downloadable, localized and not gated on data collection',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const text=visitorGiftText(locale), html=renderVisitorGift(locale);
+  assert.equal(text.split('\n').filter(l=>/^[1-7]\. /.test(l)).length,7);
+  assert.ok(html.includes('href="/assets/7ya-creative-worksheet-'+locale+'.txt" download'));
+  assert.ok(html.includes('href="'+(locale==='he'?'/':'/'+locale+'/')+'create/"'));
+  assert.ok(html.includes('dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'"'));
+  assert.doesNotMatch(html,/<(?:form|input|script)\b/i);
+ }
+ assert.throws(()=>visitorGiftText('unknown'));
+});
+
+test('build writes real gift downloads and keeps feed and localized Create links on every intended route',async()=>{
+ const out=await fs.mkdtemp(path.join(os.tmpdir(),'7ya-gift-'));
+ try{
+  const write=async (file,data)=>{await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,data,'utf8');};
+  await write(path.join(out,'api/feed.json'),JSON.stringify({title:'7YA',description:'test feed',items:[]}));
+  await write(path.join(out,'knowledge/social-corpus-20260918.json'),JSON.stringify({moments:[]}));
+  for(const locale of ['he','en','ru','ar']){
+   for(const route of ['','influence','media','create']){
+    await write(path.join(out,locale==='he'?'':locale,route,'index.html'),'<html><head></head><body><main>original</main><footer>footer</footer></body></html>');
+   }
+  }
+  await installPublicFeedSubscription(out);
+  for(const locale of ['he','en','ru','ar']){
+   const prefix=locale==='he'?'':locale+'/';
+   const gift='assets/7ya-creative-worksheet-'+locale+'.txt';
+   assert.equal(await fs.readFile(path.join(out,gift),'utf8'),visitorGiftText(locale));
+   await fs.access(path.join(out,prefix,'create/index.html'));
+   for(const route of ['','influence','media']){
+    const page=await fs.readFile(path.join(out,prefix,route,'index.html'),'utf8');
+    assert.equal((page.match(/data-visitor-gift/g)||[]).length,1);
+    assert.ok(page.includes('href="/'+gift+'" download'));
+    assert.ok(page.includes('href="/'+prefix+'create/"'));
+    assert.ok(page.includes('data-public-feed-subscription'));
+    assert.ok(page.includes('<main>original</main>'));
+    assert.ok(page.includes('<footer>footer</footer>'));
+   }
+  }
+  assert.match(await fs.readFile(path.join(out,'feed.xml'),'utf8'),/<rss version="2.0"/);
+ }finally{await fs.rm(out,{recursive:true,force:true});}
 });
