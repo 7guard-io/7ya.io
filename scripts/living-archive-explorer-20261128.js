@@ -14,23 +14,38 @@
   const platform=document.createElement('select');platform.setAttribute('aria-label',labels.filter);ui.domain.after(platform);ui.platform=platform;
   const numbers=new Intl.NumberFormat(language);
   const mediaCopy=({he:{name:'מדיה מקורית',source:'ארכיון מדיה ציבורי',photo:'צילום',video:'סרטון',document:'מסמך'},en:{name:'Original media',source:'Reviewed public media',photo:'Photograph',video:'Video',document:'Document'},ru:{name:'Оригинальные материалы',source:'Проверенные публичные материалы',photo:'Фотография',video:'Видео',document:'Документ'},ar:{name:'الوسائط الأصلية',source:'وسائط عامة مراجعة',photo:'صورة',video:'فيديو',document:'وثيقة'}})[language];
+  const photoCopy=({he:{name:'תצלומים אישיים',credit:'7YA · האלבום האישי · טווח ארכיון 2011–2015',exhibit:'לפרק המלא'},en:{name:'Original photographs',credit:'7YA · Personal album · Archive range 2011–2015',exhibit:'Full exhibit'},ru:{name:'Оригинальные фотографии',credit:'7YA · Личный альбом · Архив 2011–2015',exhibit:'Вся выставка'},ar:{name:'الصور الأصلية',credit:'7YA · الألبوم الشخصي · نطاق الأرشيف 2011–2015',exhibit:'المعرض الكامل'}})[language];
   const previews=new Map();
+  // Reuse the owner-cleared U.S. archive teaser installed by us-archive-exhibit.
+  // Only the three reviewed public derivatives are eligible; no Drive URLs or inferred dates.
+  function exhibitPhotos(){
+    const approved={'times-square':761,'welcome':1200,'beach':1194};
+    const context=(language==='he'?'/':'/'+language+'/')+'journey/#us-archive';
+    return [...document.querySelectorAll('[data-us-archive-teaser] .us-archive-teaser-images img')].flatMap(img=>{
+      const src=img.getAttribute('src')||'';
+      const match=src.match(/^\/assets\/us-archive-20261209\/(times-square|welcome|beach)-480\.webp$/);
+      if(!match||!img.alt)return [];
+      const slug=match[1],full=src.replace('-480.webp','-'+approved[slug]+'.webp');
+      return [{src:full,source:'https://7ya.io'+full,caption_en:img.alt,alt:img.alt,kind:'photo',rights:'owned',credit:photoCopy.credit,context,chapters:['miami']}];
+    });
+  }
   function sourceKey(value){try{const u=new URL(value);const host=u.hostname.replace(/^www\./,'');if(host==='youtu.be')return 'yt:'+u.pathname.slice(1);if(host==='youtube.com'||host==='m.youtube.com'){const id=u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|live)\/([^/]+)/)?.[1];if(id)return 'yt:'+id;}return u.origin+u.pathname+u.search;}catch{return '';}}
   function reviewedMedia(m){return m&&['owned','cc0','external-citation'].includes(m.rights)&&typeof m.src==='string'&&/^\/assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(m.src)&&!m.src.includes('..')&&publicUrl(m.source);}
   function indexMedia(records){const accepted=[];for(const m of records){if(!reviewedMedia(m))continue;const key=sourceKey(m.source);if(!key||previews.has(key))continue;previews.set(key,m);accepted.push(m);}return accepted;}
   let mediaPromise;
-  function loadMedia(){if(!mediaPromise)mediaPromise=fetch('/data/public-media.json').then(r=>{if(!r.ok)throw Error(String(r.status));return r.json();}).then(d=>{if(!Array.isArray(d.records))throw Error('Invalid media collection');return indexMedia(d.records);}).catch(e=>{mediaPromise=null;throw e;});return mediaPromise;}
+  function loadMedia(){if(!mediaPromise)mediaPromise=fetch('/data/public-media.json').then(r=>{if(!r.ok)throw Error(String(r.status));return r.json();}).then(d=>{if(!Array.isArray(d.records))throw Error('Invalid media collection');return indexMedia([...d.records,...exhibitPhotos()]).sort((a,b)=>Number(b.kind==='photo')-Number(a.kind==='photo'));}).catch(e=>{mediaPromise=null;throw e;});return mediaPromise;}
   function mediaRecord(m){const caption=m['caption_'+language]||m.caption_en||m.alt||copy.untitled;return normalized({title:caption,summary:m.credit||'',date:m.date,platform:sourceKey(m.source).startsWith('yt:')?'YouTube':mediaCopy.source,kind:mediaCopy[m.kind]||copy.type,url:m.source,verification:mediaCopy.source,theme:m.chapters?.[0]||'archive'},mediaCopy.name);}
-  function visual(item){const m=previews.get(sourceKey(item.url));if(!m)return '<div class="archive-explorer-card__placeholder"><span dir="auto">'+esc(item.platform)+'</span><small>'+esc(labels.text)+'</small></div>';return '<a class="archive-explorer-card__visual" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="'+esc(m.src)+'" alt="'+esc(m['caption_'+language]||m.alt||item.title)+'"><span>'+esc(labels.preview)+' · '+esc(m.credit||item.platform)+'</span></a>';}
+  function visual(item){const m=previews.get(sourceKey(item.url));if(!m)return '<div class="archive-explorer-card__placeholder"><span dir="auto">'+esc(item.platform)+'</span><small>'+esc(labels.text)+'</small></div>';return '<a class="archive-explorer-card__visual'+(m.kind==='photo'?' archive-explorer-card__visual--photo':'')+'" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="'+esc(m.src)+'" alt="'+esc(m['caption_'+language]||m.alt||item.title)+'"><span>'+esc(labels.preview)+' · '+esc(m.credit||item.platform)+'</span></a>'+(m.context?'<a class="archive-explorer-card__context" href="'+esc(m.context)+'">'+esc(photoCopy.exhibit)+' ↗</a>':'');}
   const collections=new Map([
     ['media',{label:mediaCopy.name,path:'/data/public-media.json',key:'records'}],
+    ['photos',{label:photoCopy.name,path:'/data/public-media.json',key:'records'}],
     ['life',{label:copy.names[0],path:'/knowledge/master-public-record-20260918.json',key:'records'}],
     ['social',{label:copy.names[1],path:'/knowledge/social-corpus-20260918.json',key:'moments'}],
     ['universe',{label:copy.names[2],path:'/knowledge/public-universe-records-20260715.json',key:'records'}]
   ]);
   const state={collection:'media',records:[],query:'',year:'all',domain:'all',platform:'all',limit:24,phase:'loading'};
   const buttons=[...root.querySelectorAll('[data-archive-collection]')];
-  if(buttons.length){const mediaButton=document.createElement('button');mediaButton.type='button';mediaButton.dataset.archiveCollection='media';mediaButton.textContent=mediaCopy.name;mediaButton.setAttribute('aria-pressed','false');buttons[0].before(mediaButton);buttons.unshift(mediaButton);}
+  if(buttons.length){for(const id of ['photos','media']){const button=document.createElement('button');button.type='button';button.dataset.archiveCollection=id;button.textContent=collections.get(id).label;button.setAttribute('aria-pressed','false');buttons[0].before(button);buttons.unshift(button);}}
   for(const b of buttons){const c=collections.get(b.dataset.archiveCollection);if(c)b.textContent=c.label;}
   const text=v=>String(v??'');
   const normalize=s=>text(s).normalize('NFKC').toLocaleLowerCase(language);
@@ -93,7 +108,7 @@
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.archiveCollection===id)));
     try{
       let rows;
-      if(id==='media'){rows=(await loadMedia()).map(mediaRecord);}
+      if(id==='media'||id==='photos'){rows=(await loadMedia()).filter(m=>id==='media'||m.kind==='photo').map(mediaRecord);}
       else{
         const [response]=await Promise.all([fetch(c.path,{cache:'no-store',signal:current.signal}),loadMedia().catch(()=>[])]);
         if(!response.ok)throw Error(String(response.status));
