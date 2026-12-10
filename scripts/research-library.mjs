@@ -199,12 +199,91 @@ const publicContext={
     ]
   ]
 };
+publicContext['strategic-sedation']=[['Instagram · @vepretski.igor · 03.01.2026','https://www.instagram.com/p/DTCDBnmjCwg/',['הפצת המחקר באינסטגרם','Research distribution on Instagram','Публикация исследования в Instagram','نشر البحث على إنستغرام']]];
 const exhibitLabels=[["הקשר ציבורי","תיעוד קשור, לא ראיה לאימות התיאוריה","ארכיון אישי · לא עטיפת המחקר","החיים הם המעבדה","המחקר הוא הדרך להבין אותם.","מקור התיעוד"],["Public context","Related public material, not empirical validation","Personal archive · not the research cover","Life is the laboratory","Research is how we understand it.","Media source"],["Публичный контекст","Связанные публикации, не эмпирическая проверка","Личный архив · не обложка исследования","Жизнь — лаборатория","Исследование — способ понять её.","Источник материала"],["السياق العام","مواد عامة ذات صلة وليست تحققاً تجريبياً","أرشيف شخصي · ليس غلاف البحث","الحياة هي المختبر","البحث طريق لفهمها.","مصدر الوسائط"]];
 const archiveMedia={"supernoah-founder":["/assets/personal-moments-20261204/SOx8DUXFIEw.webp","https://www.youtube.com/watch?v=SOx8DUXFIEw","StartOn · YouTube"],"strategic-sedation":["/assets/service-archive-20261208/police-archive.webp","/journey/","7YA · Service archive"],"power-media-identity":["/assets/recordings/qOt4MSs7aOg.jpg","https://www.youtube.com/watch?v=qOt4MSs7aOg","Minds in Motion · YouTube"]};
 const originalDesigns={"supernoah-research":[["supernoah-core-v1.1.webp","Research Core Protocol v1.1 · 02.06.2026"],["supernoah-seven-layer.webp","Seven-layer protocol · conceptual illustration"]],"supernoah-founder":[["supernoah-global-v0.1.webp","Global Edition v0.1 · June 2026 (related edition)"],["supernoah-data-flood.webp","After the Data Flood · conceptual illustration"],["supernoah-ark.webp","Ark · conceptual illustration"]]};
 const designRoot='/assets/research-original-20261210/';
 function renderContext(key,col){const items=publicContext[key]||[];const t=exhibitLabels[col];return items.length?'<aside class="research-context"><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p>'+items.map(([source,url,copy])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span><small>'+esc(source)+'</small><strong>'+esc(copy[col])+'</strong></span><span aria-hidden="true">↗</span></a>').join('')+'</aside>':'';}
 function renderMedia(key,col,available){const t=exhibitLabels[col];const originals=(originalDesigns[key]||[]).filter(([name])=>available.has(name));if(originals.length)return '<div class="research-artwork">'+originals.map(([name,caption])=>'<figure><a href="'+designRoot+esc(name)+'"><img src="'+designRoot+esc(name)+'" alt="'+esc(caption)+'" loading="lazy" decoding="async"></a><figcaption>'+esc(caption)+'</figcaption></figure>').join('')+'</div>';const m=archiveMedia[key];return m?'<figure class="research-archive"><a href="'+esc(m[1])+'"><img src="'+esc(m[0])+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></a><figcaption>'+esc(m[2])+' · '+esc(t[2])+'</figcaption></figure>':'';}
+const additionalPrograms=[
+  {
+    "key": "opportunity-adversity",
+    "title": "Opportunity / Adversity",
+    "status": [
+      "תוכנית מחקר בהתהוות",
+      "Research program in development",
+      "Исследовательская программа в разработке",
+      "برنامج بحثي قيد التطوير"
+    ],
+    "desc": [
+      "האם צפיפות הזדמנויות, מבוגרים תומכים, כלים וקהילה משנה את מסלול ההתפתחות? StartOn היא זירת יישום אפשרית, לא הוכחה לתוצאה.",
+      "Can opportunity density, supportive adults, tools and community change developmental trajectories? StartOn is a possible field application, not proof of outcomes.",
+      "Может ли плотность возможностей, поддержка взрослых, инструменты и сообщество менять траектории развития? StartOn — возможная полевая среда, не доказательство результата.",
+      "هل تغير كثافة الفرص ودعم البالغين والأدوات والمجتمع مسارات النمو؟ StartOn مجال تطبيق محتمل وليس دليلاً على النتائج."
+    ],
+    "links": [
+      [
+        "YouTube · StartOn",
+        "https://www.youtube.com/watch?v=SOx8DUXFIEw"
+      ],
+      [
+        "LinkedIn · 13.09.2026",
+        "https://www.linkedin.com/feed/update/urn:li:share:7504811986866794496"
+      ],
+      [
+        "TikTok · 12.06.2026",
+        "https://www.tiktok.com/@igor.vepretski/video/7650534474920332565"
+      ]
+    ],
+    "photo": "/assets/personal-moments-20261204/SOx8DUXFIEw.webp"
+  },
+  {
+    "key": "evidence-governance",
+    "title": "7YA / Evidence Governance",
+    "status": [
+      "מערכת עיצוב וממשל",
+      "Design and governance system",
+      "Система дизайна и управления",
+      "نظام تصميم وحوكمة"
+    ],
+    "desc": [
+      "איך משמרים זיכרון ציבורי שניתן לבדיקה ולתיקון? מערכת 7YA משמשת יישום של מקור, הקשר והבחנה בין ראיה לפרשנות.",
+      "How can public memory remain verifiable and correctable? 7YA is an application of provenance, context and the distinction between evidence and interpretation.",
+      "Как сохранить проверяемую и исправляемую публичную память? 7YA — применение принципов происхождения, контекста и различения доказательств и интерпретации.",
+      "كيف تبقى الذاكرة العامة قابلة للتحقق والتصحيح؟ 7YA تطبيق لمبادئ المصدر والسياق والتمييز بين الأدلة والتفسير."
+    ],
+    "links": [
+      [
+        "LinkedIn · 12.09.2026",
+        "https://www.linkedin.com/feed/update/urn:li:share:7504448995096977408"
+      ],
+      [
+        "7YA · Evidence",
+        "/evidence/"
+      ]
+    ]
+  },
+  {
+    "key": "vna",
+    "title": "Visual Narrative Anthropography (VNA)",
+    "status": [
+      "הצעה מתודולוגית · תיק הגשה",
+      "Methodological proposal · submission dossier",
+      "Методологическое предложение · досье",
+      "مقترح منهجي · ملف تقديم"
+    ],
+    "desc": [
+      "מסגרת מוצעת לניתוח זהות, זיכרון ולגיטימציה דרך עקבות חזותיים, כולל מודל ANTHRO-GRAPH בן 12 צירים. לא אומתה כתובת פרסום פומבית או ביקורת עמיתים.",
+      "A proposed framework for visual traces of identity, memory and legitimacy, including a 12-axis ANTHRO-GRAPH model. A public publication URL and peer review have not been verified.",
+      "Предлагаемая рамка анализа визуальных следов идентичности, памяти и легитимности, включая 12-осевую модель ANTHRO-GRAPH. Публичная ссылка и рецензирование не подтверждены.",
+      "إطار مقترح لتحليل الآثار البصرية للهوية والذاكرة والشرعية، بما في ذلك نموذج ANTHRO-GRAPH ذي 12 محوراً. لم يُتحقق من رابط نشر عام أو مراجعة الأقران."
+    ],
+    "links": []
+  }
+];
+const programTitles=["תוכניות מחקר ומערכות יישומיות","Research programs and applied systems","Исследовательские программы и прикладные системы","برامج البحث والأنظمة التطبيقية"];
+function renderPrograms(col){return '<section class="research-programs" aria-labelledby="research-programs-title"><h3 id="research-programs-title">'+esc(programTitles[col])+'</h3><div class="research-grid">'+additionalPrograms.map(v=>'<article id="program-'+esc(v.key)+'">'+(v.photo?'<figure class="research-archive"><a href="'+esc(v.links[0][1])+'"><img src="'+esc(v.photo)+'" alt="StartOn · YouTube" loading="lazy" decoding="async"></a><figcaption>StartOn · YouTube · '+esc(exhibitLabels[col][2])+'</figcaption></figure>':'')+'<small>'+esc(v.status[col])+'</small><h3 lang="en" dir="ltr">'+esc(v.title)+'</h3><p>'+esc(v.desc[col])+'</p>'+v.links.map(([name,url])=>'<p><a href="'+esc(url)+'" rel="noopener noreferrer">'+esc(name)+' ↗</a></p>').join('')+'</article>').join('')+'</div></section>';}
 const profile='https://independentresearcher.academia.edu/vepretski';
 const publisher='https://www.academia.edu/';
 const locales=['he','en','ru','ar'];
@@ -242,6 +321,7 @@ const kinds=['preprint','book','paper','manuscript','attribution-review'];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const old='https://igorvepretski.academia.edu/';
 const css='.research-library{margin:clamp(1.2rem,4vw,4rem) auto;max-width:66rem;padding:clamp(.9rem,4vw,2.1rem);background:#121617;color:#f5f0e4;border-radius:1rem}.research-library header{margin-block-end:1rem}.research-library h2,.research-library h3{color:inherit;margin:.35rem 0}.research-library p{line-height:1.55;color:#ded9ca}.research-library .research-detail{margin:1rem 0;display:grid;gap:.7rem}.research-library .research-detail div{border-inline-start:2px solid #c7a76e;padding-inline-start:.7rem}.research-library .research-detail dt{font-size:.78rem;font-weight:700;color:#e3c990}.research-library .research-detail dd{margin:.25rem 0 0;line-height:1.55}.research-library .research-grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}.research-library article{border:1px solid #77786f;border-radius:.7rem;padding:.85rem;min-width:0;overflow-wrap:anywhere}.research-library small{color:#e3c990}.research-library a,.research-library summary{display:inline-flex;min-height:44px;align-items:center;color:#f3d883;text-underline-offset:.24em}.research-library :is(a,summary):focus-visible{outline:2px solid #f3d883;outline-offset:2px}.research-library summary{cursor:pointer}.research-library details ol{margin-block:0;padding-inline-start:1.2rem}@media(max-width:650px){.research-library .research-grid{grid-template-columns:minmax(0,1fr)}}';
+const programCSS='.research-library .research-programs{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #46585b}.research-library .research-programs>h3{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:1.2rem}';
 const exhibitCSS=".research-library{max-width:78rem;background:#10191e;border:1px solid #36464e;border-radius:0;padding:clamp(1rem,4vw,3rem)}.research-library .research-exhibit-hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-bottom:2rem;border-bottom:1px solid #4b5555;padding-bottom:2rem}.research-library .research-exhibit-hero h2{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.04;font-weight:600}.research-library figure{margin:0}.research-library figure img{display:block;width:100%;height:auto}.research-library figcaption{font-size:.72rem;color:#b9c0bc;line-height:1.5;margin-top:.5rem}.research-exhibit-hero figure img{aspect-ratio:4/3;object-fit:cover;object-position:50% 35%}.research-library .research-grid{gap:1.4rem}.research-library .research-grid article{background:#162329;border:1px solid #46585b;border-radius:0;padding:clamp(1rem,2.5vw,1.6rem);scroll-margin-top:6rem}.research-library .research-grid article h3{font-family:Georgia,serif;font-size:clamp(1.45rem,2.4vw,2.1rem);line-height:1.12;margin:.65rem 0}.research-library .research-archive{margin-bottom:1rem}.research-library .research-archive img{aspect-ratio:16/9;object-fit:cover}.research-library .research-artwork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:1rem;align-items:start}.research-library .research-artwork img{max-height:26rem;object-fit:contain;background:#0a141b}.research-library .research-context{margin:1.1rem 0;padding:.9rem;background:#0b151b;border-inline-start:2px solid #d3ac66}.research-library .research-context h4{margin:0 0 .35rem;font-size:1rem}.research-library .research-context p{font-size:.8rem}.research-library .research-context a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1px solid #3d494e;text-decoration:none}.research-library .research-context a strong{display:block;font-size:.95rem}.research-library .research-context a:hover strong{text-decoration:underline}.research-library .academy-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.research-library .academy-track>div{border-top:1px solid #7c7155;padding:.6rem;min-width:0}.research-library .academy-track ul{padding-inline-start:1rem}.research-library a:focus-visible{outline:2px solid #f3d883;outline-offset:4px}@media(max-width:650px){.research-library .research-exhibit-hero,.research-library .academy-track{grid-template-columns:minmax(0,1fr)}.research-library .research-exhibit-hero figure img{aspect-ratio:16/10}.research-library .research-artwork{gap:.5rem}}";
 export async function installResearchLibrary(output) {
  const availableDesigns=new Set();
@@ -262,7 +342,7 @@ export async function installResearchLibrary(output) {
   const guide=`<nav id="academy" tabindex="-1" class="academy-paths" aria-labelledby="academy-title"><h3 id="academy-title">${esc(guideTitle)}</h3><p>${esc(guideIntro)}</p><div class="academy-track">${paths}</div></nav>`;
   const exhibit=exhibitLabels[col];
   const intro=`<div class="research-exhibit-hero"><figure><img src="/assets/personal-hero-20260716/igor-executive.webp" alt="Igor Vepretski" decoding="async" loading="lazy"><figcaption>IGOR VEPRETSKI · 7YA ARCHIVE</figcaption></figure><div><small>7YA / INTELLECTUAL ARCHIVE</small><h2>${esc(exhibit[3])}</h2><p>${esc(exhibit[4])}</p></div></div>`;
-  const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title">${intro}<header><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header>${guide}<div class="research-grid">${card}</div></section>`;
+  const section=`<section class="research-library" id="research-library" aria-labelledby="research-library-title">${intro}<header><h2 id="research-library-title">${title}</h2><p>${desc}</p><a href="/knowledge/research-library-20261204.json" download>${save} (JSON) ↓</a></header>${guide}<div class="research-grid">${card}</div>${renderPrograms(col)}</section>`;
   const file=path.join(output,...(l==='he'?[]:[l]),'research','index.html');
   const html=await fs.readFile(file,'utf8');
   const anchor=/<section class="section[^"]*"[^>]*>/i;
@@ -270,6 +350,6 @@ export async function installResearchLibrary(output) {
   const hero=/<section\b[^>]*class="[^"]*hero[^"]*"[^>]*>[\s\S]*?<\/section>/i;
   if(!hero.test(html))throw Error('Missing Academy entry point: '+l);
   const linked=html.replace(hero,m=>m.replace('</section>',`<p class="academy-jump"><a href="#academy">${esc(guideLink)} ↓</a></p></section>`));
-  await fs.writeFile(file,linked.replace(anchor,m=>section+'\n'+m).replaceAll(old,profile).replace('</head>',`<style>${css}${exhibitCSS}</style></head>`));
+  await fs.writeFile(file,linked.replace(anchor,m=>section+'\n'+m).replaceAll(old,profile).replace('</head>',`<style>${css}${exhibitCSS}${programCSS}</style></head>`));
  }
 }
