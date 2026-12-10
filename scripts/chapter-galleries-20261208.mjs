@@ -5,6 +5,7 @@ import {serviceArchive,serviceStyle} from './service-archive-20261208.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
 import {isPubliclyExposable} from './public-projection-policy.mjs';
 import {playerFor} from './publication-atlas-build.mjs';
+import {recoveredRecordings} from './archive-recovery-20261209.mjs';
 const locales=['he','en','ru','ar'];
 const texts={
 he:['המדיה שלי, מקרוב','ראיונות, יצירה ומוזיקה מתוך הפרסומים המקוריים.','המוזיקה שלי','עטיפות מקוריות של סינגלים ויצירות שיצאו לאור.','StartOn — הרעיון בקול שלי','החזון, הדרך והפעילות החברתית מתוך הסרטונים המקוריים.','למקור','לצפייה / האזנה','סגירה','שנות השירות'],
@@ -64,6 +65,8 @@ const additionalOriginals=expandedOriginals.filter(r=>!featuredOriginals.some(x=
   return [{id,platform:'Instagram',kind:'video',account:r.account,title:post?.title||'First-person testimony · עדות בגוף ראשון',date:post?.date||root.published_at.slice(0,10),url:r.url,player:p.url}];
  });
 
+const recoveredOriginals=recoveredRecordings.filter(r=>{if(gallerySeen.has(r.id))return false;gallerySeen.add(r.id);return true;});
+
 const sourceOnlyCopy={he:'לפרסום המקורי · אין תמונת תצוגה מאושרת',en:'Original publication · no cleared preview image',ru:'Первоисточник · нет разрешённого изображения',ar:'المنشور الأصلي · لا توجد صورة معاينة مجازة'};
 const archiveCountCopy={"he":"פרסומים מקוריים · תמונות מקור ונגנים לפי זמינות","en":"Original publications · previews and players where available","ru":"Оригинальные публикации · превью и плееры при наличии","ar":"منشورات أصلية · صور معاينة ومشغلات عند توفرها"};
 const startonIds=new Set(['cRdXv2txHwA','s8aZjA0Kc2o','hMe1S0F_9EA','vGLT5uKnll0']);
@@ -117,7 +120,7 @@ const css=`<style data-seven-chapter-gallery>
 }
 </style>`;
 export function chapterGallery(locale,route){
- const t=texts[locale], candidates=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals,...creatorVideos,...creatorReels];
+ const t=texts[locale], candidates=route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...recoveredOriginals,...records,...additionalOriginals,...archiveOriginals,...creatorVideos,...creatorReels];
  const selection=route==='media'?[...candidates.filter(r=>r.image),...candidates.filter(r=>!r.image)]:candidates;
  const previewCount=selection.filter(r=>r.image).length;
  const splitCopy={he:['תמונות וקטעי וידאו','פרסומים נוספים לצפייה לפי דרישה'],en:['Images and films','More publications on demand'],ru:['Изображения и видео','Другие публикации по запросу'],ar:['صور ومقاطع فيديو','منشورات إضافية عند الطلب']}[locale];
