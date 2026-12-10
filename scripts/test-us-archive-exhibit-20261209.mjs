@@ -21,6 +21,18 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  const home=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'index.html','utf8');
  const teaser=archiveTeaser(locale);
  assert.ok(home.includes(teaser));
+ const service=home.match(/<aside class="service-source-rail" data-service-source-rail="home">[\s\S]*?<\/aside>/)?.[0];
+ assert.ok(service,'Homepage service gallery missing '+locale);
+ assert.equal((service.match(/<img /g)||[]).length,3);
+ for(const file of ['police-archive.webp','officer-course-excerpt.webp','kS2CRiqRaXo.webp'])assert.ok(service.includes(file),file);
+ assert.ok(service.includes('ART2/235/169.html'));
+ assert.ok(service.includes('holon.mynet.co.il/local_news/article/hjxqegkiq'));
+ const military=page.match(/id="chapter-service">[\s\S]*?(?=<div class="chapter-row")/)?.[0];
+ assert.ok(military?.includes('data-service-source-rail="chapter"'));
+ assert.doesNotMatch(military,/<img /);
+ assert.match(home,/class="film-metric-date"[^>]*>[^<]*2026-08-19/);
+ assert.match(home,/class="film-metric-date"[^>]*>[^<]*2026-12-05/);
+
  assert.equal((teaser.match(/<img /g)||[]).length,3);
  assert.ok(teaser.includes((locale==='he'?'/':'/'+locale+'/')+'journey/#us-archive'));
  assert.equal((home.match(/data-us-archive-teaser>/g)||[]).length,1);
