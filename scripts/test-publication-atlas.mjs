@@ -112,11 +112,20 @@ test('a family post keeps a public source without amplifying a child name or emb
 });
 
 
-test('Hebrew personal moments have seven real media previews before introductory cards',()=>{
+test('Hebrew personal moments retain seven original previews and three source-matched recognition previews before introductory cards',()=>{
   const html=fs.readFileSync('index.html','utf8');
   const section=html.match(/<section class="personal-moments"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
-  assert.equal((section.match(/<img\b/g)||[]).length,7);
+  const images=[...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(m=>m[1]);
+  assert.equal(images.length,10);
+  assert.equal(new Set(images).size,10);
+  for(const src of images.slice(0,7)){assert.ok(src.startsWith('/assets/'));assert.ok(fs.statSync(src.slice(1)).size>0,src);}
+  for(const id of ['AE5hDzLM5XU','3h-oEuW8GJI','EsaD-lVsKHc']){
+    const card=section.match(new RegExp('<a[^>]*data-recognition-source="'+id+'"[^>]*>[\\s\\S]*?</a>'))?.[0];
+    assert.ok(card,id);
+    assert.ok(card.includes('href="https://www.youtube.com/watch?v='+id+'"'),id);
+    assert.ok(card.includes('src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"'),id);
+  }
   assert.ok(html.indexOf(section)<html.indexOf('id="start-here"'));
   assert.equal((html.match(/id="personal-moments"/g)||[]).length,1);
 });
