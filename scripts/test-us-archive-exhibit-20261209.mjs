@@ -15,6 +15,9 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  assert.ok(page.includes(markup));
  assert.ok(page.indexOf('id="chapter-miami"')<page.indexOf('id="us-archive"'));
  assert.ok(page.indexOf('id="us-archive"')<page.indexOf('id="chapter-police"'));
+ const miami=page.slice(page.indexOf('id="chapter-miami"'),page.indexOf('id="chapter-police"'));
+ assert.doesNotMatch(miami,/<p class="chapter-gap">/);
+ assert.equal((miami.match(/class="chapter-location-note"/g)||[]).length,1);
  const home=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'index.html','utf8');
  const teaser=archiveTeaser(locale);
  assert.ok(home.includes(teaser));
