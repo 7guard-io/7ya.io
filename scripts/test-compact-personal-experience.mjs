@@ -81,7 +81,7 @@ test('first homepage mosaic has expanding source-backed cards, four added interv
   assert.match(html,/data-mosaic-filters hidden/);
   assert.match(html,/data-mosaic-count role="status" hidden/);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,37);
+  assert.equal(ids.length,42);
   assert.equal(new Set(ids).size,ids.length);
   assert.ok(!ids.includes('hDcKJ46PBJ4'),'Known blocked embed must not be offered');
   assert.ok(html.includes('https://www.youtube.com/watch?v=hDcKJ46PBJ4'));
@@ -243,7 +243,7 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
 
 test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
- for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',120,82],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+ for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',125,87],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
 
 
@@ -424,8 +424,20 @@ test('expanded gallery presents unique registry videos and native opt-in players
   const embeds=[...html.matchAll(/data-seven-embed="([^"]+)"/g)].map(m=>m[1]);
   for(const id of expected){const matches=embeds.filter(v=>v.endsWith('/'+id));assert.equal(matches.length,1,id);}
   assert.ok(!html.includes('<iframe'));
-  assert.ok(html.includes('class="seven-archive-count">120 · '));
+  assert.ok(html.includes('class="seven-archive-count">125 · '));
  }
 });
 
  test('next creator cohort uses exact source IDs and opt-in reels from both profiles',async()=>{const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');for(const locale of ['he','en','ru','ar']){const html=chapterGallery(locale,'media');for(const id of ["ZRrVRuSF4cA","eDtVMFWmf1I","C0v8GwOoXoQ","cScvxSNbutk","d3Lz-UkVvr4","lLOTStCqRpI","BzKzKyicLE4","n9Xyx-96bNw","jE97U69fmEc","RNWrGvipAqY","M25mWyG7TLg","Xsea3ePcDDw","C_gIXXaeasI","aoV7Geh2Lus","TkLu_dOWKB8","1xKnaonFb-4","zaMtD5ZrKF0","2fTGH_s_btw","RZZ2SdCSGac","yxa7rtDrnfs","xYkj997RRMg"])assert.equal(html.split('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"').length-1,1,id);for(const id of ["Df6R0B_gAf8","DfZteNqAR1n","DgHYVMmgbuz","DbqUcI1Mwj9","Dbdgi9TMR2n"])assert.equal(html.split('data-seven-embed="https://www.instagram.com/reel/'+id+'/embed/"').length-1,1,id);assert.ok(html.includes('@vepretski.igor'));assert.ok(!html.includes('<iframe'));}});
+
+
+test('recovered original recordings are discoverable in home mosaic and media gallery without duplicates',async()=>{
+ const {mixedLifeMosaic}=await import('./life-publications.mjs');
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ const {recoveredRecordings}=await import('./archive-recovery-20261209.mjs');
+ assert.deepEqual(new Set(recoveredRecordings.map(r=>r.id)),new Set(["weuWv0tBt1U","sQE6QZvJh9E","D_vPqEwVPOE","sJXEeLOaF2U","7lX2jLj01nU"]));
+ for(const locale of ['he','en','ru','ar'])for(const [html,pattern] of [[mixedLifeMosaic(locale),/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g],[chapterGallery(locale,'media'),/<article class="seven-chapter-card"[^>]*>[\s\S]*?<\/article>/g]]){
+  const cards=[...html.matchAll(pattern)].map(m=>m[0]);
+  for(const r of recoveredRecordings){const matches=cards.filter(c=>c.includes('href="'+r.url+'"'));assert.equal(matches.length,1,r.id);assert.ok(matches[0].includes('src="'+r.image+'"'));assert.ok(matches[0].includes('data-seven-embed="'+r.player+'"'));assert.ok(!matches[0].includes('<iframe'));}
+ }
+});
