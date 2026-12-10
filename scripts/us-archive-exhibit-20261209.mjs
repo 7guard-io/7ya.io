@@ -43,18 +43,17 @@ export async function installUsArchive(output){
   const prefix=locale==='he'?'':locale;
   const target=path.join(output,prefix,'journey','index.html');let page=await fs.readFile(target,'utf8');
   // Use the new canonical chapter index, not the superseded public echo insertion.
-  // Preserve the Miami-specific evidence gap: these photographs establish the wider US period, not the exact location.
-  const anchor=/<div class="chapter-row" id="chapter-miami"><h3>[^<]*<\/h3>/;
-  if(!anchor.test(page)||page.includes('id="us-archive"')||!page.includes('</head>'))throw Error('US archive placement missing '+locale);
+  // The US album is present; never show a generic "no media" placeholder beside it.
+  // Distinguish the documented US period from a confirmed Miami capture location.
   const locationNote={
-   he:'התצלומים מתעדים את תקופת ארצות הברית; עדיין אין תצלום שאומת כצילום ממיאמי עצמה.',
-   en:'These photographs document the U.S. period; no photograph has yet been verified as taken in Miami itself.',
-   ru:'Эти фотографии относятся к американскому периоду; пока ни один снимок не подтверждён как сделанный именно в Майами.',
-   ar:'توثّق هذه الصور فترة الولايات المتحدة؛ لم يُتحقق بعد من صورة التُقطت في ميامي نفسها.'
+   he:'התצלומים מתעדים את תקופת החיים בארצות הברית; מיקום הצילום במיאמי לא אומת.',
+   en:'The photographs document the U.S. years; a Miami capture location has not been verified.',
+   ru:'Фотографии документируют годы жизни в США; место съёмки в Майами не подтверждено.',
+   ar:'توثّق الصور سنوات الحياة في الولايات المتحدة؛ لم يُتحقق من مكان التصوير في ميامي.'
   }[locale];
-  const gap=/<div class="chapter-row" id="chapter-miami"><h3>[^<]*<\/h3><p class="chapter-gap">[^<]*<\/p>/;
-  if(!gap.test(page))throw Error('Miami evidence note missing '+locale);
-  page=page.replace(gap,m=>m.replace(/<p class="chapter-gap">[^<]*<\/p>/,archiveExhibit(locale)+'<p class="chapter-gap">'+esc(locationNote)+'</p>')).replace('</head>',style+'</head>');
+  const anchor=/(<div class="chapter-row" id="chapter-miami"><h3>[^<]*<\/h3>)<p class="chapter-gap">[^<]*<\/p>/;
+  if(!anchor.test(page)||page.includes('id="us-archive"')||!page.includes('</head>'))throw Error('US archive placement missing '+locale);
+  page=page.replace(anchor,(_,heading)=>heading+archiveExhibit(locale)+'<p class="chapter-location-note">'+esc(locationNote)+'</p>').replace('</head>',style+'</head>');
   await fs.writeFile(target,page);
   const home=path.join(output,prefix,'index.html');let homePage=await fs.readFile(home,'utf8');
   const homeAnchor=/<section class="original-chapter-index" id="original-chapters"[^>]*><header>[\s\S]*?<\/header>/;
