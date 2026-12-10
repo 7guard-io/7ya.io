@@ -389,3 +389,11 @@ test('shared conversation projection is Facebook first, sourced, deduplicated an
   assert.ok(html.includes(father.url));
  }
 });
+
+test('conversation ranking ignores undated counts and rejects altered reviewed quotations',async()=>{
+ const {conversationLeaders}=await import('./impact-library-build.mjs');
+ const base={platform:'Facebook',id:'12345',url:'https://www.facebook.com/example/posts/12345/',owner:true,metrics:{reactions:9000}};
+ assert.deepEqual(conversationLeaders([base],[]),[]);
+ const bad=corpus.moments.find(r=>r.id==='facebook-fatherhood-statusim');
+ assert.throws(()=>conversationLeaders([],[{...bad,audience_reactions:['invented']}]),/Missing reviewed public response/);
+});
