@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "source": "Author's archived SUPERNOAH carousel post, 2026-06-02",
+  "public_post_url_verified": false,
+  "excluded_sequence": [
+    2
+  ],
+  "exclusion_reason": "synthetic portrait; documentary policy",
+  "assets": [
+    {
+      "path": "assets/research-original-20261210/supernoah-carousel-01-ark.jpg",
+      "archive_date": "2026-06-02",
+      "original_sequence": 1,
+      "sha256": "c19ac73ab4b9dbc0b2ee2e49f449c016699e2fd2552c664c7f4535e542bc0bb0",
+      "git_blob": "d622ac6fd36421282f758260a312f5dee2ef7b81",
+      "kind": "original conceptual artwork; not documentary photograph"
+    },
+    {
+      "path": "assets/research-original-20261210/supernoah-carousel-03-preservation.jpg",
+      "archive_date": "2026-06-02",
+      "original_sequence": 3,
+      "sha256": "5951b8c5147fa8d0ef5d36fcd38cd4bb87d60bb76dffce46680c708378a19038",
+      "git_blob": "c40682d0960df20d3dab8ad63249a49b09ea2a85",
+      "kind": "original conceptual artwork; not documentary photograph"
+    },
+    {
+      "path": "assets/research-original-20261210/supernoah-carousel-04-verification.jpg",
+      "archive_date": "2026-06-02",
+      "original_sequence": 4,
+      "sha256": "848e1baa8a3f8c8e94890c4d2b3b1f87db8e5836cc4b5b0a91eed4d4bde5816a",
+      "git_blob": "ae73ad8857e185d962b65e598901ee5446bdd015",
+      "kind": "original conceptual artwork; not documentary photograph"
+    },
+    {
+      "path": "assets/research-original-20261210/supernoah-carousel-05-flood.jpg",
+      "archive_date": "2026-06-02",
+      "original_sequence": 5,
+      "sha256": "707f0d9b10fc3d060e8b779edc437fb3efc7411bbdf3e8f6ef6facad8df330f3",
+      "git_blob": "4e5fda157e8edf851ebf4773a19334ebb0ab62ed",
+      "kind": "original conceptual artwork; not documentary photograph"
+    },
+    {
+      "path": "assets/research-original-20261210/supernoah-carousel-06-layers.jpg",
+      "archive_date": "2026-06-02",
+      "original_sequence": 6,
+      "sha256": "9c5971c44f48cb0621f4896c0252650cd6280078e446fe383d075fb76099c24b",
+      "git_blob": "a21a7d6e2efc8debbda9d30c066278098998ab54",
+      "kind": "original conceptual artwork; not documentary photograph"
+    },
+    {
+      "path": "assets/research-original-20261210/supernoah-carousel-07-return.jpg",
+      "archive_date": "2026-06-02",
+      "original_sequence": 7,
+      "sha256": "0ffeafbca0dc9413c69db4502a4aca176614a6ed22cef0e4851eb2b1b751e118",
+      "git_blob": "60deae94a174ef4ade178066aa91b4a8da3e8cce",
+      "kind": "original conceptual artwork; not documentary photograph"
+    }
+  ]
+}
