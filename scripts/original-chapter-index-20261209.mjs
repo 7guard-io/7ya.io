@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
+import {topLevelChildren} from './compact-personal-experience.mjs';
 
 const locales=['he','en','ru','ar'];
 const read=async name=>JSON.parse(await fs.readFile(new URL('../data/'+name,import.meta.url),'utf8'));
@@ -18,22 +19,18 @@ const css="<style data-original-chapter-index> .original-chapter-index{box-sizin
 export function insertEditorialScene(html,section,route){
  const main=html.match(/<main\b[^>]*>/i);
  assert.ok(main,route);
- let boundary=main.index+main[0].length;
+ const boundary=main.index+main[0].length;
  if(['starton','igor-vepretski','media'].includes(route)){
-  const rest=html.slice(boundary);
-  const firstHero=rest.match(/<section\b[^>]*\bclass=["']hero(?:\s[^"']*)?["'][^>]*>/i);
-  if(firstHero&&firstHero.index<rest.indexOf('</main>')){
-   const start=boundary+firstHero.index;
-   const tags=/<\/?section\b[^>]*>/gi;tags.lastIndex=start;
-   let depth=0,m,end=-1;
-   while((m=tags.exec(html))){depth+=m[0].startsWith('</')?-1:1;if(depth===0){end=tags.lastIndex;break;}}
-   assert.ok(end>start,'Unclosed route introduction: '+route);
-   const hero=html.slice(start,end);
-   // Only relocate the existing complete intro (not a fragment of another section).
-   if(!/<section\b/i.test(html.slice(boundary,start).replace(/<section\b[^>]*>[\s\S]*?<\/section>/gi,''))){
-    return html.slice(0,boundary)+hero+'\n'+section+'\n'+html.slice(boundary,start)+html.slice(end);
-   }
-   boundary=end;
+  const end=html.indexOf('</main>',boundary);
+  assert.ok(end>boundary,'Missing main end: '+route);
+  const inner=html.slice(boundary,end);
+  let children=[];
+  // Some legacy HTML is not strictly balanced. Never move an uncertain fragment.
+  try{children=topLevelChildren(inner);}catch{}
+  const hero=children.find(child=>/^<section\b/i.test(child.opening)&&/\bclass=["']hero(?:\s[^"']*)?["']/i.test(child.opening));
+  if(hero){
+   const intro=inner.slice(hero.start,hero.end);
+   return html.slice(0,boundary)+intro+'\n'+section+'\n'+inner.slice(0,hero.start)+inner.slice(hero.end)+html.slice(end);
   }
  }
  return html.slice(0,boundary)+section+html.slice(boundary);
