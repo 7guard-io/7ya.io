@@ -16,7 +16,50 @@
   const mediaCopy=({he:{name:'מדיה מקורית',source:'ארכיון מדיה ציבורי',photo:'צילום',video:'סרטון',document:'מסמך'},en:{name:'Original media',source:'Reviewed public media',photo:'Photograph',video:'Video',document:'Document'},ru:{name:'Оригинальные материалы',source:'Проверенные публичные материалы',photo:'Фотография',video:'Видео',document:'Документ'},ar:{name:'الوسائط الأصلية',source:'وسائط عامة مراجعة',photo:'صورة',video:'فيديو',document:'وثيقة'}})[language];
   const photoCopy=({he:{name:'תצלומים אישיים',credit:'7YA · האלבום האישי · טווח ארכיון 2011–2015',exhibit:'לפרק המלא'},en:{name:'Original photographs',credit:'7YA · Personal album · Archive range 2011–2015',exhibit:'Full exhibit'},ru:{name:'Оригинальные фотографии',credit:'7YA · Личный альбом · Архив 2011–2015',exhibit:'Вся выставка'},ar:{name:'الصور الأصلية',credit:'7YA · الألبوم الشخصي · نطاق الأرشيف 2011–2015',exhibit:'المعرض الكامل'}})[language];
   const collectionCopy=({he:{videos:'סרטונים וראיונות',documents:'מסמכים מקוריים',poster:'תמונת פרסום מקורית · YouTube',redacted:'מוצג ציבורי מושחר · 7YA'},en:{videos:'Videos & interviews',documents:'Original documents',poster:'Original publication thumbnail · YouTube',redacted:'Public redacted exhibit · 7YA'},ru:{videos:'Видео и интервью',documents:'Оригинальные документы',poster:'Кадр оригинальной публикации · YouTube',redacted:'Публичный обезличенный документ · 7YA'},ar:{videos:'فيديوهات ومقابلات',documents:'وثائق أصلية',poster:'صورة المنشور الأصلي · YouTube',redacted:'وثيقة عامة منقحة · 7YA'}})[language];
+  const expandedCopy=({he:{art:'יצירות ועיצובי מחקר',artCredit:'יצירה מקורית · לא תצלום תיעודי',press:'עיתונות ופודקאסטים',pressCredit:'תמונת המקור של המפרסם'},en:{art:'Research artwork',artCredit:'Original artwork · not a documentary photograph',press:'Press & podcasts',pressCredit:'Original publisher image'},ru:{art:'Исследовательские иллюстрации',artCredit:'Авторская иллюстрация · не документальная фотография',press:'Пресса и подкасты',pressCredit:'Изображение издателя'},ar:{art:'تصاميم وأعمال بحثية',artCredit:'عمل فني أصلي · ليس صورة وثائقية',press:'الصحافة والبودكاست',pressCredit:'صورة الناشر الأصلية'}})[language];
+  const publisherImages=new Map([
+    ['https://theoptimist.news/the-door-is-digital-the-change-is-human/','https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg'],
+    ['https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00','https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg'],
+    ['https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg']
+  ]);
   const previews=new Map();
+  async function optionalPublicJSON(path){
+    try{
+      const opts=typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(8000)}:{};
+      const r=await fetch(path,opts);return r.ok?await r.json():null;
+    }catch{return null;}
+  }
+  // Read the already-built public impact index, not private exports or raw captions.
+  // An exact poster ID is required. Never infer an image for an unrelated publication.
+  function impactVisuals(d){
+    if(!Array.isArray(d?.records))return [];
+    return d.records.flatMap(r=>{
+      if(!r||r.sourceOnly||typeof r.title!=='string'||!r.title.trim()||!publicUrl(r.url))return [];
+      const key=sourceKey(r.url),id=key.match(/^yt:([\w-]{11})$/)?.[1],src=r.media?.poster;
+      const common={source:r.url,caption_en:r.title,alt:r.title,date:r.date,rights:'external-citation',chapters:['archive'],publisher:typeof r.publisher==='string'?r.publisher:''};
+      if(id&&r.platform==='YouTube'&&r.media?.embed==='https://www.youtube-nocookie.com/embed/'+id&&(src==='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'||src==='/assets/recordings/'+id+'.webp'||src==='/assets/recordings/'+id+'.jpg')){
+        return [{...common,src,kind:'video',credit:collectionCopy.poster,providerPoster:true,platform:'YouTube'}];
+      }
+      if(publisherImages.get(r.url)===src&&typeof src==='string'){
+        return [{...common,src,kind:'press',credit:expandedCopy.pressCredit,providerPoster:true,platform:r.platform||'Press'}];
+      }
+      return [];
+    });
+  }
+  // The research builder validates provenance hashes before exposing these artwork references.
+  // Images are categorized as artwork, never as personal or historical photographs.
+  function researchVisuals(d){
+    if(!Array.isArray(d?.works))return [];
+    return d.works.flatMap(work=>{
+      if(!work||typeof work.key!=='string'||!/^[a-z0-9-]+$/.test(work.key)||!Array.isArray(work.original_artwork))return [];
+      return work.original_artwork.flatMap(a=>{
+        if(!a||!['conceptual-illustration','publication-artwork'].includes(a.kind)||typeof a.url!=='string'||!/^\/assets\/research-original-20261210\/[a-zA-Z0-9_.-]+\.(?:webp|jpg|png)$/.test(a.url)||a.url.includes('..'))return [];
+        const title=a.labels?.[language]||a.caption||work.title;
+        if(typeof title!=='string'||!title.trim())return [];
+        return [{src:a.url,source:'https://7ya.io'+a.url,caption_en:title,alt:title,kind:'art',rights:'external-citation',credit:expandedCopy.artCredit,context:(language==='he'?'/':'/'+language+'/')+'research/#work-'+work.key,chapters:['research']}];
+      });
+    });
+  }
   // The existing server-rendered atlas has already applied public-projection policy.
   // Reuse its exact YouTube video identities and source thumbnails, never create new claims.
   function atlasVideos(){
@@ -77,25 +120,27 @@
     if(!m||!['owned','cc0','external-citation'].includes(m.rights)||typeof m.src!=='string'||!publicUrl(m.source))return false;
     if(/^\/assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(m.src)&&!m.src.includes('..'))return true;
     const id=sourceKey(m.source).match(/^yt:([\w-]{11})$/)?.[1];
-    return m.providerPoster===true&&m.kind==='video'&&!!id&&m.src==='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    return m.providerPoster===true&&((m.kind==='video'&&!!id&&m.src==='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg')||(m.kind==='press'&&publisherImages.get(m.source)===m.src));
   }
   function indexMedia(records){const accepted=[];for(const m of records){if(!reviewedMedia(m))continue;const key=sourceKey(m.source);if(!key||previews.has(key))continue;previews.set(key,m);accepted.push(m);}return accepted;}
   let mediaPromise;
-  function loadMedia(){if(!mediaPromise)mediaPromise=Promise.all([fetch('/data/public-media.json').then(r=>{if(!r.ok)throw Error(String(r.status));return r.json();}),achievementDocuments()]).then(([d,docs])=>{if(!Array.isArray(d.records))throw Error('Invalid media collection');const rank={photo:0,video:1,document:2};return indexMedia([...d.records,...exhibitPhotos(),...docs,...atlasVideos()]).sort((a,b)=>(rank[a.kind]??3)-(rank[b.kind]??3));}).catch(e=>{mediaPromise=null;throw e;});return mediaPromise;}
-  function mediaRecord(m){const caption=m['caption_'+language]||m.caption_en||m.alt||copy.untitled;return normalized({title:caption,summary:m.credit||'',date:m.date,platform:sourceKey(m.source).startsWith('yt:')?'YouTube':mediaCopy.source,kind:mediaCopy[m.kind]||copy.type,url:m.source,verification:mediaCopy.source,theme:m.chapters?.[0]||'archive'},mediaCopy.name);}
-  function visual(item){const m=previews.get(sourceKey(item.url));if(!m)return '<div class="archive-explorer-card__placeholder"><span dir="auto">'+esc(item.platform)+'</span><small>'+esc(labels.text)+'</small></div>';return '<a class="archive-explorer-card__visual'+(['photo','document'].includes(m.kind)?' archive-explorer-card__visual--photo':'')+'" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="'+esc(m.src)+'" alt="'+esc(m['caption_'+language]||m.alt||item.title)+'"><span>'+esc(labels.preview)+' · '+esc(m.credit||item.platform)+'</span></a>'+(m.context?'<a class="archive-explorer-card__context" href="'+esc(m.context)+'">'+esc(photoCopy.exhibit)+' ↗</a>':'');}
+  function loadMedia(){if(!mediaPromise)mediaPromise=Promise.all([fetch('/data/public-media.json').then(r=>{if(!r.ok)throw Error(String(r.status));return r.json();}),achievementDocuments(),optionalPublicJSON('/knowledge/impact-archive-20261205.json'),optionalPublicJSON('/knowledge/research-library-20261204.json')]).then(([d,docs,impact,research])=>{if(!Array.isArray(d.records))throw Error('Invalid media collection');const rank={photo:0,video:1,press:2,document:3,art:4};return indexMedia([...d.records,...exhibitPhotos(),...docs,...researchVisuals(research),...atlasVideos(),...impactVisuals(impact)]).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));}).catch(e=>{mediaPromise=null;throw e;});return mediaPromise;}
+  function mediaRecord(m){const caption=m['caption_'+language]||m.caption_en||m.alt||copy.untitled;return normalized({title:caption,summary:m.credit||'',date:m.date,platform:m.platform||(sourceKey(m.source).startsWith('yt:')?'YouTube':mediaCopy.source),publisher:m.publisher||'',kind:mediaCopy[m.kind]||(m.kind==='art'?expandedCopy.art:m.kind==='press'?expandedCopy.press:copy.type),url:m.source,verification:mediaCopy.source,theme:m.chapters?.[0]||'archive'},mediaCopy.name);}
+  function visual(item){const m=previews.get(sourceKey(item.url));if(!m)return '<div class="archive-explorer-card__placeholder"><span dir="auto">'+esc(item.platform)+'</span><small>'+esc(labels.text)+'</small></div>';return '<a class="archive-explorer-card__visual'+(['photo','document','art'].includes(m.kind)?' archive-explorer-card__visual--photo':'')+'" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(m.src)+'" alt="'+esc(m['caption_'+language]||m.alt||item.title)+'"><span>'+esc(labels.preview)+' · '+esc(m.credit||item.platform)+'</span></a>'+(m.context?'<a class="archive-explorer-card__context" href="'+esc(m.context)+'">'+esc(photoCopy.exhibit)+' ↗</a>':'');}
   const collections=new Map([
     ['media',{label:mediaCopy.name,path:'/data/public-media.json',key:'records'}],
     ['photos',{label:photoCopy.name,path:'/data/public-media.json',key:'records'}],
     ['videos',{label:collectionCopy.videos,path:'/data/public-media.json',key:'records'}],
     ['documents',{label:collectionCopy.documents,path:'/data/achievement-evidence-20261210.json',key:'records'}],
+    ['press',{label:expandedCopy.press,path:'/knowledge/impact-archive-20261205.json',key:'records'}],
+    ['art',{label:expandedCopy.art,path:'/knowledge/research-library-20261204.json',key:'works'}],
     ['life',{label:copy.names[0],path:'/knowledge/master-public-record-20260918.json',key:'records'}],
     ['social',{label:copy.names[1],path:'/knowledge/social-corpus-20260918.json',key:'moments'}],
     ['universe',{label:copy.names[2],path:'/knowledge/public-universe-records-20260715.json',key:'records'}]
   ]);
   const state={collection:'media',records:[],query:'',year:'all',domain:'all',platform:'all',limit:24,phase:'loading'};
   const buttons=[...root.querySelectorAll('[data-archive-collection]')];
-  if(buttons.length){for(const id of ['documents','videos','photos','media']){const button=document.createElement('button');button.type='button';button.dataset.archiveCollection=id;button.textContent=collections.get(id).label;button.setAttribute('aria-pressed','false');buttons[0].before(button);buttons.unshift(button);}}
+  if(buttons.length){for(const id of ['art','documents','press','videos','photos','media']){const button=document.createElement('button');button.type='button';button.dataset.archiveCollection=id;button.textContent=collections.get(id).label;button.setAttribute('aria-pressed','false');buttons[0].before(button);buttons.unshift(button);}}
   for(const b of buttons){const c=collections.get(b.dataset.archiveCollection);if(c)b.textContent=c.label;}
   const text=v=>String(v??'');
   const normalize=s=>text(s).normalize('NFKC').toLocaleLowerCase(language);
@@ -158,7 +203,7 @@
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.archiveCollection===id)));
     try{
       let rows;
-      if(['media','photos','videos','documents'].includes(id)){const kind={photos:'photo',videos:'video',documents:'document'}[id];rows=(await loadMedia()).filter(m=>!kind||m.kind===kind).map(mediaRecord);}
+      if(['media','photos','videos','documents','press','art'].includes(id)){const kind={photos:'photo',videos:'video',documents:'document',press:'press',art:'art'}[id];rows=(await loadMedia()).filter(m=>!kind||m.kind===kind).map(mediaRecord);}
       else{
         const [response]=await Promise.all([fetch(c.path,{cache:'no-store',signal:current.signal}),loadMedia().catch(()=>[])]);
         if(!response.ok)throw Error(String(response.status));
@@ -179,6 +224,7 @@
   ui.year.addEventListener('change',e=>{state.year=e.target.value;state.limit=24;autoBudget=2;render();});
   ui.domain.addEventListener('change',e=>{state.domain=e.target.value;state.limit=24;autoBudget=2;render();});
   ui.platform.addEventListener('change',e=>{state.platform=e.target.value;state.limit=24;autoBudget=2;render();});
+  ui.grid.addEventListener('error',e=>{const img=e.target;if(img?.tagName!=='IMG')return;const link=img.closest('.archive-explorer-card__visual');if(!link)return;const note=document.createElement('small');note.textContent=labels.text;link.replaceChild(note,img);},true);
   ui.grid.addEventListener('click',e=>{
     const a=e.target.closest('[data-explorer-action]');if(!a)return;
     if(a.dataset.explorerAction==='retry'){buttons.find(b=>b.dataset.archiveCollection===state.collection)?.focus();load(state.collection);return;}
