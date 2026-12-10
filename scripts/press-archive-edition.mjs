@@ -3,6 +3,8 @@ const coverage = [
  ['2011-04-26','NRG / Makor Rishon','https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html',['כתבת פרופיל מוקדמת: מהילדות לשירות','An early profile: from childhood to military service','Ранний профиль: от детства к службе','ملف مبكر: من الطفولة إلى الخدمة']],
  ['2022-05-13','mynet Holon','https://holon.mynet.co.il/local_news/article/hjxqegkiq',['בחזרה לג׳סי כהן: הסיפור מאחורי StartOn','Back to Jesse Cohen: the story behind StartOn','Возвращение в Джесси Коэн: история StartOn','العودة إلى جيسي كوهين: قصة StartOn']],
  ['2022-05-22','13TV · HaOlam HaBoker','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/',['מהמשטרה ליוזמת נוער בשכונה','From police service to a youth initiative','От службы в полиции к молодёжной инициативе','من الشرطة إلى مبادرة للشباب']],
+ ["2023-02-20","Hidabroot","https://www.hidabroot.org/article/1179015",["אבהות ונוכחות: סיקור של פוסט אישי","Fatherhood and presence: coverage of a personal post","Отцовство и присутствие: публикация о личном посте","الأبوة والحضور: تغطية لمنشور شخصي"]],
+ ["2023-07-25","Maakav · Dim Amor · Opinion","https://maakav.org.il/2023/07/25/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%90%D7%91%D7%90-%D7%9E%D7%95%D7%A9%D7%9C%D7%9D-%D7%9B%D7%99%D7%A6%D7%93-%D7%9C%D7%92%D7%93%D7%9C-%D7%92%D7%99%D7%91%D7%95%D7%A8/",["טור דעה: אחריות הורית, דוגמה אישית ועזרה לזולת","Opinion: parental responsibility, setting an example and helping others","Мнение: родительская ответственность, личный пример и помощь другим","رأي: مسؤولية الوالدين والقدوة ومساعدة الآخرين"]],
  ['2026-09-22','The Optimist News · Tanusha Narula','https://theoptimist.news/the-door-is-digital-the-change-is-human/',['ראיון כתוב: מה באמת יוצר שינוי בעבודה עם נוער','Written interview: what makes a difference in youth work','Интервью: что меняет жизнь молодёжи','حوار مكتوب: ما الذي يصنع فرقاً في العمل مع الشباب؟']]
 ];
 const media = [
@@ -39,7 +41,7 @@ const rediscovered={
 const bookUrl='https://vepretski.gumroad.com/l/rdawc';
 const talkListing='https://www.kolsherut.org.il/p/card/c/486017b6';
 const locales=['he','en','ru','ar'];
-const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
+const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','www.hidabroot.org','maakav.org.il','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
 const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(date,locale)=>date.length===4?date:new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
 const seen=new Set();

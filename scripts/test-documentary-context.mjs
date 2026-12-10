@@ -170,6 +170,16 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       }
     }
   }
-  assert.equal(seen.size,21);
-  assert.ok(placements>=300);
+  assert.equal(seen.size,32);
+  assert.ok(placements>=688);
+});
+
+test('both historical fatherhood coverage sources are accessible in the generated press archive in four languages',async()=>{
+ for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';
+ const html=await fs.readFile('dist/'+prefix+'articles/index.html','utf8');
+ const start=html.indexOf('id="press-archive"');assert.ok(start>=0);
+ const section=html.slice(start,html.indexOf('id="press-history"',start));
+ for(const url of ["https://www.hidabroot.org/article/1179015","https://maakav.org.il/2023/07/25/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%90%D7%91%D7%90-%D7%9E%D7%95%D7%A9%D7%9C%D7%9D-%D7%9B%D7%99%D7%A6%D7%93-%D7%9C%D7%92%D7%93%D7%9C-%D7%92%D7%99%D7%91%D7%95%D7%A8/"])assert.ok(section.includes(url),locale);
+ }
 });
