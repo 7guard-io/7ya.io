@@ -1,4 +1,5 @@
 name: Cloudflare Pages Full Site Bootstrap
+# Recovery 2026-12-10: deploy reviewed contextual media and fresh TikTok observations (PRs 640 and 641).
 # Recovery 2026-12-10: deploy approved HYBRID PR #618; public release db4c34a44d95 is behind main. Preserve all existing gates.
 # Recovery: 2026-12-08 owner-approved 297-moment release; trigger production verification.
 
