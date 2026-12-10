@@ -5,3 +5,13 @@
 .ae-training{margin-top:28px;padding-top:24px;border-top:1px solid #3b484d}.ae-training>h3{color:#f5f2e9;font-size:1.3rem;margin:0 0 8px}
 
 .ae-narrative{margin:0 0 28px;padding:20px 0;border-block:1px solid #3b484d}.ae-narrative>h3{color:#f5f2e9;margin:0 0 8px;font-size:1.25rem}.ae-narrative>p{color:#d5d9db;line-height:1.65;max-width:75ch}.ae-timeline{list-style:none!important;padding:0!important;margin:20px 0 0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:18px}.ae-timeline li{display:flex;gap:12px;border-inline-start:2px solid #e5c68d;padding-inline-start:12px}.ae-year{color:#e5c68d;white-space:nowrap;font-size:.8rem;font-weight:700}.ae-timeline h4{color:#fff;font-size:1rem;line-height:1.4;margin:0 0 5px}.ae-timeline p{font-size:.85rem;line-height:1.6;color:#d5d9db;margin:0 0 8px}
+
+/* Media leads the narrative; documentary records remain supporting exhibits. */
+.mf-original{display:block;position:relative;overflow:hidden;border-radius:14px;color:inherit!important;text-decoration:none!important;background:#13191e;min-width:0}
+.mf-original img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#11171c}
+.mf-original span{display:block;padding:9px 12px;color:#f4d99d;font-size:.8rem;line-height:1.4}
+.story-card:has(.mf-original){display:grid!important;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden}
+.story-card .mf-original{border-radius:10px 10px 0 0}
+.mf-research-lead{margin:24px 0;max-width:520px}.mf-research-lead img{aspect-ratio:4/3}
+.mf-shelf-image{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:10px;margin-bottom:12px;background:#11171c}
+@media(min-width:700px){.story-card:has(.mf-original){grid-template-columns:minmax(150px,36%) minmax(0,1fr)}.story-card .mf-original img{height:100%;min-height:160px;max-height:280px}}
