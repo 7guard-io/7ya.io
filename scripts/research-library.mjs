@@ -15,6 +15,118 @@ const publications = [
  {key:'power-media-identity',year:2025,type:'attribution-review',title:'Power, Media, and Modern Identity',edition:'Public monograph listing',urls:['128365283/Power_Media_and_Modern_Identity','128365029/Power_Media_and_Modern_Identity','128357295/Power_Media_and_Modern_Identity'],
   summary:['מונוגרפיה על תקשורת וזהות דרך מקרה הבוחן של איגור ופרצקי. הקרדיט בעותק שאותר עדיין בבדיקה לפני אירוח מלא.','A monograph on media and identity using Igor Vepretski as its case. The byline in the located copy is under review before any full-text hosting.','Монография о медиа и идентичности на примере Игоря Вепрецкого; авторская подпись в найденной копии проверяется.','دراسة عن الإعلام والهوية تتخذ إيغور فيبريتسكي حالةً للدراسة؛ تُراجع نسبة التأليف في النسخة المعثور عليها.']}
 ];
+const researchDetails={
+  "supernoah-research": [
+    [
+      "איך נשמר שיקול הדעת תחת הצפת מידע?",
+      "מיפוי ספרות, סקירות ממוקדות, רישום טענות ומחקר עתידי; לא סקירה שיטתית שהושלמה."
+    ],
+    [
+      "How can judgment survive information overload?",
+      "Literature mapping, targeted reviews, claim registry and future empirical research; not a completed systematic review."
+    ],
+    [
+      "Как сохранить суждение при информационной перегрузке?",
+      "Карта литературы, целевые обзоры, реестр утверждений и будущие исследования; не завершённый систематический обзор."
+    ],
+    [
+      "كيف نحافظ على الحكم البشري عند فرط المعلومات؟",
+      "خريطة الأدبيات ومراجعات مركزة وسجل للادعاءات وبحوث مستقبلية؛ ليست مراجعة منهجية مكتملة."
+    ]
+  ],
+  "supernoah-founder": [
+    [
+      "כיצד מחברים עמידות דיגיטלית לעשייה אנושית?",
+      "כתב יד סיפורי־ציבורי המחבר ניסיון חיים ומנהיגות ל־StartOn; לא הוכחת תוצאות."
+    ],
+    [
+      "How can digital resilience become human practice?",
+      "A public-facing manuscript connecting lived experience and leadership to StartOn; not proof of outcomes."
+    ],
+    [
+      "Как связать цифровую устойчивость с практикой?",
+      "Публичная рукопись о жизненном опыте, лидерстве и StartOn; не доказательство результатов."
+    ],
+    [
+      "كيف يتحول الصمود الرقمي إلى ممارسة إنسانية؟",
+      "مخطوطة عامة تربط الخبرة والقيادة بمبادرة StartOn؛ لا تثبت النتائج."
+    ]
+  ],
+  "strategic-sedation": [
+    [
+      "כיצד תלות במתווכים ותמריצים עשויים לעוות תפיסת איום?",
+      "מקרה ישראל–חמאס–קטר, 2012–2023; הפרשנות הסיבתית אינה ממצא מאומת."
+    ],
+    [
+      "How might incentives and mediator dependency distort threat perception?",
+      "Israel–Hamas–Qatar case, 2012–2023; the causal interpretation is not established."
+    ],
+    [
+      "Как стимулы и зависимость от посредников искажают восприятие угроз?",
+      "Случай Израиля, ХАМАС и Катара, 2012–2023; причинность не установлена."
+    ],
+    [
+      "كيف قد تشوه الحوافز والاعتماد على الوسطاء تصور التهديد؟",
+      "حالة إسرائيل وحماس وقطر 2012–2023؛ السببية غير مثبتة."
+    ]
+  ],
+  "gastrocratia": [
+    [
+      "איך שליטה בצרכים בסיסיים הופכת לכוח פוליטי?",
+      "מסגרת מושגית על מזון, תלות ומשילות; אינה כשלעצמה הוכחה אמפירית."
+    ],
+    [
+      "How can control over basic needs become political power?",
+      "Conceptual framework on food, dependency and governance; not itself empirical proof."
+    ],
+    [
+      "Как контроль базовых потребностей становится политической властью?",
+      "Концептуальная рамка о продовольствии, зависимости и управлении; не эмпирическое доказательство."
+    ],
+    [
+      "كيف يتحول التحكم في الاحتياجات الأساسية إلى قوة سياسية؟",
+      "إطار مفاهيمي حول الغذاء والاعتماد والحوكمة؛ ليس إثباتاً تجريبياً."
+    ]
+  ],
+  "resonant-self": [
+    [
+      "מהם המחירים האפשריים של הדרת מתבגרים מתרבות הרשת?",
+      "כתב יד v7; הטור מ־2022 מספק הקשר ציבורי, לא הוכחה שכל שימוש ברשת מועיל."
+    ],
+    [
+      "What are the potential costs of excluding adolescents from networked culture?",
+      "v7 manuscript; the 2022 column provides public context, not proof that platform use is universally beneficial."
+    ],
+    [
+      "Каковы возможные издержки исключения подростков из сетевой культуры?",
+      "Рукопись v7; колонка 2022 года даёт контекст, но не доказывает всеобщую пользу платформ."
+    ],
+    [
+      "ما التكاليف المحتملة لاستبعاد المراهقين من ثقافة الشبكات؟",
+      "مخطوطة v7؛ مقال 2022 يوفر سياقاً عاماً ولا يثبت فائدة المنصات للجميع."
+    ]
+  ],
+  "power-media-identity": [
+    [
+      "איך תקשורת ונרטיב ציבורי מעצבים זהות?",
+      "מקרה בוחן של איגור ופרצקי; הקרדיט עדיין בבדיקה."
+    ],
+    [
+      "How do media and public narrative shape identity?",
+      "A case study of Igor Vepretski; byline remains under review."
+    ],
+    [
+      "Как медиа и публичный нарратив формируют идентичность?",
+      "Кейс Игоря Вепрецкого; авторство проверяется."
+    ],
+    [
+      "كيف يشكل الإعلام والسرد العام الهوية؟",
+      "دراسة حالة لإيغور فيبريتسكي؛ نسبة التأليف قيد المراجعة."
+    ]
+  ]
+};
+const researchLabels=[["שאלת המחקר","בסיס העבודה ומגבלות"],["Research question","Evidence basis and limits"],["Исследовательский вопрос","Основание и ограничения"],["سؤال البحث","أساس العمل وحدوده"]];
+function renderResearchDetails(key,col){return '<dl class="research-detail">'+researchDetails[key][col].map((v,i)=>'<div><dt>'+esc(researchLabels[col][i])+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';}
 const profile='https://independentresearcher.academia.edu/vepretski';
 const publisher='https://www.academia.edu/';
 const locales=['he','en','ru','ar'];
@@ -51,17 +163,17 @@ const guides=[
 const kinds=['preprint','book','paper','manuscript','attribution-review'];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const old='https://igorvepretski.academia.edu/';
-const css='.research-library{margin:clamp(1.2rem,4vw,4rem) auto;max-width:66rem;padding:clamp(.9rem,4vw,2.1rem);background:#121617;color:#f5f0e4;border-radius:1rem}.research-library header{margin-block-end:1rem}.research-library h2,.research-library h3{color:inherit;margin:.35rem 0}.research-library p{line-height:1.55;color:#ded9ca}.research-library .research-grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}.research-library article{border:1px solid #77786f;border-radius:.7rem;padding:.85rem;min-width:0;overflow-wrap:anywhere}.research-library small{color:#e3c990}.research-library a,.research-library summary{display:inline-flex;min-height:44px;align-items:center;color:#f3d883;text-underline-offset:.24em}.research-library :is(a,summary):focus-visible{outline:2px solid #f3d883;outline-offset:2px}.research-library summary{cursor:pointer}.research-library details ol{margin-block:0;padding-inline-start:1.2rem}@media(max-width:650px){.research-library .research-grid{grid-template-columns:minmax(0,1fr)}}';
+const css='.research-library{margin:clamp(1.2rem,4vw,4rem) auto;max-width:66rem;padding:clamp(.9rem,4vw,2.1rem);background:#121617;color:#f5f0e4;border-radius:1rem}.research-library header{margin-block-end:1rem}.research-library h2,.research-library h3{color:inherit;margin:.35rem 0}.research-library p{line-height:1.55;color:#ded9ca}.research-library .research-detail{margin:1rem 0;display:grid;gap:.7rem}.research-library .research-detail div{border-inline-start:2px solid #c7a76e;padding-inline-start:.7rem}.research-library .research-detail dt{font-size:.78rem;font-weight:700;color:#e3c990}.research-library .research-detail dd{margin:.25rem 0 0;line-height:1.55}.research-library .research-grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}.research-library article{border:1px solid #77786f;border-radius:.7rem;padding:.85rem;min-width:0;overflow-wrap:anywhere}.research-library small{color:#e3c990}.research-library a,.research-library summary{display:inline-flex;min-height:44px;align-items:center;color:#f3d883;text-underline-offset:.24em}.research-library :is(a,summary):focus-visible{outline:2px solid #f3d883;outline-offset:2px}.research-library summary{cursor:pointer}.research-library details ol{margin-block:0;padding-inline-start:1.2rem}@media(max-width:650px){.research-library .research-grid{grid-template-columns:minmax(0,1fr)}}';
 export async function installResearchLibrary(output) {
  const seen=new Set();
  for(const item of publications) for(const slug of item.urls){const id=slug.split('/')[0];if(!/^\d{6,}$/.test(id)||seen.has(id))throw Error('Invalid or repeated publisher record');seen.add(id);}
  for(const path of readingPaths) for(const key of path.keys) if(!publications.some(p=>p.key===key))throw Error('Unknown reading path work: '+key);
  const sourcePath=path.join(output,'knowledge','research-library-20261204.json');
  for(const item of publications) if(item.local_text) await fs.access(path.join(output,item.local_text.slice(1)));
- await fs.writeFile(sourcePath,JSON.stringify({schema:1,source_profile:profile,description_kind:'7YA editorial catalog descriptions, not full manuscripts',full_texts_hosted:publications.filter(x=>x.local_text_completeness==='complete').length,partial_texts_hosted:publications.filter(x=>x.local_text_completeness==='partial').length,works:publications.map(({urls,summary,...v})=>({...v,source_urls:urls.map(x=>publisher+x),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,summary[i]]))}))},null,2)+'\n');
+ await fs.writeFile(sourcePath,JSON.stringify({schema:1,source_profile:profile,description_kind:'7YA editorial catalog descriptions, not full manuscripts',full_texts_hosted:publications.filter(x=>x.local_text_completeness==='complete').length,partial_texts_hosted:publications.filter(x=>x.local_text_completeness==='partial').length,works:publications.map(({urls,summary,...v})=>({...v,source_urls:urls.map(x=>publisher+x),descriptions:Object.fromEntries(locales.map((lang,i)=>[lang,summary[i]])),editorial_research_details:Object.fromEntries(locales.map((lang,i)=>[lang,{question:researchDetails[v.key][i][0],basis_and_limits:researchDetails[v.key][i][1]}]))}))},null,2)+'\n');
  for(const [col,l] of locales.entries()){
   const [title,desc,source,versions,save,...status]=ui[col];
-  const card=publications.map(v=>`<article id="work-${v.key}" data-research-work tabindex="-1"><small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</article>`).join('');
+  const card=publications.map(v=>`<article id="work-${v.key}" data-research-work tabindex="-1"><small>${v.year} · ${status[kinds.indexOf(v.type)]}</small><h3 lang="en" dir="ltr">${esc(v.title)}</h3>${v.edition?`<small lang="en" dir="ltr">${esc(v.edition)}</small>`:''}<p>${esc(v.summary[col])}</p>${renderResearchDetails(v.key,col)}${v.local_text?`<p><a href="${esc(v.local_text)}" data-research-local>${copyLabel[col][0]} ↗</a></p><p data-research-copy-note>${copyLabel[col][1]}</p>`:''}<a href="${publisher+esc(v.urls[0])}" rel="noopener noreferrer" target="_blank">${source} ↗</a>${v.urls.length>1?`<details><summary>${versions} (${v.urls.length-1})</summary><ol>${v.urls.slice(1).map(x=>`<li><a href="${publisher+esc(x)}" target="_blank" rel="noopener noreferrer">Academia · ${x.split('/')[0]} ↗</a></li>`).join('')}</ol></details>`:''}</article>`).join('');
   const [guideTitle,guideIntro,guideLink]=guides[col];
   const paths=readingPaths.map(({keys,copy})=>{const [name,lead,...labels]=copy[col];return `<div><h4>${esc(name)}</h4><p>${esc(lead)}</p><ul>${keys.map((key,i)=>`<li><a href="#work-${key}">${esc(labels[i])} ↓</a></li>`).join('')}</ul></div>`;}).join('');
   const guide=`<nav id="academy" tabindex="-1" class="academy-paths" aria-labelledby="academy-title"><h3 id="academy-title">${esc(guideTitle)}</h3><p>${esc(guideIntro)}</p><div class="academy-track">${paths}</div></nav>`;
