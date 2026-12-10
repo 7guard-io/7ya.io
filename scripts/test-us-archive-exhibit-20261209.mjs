@@ -13,6 +13,9 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  const page=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'journey/index.html','utf8');
  assert.equal((page.match(/id="us-archive"/g)||[]).length,1);
  assert.ok(page.includes(markup));
+ const miami=page.slice(page.indexOf('id="chapter-miami"'),page.indexOf('id="chapter-police"'));
+ assert.ok(miami.includes('data-miami-location-note'),'Distinguish US photos from exact Miami location');
+ assert.doesNotMatch(miami,/<p class="chapter-gap">/);
  assert.ok(page.indexOf('id="chapter-miami"')<page.indexOf('id="us-archive"'));
  assert.ok(page.indexOf('id="us-archive"')<page.indexOf('id="chapter-police"'));
  const home=await fs.readFile('dist/'+(locale==='he'?'':locale+'/')+'index.html','utf8');

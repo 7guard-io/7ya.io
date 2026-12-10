@@ -49,13 +49,170 @@ const addedStories=[
   ['BIZZI עם NAWAN','BIZZI with NAWAN','BIZZI с NAWAN','BIZZI مع NAWAN'],
   ['קליפ מקורי שיצרנו יחד; המקור כאן הוא הפרסום בערוץ של NAWAN.','An original collaboration; this is the release on NAWAN’s channel.','Совместный оригинальный клип в публикации на канале NAWAN.','مقطع أصلي مشترك، والرابط يقود إلى الإصدار على قناة NAWAN.']]
 ];
-const sequence=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
-const edition=sequence.map(id=>[...stories,...addedStories].find(r=>r[0]===id));
+// Seven additional source-linked moments; original images, no inferred event dates.
+const personalScenes=[
+  [
+    "humor",
+    "https://www.youtube.com/watch?v=5qxA4hgUhV8",
+    "/assets/recordings/5qxA4hgUhV8.jpg",
+    480,
+    360,
+    "YouTube",
+    "2020",
+    0,
+    [
+      "חינוך רוסי — גם לצחוק על עצמנו",
+      "Russian upbringing — a moment of humor",
+      "Русское воспитание — немного юмора",
+      "التربية الروسية — لحظة فكاهة"
+    ],
+    [
+      "רגע הומור מהערוץ שלי.",
+      "A humorous moment from my channel.",
+      "Юмористический эпизод с моего канала.",
+      "لحظة فكاهية من قناتي."
+    ]
+  ],
+  [
+    "oren",
+    "https://www.youtube.com/watch?v=K2w_U45Q6ic",
+    "/assets/recordings/K2w_U45Q6ic.webp",
+    480,
+    360,
+    "Oren Agmon · YouTube",
+    "2023",
+    0,
+    [
+      "בשיחה עם אורן אגמון",
+      "In conversation with Oren Agmon",
+      "В беседе с Орэном Агмоном",
+      "في حوار مع أورن أغامون"
+    ],
+    [
+      "שיחה שפורסמה בערוץ של אורן אגמון.",
+      "A conversation published on Oren Agmon’s channel.",
+      "Беседа, опубликованная на канале Орэна Агмона.",
+      "حوار نُشر على قناة أورن أغامون."
+    ]
+  ],
+  [
+    "president",
+    "https://www.youtube.com/watch?v=ZbJOUaNPmD8",
+    "/assets/recordings/ZbJOUaNPmD8.jpg",
+    480,
+    360,
+    "Igor Vepretski · YouTube",
+    "2026-09-24",
+    0,
+    [
+      "StartOn בבית הנשיא",
+      "StartOn at the President’s Residence",
+      "StartOn в резиденции президента",
+      "StartOn في مقر الرئيس"
+    ],
+    [
+      "הפרסום שלי על StartOn בבית הנשיא; תאריך הפרסום, לא בהכרח תאריך האירוע.",
+      "My publication about StartOn at the President’s Residence; the date is the publication date, not necessarily the event date.",
+      "Моя публикация о StartOn в резиденции президента; указана дата публикации, не обязательно дата события.",
+      "منشوري عن StartOn في مقر الرئيس؛ التاريخ هو تاريخ النشر وليس بالضرورة تاريخ الحدث."
+    ]
+  ],
+  [
+    "minds",
+    "https://www.youtube.com/watch?v=D8E876SaWpI",
+    "https://i.ytimg.com/vi/D8E876SaWpI/hqdefault.jpg",
+    480,
+    360,
+    "Igor Vepretski · YouTube",
+    "",
+    0,
+    [
+      "פודקאסט ״מוחות בתנועה״",
+      "Minds in Motion podcast",
+      "Подкаст «Умы в движении»",
+      "بودكاست عقول في حركة"
+    ],
+    [
+      "הפרסום המקורי של הפודקאסט בערוץ שלי.",
+      "The podcast upload on my channel.",
+      "Публикация подкаста на моём канале.",
+      "حلقة البودكاست المنشورة على قناتي."
+    ]
+  ],
+  [
+    "screens",
+    "https://www.youtube.com/watch?v=hkz2hKD3RnE",
+    "https://i.ytimg.com/vi/hkz2hKD3RnE/hqdefault.jpg",
+    480,
+    360,
+    "Igor Vepretski · YouTube",
+    "",
+    0,
+    [
+      "ילדים ברחוב והמסכים: האם הטכנולוגיה עוזרת או פוגעת?",
+      "Children, streets and screens: does technology help or harm?",
+      "Дети, улица и экраны: технологии помогают или вредят?",
+      "الأطفال والشارع والشاشات: هل تساعد التكنولوجيا أم تضر؟"
+    ],
+    [
+      "סרטון מהערוץ שלי על השאלה שבכותרת.",
+      "A video from my channel exploring the question in its title.",
+      "Видео с моего канала о вопросе, вынесенном в заголовок.",
+      "فيديو من قناتي حول السؤال الوارد في العنوان."
+    ]
+  ],
+  [
+    "joystick",
+    "https://www.youtube.com/watch?v=sJhjAUaNF20",
+    "https://i.ytimg.com/vi/sJhjAUaNF20/hqdefault.jpg",
+    480,
+    360,
+    "Igor Vepretski · YouTube",
+    "",
+    0,
+    [
+      "Joy-Stick · רגע של הומור",
+      "Joy-Stick · a moment of humor",
+      "Joy-Stick · минутка юмора",
+      "Joy-Stick · لحظة فكاهية"
+    ],
+    [
+      "פרסום קצר מהערוץ שלי.",
+      "A short publication from my channel.",
+      "Короткая публикация с моего канала.",
+      "منشور قصير من قناتي."
+    ]
+  ],
+  [
+    "pimp-vibe",
+    "https://www.youtube.com/watch?v=tL8ofb9d2dY",
+    "https://i.ytimg.com/vi/tL8ofb9d2dY/hqdefault.jpg",
+    480,
+    360,
+    "Igor Vepretski · YouTube",
+    "",
+    0,
+    [
+      "Pimp My Vibe · פרק 1",
+      "Pimp My Vibe · Episode 1",
+      "Pimp My Vibe · выпуск 1",
+      "Pimp My Vibe · الحلقة 1"
+    ],
+    [
+      "הפרק הראשון כפי שפורסם בערוץ שלי.",
+      "The first episode as uploaded to my channel.",
+      "Первый выпуск в публикации на моём канале.",
+      "الحلقة الأولى كما نُشرت على قناتي."
+    ]
+  ]
+];
+const sequence=['life','roots','humor','service','interview','press','oren','identity','fraud','fatherhood','minds','screens','radio','music','joystick','pimp-vibe','president'];
+const edition=sequence.map(id=>[...stories,...addedStories,...personalScenes].find(r=>r[0]===id));
 const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
  ['Смотреть здесь','Закрыть плеер'],['شغّل هنا','أغلق المشغّل'],
 ];
-const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3};
+const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3,humor:0,oren:2,president:0,minds:0,screens:0,joystick:0,'pimp-vibe':0};
 const css=`
 /* Documentary reading and cinema; reuse the V3 primitives, not a new palette. */
 main>.hero{min-block-size:0;align-items:center;padding-block-end:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,4rem)}
@@ -111,7 +268,10 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
 export async function installJourneyPublicStories(output){
- for(const row of edition)if(row[2])await fs.access(path.join(output,row[2].slice(1)));
+ for(const row of edition)if(row[2]){
+  if(row[2].startsWith('/'))await fs.access(path.join(output,row[2].slice(1)));
+  else {const id=new URL(row[1]).searchParams.get('v');if(row[2]!=='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'||!/^[\w-]{11}$/.test(id))throw Error('Unexpected journey poster: '+row[0]);}
+ }
  for(const [i,lang] of langs.entries()){
   const [title,desc,jump,...actions]=intro[i];
   const [own,press,external,shared,continueLabel,recordingLabel,musicLabel,pressLabel,pubLabel]=sourceLabels[i];

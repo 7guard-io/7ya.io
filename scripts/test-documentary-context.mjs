@@ -29,8 +29,8 @@ for (const [route, [scene]] of Object.entries(contexts)) {
 
 
 test('Journey is a source-led documentary in all four public editions', async () => {
-  const ids=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
-  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw'};
+  const ids=['life','roots','humor','service','interview','press','oren','identity','fraud','fatherhood','minds','screens','radio','music','joystick','pimp-vibe','president'];
+  const videos={life:'fxFAUrb1h0M',roots:'xyNS6o07uEo',service:'kS2CRiqRaXo',interview:'hDcKJ46PBJ4',radio:'KFbjQv243x8',music:'jRjZjpqAgEw',humor:'5qxA4hgUhV8',oren:'K2w_U45Q6ic',president:'ZbJOUaNPmD8',minds:'D8E876SaWpI',screens:'hkz2hKD3RnE',joystick:'sJhjAUaNF20','pimp-vibe':'tL8ofb9d2dY'};
   let reference;
   for(const language of ['', 'en/', 'ru/', 'ar/']){
     const html=await fs.readFile('dist/'+language+'journey/index.html','utf8');
@@ -52,7 +52,8 @@ test('Journey is a source-led documentary in all four public editions', async ()
       if(video){
         assert.ok(card[0].includes('https://www.youtube.com/watch?v='+video));
         assert.ok(card[0].includes('youtube-nocookie.com/embed/'+video));
-        assert.ok(card[0].includes('/'+video+'.'));
+        assert.ok(card[0].includes('/'+video+'.')||card[0].includes('https://i.ytimg.com/vi/'+video+'/hqdefault.jpg'));
+        assert.match(card[0],/<img\b[^>]+loading="lazy"/);
         assert.ok(card[0].includes('aria-controls="journey-video-'+id+'"'));
       } else {
         assert.doesNotMatch(card[0],/data-seven-play/);

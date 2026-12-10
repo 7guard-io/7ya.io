@@ -46,7 +46,10 @@ export async function installUsArchive(output){
   // Preserve the Miami-specific evidence gap: these photographs establish the wider US period, not the exact location.
   const anchor=/<div class="chapter-row" id="chapter-miami"><h3>[^<]*<\/h3>/;
   if(!anchor.test(page)||page.includes('id="us-archive"')||!page.includes('</head>'))throw Error('US archive placement missing '+locale);
-  page=page.replace(anchor,m=>m+archiveExhibit(locale)).replace('</head>',style+'</head>');
+  const locationNote={he:'התצלומים מתעדים את התקופה בארצות הברית; טרם אומת צילום שצולם במיאמי עצמה.',en:'These photographs document the US period; no photograph specifically taken in Miami has yet been verified.',ru:'Эти фотографии документируют период жизни в США; снимки, сделанные именно в Майами, пока не подтверждены.',ar:'توثق هذه الصور فترة الحياة في الولايات المتحدة؛ لم تُوثّق بعد صورة التُقطت في ميامي تحديدًا.'};
+   const emptyMiami=new RegExp('('+anchor.source+')<p class="chapter-gap">[^<]*</p>');
+   page=page.replace(emptyMiami,(_,heading)=>heading+'<p class="chapter-gap" data-miami-location-note>'+esc(locationNote[locale])+'</p>');
+   page=page.replace(anchor,m=>m+archiveExhibit(locale)).replace('</head>',style+'</head>');
   await fs.writeFile(target,page);
   const home=path.join(output,prefix,'index.html');let homePage=await fs.readFile(home,'utf8');
   const homeAnchor=/<section class="original-chapter-index" id="original-chapters"[^>]*><header>[\s\S]*?<\/header>/;
