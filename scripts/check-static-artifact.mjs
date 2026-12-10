@@ -306,7 +306,7 @@ for(const locale of ['he','en','ru','ar']){
  const relative=(locale==='he'?'':locale+'/')+'research/index.html';
  const page=await fs.readFile(path.join(output,relative),'utf8');
  if(!page.includes('data-research-cinema="20261210"'))fail(relative+' missing personal cinematic opening');
- if((page.match(/<article\\b[^>]*data-story-chapter/g)||[]).length!==researchCatalog.works.length)fail(relative+' chapter count mismatch');
+ if((page.match(/<article\b[^>]*data-story-chapter/g)||[]).length!==researchCatalog.works.length)fail(relative+' chapter count mismatch');
  if((page.match(/<figure data-research-carousel-slide>/g)||[]).length!==6)fail(relative+' missing original SUPERNOAH visual sequence');
  for(const work of researchCatalog.works){
   if(!page.includes('id="work-'+work.key+'"'))fail(relative+' missing work '+work.key);
