@@ -1,3 +1,5 @@
+import { installHybridMedia } from './hybrid-media-cache.mjs';
+import { installResearchDerivatives } from './research-media-derivatives.mjs';
 import { installPublicConversation } from './public-conversation-pilot.mjs';
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
 import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
@@ -444,6 +446,9 @@ await fs.writeFile(
   }),
   'utf8',
 );
+
+await installResearchDerivatives(output, await walk(output));
+await installHybridMedia(output, await walk(output));
 
 const artifactFiles = await walk(output);
 const hashes = {};

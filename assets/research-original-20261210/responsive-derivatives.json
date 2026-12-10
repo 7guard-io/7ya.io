@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "scope": "Existing research artwork only; no new approval or documentary claim",
+  "assets": [
+    {
+      "asset_id": "sha256:c19ac73ab4b9dbc0b2ee2e49f449c016699e2fd2552c664c7f4535e542bc0bb0",
+      "source_path": "assets/research-original-20261210/supernoah-carousel-01-ark.jpg",
+      "source_sha256": "c19ac73ab4b9dbc0b2ee2e49f449c016699e2fd2552c664c7f4535e542bc0bb0",
+      "source_bytes": 639455,
+      "source_width": 1122,
+      "source_height": 1402,
+      "provenance_registry": "assets/research-original-20261210/carousel-provenance.json",
+      "archive_date": "2026-06-02",
+      "kind": "original conceptual artwork; not documentary photograph",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "התיבה — לשמר את האנושי",
+        "en": "The Ark — preserve what is human",
+        "ru": "Ковчег — сохранить человеческое",
+        "ar": "السفينة — صون الإنسان"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-01-ark-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "6cf5da4159da75291e1ec5316a6535a9d2e65a8e748f04586a5794019f62c5ae",
+          "bytes": 156798
+        },
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-01-ark-1080.webp",
+          "width": 1080,
+          "height": 1350,
+          "sha256": "c03177418f410d85aeb8711a95f9ebf3f39de9dc342f4f047508717c80ad7579",
+          "bytes": 346472
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:5951b8c5147fa8d0ef5d36fcd38cd4bb87d60bb76dffce46680c708378a19038",
+      "source_path": "assets/research-original-20261210/supernoah-carousel-03-preservation.jpg",
+      "source_sha256": "5951b8c5147fa8d0ef5d36fcd38cd4bb87d60bb76dffce46680c708378a19038",
+      "source_bytes": 555672,
+      "source_width": 1122,
+      "source_height": 1402,
+      "provenance_registry": "assets/research-original-20261210/carousel-provenance.json",
+      "archive_date": "2026-06-02",
+      "kind": "original conceptual artwork; not documentary photograph",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "קהילה, למידה ושייכות",
+        "en": "Community, learning and belonging",
+        "ru": "Сообщество, обучение и принадлежность",
+        "ar": "المجتمع والتعلّم والانتماء"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-03-preservation-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "d87b42600a36c9220d22b0a4c2326cf4546d64c82142b79cbd39c9861c48fd57",
+          "bytes": 124244
+        },
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-03-preservation-1080.webp",
+          "width": 1080,
+          "height": 1350,
+          "sha256": "c230c42cec4b1dbbaac1b7dc9f713d8625eb83a124ebabb7f8f8a321cde320b8",
+          "bytes": 284152
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:848e1baa8a3f8c8e94890c4d2b3b1f87db8e5836cc4b5b0a91eed4d4bde5816a",
+      "source_path": "assets/research-original-20261210/supernoah-carousel-04-verification.jpg",
+      "source_sha256": "848e1baa8a3f8c8e94890c4d2b3b1f87db8e5836cc4b5b0a91eed4d4bde5816a",
+      "source_bytes": 506678,
+      "source_width": 1122,
+      "source_height": 1402,
+      "provenance_registry": "assets/research-original-20261210/carousel-provenance.json",
+      "archive_date": "2026-06-02",
+      "kind": "original conceptual artwork; not documentary photograph",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "היונה ועלה הזית — אימות",
+        "en": "Dove and olive branch — verification",
+        "ru": "Голубь и оливковая ветвь — проверка",
+        "ar": "الحمامة وغصن الزيتون — التحقق"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-04-verification-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "151b2462d8f59f0da623f2b60e66cef1aec6a3c1ce6fcd516c833161a1d25e7c",
+          "bytes": 119992
+        },
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-04-verification-1080.webp",
+          "width": 1080,
+          "height": 1350,
+          "sha256": "013c5079e5b3437b825c1f1ee419dbbf293b1f60e1de683bc981a46a8119ad54",
+          "bytes": 255672
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:707f0d9b10fc3d060e8b779edc437fb3efc7411bbdf3e8f6ef6facad8df330f3",
+      "source_path": "assets/research-original-20261210/supernoah-carousel-05-flood.jpg",
+      "source_sha256": "707f0d9b10fc3d060e8b779edc437fb3efc7411bbdf3e8f6ef6facad8df330f3",
+      "source_bytes": 720312,
+      "source_width": 1122,
+      "source_height": 1402,
+      "provenance_registry": "assets/research-original-20261210/carousel-provenance.json",
+      "archive_date": "2026-06-02",
+      "kind": "original conceptual artwork; not documentary photograph",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "מבול הנתונים",
+        "en": "The data flood",
+        "ru": "Потоп данных",
+        "ar": "طوفان البيانات"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-05-flood-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "4b712f2fee7d7b3f0ad7cd6222dce04cd6194f6b3129c1eed6239a02afe97ae3",
+          "bytes": 166324
+        },
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-05-flood-1080.webp",
+          "width": 1080,
+          "height": 1350,
+          "sha256": "be04f47ae01eea641d3db2120355497d4456404a9b31f2821f7eaedc7005e0ab",
+          "bytes": 383728
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:9c5971c44f48cb0621f4896c0252650cd6280078e446fe383d075fb76099c24b",
+      "source_path": "assets/research-original-20261210/supernoah-carousel-06-layers.jpg",
+      "source_sha256": "9c5971c44f48cb0621f4896c0252650cd6280078e446fe383d075fb76099c24b",
+      "source_bytes": 616183,
+      "source_width": 1122,
+      "source_height": 1402,
+      "provenance_registry": "assets/research-original-20261210/carousel-provenance.json",
+      "archive_date": "2026-06-02",
+      "kind": "original conceptual artwork; not documentary photograph",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "שכבות ההגנה",
+        "en": "Layers of protection",
+        "ru": "Уровни защиты",
+        "ar": "طبقات الحماية"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-06-layers-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "f0b42e98a950c1116c2a75b4a9258b13f07b70676ee7cb9e94942984023c0b76",
+          "bytes": 135034
+        },
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-06-layers-1080.webp",
+          "width": 1080,
+          "height": 1350,
+          "sha256": "b439b8f490f8cfc82599086c357f406fafd6d35406acb54f2e3328a1380abf09",
+          "bytes": 322460
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:0ffeafbca0dc9413c69db4502a4aca176614a6ed22cef0e4851eb2b1b751e118",
+      "source_path": "assets/research-original-20261210/supernoah-carousel-07-return.jpg",
+      "source_sha256": "0ffeafbca0dc9413c69db4502a4aca176614a6ed22cef0e4851eb2b1b751e118",
+      "source_bytes": 503782,
+      "source_width": 1122,
+      "source_height": 1402,
+      "provenance_registry": "assets/research-original-20261210/carousel-provenance.json",
+      "archive_date": "2026-06-02",
+      "kind": "original conceptual artwork; not documentary photograph",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "החזרה לחיים",
+        "en": "Return to life",
+        "ru": "Возвращение к жизни",
+        "ar": "العودة إلى الحياة"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-07-return-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "6f88127c6685d01d7d2f62a76c364d05030bab2752ab5a31c41323eda32031fd",
+          "bytes": 110122
+        },
+        {
+          "path": "assets/research-original-20261210/supernoah-carousel-07-return-1080.webp",
+          "width": 1080,
+          "height": 1350,
+          "sha256": "17ffa26d46febd2078cbb094319698dba2ba0fe55c1da0bf5ccd1a241c2f6a5f",
+          "bytes": 250738
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:0f4e3fe82b0f88d6e195fab178191f605ebd2366f23d3b427d332cd54697a127",
+      "source_path": "assets/research-original-20261210/strategic-sedation-release.jpg",
+      "source_sha256": "0f4e3fe82b0f88d6e195fab178191f605ebd2366f23d3b427d332cd54697a127",
+      "source_bytes": 235516,
+      "source_width": 1025,
+      "source_height": 684,
+      "provenance_registry": "assets/research-original-20261210/publication-art-provenance.json",
+      "archive_date": "2026-01-03",
+      "kind": "archived publication graphic; no documentary portrait",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "גרפיקת הכרזת Strategic Sedation",
+        "en": "Strategic Sedation announcement graphic",
+        "ru": "Графика анонса Strategic Sedation",
+        "ar": "رسم إعلان Strategic Sedation"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/strategic-sedation-release-640.webp",
+          "width": 640,
+          "height": 427,
+          "sha256": "9646b1717f15335858a3bf1f431346dd0216aa6d0f0ee5c853ce6c04b0138e5a",
+          "bytes": 43368
+        },
+        {
+          "path": "assets/research-original-20261210/strategic-sedation-release-1025.webp",
+          "width": 1025,
+          "height": 684,
+          "sha256": "f6e11d4469653a45554522012fa7fbd47aff849e9cd485898465831938764d91",
+          "bytes": 126954
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:b462a91e75236843e66e59769b51357b30f4222f520e2f4e01237f134e2c2432",
+      "source_path": "assets/research-original-20261210/strategic-sedation-manuscript.jpg",
+      "source_sha256": "b462a91e75236843e66e59769b51357b30f4222f520e2f4e01237f134e2c2432",
+      "source_bytes": 230403,
+      "source_width": 1025,
+      "source_height": 684,
+      "provenance_registry": "assets/research-original-20261210/publication-art-provenance.json",
+      "archive_date": "2026-01-03",
+      "kind": "archived publication graphic; no documentary portrait",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "גרפיקת כתב היד Strategic Sedation",
+        "en": "Strategic Sedation manuscript graphic",
+        "ru": "Графика рукописи Strategic Sedation",
+        "ar": "رسم مخطوطة Strategic Sedation"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/strategic-sedation-manuscript-640.webp",
+          "width": 640,
+          "height": 427,
+          "sha256": "c5d4eed67d3c7fff964b95a559282d7d05aa40cf8f46cf30a5cad8818803d978",
+          "bytes": 42818
+        },
+        {
+          "path": "assets/research-original-20261210/strategic-sedation-manuscript-1025.webp",
+          "width": 1025,
+          "height": 684,
+          "sha256": "a8575c39844e4a7d6c7b05a9b7819da5fd58348eeb08e82282707ad9d9493564",
+          "bytes": 128542
+        }
+      ]
+    },
+    {
+      "asset_id": "sha256:32ecdc788438023ebd9e8db37971b6e410645ed41ad9a281e52254f1c2722e0a",
+      "source_path": "assets/research-original-20261210/resonant-self-cover.jpg",
+      "source_sha256": "32ecdc788438023ebd9e8db37971b6e410645ed41ad9a281e52254f1c2722e0a",
+      "source_bytes": 106177,
+      "source_width": 800,
+      "source_height": 1000,
+      "provenance_registry": "assets/research-original-20261210/publication-art-provenance.json",
+      "archive_date": "2025-03-26",
+      "kind": "archived publication graphic; no documentary portrait",
+      "rights_status": "EXISTING_PUBLIC_SCOPE_ONLY",
+      "independent_rights_review": "PENDING",
+      "alt": {
+        "he": "עטיפת The Resonant Self",
+        "en": "The Resonant Self cover",
+        "ru": "Обложка The Resonant Self",
+        "ar": "غلاف The Resonant Self"
+      },
+      "variants": [
+        {
+          "path": "assets/research-original-20261210/resonant-self-cover-640.webp",
+          "width": 640,
+          "height": 800,
+          "sha256": "fd779b95478344643b6daa5e47591e478db4dc82f17b6dfc32c5eeb767fd3c34",
+          "bytes": 29138
+        },
+        {
+          "path": "assets/research-original-20261210/resonant-self-cover-800.webp",
+          "width": 800,
+          "height": 1000,
+          "sha256": "cc83ec495b839b6ec11755d2335ab71e467f2d0f74e3ba31bcd4f1edebd05d63",
+          "bytes": 36620
+        }
+      ]
+    }
+  ]
+}

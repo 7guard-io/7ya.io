@@ -56,7 +56,7 @@
     "check:locale-routes": "node scripts/check-locale-route-acceptance.mjs && node --test scripts/test-legacy-entry-links.mjs scripts/test-documentary-context.mjs scripts/test-public-conversation-pilot.mjs",
     "test:qa-426-home": "node scripts/test-qa-426-home.mjs",
     "test:publication-atlas": "node --test scripts/test-publication-atlas.mjs",
-    "test:media-integrity": "node scripts/test-media-integrity.mjs",
+    "test:media-integrity": "node scripts/test-media-integrity.mjs && node --test scripts/test-research-media-derivatives.mjs scripts/test-hybrid-media-cache.mjs",
     "verify:embeds": "node scripts/verify-embeds.mjs",
     "test:public-registry": "node --test scripts/test-public-registry-output.mjs"
   },

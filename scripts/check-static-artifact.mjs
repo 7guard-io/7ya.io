@@ -1,3 +1,4 @@
+import { readResearchDerivatives } from './research-media-derivatives.mjs';
 import { withoutAtlasOriginals } from './publication-atlas-build.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -292,6 +293,7 @@ for(const locale of ['he','en','ru','ar']){
 const researchCatalog = JSON.parse(await fs.readFile(path.join(output,'knowledge/research-library-20261204.json'),'utf8'));
 if(researchCatalog.works.length<6||researchCatalog.programs.length<3||researchCatalog.vna_codebook.length!==12) fail('research archive coverage regressed');
 const researchArt = researchCatalog.works.flatMap(work=>work.original_artwork);
+const researchDerivatives = new Map((await readResearchDerivatives(output)).assets.map(row=>['/'+row.source_path,row]));
 if(researchArt.length<9) fail('research original artwork coverage regressed');
 for(const url of researchCatalog.provenance_urls){
  const record=JSON.parse(await fs.readFile(path.join(output,url.slice(1)),'utf8'));
@@ -312,7 +314,13 @@ for(const locale of ['he','en','ru','ar']){
   if(!page.includes('id="work-'+work.key+'"'))fail(relative+' missing work '+work.key);
   for(const context of work.public_context)if(!page.includes(context.url))fail(relative+' missing related publication '+context.url);
   for(const art of work.original_artwork){
-   if(!page.includes('src="'+art.url+'"'))fail(relative+' artwork is not rendered '+art.url);
+   const derivative=researchDerivatives.get(art.url);
+   if(derivative){
+    const [mobile,desktop]=derivative.variants;
+    const tag=(page.match(/<img\b[^>]*>/gi)||[]).find(img=>img.includes('src="/'+desktop.path+'"'));
+    if(!tag||!tag.includes('srcset="/'+mobile.path+' '+mobile.width+'w, /'+desktop.path+' '+desktop.width+'w"')||!tag.includes('width="'+desktop.width+'"')||!tag.includes('height="'+desktop.height+'"')||!tag.includes('loading="lazy"')||!page.includes('href="'+art.url+'"'))fail(relative+' responsive artwork or original link missing '+art.url);
+    for(const v of derivative.variants)if(manifest.files[v.path]!==v.sha256)fail(relative+' responsive artwork missing or hash mismatch '+v.path);
+   }else if(!page.includes('src="'+art.url+'"'))fail(relative+' artwork is not rendered '+art.url);
    if(!manifest.files[art.url.slice(1)])fail(relative+' artwork missing from release manifest '+art.url);
   }
  }
