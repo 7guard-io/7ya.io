@@ -249,6 +249,18 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition :focus-visible{outline:3px solid #e1bf88!important;outline-offset:3px!important}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-reel{grid-area:3/1/4/3!important;background:#141210!important}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .living-worlds{grid-area:4/1/5/3!important;background:#f4efe5!important}
+/* Editorial hierarchy: authentic frames as lead scenes; text-only sources as compact citations. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition>ul>li:first-child{grid-column:1/-1}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition>ul>li:first-child img{aspect-ratio:16/9;max-height:65svh}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition>ul>li:first-child strong{font-size:clamp(1.5rem,3vw,2.6rem)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li:not(:has(img)){grid-column:1/-1}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li:not(:has(img)) a{background:transparent!important;border:0!important;border-block-start:1px solid #655442!important;padding:.8rem 0!important;height:auto}
+@media(min-width:761px){
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li:not(:has(img)) a{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:baseline;gap:1.25rem!important}
+}
+@media(max-width:760px){
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li{grid-column:1/-1}
+}
 .living-worlds-track a,.living-memory-group{border-radius:0!important}
 .living-world-image img{height:auto!important;aspect-ratio:16/10;object-fit:contain!important;filter:none!important}
 @media(max-width:760px){
