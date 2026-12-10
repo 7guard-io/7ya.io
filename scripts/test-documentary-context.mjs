@@ -90,3 +90,24 @@ test('Every canonical editorial world has multiple original source-linked visual
     }
   }
 });
+
+test('Facebook original archive exposes eight exact source videos on media and influence', async()=>{
+ const ledger=JSON.parse(await fs.readFile('knowledge/master-public-record-20260918.json','utf8'));
+ const ids=['DMG-159','DMG-045','DMG-308','DMG-170','DMG-046','DMG-068','DMG-069','DMG-053'];
+ const records=ids.map(id=>ledger.records.find(r=>r.id===id));
+ for(const locale of ['he','en','ru','ar'])for(const route of ['media','influence']){
+  const prefix=locale==='he'?'':locale+'/';
+  const html=await fs.readFile('dist/'+prefix+route+'/index.html','utf8');
+  const sections=html.match(/<section id="original-facebook-gallery"[\s\S]*?<\/section>/g)||[];
+  assert.equal(sections.length,1,prefix+route);
+  const section=sections[0];
+  assert.equal((section.match(/data-seven-embed=/g)||[]).length,records.length);
+  assert.doesNotMatch(section,/<iframe|<img\b/i);
+  for(const r of records){
+   assert.ok(r.archive_only===false&&r.political===false);
+   assert.ok(section.includes('href="'+r.url+'"'),r.id);
+   assert.ok(section.includes(encodeURIComponent(r.url)+'&amp;show_text=false'),r.id);
+  }
+  assert.ok(section.includes('2026-08-20'));
+ }
+});
