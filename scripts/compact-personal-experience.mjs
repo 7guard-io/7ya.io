@@ -156,6 +156,7 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .actions .btn.primary{background:#354a32!important;color:#fff!important}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .human-paths a{color:#354a32!important;-webkit-text-fill-color:currentColor!important}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .human-paths small{color:#455349!important}
+html[data-7ya-locale] body.home-page #home.hero .hero-copy .human-service-preview{display:flex!important;align-items:center;gap:.65rem;min-height:58px;padding:.3rem .5rem;border:1px solid currentColor;text-decoration:none!important;line-height:1.3}html[data-7ya-locale] body.home-page #home.hero .hero-copy .human-service-preview img{display:block!important;width:40px!important;height:50px!important;object-fit:cover;border-radius:2px;flex:none}html[data-7ya-locale] body.home-page #home.hero .hero-copy .human-service-preview span{font-weight:700}html[data-7ya-locale] body.home-page #home.hero .hero-copy .human-service-preview:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @keyframes living-arrival{from{transform:translateY(6px)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{animation:living-arrival .45s ease-out both}}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait{
@@ -358,7 +359,9 @@ export function humanOpening(hero,locale){
   return '<article class="human-screening" data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'" data-seven-player-title="'+esc(label)+'"><a class="human-scene" href="'+source+'" target="_blank" rel="noopener noreferrer"><img src="/assets/recordings/'+id+'.'+ext+'" width="480" height="360" decoding="async" loading="lazy" alt=""><span>'+esc(label)+' <b aria-hidden="true">↗</b></span></a><button class="human-screening-play" type="button" data-seven-play data-seven-close="'+esc(close)+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(play)+'</button><div id="'+slot+'" class="seven-media-slot" hidden></div></article>';
  };
  const montage='<div class="human-reel" data-human-reel role="group" aria-label="'+esc(reelLabel)+'">'+tile('fxFAUrb1h0M','webp',l[2])+tile('R58T4DQu33w','jpg',l[3])+tile('5qxA4hgUhV8','jpg',l[4])+'</div>';
- const extra='<div class="human-paths">'+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
+ const serviceLabel={he:'שנות השירות בתמונות',en:'Service years in pictures',ru:'Годы службы в фотографиях',ar:'سنوات الخدمة بالصور'}[locale];
+ const servicePreview='<a class="human-service-preview" href="#service-visual-gallery"><img src="/assets/service-archive-20261208/police-archive.webp" width="1120" height="1400" alt="" loading="lazy" decoding="async"><span>'+esc(serviceLabel)+' ↗</span></a>';
+ const extra='<div class="human-paths">'+servicePreview+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
