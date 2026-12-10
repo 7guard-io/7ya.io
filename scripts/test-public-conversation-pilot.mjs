@@ -39,3 +39,24 @@ test('built site contains the exhibit and three discovery links per locale',asyn
   }
  }
 });
+
+test('production artifact renders a single Facebook-first conversation projection on home and influence in all four locales',async()=>{
+ const canonical='https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0icaS4EV3EFHPbtTaexx3X4Lo9UGQD22Nvm8xzkpJRqiJSLro9D3zNp1PX6SJ26iPl';
+ for(const lang of ['he','en','ru','ar']){
+  const prefix=lang==='he'?'':lang+'/';
+  for(const route of ['','influence/']){
+   const html=await fs.readFile('dist/'+prefix+route+'index.html','utf8');
+   assert.equal((html.match(/data-conversation-first(?=[\s>])/g)||[]).length,1,lang+'/'+route);
+   const i=html.indexOf('data-conversation-first'),facebook=html.indexOf('data-conversation-platform="Facebook"',i);
+   assert.ok(facebook>i,lang+'/'+route);
+   let last=facebook;
+   for(const platform of ['Instagram','TikTok','YouTube','LinkedIn']){
+    const next=html.indexOf('data-conversation-platform="'+platform+'"',i);
+    assert.ok(next>last,lang+'/'+route+'/'+platform);last=next;
+   }
+   assert.ok(html.slice(facebook,html.indexOf('data-conversation-platform="Instagram"',i)).includes(canonical));
+   assert.ok(html.includes('פוסט מעולה. חזק'));
+   if(!route)assert.ok(i<html.indexOf('id="home-media-archive"'),lang);
+  }
+ }
+});
