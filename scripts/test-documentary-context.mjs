@@ -136,3 +136,40 @@ test('Facebook original archive exposes eight exact source videos on media and i
   assert.ok(section.includes('2026-08-20'));
  }
 });
+
+
+test('Every canonical page exposes additional exact contextual film sources, with four-language parity',async()=>{
+  const {canonicalRoutes}=await import('./site-contract.mjs');
+  const ledger=JSON.parse(await fs.readFile('dist/knowledge/master-public-record-20260918.json','utf8'));
+  const manifest=JSON.parse(await fs.readFile('data/public-media.json','utf8'));
+  const records=new Map(ledger.records.map(r=>[r.id,r]));
+  const seen=new Set();
+  let placements=0;
+  for(const route of canonicalRoutes){
+    let reference;
+    for(const locale of ['he','en','ru','ar']){
+      const prefix=locale==='he'?'':locale+'/';
+      const html=await fs.readFile('dist/'+prefix+(route?route+'/':'')+'index.html','utf8');
+      assert.equal((html.match(/data-seven-context-films aria-label=/g)||[]).length,1,prefix+route);
+      assert.equal((html.match(/data-seven-context-films-css>/g)||[]).length,1,prefix+route+' CSS');
+      const cards=[...html.matchAll(/<a data-route-archive-id="([^"]+)" href="([^"]+)"[^>]*><span class="film-poster"><img src="([^"]+)"[^>]*loading="lazy"[^>]*>/g)];
+      assert.ok(cards.length>=2,prefix+route);
+      const ids=cards.map(m=>m[1]);
+      assert.equal(new Set(ids).size,ids.length);
+      reference??=ids;
+      assert.deepEqual(ids,reference,prefix+route+' source parity');
+      for(const [,id,url,image] of cards){
+        const row=records.get(id);
+        assert.ok(row&&row.archive_only===false&&row.source_class==='public-url'&&row.political===false);
+        assert.equal(url,row.url.replace(/&/g,'&amp;'));
+        const video=new URL(row.url).searchParams.get('v');
+        const canonical=manifest.records.find(r=>r.source===row.url);
+        assert.equal(image,canonical?.src||'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg');
+        seen.add(video);
+        placements++;
+      }
+    }
+  }
+  assert.equal(seen.size,21);
+  assert.ok(placements>=300);
+});

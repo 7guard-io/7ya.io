@@ -27,6 +27,94 @@ export async function installOriginalChapterIndex(out){
    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),r.sha256,r.id);
    assert.ok(!hashes.has(r.sha256),'Duplicate media bytes: '+r.id); hashes.add(r.sha256);
  }
+
+ // Reuse already public, reviewed ledger records. These are publication previews,
+ // not new photographs, independent verification, or proof of a research claim.
+ const filmLabels={
+ 'DMG-086':['חלל אינטראקטיבי לנוער בסיכון','Interactive space for at-risk youth','Интерактивное пространство для подростков','مساحة تفاعلية للشباب المعرضين للخطر'],
+ 'DMG-088':['StartOn: חלל לנוער','StartOn: a space for youth','StartOn: пространство для молодёжи','StartOn: مساحة للشباب'],
+ 'DMG-089':['ראיון על הונאת קשישים','Interview about fraud against older people','Интервью о мошенничестве против пожилых','مقابلة عن الاحتيال على المسنين'],
+ 'DMG-093':['פרדי מוסקוביץ: שיחה על נוער בסיכון','Freddy Moskovitz: a conversation about at-risk youth','Фредди Московиц: разговор о подростках группы риска','فريدي موسكوفيتش: حوار عن الشباب المعرضين للخطر'],
+ 'DMG-120':['פרח במדבר','Flower in the desert','Цветок в пустыне','زهرة في الصحراء'],
+ 'DMG-349':['הרצאה בניצוצות: איך כוכב TikTok משנה את העולם?','Nitzotzot talk: how does a TikTok creator change the world?','Лекция Nitzotzot: как автор TikTok меняет мир?','محاضرة نيتسوتسوت: كيف يغير صانع تيك توك العالم؟'],
+ 'DMG-024':['Родители чистили картошку — פודקאסט','Parents peeled potatoes — podcast','Родители чистили картошку — подкаст','كان الوالدان يقشران البطاطا — بودكاست'],
+ 'DMG-026':['מנפצי תקרות הזכוכית — פרק 18','Breaking glass ceilings — episode 18','Разрушая стеклянные потолки — выпуск 18','تحطيم السقوف الزجاجية — الحلقة 18'],
+ 'DMG-079':['חינוך רוסי','Russian upbringing','Русское воспитание','التربية الروسية'],
+ 'DMG-163':['СупаПорп — מוזיקה','СупаПорп — music','СупаПорп — музыка','СупаПорп — موسيقى'],
+ 'DMG-176':['איגור ופרצקי | #7YA','Igor Vepretski | #7YA','Игорь Вепрецкий | #7YA','إيغور فيبريتسكي | #7YA'],
+ 'DMG-001':['Joy stick — הופעה אצל יוצר אחר','Joy stick — appearance on another creator’s channel','Joy stick — участие на канале другого автора','Joy stick — ظهور على قناة صانع آخر'],
+ 'DMG-018':['יוצרים מהבית — פרק 3','Creating from home — episode 3','Творчество из дома — выпуск 3','الإبداع من المنزل — الحلقة 3'],
+ 'DMG-020':['מוחות בתנועה — פרק 18','Minds in Motion — episode 18','Умы в движении — выпуск 18','عقول في حركة — الحلقة 18'],
+ 'DMG-021':['Mindset — פרק 102','Mindset — episode 102','Mindset — выпуск 102','Mindset — الحلقة 102'],
+ 'DMG-082':['אני עידו','I am Ido','Я Идо','أنا عيدو'],
+ 'DMG-293':['משברים ועיצוב דמות המנהיג','Crises and the development of leadership','Кризисы и становление лидера','الأزمات وتشكيل القيادة'],
+ 'DMG-294':['איגור ופרצקי: מנער בסיכון ליזם חברתי — בשיחה עם אורן אגמון','Igor Vepretski: from at-risk youth to social entrepreneur — in conversation with Oren Agmon','Игорь Вепрецкий: от подростка группы риска к социальному предпринимателю — беседа с Ореном Агмоном','إيغور فيبريتسكي: من شاب معرض للخطر إلى رائد اجتماعي — في حوار مع أورين أغامون'],
+ 'DMG-071':['פיצוץ של מתיחה','A prank video','Видео с розыгрышем','فيديو مقلب'],
+ 'DMG-084':['הפוזה לא משתלמת','Showing off does not pay','Показуха не окупается','التباهي لا يستحق'],
+ 'DMG-341':['רק ילדי שנות התשעים יבינו','Only children of the nineties will understand','Поймут только дети девяностых','لن يفهم إلا أبناء التسعينيات']
+ };
+ const filmRoutes={
+ '':['082','079','001','294','120','349'],
+ journey:['082','341','093','294','024','120'],
+ museum:['082','341','079','071','120','001'],
+ history:['341','082','024','120'],
+ 'igor-vepretski':['082','294','024','021'],
+ starton:['086','088','093','294'],
+ speaker:['349','293','026','021'],
+ media:['120','163','001','071','084','018'],
+ library:['026','020','021','018','349','120'],
+ influence:['079','001','071','084','341','089'],
+ research:['020','021','294','089'],
+ articles:['089','093','026','294'],
+ evidence:['089','086','001'],
+ ledger:['089','086','001'],
+ go:['082','176','001'],
+ entity:['082','176','294'],
+ '7ya':['176','018','001','120'],
+ talk:['026','020','021','293'],
+ create:['018','120','084'],
+ radar:['086','093'],
+ ai:['349','020'],
+ 'response-ai':['089','026'],
+ verify:['089','001'],
+ chat:['082','021'],
+ contact:['082','294'],
+ control:['176','086'],
+ 'delta-audit':['086','088']
+ };
+ const filmCopy={
+ he:['עוד מקורות מצולמים','תצוגות מקדימות של פרסומים מקוריים. הן מספקות הקשר, לא אימות עצמאי.','פתיחת הסרטון המקורי'],
+ en:['More original films','Previews of original publications for context, not independent verification.','Open the original film'],
+ ru:['Другие оригинальные видео','Превью оригинальных публикаций для контекста, а не независимой проверки.','Открыть оригинальное видео'],
+ ar:['المزيد من الأفلام الأصلية','معاينات للمنشورات الأصلية للسياق وليست تحققًا مستقلًا.','افتح الفيلم الأصلي']
+ };
+ const filmCss='<style data-seven-context-films-css>.seven-context-films{margin-block:1.6rem 0;padding-block-start:1.25rem;border-block-start:1px solid #70766e}.seven-context-films h3{font-size:clamp(1.3rem,2.6vw,2.15rem);line-height:1.15;margin:0 0 .45rem;color:inherit!important}.seven-context-films p{color:inherit!important;opacity:.85;margin:.3rem 0 1rem;font-size:.92rem}.seven-context-films .film-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.35rem)}.seven-context-films .film-strip>a{display:block!important;position:relative;min-width:0;text-decoration:none;color:inherit!important}.seven-context-films .film-poster{position:relative;display:block;aspect-ratio:16/9;background:#202825;overflow:hidden}.seven-context-films .film-poster img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important;opacity:1!important;filter:none!important}.seven-context-films .film-poster b{position:absolute;inset-inline-end:.55rem;bottom:.55rem;background:#101513;color:white;padding:.35rem .6rem;border:1px solid #ffffffa0;border-radius:50%;font-size:1rem}.seven-context-films .film-caption{display:block;padding:.55rem 0;font-size:clamp(.88rem,1.35vw,1.08rem);line-height:1.35;overflow-wrap:anywhere}.seven-context-films small{display:block;font-size:.72rem;opacity:.82;margin-top:.2rem}.seven-context-films a:focus-visible{outline:3px solid #f1cb81;outline-offset:3px}@media(max-width:680px){.seven-context-films .film-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.seven-context-films .film-strip>a:first-child{grid-column:1/-1}.seven-context-films .film-caption{padding:.45rem 0}}@media(prefers-reduced-motion:no-preference){.seven-context-films a:hover .film-poster{outline:2px solid #f1cb81;outline-offset:-2px}}</style>';
+ const ledger=JSON.parse(await fs.readFile(path.join(out,'knowledge/master-public-record-20260918.json'),'utf8'));
+ const ledgerMap=new Map(ledger.records.map(r=>[r.id,r]));
+ assert.deepEqual(Object.keys(filmRoutes).sort(),[...canonicalRoutes].sort(),'Every canonical world must have contextual publications');
+ const filmIndex=new Map();
+ for(const [id,captions] of Object.entries(filmLabels)){
+   const row=ledgerMap.get(id);assert.ok(row&&row.archive_only===false&&row.source_class==='public-url'&&row.political===false&&row.platform==='YouTube',id+' public non-political source required');
+   const u=new URL(row.url),video=u.searchParams.get('v');
+   assert.ok(u.protocol==='https:'&&u.hostname==='www.youtube.com'&&u.pathname==='/watch'&&!u.username&&!u.password&&!u.port&&/^[A-Za-z0-9_-]{11}$/.test(video),id+' exact YouTube source');
+   // Prefer the existing canonical poster if a future media recovery adds this film.
+   const canonical=manifest.records.find(r=>r.source===row.url);
+   const poster=canonical?.src||'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg';
+   assert.equal(captions.length,locales.length);
+   filmIndex.set(id,{url:row.url,video,captions,poster});
+ }
+ const filmStrip=(route,l)=>{
+   const copy=filmCopy[l], ids=filmRoutes[route].map(x=>'DMG-'+x);
+   assert.equal(new Set(ids).size,ids.length);
+   assert.ok(ids.length>=2);
+   const cards=ids.map(id=>{
+     const v=filmIndex.get(id);assert.ok(v,id);
+     const cap=v.captions[locales.indexOf(l)];
+     return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small></span></a>';
+   }).join('');
+   return '<div class="seven-context-films" data-seven-context-films aria-label="'+escape(copy[0])+'"><h3>'+escape(copy[0])+'</h3><p>'+escape(copy[1])+'</p><div class="film-strip">'+cards+'</div></div>';
+ };
+
  assert.equal(home.chapters.length,6);assert.equal(journey.chapters.length,7);
  for(const l of locales){
  const prefix=l==='he'?'/':'/'+l+'/', t=labels[l];
@@ -41,7 +129,7 @@ export async function installOriginalChapterIndex(out){
   assert.ok(home.chapters.every((c,i)=>c.items.includes(homeLeads[i])));
   const homeExtra=home.chapters.flatMap((c,i)=>c.items.filter(id=>id!==homeLeads[i]).map(id=>figure(id,c,false)));
   const rows=isHome?'<div class="chapter-grid chapter-leads">'+home.chapters.map((c,i)=>figure(homeLeads[i],c,true,i===0)).join('')+'</div>'+(homeExtra.length?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+homeExtra.length+')</summary><div class="chapter-grid">'+homeExtra.join('')+'</div></details>':''):journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.map(id=>figure(id,c,false)).join('')+'</div>':'<p class="chapter-gap">'+escape(t[4])+'</p>')+'</div>').join('');
-  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+rows+'</section>';
+  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+rows+filmStrip(isHome?'':'journey',l)+'</section>';
   assert.ok(h.includes('</main>')&&h.includes('</head>'));
   assert.ok(!h.includes('id="original-chapters"'));
   // Place the originals directly after the existing hero, without cutting nested sections.
@@ -56,9 +144,9 @@ export async function installOriginalChapterIndex(out){
   // The four original album scenes remain available in the journey and the chapter index.
   if(isHome){
    assert.ok(h.includes('data-human-recognition'),'Canonical homepage recognition must remain');
-   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace('</head>',css+'</head>');
+   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace('</head>',css+filmCss+'</head>');
   }else{
-   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace(/<main\b[^>]*>/i,m=>m+front).replace('</head>',css+frontCss+'</head>');
+   h=(h.slice(0,boundary)+block+h.slice(boundary)).replace(/<main\b[^>]*>/i,m=>m+front).replace('</head>',css+frontCss+filmCss+'</head>');
   }
   await fs.writeFile(file,h,'utf8');
  }
@@ -81,14 +169,14 @@ export async function installOriginalChapterIndex(out){
   const file=path.join(out,l==='he'?'':l,route,'index.html');let h=await fs.readFile(file,'utf8');
   assert.ok(!h.includes('data-seven-route-editorial'));
   const scenes=ids.map(id=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l];return '<figure data-route-media-id="'+escape(id)+'"><a href="'+escape(r.source)+'" rel="noopener noreferrer"><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(cap)+'" loading="lazy" decoding="async"><figcaption>'+escape(cap)+'<small dir="auto">'+escape(r.credit)+'</small><small>'+escape(sourceLabel)+'</small></figcaption></a></figure>';}).join('');
-  const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes">'+scenes+'</div></section>';
+  const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes">'+scenes+'</div>'+filmStrip(route,l)+'</section>';
   const main=h.match(/<main\b[^>]*>/i);assert.ok(main,route);let boundary=main.index+main[0].length;
   if(Object.hasOwn(utilityRoutes,route)){
     // Do not put a film wall ahead of a form, dashboard or conversation entry.
     const close=h.lastIndexOf('</main>');assert.ok(close>boundary,route+' main close');
     boundary=close;
   }
-  h=(h.slice(0,boundary)+section+h.slice(boundary)).replace('</head>',routeCss+worldCss+'</head>');
+  h=(h.slice(0,boundary)+section+h.slice(boundary)).replace('</head>',routeCss+worldCss+filmCss+'</head>');
   await fs.writeFile(file,h,'utf8');
  }
  }
