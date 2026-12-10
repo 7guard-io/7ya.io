@@ -60,3 +60,33 @@ test('Journey is a source-led documentary in all four public editions', async ()
     }
   }
 });
+
+test('Every canonical editorial world has multiple original source-linked visual records in four locales', async () => {
+  const {canonicalRoutes}=await import('./site-contract.mjs');
+  const manifest=JSON.parse(await fs.readFile('data/public-media.json','utf8'));
+  const records=new Map(manifest.records.map(r=>[r.id,r]));
+  for(const route of canonicalRoutes.filter(r=>r&&r!=='journey')){
+    let original;
+    for(const locale of ['he','en','ru','ar']){
+      const prefix=locale==='he'?'':locale+'/';
+      const html=await fs.readFile('dist/'+prefix+route+'/index.html','utf8');
+      const blocks=html.match(/<section\b[^>]*data-seven-route-editorial[^>]*>[\s\S]*?<\/section>/g)||[];
+      assert.equal(blocks.length,1,prefix+route);
+      const block=blocks[0];
+      assert.ok(block.includes('lang="'+locale+'"'));
+      assert.ok(block.includes('dir="'+(['he','ar'].includes(locale)?'rtl':'ltr')+'"'));
+      const ids=[...block.matchAll(/data-route-media-id="([^"]+)"/g)].map(m=>m[1]);
+      assert.ok(ids.length>=2,prefix+route);
+      assert.equal(new Set(ids).size,ids.length);
+      original??=ids;
+      assert.deepEqual(ids,original,prefix+route+' source parity');
+      for(const id of ids){
+        const record=records.get(id);
+        assert.ok(record,id);
+        assert.ok(block.includes('src="'+record.src+'"'),id);
+        assert.ok(block.includes('href="'+record.source.replace(/&/g,'&amp;')+'"'),id);
+        assert.ok((await fs.stat('dist'+record.src)).size>0,id);
+      }
+    }
+  }
+});
