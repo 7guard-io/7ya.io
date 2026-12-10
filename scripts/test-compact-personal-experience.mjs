@@ -442,3 +442,20 @@ test('cinematic gateway links original archived artwork to localized research ch
   assert.ok(livingWorlds(locale).includes(html));
  }
 });
+
+
+test('StartOn field notes remains discoverable, source-linked and opt-in',async()=>{
+ const fs=await import('node:fs/promises');
+ const article=await fs.readFile(new URL('../articles/starton-institutional-catch22.html',import.meta.url),'utf8');
+ const index=await fs.readFile(new URL('../articles/index.html',import.meta.url),'utf8');
+ assert.match(index,/href="\/articles\/starton-institutional-catch22\.html"/);
+ assert.match(article,/<html lang="he" dir="rtl"/);
+ assert.match(article,/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/ASlpxqylMSg"/);
+ assert.match(article,/aria-controls="field-notes-player" hidden/);
+ assert.match(article,/id="field-notes-player" hidden/);
+ assert.ok(!/<iframe\b/i.test(article));
+ assert.ok(article.includes('/scripts/media-facades-20261204.js'));
+ for(const id of ['ASlpxqylMSg','ZbJOUaNPmD8','SOx8DUXFIEw'])assert.ok(article.includes('https://www.youtube.com/watch?v='+id));
+ for(const match of article.matchAll(/href="#([^"]+)"/g))assert.ok(article.includes('id="'+match[1]+'"'));
+ for(const match of article.matchAll(/<img src="\/(assets\/[^"]+)"/g))await fs.access(new URL('../'+match[1],import.meta.url));
+});
