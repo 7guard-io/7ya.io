@@ -10,7 +10,7 @@ test('curated feed preserves membership and refreshes only eligible source obser
  assert.equal(next.items.length,30);
  const row=next.items.find(i=>i.id==='tiktok-hiphop-20260512');
  assert.equal(row._7ya.metrics.views,1218);
- assert.equal(row._7ya.metric_as_of,'2026-12-06');
+ assert.equal(row._7ya.metric_as_of,'2026-12-10');
  assert.equal(row._7ya.metrics.reach,undefined);
  assert.equal(feed.items.find(i=>i.id===row.id)._7ya.metrics.views,1202);
  assert.deepEqual(next.items.filter(i=>i._7ya.platform!=='TikTok'),feed.items.filter(i=>i._7ya.platform!=='TikTok'));

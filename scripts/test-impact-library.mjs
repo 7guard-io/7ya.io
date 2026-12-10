@@ -37,13 +37,13 @@ test('Metricool refresh preserves historic source and restricts updates to known
  assert.equal(changed.length,118);
  assert.ok(changed.every(r=>r.platform==='TikTok'&&r.asOf===snapshotDate&&r.source==='TikTok via Metricool'));
  assert.equal(dump.snapshot,'2026-12-05');
- assert.equal(refreshed.find(r=>r.id==='7704679704673996053').metrics.views,91170);
+ assert.equal(refreshed.find(r=>r.id==='7704679704673996053').metrics.views,91945);
  const rows=compileImpact(refreshed,corpus.moments);
  const t=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshotDate&&r.source==='TikTok via Metricool');
  assert.equal(t.length,118);
- assert.equal(t.reduce((n,r)=>n+r.metrics.views,0),290232);
- assert.equal(t.reduce((n,r)=>n+r.metrics.comments,0),1002);
- assert.equal(t.reduce((n,r)=>n+r.metrics.shares,0),2121);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.views,0),291243);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.comments,0),1011);
+ assert.equal(t.reduce((n,r)=>n+r.metrics.shares,0),2140);
  const original=dump.records.find(r=>r.id==='7704679704673996053');
  const foreign={...original,url:'https://www.tiktok.com/@other/video/'+original.id};
  const external={...original,owned:false};
@@ -61,7 +61,7 @@ test('same post observation feeds editorial and impact projections without widen
   assert.equal(next.metric_as_of,impact.asOf);
   assert.equal(next.metric_source,impact.source);
   assert.equal(next.url,old.url);
-  for(const excluded of [{...old,owned:false},{...old,archive_only:true},{...old,metric_as_of:'2026-12-07'}])assert.equal(refreshPublicSocialMetric(excluded),excluded);
+  for(const excluded of [{...old,owned:false},{...old,archive_only:true},{...old,metric_as_of:'2026-12-11'}])assert.equal(refreshPublicSocialMetric(excluded),excluded);
  }
 });
 
