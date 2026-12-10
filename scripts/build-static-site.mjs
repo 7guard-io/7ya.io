@@ -377,6 +377,20 @@ for(const locale of ['he','en','ru','ar']){
 }
 
 
+// Reapply the already-authored localized context exhibit after Hebrew-source projections.
+for (const locale of ['en','ru','ar']) {
+  for (const route of ['contact','influence','talk','journey','starton']) {
+    const rel=path.join(locale,route,'index.html');
+    const pattern=/<section class="im-context"[^>]*>[\s\S]*?<\/section>/;
+    const authored=(await fs.readFile(path.join(process.cwd(),rel),'utf8')).match(pattern)?.[0];
+    const file=path.join(output,rel);
+    let page=await fs.readFile(file,'utf8');
+    if(!authored||!pattern.test(page)) throw Error('Missing localized media context: '+rel);
+    page=page.replace(pattern,()=>authored);
+    await fs.writeFile(file,page,'utf8');
+  }
+}
+
 const deploymentMeta = {
   schema_version: 1,
   artifact: '7ya-static-site',
