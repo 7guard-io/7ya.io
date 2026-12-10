@@ -360,6 +360,23 @@ await installUsArchive(output);
 await installPublicFeedSubscription(output);
 await installPublicConversation(output);
 
+// Research is a documentary entry, not a generic archive teaser. The late shared
+// archive installer prepends its feature to <main>; keep those sources intact
+// but place them after the research-specific narrative.
+for(const locale of ['he','en','ru','ar']){
+  const file=path.join(output,locale==='he'?'':locale,'research','index.html');
+  let page=await fs.readFile(file,'utf8');
+  const teaser=page.match(/<section\b[^>]*data-seven-route-editorial[^>]*>[\s\S]*?<\/section>/i)?.[0];
+  const interview=page.match(/<aside\b[^>]*id="igor-in-context"[^>]*>[\s\S]*?<\/aside>/i)?.[0];
+  const legacy=/<details class="research-legacy-sources">/;
+  if(!teaser||!interview||!legacy.test(page))throw Error('Research source placement incomplete: '+locale);
+  page=page.replace(teaser,'').replace(interview,'').replace(legacy,m=>interview+'\n'+teaser+'\n'+m);
+  const cinematic=/<main\b[^>]*>\s*<section\b[^>]*data-research-cinema=/i;
+  if(!cinematic.test(page))throw Error('Research first scene is not the personal opening: '+locale);
+  await fs.writeFile(file,page,'utf8');
+}
+
+
 const deploymentMeta = {
   schema_version: 1,
   artifact: '7ya-static-site',
