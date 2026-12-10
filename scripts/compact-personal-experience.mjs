@@ -225,6 +225,40 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .living-wo
 @supports selector(:has(*)){.human-screening:has(.seven-media-slot:not([hidden])){grid-column:1/-1}}
 @media(max-width:760px){.human-screening-play{font-size:.8rem;padding:6px 3px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.living-worlds-track a,.human-reel a,.human-reel img{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Original-media HYBRID: documentary opening, full-width public record, life album. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut]{background:#141210!important;grid-template-rows:auto auto auto auto!important;border-radius:0!important;border-color:#514333!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy{background:#141210!important;padding:clamp(1.5rem,4vw,4rem)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy :is(h1,.human-deck,.lead,.mobile-home-intro,.hero-bio,summary,.source-note,.eyebrow,.human-paths a,.human-paths small){color:#f7f0e5!important;-webkit-text-fill-color:currentColor!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .eyebrow{color:#d5b98b!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .actions .btn{background:#251e17!important;color:#f7f0e5!important;border-color:#a88d66!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .actions .btn.primary{background:#d5b98b!important;color:#17130e!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .portrait{background:#141210!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .portrait img{max-height:72vh!important;object-fit:contain!important;filter:none!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition{grid-area:2/1/3/3!important;margin:0!important;padding:clamp(1rem,3vw,2.5rem)!important;background:#1d1915!important;border:0!important;border-radius:0!important;border-block-start:1px solid #514333!important;color:#f7f0e5!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition :is(h2,h3,p,strong,small,summary,a){color:#f7f0e5!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition h2{font-size:clamp(2rem,5vw,4rem)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition ul{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(.5rem,1.4vw,1.25rem)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li:has(img){grid-column:span 2}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li a{display:flex!important;flex-direction:column!important;gap:.55rem!important;height:100%;box-sizing:border-box;background:#27211b!important;border:1px solid #655442!important;border-radius:0!important;padding:.8rem!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li a:has(img){padding:0 0 .8rem!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li a:has(img) :is(strong,small){padding-inline:.8rem}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;background:#0d0c0b!important;border-radius:0!important;filter:none!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li strong{font-size:clamp(1rem,1.5vw,1.35rem)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li small{color:#e2d0b5!important;line-height:1.6!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition :focus-visible{outline:3px solid #e1bf88!important;outline-offset:3px!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-reel{grid-area:3/1/4/3!important;background:#141210!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .living-worlds{grid-area:4/1/5/3!important;background:#f4efe5!important}
+.living-worlds-track a,.living-memory-group{border-radius:0!important}
+.living-world-image img{height:auto!important;aspect-ratio:16/10;object-fit:contain!important;filter:none!important}
+@media(max-width:760px){
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut]{grid-template-rows:auto auto auto auto auto!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .portrait img{max-height:52svh!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition{grid-area:3/1!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition ul{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-reel{grid-area:4/1!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .living-worlds{grid-area:5/1!important}
+}
 </style>`;
 
 
@@ -279,7 +313,7 @@ export function recognitionPanel(locale){
  const linkedin=['https://www.linkedin.com/posts/nati-zaretsky_%D7%A4%D7%92%D7%A9%D7%AA%D7%99-%D7%A1%D7%9C%D7%91-%D7%9E%D7%90%D7%9E%D7%99%D7%A0%D7%99%D7%9D-%D7%9E%D7%93%D7%95%D7%91%D7%A8-%D7%91igor-vepretski-activity-6977884403410563072-1izE','',...v.linkedin];
  const lead=[records[0],featured[0],special,records[6],records[7],featured[2]],rest=[featured[1],records[2],linkedin,records[4],records[5],records[1],records[3]];
  const card=([url,img,title,desc])=>'<li><a href="'+url+'"'+(url.startsWith('/')?'':' target="_blank" rel="noopener noreferrer"')+'>'+(img?'<img src="'+img+'" alt="'+esc(title)+'" width="480" height="360" loading="lazy" decoding="async">':'')+'<strong>'+esc(title)+' <span aria-hidden="true">↗</span></strong><small>'+esc(desc)+'</small></a></li>';
- return '<aside class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><h3 class="viral-recognition-label">'+esc(v.label)+'</h3><ul>'+lead.map(card).join('')+'</ul><details><summary>'+esc(a[6])+'</summary><ul>'+rest.map(card).join('')+'</ul></details><nav aria-label="'+esc(t[10])+'">'+recognitionArchivePaths.map((path,i)=>'<a href="'+prefix+path+'">'+esc(a[7+i])+' ↗</a>').join('')+'</nav><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></aside>';
+ return '<aside class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><h3 class="viral-recognition-label">'+esc(v.label)+'</h3><ul>'+lead.map(card).join('')+'</ul><details open><summary>'+esc(a[6])+'</summary><ul>'+rest.map(card).join('')+'</ul></details><nav aria-label="'+esc(t[10])+'">'+recognitionArchivePaths.map((path,i)=>'<a href="'+prefix+path+'">'+esc(a[7+i])+' ↗</a>').join('')+'</nav><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></aside>';
 }
 const recognitionStyle='<style data-human-recognition-style>.human-recognition{margin:1.15rem 0;padding:clamp(.75rem,2vw,1.1rem);border:1px solid #bcb4a4;border-radius:12px;background:#fffaf0;color:#222b25;text-align:start;min-width:0}.human-recognition h2{font-size:clamp(1.35rem,2.6vw,2rem)!important;line-height:1.2;margin:0 0 .5rem!important;color:#222b25!important;letter-spacing:normal}.human-recognition p{font-size:.94rem;line-height:1.55;margin:.35rem 0 .7rem;color:#344438!important}.human-recognition ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;list-style:none;margin:0 0 .7rem;padding:0}.human-recognition li{min-width:0;margin:0}.human-recognition li a{display:flex;flex-direction:column;gap:.25rem;min-height:44px;padding:.55rem .6rem;border:1px solid #d4cbbb;border-radius:7px;text-decoration:none;color:#354a32!important;overflow-wrap:anywhere}.human-recognition li img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#e7e0d4;border-radius:4px;display:block}.human-recognition li:first-child strong{font-size:1.06rem}.human-recognition li:first-child a{border-color:#8c9a7e;background:#eef2e7}.human-recognition strong{font-size:.92rem;line-height:1.3;color:#354a32!important}.human-recognition small{font-size:.8rem;line-height:1.4;color:#475246!important}.human-recognition a:hover{text-decoration:underline}.human-recognition a:focus-visible{outline:3px solid #456243;outline-offset:2px}.human-recognition-more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#354a32!important}.human-recognition p.human-recognition-note{font-size:.75rem;margin:0;color:#475246!important}.human-recognition details summary{cursor:pointer;padding:.58rem 0;min-height:44px;font-weight:700}.human-recognition nav{display:flex;flex-wrap:wrap;gap:0 .7rem;margin-top:.3rem}.human-recognition nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.83rem;text-decoration:underline;color:#354a32!important}.human-recognition summary:focus-visible{outline:3px solid #456243;outline-offset:2px}@media(max-width:700px){.human-recognition ul{grid-template-columns:1fr}.human-recognition li a:has(img){display:grid;grid-template-columns:minmax(72px,30%) minmax(0,1fr);align-items:start;column-gap:.6rem}.human-recognition li img{grid-row:1/span 2}.human-recognition li strong,.human-recognition li small{min-width:0}}</style>';
 
@@ -297,10 +331,9 @@ export function humanOpening(hero,locale){
  return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
  .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
- .replace(/(<\/h1>)/, '$1'+recognitionPanel(locale))
  .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
  .replace(/(<\/div>)(<figure class="portrait">)/,extra+'$1$2')
- .replace('</figure>','</figure>'+montage+livingWorlds(locale));
+ .replace('</figure>','</figure>'+recognitionPanel(locale)+montage+livingWorlds(locale));
 }
 
 export function compactHomepage(html,locale){
