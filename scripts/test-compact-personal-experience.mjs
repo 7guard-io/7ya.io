@@ -266,12 +266,12 @@ test('Living Human Experience exposes seven localized paths without JavaScript o
 
 
 test('seven worlds and three memory groups have distinct existing documentary previews, without signature placeholders',async()=>{
- const {livingWorlds}=await import('./compact-personal-experience.mjs');
+ const {livingWorlds,researchGateway}=await import('./compact-personal-experience.mjs');
  const {readFile}=await import('node:fs/promises');
  const registry=JSON.parse(await readFile(new URL('../data/public-media.json',import.meta.url),'utf8'));
  const allowed=new Set(registry.records.map(r=>r.src));
  for(const locale of ['he','en','ru','ar']){
-  const html=livingWorlds(locale);
+  const html=livingWorlds(locale).replace(researchGateway(locale),'');
   const images=[...html.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(images.length,10);
   assert.equal(new Set(images).size,10);
@@ -429,3 +429,16 @@ test('expanded gallery presents unique registry videos and native opt-in players
 });
 
  test('next creator cohort uses exact source IDs and opt-in reels from both profiles',async()=>{const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');for(const locale of ['he','en','ru','ar']){const html=chapterGallery(locale,'media');for(const id of ["ZRrVRuSF4cA","eDtVMFWmf1I","C0v8GwOoXoQ","cScvxSNbutk","d3Lz-UkVvr4","lLOTStCqRpI","BzKzKyicLE4","n9Xyx-96bNw","jE97U69fmEc","RNWrGvipAqY","M25mWyG7TLg","Xsea3ePcDDw","C_gIXXaeasI","aoV7Geh2Lus","TkLu_dOWKB8","1xKnaonFb-4","zaMtD5ZrKF0","2fTGH_s_btw","RZZ2SdCSGac","yxa7rtDrnfs","xYkj997RRMg"])assert.equal(html.split('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"').length-1,1,id);for(const id of ["Df6R0B_gAf8","DfZteNqAR1n","DgHYVMmgbuz","DbqUcI1Mwj9","Dbdgi9TMR2n"])assert.equal(html.split('data-seven-embed="https://www.instagram.com/reel/'+id+'/embed/"').length-1,1,id);assert.ok(html.includes('@vepretski.igor'));assert.ok(!html.includes('<iframe'));}});
+
+
+test('cinematic gateway links original archived artwork to localized research chapters',async()=>{
+ const {researchGateway,livingWorlds}=await import('./compact-personal-experience.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=researchGateway(locale),prefix=locale==='he'?'/':'/'+locale+'/';
+  for(const id of ['work-resonant-self','work-strategic-sedation','work-supernoah-research']) assert.ok(html.includes('href=\"'+prefix+'research/#'+id+'\"'));
+  assert.equal((html.match(/<img /g)||[]).length,3);
+  assert.equal((html.match(/loading=\"lazy\"/g)||[]).length,3);
+  assert.ok(!html.includes('data:image'));
+  assert.ok(livingWorlds(locale).includes(html));
+ }
+});

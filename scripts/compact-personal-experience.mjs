@@ -102,6 +102,21 @@ export function memoryNavigation(locale){
  const t=memoryCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
  return '<div class="living-memory" id="living-memory" aria-labelledby="living-memory-title"><h3 id="living-memory-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="living-memory-grid">'+memoryPaths.map((routes,i)=>'<section class="living-memory-group"><figure class="living-memory-media"><img src="'+memoryImages[i][0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(memoryImages[i][1])+'</bdi></figcaption></figure><h4>'+esc(t[i+2][0])+'</h4><ul>'+routes.map((route,j)=>'<li><a href="'+prefix+route+'">'+esc(t[i+2][j+1])+' <b aria-hidden="true">↗</b></a></li>').join('')+'</ul></section>').join('')+'</div></div>';
 }
+const researchGatewayCopy={
+ he:['מהחיים אל המחקר','שלוש יצירות מהארכיון המקורי. כל שער פותח את פרק המחקר ואת מקורותיו.','גרפיקת פרסום מקורית','אמנות מושגית מקורית'],
+ en:['From life to research','Three works from the original archive. Each opens the research chapter and its sources.','Original publication artwork','Original conceptual artwork'],
+ ru:['От жизни к исследованию','Три работы из оригинального архива. Каждая ведёт к главе исследования и её источникам.','Оригинальная графика публикации','Оригинальная концептуальная графика'],
+ ar:['من الحياة إلى البحث','ثلاثة أعمال من الأرشيف الأصلي. كل عمل يفتح فصل البحث ومصادره.','رسم المنشور الأصلي','عمل فني مفاهيمي أصلي']
+};
+const researchGatewayItems=[
+ ['resonant-self-cover.jpg','work-resonant-self','The Resonant Self','2025-03-26',2],
+ ['strategic-sedation-release.jpg','work-strategic-sedation','Strategic Sedation','2026-01-03',2],
+ ['supernoah-carousel-01-ark.jpg','work-supernoah-research','SUPERNOAH','2026-06-02',3]
+];
+export function researchGateway(locale){
+ const t=researchGatewayCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
+ return '<section class="cinematic-gateway" aria-labelledby="cinematic-gateway-title"><header><small>THE MIND BEHIND THE LIFE</small><h3 id="cinematic-gateway-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></header><div class="cinematic-gateway-grid">'+researchGatewayItems.map(([file,id,title,date,kind])=>'<a href="'+prefix+'research/#'+id+'"><figure><img src="/assets/research-original-20261210/'+file+'" alt="" loading="lazy" decoding="async"><figcaption><bdi>'+esc(title)+'</bdi><span>'+esc(t[kind])+' · <time datetime="'+date+'">'+date+'</time></span></figcaption></figure></a>').join('')+'</div></section>';
+}
 export function livingWorlds(locale){
  const l=worldsCopy[locale],desc=worldDescriptions[locale],prefix=locale==='he'?'/':'/'+locale+'/';
  return '<nav class="living-worlds" data-living-worlds aria-label="'+esc(l[0])+'"><h2>'+esc(l[0])+'</h2><div class="living-worlds-track">'+worldTargets.map(([key,target],i)=>{
@@ -109,9 +124,13 @@ export function livingWorlds(locale){
  if(!source)throw Error('Missing documentary media for world '+key);
  const visual='<figure class="living-world-image"><img src="'+source[0]+'" alt="" width="480" height="360" loading="lazy" decoding="async"><figcaption><bdi>'+esc(source[1])+'</bdi></figcaption></figure>';
  return '<a data-world="'+key+'" href="'+(target.startsWith('#')?target:prefix+target)+'">'+visual+'<div class="living-world-copy"><strong>'+esc(l[i+1])+'</strong><span>'+esc(desc[i])+'</span><b aria-hidden="true">↗</b></div></a>';
- }).join('')+'</div>'+memoryNavigation(locale)+'</nav>';
+ }).join('')+'</div>'+researchGateway(locale)+memoryNavigation(locale)+'</nav>';
 }
 const livingStyle=`<style data-living-human-experience>
+.cinematic-gateway{margin:1.25rem 0;padding:clamp(14px,2.5vw,24px);border-radius:12px;background:#1c2522;color:#f4efe5;min-width:0;overflow:hidden}
+.cinematic-gateway header{margin:0 0 1rem}.cinematic-gateway header small{color:#dcc19a;letter-spacing:.12em;font-size:.7rem}.cinematic-gateway h3{color:#fffaf0!important;margin:.35rem 0!important;font-size:clamp(1.25rem,2.5vw,1.85rem)!important}.cinematic-gateway p{color:#e6e0d5!important;margin:0!important;line-height:1.55}
+.cinematic-gateway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cinematic-gateway-grid a{display:block;min-width:0;background:#303a34;border:1px solid #526056;border-radius:9px;overflow:hidden;text-decoration:none!important;color:#fffaf0!important}.cinematic-gateway-grid a:focus-visible{outline:3px solid #dcc19a;outline-offset:3px}.cinematic-gateway-grid figure{margin:0!important}.cinematic-gateway-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain!important;opacity:1!important;filter:none!important;background:#131a17}.cinematic-gateway-grid figcaption{position:static!important;display:grid!important;gap:.3rem;padding:10px!important;color:#fffaf0!important;background:#303a34!important;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}.cinematic-gateway-grid figcaption span{display:block;color:#ddd6c9;font-size:.72rem}.cinematic-gateway time{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){.cinematic-gateway-grid{grid-template-columns:1fr;gap:10px}.cinematic-gateway-grid img{aspect-ratio:16/10}}
 .living-memory-media{margin:0 0 .75rem!important;display:block;overflow:hidden;border-radius:8px;background:#272e27;color:#f4efe5}
 .living-memory-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain!important;opacity:1!important;filter:none!important}
 .living-memory-media figcaption{padding:.35rem .6rem;font-size:.72rem;color:#f4efe5!important;line-height:1.3}
