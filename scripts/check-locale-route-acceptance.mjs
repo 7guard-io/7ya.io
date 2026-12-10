@@ -33,6 +33,10 @@ async function htmlFiles(directory) {
 const failures=[];
 for(const locale of locales){
   const html=await fs.readFile(path.join(dist,locale,'index.html'),'utf8');
+  for (const id of ['AE5hDzLM5XU','3h-oEuW8GJI','EsaD-lVsKHc']) {
+    const block=[...html.matchAll(/<a\b[^>]*data-recognition-source="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)].filter(m=>m[1]===id);
+    if (block.length!==1 || /[\u0590-\u05ff]/u.test(block[0][0])) failures.push(locale+'/home: interview source card not localized '+id);
+  }
   for(const untranslated of ['רגעים אישיים · REAL מדיה','7YA · ORIGINAL / מחובר למקור מדיה','גיבורי העל של התקופה']) {
     if(strip(html).includes(untranslated)) failures.push(`${locale}/home: untranslated media label -> ${untranslated}`);
   }

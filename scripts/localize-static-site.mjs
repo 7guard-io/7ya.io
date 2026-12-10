@@ -3192,8 +3192,29 @@ function accessibleAttributeFallback(value, locale) {
   return copy.media;
 }
 
+const recognitionInterviewCopy = {
+  ru: {
+    AE5hDzLM5XU:['13-й канал','Интервью о мошенничестве против пожилых'],
+    '3h-oEuW8GJI':['Подкаст','Большой разговор'],
+    'EsaD-lVsKHc':['Идентичность и принадлежность','Беседа на русском о детстве в семье иммигрантов']
+  },
+  ar: {
+    AE5hDzLM5XU:['القناة 13','مقابلة حول الاحتيال على كبار السن'],
+    '3h-oEuW8GJI':['بودكاست','حوار مطوّل'],
+    'EsaD-lVsKHc':['الهوية والانتماء','حوار بالروسية حول طفولة المهاجرين']
+  }
+};
+
 function replaceVisibleCopy(html, locale, route) {
   if(locale==='he')return html;
+  if (!route && recognitionInterviewCopy[locale]) {
+    html=html.replace(/<a\b[^>]*data-recognition-source="([^"]+)"[^>]*>[\s\S]*?<\/a>/g,(card,id)=>{
+      const copy=recognitionInterviewCopy[locale][id];
+      if(!copy)return card;
+      return card.replace(/<span><small>[^<]*<\/small><b>[^<]*<\/b><\/span>/,
+        ()=>'<span><small>'+esc(copy[0])+'</small><b>'+esc(copy[1])+'</b></span>');
+    });
+  }
   const routeSpecific = routeTranslations[locale] || new Map();
   const translations=new Map([...commonTranslations[locale],...restorationTranslations[locale],...humanFirstTranslations[locale],...coreNarrativeTranslations[locale],...Object.entries(technicalTranslations[locale]),...routeSpecific]);
   translations.set('כל הרשתות →', locale==='en'?'All social accounts →':locale==='ru'?'Все соцсети →':'جميع الحسابات →');

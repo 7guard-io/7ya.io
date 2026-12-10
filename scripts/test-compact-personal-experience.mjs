@@ -317,7 +317,7 @@ test('opening film reel stops the previous player without disturbing independent
   return {button,slot,attributes,dataset:{sevenEmbed:'https://www.youtube-nocookie.com/embed/'+id,sevenPlayerTitle:id},closest:()=>group,querySelector:s=>s==='[data-seven-play]'?button:slot};
  };
  const a=make('fxFAUrb1h0M',reel),b=make('R58T4DQu33w',reel),c=make('5qxA4hgUhV8',reel),outside=make('fxFAUrb1h0M',null),blocked=make('hDcKJ46PBJ4',reel);
- runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a,b,c,outside,blocked],createElement:()=>({})}});
+ runInNewContext(runtime,{URL,document:{querySelectorAll:s=>s==='[data-seven-embed]'?[a,b,c,outside,blocked]:[],createElement:()=>({})}});
  assert.equal(blocked.button.hidden,true);
  for(const item of [a,b,c,outside]){assert.equal(item.button.hidden,false);assert.equal(item.slot.hidden,true);assert.equal(item.slot.children.length,0);}
  outside.button.click();a.button.click();
@@ -382,7 +382,7 @@ test('recognition answers the visitor before exposing the full source trail',()=
   const panel=recognitionPanel(locale), at=panel.indexOf('<details');
   assert.ok(at>0,'expand the remaining sources on demand');
   const primary=panel.slice(0,at);
-  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M','https://www.youtube.com/watch?v=2HGMUN2jDwQ','https://www.tiktok.com/@igor.vepretski/video/7704679704673996053',prefix+'influence/#meta-standouts','lan2lan.sta2sim'])assert.ok(primary.includes(url),url);
+  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M','https://www.youtube.com/watch?v=2HGMUN2jDwQ','https://www.tiktok.com/@igor.vepretski/video/7704679704673996053',prefix+'influence/#archive-search','lan2lan.sta2sim'])assert.ok(primary.includes(url),url);
   assert.equal((primary.match(/<li>/g)||[]).length,6);
   for(const metric of [/5[, ]132[, ]272/,/213[, ]000/,/129[, ]728/,/4[, ]124/,/91[, ]170/])assert.match(primary,metric);
   assert.ok(primary.includes('VIRAL ALL TIME'));
@@ -429,3 +429,47 @@ test('expanded gallery presents unique registry videos and native opt-in players
 });
 
  test('next creator cohort uses exact source IDs and opt-in reels from both profiles',async()=>{const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');for(const locale of ['he','en','ru','ar']){const html=chapterGallery(locale,'media');for(const id of ["ZRrVRuSF4cA","eDtVMFWmf1I","C0v8GwOoXoQ","cScvxSNbutk","d3Lz-UkVvr4","lLOTStCqRpI","BzKzKyicLE4","n9Xyx-96bNw","jE97U69fmEc","RNWrGvipAqY","M25mWyG7TLg","Xsea3ePcDDw","C_gIXXaeasI","aoV7Geh2Lus","TkLu_dOWKB8","1xKnaonFb-4","zaMtD5ZrKF0","2fTGH_s_btw","RZZ2SdCSGac","yxa7rtDrnfs","xYkj997RRMg"])assert.equal(html.split('data-seven-embed="https://www.youtube-nocookie.com/embed/'+id+'"').length-1,1,id);for(const id of ["Df6R0B_gAf8","DfZteNqAR1n","DgHYVMmgbuz","DbqUcI1Mwj9","Dbdgi9TMR2n"])assert.equal(html.split('data-seven-embed="https://www.instagram.com/reel/'+id+'/embed/"').length-1,1,id);assert.ok(html.includes('@vepretski.igor'));assert.ok(!html.includes('<iframe'));}});
+
+test('all original media are filterable by platform, year and presentation in four locales',async()=>{
+ const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=chapterGallery(locale,'media');
+  for(const key of ['query','platform','year','format'])assert.ok(html.includes('data-seven-filter="'+key+'"'));
+  assert.ok(html.includes('data-seven-media-filters hidden'));
+  assert.ok(html.includes('data-seven-filter-reset'));
+  assert.ok(html.includes('role="status" data-seven-filter-status'));
+  for(const platform of ['Facebook','YouTube','Instagram','TikTok'])assert.ok(html.includes('data-seven-platform="'+platform+'"'));
+  const cards=[...html.matchAll(/<article class="seven-chapter-card"[^>]*>/g)];
+  assert.equal(cards.length,120);
+  for(const [card] of cards){
+   assert.match(card,/data-seven-year="(?:\d{4}|undated)"/);
+   assert.match(card,/data-seven-format="(?:preview|player|source)"/);
+  }
+  assert.ok(!html.includes('<iframe'));
+  for(const route of ['starton','influence'])assert.ok(!chapterGallery(locale,route).includes('data-seven-media-filters'));
+ }
+});
+
+test('archive filters synchronize counts, reset, empty states and original source visibility',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {runInNewContext}=await import('node:vm');
+ const runtime=await readFile(new URL('./media-facades-20261204.js',import.meta.url),'utf8');
+ const makeControl=(key,type='select-one')=>({dataset:{sevenFilter:key},value:'',type,addEventListener(_,fn){this.change=fn},focus(){this.focused=true}});
+ const controls=[makeControl('query','search'),makeControl('platform'),makeControl('year'),makeControl('format')];
+ const card=(platform,year,format,text,embed=false)=>({dataset:{sevenPlatform:platform,sevenYear:year,sevenFormat:format},textContent:text,hidden:false,hasAttribute:()=>embed,querySelector:()=>null});
+ const cards=[card('Facebook','2023','preview','אבהות',true),card('Instagram','2024','player','מוזיקה',true),card('YouTube','undated','source','ראיון')];
+ const status={dataset:{label:'Results'}},visual={textContent:'1 · Images'},demand={textContent:'2 · On demand'},section={},reset={addEventListener(_,fn){this.click=fn}};
+ const gallery={querySelectorAll:()=>cards,querySelector:s=>s==='#seven-on-demand-publications'?section:s.includes('#seven-visual-publications')?visual:demand};
+ const filters={hidden:true,closest:()=>gallery,querySelectorAll:()=>controls,querySelector:s=>s==='[data-seven-filter-status]'?status:reset};
+ runInNewContext(runtime,{URL,document:{querySelectorAll:s=>s==='[data-seven-media-filters]'?[filters]:[]}});
+ assert.equal(filters.hidden,false);assert.equal(status.textContent,'Results: 3 / 3');
+ controls[0].value='אבהות';controls[0].change();
+ assert.deepEqual(cards.map(c=>c.hidden),[false,true,true]);assert.equal(status.textContent,'Results: 1 / 3');assert.equal(demand.hidden,true);assert.equal(visual.textContent,'1 · Images');
+ controls[1].value='Instagram';controls[1].change();
+ assert.equal(status.textContent,'Results: 0 / 3');assert.equal(visual.hidden,true);assert.equal(section.hidden,true);
+ reset.click();assert.equal(status.textContent,'Results: 3 / 3');assert.equal(demand.textContent,'2 · On demand');assert.equal(controls[0].focused,true);
+ controls[3].value='player';controls[3].change();
+ assert.deepEqual(cards.map(c=>c.hidden),[false,false,true]);assert.equal(demand.textContent,'1 · On demand');assert.equal(visual.textContent,'1 · Images');
+ controls[2].value='2024';controls[2].change();
+ assert.deepEqual(cards.map(c=>c.hidden),[true,false,true]);assert.equal(status.textContent,'Results: 1 / 3');
+});
