@@ -68,6 +68,12 @@ function contextLinks(row,l,c){
   const routes=contextualRoutes(row.theme);
   return routes.length?'<div class="ya-context-links">'+routes.map(route=>'<a data-ya-context="'+route+'" href="'+prefix+route+'/">'+esc(labels[route])+' →</a>').join(' · ')+'</div>':'';
 }
+const posterCopy={he:{label:'כרזת פרסום · לא צילום מסך',open:'לפרסום המקורי',metrics:'מדדים מתועדים'},en:{label:'Editorial poster · not a screenshot',open:'Open original publication',metrics:'Documented metrics'},ru:{label:'Редакционный постер · не скриншот',open:'Открыть оригинал',metrics:'Документированные показатели'},ar:{label:'ملصق تحريري · ليس لقطة شاشة',open:'افتح المنشور الأصلي',metrics:'مقاييس موثقة'}};
+function sourcePoster(row,l,title,metric){
+  const p=posterCopy[l];
+  const brand=['Facebook','Instagram','TikTok','YouTube','Spotify','LinkedIn'].includes(row.platform)?row.platform.toLowerCase():'press';
+  return '<a class="ya-post-poster ya-poster-'+brand+'" href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer" data-ya-poster><span class="ya-poster-label">'+esc(p.label)+'</span><span class="ya-poster-platform">'+sourceText(row.platform)+'</span><span class="ya-poster-title" dir="auto">'+sourceText(title)+'</span>'+(metric?'<span class="ya-poster-metrics">'+esc(p.metrics)+' · '+metric+'<small>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</small></span>':'')+'<span class="ya-poster-footer">'+esc(row.date||row.sourceDate||'')+'<span>'+esc(p.open)+' ↗</span></span></a>';
+}
 function card(row,l,c,visual=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.external?c.external:c.unknown;
@@ -77,7 +83,7 @@ function card(row,l,c,visual=false){
   const playLabel=player?.social?loadPost+' · '+row.platform:c.play;
   const media=player?'<div class="ya-media'+(player.social?' ya-social-on-demand':player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(playLabel)+'"><span>'+(player.social?'↗ ':'▶ ')+esc(playLabel)+'</span></button></div>':'';
   const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>ALLOWED_METRIC_KEYS.includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
-  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a>'+contextLinks(row,l,c)+'</div></article>';
+  return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+(!player?.image?sourcePoster(row,l,title,metric):'')+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a>'+contextLinks(row,l,c)+'</div></article>';
 }
 export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
   const c={...copy[l],...labels[l]}, prefix=l==='he'?'/':'/'+l+'/';
@@ -128,7 +134,7 @@ export async function installPublicationAtlas(output){
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
-      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=search-jump">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=search-jump" defer></script>\n</body>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=source-posters-20261210">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=search-jump" defer></script>\n</body>');
       await fs.writeFile(file,html,'utf8');
     }
   }

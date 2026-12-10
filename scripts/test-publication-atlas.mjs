@@ -207,3 +207,18 @@ test('explicit archive themes link to localized story routes without inventing u
     }
   }
 });
+
+test('editorial posters link directly to approved original sources and never imply a screenshot',()=>{
+  for(const locale of ['he','en','ru','ar']){
+    const html=buildAtlas(social,master,locale);
+    const posters=[...html.matchAll(/<a class="ya-post-poster[^"]*" href="([^"]+)"[^>]*data-ya-poster>/g)];
+    assert.ok(posters.length>20,locale);
+    assert.ok(posters.every(p=>publicUrl(p[1].replaceAll('&amp;','&'))));
+    assert.match(html,/ya-poster-facebook/);
+    assert.match(html,/ya-poster-metrics/);
+    assert.match(html,/ya-poster-label/);
+    assert.doesNotMatch(html,/<iframe/);
+  }
+  const fixture=buildAtlas(social,master,'en');
+  assert.match(fixture,/Editorial poster · not a screenshot/);
+});
