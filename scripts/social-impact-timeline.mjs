@@ -22,10 +22,16 @@ const css='.impact-by-year .impact-history-visual{display:block;margin:0 0 .8rem
 export async function installSocialImpactTimeline(out){
  const manifest=JSON.parse(await fs.readFile(new URL('../data/public-media.json',import.meta.url),'utf8'));
  const approved=new Map(manifest.records.map(r=>[r.id,r]));
- const additions=['music-excel','neighborhood','roots','radio'].map(id=>{
+ const context={
+  'music-excel':['פרסום מוזיקלי מ־2019 — נקודת כניסה לתקופת היצירה המוזיקלית.','A 2019 music release, opening a window into the music archive.','Музыкальный релиз 2019 года — вход в музыкальный архив.','إصدار موسيقي من عام 2019 يفتح نافذة على الأرشيف الموسيقي.'],
+  neighborhood:['סיפור החיים והקשר שלו ל־StartOn, כפי שסופר בפרסום מ־2022.','The life story and its connection to StartOn, as told in a 2022 publication.','История жизни и её связь со StartOn в публикации 2022 года.','قصة الحياة وصلتها بمبادرة StartOn كما وردت في منشور عام 2022.'],
+  roots:['שיחה מ־2024 על ילדות, הגירה ותחושת שייכות — המקור לצפייה ולהאזנה.','A 2024 conversation about childhood, migration and belonging, available in the original recording.','Разговор 2024 года о детстве, миграции и принадлежности — в оригинальной записи.','حوار من عام 2024 عن الطفولة والهجرة والانتماء، في التسجيل الأصلي.'],
+  radio:['שיחה עם ברק סרי ב־103FM מ־2025, מתוך ארכיון הראיונות בתקשורת.','A 2025 conversation with Barak Seri on 103FM, from the media interview archive.','Беседа с Бараком Сери на 103FM в 2025 году из архива интервью.','حوار مع باراك سيري على إذاعة 103FM عام 2025، من أرشيف المقابلات الإعلامية.']
+ };
+ const additions=Object.keys(context).map(id=>{
   const r=approved.get(id);
   if(!r||r.date_type!=='publication'||!r.date||!['owned','cc0','external-citation'].includes(r.rights)||!r.src.startsWith('/assets/')||r.src.includes('..'))throw Error('Invalid public timeline media '+id);
-  return {time:r.date.slice(0,4),date:r.date,h:locales.map(l=>r['caption_'+l]),d:['פרסום מקורי מתוארך מתוך הארכיון.','A dated original publication from the archive.','Оригинальная публикация из архива с датой.','منشور أصلي مؤرخ من الأرشيف.'],sources:[[r.credit,r.source]],image:{src:r.src,width:r.width,height:r.height,link:r.source}};
+  return {time:r.date.slice(0,4),date:r.date,h:locales.map(l=>r['caption_'+l]),d:context[id],sources:[[r.credit,r.source]],image:{src:r.src,width:r.width,height:r.height,link:r.source}};
  });
  const timeline=[...cards.map(x=>x.sources.some(([,u])=>u==='https://www.youtube.com/shorts/k9haTADKG3M')?{...x,image:{src:'/assets/recordings/k9haTADKG3M.jpg',width:480,height:360,link:'https://www.youtube.com/shorts/k9haTADKG3M'}}:x),...additions].sort((a,b)=>a.time.localeCompare(b.time));
  for(const x of timeline)if(x.image)await fs.access(path.join(out,x.image.src.slice(1)));
