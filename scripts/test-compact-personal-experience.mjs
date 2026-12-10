@@ -359,7 +359,9 @@ test('recognition is visible in the human opening with dated external evidence a
  for(const locale of ['he','en','ru','ar']){
   const panel=recognitionPanel(locale),html=humanOpening(hero,locale),prefix=locale==='he'?'/':'/'+locale+'/';
   assert.ok(html.includes(panel));
-  assert.ok(html.indexOf('data-human-recognition')<html.indexOf('mobile-home-intro'));
+  assert.ok(html.indexOf('data-human-recognition')>html.indexOf('</figure>'));
+  assert.ok(html.indexOf('data-human-recognition')<html.indexOf('data-human-reel'));
+  assert.match(panel,/<details open>/);
   assert.match(panel,/5[, ]132[, ]419/);
   assert.ok(panel.includes('vidIQ'));
   assert.ok(panel.includes('human-recognition-note'));
