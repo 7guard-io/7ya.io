@@ -30,6 +30,7 @@
       "label_ru": "Полиция Израиля",
       "label_ar": "شرطة إسرائيل",
       "items": [
+        "legacy-service-portrait",
         "police-photo"
       ]
     },
@@ -40,6 +41,7 @@
       "label_ru": "StartOn",
       "label_ar": "StartOn",
       "items": [
+        "legacy-starton-working-portrait",
         "meta-vis-00657",
         "starton-president-hall",
         "starton-president-meeting",
@@ -64,6 +66,11 @@
       "label_ru": "Публичный голос",
       "label_ar": "الصوت العام",
       "items": [
+        "legacy-studio-behind-scenes",
+        "legacy-lecture-presentation",
+        "legacy-creative-collaboration",
+        "legacy-radio-studio-conversation",
+        "legacy-dfine-studio-conversation",
         "meta-vis-00168",
         "meta-vis-00319",
         "meta-vis-00645",

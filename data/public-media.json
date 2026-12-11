@@ -1385,6 +1385,216 @@
       "caption_en": "7YA — humorous post",
       "caption_ru": "7YA — юмористическая публикация",
       "caption_ar": "7YA — منشور فكاهي"
+    },
+    {
+      "id": "legacy-studio-behind-scenes",
+      "src": "/assets/legacy-original-20261211/legacy-studio-behind-scenes.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 830,
+      "height": 1474,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מאחורי הקלעים באולפן",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-studio-behind-scenes.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "7b5e33bd0f2d31fb9ffc549c3236e710d9bac5498550108bae896280fcb2f001",
+      "caption_he": "מאחורי הקלעים באולפן",
+      "caption_en": "Behind the scenes in the studio",
+      "caption_ru": "За кулисами студии",
+      "caption_ar": "خلف الكواليس في الاستوديو"
+    },
+    {
+      "id": "legacy-lecture-presentation",
+      "src": "/assets/legacy-original-20261211/legacy-lecture-presentation.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 903,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "הרצאה מול קהל — מהארכיון הקודם",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-lecture-presentation.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "95b9b5d4df0f95ec8c6578563f35ea44eb360f89a7e80b917c9549274058d2d3",
+      "caption_he": "הרצאה מול קהל — מהארכיון הקודם",
+      "caption_en": "Speaking to an audience — from the earlier archive",
+      "caption_ru": "Выступление перед аудиторией — из прежнего архива",
+      "caption_ar": "محاضرة أمام جمهور — من الأرشيف السابق"
+    },
+    {
+      "id": "legacy-service-portrait",
+      "src": "/assets/legacy-original-20261211/legacy-service-portrait.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 1500,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תצלום שירות עם ציוד מגן — מועד לא מאומת",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-service-portrait.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "2c3b9fb23cda5ae0f27f2338d3f0f50c0ae251cfe3a928556d0b09ff8e9915a6",
+      "caption_he": "תצלום שירות עם ציוד מגן — מועד לא מאומת",
+      "caption_en": "Service archive photograph in protective gear — date unverified",
+      "caption_ru": "Архивный снимок в защитном снаряжении — дата не подтверждена",
+      "caption_ar": "صورة أرشيفية بملابس واقية — التاريخ غير مؤكد"
+    },
+    {
+      "id": "legacy-creative-collaboration",
+      "src": "/assets/legacy-original-20261211/legacy-creative-collaboration.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1152,
+      "height": 1440,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "רגע מעולם היצירה — מפגש על הגג",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-creative-collaboration.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "457bce39d7bbededf097426d77bfa26da683f38277370b7e1472cec0b84abe13",
+      "caption_he": "רגע מעולם היצירה — מפגש על הגג",
+      "caption_en": "A creative-life moment — rooftop meeting",
+      "caption_ru": "Момент творческой жизни — встреча на крыше",
+      "caption_ar": "لحظة من الحياة الإبداعية — لقاء على السطح"
+    },
+    {
+      "id": "legacy-radio-studio-conversation",
+      "src": "/assets/legacy-original-20261211/legacy-radio-studio-conversation.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 675,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "שיחה באולפן הרדיו",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-radio-studio-conversation.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "42a1cf2a08857f9458cb980a9d0acecbe4560c9b290388f999bc73f1d58a11f9",
+      "caption_he": "שיחה באולפן הרדיו",
+      "caption_en": "Conversation in the radio studio",
+      "caption_ru": "Беседа в радиостудии",
+      "caption_ar": "حوار في استوديو الإذاعة"
+    },
+    {
+      "id": "legacy-dfine-studio-conversation",
+      "src": "/assets/legacy-original-20261211/legacy-dfine-studio-conversation.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 900,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "שיחה מצולמת באולפן Dfine",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-dfine-studio-conversation.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "4c22b1037de5e36c92a4ff6e209f75f40d619971459914a1ba406e2a8922d9bf",
+      "caption_he": "שיחה מצולמת באולפן Dfine",
+      "caption_en": "Recorded conversation in the Dfine studio",
+      "caption_ru": "Запись беседы в студии Dfine",
+      "caption_ar": "حوار مصور في استوديو Dfine"
+    },
+    {
+      "id": "legacy-starton-working-portrait",
+      "src": "/assets/legacy-original-20261211/legacy-starton-working-portrait.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 1500,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "עבודה על StartOn — תצלום ארכיוני",
+      "source": "https://7ya.io/assets/legacy-original-20261211/legacy-starton-working-portrait.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · restored from previously referenced personal media",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "c307438ad1a990de0806bb4458b86c3bb7147c6f8abdae08712b57035f47abc1",
+      "caption_he": "עבודה על StartOn — תצלום ארכיוני",
+      "caption_en": "Working on StartOn — archival photograph",
+      "caption_ru": "Работа над StartOn — архивный снимок",
+      "caption_ar": "العمل على StartOn — صورة أرشيفية"
     }
   ]
 }
