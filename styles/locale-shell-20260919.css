@@ -44,3 +44,34 @@ nav.seven-human-nav[data-seven-human-nav] a:focus-visible{outline:2px solid curr
   nav.seven-human-nav[data-seven-human-nav]>a{flex:0 0 auto;min-height:44px;padding:7px 9px;white-space:normal;max-width:100%;text-align:center}
   nav.seven-human-nav[data-seven-human-nav]>.seven-language-switch{flex:1 0 100%;justify-content:center;margin:4px 0 0;max-width:100%}
 }
+
+/* Documentary art direction: extend existing editorial shells, never replace source media.
+   Images already in the public archive; decorative only, existing credited exhibits remain. */
+[data-documentary-atmosphere] {
+  --doc-paper:#f1efe9;
+  --doc-accent:#354c41;
+  --doc-image:none;
+  position:relative;
+  isolation:isolate;
+  background-color:var(--doc-paper);
+  background-image:linear-gradient(90deg,rgba(241,239,233,.98) 0%,rgba(241,239,233,.96) 45%,rgba(241,239,233,.82) 100%),var(--doc-image);
+  background-size:cover;
+  background-position:center,center;
+  border-block-end:1px solid rgba(17,19,15,.18);
+}
+[data-documentary-atmosphere="media"] {--doc-accent:#6f4937;--doc-image:url('/assets/personal-moments-20261204/fxFAUrb1h0M.webp')}
+[data-documentary-atmosphere="library"] {--doc-accent:#354c41;--doc-image:url('/assets/personal-moments-20261204/jRjZjpqAgEw.webp')}
+[data-documentary-atmosphere="research"] {--doc-accent:#354b5d;--doc-image:url('/assets/research-original-20261210/supernoah-carousel-01-ark.jpg')}
+[data-documentary-atmosphere="starton"] {--doc-accent:#4a6044;--doc-image:none;background-image:linear-gradient(135deg,#f1efe9,#e3e9dc)}
+[data-documentary-atmosphere] h1 {line-height:1.04;overflow-wrap:anywhere}
+[data-documentary-atmosphere] .eyebrow,[data-documentary-atmosphere] h1 em {color:var(--doc-accent)}
+[data-documentary-atmosphere] > * {min-width:0}
+[data-documentary-atmosphere] :focus-visible {outline:2px solid var(--doc-accent);outline-offset:3px}
+@media(max-width:760px) {
+  [data-documentary-atmosphere] {background-image:linear-gradient(180deg,rgba(241,239,233,.98),rgba(241,239,233,.88)),var(--doc-image);padding-block-start:clamp(36px,9vw,68px);padding-block-end:32px}
+  [data-documentary-atmosphere="starton"] {background-image:linear-gradient(135deg,#f1efe9,#e3e9dc)}
+  [data-documentary-atmosphere] h1 {font-size:clamp(36px,10vw,66px);letter-spacing:-.025em}
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-documentary-atmosphere] {scroll-behavior:auto}
+}
