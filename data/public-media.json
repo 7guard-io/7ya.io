@@ -1145,6 +1145,246 @@
       "caption_en": "Studio interview cover from the StartOn website",
       "caption_ru": "Обложка студийного интервью с сайта StartOn",
       "caption_ar": "غلاف مقابلة استوديو من موقع StartOn"
+    },
+    {
+      "id": "meta-vis-00168",
+      "src": "/assets/meta-original-20261211/meta-vis-00168.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00168.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "אני איגור — פרסום אישי מקורי",
+      "source": "https://www.instagram.com/p/DCuK_PviewY/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "30a2fcc3c304372a44cc88f06eaefd2c69600e6846879a480c1d52d16443c865",
+      "caption_he": "אני איגור — פרסום אישי מקורי",
+      "caption_en": "I am Igor — original personal post",
+      "caption_ru": "Я Игорь — оригинальная публикация",
+      "caption_ar": "أنا إيغور — منشور شخصي أصلي"
+    },
+    {
+      "id": "meta-vis-00319",
+      "src": "/assets/meta-original-20261211/meta-vis-00319.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00319.webp",
+      "width": 640,
+      "height": 1136,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — Tempo ו-NAWAN",
+      "source": "https://www.facebook.com/igor7vepretski/videos/7ya-tempotrue-n_a_w_a_n_1-%EF%B8%8F/1169888082863807/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "c12aeb465468ccc061a248c0911ccf31340f94f84028cad3658d2c585e5bccab",
+      "caption_he": "7YA — Tempo ו-NAWAN",
+      "caption_en": "7YA — Tempo and NAWAN",
+      "caption_ru": "7YA — Tempo и NAWAN",
+      "caption_ar": "7YA — Tempo و NAWAN"
+    },
+    {
+      "id": "meta-vis-00645",
+      "src": "/assets/meta-original-20261211/meta-vis-00645.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00645.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "BIZZI — פרסום מוזיקלי",
+      "source": "https://www.instagram.com/reel/DN05ObZWJzm/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "984db75c4545667d94d83dc6ad36bde19e9b62579454a04d4603a1d2cda6a6e8",
+      "caption_he": "BIZZI — פרסום מוזיקלי",
+      "caption_en": "BIZZI — music publication",
+      "caption_ru": "BIZZI — музыкальная публикация",
+      "caption_ar": "BIZZI — منشور موسيقي"
+    },
+    {
+      "id": "meta-vis-00650",
+      "src": "/assets/meta-original-20261211/meta-vis-00650.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00650.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "MY STORY — פרסום עיצובי של 7YA",
+      "source": "https://www.instagram.com/p/DXYGb3ZDC5v/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "f735175ef213dc3a452a517dbb4f2ac370eb54b6811cb877a3d6b41992b9e394",
+      "caption_he": "MY STORY — פרסום עיצובי של 7YA",
+      "caption_en": "MY STORY — 7YA design publication",
+      "caption_ru": "MY STORY — дизайн 7YA",
+      "caption_ar": "MY STORY — تصميم 7YA"
+    },
+    {
+      "id": "meta-vis-00651",
+      "src": "/assets/meta-original-20261211/meta-vis-00651.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00651.webp",
+      "width": 361,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — פרסום אישי #1",
+      "source": "https://www.instagram.com/reel/DY2P3F_Mm28/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "41b922782bcd88d870df03affe18cd5400ea619215268c5266878008167ce086",
+      "caption_he": "7YA — פרסום אישי #1",
+      "caption_en": "7YA — personal post #1",
+      "caption_ru": "7YA — личная публикация #1",
+      "caption_ar": "7YA — منشور شخصي #1"
+    },
+    {
+      "id": "meta-vis-00652",
+      "src": "/assets/meta-original-20261211/meta-vis-00652.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00652.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — יצירה ושיח עם אמנים",
+      "source": "https://www.instagram.com/reel/DcJpfNAMmm0/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "1eb1dd91d69af46a8d04d6b26d81f8c0a4471bfe0b4a475a66421ae4c27fdef7",
+      "caption_he": "7YA — יצירה ושיח עם אמנים",
+      "caption_en": "7YA — creativity and conversation with artists",
+      "caption_ru": "7YA — творчество и разговор с артистами",
+      "caption_ar": "7YA — الإبداع والحوار مع الفنانين"
+    },
+    {
+      "id": "meta-vis-00657",
+      "src": "/assets/meta-original-20261211/meta-vis-00657.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00657.webp",
+      "width": 640,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "StartOn — ראיון על מרחבים טכנולוגיים לנוער",
+      "source": "https://www.instagram.com/reel/Cy9Fhw7Md7o/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "80bbe730952e2fed377aa19e28d10275f910d700d5a23f5c62c4998b02bd5054",
+      "caption_he": "StartOn — ראיון על מרחבים טכנולוגיים לנוער",
+      "caption_en": "StartOn — interview on youth technology spaces",
+      "caption_ru": "StartOn — интервью о технологических пространствах для молодёжи",
+      "caption_ar": "StartOn — مقابلة حول المساحات التقنية للشباب"
+    },
+    {
+      "id": "meta-vis-00659",
+      "src": "/assets/meta-original-20261211/meta-vis-00659.webp",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261211/meta-vis-00659.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — פרסום הומוריסטי",
+      "source": "https://www.instagram.com/reel/Dblet5ZMZjv/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "5fdcddf11d5a358cf3003a3512b5f9f0235d43ead837fd8043f47058ce196023",
+      "caption_he": "7YA — פרסום הומוריסטי",
+      "caption_en": "7YA — humorous post",
+      "caption_ru": "7YA — юмористическая публикация",
+      "caption_ar": "7YA — منشور فكاهي"
     }
   ]
 }
