@@ -995,6 +995,156 @@
       "caption_en": "Project working meeting — StartOn public archive",
       "caption_ru": "Рабочая встреча проекта — архив StartOn",
       "caption_ar": "اجتماع عمل للمشروع — أرشيف StartOn"
+    },
+    {
+      "id": "starton-founders-portrait",
+      "src": "/assets/starton-public-portfolio-20261211/starton-founders-portrait.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1002,
+      "height": 1024,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "דיוקן המייסד מתוך אתר StartOn",
+      "source": "https://starton.org.il/wp-content/uploads/2022/10/8ce97d_21be9e2c92e343eeb426c535c82efbf3_mv2-1002x1024.jpg",
+      "rights": "external-citation",
+      "credit": "StartOn website · public portrait",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "327ee4abe36826719bb3c041b3dfc9487031a3dd13223efdab78a1c68a595da8",
+      "caption_he": "דיוקן המייסד מתוך אתר StartOn",
+      "caption_en": "Founder portrait from the StartOn website",
+      "caption_ru": "Портрет основателя с сайта StartOn",
+      "caption_ar": "صورة المؤسس من موقع StartOn"
+    },
+    {
+      "id": "starton-explainer-cover",
+      "src": "/assets/starton-public-portfolio-20261211/starton-explainer-cover.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 861,
+      "height": 575,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תמונת שער מקורית לסרטון ההסבר של StartOn",
+      "source": "https://starton.org.il/wp-content/uploads/2022/11/starton_v_cover2.png",
+      "rights": "external-citation",
+      "credit": "StartOn website · original designed publication cover",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "86cf1d737f73b3546d218c4e7cbb4aaf515615f1769aa564ea440ca2e532720a",
+      "caption_he": "תמונת שער מקורית לסרטון ההסבר של StartOn",
+      "caption_en": "Original StartOn explainer cover",
+      "caption_ru": "Оригинальная обложка видео StartOn",
+      "caption_ar": "غلاف فيديو StartOn الأصلي"
+    },
+    {
+      "id": "starton-tv-cover-1",
+      "src": "/assets/starton-public-portfolio-20261211/starton-tv-cover-1.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 857,
+      "height": 445,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תמונת שער לראיון טלוויזיה מתוך אתר StartOn",
+      "source": "https://starton.org.il/wp-content/uploads/2022/10/Group-1.png",
+      "rights": "external-citation",
+      "credit": "StartOn website · original designed publication cover",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "7e4d1ded09d4af99861d4ce9a528c6f18fd68c51ae10750a4db20bb4ee9c803d",
+      "caption_he": "תמונת שער לראיון טלוויזיה מתוך אתר StartOn",
+      "caption_en": "Television interview cover from the StartOn website",
+      "caption_ru": "Обложка телеинтервью с сайта StartOn",
+      "caption_ar": "غلاف مقابلة تلفزيونية من موقع StartOn"
+    },
+    {
+      "id": "starton-tv-cover-2",
+      "src": "/assets/starton-public-portfolio-20261211/starton-tv-cover-2.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 860,
+      "height": 447,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תמונת שער נוספת לראיון טלוויזיה מתוך אתר StartOn",
+      "source": "https://starton.org.il/wp-content/uploads/2022/10/Group-2.png",
+      "rights": "external-citation",
+      "credit": "StartOn website · original designed publication cover",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "94291c78c73b43cf65072c0580b97722f0e406a5ea0d371cfd8da68f8b9abe50",
+      "caption_he": "תמונת שער נוספת לראיון טלוויזיה מתוך אתר StartOn",
+      "caption_en": "Another television interview cover from StartOn",
+      "caption_ru": "Ещё одна обложка телеинтервью StartOn",
+      "caption_ar": "غلاف آخر لمقابلة تلفزيونية من StartOn"
+    },
+    {
+      "id": "starton-tv-cover-3",
+      "src": "/assets/starton-public-portfolio-20261211/starton-tv-cover-3.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 867,
+      "height": 447,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תמונת שער לראיון באולפן מתוך אתר StartOn",
+      "source": "https://starton.org.il/wp-content/uploads/2022/10/Group-2-1.png",
+      "rights": "external-citation",
+      "credit": "StartOn website · original designed publication cover",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "9c0e6cc4b2dd7a8d12b81d2f5c2d5ca57d7132dced0f355dc3aeb9407baa1e75",
+      "caption_he": "תמונת שער לראיון באולפן מתוך אתר StartOn",
+      "caption_en": "Studio interview cover from the StartOn website",
+      "caption_ru": "Обложка студийного интервью с сайта StartOn",
+      "caption_ar": "غلاف مقابلة استوديو من موقع StartOn"
     }
   ]
 }
