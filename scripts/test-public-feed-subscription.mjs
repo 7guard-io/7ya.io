@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {refreshCuratedFeed,renderRss,renderTelegramJoin} from './public-feed-subscription.mjs';
+import {refreshCuratedFeed,renderRss,renderTelegramJoin,renderCommunityTools} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
  const feed=await read('api/feed.json'),social=await read('knowledge/social-corpus-20260918.json');
@@ -43,4 +43,21 @@ test('Telegram CTA uses verified public channel in all four supported languages'
  }
  assert.equal(labels.size,4);
  assert.throws(()=>renderTelegramJoin('unsupported'));
+});
+
+test('Community tools preserve original source links, localized labels and the existing public join destination',()=>{
+ const variants=new Set();
+ for(const locale of ['he','en','ru','ar']){
+  const html=renderCommunityTools(locale);
+  assert.match(html,/id="community-tools"/);
+  assert.match(html,/cRdXv2txHwA-reviewed\.jpg/);
+  assert.match(html,/D8E876SaWpI\.webp/);
+  assert.match(html,/youtube\.com\/watch\?v=cRdXv2txHwA/);
+  assert.match(html,/youtube\.com\/watch\?v=D8E876SaWpI/);
+  assert.match(html,/https:\/\/t\.me\/igor7vepretski/);
+  assert.equal((html.match(/<details>/g)||[]).length,2);
+  assert.ok(!html.includes('t.me/+'));
+  variants.add(html);
+ }
+ assert.equal(variants.size,4);
 });
