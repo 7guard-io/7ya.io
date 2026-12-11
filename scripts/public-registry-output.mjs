@@ -10,6 +10,9 @@ export const buildOnlyEvidencePaths = Object.freeze([
 ]);
 export function shouldCopyPublicSource(root,source){
   const absolute=path.resolve(source);
+  // Only the currently cleared Times Square derivatives may enter the public US archive.
+  const relative=path.relative(root,absolute).split(path.sep).join('/');
+  if(relative.startsWith('assets/us-archive-20261209/') && !/^assets\/us-archive-20261209\/times-square-(480|761)\.webp$/.test(relative)) return false;
   return ![...publicRegistryPaths,...buildOnlyEvidencePaths].some(file=>path.resolve(root,file)===absolute);
 }
 
