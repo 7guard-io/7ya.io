@@ -19,10 +19,24 @@
     platform.replaceChildren(new Option(platform.dataset.all, ''), ...names.map(n => new Option(n,n)));
     if (names.includes(selected)) platform.value = selected;
   }
-  function render() {
+  const searchText = new WeakMap();
+  const indexedText = card => {
+    if (!searchText.has(card)) searchText.set(card, normalize(card.textContent));
+    return searchText.get(card);
+  };
+  let previous = null;
+  function render(append = false) {
     const query = normalize(search.value).trim();
-    const matches = cards().filter(c => (!platform.value || c.dataset.platform === platform.value) && (!query || normalize(c.textContent).includes(query)));
-    results.replaceChildren(...matches.slice(0,limit).map(c => c.cloneNode(true)));
+    const matches = cards().filter(c => (!platform.value || c.dataset.platform === platform.value) && (!query || indexedText(c).includes(query)));
+    // Loading more must not recreate existing cards or stop active playback.
+    const sameFilter = previous && previous.collection === collection &&
+      previous.platform === platform.value && previous.query === query;
+    if (append && sameFilter && previous.shown === results.children.length) {
+      results.append(...matches.slice(previous.shown,limit).map(c => c.cloneNode(true)));
+    } else {
+      results.replaceChildren(...matches.slice(0,limit).map(c => c.cloneNode(true)));
+    }
+    previous = {collection, platform:platform.value, query, shown:Math.min(matches.length,limit)};
     const scopeControl = [...root.querySelectorAll('[data-ya-scope]')].find(b=>b.dataset.yaScope===collection);
     status.textContent = new Intl.NumberFormat(document.documentElement.lang || 'en').format(matches.length) + ' · ' + status.dataset.label + ' · ' + (scopeControl?.textContent || '');
     more.hidden = matches.length <= limit;
@@ -58,7 +72,7 @@
     }
     if (button.dataset.yaScope) {search.value='';platform.value='';setCollection(button.dataset.yaScope);}
     if (button.dataset.yaFilter) {search.value='';setPlatform(button.dataset.yaFilter,'ledger');status.scrollIntoView({block:'nearest'});}
-    if (button===more) {limit+=12;render();}
+    if (button===more) {limit+=12;render(true);}
   });
   search.addEventListener('input',()=>{limit=12;render();});
   platform.addEventListener('change',()=>setPlatform(platform.value));
