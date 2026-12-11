@@ -52,7 +52,8 @@
         "legacy-service-portrait",
         "police-photo",
         "police-cert",
-        "police-voice"
+        "police-voice",
+        "social-recovery-vis-00047"
       ]
     },
     {
@@ -81,7 +82,9 @@
         "yt-s8aZjA0Kc2o",
         "yt-hMe1S0F_9EA",
         "yt-3u9j0U6ugf0",
-        "legacy-starton-discussion"
+        "legacy-starton-discussion",
+        "social-recovery-vis-00024",
+        "social-recovery-vis-00074"
       ]
     },
     {
@@ -119,7 +122,19 @@
         "legacy-group-meeting",
         "legacy-public-reception",
         "legacy-public-meeting",
-        "legacy-public-group-portrait"
+        "legacy-public-group-portrait",
+        "social-recovery-vis-00025",
+        "social-recovery-vis-00026",
+        "social-recovery-vis-00028",
+        "social-recovery-vis-00116",
+        "social-recovery-vis-00129",
+        "social-recovery-vis-00145",
+        "social-recovery-vis-00205",
+        "social-recovery-vis-00298",
+        "social-recovery-vis-00305",
+        "social-recovery-vis-00307",
+        "social-recovery-vis-00317",
+        "social-recovery-vis-00335"
       ]
     }
   ]

@@ -1805,6 +1805,456 @@
       "caption_en": "Returning to the neighborhood — local newspaper cover",
       "caption_ru": "Возвращение в район — обложка местной газеты",
       "caption_ar": "العودة إلى الحي — غلاف الصحيفة المحلية"
+    },
+    {
+      "id": "social-recovery-vis-00024",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00024.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00024.webp",
+      "width": 624,
+      "height": 383,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "חדשות 13 — הדרך ל-StartOn",
+      "source": "https://www.facebook.com/vepretski/posts/%D7%A0%D7%91%D7%97%D7%A8-7ya/10238272677251812/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "265513bf1e57d7a48d4195ce5303cc2664af8cd54329707a0786b05af394f392",
+      "caption_he": "חדשות 13 — הדרך ל-StartOn",
+      "caption_en": "Channel 13 — the road to StartOn",
+      "caption_ru": "Канал 13 — путь к StartOn",
+      "caption_ar": "القناة 13 — الطريق إلى StartOn"
+    },
+    {
+      "id": "social-recovery-vis-00025",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00025.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00025.webp",
+      "width": 540,
+      "height": 960,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "ככה זה — סרטון הומור",
+      "source": "https://www.facebook.com/igor7vepretski/videos/%D7%9B%D7%9B%D7%94-%D7%96%D7%94-%EF%B8%8F/761868001670127/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "63b72929be324ee20521ceee97c3b91f53d5843a542cb499129395d13c4566f4",
+      "caption_he": "ככה זה — סרטון הומור",
+      "caption_en": "That is how it is — comedy video",
+      "caption_ru": "Так бывает — юмористическое видео",
+      "caption_ar": "هكذا هي الأمور — فيديو فكاهي"
+    },
+    {
+      "id": "social-recovery-vis-00026",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00026.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00026.webp",
+      "width": 720,
+      "height": 1280,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "חינוך רוסי — סרטון מקורי",
+      "source": "https://www.facebook.com/vepretski7/videos/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%A8%D7%95%D7%A1%D7%99-/715032976227492/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "ac713da8a71246450a169d014b4117fa28c60e5e79a1d8d85d76aeecf0efe5a5",
+      "caption_he": "חינוך רוסי — סרטון מקורי",
+      "caption_en": "Russian upbringing — original video",
+      "caption_ru": "Русское воспитание — оригинальное видео",
+      "caption_ar": "التربية الروسية — فيديو أصلي"
+    },
+    {
+      "id": "social-recovery-vis-00028",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00028.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00028.webp",
+      "width": 576,
+      "height": 1024,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תודה לשחר קאיקוב — מתוך הפודקאסט",
+      "source": "https://www.facebook.com/igor7vepretski/posts/%D7%AA%D7%95%D7%93%D7%94-%D7%9C-%D7%A9%D7%97%D7%A8-%D7%A7%D7%90%D7%99%D7%A7%D7%95%D7%91-shahar-kaikov-%EF%B8%8F/10228991945639322/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "4ef056268a0a677eb98e4390a8e287d28beebe957f77849c12dfb00c6eafa74e",
+      "caption_he": "תודה לשחר קאיקוב — מתוך הפודקאסט",
+      "caption_en": "Thanks to Shahar Kaikov — podcast excerpt",
+      "caption_ru": "Спасибо Шахару Кайкову — фрагмент подкаста",
+      "caption_ar": "شكر لشاحار كايكوف — مقتطف من البودكاست"
+    },
+    {
+      "id": "social-recovery-vis-00047",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00047.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00047.webp",
+      "width": 1200,
+      "height": 675,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "למה עזבתי את השירות במשטרה?",
+      "source": "https://www.facebook.com/vepretski/videos/1000663621289108/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "police"
+      ],
+      "chapters": [
+        "police"
+      ],
+      "impact": null,
+      "sha256": "0b1ffb0713b8a86ef69df6e9d4b59c8005e5ec40e97319a13b3821319311ba11",
+      "caption_he": "למה עזבתי את השירות במשטרה?",
+      "caption_en": "Why I left the police service",
+      "caption_ru": "Почему я ушёл из полиции",
+      "caption_ar": "لماذا تركت خدمة الشرطة؟"
+    },
+    {
+      "id": "social-recovery-vis-00074",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00074.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00074.webp",
+      "width": 1200,
+      "height": 675,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מיינדסט — מנער בסיכון ליזם חברתי",
+      "source": "https://www.facebook.com/igor.vepretski/videos/876372697314475/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "135a64f3ea8a6c442b8e06e29dd3126945aa99db5fc54b6340a16e3042191399",
+      "caption_he": "מיינדסט — מנער בסיכון ליזם חברתי",
+      "caption_en": "Mindset — from at-risk youth to social entrepreneur",
+      "caption_ru": "Mindset — от подростка из группы риска к социальному предпринимателю",
+      "caption_ar": "Mindset — من شاب معرض للخطر إلى رائد أعمال اجتماعي"
+    },
+    {
+      "id": "social-recovery-vis-00116",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00116.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00116.webp",
+      "width": 720,
+      "height": 1280,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — פרסום יצירתי",
+      "source": "https://www.facebook.com/igor7vepretski/videos/1367964045385344/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "4373d936d6cf258775757f9f4c420e89e9c323d6b0bce3f54f75a8104692c8ad",
+      "caption_he": "7YA — פרסום יצירתי",
+      "caption_en": "7YA — creative post",
+      "caption_ru": "7YA — творческая публикация",
+      "caption_ar": "7YA — منشور إبداعي"
+    },
+    {
+      "id": "social-recovery-vis-00129",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00129.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00129.webp",
+      "width": 900,
+      "height": 1600,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — Art it is True",
+      "source": "https://www.facebook.com/vepretski7/videos/28150098377949271/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "993d4dc5a3f3c1ea976f82a722b20e07505bc50fb25287e9886d499090efa4df",
+      "caption_he": "7YA — Art it is True",
+      "caption_en": "7YA — Art it is True",
+      "caption_ru": "7YA — Art it is True",
+      "caption_ar": "7YA — Art it is True"
+    },
+    {
+      "id": "social-recovery-vis-00145",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00145.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00145.webp",
+      "width": 720,
+      "height": 1280,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — Мне не надо говорить",
+      "source": "https://www.facebook.com/igor7vepretski/videos/1326253289662560/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "6dcde28bc8f1c22eedae415a279c110ffb23b772a6280ea82301942520261419",
+      "caption_he": "7YA — Мне не надо говорить",
+      "caption_en": "7YA — Мне не надо говорить",
+      "caption_ru": "7YA — Мне не надо говорить",
+      "caption_ar": "7YA — Мне не надо говорить"
+    },
+    {
+      "id": "social-recovery-vis-00205",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00205.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00205.webp",
+      "width": 1200,
+      "height": 680,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מת על אקסל — פרסום מוזיקלי",
+      "source": "https://www.facebook.com/igor.vepretski/videos/221123750227575/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "43951c5d74e657376be389f33e90f9a4a24e1295841ba52018fe3fe3d43f40fe",
+      "caption_he": "מת על אקסל — פרסום מוזיקלי",
+      "caption_en": "Met Al Excel — music post",
+      "caption_ru": "Met Al Excel — музыкальная публикация",
+      "caption_ar": "Met Al Excel — منشور موسيقي"
+    },
+    {
+      "id": "social-recovery-vis-00298",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00298.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00298.webp",
+      "width": 900,
+      "height": 1600,
+      "kind": "document",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "הזמנה לפודקאסט של פרדי מוסקוביץ",
+      "source": "https://www.facebook.com/fredi.moskovich/videos/%D7%9E%D7%96%D7%9B%D7%99%D7%A8-%D7%9C%D7%9B%D7%95%D7%9C%D7%9D-%D7%9E%D7%97%D7%A8-%D7%A8%D7%91%D7%99%D7%A2%D7%99-2100-%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%9E%D7%AA%D7%90%D7%A8%D7%97-%D7%90%D7%A6%D7%9C%D7%99-fredi-moskovich-%D7%91%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/1001988224363397/",
+      "rights": "external-citation",
+      "credit": "Facebook · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "0eabc60b603a1c9d547dc3c0d6f1cd32e0f1ff0121c351377cc25d9d33d3f003",
+      "caption_he": "הזמנה לפודקאסט של פרדי מוסקוביץ",
+      "caption_en": "Invitation to Fredi Moskovich’s podcast",
+      "caption_ru": "Приглашение на подкаст Фреди Московича",
+      "caption_ar": "دعوة إلى بودكاست فريدي موسكوفيتش"
+    },
+    {
+      "id": "social-recovery-vis-00305",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00305.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00305.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — פרסום מעולם היוצרים",
+      "source": "https://www.instagram.com/reel/DUtryxIDLQ2/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b18d19a98b33bb8bee6c08e26bcb7f18c5dcdd4a5e9b1fb5485dda19c0278092",
+      "caption_he": "7YA — פרסום מעולם היוצרים",
+      "caption_en": "7YA — creator community post",
+      "caption_ru": "7YA — публикация сообщества авторов",
+      "caption_ar": "7YA — منشور مجتمع المبدعين"
+    },
+    {
+      "id": "social-recovery-vis-00307",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00307.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00307.webp",
+      "width": 361,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — פרסום על סמיון",
+      "source": "https://www.instagram.com/reel/DZxDp1UAO0k/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "e297eb3d7a4614318a81de1c5373f6e29f479c55573e72a0715fb8112f784e88",
+      "caption_he": "7YA — פרסום על סמיון",
+      "caption_en": "7YA — post about Semion",
+      "caption_ru": "7YA — публикация о Семёне",
+      "caption_ar": "7YA — منشور عن سيميون"
+    },
+    {
+      "id": "social-recovery-vis-00317",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00317.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00317.webp",
+      "width": 409,
+      "height": 409,
+      "kind": "document",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "7YA — New Release",
+      "source": "https://www.instagram.com/p/DXbjoUBDCSH/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "c38b72cc52cf2fc6a7a0284b1a1f6b8efd2126fe4115fcc8e5cd1b265509fc68",
+      "caption_he": "7YA — New Release",
+      "caption_en": "7YA — New Release",
+      "caption_ru": "7YA — New Release",
+      "caption_ar": "7YA — New Release"
+    },
+    {
+      "id": "social-recovery-vis-00335",
+      "src": "/assets/social-recovery-20261211/social-recovery-vis-00335.webp",
+      "srcset": null,
+      "poster": "/assets/social-recovery-20261211/social-recovery-vis-00335.webp",
+      "width": 360,
+      "height": 640,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "BIZZI — פרסום מתוך הקליפ",
+      "source": "https://www.instagram.com/reel/DZL8R4mIsNx/",
+      "rights": "external-citation",
+      "credit": "Instagram · original public post preview · retrieved 2026-12-11",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "56b5cc0c8a1c097ea93654f32300c1970ca70e457a4d900e7b8b0af841cbef02",
+      "caption_he": "BIZZI — פרסום מתוך הקליפ",
+      "caption_en": "BIZZI — music video post",
+      "caption_ru": "BIZZI — публикация клипа",
+      "caption_ar": "BIZZI — منشور الفيديو الموسيقي"
     }
   ]
 }
