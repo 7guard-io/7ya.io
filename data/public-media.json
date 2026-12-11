@@ -905,6 +905,96 @@
       ],
       "impact": null,
       "sha256": "f09428973ce61ddeb07febf52031e5d6ab319fd34b04c4424ada3689efb14d47"
+    },
+    {
+      "id": "starton-president-hall",
+      "src": "/assets/starton-original-20261211/starton-president-hall.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 1600,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "בבית הנשיא — תצלום מהארכיון הציבורי של StartOn",
+      "source": "https://www.izi.co.il/app/assets/images/uploads_album/e18fcb6477/297227868_101515722676064_9027628710241410207_n.jpg",
+      "rights": "external-citation",
+      "credit": "StartOn public portfolio · www.izi.co.il/site/starton",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "e94d18e132e9c3c311cfa17e85f3a85c675a9cd9756b8668aa52de4a60ccc2e0",
+      "caption_he": "בבית הנשיא — תצלום מהארכיון הציבורי של StartOn",
+      "caption_en": "At the President’s Residence — StartOn public archive",
+      "caption_ru": "В резиденции президента — публичный архив StartOn",
+      "caption_ar": "في مقر الرئيس — أرشيف StartOn العام"
+    },
+    {
+      "id": "starton-president-meeting",
+      "src": "/assets/starton-original-20261211/starton-president-meeting.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 1600,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "פגישה בבית הנשיא — תצלום מהארכיון הציבורי של StartOn",
+      "source": "https://www.izi.co.il/app/assets/images/uploads_album/e18fcb6477/298333849_101515702676066_7189210831605230009_n.jpg",
+      "rights": "external-citation",
+      "credit": "StartOn public portfolio · www.izi.co.il/site/starton",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "a599f5f584e6d855f3db9a5a6e1213b92d14ca4185062633ede6bae1eeb80cb4",
+      "caption_he": "פגישה בבית הנשיא — תצלום מהארכיון הציבורי של StartOn",
+      "caption_en": "Meeting at the President’s Residence — StartOn public archive",
+      "caption_ru": "Встреча в резиденции президента — архив StartOn",
+      "caption_ar": "لقاء في مقر الرئيس — أرشيف StartOn"
+    },
+    {
+      "id": "starton-team-garden",
+      "src": "/assets/starton-original-20261211/starton-team-garden.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1200,
+      "height": 900,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מפגש עבודה של המיזם — תצלום מהארכיון הציבורי של StartOn",
+      "source": "https://www.izi.co.il/app/assets/images/uploads_album/e18fcb6477/298621754_101515712676065_2808333152590276041_n.jpg",
+      "rights": "external-citation",
+      "credit": "StartOn public portfolio · www.izi.co.il/site/starton",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "64da0d8756a18377b90b013a1c1a73973b7cfe82bf3a7221d463a274a1c0f249",
+      "caption_he": "מפגש עבודה של המיזם — תצלום מהארכיון הציבורי של StartOn",
+      "caption_en": "Project working meeting — StartOn public archive",
+      "caption_ru": "Рабочая встреча проекта — архив StartOn",
+      "caption_ar": "اجتماع عمل للمشروع — أرشيف StartOn"
     }
   ]
 }
