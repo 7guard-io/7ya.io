@@ -40,6 +40,9 @@
       "label_ru": "StartOn",
       "label_ar": "StartOn",
       "items": [
+        "starton-president-hall",
+        "starton-president-meeting",
+        "starton-team-garden",
         "starton",
         "starton-video",
         "yt-hkz2hKD3RnE",
