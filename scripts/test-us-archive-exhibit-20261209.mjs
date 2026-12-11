@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {test} from 'node:test';
 import {archiveExhibit,archiveTeaser} from './us-archive-exhibit-20261209.mjs';
-const ids=['visual-us-archive-18032304761301023','visual-us-archive-17907797633972264','visual-us-archive-18052090372710357'];
+const ids=['visual-us-archive-18032304761301023'];
 for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  const markup=archiveExhibit(locale);
  assert.deepEqual([...markup.matchAll(/data-archive-id="([^"]+)"/g)].map(m=>m[1]),ids);
- assert.doesNotMatch(markup,/18050992384734683|<iframe|<img[^>]+src="https?:/);
+ assert.doesNotMatch(markup,/18050992384734683|17907797633972264|18052090372710357|welcome-\d+\.webp|beach-\d+\.webp|<iframe|<img[^>]+src="https?:/);
  for(const [,file] of markup.matchAll(/(?:src="|, |srcset=")(\/assets\/us-archive-20261209\/[^" ,]+\.webp)/g)){
   const b=await fs.readFile('dist'+file);assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
  }
@@ -35,7 +35,9 @@ for(const locale of ['he','en','ru','ar'])test('Archive '+locale,async()=>{
  assert.match(home,/class="film-metric-date"[^>]*>[^<]*2026-08-19/);
  assert.match(home,/class="film-metric-date"[^>]*>[^<]*2026-12-05/);
 
- assert.equal((teaser.match(/<img /g)||[]).length,3);
+ assert.equal((teaser.match(/<img /g)||[]).length,1);
+ assert.doesNotMatch(teaser,/welcome-\d+\.webp|beach-\d+\.webp|drive\.google\.com\/file/);
+ assert.deepEqual((await fs.readdir('dist/assets/us-archive-20261209')).sort(),['times-square-480.webp','times-square-761.webp']);
  assert.ok(teaser.includes((locale==='he'?'/':'/'+locale+'/')+'journey/#us-archive'));
  assert.equal((home.match(/data-us-archive-teaser>/g)||[]).length,1);
  for(const route of ['igor-vepretski','museum','history','library']){
