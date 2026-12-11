@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {refreshCuratedFeed,renderRss} from './public-feed-subscription.mjs';
+import {refreshCuratedFeed,renderRss,renderTelegramJoin} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
  const feed=await read('api/feed.json'),social=await read('knowledge/social-corpus-20260918.json');
@@ -27,4 +27,20 @@ test('RSS escapes XML and preserves stable GUIDs and source URLs',()=>{
  assert.match(xml,/7ya:a/);
  assert.ok(xml.includes('&lt;script&gt;text&lt;/script&gt;'));
  assert.ok(!xml.includes('<script>'));
+});
+
+test('Telegram CTA uses verified public channel in all four supported languages',()=>{
+ const labels=new Set();
+ for(const locale of ['he','en','ru','ar']){
+  const html=renderTelegramJoin(locale);
+  assert.match(html,/href="https:\/\/t\.me\/igor7vepretski"/);
+  assert.match(html,/data-7ya-telegram-join/);
+  assert.match(html,/rel="noopener noreferrer"/);
+  assert.match(html,/min-height:44px/);
+  assert.ok(!html.includes('Vepretski_bot'));
+  assert.ok(!html.includes('t.me/+'));
+  labels.add(html);
+ }
+ assert.equal(labels.size,4);
+ assert.throws(()=>renderTelegramJoin('unsupported'));
 });
