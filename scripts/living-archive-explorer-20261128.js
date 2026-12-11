@@ -87,20 +87,15 @@
     'academic-courses-1':['גיליון קורסים · חלק 1','Course results · part 1','Результаты курсов · часть 1','نتائج المقررات · الجزء 1'],
     'academic-courses-2':['גיליון קורסים · חלק 2','Course results · part 2','Результаты курсов · часть 2','نتائج المقررات · الجزء 2']
   };
-  async function achievementDocuments(){
-    try{
-      const response=await fetch('/data/achievement-evidence-20261210.json');
-      if(!response.ok)return [];
-      const d=await response.json();
-      if(d.classification!=='PUBLIC_REDACTED_EXCERPTS'||!Array.isArray(d.records))return [];
-      const i=['he','en','ru','ar'].indexOf(language);
-      return d.records.flatMap(m=>{
-        const slug=typeof m.sourceLink==='string'&&m.sourceLink.match(/^\/assets\/achievement-evidence-20261210\/([a-z0-9-]+)\.(?:webp|png)$/)?.[1];
-        const title=slug&&docTitles[slug]?.[i];
-        if(!title||m.status!=='DOCUMENTED'||!/^[a-f0-9]{64}$/.test(m.sha256))return [];
-        return [{src:m.sourceLink,source:'https://7ya.io'+m.sourceLink,caption_en:title,alt:title,date:m.sourceDate,kind:'document',rights:'external-citation',credit:collectionCopy.redacted,context:(language==='he'?'/':'/'+language+'/')+'evidence/',chapters:['archive']}];
-      });
-    }catch{return [];}
+  // This list points only to the public, redacted derivatives already on the Evidence page.
+  // The internal evidence manifest and its provenance metadata are not part of the browser build.
+  function achievementDocuments(){
+    const i=['he','en','ru','ar'].indexOf(language);
+    return Object.entries(docTitles).map(([slug,titles])=>{
+      const src='/assets/achievement-evidence-20261210/'+slug+(slug==='academic-results'?'.png':'.webp');
+      const title=titles[i];
+      return {src,source:'https://7ya.io'+src,caption_en:title,alt:title,kind:'document',rights:'external-citation',credit:collectionCopy.redacted,context:(language==='he'?'/':'/'+language+'/')+'evidence/',chapters:['archive']};
+    });
   }
   // Reuse the owner-cleared U.S. archive teaser installed by us-archive-exhibit.
   // Only the three reviewed public derivatives are eligible; no Drive URLs or inferred dates.
@@ -131,7 +126,7 @@
     ['media',{label:mediaCopy.name,path:'/data/public-media.json',key:'records'}],
     ['photos',{label:photoCopy.name,path:'/data/public-media.json',key:'records'}],
     ['videos',{label:collectionCopy.videos,path:'/data/public-media.json',key:'records'}],
-    ['documents',{label:collectionCopy.documents,path:'/data/achievement-evidence-20261210.json',key:'records'}],
+    ['documents',{label:collectionCopy.documents}],
     ['press',{label:expandedCopy.press,path:'/knowledge/impact-archive-20261205.json',key:'records'}],
     ['art',{label:expandedCopy.art,path:'/knowledge/research-library-20261204.json',key:'works'}],
     ['life',{label:copy.names[0],path:'/knowledge/master-public-record-20260918.json',key:'records'}],
