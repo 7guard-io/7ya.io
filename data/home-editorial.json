@@ -40,6 +40,7 @@
       "label_ru": "StartOn",
       "label_ar": "StartOn",
       "items": [
+        "meta-vis-00657",
         "starton-president-hall",
         "starton-president-meeting",
         "starton-team-garden",
@@ -63,6 +64,13 @@
       "label_ru": "Публичный голос",
       "label_ar": "الصوت العام",
       "items": [
+        "meta-vis-00168",
+        "meta-vis-00319",
+        "meta-vis-00645",
+        "meta-vis-00650",
+        "meta-vis-00651",
+        "meta-vis-00652",
+        "meta-vis-00659",
         "podcast",
         "studio-portrait",
         "channel13-interview",
