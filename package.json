@@ -27,8 +27,8 @@
     "check:deploy-script": "bash -n scripts/deploy-personal-static.sh",
     "check-all": "npm run check-content-os && npm run check-text-integrity && npm run check:zones && npm run check-site && npm run check-links && npm run check-creator && npm run check-entity && npm run check-response && npm run check-guide && npm run check-infostory && npm run check-home-universe && npm run check-control && npm run check-collector && npm run check-release-pin && npm run check-workflows && npm run check-meta-ingestion && npm run check:deploy-script",
     "verify:routes": "node scripts/verify-routes.mjs",
-    "build:site": "node scripts/build-static-site.mjs && node scripts/inject-ga4.mjs dist && node scripts/refresh-artifact-manifest.mjs",
-    "check:artifact": "node scripts/check-static-artifact.mjs && node scripts/check-content-os.mjs --artifact && node scripts/check-ga4-artifact.mjs",
+    "build:site": "node scripts/build-static-site.mjs && node scripts/inject-ga4.mjs dist && node scripts/inject-posthog.mjs dist && node scripts/refresh-artifact-manifest.mjs",
+    "check:artifact": "node scripts/check-static-artifact.mjs && node scripts/check-content-os.mjs --artifact && node scripts/check-ga4-artifact.mjs && npm run test:posthog",
     "verify:artifact": "node scripts/verify-static-artifact.mjs",
     "ci:local": "npm run check-all && npm run typecheck && npm test && npm run test:media-integrity && npm run test:publication-atlas && npm run test:qa-426-home && npm run build:site && npm run check:locale-routes && npm run check:artifact && npm run verify:artifact",
     "release:gate": "npm run check-content-os && npm run test:public-registry && npm run build:cloudflare",
@@ -58,7 +58,8 @@
     "test:publication-atlas": "node --test scripts/test-publication-atlas.mjs",
     "test:media-integrity": "node scripts/test-media-integrity.mjs",
     "verify:embeds": "node scripts/verify-embeds.mjs",
-    "test:public-registry": "node --test scripts/test-public-registry-output.mjs"
+    "test:public-registry": "node --test scripts/test-public-registry-output.mjs",
+    "test:posthog": "node --test scripts/test-posthog.mjs"
   },
   "repository": {
     "type": "git",
