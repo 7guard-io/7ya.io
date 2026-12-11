@@ -27,6 +27,19 @@ const labels={
  ru:['Следить за моими публикациями','RSS для вашего приложения','JSON Feed для приложений','Подборка публикаций, а не поток в реальном времени.'],
  ar:['تابع منشوراتي','خلاصة RSS لتطبيق القراءة','JSON Feed للتطبيقات','مجموعة منشورات موثقة، وليست بثاً مباشراً.']
 };
+// Verified public channel: outbound photo post https://t.me/igor7vepretski/31.
+// Keep personal contact separate; never use private invitation links.
+const communityLabels={
+ he:'הצטרפו לערוץ 7YA בטלגרם — מדיה ועדכונים',
+ en:'Join 7YA on Telegram — media and updates',
+ ru:'7YA в Telegram — медиа и обновления',
+ ar:'انضم إلى 7YA على تيليغرام — وسائط وتحديثات'
+};
+export function renderTelegramJoin(locale){
+ const label=communityLabels[locale];
+ if(!label)throw Error('Unsupported community locale');
+ return '<a data-7ya-telegram-join style="display:inline-flex;align-items:center;min-height:44px;padding:.25rem .75rem;border:1px solid currentColor;border-radius:.6rem;font-weight:700;text-decoration:underline" href="https://t.me/igor7vepretski" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+}
 export async function installPublicFeedSubscription(out){
  const feedPath=path.join(out,'api/feed.json');
  const read=async p=>JSON.parse(await fs.readFile(path.join(out,p),'utf8'));
@@ -39,7 +52,7 @@ export async function installPublicFeedSubscription(out){
    let html=await fs.readFile(file,'utf8');
    if(!html.includes('</head>')||!html.includes('</body>'))throw Error('Missing feed subscription mount '+file);
    html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="7YA RSS" href="https://7ya.io/feed.xml"><link rel="alternate" type="application/feed+json" title="7YA JSON Feed" href="https://7ya.io/api/feed.json"></head>');
-   const section='<section data-public-feed-subscription aria-label="'+esc(l[0])+'" style="max-width:70rem;margin:1.5rem auto;padding:1rem;box-sizing:border-box;line-height:1.5"><h2 style="font-size:1.15rem">'+esc(l[0])+'</h2><p>'+esc(l[3])+'</p><div style="display:flex;gap:.7rem;flex-wrap:wrap"><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/feed.xml">'+esc(l[1])+'</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/api/feed.json">'+esc(l[2])+'</a></div></section>';
+   const section='<section data-public-feed-subscription aria-label="'+esc(l[0])+'" style="max-width:70rem;margin:1.5rem auto;padding:1rem;box-sizing:border-box;line-height:1.5"><h2 style="font-size:1.15rem">'+esc(l[0])+'</h2><p>'+esc(l[3])+'</p><div style="display:flex;gap:.7rem;flex-wrap:wrap"><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/feed.xml">'+esc(l[1])+'</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/api/feed.json">'+esc(l[2])+'</a>'+renderTelegramJoin(locale)+'</div></section>';
    const footer=/<footer\b/i;
    if(!footer.test(html))throw Error('Missing footer '+file);
    html=html.replace(footer,m=>section+m);
