@@ -134,7 +134,7 @@ export async function installPublicationAtlas(output){
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
-      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=source-posters-20261210">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=search-jump" defer></script>\n</body>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=source-posters-20261210">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=incremental-20261211" defer></script>\n</body>');
       await fs.writeFile(file,html,'utf8');
     }
   }
