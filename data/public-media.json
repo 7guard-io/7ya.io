@@ -1595,6 +1595,216 @@
       "caption_en": "Working on StartOn — archival photograph",
       "caption_ru": "Работа над StartOn — архивный снимок",
       "caption_ar": "العمل على StartOn — صورة أرشيفية"
+    },
+    {
+      "id": "legacy-starton-discussion",
+      "src": "/assets/legacy-public-events-20261211/legacy-starton-discussion.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1050,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "דיון קבוצתי — מהארכיון הקודם",
+      "source": "https://7ya.io/assets/legacy-public-events-20261211/legacy-starton-discussion.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · previously referenced personal media",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "2a140a08a7df0bcc09b9063ef544e4e041261c88f2147fd443219f8a8382ddbc",
+      "caption_he": "דיון קבוצתי — מהארכיון הקודם",
+      "caption_en": "Group discussion — earlier archive",
+      "caption_ru": "Групповое обсуждение — прежний архив",
+      "caption_ar": "نقاش جماعي — الأرشيف السابق"
+    },
+    {
+      "id": "legacy-community-event",
+      "src": "/assets/legacy-public-events-20261211/legacy-community-event.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1100,
+      "height": 1096,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תיעוד מפגש קהילתי",
+      "source": "https://7ya.io/assets/legacy-public-events-20261211/legacy-community-event.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · previously referenced personal media",
+      "tags": [
+        "jersey"
+      ],
+      "chapters": [
+        "jersey"
+      ],
+      "impact": null,
+      "sha256": "80e59d8ef96165d422b649e665e8beb00a4b6c5e6048aa2ab20ffa878d1991c3",
+      "caption_he": "תיעוד מפגש קהילתי",
+      "caption_en": "Community event archive photograph",
+      "caption_ru": "Архивный снимок общественного мероприятия",
+      "caption_ar": "صورة أرشيفية لفعالية مجتمعية"
+    },
+    {
+      "id": "legacy-group-meeting",
+      "src": "/assets/legacy-public-events-20261211/legacy-group-meeting.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1100,
+      "height": 1153,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מפגש קבוצתי — תצלום ארכיוני",
+      "source": "https://7ya.io/assets/legacy-public-events-20261211/legacy-group-meeting.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "a6d96087aecc32c5e59552f0d4a40e384266fc7a3248f171bfdea11c410b29d1",
+      "caption_he": "מפגש קבוצתי — תצלום ארכיוני",
+      "caption_en": "Group meeting — archival photograph",
+      "caption_ru": "Групповая встреча — архивный снимок",
+      "caption_ar": "اجتماع جماعي — صورة أرشيفية"
+    },
+    {
+      "id": "legacy-public-reception",
+      "src": "/assets/legacy-public-events-20261211/legacy-public-reception.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1100,
+      "height": 1100,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מפגש באירוע ציבורי",
+      "source": "https://7ya.io/assets/legacy-public-events-20261211/legacy-public-reception.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "c30105f0a2593def343938a32da170fcae18f36bc33dce2a9c64f97fb602a883",
+      "caption_he": "מפגש באירוע ציבורי",
+      "caption_en": "Meeting at a public event",
+      "caption_ru": "Встреча на публичном мероприятии",
+      "caption_ar": "لقاء في فعالية عامة"
+    },
+    {
+      "id": "legacy-public-meeting",
+      "src": "/assets/legacy-public-events-20261211/legacy-public-meeting.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1100,
+      "height": 1368,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "מפגש ציבורי — מהארכיון הקודם",
+      "source": "https://7ya.io/assets/legacy-public-events-20261211/legacy-public-meeting.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b9cbbc78479d5601f03099b40df9198d95e14c9f6ac1842c03f0e818bbdf4c50",
+      "caption_he": "מפגש ציבורי — מהארכיון הקודם",
+      "caption_en": "Public meeting — earlier archive",
+      "caption_ru": "Публичная встреча — прежний архив",
+      "caption_ar": "لقاء عام — الأرشيف السابق"
+    },
+    {
+      "id": "legacy-public-group-portrait",
+      "src": "/assets/legacy-public-events-20261211/legacy-public-group-portrait.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 1100,
+      "height": 734,
+      "kind": "photo",
+      "representation": "original-photo",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "תצלום קבוצתי מפעילות ציבורית",
+      "source": "https://7ya.io/assets/legacy-public-events-20261211/legacy-public-group-portrait.webp",
+      "rights": "owned",
+      "credit": "7YA earlier site archive · previously referenced personal media",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "6e12b5e4e64446a381177c8123a7ba473ec157f70a0e60baf4d3cc7e2315a2ce",
+      "caption_he": "תצלום קבוצתי מפעילות ציבורית",
+      "caption_en": "Group portrait from public activity",
+      "caption_ru": "Групповой портрет общественной деятельности",
+      "caption_ar": "صورة جماعية من النشاط العام"
+    },
+    {
+      "id": "legacy-holon-newspaper-cover",
+      "src": "/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 888,
+      "height": 883,
+      "kind": "document",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "חוזר לשכונה — שער ידיעות חולון בת ים",
+      "source": "https://holon.mynet.co.il/local_news/article/hjxqegkiq",
+      "rights": "external-citation",
+      "credit": "Yediot Holon Bat Yam · archived cover",
+      "tags": [
+        "jersey"
+      ],
+      "chapters": [
+        "jersey"
+      ],
+      "impact": null,
+      "sha256": "01ccb082beb830473a84da3e7316d65b55130fe020c50ce06d642c1a187153b3",
+      "caption_he": "חוזר לשכונה — שער ידיעות חולון בת ים",
+      "caption_en": "Returning to the neighborhood — local newspaper cover",
+      "caption_ru": "Возвращение в район — обложка местной газеты",
+      "caption_ar": "العودة إلى الحي — غلاف الصحيفة المحلية"
     }
   ]
 }
