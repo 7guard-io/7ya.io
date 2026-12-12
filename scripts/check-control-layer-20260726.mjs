@@ -26,13 +26,13 @@ for (const required of [
   "window.addEventListener('beforeinstallprompt'",
   "navigator.share",
   "navigator.clipboard.writeText",
-  "fetch('/release.json'",
+  "fetch('/deploy-meta.json'",
   "url: '/control/'",
 ]) assert.ok(controlRuntime.includes(required), `control runtime missing ${required}`);
 assert.doesNotMatch(controlRuntime, /localStorage|sessionStorage|OPENAI_API_KEY|GITHUB_TOKEN|VERCEL_TOKEN/);
 
 for (const required of [
-  "fetchJson('/release.json')",
+  "fetchJson('/deploy-meta.json')",
   "fetchJson('/api/health/')",
   'Promise.all(criticalRoutes.map',
   'diagnosticSnapshot()',

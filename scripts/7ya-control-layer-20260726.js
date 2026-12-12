@@ -213,12 +213,14 @@
 
   async function loadRelease() {
     try {
-      const response = await fetch('/release.json', { cache: 'no-store' });
+      const response = await fetch('/deploy-meta.json', { cache: 'no-store' });
       if (!response.ok) throw new Error(`release ${response.status}`);
-      state.release = await response.json();
+      const result = await response.json();
+      if (result.artifact !== '7ya-static-site' || !/^[0-9a-f]{40}$/i.test(result.source_commit || '')) throw new Error('Deployment identity not verified');
+      state.release = result;
       const label = document.querySelector('#controlRelease');
-      if (label) label.textContent = `${state.release.status || 'UNKNOWN'} · ${state.release.release || 'release'}`;
-      document.querySelector('.control-trigger-dot')?.classList.toggle('is-ready', state.release.status === 'READY');
+      if (label) label.textContent = `${result.provider} · ${result.source_commit.slice(0, 12)}`;
+      document.querySelector('.control-trigger-dot')?.classList.add('is-ready');
     } catch {
       const label = document.querySelector('#controlRelease');
       if (label) label.textContent = navigator.onLine ? 'גרסה לא זמינה' : 'מצב לא מקוון';
