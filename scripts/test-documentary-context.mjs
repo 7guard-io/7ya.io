@@ -186,7 +186,7 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       }
     }
   }
-  assert.equal(seen.size,32);
+  assert.equal(seen.size,37);
   for (const video of ['qOt4MSs7aOg','1kanO9dQCvU','fZklLCu7jKc','hDcKJ46PBJ4','O3v309CA4ao','Q768zYsm7Cg','iJyEgWnGA5M','5th6T8wIYWk']) assert.ok(seen.has(video), 'Missing expanded archive source '+video);
   assert.ok(placements>=300);
 });
