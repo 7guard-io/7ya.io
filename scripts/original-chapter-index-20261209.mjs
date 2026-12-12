@@ -32,6 +32,9 @@ export async function installOriginalChapterIndex(out){
  // Reuse already public, reviewed ledger records. These are publication previews,
  // not new photographs, independent verification, or proof of a research claim.
  const filmLabels={
+ 'DMG-291':['למה עזבתי את משטרת ישראל','Why I left the Israel Police','Почему я ушёл из полиции Израиля','لماذا تركت الشرطة الإسرائيلية'],
+ 'DMG-087':['ערוץ 13 · הונאת קשישים','Channel 13 · Fraud targeting older adults','13-й канал · Обман пожилых людей','القناة 13 · الاحتيال على كبار السن'],
+ 'DMG-324':locales.map(()=>'Одинокий · NAWAN × wtudyin4 × YD500'),
  'DMG-086':['חלל אינטראקטיבי לנוער בסיכון','Interactive space for at-risk youth','Интерактивное пространство для подростков','مساحة تفاعلية للشباب المعرضين للخطر'],
  'DMG-088':['StartOn: חלל לנוער','StartOn: a space for youth','StartOn: пространство для молодёжи','StartOn: مساحة للشباب'],
  'DMG-089':['ראיון על הונאת קשישים','Interview about fraud against older people','Интервью о мошенничестве против пожилых','مقابلة عن الاحتيال على المسنين'],
@@ -52,27 +55,43 @@ export async function installOriginalChapterIndex(out){
  'DMG-294':['איגור ופרצקי: מנער בסיכון ליזם חברתי — בשיחה עם אורן אגמון','Igor Vepretski: from at-risk youth to social entrepreneur — in conversation with Oren Agmon','Игорь Вепрецкий: от подростка группы риска к социальному предпринимателю — беседа с Ореном Агмоном','إيغور فيبريتسكي: من شاب معرض للخطر إلى رائد اجتماعي — في حوار مع أورين أغامون'],
  'DMG-071':['פיצוץ של מתיחה','A prank video','Видео с розыгрышем','فيديو مقلب'],
  'DMG-084':['הפוזה לא משתלמת','Showing off does not pay','Показуха не окупается','التباهي لا يستحق'],
- 'DMG-341':['רק ילדי שנות התשעים יבינו','Only children of the nineties will understand','Поймут только дети девяностых','لن يفهم إلا أبناء التسعينيات']
+ 'DMG-341':['רק ילדי שנות התשעים יבינו','Only children of the nineties will understand','Поймут только дети девяностых','لن يفهم إلا أبناء التسعينيات'],
+ 'DMG-175':["ראיון אישי על StartOn","A personal interview about StartOn","Личное интервью о StartOn","مقابلة شخصية عن StartOn"],
+ 'DMG-292':["מנער בסיכון לקרימינולוג ויזם חברתי","From at-risk youth to criminologist and social entrepreneur","От подростка группы риска к криминологу и социальному предпринимателю","من شاب معرض للخطر إلى مختص بعلم الجريمة ورائد اجتماعي"],
+ 'DMG-326':["#7YA — NAWAN","#7YA — NAWAN","#7YA — NAWAN","#7YA — NAWAN"],
+ 'DMG-327':["רוח, מוזיקה, אחדות — NAWAN","Spirit, music, unity — NAWAN","Дух, музыка, единство — NAWAN","الروح والموسيقى والوحدة — NAWAN"],
+ 'DMG-025':["Joy Stick — סרטון קצר נוסף","Joy Stick — another short film","Joy Stick — ещё одно короткое видео","Joy Stick — مقطع قصير آخر"],
+ 'DMG-027':["מנפצי תקרות הזכוכית — פרק 54","Breaking glass ceilings — episode 54","Разрушая стеклянные потолки — выпуск 54","تحطيم السقوف الزجاجية — الحلقة 54"],
+ 'DMG-016':["חוזר לשכונה — ראיון StartOn","Returning to the neighborhood — StartOn interview","Возвращение в район — интервью StartOn","العودة إلى الحي — مقابلة StartOn"],
+ 'DMG-019':["נדל״ן וירושה — פרק 29","Real estate and inheritance — episode 29","Недвижимость и наследство — выпуск 29","العقارات والميراث — الحلقة 29"]
  };
+ const topics=[
+  ['roots',['שורשים ושייכות','Roots and identity','Корни и идентичность','الجذور والهوية'],['082','024','341']],
+  ['service',['המשטרה והקול הציבורי','Policing and public advocacy','Полиция и общественная деятельность','الشرطة والعمل العام'],['291','087','089']],
+  ['youth',['בחזרה לשכונה · StartOn','Back to the neighborhood · StartOn','Возвращение в район · StartOn','العودة إلى الحي · StartOn'],['016','175','294']],
+  ['talks',['ראיונות והרצאות','Interviews and talks','Интервью и выступления','مقابلات ومحاضرات'],['292','349','027']],
+  ['music',['מוזיקה ושיתופי פעולה','Music and collaborations','Музыка и совместные проекты','الموسيقى والتعاون الفني'],['120','326','327']],
+  ['humor',['הומור ברשת','Online comedy','Юмор в сети','فكاهة على الإنترنت'],['079','001','084']]
+ ];
  const filmRoutes={
- '':['001','082','079','294','120','349'],
- journey:['082','341','093','294','024','120'],
- museum:['082','341','079','071','120','001'],
- history:['341','082','024','120'],
- 'igor-vepretski':['082','294','024','021'],
- starton:['086','088','093','294'],
- speaker:['349','293','026','021'],
- media:['120','163','001','071','084','018'],
- library:['026','020','021','018','349','120'],
- influence:['079','001','071','084','341','089'],
+ '':topics.flatMap(([, , ids])=>ids),
+ journey:['082','341','291','087','093','294','024','120','292'],
+ museum:['082','341','079','071','120','001','025'],
+ history:['341','082','024','291','016','120'],
+ 'igor-vepretski':['082','294','024','021','292','175'],
+ starton:['086','088','093','294','016','175'],
+ speaker:['087','349','293','026','021','027'],
+ media:['120','163','326','327','324','018','001','071','084'],
+ library:['026','020','021','018','349','120','027','019'],
+ influence:['079','001','071','084','341','089','025'],
  research:['020','021','294','089'],
- articles:['089','093','026','294'],
+ articles:['087','291','089','093','026','294','019'],
  evidence:['089','086','001'],
  ledger:['089','086','001'],
  go:['082','176','001'],
  entity:['082','176','294'],
  '7ya':['176','018','001','120'],
- talk:['026','020','021','293'],
+ talk:['026','020','021','293','027'],
  create:['018','120','084'],
  radar:['086','093'],
  ai:['349','020'],
@@ -112,7 +131,7 @@ export async function installOriginalChapterIndex(out){
  ru:['Другие оригинальные видео','Превью оригинальных публикаций для контекста, а не независимой проверки.','Открыть оригинальное видео'],
  ar:['المزيد من الأفلام الأصلية','معاينات للمنشورات الأصلية للسياق وليست تحققًا مستقلًا.','افتح الفيلم الأصلي']
  };
- const filmCss='<style data-seven-context-films-css>.seven-context-films{margin-block:1.6rem 0;padding-block-start:1.25rem;border-block-start:1px solid #70766e}.seven-context-films h3{font-size:clamp(1.3rem,2.6vw,2.15rem);line-height:1.15;margin:0 0 .45rem;color:inherit!important}.seven-context-films p{color:inherit!important;opacity:.85;margin:.3rem 0 1rem;font-size:.92rem}.seven-context-films .film-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.35rem)}.seven-context-films .film-strip>a{display:block!important;position:relative;min-width:0;text-decoration:none;color:inherit!important}.seven-context-films .film-poster{position:relative;display:block;aspect-ratio:16/9;background:#202825;overflow:hidden}.seven-context-films .film-poster img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important;opacity:1!important;filter:none!important}.seven-context-films .film-poster b{position:absolute;inset-inline-end:.55rem;bottom:.55rem;background:#101513;color:white;padding:.35rem .6rem;border:1px solid #ffffffa0;border-radius:50%;font-size:1rem}.seven-context-films .film-caption{display:block;padding:.55rem 0;font-size:clamp(.88rem,1.35vw,1.08rem);line-height:1.35;overflow-wrap:anywhere}.seven-context-films small{display:block;font-size:.72rem;opacity:.82;margin-top:.2rem}.seven-context-films a:focus-visible{outline:3px solid #f1cb81;outline-offset:3px}@media(max-width:680px){.seven-context-films .film-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.seven-context-films .film-strip>a:first-child{grid-column:1/-1}.seven-context-films .film-caption{padding:.45rem 0}}@media(prefers-reduced-motion:no-preference){.seven-context-films a:hover .film-poster{outline:2px solid #f1cb81;outline-offset:-2px}}</style>';
+ const filmCss='<style data-seven-context-films-css>.film-topics{display:flex;flex-wrap:wrap;gap:.55rem}.film-topics a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;border:1px solid #a39e8f;border-radius:2rem;text-decoration:none}.film-topics a:is(:hover,:focus-visible){background:#35413f}.film-group{scroll-margin-top:7rem;margin-top:1.6rem}.film-group h4{font-size:clamp(1.2rem,2vw,1.65rem);color:inherit;margin:0 0 .75rem}.film-group:target h4{color:#f1cb81}.seven-context-films{margin-block:1.6rem 0;padding-block-start:1.25rem;border-block-start:1px solid #70766e}.seven-context-films h3{font-size:clamp(1.3rem,2.6vw,2.15rem);line-height:1.15;margin:0 0 .45rem;color:inherit!important}.seven-context-films p{color:inherit!important;opacity:.85;margin:.3rem 0 1rem;font-size:.92rem}.seven-context-films .film-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.35rem)}.seven-context-films .film-strip>a{display:block!important;position:relative;min-width:0;text-decoration:none;color:inherit!important}.seven-context-films .film-poster{position:relative;display:block;aspect-ratio:16/9;background:#202825;overflow:hidden}.seven-context-films .film-poster img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important;opacity:1!important;filter:none!important}.seven-context-films .film-poster b{position:absolute;inset-inline-end:.55rem;bottom:.55rem;background:#101513;color:white;padding:.35rem .6rem;border:1px solid #ffffffa0;border-radius:50%;font-size:1rem}.seven-context-films .film-caption{display:block;padding:.55rem 0;font-size:clamp(.88rem,1.35vw,1.08rem);line-height:1.35;overflow-wrap:anywhere}.seven-context-films small{display:block;font-size:.72rem;opacity:.82;margin-top:.2rem}.seven-context-films a:focus-visible{outline:3px solid #f1cb81;outline-offset:3px}@media(max-width:680px){.seven-context-films .film-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.seven-context-films .film-strip>a:first-child{grid-column:1/-1}.seven-context-films .film-caption{padding:.45rem 0}}@media(prefers-reduced-motion:no-preference){.seven-context-films a:hover .film-poster{outline:2px solid #f1cb81;outline-offset:-2px}}</style>';
  const ledger=JSON.parse(await fs.readFile(path.join(out,'knowledge/master-public-record-20260918.json'),'utf8'));
  const ledgerMap=new Map(ledger.records.map(r=>[r.id,r]));
  assert.deepEqual(Object.keys(filmRoutes).sort(),[...canonicalRoutes].sort(),'Every canonical world must have contextual publications');
@@ -144,16 +163,20 @@ export async function installOriginalChapterIndex(out){
    assert.equal(captions.length,locales.length);
    filmIndex.set(id,{url:row.url,video,captions,poster});
  }
+ const topicNav=l=>'<div class="film-topics">'+topics.map(([key,title])=>'<a href="#films-'+key+'">'+escape(title[locales.indexOf(l)])+'</a>').join('')+'</div>';
  const filmStrip=(route,l)=>{
    const copy=filmCopy[l], ids=filmRoutes[route].map(x=>'DMG-'+x);
    assert.equal(new Set(ids).size,ids.length);
    assert.ok(ids.length>=2);
-   const cards=ids.map(id=>{
+   const card=id=>{
      const v=filmIndex.get(id);assert.ok(v,id);
      const cap=v.captions[locales.indexOf(l)];
      return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small>'+metricHtml(v.url,l)+'</span></a>';
-   }).join('');
-   return '<div class="seven-context-films" data-seven-context-films aria-label="'+escape(copy[0])+'"><h3>'+escape(copy[0])+'</h3><p>'+escape(copy[1])+'</p><div class="film-strip">'+cards+'</div></div>';
+   };
+   const cards=route?ids.map(card).join(''):topics.map(([key,title,group])=>
+     '<div class="film-group" id="films-'+key+'"><h4>'+escape(title[locales.indexOf(l)])+'</h4><div class="film-strip">'+group.map(id=>card('DMG-'+id)).join('')+'</div></div>'
+   ).join('');
+   return '<div class="seven-context-films" data-seven-context-films aria-label="'+escape(copy[0])+'"><h3>'+escape(copy[0])+'</h3><p>'+escape(copy[1])+'</p>'+(route?'<div class="film-strip">'+cards+'</div>':cards)+'</div>';
  };
 
  assert.equal(home.chapters.length,6);assert.equal(journey.chapters.length,7);
@@ -169,8 +192,8 @@ export async function installOriginalChapterIndex(out){
   assert.equal(homeLeads.length,home.chapters.length);
   assert.ok(home.chapters.every((c,i)=>c.items.includes(homeLeads[i])));
   const homeExtra=home.chapters.flatMap((c,i)=>c.items.filter(id=>id!==homeLeads[i]).map(id=>figure(id,c,false)));
-  const rows=isHome?'<div class="chapter-grid chapter-leads">'+home.chapters.map((c,i)=>figure(homeLeads[i],c,true,i===0)).join('')+'</div>'+(homeExtra.length?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+homeExtra.length+')</summary><div class="chapter-grid">'+homeExtra.join('')+'</div></details>':''):journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.map(id=>figure(id,c,false)).join('')+'</div>':'<p class="chapter-gap">'+escape(t[4])+'</p>'+(c.id==='service'?serviceSourceRail(l,false):''))+'</div>').join('');
-  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+(isHome?serviceSourceRail(l,true):'')+rows+filmStrip(isHome?'':'journey',l)+'</section>';
+  const rows=isHome?'<div class="chapter-grid chapter-leads">'+home.chapters.map((c,i)=>figure(homeLeads[i],c,true,i===0)).join('')+'</div>'+(homeExtra.length?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+homeExtra.length+')</summary><div class="chapter-grid">'+homeExtra.join('')+'</div></details>':''):journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.slice(0,3).map(id=>figure(id,c,false)).join('')+'</div>'+(c.items.length>3?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+(c.items.length-3)+')</summary><div class="chapter-grid">'+c.items.slice(3).map(id=>figure(id,c,false)).join('')+'</div></details>':''):'<p class="chapter-gap">'+escape(t[4])+'</p>'+(c.id==='service'?serviceSourceRail(l,false):''))+'</div>').join('');
+  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+(isHome?topicNav(l)+filmStrip('',l)+serviceSourceRail(l,true)+rows:rows+filmStrip('journey',l))+'</section>';
   assert.ok(h.includes('</main>')&&h.includes('</head>'));
   assert.ok(!h.includes('id="original-chapters"'));
   // Place the originals directly after the existing hero, without cutting nested sections.
@@ -209,15 +232,19 @@ export async function installOriginalChapterIndex(out){
  for(const [route,[layout,...ids]] of Object.entries(routeMap)){
   const file=path.join(out,l==='he'?'':l,route,'index.html');let h=await fs.readFile(file,'utf8');
   assert.ok(!h.includes('data-seven-route-editorial'));
-  const scenes=ids.map(id=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l];return '<figure data-route-media-id="'+escape(id)+'"><a href="'+escape(r.source)+'" rel="noopener noreferrer"><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(cap)+'" loading="lazy" decoding="async"><figcaption>'+escape(cap)+'<small dir="auto">'+escape(r.credit)+'</small><small>'+escape(sourceLabel)+'</small></figcaption></a></figure>';}).join('');
-  const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes">'+scenes+'</div>'+filmStrip(route,l)+'</section>';
+  const scenes=ids.map(id=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l];return '<figure data-route-media-id="'+escape(id)+'"><a href="'+escape(r.source)+'" rel="noopener noreferrer"><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(cap)+'" loading="lazy" decoding="async"><figcaption>'+escape(cap)+'<small dir="auto">'+escape(r.credit)+'</small><small>'+escape(sourceLabel)+'</small></figcaption></a></figure>';});
+  const moreRouteLabel={he:'עוד תיעוד מקורי',en:'More original records',ru:'Другие оригинальные материалы',ar:'المزيد من التوثيق الأصلي'}[l];
+  const previewCount=layout==='evidence'?2:4;
+  const routePreview=scenes.slice(0,previewCount).join('');
+  const routeMore=scenes.length>previewCount?'<details class="route-more"><summary>'+escape(moreRouteLabel)+' ('+(scenes.length-previewCount)+')</summary><div class="route-scenes route-scenes-expanded">'+scenes.slice(previewCount).join('')+'</div></details>':'';
+  const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes route-scenes-preview">'+routePreview+'</div>'+routeMore+filmStrip(route,l)+'</section>';
   const main=h.match(/<main\b[^>]*>/i);assert.ok(main,route);let boundary=main.index+main[0].length;
   if(Object.hasOwn(utilityRoutes,route)){
     // Do not put a film wall ahead of a form, dashboard or conversation entry.
     const close=h.lastIndexOf('</main>');assert.ok(close>boundary,route+' main close');
     boundary=close;
   }
-  h=(h.slice(0,boundary)+section+h.slice(boundary)).replace('</head>',routeCss+worldCss+filmCss+matteArchiveCss+'</head>');
+  h=(h.slice(0,boundary)+section+h.slice(boundary)).replace('</head>',routeCss+worldCss+filmCss+matteArchiveCss+"<style data-seven-progressive-discovery>.seven-route-editorial .route-more{margin-block:1rem;border-block-start:1px solid var(--world-accent,#f1cb81)}.seven-route-editorial .route-more summary{min-height:48px;padding:.8rem .65rem;cursor:pointer;color:var(--world-accent,#f1cb81);font-weight:700;line-height:1.5}.seven-route-editorial .route-more summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}.seven-route-editorial .route-more[open] summary{margin-block-end:1rem}@media(max-width:700px){.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes figure{grid-column:auto!important;grid-row:auto!important}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes-preview figure:first-child{grid-column:1/-1!important}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes img{aspect-ratio:4/3!important;object-fit:contain!important;max-height:180px}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes-preview figure:first-child img{max-height:280px}.seven-route-editorial .route-scenes figcaption{font-size:.88rem;line-height:1.35}.seven-route-editorial .route-scenes figure>a{padding-block-end:.25rem}}</style>"+'</head>');
   await fs.writeFile(file,h,'utf8');
  }
  }

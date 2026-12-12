@@ -103,6 +103,16 @@ test('Every canonical editorial world has multiple original source-linked visual
       const ids=[...block.matchAll(/data-route-media-id="([^"]+)"/g)].map(m=>m[1]);
       assert.ok(ids.length>=2,prefix+route);
       assert.equal(new Set(ids).size,ids.length);
+      const preview=block.match(/<div class="route-scenes route-scenes-preview">([\s\S]*?)<\/div>/)?.[1];
+      assert.ok(preview,prefix+route+' preview exists');
+      const limit=block.includes('data-layout="evidence"')?2:4;
+      const previewIds=[...preview.matchAll(/data-route-media-id="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(previewIds,ids.slice(0,limit),prefix+route+' bounded first view');
+      const more=block.match(/<details class="route-more">([\s\S]*?)<\/details>/);
+      if(ids.length>limit){
+        assert.ok(more,prefix+route+' accessible closed disclosure');
+        assert.deepEqual([...more[1].matchAll(/data-route-media-id="([^"]+)"/g)].map(m=>m[1]),ids.slice(limit));
+      }else assert.equal(more,null);
       original??=ids;
       assert.deepEqual(ids,original,prefix+route+' source parity');
       for(const id of ids){
@@ -155,6 +165,12 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       const cards=[...html.matchAll(/<a data-route-archive-id="([^"]+)" href="([^"]+)"[^>]*><span class="film-poster"><img src="([^"]+)"[^>]*loading="lazy"[^>]*>/g)];
       assert.ok(cards.length>=2,prefix+route);
       const ids=cards.map(m=>m[1]);
+      if(!route){
+        assert.equal(ids.length,18);
+        const links=[...html.matchAll(/href="#(films-[a-z]+)"/g)].map(m=>m[1]);
+        assert.equal(new Set(links).size,6);
+        for(const link of links) assert.ok(html.includes('id="'+link+'"'));
+      }
       assert.equal(new Set(ids).size,ids.length);
       reference??=ids;
       assert.deepEqual(ids,reference,prefix+route+' source parity');
@@ -170,6 +186,7 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       }
     }
   }
-  assert.equal(seen.size,21);
+  assert.equal(seen.size,32);
+  for (const video of ['qOt4MSs7aOg','1kanO9dQCvU','fZklLCu7jKc','hDcKJ46PBJ4','O3v309CA4ao','Q768zYsm7Cg','iJyEgWnGA5M','5th6T8wIYWk']) assert.ok(seen.has(video), 'Missing expanded archive source '+video);
   assert.ok(placements>=300);
 });
