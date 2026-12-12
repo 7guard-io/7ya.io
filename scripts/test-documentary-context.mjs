@@ -166,9 +166,9 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       assert.ok(cards.length>=2,prefix+route);
       const ids=cards.map(m=>m[1]);
       if(!route){
-        assert.equal(ids.length,18);
+        assert.equal(ids.length,24);
         const links=[...html.matchAll(/href="#(films-[a-z]+)"/g)].map(m=>m[1]);
-        assert.equal(new Set(links).size,6);
+        assert.equal(new Set(links).size,8);
         for(const link of links) assert.ok(html.includes('id="'+link+'"'));
       }
       assert.equal(new Set(ids).size,ids.length);
@@ -186,7 +186,7 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       }
     }
   }
-  assert.equal(seen.size,37);
+  assert.equal(seen.size,39);
   for (const video of ['qOt4MSs7aOg','1kanO9dQCvU','fZklLCu7jKc','hDcKJ46PBJ4','O3v309CA4ao','Q768zYsm7Cg','iJyEgWnGA5M','5th6T8wIYWk']) assert.ok(seen.has(video), 'Missing expanded archive source '+video);
   assert.ok(placements>=300);
 });
