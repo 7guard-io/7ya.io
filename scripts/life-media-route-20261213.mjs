@@ -407,7 +407,11 @@ const scenes = [
       ru: ['Разговор продолжается', 'Личный сайт должен оставлять место для ответа и встречи'],
       ar: ['الحوار ما زال مفتوحاً', 'هنا مجال للرد واللقاء']
     }
-  }
+  },
+  {"chapter":"origin","image":"/assets/recordings/zB-Q1QawmZo.jpg","href":"https://www.youtube.com/watch?v=zB-Q1QawmZo","source":"Igor Vepretski · YouTube","text":{"he":["איך מרגישה הגירה","קטע אישי מהערוץ שלי"],"en":["What it feels like to immigrate","A personal clip from my channel"],"ru":["Как ощущается иммиграция","Личный фрагмент с моего канала"],"ar":["كيف تبدو تجربة الهجرة","مقطع شخصي من قناتي"]}},
+  {"chapter":"voice","image":"/assets/recordings/XmJOj1vzBlQ.jpg","href":"https://www.youtube.com/watch?v=XmJOj1vzBlQ","source":"Igor Vepretski · Mishgal · 2025-01-14","text":{"he":["חינוך, חברה ופוליטיקה — שיחה עם משעל","19:20 · ראיון מלא"],"en":["Education, society and politics with Mishgal","19:20 · Full interview"],"ru":["Об образовании, обществе и политике с Мишгалем","19:20 · Полное интервью"],"ar":["حوار مع مشعال عن التعليم والمجتمع والسياسة","19:20 · المقابلة الكاملة"]}},
+  {"chapter":"starton","image":"/assets/recordings/ZbJOUaNPmD8.jpg","href":"https://www.youtube.com/watch?v=ZbJOUaNPmD8","source":"Igor Vepretski · StartOn · upload 2026-09-24","text":{"he":["StartOn בבית הנשיא — מהארכיון","0:37 · תיעוד מהערוץ שלי"],"en":["StartOn at the President’s Residence, from the archive","0:37 · Footage from my channel"],"ru":["StartOn в резиденции президента: из архива","0:37 · Запись с моего канала"],"ar":["StartOn في مقر الرئيس، من الأرشيف","0:37 · تسجيل من قناتي"]}},
+  {"chapter":"music","image":"/assets/recordings/g9sibxfsjys.jpg","href":"https://www.youtube.com/watch?v=g9sibxfsjys","source":"Igor Vepretski · 2023-10-23","text":{"he":["הרעיון לאלבום היפ־הופ עם נוער בסיכון","1:00 · רעיון ליצירה, לא טענה על השלמת המיזם"],"en":["An idea for a hip-hop album with young people at risk","1:00 · A creative idea, not a claim of completion"],"ru":["Идея хип-хоп-альбома с подростками в трудной ситуации","1:00 · Творческий замысел, а не утверждение о завершении"],"ar":["فكرة ألبوم هيب هوب مع شباب في ظروف صعبة","1:00 · فكرة إبداعية وليست ادعاء بإتمام المشروع"]}}
 ];
 
 
