@@ -119,3 +119,15 @@ test('creator without AI is a clearly labeled editable local template with thema
   assert.match(data.reply,/Slide 7/);
   assert.ok(data.tools.some(tool=>tool.href==='https://www.canva.com/'));
 });
+
+const {onRequestPost: growthPost}=await import('../functions/api/guide.js?recovered-growth');
+test('Growth OS next action is optional and validated without storing memories', async()=>{
+  for(const growth of [{stage:'act',nextAction:'Draft one paragraph.'},{stage:'invented',nextAction:'Invalid'},{stage:'plan',nextAction:'x'.repeat(301)},null]){
+    const env={AI:{run:async()=>({response:{reply:'Here is one suggestion.',growth,memoryCandidate:{content:'Never persist this'}}})}};
+    const response=await growthPost({request:request({message:'Help me plan a small project',locale:'en'}),env});
+    assert.equal(response.status,200);
+    const data=await response.json();
+    assert.deepEqual(data.growth,growth?.stage==='act'?growth:null);
+    assert.equal(data.memoryCandidate,undefined);
+  }
+});
