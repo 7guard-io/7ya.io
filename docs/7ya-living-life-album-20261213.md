@@ -40,3 +40,10 @@ P2: cross-world search, discovery, accessible AI references and actionable commu
 - Production deployment requires the explicit release trigger; this document does not grant it.
 
 This contract documents the approved product direction, not completion of all phases.
+
+## Film and counter refresh
+
+- For each candidate, check the original public YouTube publication and channel, embed availability, publication date, poster and privacy. Add an individually cleared entry to `data/reviewed-story-films.json` only after the public impact catalog contains the same owned ID. Store the SHA-256 of the reviewed hqdefault.jpg bytes, four editorial titles, topic and review date. The date on a card refers to publication. Exclude private, restricted and unreviewed material. A changed or removed poster needs a fresh review.
+- Keep the order of the editorial manifest. The build creates the home strip and topic-specific chapter selections, and sorts `/feeds/films.xml` by publication time. Use the film URL for attribution. Repeated appearances across chapters count as one publication. The browser starts a single film or a playlist of filtered results only after a visitor chooses it.
+- The next approved Metricool refresh needs one new sanitized `knowledge/metricool-public-tiktok-snapshot-YYYYMMDD.json` with the same schema as 20261213. Retain earlier observations. The adapter validates that the newest snapshot covers the same 118 canonical posts as 20261210 and rejects unknown fields, gaps, duplicates and invalid counters. A failed build leaves the deployed observation in place. Preserve the read-only collection and review process in the Metricool ADR.
+- Run `npm run ci:local` and `npm run release:gate`. Check the preview in all four languages on desktop and mobile. Check thumbnail delivery, filtered playback, original links, chapter actions and feed separately. An embed loading is insufficient evidence of playback. Production requires the existing owner trigger.

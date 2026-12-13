@@ -1,19 +1,57 @@
-// Metricool connected TikTok account, fetched 2026-12-10. Only IDs already published in the reviewed impact archive.
-// No credentials, tracking parameters, profile metadata or captions.
-export const snapshotDate = '2026-12-10';
-const rows = [["7712934825845427477",559,20,2,5],["7711613838319209749",379,6,0,0],["7710680765922643220",514,18,0,1],["7704679704673996053",91945,4517,199,1633],["7702026789748591892",1007,11,1,0],["7701782471444024596",1725,42,1,8],["7701344075357752597",1330,16,3,3],["7700168727408446741",26928,605,170,104],["7700106827287022869",17650,346,168,31],["7699890708437568788",1072,17,2,2],["7699822085950049556",2358,70,16,3],["7699433405192080661",7,0,0,0],["7699394131935644949",1272,12,0,0],["7699135814269160724",1196,10,0,1],["7698735988335594772",1235,15,0,1],["7698721094726847765",1295,37,8,0],["7698669254337482004",1019,14,0,0],["7698381899739303189",768,6,0,1],["7698374888335166740",935,15,0,2],["7698295936035933460",647,6,1,1],["7698267609883577621",590,4,1,0],["7698000665896946964",7287,411,70,19],["7697937536995429638",643,9,0,0],["7697724196037643541",558,6,1,0],["7697639659031022868",711,13,1,0],["7697619969307135252",1818,8,0,2],["7697550790751276308",696,11,2,0],["7697512930916535573",708,13,0,1],["7697297977181834513",889,11,1,1],["7697195455079402772",332,3,0,0],["7697169063897746694",415,10,0,0],["7696990562976550164",1241,26,2,6],["7696906457761189140",478,4,0,0],["7696901039320042753",2189,67,5,2],["7696800038189616405",353,3,1,0],["7696613136115305780",466,7,0,2],["7696447585745128724",313,5,0,0],["7696408350501653781",260,3,4,0],["7696389204883836161",427,12,0,2],["7696194134977105173",428,8,0,0],["7696094617737071892",561,10,0,0],["7696073235619745030",542,12,0,0],["7695912672201608468",286,3,0,0],["7695862495684087060",339,4,0,0],["7695842225170713876",440,13,0,0],["7695707846750604550",348,5,0,0],["7695508346824150293",522,15,2,0],["7695486363172441364",11848,849,138,42],["7695470867605720341",297,6,0,0],["7695320010985704710",339,8,0,0],["7695136083071257876",268,5,0,0],["7695097208877665557",311,7,0,0],["7695047927219162388",292,7,0,0],["7695006690285980948",170,4,1,0],["7694995052371791125",298,10,0,1],["7694982855948078357",330,7,0,0],["7694956417446333716",196,8,0,0],["7694767319242902805",213,9,0,0],["7694757068930272532",179,4,0,0],["7694611516628159764",206,6,0,1],["7694594884325395718",328,8,1,0],["7694581156041231637",345,4,1,0],["7694556348855405844",207,9,0,3],["7694382116468952340",189,5,0,0],["7694305802156248340",159,4,0,0],["7694279813191830804",221,8,0,0],["7694243318460468500",148,5,0,0],["7694219802096766209",194,9,1,0],["7694040852187876628",216,7,1,0],["7694014732545592596",187,6,0,0],["7693995964297645332",219,6,0,0],["7693810349316869397",229,14,0,0],["7693660418191084821",232,12,1,0],["7693643373680348436",255,11,0,2],["7693630651215645972",215,7,0,0],["7693527229720038676",217,11,0,1],["7692857758118432020",368,8,2,0],["7692823840795249940",445,25,1,4],["7689364527921581313",673,32,1,0],["7683551768625564946",782,16,1,1],["7659693499205340437",456,10,0,0],["7659488319222418708",474,8,0,0],["7659361546769829141",674,20,2,1],["7657146536790478101",537,19,1,0],["7656406477921357076",476,26,0,3],["7653793755757169941",850,23,4,2],["7650580162756513045",717,23,0,0],["7650534474920332565",726,21,6,0],["7650474369457720596",855,15,0,3],["7650470198306213141",735,30,0,4],["7649794298229148948",617,17,4,1],["7649404354545437973",607,12,0,2],["7639402524558101781",880,29,7,4],["7639282215087738133",740,20,5,0],["7638959410114546965",1218,42,6,4],["7638931708779302164",1061,19,1,1],["7638147361847397653",844,22,0,1],["7634559046632230165",548,21,0,0],["7634075155861343509",597,21,4,7],["7634068250157993237",426,14,0,1],["7633532135948700949",1235,41,2,0],["7633393184558664980",21470,1455,89,30],["7633376290632125717",2765,53,7,3],["7631091912480427284",808,13,4,1],["7630592258869349653",41399,1305,30,173],["7629459311005142292",1072,21,2,1],["7629376770701151508",950,11,1,1],["7628657480716848405",985,12,2,0],["7628611462260362516",734,9,0,1],["7628252627519819029",188,1,0,0],["7627572380952481044",1145,19,6,2],["7627138200363945236",252,7,2,0],["7627122747738443029",924,32,6,0],["7626702379626417428",1048,25,6,2],["7626665912090807572",1102,22,2,0],["7626483975611010324",780,16,2,3],["7626430161449209109",1001,19,0,0],["7626430102909357333",890,23,0,3]];
-const byId = new Map(rows.map(([id,views,likes,comments,shares])=>[id,{views,likes,comments,shares}]));
+// Build only. A missing or partial provider export must never erase the last valid snapshot.
+import { readFileSync, readdirSync } from 'node:fs';
+const load = date => JSON.parse(readFileSync(new URL(
+  '../knowledge/metricool-public-tiktok-snapshot-' + date + '.json', import.meta.url
+), 'utf8'));
+// Only checked-in snapshots are considered. The December 10 list pins the
+// public identities. One additional dated file updates every projection.
+const previous = load('20261210');
+const dates = readdirSync(new URL('../knowledge/', import.meta.url))
+  .flatMap(name=>name.match(/^metricool-public-tiktok-snapshot-(\d{8})\.json$/)?.slice(1) || [])
+  .filter(date=>date >= '20261213').sort();
+if (dates[0] !== '20261213') throw Error('Missing approved TikTok snapshot');
+const latest = dates.at(-1);
+const current = load(latest);
+if (current.retrieved_at?.replaceAll('-', '') !== latest) throw Error('TikTok snapshot date mismatch');
+
+export function reviewedCounters(next, prior) {
+  const date = next.retrieved_at;
+  const valid = d => /^\d{4}-\d\d-\d\d$/.test(d) && new Date(d).toISOString().slice(0,10) === d;
+  if (!valid(date) || !valid(prior.retrieved_at) || date <= prior.retrieved_at) throw Error('Invalid observation date');
+  if (next.schema_version!==1 || next.source!==prior.source || next.policy!==prior.policy ||
+      Object.keys(next).some(k=>!['schema_version','retrieved_at','source','policy','records','query_period'].includes(k)) ||
+      !Array.isArray(next.query_period) || next.query_period.length!==2 || !valid(next.query_period[0]) ||
+      next.query_period[0]>date || next.query_period[1]!==date) throw Error('Invalid snapshot metadata');
+  const allowed = new Set(prior.records.map(r => r.url));
+  if (allowed.size!==118 || allowed.size!==prior.records.length) throw Error('Invalid TikTok allowlist');
+  const result = new Map();
+  for (const row of next.records) {
+    const id = /^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/(\d{18,20})$/.exec(row.url)?.[1];
+    if (!id || !allowed.delete(row.url) || row.metric_as_of !== date ||
+        row.metric_source !== 'TikTok via Metricool' || Object.keys(row).some(k =>
+          !['url','metric_as_of','metric_source','metrics'].includes(k))) throw Error('Unapproved TikTok observation');
+    const keys = ['views','likes','comments','shares'];
+    if (!row.metrics || Object.keys(row.metrics).length !== keys.length || keys.some(k =>
+      !Number.isSafeInteger(row.metrics[k]) || row.metrics[k] < 0)) throw Error('Invalid TikTok counters');
+    result.set(id, row.metrics);
+  }
+  if (!result.size || allowed.size) throw Error('Incomplete TikTok coverage');
+  return result;
+}
+const byId = reviewedCounters(current, previous);
+export const snapshotDate = current.retrieved_at;
+
 export function refreshPublishedTikTok(records) {
   return records.map(row=>{
     const metrics=byId.get(row.id);
-    if(!metrics||row.platform!=='TikTok'||row.source!=='TikTok via Metricool'||row.owned===false||row.asOf>=snapshotDate||row.url!=='https://www.tiktok.com/@igor.vepretski/video/'+row.id)return row;
+    if(!metrics||row.platform!=='TikTok'||row.source!=='TikTok via Metricool'||row.owned===false||row.private===true||row.archive_only===true||row.asOf>=snapshotDate||row.url!=='https://www.tiktok.com/@igor.vepretski/video/'+row.id)return row;
     return {...row,asOf:snapshotDate,metrics:{...metrics}};
   });
 }
 
 // Shared public projection adapter: update only an already-selected owned public post.
 export function refreshPublicSocialMetric(row) {
-  if(row.platform!=='TikTok'||row.owned!==true||row.archive_only===true||row.metric_as_of>=snapshotDate)return row;
+  if(row.platform!=='TikTok'||row.owned!==true||row.private===true||row.archive_only===true||row.metric_as_of>=snapshotDate)return row;
   const id=String(row.url||'').match(/^https:\/\/www\.tiktok\.com\/@igor\.vepretski\/video\/(\d{18,20})$/)?.[1];
   const metrics=byId.get(id);
   return metrics?{...row,metric_as_of:snapshotDate,metric_source:'TikTok via Metricool',metrics:{...metrics}}:row;

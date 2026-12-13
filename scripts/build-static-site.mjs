@@ -1,3 +1,4 @@
+import { installStoryFilms } from './story-films.mjs';
 import { installProfessionalDossier } from './professional-dossier-20261213.mjs';
 import { installPublicConversation } from './public-conversation-pilot.mjs';
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
@@ -398,6 +399,7 @@ for (const locale of ['en','ru','ar']) {
 }
 
 await installProfessionalDossier(output);
+await installStoryFilms(output);
 
 const deploymentMeta = {
   schema_version: 1,

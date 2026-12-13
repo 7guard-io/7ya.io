@@ -1,3 +1,4 @@
+import {viralFront} from './viral-front-20261213.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compactHomepage,topLevelChildren,humanOpening,recognitionPanel,lifePremiere} from './compact-personal-experience.mjs';
@@ -477,3 +478,7 @@ test('StartOn field notes remains discoverable, source-linked and opt-in',async(
 });
 
 test('six authentic premiere scenes precede profile copy in all locales',()=>{const hero='<section data-first-fold-life id="home"><div class="hero-copy" lang="he" dir="rtl"><p class="eyebrow">Intro</p><h1 id="home-title">Person</h1><p class="mobile-home-intro">Intro</p></div><figure class="portrait"><img src="/assets/igor-home-portrait-20260712.webp"></figure></section>';for(const l of ['he','en','ru','ar']){const p=lifePremiere(l),h=humanOpening(hero,l);assert.equal((p.match(/data-premiere-kind=/g)||[]).length,6);assert.ok(h.indexOf('data-life-premiere')<h.indexOf('class="hero-copy" lang='));assert.ok(p.includes('AE5hDzLM5XU'));assert.ok(p.includes('O3v309CA4ao'));assert.ok(p.includes('starton-president-hall.webp'));assert.ok(p.includes('legacy-holon-newspaper-cover.webp'));assert.ok(!p.includes('<iframe'));}});
+
+test('viral highlights preserve twelve source links and five networks without inventing images or a shared ranking',()=>{for(const locale of ['he','en','ru','ar']){const h=viralFront(locale);assert.equal((h.match(/data-viral-id=/g)||[]).length,12);for(const p of ['YouTube','Instagram','TikTok','Facebook','LinkedIn'])assert.ok(h.includes(p));assert.ok(h.includes('data-viral-id=\"DMG-001\"'));assert.ok(h.includes('2026-08-19'));assert.equal((h.match(/<img /g)||[]).length,4);assert.doesNotMatch(h,/<iframe/);}});
+
+test('viral showcase does not truncate existing hero section contracts',()=>{const h=viralFront('he');assert.doesNotMatch(h,/<\/?(?:section|footer)\b/);assert.match(h,/role="region"/);});
