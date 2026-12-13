@@ -190,3 +190,38 @@ test('Every canonical page exposes additional exact contextual film sources, wit
   for (const video of ['qOt4MSs7aOg','1kanO9dQCvU','fZklLCu7jKc','hDcKJ46PBJ4','O3v309CA4ao','Q768zYsm7Cg','iJyEgWnGA5M','5th6T8wIYWk']) assert.ok(seen.has(video), 'Missing expanded archive source '+video);
   assert.ok(placements>=300);
 });
+
+
+test('Recovered public portfolio films are available in the intended worlds and preserve source identity',async()=>{
+ const routes={
+  journey:["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw"],
+  starton:["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw"],
+  speaker:["R_zfXdJ5URU","HtQtsRF0tmw"],
+  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA"],
+  influence:["5SFPoRsI7U8","2fTGH_s_btw"],
+  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys"]
+ };
+ const impact=JSON.parse(await fs.readFile('knowledge/impact-public-posts-20261205.json','utf8'));
+ const approved=new Set(Object.values(routes).flat());
+ let added=0;
+ for(const [route,expected] of Object.entries(routes)){
+  for(const locale of ['','en/','ru/','ar/']){
+   const html=await fs.readFile('dist/'+locale+route+'/index.html','utf8');
+   for(const id of expected){
+    assert.ok(impact.records.some(r=>r.platform==='YouTube'&&r.id===id&&r.url==='https://www.youtube.com/watch?v='+id));
+    const links=[...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m=>m[1].replace(/&amp;/g,'&'));
+    assert.ok(links.some(href=>{try{const u=new URL(href);return ['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)&&(u.searchParams.get('v')===id||u.pathname==='/shorts/'+id||(u.hostname==='youtu.be'&&u.pathname==='/'+id))}catch{return false}}),locale+route+' missing original source link '+id);
+   }
+   const cards=[...html.matchAll(/<a data-portfolio-video-id="([^"]+)" href="([^"]+)"[^>]*><span class="film-poster"><img src="([^"]+)"/g)];
+   const ids=cards.map(m=>m[1]);
+   assert.equal(ids.length,new Set(ids).size);
+   for(const [,id,url,poster] of cards){
+    assert.ok(approved.has(id)&&expected.includes(id),locale+route+' unexpected film '+id);
+    assert.equal(url,'https://www.youtube.com/watch?v='+id);
+    assert.equal(poster,'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
+   }
+   added+=cards.length;
+  }
+ }
+ assert.ok(added>0,'Recovery must render actual new contextual cards, not only catalog entries');
+});
