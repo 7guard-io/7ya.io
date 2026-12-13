@@ -60,4 +60,50 @@
     updateFromScroll();
   }
   activate(0);
+
+  // A visitor's path: keep the original documentary intact and offer optional next steps.
+  // No account, tracking, personal-data capture, or forced quiz.
+  const lang = document.documentElement.lang.split('-')[0];
+  const journeyCopy = {
+    he: { moments: ['הכרת רגעים מהחיים שלי.','מה חיבר ביניהם?','למסלול שלי'], story: ['אולי משהו בדרך שלי מוכר גם לך.','אפשר לדבר על זה, או להמשיך לראות מה עשיתי עם זה.','לשיחה עם 7YA','לפרק העשייה'], now: ['ומה הפרק הבא שלך?','קח רעיון אחד והפוך אותו לצעד מעשי.','לבנות את הדרך שלי','לחזור לאלבום'] },
+    en: { moments: ['You have seen moments from my life.','What connects them?','Explore my journey'], story: ['Maybe something in my story feels familiar.','Talk it through, or see what I did with those experiences.','Talk with 7YA','See the work'], now: ['What is your next chapter?','Take one idea and turn it into a practical step.','Build my own path','Return to the album'] },
+    ru: { moments: ['Вы увидели моменты моей жизни.','Что их связывает?','Мой жизненный путь'], story: ['Возможно, что-то в моей истории вам знакомо.','Обсудите это или посмотрите, во что превратился мой опыт.','Поговорить с 7YA','Посмотреть проекты'], now: ['Какой будет ваша следующая глава?','Возьмите одну идею и превратите её в конкретный шаг.','Построить свой путь','Вернуться к альбому'] },
+    ar: { moments: ['شاهدتم لحظات من حياتي.','ما الذي يربط بينها؟','استكشفوا مسيرتي'], story: ['ربما تجدون شيئاً مألوفاً في قصتي.','تحدثوا عنه، أو شاهدوا كيف تحولت تجاربي إلى عمل.','تحدثوا مع 7YA','شاهدوا العمل'], now: ['ما فصلكم القادم؟','حوّلوا فكرة واحدة إلى خطوة عملية.','ابنوا مساركم','العودة إلى الألبوم'] }
+  };
+  const locale = Object.hasOwn(journeyCopy, lang) ? lang : 'en';
+  const localized = journeyCopy[locale];
+  const prefix = locale === 'he' ? '' : '/' + locale;
+  const handoffs = [
+    { id: 'personal-moments', copy: localized.moments, destinations: ['#story'] },
+    { id: 'story', copy: localized.story, destinations: [prefix + '/talk/', '#work'] },
+    { id: 'now', copy: localized.now, destinations: [prefix + '/create/', '#home'] }
+  ];
+  handoffs.forEach(({id, copy, destinations}) => {
+    const section = document.getElementById(id);
+    if (!section || section.nextElementSibling?.dataset.journeyHandoff === id) return;
+    const handoff = document.createElement('aside');
+    handoff.className = 'life-album-handoff';
+    handoff.dataset.journeyHandoff = id;
+    const heading = document.createElement('h3');
+    heading.id = 'life-album-handoff-' + id;
+    heading.textContent = copy[0];
+    handoff.setAttribute('aria-labelledby', heading.id);
+    const description = document.createElement('p');
+    description.textContent = copy[1];
+    const words = document.createElement('div');
+    words.append(heading, description);
+    const actions = document.createElement('div');
+    actions.className = 'life-album-handoff-actions';
+    destinations.forEach((destination, index) => {
+      if (destination.startsWith('#') && !document.getElementById(destination.slice(1))) return;
+      const link = document.createElement('a');
+      link.href = destination;
+      link.textContent = copy[index + 2];
+      if (index === 0) link.className = 'life-album-handoff-primary';
+      actions.append(link);
+    });
+    if (!actions.childElementCount) return;
+    handoff.append(words, actions);
+    section.after(handoff);
+  });
 })();
