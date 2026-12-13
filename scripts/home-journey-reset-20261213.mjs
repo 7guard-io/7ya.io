@@ -118,9 +118,9 @@ function matchOne(source, expression, label) {
 }
 
 function reframe(html, locale) {
-  const mainMatch = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i);
+  const mainMatch = html.match(/(<main\\b[^>]*>)([\\s\\S]*?)(<\\/main>)/i);
   if (!mainMatch) throw new Error('Home reframe missing main for ' + locale);
-  const current = mainMatch[0];
+  const current = mainMatch[2];
   const hero = matchOne(current, /<section\b[^>]*\bid=["']home["'][^>]*>[\s\S]*?<\/section>/i, 'hero');
   const album = matchOne(current, /<nav\b[^>]*class=["'][^"']*life-album-index[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, 'life album index');
   const firstPerson = matchOne(current, /<section\b[^>]*class=["'][^"']*first-person-video[^"']*["'][^>]*>[\s\S]*?<\/section>/i, 'first person video');
@@ -128,8 +128,8 @@ function reframe(html, locale) {
   let remainder = current;
   for (const fragment of [hero, album, firstPerson, moments]) remainder = remainder.replace(fragment, '');
   const archive = '<details class="home-deep-archive" data-home-deep-archive><summary><span>' + copy[locale].archiveLabel + '</span><small>' + copy[locale].archiveText + '</small></summary><div class="home-deep-archive-body">' + remainder + '</div></details>';
-  const next = '<main>' + hero + album + firstPerson + moments + block(locale) + archive + '</main>';
-  return html.replace(current, next);
+  const next = mainMatch[1] + hero + album + firstPerson + moments + block(locale) + archive + mainMatch[3];
+  return html.replace(mainMatch[0], next);
 }
 
 export async function installPersonalLifeRoute(output) {
