@@ -95,11 +95,23 @@ const allowedTopLevel = new Set([
   'deploy-meta.json',
   'llms-full.txt',
   'feed.xml',
+  'feeds',
 ]);
 
 for (const entry of await fs.readdir(output)) {
   if (!allowedTopLevel.has(entry)) fail(`unexpected top-level artifact entry ${entry}`);
 }
+
+// A new public directory is limited to four explicitly generated RSS editions.
+const expectedGlobalFeeds=['life.xml','music.xml','research.xml','starton.xml'];
+try {
+ const actual=(await fs.readdir(path.join(output,'feeds'),{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name));
+ if(actual.length!==expectedGlobalFeeds.length||actual.some((e,i)=>!e.isFile()||e.name!==expectedGlobalFeeds[i]))fail('global feed directory contains unexpected entries');
+ for(const name of expectedGlobalFeeds){
+  const xml=await fs.readFile(path.join(output,'feeds',name),'utf8');
+  if(!xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')||!xml.includes('<rss version="2.0"')||!xml.includes('href="https://7ya.io/feeds/'+name+'"')||!xml.includes('<item>'))fail('invalid global RSS edition '+name);
+ }
+}catch(e){fail('global feed directory missing or unreadable: '+e.message);}
 
 const deploymentMeta = JSON.parse(await fs.readFile(path.join(output, 'deploy-meta.json'), 'utf8'));
 if (deploymentMeta.schema_version !== 1 || deploymentMeta.artifact !== '7ya-static-site') fail('deployment metadata artifact mismatch');
