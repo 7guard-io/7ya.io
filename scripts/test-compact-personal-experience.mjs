@@ -384,6 +384,11 @@ test('recognition is visible in the human opening with dated external evidence a
  }
 });
 
+test('defining moments headings preserve all four original localized strings',()=>{
+ const expected={"he":"רגעים משמעותיים · ראיונות, כתבות והשפעה","en":"Defining moments · interviews, press and impact","ru":"Ключевые моменты · интервью, пресса и влияние","ar":"لحظات مفصلية · مقابلات وصحافة وتأثير"};
+ for(const [locale,label] of Object.entries(expected)){const h=recognitionPanel(locale);assert.ok(h.includes('<h3 class="viral-recognition-label">'+label+'</h3>'),locale);}
+});
+
 test('recognition answers the visitor before exposing the full source trail',()=>{
  for(const locale of ['he','en','ru','ar']){
   const prefix=locale==='he'?'/':'/'+locale+'/';
