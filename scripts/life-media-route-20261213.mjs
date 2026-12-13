@@ -408,6 +408,192 @@ const scenes = [
   }
 ];
 
+
+const streamItem = (chapter, image, href, source, text) => ({ chapter, image, href, source, text });
+
+const streamScenes = [
+  streamItem('origin', '/assets/igor-hero-20260715.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
+    he: ['האדם בפריים פתוח', 'דיוקן אישי שמכניס אותנו למסע לפני ההקשר.'],
+    en: ['The person in an open frame', 'A personal portrait that enters the journey before the context.'],
+    ru: ['Человек в открытом кадре', 'Личный портрет, который вводит в путь до контекста.'],
+    ar: ['الإنسان في إطار مفتوح', 'صورة شخصية تفتح الطريق قبل السياق.']
+  }),
+  streamItem('service', '/assets/personal-hero-20260716/igor-public-service.webp', '/talk/', '7YA ORIGINAL · PUBLIC SERVICE', {
+    he: ['נוכחות בשירות הציבורי', 'עוד שכבה של עבודה, אחריות וקול שנבנה בשטח.'],
+    en: ['Presence in public service', 'Another layer of work, responsibility and a voice built in the field.'],
+    ru: ['Присутствие в общественной службе', 'Ещё один слой работы, ответственности и голоса, созданного в поле.'],
+    ar: ['الحضور في الخدمة العامة', 'طبقة أخرى من العمل والمسؤولية والصوت الذي بُني في الميدان.']
+  }),
+  streamItem('origin', '/assets/infostory/01-origins.webp', '/igor-vepretski/', '7YA ORIGINAL · INFOSTORY', {
+    he: ['01 · מקורות', 'הפרק הראשון של האלבום: מאיפה מתחילים לספר אדם?'],
+    en: ['01 · Origins', 'The first chapter of the album: where does a person story begin?'],
+    ru: ['01 · Истоки', 'Первая глава альбома: с чего начинается история человека?'],
+    ar: ['01 · الجذور', 'الفصل الأول من الألبوم: من أين تبدأ قصة الإنسان؟']
+  }),
+  streamItem('voice', '/assets/infostory/02-public-voice.webp', '/media/', '7YA ORIGINAL · INFOSTORY', {
+    he: ['02 · קול ציבורי', 'המדיה היא גם במה, וגם דרך להישאר בשיחה.'],
+    en: ['02 · Public voice', 'Media is both a stage and a way to stay in the conversation.'],
+    ru: ['02 · Публичный голос', 'Медиа — это и сцена, и способ оставаться в разговоре.'],
+    ar: ['02 · الصوت العام', 'الإعلام منصة وطريقة للبقاء داخل الحوار.']
+  }),
+  streamItem('music', '/assets/infostory/03-creator-night.webp', '/media/', '7YA ORIGINAL · INFOSTORY', {
+    he: ['03 · לילה של יצירה', 'החיים אינם רק תפקידים; יש בהם גם קצב, ניסוי ודמיון.'],
+    en: ['03 · Creator night', 'Life is not only roles; it also has rhythm, experiment and imagination.'],
+    ru: ['03 · Ночь творчества', 'Жизнь — это не только роли, но и ритм, эксперимент и воображение.'],
+    ar: ['03 · ليلة إبداع', 'الحياة ليست أدواراً فقط؛ فيها إيقاع وتجربة وخيال.']
+  }),
+  streamItem('research', '/assets/infostory/04-force-system.webp', '/research/', '7YA ORIGINAL · INFOSTORY', {
+    he: ['04 · כוח ומערכת', 'השאלה שמחברת בין החוויה האישית לעבודה המחקרית.'],
+    en: ['04 · Force and system', 'The question connecting personal experience with research work.'],
+    ru: ['04 · Сила и система', 'Вопрос, соединяющий личный опыт с исследовательской работой.'],
+    ar: ['04 · القوة والنظام', 'السؤال الذي يربط التجربة الشخصية بالبحث.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/resonant-self-cover.jpg', '/research/', '7YA ORIGINAL · RESEARCH COVER', {
+    he: ['העצמי המהדהד', 'פריים מתוך שכבת המחקר והכתיבה של 7YA.'],
+    en: ['The resonant self', 'A frame from the 7YA research and writing layer.'],
+    ru: ['Резонирующее «я»', 'Кадр из исследовательского и авторского слоя 7YA.'],
+    ar: ['الذات الرنانة', 'إطار من طبقة البحث والكتابة في 7YA.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/strategic-sedation-manuscript.jpg', '/research/', '7YA ORIGINAL · MANUSCRIPT', {
+    he: ['כתב יד אסטרטגי', 'המחקר נשאר מחובר לחומר שממנו הוא נבנה.'],
+    en: ['Strategic manuscript', 'Research stays connected to the material from which it is built.'],
+    ru: ['Стратегическая рукопись', 'Исследование остаётся связано с материалом, из которого создано.'],
+    ar: ['مخطوط استراتيجي', 'يبقى البحث مرتبطاً بالمادة التي بُني منها.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/strategic-sedation-release.jpg', '/research/', '7YA ORIGINAL · PUBLICATION RELEASE', {
+    he: ['פרסום יוצא לאור', 'עוד נקודת כניסה לרעיונות, למסמכים ולשאלות הפתוחות.'],
+    en: ['A publication released', 'Another entry point to ideas, documents and open questions.'],
+    ru: ['Публикация выходит', 'Ещё одна точка входа в идеи, документы и открытые вопросы.'],
+    ar: ['إصدار منشور', 'مدخل آخر إلى الأفكار والوثائق والأسئلة المفتوحة.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/supernoah-carousel-01-ark.jpg', '/research/', '7YA ORIGINAL · SUPERNOAH', {
+    he: ['SUPERNOAH · ארכיון', 'מערכת רעיונית מוצגת דרך חומר חזותי, לא רק דרך טקסט.'],
+    en: ['SUPERNOAH · The ark', 'An idea system shown through visual material, not text alone.'],
+    ru: ['SUPERNOAH · Ковчег', 'Система идей показана через визуальный материал, а не только текст.'],
+    ar: ['SUPERNOAH · الفلك', 'منظومة أفكار تُعرض عبر مادة بصرية، لا النص وحده.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/supernoah-carousel-03-preservation.jpg', '/research/', '7YA ORIGINAL · SUPERNOAH', {
+    he: ['SUPERNOAH · שימור', 'פריים נוסף מתוך סדרת המקורות החזותיים.'],
+    en: ['SUPERNOAH · Preservation', 'Another frame from the visual source series.'],
+    ru: ['SUPERNOAH · Сохранение', 'Ещё один кадр из серии визуальных источников.'],
+    ar: ['SUPERNOAH · الحفظ', 'إطار آخر من سلسلة المصادر البصرية.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/supernoah-carousel-04-verification.jpg', '/research/', '7YA ORIGINAL · SUPERNOAH', {
+    he: ['SUPERNOAH · אימות', 'המקור החזותי פותח דלת לשאלת האימות.'],
+    en: ['SUPERNOAH · Verification', 'The visual source opens a door to the question of verification.'],
+    ru: ['SUPERNOAH · Проверка', 'Визуальный источник открывает вопрос о проверке.'],
+    ar: ['SUPERNOAH · التحقق', 'المصدر البصري يفتح سؤال التحقق.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/supernoah-carousel-05-flood.jpg', '/research/', '7YA ORIGINAL · SUPERNOAH', {
+    he: ['SUPERNOAH · מבול', 'הסיפור המחקרי מתרחב מעבר למסך הראשון.'],
+    en: ['SUPERNOAH · Flood', 'The research story expands beyond the first screen.'],
+    ru: ['SUPERNOAH · Потоп', 'Исследовательская история выходит за пределы первого экрана.'],
+    ar: ['SUPERNOAH · الطوفان', 'القصة البحثية تتجاوز الشاشة الأولى.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/supernoah-carousel-06-layers.jpg', '/research/', '7YA ORIGINAL · SUPERNOAH', {
+    he: ['SUPERNOAH · שכבות', 'רעיונות, זיכרון ומערכת בתוך אותו אלבום.'],
+    en: ['SUPERNOAH · Layers', 'Ideas, memory and system inside the same album.'],
+    ru: ['SUPERNOAH · Слои', 'Идеи, память и система внутри одного альбома.'],
+    ar: ['SUPERNOAH · طبقات', 'الأفكار والذاكرة والنظام داخل الألبوم نفسه.']
+  }),
+  streamItem('research', '/assets/research-original-20261210/supernoah-carousel-07-return.jpg', '/research/', '7YA ORIGINAL · SUPERNOAH', {
+    he: ['SUPERNOAH · חזרה', 'המסלול חוזר תמיד מן הרעיון אל האדם.'],
+    en: ['SUPERNOAH · Return', 'The route always returns from the idea to the person.'],
+    ru: ['SUPERNOAH · Возвращение', 'Маршрут всегда возвращается от идеи к человеку.'],
+    ar: ['SUPERNOAH · Возвращение', 'المسار يعود دائماً من الفكرة إلى الإنسان.']
+  }),
+  streamItem('origin', '/assets/us-archive-20261209/welcome-1200.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
+    he: ['אמריקה · כניסה לארכיון', 'פריים מתוך שכבת מיאמי וארצות הברית במסע החיים.'],
+    en: ['America · archive entry', 'A frame from the Miami and United States layer of the life journey.'],
+    ru: ['Америка · вход в архив', 'Кадр из слоя Майами и США в жизненном пути.'],
+    ar: ['أمريكا · مدخل الأرشيف', 'إطار من طبقة ميامي والولايات المتحدة في مسار الحياة.']
+  }),
+  streamItem('origin', '/assets/us-archive-20261209/beach-1194.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
+    he: ['אמריקה · מרחב פתוח', 'הארכיון מתעד גם את המקומות שבהם הסיפור קיבל מרחק.'],
+    en: ['America · open space', 'The archive also records the places where the story gained distance.'],
+    ru: ['Америка · открытое пространство', 'Архив хранит места, где история получила дистанцию.'],
+    ar: ['أمريكا · مساحة مفتوحة', 'يحفظ الأرشيف أيضاً الأماكن التي اكتسبت فيها القصة مسافة.']
+  }),
+  streamItem('origin', '/assets/us-archive-20260912/times-square-761.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
+    he: ['אמריקה · עיר בתנועה', 'פריים שמוסיף קנה מידה למסע האישי.'],
+    en: ['America · a city in motion', 'A frame that adds scale to the personal journey.'],
+    ru: ['Америка · город в движении', 'Кадр, который добавляет масштаба личному пути.'],
+    ar: ['أمريكا · مدينة متحركة', 'إطار يضيف مقياساً إلى الرحلة الشخصية.']
+  }),
+  streamItem('now', '/assets/igor-hero-storm-20260715.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
+    he: ['החיים גם במזג אוויר קשה', 'דיוקן נוסף של האדם שממשיך לבנות בתוך המציאות.'],
+    en: ['Life in difficult weather too', 'Another portrait of the person who keeps building inside reality.'],
+    ru: ['Жизнь и в трудную погоду', 'Ещё один портрет человека, который продолжает строить внутри реальности.'],
+    ar: ['الحياة في الطقس الصعب أيضاً', 'صورة أخرى للإنسان الذي يواصل البناء داخل الواقع.']
+  }),
+  streamItem('now', '/assets/igor-hero-storm-20260716.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
+    he: ['הפרק שנכתב עכשיו', 'האלבום נשאר חי גם אחרי שהעמוד נטען.'],
+    en: ['The chapter being written now', 'The album stays alive after the page has loaded.'],
+    ru: ['Глава, которая пишется сейчас', 'Альбом остаётся живым после загрузки страницы.'],
+    ar: ['الفصل الذي يُكتب الآن', 'يبقى الألبوم حياً بعد تحميل الصفحة.']
+  }),
+  streamItem('voice', '/assets/recordings/v7158BaZkiQ.webp', 'https://www.youtube.com/watch?v=v7158BaZkiQ', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['פריים מתוך שיחה ציבורית', 'פותחים את המקור כדי לשמוע את ההקשר המלא.'],
+    en: ['Frame from a public conversation', 'Open the source to hear the full context.'],
+    ru: ['Кадр из публичного разговора', 'Откройте источник, чтобы услышать полный контекст.'],
+    ar: ['إطار من حوار عام', 'افتح المصدر لسماع السياق الكامل.']
+  }),
+  streamItem('voice', '/assets/recordings/0O3tpLwJg4Y.jpg', 'https://www.youtube.com/watch?v=0O3tpLwJg4Y', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['עוד קול מן הארכיון', 'פריים ציבורי שמוביל אל הווידאו המלא.'],
+    en: ['Another voice from the archive', 'A public frame leading to the full video.'],
+    ru: ['Ещё один голос из архива', 'Публичный кадр, ведущий к полному видео.'],
+    ar: ['صوت آخر من الأرشيف', 'إطار عام يقود إلى الفيديو الكامل.']
+  }),
+  streamItem('voice', '/assets/recordings/0WXNQrnXWoU.jpg', 'https://www.youtube.com/watch?v=0WXNQrnXWoU', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['המדיה ממשיכה לנוע', 'לא עוד תקציר — עוד נקודת כניסה למקור.'],
+    en: ['The media keeps moving', 'Not another summary — another entry point to the source.'],
+    ru: ['Медиа продолжает двигаться', 'Не ещё одно резюме, а ещё одна точка входа в источник.'],
+    ar: ['الإعلام يواصل الحركة', 'ليست خلاصة أخرى، بل مدخل آخر إلى المصدر.']
+  }),
+  streamItem('voice', '/assets/recordings/5qxA4hgUhV8.jpg', 'https://www.youtube.com/watch?v=5qxA4hgUhV8', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['הסיפור נשמע גם דרך אחרים', 'כל מקור מוסיף זווית, זמן וקהל.'],
+    en: ['The story is also heard through others', 'Each source adds a perspective, time and audience.'],
+    ru: ['История звучит и через других', 'Каждый источник добавляет перспективу, время и аудиторию.'],
+    ar: ['تُسمع القصة أيضاً عبر الآخرين', 'كل مصدر يضيف زاوية وزمناً وجمهوراً.']
+  }),
+  streamItem('voice', '/assets/recordings/ASlpxqylMSg.jpg', 'https://www.youtube.com/watch?v=ASlpxqylMSg', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['תיעוד שנשאר פתוח', 'הצופה יכול לעבור מן הפריים אל המקור החיצוני.'],
+    en: ['A record left open', 'The viewer can move from the frame to the external source.'],
+    ru: ['Открытая запись', 'Зритель может перейти от кадра к внешнему источнику.'],
+    ar: ['سجل مفتوح', 'يمكن للمشاهد الانتقال من الإطار إلى المصدر الخارجي.']
+  }),
+  streamItem('research', '/assets/recordings/against-all-odds-book-cover.webp', '/research/', '7YA ORIGINAL · READING TRACE', {
+    he: ['קריאת נגד הסיכויים', 'גם הספרים וההשפעות שמאחורי העבודה מקבלים מקום.'],
+    en: ['Reading against the odds', 'The books and influences behind the work also have a place.'],
+    ru: ['Чтение вопреки обстоятельствам', 'Книги и влияния за работой тоже получают место.'],
+    ar: ['قراءة رغم الصعاب', 'للكتب والتأثيرات خلف العمل مكان أيضاً.']
+  }),
+  streamItem('voice', '/assets/recordings/D_vPqEwVPOE.jpg', 'https://www.youtube.com/watch?v=D_vPqEwVPOE', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['פריים נוסף, מקור פתוח', 'המסלול בנוי מהצטברות של רגעים ולא מרגע יחיד.'],
+    en: ['Another frame, an open source', 'The route is built from accumulated moments, not one moment.'],
+    ru: ['Ещё один кадр, открытый источник', 'Маршрут строится из накопленных моментов, а не одного момента.'],
+    ar: ['إطار آخر، مصدر مفتوح', 'المسار مبني من لحظات متراكمة لا من لحظة واحدة.']
+  }),
+  streamItem('voice', '/assets/recordings/K2w_U45Q6ic.webp', 'https://www.youtube.com/watch?v=K2w_U45Q6ic', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['הקשר לפני המסקנה', 'עוד מקור לצפייה, הקשבה ובדיקה.'],
+    en: ['Context before conclusion', 'Another source for viewing, listening and checking.'],
+    ru: ['Контекст до вывода', 'Ещё один источник для просмотра, слушания и проверки.'],
+    ar: ['السياق قبل النتيجة', 'مصدر آخر للمشاهدة والاستماع والتحقق.']
+  }),
+  streamItem('voice', '/assets/recordings/R58T4DQu33w.jpg', 'https://www.youtube.com/watch?v=R58T4DQu33w', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['הארכיון אינו שקט', 'כל פריים מאפשר להמשיך אל שיחה, הופעה או עדות.'],
+    en: ['The archive is not silent', 'Each frame lets the visitor continue to a conversation, performance or record.'],
+    ru: ['Архив не молчит', 'Каждый кадр ведёт к разговору, выступлению или записи.'],
+    ar: ['الأرشيف ليس صامتاً', 'كل إطار يواصل الطريق إلى حوار أو أداء أو سجل.']
+  }),
+  streamItem('voice', '/assets/recordings/SOpAglwkJ8I.jpg', 'https://www.youtube.com/watch?v=SOpAglwkJ8I', 'PUBLIC VIDEO · SOURCE-LINKED', {
+    he: ['עוד שער אל המדיה', 'האתר משאיר את המקור במרחק של לחיצה.'],
+    en: ['Another doorway to media', 'The site keeps the source one click away.'],
+    ru: ['Ещё одна дверь в медиа', 'Сайт оставляет источник на расстоянии одного клика.'],
+    ar: ['بوابة أخرى إلى الإعلام', 'يبقي الموقع المصدر على بعد نقرة واحدة.']
+  })
+];
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;',
@@ -427,6 +613,14 @@ function textFor(scene, locale) {
   return scene.text[locale] || scene.text.en;
 }
 
+
+
+const streamCopy = {
+  he: { eyebrow: 'MEDIA STREAM · זרם המדיה', title: 'עוד חיים נכנסים לגלילה.', intro: 'זהו זרם נוסף של נכסים חזותיים שכבר קיימים בארכיון 7YA — דיוקנאות, אמריקה, מחקר ופריימים ציבוריים. כל כרטיס משאיר את ההקשר או את המקור פתוח.', nav: 'זרם מדיה' },
+  en: { eyebrow: 'MEDIA STREAM · MORE OF THE LIFE ALBUM', title: 'More life enters the scroll.', intro: 'An additional stream of visual assets already present in the 7YA archive — portraits, America, research and public frames. Every card keeps the context or source open.', nav: 'Media stream' },
+  ru: { eyebrow: 'MEDIA STREAM · ПОТОК МЕДИА', title: 'В ленту входит ещё больше жизни.', intro: 'Дополнительный поток визуальных материалов, уже находящихся в архиве 7YA: портреты, Америка, исследования и публичные кадры. Каждый кадр сохраняет контекст или источник открытым.', nav: 'Поток медиа' },
+  ar: { eyebrow: 'MEDIA STREAM · تدفق الوسائط', title: 'المزيد من الحياة يدخل إلى التمرير.', intro: 'تدفق إضافي من المواد البصرية الموجودة في أرشيف 7YA: صور شخصية وأمريكا وأبحاث وإطارات عامة. كل بطاقة تُبقي السياق أو المصدر مفتوحاً.', nav: 'تدفق الوسائط' }
+};
 
 function renderArchive(locale, archiveRecords) {
   const c = archiveCopy[locale];
@@ -461,13 +655,31 @@ function renderArchive(locale, archiveRecords) {
 }
 
 
-function block(locale, archiveRecords) {
+
+function renderStream(locale, streamRecords) {
+  const c = streamCopy[locale];
+  const cards = streamRecords.map((item, index) => {
+    const [title, note] = textFor(item, locale);
+    const href = escapeHtml(item.href.startsWith('/') ? localizePath(locale, item.href) : item.href);
+    const external = item.href.startsWith('http');
+    return '<a class="life-media-stream-card" href="' + href + '"' + (external ? ' target="_blank" rel="noreferrer"' : '') + '>' +
+      '<span class="life-media-stream-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
+      '<span class="life-media-stream-body"><small>' + escapeHtml(item.source) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(external ? 'למקור הציבורי ↗' : 'להמשך המסע ↗') + '</em></span>' +
+      '</a>';
+  }).join('');
+  return '<section class="life-media-stream" id="life-media-stream" aria-labelledby="life-media-stream-title">' +
+    '<header><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + ' · <span data-life-stream-count>' + streamRecords.length + '</span></p><h2 id="life-media-stream-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
+    '<div class="life-media-stream-grid">' + cards + '</div>' +
+    '</section>';
+}
+
+function block(locale, archiveRecords, streamRecords) {
   const c = copy[locale];
   const chapterKeys = Object.keys(c.chapters);
   const chapterNav = chapterKeys.map((key) => {
     const item = c.chapters[key];
     return '<a href="#life-media-' + key + '"><span>' + item[0] + '</span><strong>' + item[1] + '</strong></a>';
-  }).join('') + '<a href="#life-media-archive"><span>+</span><strong>' + escapeHtml(archiveCopy[locale].nav) + '</strong></a>';
+  }).join('') + '<a href="#life-media-stream"><span>∞</span><strong>' + escapeHtml(streamCopy[locale].nav) + '</strong></a><a href="#life-media-archive"><span>+</span><strong>' + escapeHtml(archiveCopy[locale].nav) + '</strong></a>';
 
   const lanes = chapterKeys.map((key) => {
     const meta = c.chapters[key];
@@ -486,7 +698,7 @@ function block(locale, archiveRecords) {
       '<div class="life-media-grid">' + cards + '</div></section>';
   }).join('');
 
-  const archive = renderArchive(locale, archiveRecords);
+  const stream = renderStream(locale, streamRecords);\n  const archive = renderArchive(locale, archiveRecords);
   const process = c.process.map((step) => '<a class="life-process-step" href="' + escapeHtml(localizePath(locale, step[4])) + '"><span>' + step[0] + '</span><strong>' + escapeHtml(step[1]) + '</strong><h3>' + escapeHtml(step[2]) + '</h3><p>' + escapeHtml(step[3]) + '</p><b>↗</b></a>').join('');
   const footerLinks = c.footerLinks.map((item) => '<a href="' + escapeHtml(localizePath(locale, item[1])) + '">' + escapeHtml(item[0]) + ' <b>↗</b></a>').join('');
 
@@ -494,7 +706,7 @@ function block(locale, archiveRecords) {
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
       '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
-      '<div class="life-media-lanes">' + lanes + '</div>' + archive +
+      '<div class="life-media-lanes">' + lanes + '</div>' + stream + archive +
       '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
       '<footer class="life-media-footer"><h2>' + escapeHtml(c.footerTitle) + '</h2><div>' + footerLinks + '</div></footer>' +
     '</div></section>';
@@ -512,7 +724,7 @@ export async function installLifeMediaRoute(output) {
   const archiveRecords = (manifest.records || [])
     .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
     .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
-  await fs.copyFile(sourceStyle, targetStyle);
+  const usedRouteImages = new Set([...scenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);\n  const streamRecords = streamScenes.filter((item) => item && item.image && !usedRouteImages.has(item.image));\n  console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');\n\n  await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
   await fs.copyFile(sourceScript, targetScript);
   console.log('LIFE_MEDIA_ARCHIVE: ' + archiveRecords.length + ' additional catalog frames');
@@ -525,13 +737,13 @@ export async function installLifeMediaRoute(output) {
       const marker = markers.find((candidate) => html.includes(candidate));
       const markerIndex = marker ? html.indexOf(marker) : -1;
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale, archiveRecords) + html.slice(markerIndex);
+      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
-      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=1" data-life-media-route-script defer></script></body>');
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=2" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
