@@ -831,6 +831,19 @@ function block(locale, archiveRecords, streamRecords, additionalPublications) {
     '</div></section>';
 }
 
+// The home reframe places #story inside a closed <details>. Inserting at
+// that marker hid the entire media route. Keep it before the reframe/navigation
+// block, outside the archive disclosure and immediately after personal moments.
+export function placeVisibleLifeMediaRoute(html, routeMarkup, locale) {
+  const resetIndex=html.indexOf('<section class="igor-home-reset"');
+  const archiveIndex=html.indexOf('<details class="home-deep-archive"');
+  const storyIndex=html.indexOf('<section class="story" id="story"');
+  const markerIndex=archiveIndex>=0
+    ? (resetIndex>=0&&resetIndex<archiveIndex?resetIndex:archiveIndex)
+    : storyIndex;
+  if(markerIndex<0)throw new Error('Life media route missing archive marker for '+locale);
+  return html.slice(0,markerIndex)+routeMarkup+html.slice(markerIndex);
+}
 export async function installLifeMediaRoute(output) {
   const sourceStyle = path.join(process.cwd(), 'styles', styleName);
   const targetStyle = path.join(output, 'styles', styleName);
@@ -874,11 +887,7 @@ export async function installLifeMediaRoute(output) {
     const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
     let html = await fs.readFile(file, 'utf8');
     if (!html.includes('data-life-media-route')) {
-      const markers = ['<section class="story" id="story"', '<details class="home-deep-archive"'];
-      const marker = markers.find((candidate) => html.includes(candidate));
-      const markerIndex = marker ? html.indexOf(marker) : -1;
-      if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, additionalPublications) + html.slice(markerIndex);
+      html = placeVisibleLifeMediaRoute(html, block(locale, archiveRecords, streamRecords, additionalPublications), locale);
     }
     if (!html.includes('data-life-media-route-style')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
