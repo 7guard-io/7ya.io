@@ -24,7 +24,7 @@ test('documentary media is outside the collapsed archive in all four languages',
     await fs.writeFile(path.join(output,'outside.webp'),'fixture');
     for (const name of ['public','duplicate','private']) await fs.writeFile(path.join(output,'assets',name+'.webp'),'fixture');
     for (const locale of ['','en','ru','ar']) {
-      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><section class="first-person-video"></section><section class="personal-moments"></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
     }
     await fs.writeFile(path.join(output,'assets/recordings/U2d_hulZAC0.webp'),'fixture');
     await fs.writeFile(path.join(output,'assets/recordings/Fixture001C.webp'),'fixture');
@@ -47,6 +47,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       const archive = html.indexOf('<details class="home-deep-archive"');
       assert.ok(route >= 0 && route < archive, 'visible route must precede details: '+locale);
       assert.equal((html.match(/data-life-media-route id=/g)||[]).length,1);
+      assert.ok(html.indexOf('class="first-person-video"') < route && route < html.indexOf('class="personal-moments"'), 'album follows the story film and precedes secondary collections: '+locale);
       assert.match(html,/data-archive-id="fixture-public"/);
       assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
       assert.ok(html.includes('</nav></section><nav class="life-visitor-routes"'), 'portal follows the whole hero');
