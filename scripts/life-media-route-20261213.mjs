@@ -528,7 +528,7 @@ export async function installLifeMediaRoute(output) {
       html = html.slice(0, markerIndex) + block(locale, archiveRecords) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=2" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=1" data-life-media-route-script defer></script></body>');
