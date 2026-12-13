@@ -18,3 +18,20 @@ test('life album visitor navigation is present and usable in all four built loca
     assert.ok(html.includes('life-media-route-20261213.css?v=4'),locale+': stale style URL');
   }
 });
+
+
+test('cinematic chapters retain public media, destination links and four locale layouts', async () => {
+  for (const locale of ['he','en','ru','ar']) {
+    const prefix = locale === 'he' ? '' : locale + '/';
+    const html = await fs.readFile(path.join('dist',prefix,'index.html'),'utf8');
+    const cards = [...html.matchAll(/<a class="home-route-card home-cinematic-card" href="([^"]+)"><img src="([^"]+)"/g)];
+    assert.equal(cards.length, 5, locale + ': cinematic chapter count');
+    assert.equal(new Set(cards.map(c=>c[2])).size,5,locale + ': repeated imagery');
+    for (const [,href,src] of cards) {
+      assert.ok(href.startsWith('/'),locale + ': internal chapter route');
+      assert.ok((await fs.stat(path.join('dist',src.slice(1)))).isFile(),src);
+    }
+    assert.equal([...html.matchAll(/class="home-voice-feature"/g)].length,3,locale + ': external coverage count');
+    assert.ok(html.includes('home-journey-reset-20261213.css?v=2'),locale + ': stale cinematic style');
+  }
+});
