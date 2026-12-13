@@ -209,7 +209,8 @@ test('Recovered public portfolio films are available in the intended worlds and 
    const html=await fs.readFile('dist/'+locale+route+'/index.html','utf8');
    for(const id of expected){
     assert.ok(impact.records.some(r=>r.platform==='YouTube'&&r.id===id&&r.url==='https://www.youtube.com/watch?v='+id));
-    assert.ok(html.includes(id),locale+route+' missing original '+id);
+    const links=[...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m=>m[1].replace(/&amp;/g,'&'));
+    assert.ok(links.some(href=>{try{const u=new URL(href);return ['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)&&(u.searchParams.get('v')===id||u.pathname==='/shorts/'+id||(u.hostname==='youtu.be'&&u.pathname==='/'+id))}catch{return false}}),locale+route+' missing original source link '+id);
    }
    const cards=[...html.matchAll(/<a data-portfolio-video-id="([^"]+)" href="([^"]+)"[^>]*><span class="film-poster"><img src="([^"]+)"/g)];
    const ids=cards.map(m=>m[1]);
