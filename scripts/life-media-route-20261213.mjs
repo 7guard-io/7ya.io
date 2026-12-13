@@ -870,6 +870,119 @@ function renderStream(locale, streamRecords) {
     '</section>';
 }
 
+const visitorRoutes = {
+  "he": {
+    "heading": "מה מסקרן אותך?",
+    "items": [
+      [
+        "להכיר את האדם",
+        "החיים, השורשים והדרך",
+        "#life-media-origin"
+      ],
+      [
+        "לצפות ולהאזין",
+        "סרטונים, ראיונות ומוזיקה",
+        "/media/"
+      ],
+      [
+        "להעמיק ולהבין",
+        "רעיונות, מחקרים ומקורות",
+        "/research/"
+      ],
+      [
+        "להשתתף וליצור",
+        "כלים ליצירה ופעולה",
+        "/create/"
+      ]
+    ]
+  },
+  "en": {
+    "heading": "What brings you here?",
+    "items": [
+      [
+        "Meet the person",
+        "Life, roots and the journey",
+        "#life-media-origin"
+      ],
+      [
+        "Watch and listen",
+        "Videos, interviews and music",
+        "/media/"
+      ],
+      [
+        "Explore the ideas",
+        "Research, ideas and sources",
+        "/research/"
+      ],
+      [
+        "Take part and create",
+        "Tools for making and taking action",
+        "/create/"
+      ]
+    ]
+  },
+  "ru": {
+    "heading": "Что вам интересно?",
+    "items": [
+      [
+        "Познакомиться с человеком",
+        "Жизнь, корни и путь",
+        "#life-media-origin"
+      ],
+      [
+        "Смотреть и слушать",
+        "Видео, интервью и музыка",
+        "/media/"
+      ],
+      [
+        "Разобраться глубже",
+        "Исследования, идеи и источники",
+        "/research/"
+      ],
+      [
+        "Участвовать и создавать",
+        "Инструменты для творчества и действий",
+        "/create/"
+      ]
+    ]
+  },
+  "ar": {
+    "heading": "ما الذي يثير اهتمامك؟",
+    "items": [
+      [
+        "تعرّف على الإنسان",
+        "الحياة والجذور والمسيرة",
+        "#life-media-origin"
+      ],
+      [
+        "شاهد واستمع",
+        "فيديوهات ومقابلات وموسيقى",
+        "/media/"
+      ],
+      [
+        "تعمّق في الأفكار",
+        "أبحاث وأفكار ومصادر",
+        "/research/"
+      ],
+      [
+        "شارك وابتكر",
+        "أدوات للإبداع والعمل",
+        "/create/"
+      ]
+    ]
+  }
+};
+
+function renderVisitorRoutes(locale) {
+  const { heading, items } = visitorRoutes[locale];
+  const links = items.map(([title, description, href]) =>
+    '<a class="life-visitor-link" href="' + escapeHtml(localizePath(locale, href)) + '"><strong>' +
+    escapeHtml(title) + '</strong><span>' + escapeHtml(description) +
+    '</span><span class="life-visitor-arrow" aria-hidden="true">↗</span></a>').join('');
+  return '<nav class="life-visitor-routes" aria-labelledby="life-visitor-title"><h3 id="life-visitor-title">' +
+    escapeHtml(heading) + '</h3><div class="life-visitor-grid">' + links + '</div></nav>';
+}
+
 function block(locale, archiveRecords, streamRecords, routeScenes) {
   const c = copy[locale];
   const chapterKeys = Object.keys(c.chapters);
@@ -882,7 +995,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes) {
     const meta = c.chapters[key];
     const cards = routeScenes.filter((scene) => scene.chapter === key).map((scene, index) => {
       const [title, note] = textFor(scene, locale);
-      const imageLoading = index === 0 ? 'eager' : 'lazy';
+      const imageLoading = 'lazy';
       const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
       const href = escapeHtml(scene.href.startsWith('/') ? localizePath(locale, scene.href) : scene.href);
       return '<a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
@@ -903,6 +1016,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes) {
   return '<section class="life-media-route" data-life-media-route id="life-media-route" dir="' + c.dir + '" aria-labelledby="life-media-route-title">' +
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
+      renderVisitorRoutes(locale) +
       '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
       '<div class="life-media-lanes">' + lanes + '</div>' + stream + archive +
       '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
