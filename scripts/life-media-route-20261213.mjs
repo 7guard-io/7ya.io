@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const styleName = 'life-media-route-20261213.css';
+const scriptName = 'life-media-archive-20261213.js';
 const locales = ['he', 'en', 'ru', 'ar'];
 
 const copy = {
