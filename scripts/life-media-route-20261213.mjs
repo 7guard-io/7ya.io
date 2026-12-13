@@ -723,9 +723,24 @@ export async function installLifeMediaRoute(output) {
   const sceneSources = new Set(scenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
   const sceneImages = new Set(scenes.map((scene) => scene.image));
   const archiveOrder = ['origin', 'service', 'starton', 'music', 'voice', 'now'];
-  const archiveRecords = (manifest.records || [])
-    .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
-    .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
+  const archiveRecords = [];
+  const archiveImages = new Set(sceneImages);
+  const archiveHashes = new Set();
+  for (const record of manifest.records || []) {
+    if (!record || typeof record.src !== 'string' || !record.src.startsWith('/assets/') ||
+        sceneSources.has(record.source) || archiveImages.has(record.src) ||
+        !['owned', 'external-citation', 'cc0'].includes(record.rights) ||
+        (record.sha256 && archiveHashes.has(record.sha256))) continue;
+    const relative = record.src.slice(1);
+    if (!/^assets\/(?!.*(?:^|\/)\.\.(?:\/|$))[^?#]+$/.test(relative)) continue;
+    if (!shouldCopyPublicSource(process.cwd(), path.join(process.cwd(), relative))) continue;
+    const target = await fs.stat(path.join(output, relative)).catch(() => null);
+    if (!target?.isFile() || target.size === 0) continue;
+    archiveImages.add(record.src);
+    if (record.sha256) archiveHashes.add(record.sha256);
+    archiveRecords.push(record);
+  }
+  archiveRecords.sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
   const usedRouteImages = new Set([...scenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
   // Never link private or withheld archive derivatives, even when tracked in Git.
   // Verify the actual public artifact, and deduplicate the stream itself.
@@ -750,17 +765,19 @@ export async function installLifeMediaRoute(output) {
     const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
     let html = await fs.readFile(file, 'utf8');
     if (!html.includes('data-life-media-route')) {
-      const markers = ['<section class="story" id="story"', '<details class="home-deep-archive"'];
+      // The legacy story is inside the collapsed archive after the home reframe.
+      // Insert before that disclosure so original media is visible on first scroll.
+      const markers = ['<details class="home-deep-archive"', '<section class="story" id="story"'];
       const marker = markers.find((candidate) => html.includes(candidate));
       const markerIndex = marker ? html.indexOf(marker) : -1;
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
       html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=4" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
-      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=2" data-life-media-route-script defer></script></body>');
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=3" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
