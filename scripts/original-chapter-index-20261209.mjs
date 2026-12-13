@@ -207,7 +207,19 @@ export async function installOriginalChapterIndex(out){
   assert.ok(![...filmIndex.values()].some(v=>v.video===id),id+' already in contextual films');
   portfolioIndex.set(id,{url:row.url,captions,poster:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
  }
- const portfolioCards=(route,l,existingHtml)=> (portfolioRoutes[route]||[]).filter(id=>!existingHtml.includes(id)).map(id=>{
+ const existingSourceIds=html=>{
+  const ids=new Set();
+  for(const m of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)){
+   try{
+    const u=new URL(m[1].replace(/&amp;/g,'&'));
+    if(!['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))continue;
+    const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname.startsWith('/shorts/')?u.pathname.split('/')[2]:u.searchParams.get('v');
+    if(/^[A-Za-z0-9_-]{11}$/.test(id||''))ids.add(id);
+   }catch{}
+  }
+  return ids;
+ };
+ const portfolioCards=(route,l,existingHtml)=> (portfolioRoutes[route]||[]).filter(id=>!existingSourceIds(existingHtml).has(id)).map(id=>{
   const v=portfolioIndex.get(id);assert.ok(v,id);
   const cap=v.captions[locales.indexOf(l)];
   return '<a data-portfolio-video-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(filmCopy[l][2])+'</small></span></a>';
