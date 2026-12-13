@@ -36,3 +36,33 @@ body.home-page main>section[id]{scroll-margin-top:26px}
   body.home-page .life-album-chapters a{min-height:66px;padding:10px 12px}
 }
 @media(prefers-reduced-motion:reduce){body.home-page .life-album-chapters a,body.home-page .life-album-progress span{transition:none}}
+
+/* Optional visitor journey, not another archive dashboard. */
+body.home-page main > .life-album-handoff {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:clamp(16px,3vw,36px); margin-block:clamp(18px,3vw,36px);
+  padding:clamp(18px,3vw,34px); border:1px solid #45433b;
+  border-inline-start:3px solid #c7a56a; border-radius:8px;
+  background:#1c1d1c; color:#f1eee6;
+}
+body.home-page .life-album-handoff h3 {
+  margin:0; color:#f1eee6; font-size:clamp(1.25rem,2.4vw,1.9rem);
+  line-height:1.2; letter-spacing:normal; font-family:inherit;
+}
+body.home-page .life-album-handoff p {margin:.5rem 0 0;color:#c7c4ba;line-height:1.6}
+body.home-page .life-album-handoff-actions {display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;max-width:100%}
+body.home-page .life-album-handoff-actions a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:10px 15px;border:1px solid #777367;border-radius:5px;
+  color:#f1eee6;text-decoration:none;font-weight:650;text-align:center;
+}
+body.home-page .life-album-handoff-actions a.life-album-handoff-primary {
+  background:#dfc18c;color:#171813;border-color:#dfc18c;
+}
+body.home-page .life-album-handoff-actions a:hover {text-decoration:underline}
+body.home-page .life-album-handoff-actions a:focus-visible {outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){
+  body.home-page main > .life-album-handoff {align-items:stretch;flex-direction:column}
+  body.home-page .life-album-handoff-actions {flex-shrink:1}
+  body.home-page .life-album-handoff-actions a {flex:1 1 140px;overflow-wrap:anywhere}
+}
