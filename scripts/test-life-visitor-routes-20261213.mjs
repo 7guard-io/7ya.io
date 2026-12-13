@@ -20,7 +20,7 @@ test('life album visitor navigation is present and usable in all four built loca
     for (const href of links.slice(1)) {
       assert.ok((await fs.stat(path.join('dist',href.slice(1),'index.html'))).isFile(),href);
     }
-    assert.ok(html.includes('life-media-route-20261213.css?v=6'),locale+': stale style URL');
+    assert.ok(html.includes('life-media-route-20261213.css?v=7'),locale+': stale style URL');
   }
 });
 
@@ -46,7 +46,7 @@ test('the portrait, visitor links and seven chapters and eight original sections
     const body = main.slice(children[route].start, children[route].end);
     if (locale !== 'he') assert.ok(!/\b(?:alt|title|aria-label|placeholder)="[^"]*[\u0590-\u05ff]/u.test(body),
       locale + ': untranslated Hebrew accessibility attribute');
-    const chapters = body.split('<details')[0];
+    const chapters = body.replace(/<details class="life-media-source-details">[\s\S]*?<\/details>/g, "").split("<details")[0];
     assert.deepEqual([...chapters.matchAll(/data-life-chapter="(\d+)"/g)].map(match => match[1]),
       ['1','2','3','4','5','6','7'], locale + ': chapter sequence');
     const order = ['origin','service','impact','voice','starton','music','research','now'];
@@ -59,5 +59,24 @@ test('the portrait, visitor links and seven chapters and eight original sections
     }
     assert.equal((body.match(/<details [^>]*data-life-more\b/g)||[]).length,2,locale + ': collections');
     assert.ok(main.slice(children[archive].start, children[archive].end).includes('id="story"'),locale + ': legacy story missing');
+  }
+});
+
+test('story cards retain original media and separate closed source details in all locales', async () => {
+  const labels={he:'\u05de\u05e7\u05d5\u05e8 \u05d5\u05e4\u05e8\u05d8\u05d9\u05dd',en:'Source and details',ru:'\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0438 \u043f\u043e\u0434\u0440\u043e\u0431\u043d\u043e\u0441\u0442\u0438',ar:'\u0627\u0644\u0645\u0635\u062f\u0631 \u0648\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644'};
+  let reference;
+  for (const locale of Object.keys(labels)) {
+    const html=await fs.readFile(path.join('dist',locale==='he'?'':locale,'index.html'),'utf8');
+    const cards=[...html.matchAll(/<article class="life-media-scene">([\s\S]*?)<\/article>/g)];
+    assert.ok(cards.length>=16,locale+' missing documentary cards');
+    const signature=cards.map(([,card])=>{
+      const m=card.match(/^(<a class="life-media-card"[\s\S]*?<\/a>)<details class="life-media-source-details"><summary>([^<]+)<\/summary>([\s\S]*?)<\/details>$/);
+      assert.ok(m,locale+' invalid or open disclosure');assert.equal(m[2],labels[locale]);
+      assert.doesNotMatch(m[1],/life-media-card-meta|life-media-metric/);
+      assert.match(m[3],/life-media-card-meta/);
+      const src=m[1].match(/<img src="([^"]+)" alt="[^"]+"/)?.[1];assert.ok(src);
+      return [src,m[3].match(/class="life-media-metric">([^<]+)/)?.[1]||''];
+    });
+    reference??=signature;assert.deepEqual(signature,reference,locale+' source image or metric mismatch');
   }
 });
