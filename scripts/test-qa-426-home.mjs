@@ -257,3 +257,16 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   }
   console.log('LIFE_MEDIA_PUBLICATIONS: verified source eligibility, deduplication and four-language rendering');
 }
+
+/* Media-first regression: the build must not put the album in closed details. */
+{
+  const {placeVisibleLifeMediaRoute}=await import('./life-media-route-20261213.mjs');
+  const fixture='<main><section id="personal-moments"></section><section class="igor-home-reset"></section><details class="home-deep-archive"><summary>More</summary><section class="story" id="story"></section></details></main>';
+  for(const locale of ['he','en','ru','ar']){
+    const result=placeVisibleLifeMediaRoute(fixture,'<section id="life-media-route">Original media</section>',locale);
+    assert.ok(result.indexOf('id="personal-moments"')<result.indexOf('id="life-media-route"'),locale);
+    assert.ok(result.indexOf('id="life-media-route"')<result.indexOf('<details class="home-deep-archive"'),locale+': media must be visible without opening details');
+    assert.ok(result.indexOf('id="life-media-route"')<result.indexOf('<section class="igor-home-reset"'),locale+': media precedes navigation summary');
+  }
+  console.log('LIFE_MEDIA_VISIBILITY: album stays outside collapsed archive');
+}
