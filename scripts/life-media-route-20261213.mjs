@@ -514,7 +514,7 @@ const streamScenes = [
     ru: ['Америка · открытое пространство', 'Архив хранит места, где история получила дистанцию.'],
     ar: ['أمريكا · مساحة مفتوحة', 'يحفظ الأرشيف أيضاً الأماكن التي اكتسبت فيها القصة مسافة.']
   }),
-  streamItem('origin', '/assets/us-archive-20260912/times-square-761.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
+  streamItem('origin', '/assets/us-archive-20261209/times-square-761.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
     he: ['אמריקה · עיר בתנועה', 'פריים שמוסיף קנה מידה למסע האישי.'],
     en: ['America · a city in motion', 'A frame that adds scale to the personal journey.'],
     ru: ['Америка · город в движении', 'Кадр, который добавляет масштаба личному пути.'],
@@ -616,10 +616,10 @@ function textFor(scene, locale) {
 
 
 const streamCopy = {
-  he: { eyebrow: 'MEDIA STREAM · זרם המדיה', title: 'עוד חיים נכנסים לגלילה.', intro: 'זהו זרם נוסף של נכסים חזותיים שכבר קיימים בארכיון 7YA — דיוקנאות, אמריקה, מחקר ופריימים ציבוריים. כל כרטיס משאיר את ההקשר או את המקור פתוח.', nav: 'זרם מדיה' },
-  en: { eyebrow: 'MEDIA STREAM · MORE OF THE LIFE ALBUM', title: 'More life enters the scroll.', intro: 'An additional stream of visual assets already present in the 7YA archive — portraits, America, research and public frames. Every card keeps the context or source open.', nav: 'Media stream' },
-  ru: { eyebrow: 'MEDIA STREAM · ПОТОК МЕДИА', title: 'В ленту входит ещё больше жизни.', intro: 'Дополнительный поток визуальных материалов, уже находящихся в архиве 7YA: портреты, Америка, исследования и публичные кадры. Каждый кадр сохраняет контекст или источник открытым.', nav: 'Поток медиа' },
-  ar: { eyebrow: 'MEDIA STREAM · تدفق الوسائط', title: 'المزيد من الحياة يدخل إلى التمرير.', intro: 'تدفق إضافي من المواد البصرية الموجودة في أرشيف 7YA: صور شخصية وأمريكا وأبحاث وإطارات عامة. كل بطاقة تُبقي السياق أو المصدر مفتوحاً.', nav: 'تدفق الوسائط' }
+  he: { eyebrow: 'MEDIA STREAM · זרם המדיה', title: 'עוד חיים נכנסים לגלילה.', intro: 'זהו זרם נוסף של נכסים חזותיים שכבר קיימים בארכיון 7YA — דיוקנאות, אמריקה, מחקר ופריימים ציבוריים. כל כרטיס משאיר את ההקשר או את המקור פתוח.', nav: 'זרם מדיה', external: 'למקור הציבורי ↗', internal: 'להמשך המסע ↗' },
+  en: { eyebrow: 'MEDIA STREAM · MORE OF THE LIFE ALBUM', title: 'More life enters the scroll.', intro: 'An additional stream of visual assets already present in the 7YA archive — portraits, America, research and public frames. Every card keeps the context or source open.', nav: 'Media stream', external: 'Open public source ↗', internal: 'Continue the journey ↗' },
+  ru: { eyebrow: 'MEDIA STREAM · ПОТОК МЕДИА', title: 'В ленту входит ещё больше жизни.', intro: 'Дополнительный поток визуальных материалов, уже находящихся в архиве 7YA: портреты, Америка, исследования и публичные кадры. Каждый кадр сохраняет контекст или источник открытым.', nav: 'Поток медиа', external: 'Открыть публичный источник ↗', internal: 'Продолжить путь ↗' },
+  ar: { eyebrow: 'MEDIA STREAM · تدفق الوسائط', title: 'المزيد من الحياة يدخل إلى التمرير.', intro: 'تدفق إضافي من المواد البصرية الموجودة في أرشيف 7YA: صور شخصية وأمريكا وأبحاث وإطارات عامة. كل بطاقة تُبقي السياق أو المصدر مفتوحاً.', nav: 'تدفق الوسائط', external: 'فتح المصدر العام ↗', internal: 'متابعة الرحلة ↗' }
 };
 
 function renderArchive(locale, archiveRecords) {
@@ -664,7 +664,7 @@ function renderStream(locale, streamRecords) {
     const external = item.href.startsWith('http');
     return '<a class="life-media-stream-card" href="' + href + '"' + (external ? ' target="_blank" rel="noreferrer"' : '') + '>' +
       '<span class="life-media-stream-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
-      '<span class="life-media-stream-body"><small>' + escapeHtml(item.source) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(external ? 'למקור הציבורי ↗' : 'להמשך המסע ↗') + '</em></span>' +
+      '<span class="life-media-stream-body"><small>' + escapeHtml(item.source) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(external ? c.external : c.internal) + '</em></span>' +
       '</a>';
   }).join('');
   return '<section class="life-media-stream" id="life-media-stream" aria-labelledby="life-media-stream-title">' +
