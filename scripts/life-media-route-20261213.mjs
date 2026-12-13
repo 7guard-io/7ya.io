@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { shouldCopyPublicSource } from './public-registry-output.mjs';
 
 const styleName = 'life-media-route-20261213.css';
 const scriptName = 'life-media-archive-20261213.js';
@@ -726,7 +727,18 @@ export async function installLifeMediaRoute(output) {
     .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
     .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
   const usedRouteImages = new Set([...scenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
-  const streamRecords = streamScenes.filter((item) => item && item.image && !usedRouteImages.has(item.image));
+  // Never link private or withheld archive derivatives, even when tracked in Git.
+  // Verify the actual public artifact, and deduplicate the stream itself.
+  const streamRecords = [];
+  for (const item of streamScenes) {
+    if (!item?.image?.startsWith('/assets/') || usedRouteImages.has(item.image)) continue;
+    const relative = item.image.slice(1);
+    if (!shouldCopyPublicSource(process.cwd(), path.join(process.cwd(), relative))) continue;
+    const target = await fs.stat(path.join(output, relative)).catch(() => null);
+    if (!target?.isFile() || target.size === 0) continue;
+    usedRouteImages.add(item.image);
+    streamRecords.push(item);
+  }
   console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
 
   await fs.copyFile(sourceStyle, targetStyle);
