@@ -106,4 +106,69 @@
     handoff.append(words, actions);
     section.after(handoff);
   });
+
+  // Ported from the period selector in the recovered Living Public Record prototype.
+  // Use the current canonical chapter elements rather than the prototype's stale dates,
+  // media, or aggregate figures. The unfiltered document is always the default.
+  const storyPath = document.querySelector('#story .story-path');
+  const chapters = storyPath ? [...storyPath.querySelectorAll(':scope > article.chapter')] : [];
+  const periodCopy = {
+    he: ['בחרו תקופה','כל המסע','שורשים','שירות','בנייה ויצירה','פרקים מוצגים'],
+    en: ['Explore an era','The whole journey','Roots','Service','Building & creating','chapters shown'],
+    ru: ['Выберите период','Весь путь','Истоки','Служба','Создание и творчество','глав на экране'],
+    ar: ['اختاروا مرحلة','المسيرة كاملة','الجذور','الخدمة','البناء والإبداع','فصول معروضة']
+  }[locale];
+  if (chapters.length && !document.querySelector('[data-life-period-selector]')) {
+    const periods = ['all','origin','service','turning'];
+    const control = document.createElement('div');
+    control.className = 'life-period-selector';
+    control.dataset.lifePeriodSelector = 'true';
+    const title = document.createElement('h3');
+    title.id = 'life-period-selector-title';
+    title.textContent = periodCopy[0];
+    const group = document.createElement('div');
+    group.className = 'life-period-buttons';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-labelledby',title.id);
+    const status = document.createElement('p');
+    status.className = 'life-period-status';
+    status.setAttribute('role','status');
+    const buttons = periods.map((period,index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = periodCopy[index+1];
+      button.dataset.lifePeriod = period;
+      group.append(button);
+      return button;
+    });
+    const selectPeriod = period => {
+      let visible = 0;
+      chapters.forEach(chapter => {
+        const show = period === 'all' || chapter.classList.contains(period);
+        chapter.hidden = !show;
+        if(show) visible++;
+      });
+      buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lifePeriod === period)));
+      status.textContent = visible + ' / ' + chapters.length + ' · ' + periodCopy[5];
+    };
+    buttons.forEach(button => button.addEventListener('click', () => selectPeriod(button.dataset.lifePeriod)));
+    control.append(title,group,status);
+    storyPath.before(control);
+    selectPeriod('all');
+
+    // Reuse an existing source-matched public poster for the police interview.
+    // Never substitute a portrait for a missing historical image.
+    const interview = chapters.flatMap(chapter => [...chapter.querySelectorAll('a.source-shot')])
+      .find(anchor => anchor.getAttribute('href') === 'https://www.youtube.com/watch?v=kS2CRiqRaXo');
+    if (interview && !interview.querySelector('img')) {
+      const poster = document.createElement('img');
+      poster.src = '/assets/personal-moments-20261204/kS2CRiqRaXo.webp';
+      poster.alt = {he:'מתוך הראיון המקורי',en:'Frame from the original interview',ru:'Кадр из оригинального интервью',ar:'لقطة من المقابلة الأصلية'}[locale];
+      poster.loading = 'lazy';
+      poster.decoding = 'async';
+      poster.className = 'life-chapter-source-poster';
+      poster.addEventListener('error', () => poster.remove(), {once:true});
+      interview.prepend(poster);
+    }
+  }
 })();
