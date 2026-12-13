@@ -175,6 +175,6 @@ export async function installStoryFilms(out) {
       next = homeNavigation(next.replace(body[1],()=>content),locale);
     }
     await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=1"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
-      .replace('</body>', '<script src="/scripts/story-films.js?v=1" defer></script></body>'));
+      .replace('</body>', '<script type="module" src="/scripts/story-films.js?v=2"></script></body>'));
   }
 }

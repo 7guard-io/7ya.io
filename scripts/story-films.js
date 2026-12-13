@@ -1,5 +1,18 @@
-(() => {
-  'use strict';
+// When a playlist is present the native player starts at its first entry.
+// Use one complete, ordered list. A single film uses the ID in the path.
+export function filmEmbedUrl(ids) {
+  if (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length ||
+      ids.some(id => typeof id!=='string' || !/^[\w-]{11}$/.test(id))) {
+    throw new Error('Invalid film sequence');
+  }
+  const single = ids.length === 1;
+  const embed = new URL('https://www.youtube-nocookie.com/embed/'+(single ? ids[0] : ''));
+  embed.search = 'autoplay=1&playsinline=1&rel=0';
+  if (!single) embed.searchParams.set('playlist', ids.join(','));
+  return embed.href;
+}
+
+if (typeof document !== 'undefined') (() => {
   // Native horizontal scrolling works without JS. A full grid is available for
   // readers who prefer one-direction scrolling and for keyboard navigation.
   const toggleText = {
@@ -101,15 +114,13 @@
     if (card.querySelector('.iv-original').href !== url) return;
     // The native player handles advancement. Its title and source list stay
     // accurate even when a viewer skips ahead inside the YouTube controls.
-    const embed = new URL('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0');
+    const ids = ordered ? visible.map(c=>c.dataset.filmId) : [id];
     const iframe = document.createElement('iframe');
     const list = queue.querySelector('ol');
     list.replaceChildren();
     if (ordered) {
-      const ids = visible.map(c=>c.dataset.filmId);
       if (ids[0]!==id || ids.length<2 || visible.some((c,i)=>
         !/^[\w-]{11}$/.test(ids[i]) || c.querySelector('.iv-original').href !== 'https://www.youtube.com/watch?v='+ids[i])) return;
-      embed.searchParams.set('playlist',ids.slice(1).join(','));
       for (const c of visible) {
         const item = document.createElement('li');
         const link = c.querySelector('.iv-original').cloneNode(false);
@@ -124,7 +135,7 @@
     get('[data-original]').hidden = ordered;
     playing = card;
     iframe.title = ordered ? sequence.lastElementChild.textContent+' ('+visible.length+')' : card.querySelector('h3').textContent;
-    iframe.src = embed.href;
+    iframe.src = filmEmbedUrl(ids);
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;

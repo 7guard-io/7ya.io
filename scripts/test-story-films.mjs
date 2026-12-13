@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {filmEmbedUrl} from './story-films.js';
 import {reviewedFilms} from './story-films.mjs';
 import {reviewedCounters,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 
@@ -9,6 +10,20 @@ const json = async file=>JSON.parse(await read(file));
 const {records:selection}=await json('data/reviewed-story-films.json');
 const {records:catalog}=await json('dist/knowledge/impact-archive-20261205.json');
 const films=reviewedFilms(catalog,selection);
+
+test('a filtered sequence starts with the first result and includes each selected film exactly once',()=>{
+  for (const list of [films,films.filter(f=>f.topic==='starton'),films.slice(1,3)]) {
+    const ids=list.map(f=>f.id);
+    const u=new URL(filmEmbedUrl(ids));
+    assert.equal(u.origin,'https://www.youtube-nocookie.com');
+    assert.equal(u.pathname,'/embed/');
+    assert.deepEqual(u.searchParams.get('playlist').split(','),ids);
+  }
+  const first=films[0].id, single=new URL(filmEmbedUrl([first]));
+  assert.equal(single.pathname,'/embed/'+first);
+  assert.ok(!single.searchParams.has('playlist'));
+  for(const invalid of [[],[first,first],[first,'other?url'],[null]])assert.throws(()=>filmEmbedUrl(invalid));
+});
 
 test('films require individual review and a matching approved public record',()=>{
   assert.ok(films.length>=21);
@@ -41,6 +56,7 @@ test('all editions expose the person, six originals, three primary actions and o
     assert.equal(reels?.length,1,file);
     assert.ok(main.indexOf('<h1')<main.indexOf(reels[0]));
     const strip=reels[0];
+    assert.match(page,/<script type="module" src="\/scripts\/story-films\.js\?v=2">/);
     assert.doesNotMatch(strip,/<iframe\b|poster_sha256|retrieved_at|reviewed_on|utm_/);
     assert.match(strip,/<button type="button" data-sequence hidden>/);
     assert.match(strip,/<details data-queue hidden>/);
