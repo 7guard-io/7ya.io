@@ -754,6 +754,60 @@ export async function installLifeMediaRoute(output) {
     usedRouteImages.add(item.image);
     streamRecords.push(item);
   }
+  // Reuse only the public projection, not the raw source registry. Match a
+  // publication to its own existing, shipped poster (never a generic portrait).
+  // Preserve the original title across locales rather than invent translations.
+  const videoId = (url) => {
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'https:') return null;
+      const host = u.hostname.toLowerCase();
+      let id = null;
+      if (host === 'youtu.be') id = u.pathname.split('/')[1];
+      if (['youtube.com','www.youtube.com','m.youtube.com'].includes(host)) {
+        id = u.pathname === '/watch' ? u.searchParams.get('v') :
+          /^\/(?:shorts|live)\/([^/]+)/.exec(u.pathname)?.[1];
+      }
+      return /^[\w-]{11}$/.test(id || '') ? id : null;
+    } catch { return null; }
+  };
+  const usedVideos = new Set([...scenes.map(s=>s.href), ...archiveRecords.map(r=>r.source),
+    ...streamRecords.map(s=>s.href)].map(videoId).filter(Boolean));
+  const publicLedgerPath = path.join(output, 'knowledge', 'master-public-record-20260918.json');
+  const ledger = await fs.readFile(publicLedgerPath, 'utf8').then(JSON.parse).catch(error => {
+    if (error.code === 'ENOENT') return {records:[]};
+    throw error;
+  });
+  let rediscovered = 0;
+  const note = {
+    he:'כותרת הפרסום המקורי. לצפייה בקטע המלא פתחו את המקור.',
+    en:'Original publication title. Open the source to watch the full recording.',
+    ru:'Оригинальное название публикации. Откройте источник для просмотра.',
+    ar:'عنوان المنشور الأصلي. افتح المصدر لمشاهدة التسجيل الكامل.'
+  };
+  for (const record of ledger.records || []) {
+    if (rediscovered >= 24) break;
+    if (record.political !== false || !record.title || typeof record.title !== 'string') continue;
+    const id = videoId(record.url);
+    if (!id || usedVideos.has(id)) continue;
+    let poster;
+    for (const dir of ['recordings','personal-moments-20261204']) {
+      for (const ext of ['webp','jpg','png']) {
+        const relative = 'assets/' + dir + '/' + id + '.' + ext;
+        if (usedRouteImages.has('/'+relative) || !shouldCopyPublicSource(process.cwd(),path.join(process.cwd(),relative))) continue;
+        const stat = await fs.stat(path.join(output,relative)).catch(()=>null);
+        if (stat?.isFile() && stat.size > 0) { poster = '/'+relative; break; }
+      }
+      if (poster) break;
+    }
+    if (!poster) continue;
+    const text = Object.fromEntries(locales.map(locale=>[locale,[record.title,note[locale]]]));
+    streamRecords.push({chapter:'voice', image:poster, href:record.url,source:'YouTube · '+(record.publisher || 'original publication'),text});
+    usedVideos.add(id);
+    usedRouteImages.add(poster);
+    rediscovered++;
+  }
+  console.log('LIFE_MEDIA_REDISCOVERED: ' + rediscovered + ' public recordings with matching local posters');
   console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
 
   await fs.copyFile(sourceStyle, targetStyle);
