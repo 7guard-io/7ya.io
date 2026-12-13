@@ -229,3 +229,24 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   }
   console.log('RECOVERED_LIFE_JOURNEY: four locales, era filter, reset, handoffs and source poster passed');
 }
+
+/* Source parity: a translation must never erase or substitute documentary media. */
+{
+  const mosaicEntries = file => {
+    const html = fs.readFileSync(file,'utf8');
+    const section=html.match(/<section class="personal-moments"[\s\S]*?<\/section>/)?.[0]||'';
+    const cards=[...section.matchAll(/<a\b[^>]*class="personal-moment(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
+    assert.ok(cards.length>=10,file+': preserve the original ten moments');
+    return cards.map(card=>{
+      const href=card.match(/href="([^"]+)"/)?.[1];
+      const src=card.match(/<img[^>]*src="([^"]+)"/)?.[1];
+      assert.ok(href&&src,file+': every moment must have a visible preview and destination');
+      assert.ok(src.startsWith('/assets/'),file+': use the local original preview');
+      assert.ok(fs.existsSync(src.slice(1)),file+': missing media '+src);
+      return {href,src};
+    });
+  };
+  const original=mosaicEntries('index.html');
+  for(const file of ['en/index.html','ru/index.html','ar/index.html'])assert.deepEqual(mosaicEntries(file),original,file+': documentary source parity');
+  console.log('RECOVERED_EDITORIAL_MOSAIC: source-linked local previews preserved across all four locales');
+}
