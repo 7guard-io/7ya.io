@@ -1124,6 +1124,8 @@ const albumChapters = {
   ar: ['البداية','الخدمة والرحلة','لحظات غيّرت كل شيء','صوتي العام','العطاء للمجتمع','داخل أفكاري','الفصل التالي']
 };
 
+const sceneDetailsLabels = {"he":"מקור ופרטים","en":"Source and details","ru":"Источник и подробности","ar":"المصدر والتفاصيل"};
+
 function block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) {
   const c = copy[locale];
   const chapters = albumChapters[locale];
@@ -1141,10 +1143,10 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
       const imageLoading = 'lazy';
       const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
       const href = escapeHtml(scene.href.startsWith('/') ? localizePath(locale, scene.href) : scene.href);
-      return '<a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
+      return '<article class="life-media-scene"><a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
         '<span class="life-media-card-media"><img src="' + escapeHtml(scene.image) + '" alt="' + escapeHtml(title) + '" loading="' + imageLoading + '" decoding="async"></span>' +
-        '<span class="life-media-card-body"><span class="life-media-card-meta"><small>' + escapeHtml(scene.source) + '</small>' + metric + '</span><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(c.sourceLabel || 'Open source') + ' ↗</em></span>' +
-        '</a>';
+        '<span class="life-media-card-body"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(c.sourceLabel || 'Open source') + ' ↗</em></span>' +
+        '</a><details class="life-media-source-details"><summary>' + escapeHtml(sceneDetailsLabels[locale]) + '</summary><div class="life-media-card-meta"><small dir="auto">' + escapeHtml(scene.source) + '</small>' + metric + '</div></details></article>';
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
@@ -1350,7 +1352,7 @@ export async function installLifeMediaRoute(output) {
 
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=6" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=7" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=4" data-life-media-route-script defer></script></body>');

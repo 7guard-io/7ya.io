@@ -763,3 +763,6 @@ body.home-page .life-media-route [data-life-more]>summary:focus-visible{outline:
 .life-publication-observation strong{font-size:1.4rem;font-variant-numeric:tabular-nums;color:#284c37}
 .life-publication-observation small{display:block;margin-top:4px}
 .life-publication-copy iframe.life-publication-vertical-player{height:clamp(360px,65vh,600px)}
+
+/* Source context remains accessible without crowding the visual story. */
+.life-media-scene{display:flex;flex-direction:column;min-width:0}.life-media-scene>.life-media-card{flex:1}.life-media-source-details{border:1px solid rgba(255,255,255,.16);border-top:0;background:#0e1114;color:#c8c7bf}.life-media-source-details summary{padding:.8rem 1rem;cursor:pointer;font-size:.85rem;line-height:1.4}.life-media-source-details summary:focus-visible{outline:2px solid #dcff34;outline-offset:-3px}.life-media-source-details>.life-media-card-meta{padding:0 1rem 1rem;overflow-wrap:anywhere}.life-media-source-details .life-media-metric{white-space:normal}
