@@ -59,19 +59,53 @@ export function renderCommunityTools(locale){
  }).join('');
  return '<section id="community-tools" data-seven-community-tools style="width:min(100% - 2rem,70rem);margin:2rem auto;scroll-margin-top:6rem;line-height:1.6"><h2>'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem">'+cards+'</div><p>'+renderTelegramJoin(locale)+'</p></section>';
 }
+
+ // International editions are editorial selections of the existing public feed.
+ // Original source language is preserved; no invented translations of recordings.
+ export const globalChannels=[
+  {key:'life',labels:['סיפור חיים','Life & documentary','Жизнь и документалистика','الحياة والتوثيق'],route:'journey',items:[['youtube-story-20260421','A first-person life story'],['tiktok-life-story-20260909','From the neighborhood to public service and social entrepreneurship']]},
+  {key:'starton',labels:['נוער וחדשנות חברתית','Youth & social innovation','Молодёжь и социальные инновации','الشباب والابتكار الاجتماعي'],route:'starton',items:[['youtube-starton-20260213','The StartOn interactive-space concept for at-risk youth'],['linkedin-starton-20260913','A reflection on technology and belonging'],['wikimedia-starton-onepager-20221229','The original StartOn concept document']]},
+  {key:'research',labels:['מחקר וטכנולוגיה','Research & technology','Исследования и технологии','البحث والتكنولوجيا'],route:'research',items:[['linkedin-supernoah-20260909','SUPERNOAH: leadership in the algorithmic age'],['linkedin-7ya-20260912','7YA as a source-linked life archive'],['linkedin-founder-led-20260701','Partnership, responsibility and trust']]},
+  {key:'music',labels:['מוזיקה ויצירה','Music & creative work','Музыка и творчество','الموسيقى والإبداع'],route:'media',items:[['youtube-bizzi-2025','BIZZI featuring Vepretski'],['youtube-collab-20260606','A creative collaboration with Nawan'],['tiktok-hiphop-20260512','Hip-hop as part of a life story'],['linkedin-music-20260912','Creative work as part of the public archive']]}
+ ];
+ const internationalCopy={
+  he:['7YA בעולם','בחרו ערוץ לפי תחום. הכותרות בחלוקות ה-RSS הן תיאורים באנגלית; הפרסומים נשארים בשפת המקור.','לערוץ באתר','RSS','הקהילה בטלגרם'],
+  en:['7YA Global Channels','Choose a subject to follow. RSS uses English editorial descriptions and links to publications in their original languages.','Explore','RSS','Telegram community'],
+  ru:['Глобальные каналы 7YA','Выберите тему. В RSS — описания на английском и ссылки на публикации на языке оригинала.','Открыть','RSS','Сообщество Telegram'],
+  ar:['قنوات 7YA العالمية','اختر موضوعًا للمتابعة. تتضمن خلاصات RSS أوصافًا بالإنجليزية وروابط للمنشورات بلغتها الأصلية.','استكشف','RSS','مجتمع تيليغرام']
+ };
+ export function renderGlobalRss(channel,feed){
+  const index=new Map(feed.items.map(row=>[row.id,row]));
+  const self='https://7ya.io/feeds/'+channel.key+'.xml';
+  const items=channel.items.map(([id,title])=>{
+   const row=index.get(id);if(!row)throw Error('Missing curated global source '+id);
+   const u=new URL(row.url);if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid global source '+id);
+   return '<item><guid isPermaLink="false">'+esc('7ya:'+id)+'</guid><title>'+esc(title)+'</title><link>'+esc(row.url)+'</link><description>'+esc('Original publication: '+row.title+' — source language retained.')+'</description></item>';
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>'+esc('7YA — '+channel.labels[1])+'</title><link>https://7ya.io/en/'+channel.route+'/</link><description>Curated original publications; English editorial descriptions, original source languages.</description><language>en</language><atom:link href="'+self+'" rel="self" type="application/rss+xml"/>'+items+'</channel></rss>\n';
+ }
+ export function renderGlobalChannels(locale){
+  const i=['he','en','ru','ar'].indexOf(locale),c=internationalCopy[locale];
+  if(!c)throw Error('Unsupported global locale');
+  const prefix=locale==='he'?'/':'/'+locale+'/';
+  const cards=globalChannels.map(channel=>'<article style="min-width:0;padding:.75rem;border:1px solid #8885;border-radius:.65rem"><h3 style="font-size:1rem;margin:0 0 .3rem">'+esc(channel.labels[i])+'</h3><div style="display:flex;flex-wrap:wrap;gap:.7rem"><a style="min-height:44px;display:inline-flex;align-items:center;text-decoration:underline" href="'+prefix+channel.route+'/">'+esc(c[2])+' ↗</a><a data-global-feed="'+channel.key+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:underline" href="/feeds/'+channel.key+'.xml">'+esc(c[3])+' ↗</a></div></article>').join('');
+  return '<section id="global-channels" data-7ya-global-channels style="max-width:70rem;margin:1.25rem auto;padding:1rem;box-sizing:border-box"><h2 style="font-size:clamp(1.3rem,3vw,2rem)">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6rem">'+cards+'</div><p>'+renderTelegramJoin(locale)+'</p></section>';
+ }
 export async function installPublicFeedSubscription(out){
  const feedPath=path.join(out,'api/feed.json');
  const read=async p=>JSON.parse(await fs.readFile(path.join(out,p),'utf8'));
  const feed=refreshCuratedFeed(await read('api/feed.json'),await read('knowledge/social-corpus-20260918.json'));
  await fs.writeFile(feedPath,JSON.stringify(feed,null,2)+'\n');
  await fs.writeFile(path.join(out,'feed.xml'),renderRss(feed));
+ await fs.mkdir(path.join(out,'feeds'),{recursive:true});
+ for(const channel of globalChannels)await fs.writeFile(path.join(out,'feeds',channel.key+'.xml'),renderGlobalRss(channel,feed));
  for(const [locale,l] of Object.entries(labels)){
   for(const route of ['','influence','media']){
    const file=path.join(out,locale==='he'?'':locale,route,'index.html');
    let html=await fs.readFile(file,'utf8');
    if(!html.includes('</head>')||!html.includes('</body>'))throw Error('Missing feed subscription mount '+file);
    html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="7YA RSS" href="https://7ya.io/feed.xml"><link rel="alternate" type="application/feed+json" title="7YA JSON Feed" href="https://7ya.io/api/feed.json"></head>');
-   const section='<section data-public-feed-subscription aria-label="'+esc(l[0])+'" style="max-width:70rem;margin:1.5rem auto;padding:1rem;box-sizing:border-box;line-height:1.5"><h2 style="font-size:1.15rem">'+esc(l[0])+'</h2><p>'+esc(l[3])+'</p><div style="display:flex;gap:.7rem;flex-wrap:wrap"><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/feed.xml">'+esc(l[1])+'</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/api/feed.json">'+esc(l[2])+'</a>'+renderTelegramJoin(locale)+'<a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="'+esc(localizedCreate(locale))+'">'+esc(communityCopy[locale].tools)+'</a></div></section>';
+   const section='<section data-public-feed-subscription aria-label="'+esc(l[0])+'" style="max-width:70rem;margin:1.5rem auto;padding:1rem;box-sizing:border-box;line-height:1.5"><h2 style="font-size:1.15rem">'+esc(l[0])+'</h2><p>'+esc(l[3])+'</p><div style="display:flex;gap:.7rem;flex-wrap:wrap"><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/feed.xml">'+esc(l[1])+'</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="/api/feed.json">'+esc(l[2])+'</a>'+renderTelegramJoin(locale)+'<a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="'+(locale==='he'?'/':'/'+locale+'/')+'go/#global-channels">'+esc(internationalCopy[locale][0])+' ↗</a><a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline" href="'+esc(localizedCreate(locale))+'">'+esc(communityCopy[locale].tools)+'</a></div></section>';
    const footer=/<footer\b/i;
    if(!footer.test(html))throw Error('Missing footer '+file);
    html=html.replace(footer,m=>section+m);
@@ -85,6 +119,13 @@ export async function installPublicFeedSubscription(out){
   for(const m of communityMedia)await fs.access(path.join(out,m.src.slice(1)));
   if(!html.includes('data-seven-community-tools'))html=html.replace(/<footer\b/i,m=>renderCommunityTools(locale)+m);
   await fs.writeFile(file,html);
+ }
+ for(const locale of Object.keys(labels)){
+  const file=path.join(out,locale==='he'?'':locale,'go','index.html');
+  const html=await fs.readFile(file,'utf8');
+  const mount=/<section\b[^>]*id="public-profiles"[^>]*>/;
+  if(!mount.test(html))throw Error('Missing global channel directory '+locale);
+  await fs.writeFile(file,html.replace(mount,m=>renderGlobalChannels(locale)+m));
  }
  console.log('PUBLIC_FEED_SUBSCRIPTION: '+feed.items.length+' existing items; '+feed._7ya.metric_refreshed_items+' refreshed observations; 12 localized surfaces');
 }
