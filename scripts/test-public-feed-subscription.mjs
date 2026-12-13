@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {refreshCuratedFeed,renderRss,renderTelegramJoin,renderCommunityTools,globalChannels,renderGlobalRss,renderGlobalChannels} from './public-feed-subscription.mjs';
+import {refreshCuratedFeed,renderRss,renderTelegramJoin,renderCommunityTools,globalChannels,renderGlobalRss,renderGlobalChannels,buildGlobalFeed} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
  const feed=await read('api/feed.json'),social=await read('knowledge/social-corpus-20260918.json');
@@ -63,7 +63,8 @@ test('Community tools preserve original source links, localized labels and the e
 });
 
 test('four global RSS channels preserve unique curated source IDs and exact publication URLs',async()=>{
- const feed=await read('api/feed.json'),ids=new Set();
+ const original=await read('api/feed.json'),catalog=await read('knowledge/impact-public-posts-20261205.json'),feed=buildGlobalFeed(original,catalog),ids=new Set();
+ assert.equal(original.items.length,30);assert.equal(feed.items.length,35);
  assert.equal(globalChannels.length,4);
  for(const channel of globalChannels){
   const xml=renderGlobalRss(channel,feed);
@@ -78,13 +79,14 @@ test('four global RSS channels preserve unique curated source IDs and exact publ
    assert.ok(title.length>5);
   }
  }
- assert.equal(ids.size,12);
+ assert.equal(ids.size,17);
 });
 test('global channel discovery links remain localized and use only existing public destinations',()=>{
  for(const lang of ['he','en','ru','ar']){
   const html=renderGlobalChannels(lang),prefix=lang==='he'?'/':'/'+lang+'/';
   assert.ok(html.includes('id="global-channels"'));
   assert.equal((html.match(/data-global-feed=/g)||[]).length,4);
+  assert.equal((html.match(/data-global-original=/g)||[]).length,4);assert.equal((html.match(/<img /g)||[]).length,4);
   for(const channel of globalChannels){
    assert.ok(html.includes('href="/feeds/'+channel.key+'.xml"'));
    assert.ok(html.includes('href="'+prefix+channel.route+'/"'));
