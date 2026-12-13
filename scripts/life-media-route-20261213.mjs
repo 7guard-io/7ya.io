@@ -304,7 +304,7 @@ const scenes = [
   },
   {
     chapter: 'now',
-    image: '/assets/personal-moments-20261204/EsaD-lVsKHc.webp',
+    image: 'https://i.ytimg.com/vi/EsaD-lVsKHc/hqdefault.jpg',
     href: 'https://www.youtube.com/watch?v=EsaD-lVsKHc',
     source: 'EXTERNAL VIDEO · PUBLIC SOURCE',
     text: {
