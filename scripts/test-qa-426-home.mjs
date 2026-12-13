@@ -232,7 +232,7 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
 
 /* Protect the thematic publication expansion: reviewed exact objects only. */
 {
-  const {selectAdditionalPublications,selectPublicDistribution,renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
+  const {selectAdditionalPublications,selectPublicDistribution,selectFurtherVideos,renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
   const rows=name=>JSON.parse(fs.readFileSync(name,'utf8')).records;
   const seen=new Set(rows('data/public-media.json').map(r=>r.source));
   const reviewed=[...rows('knowledge/reviewed-media-chapters-20261208.json'),...rows('knowledge/reviewed-public-media-expansion-20261208.json')];
@@ -241,7 +241,10 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   const verified=rows('knowledge/verified-public-media-20261204.json');
   const prior=new Set([...seen,...initial.map(r=>r.href)]);
   const distribution=selectPublicDistribution(ledger,verified,prior);
-  const all=[...initial,...distribution];
+  const further=selectFurtherVideos(rows('knowledge/impact-public-posts-20261205.json'),new Set([...prior,...distribution.map(r=>r.href)]));
+  assert.ok(further.length>=17,'Additional verified channel metadata coverage must not regress');
+  assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id&&!r.image));
+  const all=[...initial,...distribution,...further];
   assert.ok(initial.length>=13,'Reviewed release coverage must not regress');
   assert.ok(distribution.filter(r=>r.platform==='Facebook').length>=7,'Facebook expansion must not regress');
   assert.ok(distribution.filter(r=>r.platform==='TikTok').length>=19,'Verified TikTok expansion must not regress');
