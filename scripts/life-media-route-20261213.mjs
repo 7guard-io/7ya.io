@@ -958,6 +958,7 @@ export function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
 // Exact public-channel metadata, dated 2026-12-06. Titles are source titles;
 // native players require visitor action; no unreviewed stills or private media.
 const furtherVideoChapters = {
+  'HtQtsRF0tmw':'starton',
   'C0v8GwOoXoQ':'now','cScvxSNbutk':'now','d3Lz-UkVvr4':'music',
   'lLOTStCqRpI':'voice','BzKzKyicLE4':'voice','n9Xyx-96bNw':'now',
   'jE97U69fmEc':'music','Xsea3ePcDDw':'music','C_gIXXaeasI':'origin',
@@ -1345,14 +1346,16 @@ export async function installLifeMediaRoute(output) {
       if (!hero || !archive || hero.end > archive.start) {
         throw new Error('Invalid homepage boundaries for ' + locale);
       }
+      const intro = children.find(({opening}) => /\bfirst-person-video\b/.test(opening));
+      const insertAt = intro && intro.end > hero.end && intro.end <= archive.start ? intro.end : hero.end;
       const next = body.slice(0, hero.end) + renderVisitorRoutes(locale) +
-        body.slice(hero.end, archive.start) + block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) +
-        body.slice(archive.start);
+        body.slice(hero.end, insertAt) + block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) +
+        body.slice(insertAt);
       html = html.replace(main[0], () => main[1] + next + main[3]);
 
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=7" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=8" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=4" data-life-media-route-script defer></script></body>');

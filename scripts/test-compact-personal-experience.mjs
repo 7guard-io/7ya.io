@@ -361,7 +361,8 @@ test('recognition is visible in the human opening with dated external evidence a
   assert.ok(html.includes(panel));
   assert.ok(html.indexOf('data-human-recognition')>html.indexOf('</figure>'));
   assert.ok(html.indexOf('data-human-recognition')<html.indexOf('data-human-reel'));
-  assert.match(panel,/<details open>/);
+  assert.match(panel,/<details><summary>/);
+  assert.doesNotMatch(panel,/<details\s+open\b/); // preserve the sources but keep the secondary list collapsed by default
   assert.match(panel,/5[, ]132[, ]419/);
   assert.ok(panel.includes('vidIQ'));
   assert.ok(panel.includes('human-recognition-note'));
