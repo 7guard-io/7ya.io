@@ -119,10 +119,10 @@ html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-mo
  html[data-7ya-locale] body.home-page #personal-moments .personal-moments-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(n) {grid-column:span 1!important}
  html[data-7ya-locale] body.home-page #personal-moments .personal-moment:first-child,
- html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(5) {grid-column:span 2!important}
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(6) {grid-column:span 2!important}
  html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(n) img {aspect-ratio:4/5}
  html[data-7ya-locale] body.home-page #personal-moments .personal-moment:first-child img,
- html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(5) img {aspect-ratio:16/10}
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(6) img {aspect-ratio:16/10}
  html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-moment:nth-child(n) {grid-column:span 1!important}
  html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-moment img {aspect-ratio:4/5}
 }
