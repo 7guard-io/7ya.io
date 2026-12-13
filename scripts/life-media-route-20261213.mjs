@@ -1051,16 +1051,18 @@ export async function installLifeMediaRoute(output) {
     .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
     .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
   const usedRouteImages = new Set([...routeScenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
+  const usedRouteSources = new Set([...sceneSources, ...archiveRecords.map(record => record.source).filter(source => typeof source === 'string' && source.startsWith('http'))]);
   // Never link private or withheld archive derivatives, even when tracked in Git.
   // Verify the actual public artifact, and deduplicate the stream itself.
   const streamRecords = [];
   for (const item of streamScenes) {
-    if (!item?.image?.startsWith('/assets/') || usedRouteImages.has(item.image)) continue;
+    if (!item?.image?.startsWith('/assets/') || usedRouteImages.has(item.image) || (item.href?.startsWith('http') && usedRouteSources.has(item.href))) continue;
     const relative = item.image.slice(1);
     if (!shouldCopyPublicSource(process.cwd(), path.join(process.cwd(), relative))) continue;
     const target = await fs.stat(path.join(output, relative)).catch(() => null);
     if (!target?.isFile() || target.size === 0) continue;
     usedRouteImages.add(item.image);
+    if (item.href?.startsWith('http')) usedRouteSources.add(item.href);
     streamRecords.push(item);
   }
   console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
@@ -1081,7 +1083,7 @@ export async function installLifeMediaRoute(output) {
       html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, routeScenes) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=4" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=2" data-life-media-route-script defer></script></body>');
