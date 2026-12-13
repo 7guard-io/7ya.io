@@ -1,4 +1,4 @@
-const CACHE_VERSION = '7ya-shell-20261208-chat10';
+const CACHE_VERSION = '7ya-shell-20261213-growth11';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const OFFLINE_URL = '/';
