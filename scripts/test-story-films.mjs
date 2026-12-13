@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {reviewedFilms} from './story-films.mjs';
+import {reviewedCounters,snapshotDate} from './metricool-public-refresh-20261206.mjs';
+
+const read = file=>readFile(file,'utf8');
+const json = async file=>JSON.parse(await read(file));
+const {records:selection}=await json('data/reviewed-story-films.json');
+const {records:catalog}=await json('dist/knowledge/impact-archive-20261205.json');
+const films=reviewedFilms(catalog,selection);
+
+test('films require individual review and a matching approved public record',()=>{
+  assert.ok(films.length>=21);
+  const first=selection[0], source=catalog.find(x=>x.id===first.id);
+  for (const patch of [{rights:'private'},{topic:'other'},{published_at:'invalid'},{titles:{}},{publisher:'other'}]) {
+    assert.throws(()=>reviewedFilms(catalog,[{...first,...patch}]));
+  }
+  for (const patch of [{archive_only:true},{political:true},{owner:false},{owner:undefined},{media:{}},{owned:false},{private:true},{url:films[1].url}]) {
+    assert.throws(()=>reviewedFilms([{...source,...patch}],[first]));
+  }
+  assert.throws(()=>reviewedFilms(catalog,[first,first]));
+  assert.throws(()=>reviewedFilms(catalog,[first,{...selection[1],poster_sha256:first.poster_sha256}]));
+  assert.throws(()=>reviewedFilms([],selection));
+});
+
+test('all editions expose the person, six originals, three primary actions and one reviewed film strip',async()=>{
+  const routes=['','starton','media','journey','library','influence','speaker','talk','igor-vepretski','create','contact'];
+  const equivalent = new Map();
+  for(const prefix of ['/','/en/','/ru/','/ar/']) for(const route of routes) {
+    const file = 'dist'+prefix+(route?route+'/':'')+'index.html';
+    const page=await read(file);
+    const main=page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.equal(main.match(/<h1\b/g)?.length,1,file);
+    if(route) assert.match(main,/^\s*<section data-iv-intro\b/);
+    if(route==='contact') {
+      assert.match(main,/href="https:\/\/t\.me\/vepretski"/);
+      continue;
+    }
+    const reels=main.match(/<section id="story-films"[\s\S]*?<\/section>/g);
+    assert.equal(reels?.length,1,file);
+    assert.ok(main.indexOf('<h1')<main.indexOf(reels[0]));
+    const strip=reels[0];
+    assert.doesNotMatch(strip,/<iframe\b|poster_sha256|retrieved_at|reviewed_on|utm_/);
+    assert.match(strip,/<button type="button" data-sequence hidden>/);
+    assert.match(strip,/<details data-queue hidden>/);
+    assert.match(strip,/href="\/feeds\/films.xml"/);
+    assert.match(strip,/href="https:\/\/t\.me\/igor7vepretski"/);
+    const ids=[...strip.matchAll(/data-film-id="([\w-]{11})"/g)].map(m=>m[1]);
+    assert.ok(ids.length>0);
+    assert.equal(new Set(ids).size,ids.length,file);
+    if(!equivalent.has(route))equivalent.set(route,ids);
+    assert.deepEqual(ids,equivalent.get(route),file);
+    for(const id of ids) {
+      const f=films.find(f=>f.id===id);
+      assert.ok(f&&strip.includes('src="'+f.image+'"')&&strip.includes('datetime="'+f.published+'"'));
+      assert.equal(main.split('href="'+f.url+'"').length,2,file+' '+id);
+    }
+    if(route)continue;
+    assert.deepEqual(ids,films.map(f=>f.id));
+    assert.equal((main.match(/data-premiere-kind=/g)||[]).length,6);
+    assert.equal((main.match(/class="iv-connections"/g)||[]).length,8);
+    assert.equal((main.match(/data-viral-id=/g)||[]).length,12);
+    const actions=main.match(/<div class="iv-actions">([\s\S]*?)<\/div>/)?.[1];
+    assert.deepEqual([...actions.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['#watch-my-story',prefix+'starton/',prefix+'contact/']);
+    assert.equal((page.match(/class="iv-films-link" href="#story-films"/g)||[]).length,2);
+    for (const key of ['life-media-route','story','watch-my-story','service-visual-gallery','mixed-life-mosaic','viral-first','editorial-opening'])
+      assert.equal(main.split('id="'+key+'"').length,2,file+' '+key);
+  }
+});
+
+test('the public RSS matches each film once',async()=>{
+  const xml=await read('dist/feeds/films.xml');
+  assert.equal((xml.match(/<item>/g)||[]).length,films.length);
+  const dates = [...xml.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map(m=>Date.parse(m[1]));
+  assert.deepEqual(dates,films.map(f=>Date.parse(f.published)).sort((a,b)=>b-a));
+  for (const f of films) assert.equal(xml.split('<link>'+f.url+'</link>').length,2,f.id);
+  assert.doesNotMatch(xml,/poster_sha256|reviewed_on|<iframe/);
+});
+
+test('dated counters reject partial, duplicate, foreign and untrusted snapshots',async()=>{
+  const old=await json('knowledge/metricool-public-tiktok-snapshot-20261210.json');
+  const fresh=await json('knowledge/metricool-public-tiktok-snapshot-20261213.json');
+  const {records}=fresh;
+  const map=reviewedCounters(fresh,old);
+  assert.equal(map.size,118);
+  assert.equal(map.get('7704679704673996053').views,92871);
+  const sum=k=>records.reduce((n,r)=>n+r.metrics[k],0);
+  assert.deepEqual([sum('views'),sum('comments'),sum('shares')],[292374,1011,2145]);
+  for(const patch of [{source:'other'},{query_period:[]},{unexpected:true},{policy:'other'}])
+    assert.throws(()=>reviewedCounters({...fresh,...patch},old));
+  for(const invalid of [old,{...fresh,records:records.slice(1)},{...fresh,records:[...records,records[0]]}])
+    assert.throws(()=>reviewedCounters(invalid,old));
+  for(const patch of [{url:'https://example.com'},{metrics:{...records[0].metrics,shares:null}},
+    {metrics:{...records[0].metrics,views:-1}},{caption:'raw'},{metric_source:'other'}])
+    assert.throws(()=>reviewedCounters({...fresh,records:[{...records[0],...patch},...records.slice(1)]},old));
+  const newest=await json('knowledge/metricool-public-tiktok-snapshot-'+snapshotDate.replaceAll('-','')+'.json');
+  assert.ok(snapshotDate>=fresh.retrieved_at);
+  for(const [id,metric] of reviewedCounters(newest,old)) {
+    const row=catalog.find(r=>r.platform==='TikTok'&&r.id===id);
+    assert.equal(row.asOf,newest.retrieved_at);
+    assert.deepEqual(row.metrics,metric);
+  }
+});

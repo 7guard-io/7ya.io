@@ -98,7 +98,8 @@ export function renderCommunityTools(locale){
   const items=channel.items.map(([id,title])=>{
    const row=index.get(id);if(!row)throw Error('Missing curated global source '+id);
    const u=new URL(row.url);if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid global source '+id);
-   return '<item><guid isPermaLink="false">'+esc('7ya:'+id)+'</guid><title>'+esc(title)+'</title><link>'+esc(row.url)+'</link><description>'+esc('Original publication: '+row.title+' — source language retained.')+'</description></item>';
+   const published = row.publishedAt ? '<pubDate>'+new Date(row.publishedAt).toUTCString()+'</pubDate>' : '';
+   return '<item>'+published+'<guid isPermaLink="false">'+esc('7ya:'+id)+'</guid><title>'+esc(title)+'</title><link>'+esc(row.url)+'</link><description>'+esc('Original publication: '+row.title+' — source language retained.')+'</description></item>';
   }).join('');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>'+esc('7YA — '+channel.labels[1])+'</title><link>https://7ya.io/en/'+channel.route+'/</link><description>Curated original publications; English editorial descriptions, original source languages.</description><language>en</language><atom:link href="'+self+'" rel="self" type="application/rss+xml"/>'+items+'</channel></rss>\n';
  }

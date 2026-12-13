@@ -102,8 +102,8 @@ for (const entry of await fs.readdir(output)) {
   if (!allowedTopLevel.has(entry)) fail(`unexpected top-level artifact entry ${entry}`);
 }
 
-// A new public directory is limited to four explicitly generated RSS editions.
-const expectedGlobalFeeds=['life.xml','music.xml','research.xml','starton.xml'];
+// Keep /feeds limited to explicitly generated RSS editions.
+const expectedGlobalFeeds=['films.xml','life.xml','music.xml','research.xml','starton.xml'];
 try {
  const actual=(await fs.readdir(path.join(output,'feeds'),{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name));
  if(actual.length!==expectedGlobalFeeds.length||actual.some((e,i)=>!e.isFile()||e.name!==expectedGlobalFeeds[i]))fail('global feed directory contains unexpected entries');

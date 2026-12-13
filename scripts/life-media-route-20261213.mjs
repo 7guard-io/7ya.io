@@ -1002,7 +1002,7 @@ export function renderAdditionalPublications(locale, items) {
   if(!items.length)return '';
   const c=publicationCopy[locale];
   const meta=publicationMetaCopy[locale];
-  return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
+  return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid" role="group" tabindex="0" aria-label="'+escapeHtml(meta[0])+'">'+items.map(item=>
     '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
       (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
       '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+publicationOriginalTitle(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
@@ -1147,6 +1147,24 @@ const albumChapters = {
 
 const sceneDetailsLabels = {"he":"מקור ופרטים","en":"Source and details","ru":"Источник и подробности","ar":"المصدر والتفاصيل"};
 
+// Give every chapter a specific next step. Keep external media one click away.
+const continuations = {
+  origin: ['/journey/', 'הדרך מחרקיב לג׳סי כהן', 'From Kharkiv to Jesse Cohen', 'Из Харькова в Джесси-Коэн', 'من خاركيف إلى جيسي كوهين'],
+  service: ['#service-visual-gallery', 'לתמונות ולתעודה משנות השירות', 'Service photographs and certificate', 'Фотографии и свидетельство со службы', 'صور وشهادة من سنوات الخدمة'],
+  impact: ['/influence/', 'איפה עוד פרסמו את הסיפור שלי?', 'Who else shared my story?', 'Кто ещё рассказал мою историю?', 'من نشر قصتي أيضًا؟'],
+  voice: ['/talk/', 'להזמין אותי לשיחה או להרצאה', 'Invite me to speak or give an interview', 'Пригласить меня на лекцию или интервью', 'ادعوني إلى محاضرة أو مقابلة'],
+  starton: ['/starton/', 'מה אנחנו בונים לנוער בג׳סי כהן?', 'What are we building for young people in Jesse Cohen?', 'Что мы создаём для подростков в Джесси-Коэн?', 'ماذا نبني لشباب جيسي كوهين؟'],
+  music: ['/media/', 'לעוד שירים ושיתופי פעולה', 'More music and collaborations', 'Другие песни и совместные проекты', 'المزيد من الأغاني والأعمال المشتركة'],
+  research: ['/research/', 'לקריאת המחקרים שלי', 'Read my research', 'Читать мои исследования', 'اقرأوا أبحاثي'],
+  now: ['/contact/', 'יש לכם רעיון שנוכל לפתח יחד? דברו איתי', 'Have an idea we can work on together? Get in touch', 'Есть идея для совместного проекта? Напишите мне', 'هل لديكم فكرة نعمل عليها معًا؟ تواصلوا معي']
+};
+function continueFrom(locale,key) {
+  const [target,...labels] = continuations[key];
+  const index = locales.indexOf(locale);
+  const back = ['כל הפרקים','All chapters','Все главы','جميع الفصول'][index];
+  return `<div class="iv-connections"><a href="${localizePath(locale,target)}">${escapeHtml(labels[index])} ↗</a><a href="#life-media-route">${back} ↑</a></div>`;
+}
+
 function block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) {
   const c = copy[locale];
   const chapters = albumChapters[locale];
@@ -1171,7 +1189,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
-      '<div class="life-media-grid">' + cards + '</div>' + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
+      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + continueFrom(locale,key) + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
   };
   const lanes = sections.map((keys, chapter) =>
     '<div data-life-chapter="' + (chapter + 1) + '">' +
