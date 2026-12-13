@@ -175,20 +175,26 @@ export async function installOriginalChapterIndex(out){
 
  // Restore exact original publications from the public portfolio and impact catalog.
  // The preview is the source video's own thumbnail, not a newly generated image.
- // Only the individually reviewed four public video IDs may enter this rail.
+ // Only the individually reviewed public video IDs may enter this rail.
  const portfolioCaptions={
   'R_zfXdJ5URU':['StartOn — ראיון באולפן העולם הבוקר','StartOn — interview on HaOlam HaBoker','StartOn — интервью в студии HaOlam HaBoker','StartOn — مقابلة في استوديو HaOlam HaBoker'],
   'ZbJOUaNPmD8':['StartOn — פרסום אישי מבית הנשיא','StartOn — personal video from the President’s Residence','StartOn — личное видео из резиденции президента','StartOn — فيديو شخصي من مقر الرئيس'],
   '5SFPoRsI7U8':['תושבי עפולה מתגייסים לתרומות — תיעוד קהילתי','Afula residents mobilize donations — community footage','Жители Афулы собирают пожертвования — репортаж','سكان العفولة يحشدون التبرعات — توثيق مجتمعي'],
-  '2Dk1J4y-CXs':['יצירת תוכן שיווקי — נופש בישראל','Marketing content — a holiday in Israel','Маркетинговый контент — отдых в Израиле','صناعة محتوى تسويقي — عطلة في إسرائيل']
+  '2Dk1J4y-CXs':['יצירת תוכן שיווקי — נופש בישראל','Marketing content — a holiday in Israel','Маркетинговый контент — отдых в Израиле','صناعة محتوى تسويقي — عطلة في إسرائيل'],
+  "g9sibxfsjys":["רעיון לאלבום היפ הופ עם נוער בסיכון","A hip-hop album project for at-risk youth","Проект хип-хоп-альбома для подростков группы риска","مشروع ألبوم هيب هوب للشباب المعرضين للخطر"],
+  "YM1hVWP-qgA":["StartOn — קטע שיחה מהארכיון","StartOn — an archived conversation excerpt","StartOn — фрагмент архивной беседы","StartOn — مقتطف حوار من الأرشيف"],
+  "2fTGH_s_btw":["מאחורי הרשתות החברתיות — שיטות עבודה","Behind social media — working methods","Как устроены соцсети — методы работы","خلف وسائل التواصل — أساليب العمل"],
+  "RNWrGvipAqY":["תהליך יצירה — באיזו שפה להקליט?","Creative process — which language to record in?","Творческий процесс — на каком языке записывать?","العملية الإبداعية — بأي لغة نسجل؟"],
+  "HtQtsRF0tmw":["מרכז טכנולוגי בחולון — שיחה ברוסית","Holon technology center — Russian-language discussion","Технологический центр в Холоне — беседа","مركز تكنولوجي في حولون — حوار باللغة الروسية"],
+  "M25mWyG7TLg":["BIZZI עם NAWAN — פרסום מוזיקלי","BIZZI with NAWAN — music publication","BIZZI с NAWAN — музыкальная публикация","BIZZI مع NAWAN — إصدار موسيقي"]
  };
  const portfolioRoutes={
-  journey:['R_zfXdJ5URU','ZbJOUaNPmD8','5SFPoRsI7U8'],
-  starton:['R_zfXdJ5URU','ZbJOUaNPmD8'],
-  speaker:['R_zfXdJ5URU'],
-  media:['R_zfXdJ5URU','5SFPoRsI7U8','2Dk1J4y-CXs'],
-  influence:['5SFPoRsI7U8'],
-  create:['2Dk1J4y-CXs']
+  journey:["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw"],
+  starton:["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw"],
+  speaker:["R_zfXdJ5URU","HtQtsRF0tmw"],
+  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA"],
+  influence:["5SFPoRsI7U8","2fTGH_s_btw"],
+  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys"]
  };
  const portfolioIndex=new Map();
  for(const [id,captions] of Object.entries(portfolioCaptions)){
