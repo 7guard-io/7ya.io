@@ -7,7 +7,7 @@ const locales = ['he', 'en', 'ru', 'ar'];
 const copy = {
   he: {
     dir: 'rtl',
-    eyebrow: 'MEDIA IS THE STORY · 16 סצנות אמיתיות',
+    eyebrow: 'אלבום החיים',
     title: 'לא לקרוא על החיים. לפגוש אותם בפריימים.',
     intro: 'המסלול הזה מחבר בין האדם, השירות, הקול הציבורי, StartOn, המוזיקה והמחקר — דרך מדיה מקורית ומקורות שאפשר לפתוח ולבדוק.',
     chapters: {
@@ -31,11 +31,12 @@ const copy = {
     footerTitle: 'בחרו את הדרך שלכם',
     footerLinks: [['הסיפור המלא', '/journey/'], ['כל המדיה', '/media/'], ['StartOn', '/starton/'], ['דברו איתי', '/contact/']],
     sourceLabel: 'למקור',
-    snapshotLabel: 'צילום מצב מאומת'
+    detailsLabel: 'מקור ופרטים',
+    chapterNavLabel: 'פרקי החיים'
   },
   en: {
     dir: 'ltr',
-    eyebrow: 'MEDIA IS THE STORY · 16 VERIFIED SCENES',
+    eyebrow: 'The life album',
     title: 'Do not read about the life. Meet it in frames.',
     intro: 'This route connects the person, service, public voice, StartOn, music and research through original media and sources you can open and check.',
     chapters: {
@@ -59,11 +60,12 @@ const copy = {
     footerTitle: 'Choose your route',
     footerLinks: [['The full story', '/journey/'], ['All media', '/media/'], ['StartOn', '/starton/'], ['Talk to Igor', '/contact/']],
     sourceLabel: 'Open source',
-    snapshotLabel: 'Verified snapshot'
+    detailsLabel: 'Source and details',
+    chapterNavLabel: 'Life chapters'
   },
   ru: {
     dir: 'ltr',
-    eyebrow: 'MEDIA IS THE STORY · 16 ПРОВЕРЕННЫХ СЦЕН',
+    eyebrow: 'Альбом жизни',
     title: 'Не читайте о жизни. Встретьте её в кадрах.',
     intro: 'Этот маршрут соединяет человека, службу, публичный голос, StartOn, музыку и исследования через оригинальные материалы и проверяемые источники.',
     chapters: {
@@ -87,11 +89,12 @@ const copy = {
     footerTitle: 'Выберите свой маршрут',
     footerLinks: [['Полная история', '/journey/'], ['Все медиа', '/media/'], ['StartOn', '/starton/'], ['Связаться', '/contact/']],
     sourceLabel: 'Открыть источник',
-    snapshotLabel: 'Проверенный снимок'
+    detailsLabel: 'Источник и подробности',
+    chapterNavLabel: 'Главы жизни'
   },
   ar: {
     dir: 'rtl',
-    eyebrow: 'MEDIA IS THE STORY · 16 مشهداً موثقاً',
+    eyebrow: 'ألبوم الحياة',
     title: 'لا تقرأ عن الحياة. قابلها في الإطارات.',
     intro: 'يربط هذا المسار بين الإنسان والخدمة والصوت العام وStartOn والموسيقى والبحث عبر مواد أصلية ومصادر يمكن فتحها والتحقق منها.',
     chapters: {
@@ -115,7 +118,8 @@ const copy = {
     footerTitle: 'اختر طريقك',
     footerLinks: [['القصة الكاملة', '/journey/'], ['كل الوسائط', '/media/'], ['StartOn', '/starton/'], ['تحدث مع إيغور', '/contact/']],
     sourceLabel: 'فتح المصدر',
-    snapshotLabel: 'لقطة موثقة'
+    detailsLabel: 'المصدر والتفاصيل',
+    chapterNavLabel: 'فصول الحياة'
   }
 };
 
@@ -208,7 +212,7 @@ const scenes = [
     chapter: 'music',
     image: 'https://i.ytimg.com/vi/2HGMUN2jDwQ/hqdefault.jpg',
     href: 'https://www.youtube.com/watch?v=2HGMUN2jDwQ',
-    source: 'PUBLIC VIDEO · 129.7K VIEWS',
+    source: 'YouTube · public video',
     metric: '129,731 views · 07.12.2026',
     text: {
       he: ['מת על אקסל', 'פרסום מוזיקלי שנשאר בתוך התרבות הציבורית'],
@@ -311,7 +315,7 @@ const scenes = [
       he: ['השיחה עדיין פתוחה', 'גם אתר אישי צריך להשאיר מקום לתגובה ולמפגש'],
       en: ['The conversation stays open', 'A personal site should leave room for response and encounter'],
       ru: ['Разговор продолжается', 'Личный сайт должен оставлять место для ответа и встречи'],
-      ar: ['الحوار ما زال مفتوحاً', 'الموقع الشخصي должен оставлять место للرد والвстречи']
+      ar: ['الحوار ما زال مفتوحاً', 'الموقع الشخصي должен оставлять место للرد واللقاء']
     }
   }
 ];
@@ -335,7 +339,7 @@ function textFor(scene, locale) {
   return scene.text[locale] || scene.text.en;
 }
 
-function block(locale) {
+export function renderLifeMediaRoute(locale) {
   const c = copy[locale];
   const chapterKeys = Object.keys(c.chapters);
   const chapterNav = chapterKeys.map((key) => {
@@ -350,10 +354,11 @@ function block(locale) {
       const imageLoading = index === 0 ? 'eager' : 'lazy';
       const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
       const href = escapeHtml(scene.href.startsWith('/') ? localizePath(locale, scene.href) : scene.href);
-      return '<a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
+      return '<article class="life-media-scene">' +
+        '<a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
         '<span class="life-media-card-media"><img src="' + escapeHtml(scene.image) + '" alt="' + escapeHtml(title) + '" loading="' + imageLoading + '" decoding="async"></span>' +
-        '<span class="life-media-card-body"><span class="life-media-card-meta"><small>' + escapeHtml(scene.source) + '</small>' + metric + '</span><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(c.sourceLabel || 'Open source') + ' ↗</em></span>' +
-        '</a>';
+        '<span class="life-media-card-body"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(c.sourceLabel) + ' ↗</em></span>' +
+        '</a><details class="life-media-source-details"><summary>' + escapeHtml(c.detailsLabel) + '</summary><div class="life-media-card-meta"><small dir="auto">' + escapeHtml(scene.source) + '</small>' + metric + '</div></details></article>';
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + meta[0] + '</span><div><p>' + escapeHtml(meta[1]) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[2]) + '</h3><small>' + escapeHtml(meta[3]) + '</small></div><b>' + scenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
@@ -366,9 +371,9 @@ function block(locale) {
   return '<section class="life-media-route" data-life-media-route id="life-media-route" dir="' + c.dir + '" aria-labelledby="life-media-route-title">' +
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
-      '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
+      '<nav class="life-media-chapters" aria-label="' + escapeHtml(c.chapterNavLabel) + '">' + chapterNav + '</nav>' +
       '<div class="life-media-lanes">' + lanes + '</div>' +
-      '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
+      '<section class="life-process" aria-labelledby="life-process-title"><header><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
       '<footer class="life-media-footer"><h2>' + escapeHtml(c.footerTitle) + '</h2><div>' + footerLinks + '</div></footer>' +
     '</div></section>';
 }
@@ -385,10 +390,10 @@ export async function installLifeMediaRoute(output) {
       const marker = '<details class="home-deep-archive"';
       const markerIndex = html.indexOf(marker);
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale) + html.slice(markerIndex);
+      html = html.slice(0, markerIndex) + renderLifeMediaRoute(locale) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=1" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=2" data-life-media-route-style></head>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
