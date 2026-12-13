@@ -410,6 +410,202 @@ const scenes = [
 ];
 
 
+// Reviewed thematic selections from existing public source indexes. Local assets must pass the artifact gate below.
+const additionalThematicScenes = [
+  {
+    "chapter": "origin",
+    "image": "/assets/recordings/zB-Q1QawmZo.jpg",
+    "href": "https://www.youtube.com/watch?v=zB-Q1QawmZo",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "חוויית הגירה",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "The experience of immigration",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "Опыт иммиграции",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "تجربة الهجرة",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "origin",
+    "image": "/assets/recordings/hisArYLNszw-reviewed.jpg",
+    "href": "https://www.youtube.com/watch?v=hisArYLNszw",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "ילדות בעוני והיחס לחומריות",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "Growing up in poverty and attitudes to material things",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "Детство в бедности и отношение к материальному",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "النشأة في الفقر والنظرة إلى الماديات",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "starton",
+    "image": "/assets/recordings/ZbJOUaNPmD8.jpg",
+    "href": "https://www.youtube.com/watch?v=ZbJOUaNPmD8",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "StartOn בבית הנשיא",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "StartOn at the President’s Residence",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "StartOn в резиденции президента",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "StartOn في مقر الرئيس",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "starton",
+    "image": "/assets/recordings/3u9j0U6ugf0-reviewed.jpg",
+    "href": "https://www.youtube.com/watch?v=3u9j0U6ugf0",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "מתחם טכנולוגי בשכונות מצוקה",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "Technology spaces in underserved neighborhoods",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "Технологические пространства в неблагополучных районах",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "مساحات تقنية في الأحياء المحرومة",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "music",
+    "image": "/assets/recordings/tL8ofb9d2dY.webp",
+    "href": "https://www.youtube.com/watch?v=tL8ofb9d2dY",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "Pimp My Vibe · פרק 1",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "Pimp My Vibe · Episode 1",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "Pimp My Vibe · выпуск 1",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "Pimp My Vibe · الحلقة 1",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "music",
+    "image": "/assets/recordings/aFGLZHqwAXw.jpg",
+    "href": "https://www.youtube.com/watch?v=aFGLZHqwAXw",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "СупаПорп · NAWAN & Papipablo",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "СупаПорп · NAWAN & Papipablo",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "СупаПорп · NAWAN & Papipablo",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "СупаПорп · NAWAN & Papipablo",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "music",
+    "image": "/assets/recordings/DYGmSk2Pyms-reviewed.jpg",
+    "href": "https://www.youtube.com/watch?v=DYGmSk2Pyms",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "כולם מוכנים? · ראפ ישראלי",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "Everybody ready? · Israeli rap",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "Все готовы? · израильский рэп",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "هل الجميع مستعد؟ · راب إسرائيلي",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  },
+  {
+    "chapter": "music",
+    "image": "/assets/recordings/jY4GcUNVOQg-reviewed.jpg",
+    "href": "https://www.youtube.com/watch?v=jY4GcUNVOQg",
+    "source": "YOUTUBE · ORIGINAL PUBLICATION",
+    "text": {
+      "he": [
+        "חצופה · היפ הופ",
+        "תצוגה מקדימה · לפרסום המקורי"
+      ],
+      "en": [
+        "Hatzufa · hip hop",
+        "Preview · open original publication"
+      ],
+      "ru": [
+        "Hatzufa · хип-хоп",
+        "Превью · открыть оригинальную публикацию"
+      ],
+      "ar": [
+        "Hatzufa · هيب هوب",
+        "معاينة · افتح المنشور الأصلي"
+      ]
+    }
+  }
+];
+
 const streamItem = (chapter, image, href, source, text) => ({ chapter, image, href, source, text });
 
 const streamScenes = [
@@ -674,7 +870,7 @@ function renderStream(locale, streamRecords) {
     '</section>';
 }
 
-function block(locale, archiveRecords, streamRecords) {
+function block(locale, archiveRecords, streamRecords, routeScenes) {
   const c = copy[locale];
   const chapterKeys = Object.keys(c.chapters);
   const chapterNav = chapterKeys.map((key) => {
@@ -684,7 +880,7 @@ function block(locale, archiveRecords, streamRecords) {
 
   const lanes = chapterKeys.map((key) => {
     const meta = c.chapters[key];
-    const cards = scenes.filter((scene) => scene.chapter === key).map((scene, index) => {
+    const cards = routeScenes.filter((scene) => scene.chapter === key).map((scene, index) => {
       const [title, note] = textFor(scene, locale);
       const imageLoading = index === 0 ? 'eager' : 'lazy';
       const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
@@ -695,7 +891,7 @@ function block(locale, archiveRecords, streamRecords) {
         '</a>';
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
-      '<header class="life-media-lane-head"><span>' + meta[0] + '</span><div><p>' + escapeHtml(meta[1]) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[2]) + '</h3><small>' + escapeHtml(meta[3]) + '</small></div><b>' + scenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
+      '<header class="life-media-lane-head"><span>' + meta[0] + '</span><div><p>' + escapeHtml(meta[1]) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[2]) + '</h3><small>' + escapeHtml(meta[3]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
       '<div class="life-media-grid">' + cards + '</div></section>';
   }).join('');
 
@@ -720,13 +916,27 @@ export async function installLifeMediaRoute(output) {
   const sourceScript = path.join(process.cwd(), 'scripts', scriptName);
   const targetScript = path.join(output, 'scripts', scriptName);
   const manifest = JSON.parse(await fs.readFile(path.join(process.cwd(), 'data', 'public-media.json'), 'utf8'));
-  const sceneSources = new Set(scenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
-  const sceneImages = new Set(scenes.map((scene) => scene.image));
+  const routeScenes = [...scenes];
+  const existingSources = new Set(routeScenes.map(scene => scene.href));
+  const existingImages = new Set(routeScenes.map(scene => scene.image));
+  for (const item of additionalThematicScenes) {
+    if (existingSources.has(item.href) || existingImages.has(item.image)) continue;
+    const relative = item.image.slice(1);
+    if (!shouldCopyPublicSource(process.cwd(), path.join(process.cwd(), relative))) continue;
+    const target = await fs.stat(path.join(output, relative)).catch(() => null);
+    if (!target?.isFile() || target.size === 0) continue;
+    routeScenes.push(item);
+    existingSources.add(item.href);
+    existingImages.add(item.image);
+  }
+  console.log('LIFE_MEDIA_THEMATIC: ' + (routeScenes.length - scenes.length) + ' additional source-linked frames');
+  const sceneSources = new Set(routeScenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
+  const sceneImages = new Set(routeScenes.map((scene) => scene.image));
   const archiveOrder = ['origin', 'service', 'starton', 'music', 'voice', 'now'];
   const archiveRecords = (manifest.records || [])
     .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
     .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
-  const usedRouteImages = new Set([...scenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
+  const usedRouteImages = new Set([...routeScenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
   // Never link private or withheld archive derivatives, even when tracked in Git.
   // Verify the actual public artifact, and deduplicate the stream itself.
   const streamRecords = [];
@@ -754,7 +964,7 @@ export async function installLifeMediaRoute(output) {
       const marker = markers.find((candidate) => html.includes(candidate));
       const markerIndex = marker ? html.indexOf(marker) : -1;
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords) + html.slice(markerIndex);
+      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, routeScenes) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
