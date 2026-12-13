@@ -7,7 +7,7 @@ const locales = ['he', 'en', 'ru', 'ar'];
 const copy = {
   he: {
     dir: 'rtl',
-    eyebrow: 'MEDIA IS THE STORY · 16 סצנות אמיתיות',
+    eyebrow: 'MEDIA IS THE STORY · אלבום חיים אמיתי',
     title: 'לא לקרוא על החיים. לפגוש אותם בפריימים.',
     intro: 'המסלול הזה מחבר בין האדם, השירות, הקול הציבורי, StartOn, המוזיקה והמחקר — דרך מדיה מקורית ומקורות שאפשר לפתוח ולבדוק.',
     chapters: {
@@ -35,7 +35,7 @@ const copy = {
   },
   en: {
     dir: 'ltr',
-    eyebrow: 'MEDIA IS THE STORY · 16 VERIFIED SCENES',
+    eyebrow: 'MEDIA IS THE STORY · VERIFIED LIFE ALBUM',
     title: 'Do not read about the life. Meet it in frames.',
     intro: 'This route connects the person, service, public voice, StartOn, music and research through original media and sources you can open and check.',
     chapters: {
@@ -63,7 +63,7 @@ const copy = {
   },
   ru: {
     dir: 'ltr',
-    eyebrow: 'MEDIA IS THE STORY · 16 ПРОВЕРЕННЫХ СЦЕН',
+    eyebrow: 'MEDIA IS THE STORY · ПРОВЕРЕННЫЙ АЛЬБОМ ЖИЗНИ',
     title: 'Не читайте о жизни. Встретьте её в кадрах.',
     intro: 'Этот маршрут соединяет человека, службу, публичный голос, StartOn, музыку и исследования через оригинальные материалы и проверяемые источники.',
     chapters: {
@@ -91,7 +91,7 @@ const copy = {
   },
   ar: {
     dir: 'rtl',
-    eyebrow: 'MEDIA IS THE STORY · 16 مشهداً موثقاً',
+    eyebrow: 'MEDIA IS THE STORY · ألبوم حياة موثق',
     title: 'لا تقرأ عن الحياة. قابلها في الإطارات.',
     intro: 'يربط هذا المسار بين الإنسان والخدمة والصوت العام وStartOn والموسيقى والبحث عبر مواد أصلية ومصادر يمكن فتحها والتحقق منها.',
     chapters: {
@@ -118,6 +118,97 @@ const copy = {
     snapshotLabel: 'لقطة موثقة'
   }
 };
+
+
+const archiveCopy = {
+  he: {
+    eyebrow: 'ARCHIVE EXPANSION · מדיה חדשה מהקטלוג הקנוני',
+    title: 'החיים ממשיכים מעבר לפריימים הראשונים.',
+    intro: 'כאן נפתחים פריימים נוספים שלא הופיעו במסלול הגלילה הראשון. כל כרטיס נשען על רשומת מדיה קיימת, מציג את התמונה או הווידאו, ומשאיר את המקור פתוח לבדיקה.',
+    nav: 'ארכיון חי',
+    source: 'למקור המקורי',
+    countSuffix: 'פריימים פתוחים במסלול',
+    filters: { all: 'הכול', origin: 'שורשים ושכונה', service: 'שירות', starton: 'StartOn', music: 'מוזיקה', voice: 'ראיונות וקול', now: 'עכשיו' },
+    rights: { owned: 'מדיה אישית', 'external-citation': 'מקור חיצוני', cc0: 'מקור פתוח' },
+    kinds: { photo: 'תמונה', video: 'וידאו', document: 'מסמך' },
+    dated: 'מתוארך ל־',
+    undated: 'ללא תאריך',
+    noteOwned: 'פריים מתוך ארכיון 7YA האישי.',
+    noteExternal: 'פריים ציבורי מקושר; המקור המלא נשאר אצל המפרסם.',
+    noteOpen: 'פריים ממקור פתוח עם קרדיט למקור.'
+  },
+  en: {
+    eyebrow: 'ARCHIVE EXPANSION · NEW MEDIA FROM THE CANON',
+    title: 'The life continues beyond the first frames.',
+    intro: 'These are additional frames that were not in the first scroll route. Each card is bound to an existing media record, shows the image or video, and keeps the source open for inspection.',
+    nav: 'Live archive',
+    source: 'Open original source',
+    countSuffix: 'frames open in this route',
+    filters: { all: 'ALL', origin: 'ROOTS + NEIGHBORHOOD', service: 'SERVICE', starton: 'STARTON', music: 'MUSIC', voice: 'INTERVIEWS + VOICE', now: 'NOW' },
+    rights: { owned: 'PERSONAL MEDIA', 'external-citation': 'EXTERNAL SOURCE', cc0: 'OPEN SOURCE' },
+    kinds: { photo: 'PHOTO', video: 'VIDEO', document: 'DOCUMENT' },
+    dated: 'Dated ',
+    undated: 'Undated',
+    noteOwned: 'Frame from the personal 7YA archive.',
+    noteExternal: 'Linked public frame; the full source remains with its publisher.',
+    noteOpen: 'Frame from an open source with source credit.'
+  },
+  ru: {
+    eyebrow: 'РАСШИРЕНИЕ АРХИВА · НОВЫЕ МАТЕРИАЛЫ ИЗ КАНОНА',
+    title: 'Жизнь продолжается за пределами первых кадров.',
+    intro: 'Здесь открываются дополнительные кадры, которых не было в первом маршруте прокрутки. Каждая карточка связана с существующей записью и открывает источник для проверки.',
+    nav: 'Живой архив',
+    source: 'Открыть оригинальный источник',
+    countSuffix: 'кадров открыто в маршруте',
+    filters: { all: 'ВСЕ', origin: 'ИСТОКИ + РАЙОН', service: 'СЛУЖБА', starton: 'STARTON', music: 'МУЗЫКА', voice: 'ИНТЕРВЬЮ + ГОЛОС', now: 'СЕЙЧАС' },
+    rights: { owned: 'ЛИЧНЫЙ МАТЕРИАЛ', 'external-citation': 'ВНЕШНИЙ ИСТОЧНИК', cc0: 'ОТКРЫТЫЙ ИСТОЧНИК' },
+    kinds: { photo: 'ФОТО', video: 'ВИДЕО', document: 'ДОКУМЕНТ' },
+    dated: 'Дата: ',
+    undated: 'Без даты',
+    noteOwned: 'Кадр из личного архива 7YA.',
+    noteExternal: 'Связанный публичный кадр; полный источник остаётся у издателя.',
+    noteOpen: 'Кадр из открытого источника с указанием происхождения.'
+  },
+  ar: {
+    eyebrow: 'توسيع الأرشيف · وسائط جديدة من السجل الكنسي',
+    title: 'تستمر الحياة بعد الإطارات الأولى.',
+    intro: 'هنا تظهر إطارات إضافية لم تكن في مسار التمرير الأول. كل بطاقة مرتبطة بسجل وسائط قائم، وتعرض الصورة أو الفيديو وتبقي المصدر مفتوحاً للتحقق.',
+    nav: 'الأرشيف الحي',
+    source: 'فتح المصدر الأصلي',
+    countSuffix: 'إطاراً مفتوحاً في هذا المسار',
+    filters: { all: 'الكل', origin: 'الجذور والحي', service: 'الخدمة', starton: 'STARTON', music: 'الموسيقى', voice: 'المقابلات والصوت', now: 'الآن' },
+    rights: { owned: 'وسائط شخصية', 'external-citation': 'مصدر خارجي', cc0: 'مصدر مفتوح' },
+    kinds: { photo: 'صورة', video: 'فيديو', document: 'وثيقة' },
+    dated: 'بتاريخ ',
+    undated: 'بلا تاريخ',
+    noteOwned: 'إطار من أرشيف 7YA الشخصي.',
+    noteExternal: 'إطار عام مرتبط؛ المصدر الكامل يبقى لدى الناشر.',
+    noteOpen: 'إطار من مصدر مفتوح مع حفظ الإسناد.'
+  }
+};
+
+const archiveMusicIds = new Set([
+  'music-excel', 'music-bizzi', 'music-supa', 'vibe', 'yt-qj6HcVSw8_Q',
+  'yt-sJhjAUaNF20', 'meta-vis-00319', 'meta-vis-00645', 'legacy-creative-collaboration'
+]);
+const archiveVoiceIds = new Set([
+  'podcast', 'radio', 'channel13-interview', 'research-conversation',
+  'yt-iTIibRHEEDo', 'yt-nEowNMk5IDc', 'yt-3_op69h6fbE',
+  'meta-vis-00168', 'meta-vis-00650', 'meta-vis-00651', 'meta-vis-00652',
+  'meta-vis-00659', 'legacy-studio-behind-scenes',
+  'legacy-radio-studio-conversation', 'legacy-dfine-studio-conversation'
+]);
+
+function archiveChapterFor(record) {
+  const id = String(record.id || '');
+  const tags = new Set([...(record.tags || []), ...(record.chapters || [])]);
+  if (archiveMusicIds.has(id)) return 'music';
+  if (archiveVoiceIds.has(id)) return 'voice';
+  if (tags.has('police')) return 'service';
+  if (tags.has('starton')) return 'starton';
+  if (tags.has('immigration') || tags.has('jersey')) return 'origin';
+  return 'now';
+}
 
 const scenes = [
   {
@@ -335,13 +426,47 @@ function textFor(scene, locale) {
   return scene.text[locale] || scene.text.en;
 }
 
-function block(locale) {
+
+function renderArchive(locale, archiveRecords) {
+  const c = archiveCopy[locale];
+  const filterKeys = ['all', 'origin', 'service', 'starton', 'music', 'voice', 'now'].filter((key) =>
+    key === 'all' || archiveRecords.some((record) => archiveChapterFor(record) === key)
+  );
+  const filters = filterKeys.map((key, index) =>
+    '<button type="button" class="life-archive-filter" data-life-archive-filter="' + key + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
+    escapeHtml(c.filters[key]) + '</button>'
+  ).join('');
+  const cards = archiveRecords.map((record, index) => {
+    const title = record['caption_' + locale] || record.caption_en || record.alt || record.id;
+    const chapter = archiveChapterFor(record);
+    const source = record.source || record.src;
+    const href = source.startsWith('/') ? localizePath(locale, source) : source;
+    const rights = c.rights[record.rights] || c.rights['external-citation'];
+    const kind = c.kinds[record.kind] || String(record.kind || '').toUpperCase();
+    const date = record.date ? c.dated + record.date : c.undated;
+    const note = record.rights === 'owned' ? c.noteOwned : record.rights === 'cc0' ? c.noteOpen : c.noteExternal;
+    const credit = record.credit ? '<small class="life-archive-card-credit">' + escapeHtml(record.credit) + '</small>' : '';
+    return '<a class="life-archive-card" data-life-archive-card data-archive-chapter="' + chapter + '" data-archive-id="' + escapeHtml(record.id) + '" href="' + escapeHtml(href) + '"' + (href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
+      '<span class="life-archive-card-media"><img src="' + escapeHtml(record.src) + '" alt="' + escapeHtml(title) + '" loading="' + (index < 3 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
+      '<span class="life-archive-card-body"><small>' + escapeHtml(rights + ' · ' + kind + ' · ' + date) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span>' + credit + '<em>' + escapeHtml(c.source) + ' ↗</em></span>' +
+      '</a>';
+  }).join('');
+  return '<section class="life-archive-expansion" id="life-media-archive" data-life-media-archive data-total="' + archiveRecords.length + '" aria-labelledby="life-media-archive-title">' +
+    '<header><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + ' · <span data-life-archive-count>' + archiveRecords.length + '</span></p><h2 id="life-media-archive-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
+    '<div class="life-archive-controls" role="group" aria-label="' + escapeHtml(c.nav) + '">' + filters + '</div>' +
+    '<p class="life-archive-status"><strong data-life-archive-count>' + archiveRecords.length + '</strong> ' + escapeHtml(c.countSuffix) + '</p>' +
+    '<div class="life-archive-grid">' + cards + '</div>' +
+    '</section>';
+}
+
+
+function block(locale, archiveRecords) {
   const c = copy[locale];
   const chapterKeys = Object.keys(c.chapters);
   const chapterNav = chapterKeys.map((key) => {
     const item = c.chapters[key];
     return '<a href="#life-media-' + key + '"><span>' + item[0] + '</span><strong>' + item[1] + '</strong></a>';
-  }).join('');
+  }).join('') + '<a href="#life-media-archive"><span>+</span><strong>' + escapeHtml(archiveCopy[locale].nav) + '</strong></a>';
 
   const lanes = chapterKeys.map((key) => {
     const meta = c.chapters[key];
@@ -360,6 +485,7 @@ function block(locale) {
       '<div class="life-media-grid">' + cards + '</div></section>';
   }).join('');
 
+  const archive = renderArchive(locale, archiveRecords);
   const process = c.process.map((step) => '<a class="life-process-step" href="' + escapeHtml(localizePath(locale, step[4])) + '"><span>' + step[0] + '</span><strong>' + escapeHtml(step[1]) + '</strong><h3>' + escapeHtml(step[2]) + '</h3><p>' + escapeHtml(step[3]) + '</p><b>↗</b></a>').join('');
   const footerLinks = c.footerLinks.map((item) => '<a href="' + escapeHtml(localizePath(locale, item[1])) + '">' + escapeHtml(item[0]) + ' <b>↗</b></a>').join('');
 
@@ -367,7 +493,7 @@ function block(locale) {
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
       '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
-      '<div class="life-media-lanes">' + lanes + '</div>' +
+      '<div class="life-media-lanes">' + lanes + '</div>' + archive +
       '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
       '<footer class="life-media-footer"><h2>' + escapeHtml(c.footerTitle) + '</h2><div>' + footerLinks + '</div></footer>' +
     '</div></section>';
@@ -376,7 +502,19 @@ function block(locale) {
 export async function installLifeMediaRoute(output) {
   const sourceStyle = path.join(process.cwd(), 'styles', styleName);
   const targetStyle = path.join(output, 'styles', styleName);
+  const sourceScript = path.join(process.cwd(), 'scripts', scriptName);
+  const targetScript = path.join(output, 'scripts', scriptName);
+  const manifest = JSON.parse(await fs.readFile(path.join(process.cwd(), 'data', 'public-media.json'), 'utf8'));
+  const sceneSources = new Set(scenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
+  const sceneImages = new Set(scenes.map((scene) => scene.image));
+  const archiveOrder = ['origin', 'service', 'starton', 'music', 'voice', 'now'];
+  const archiveRecords = (manifest.records || [])
+    .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
+    .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
   await fs.copyFile(sourceStyle, targetStyle);
+  await fs.mkdir(path.dirname(targetScript), { recursive: true });
+  await fs.copyFile(sourceScript, targetScript);
+  console.log('LIFE_MEDIA_ARCHIVE: ' + archiveRecords.length + ' additional catalog frames');
 
   for (const locale of locales) {
     const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
@@ -385,10 +523,13 @@ export async function installLifeMediaRoute(output) {
       const marker = '<details class="home-deep-archive"';
       const markerIndex = html.indexOf(marker);
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale) + html.slice(markerIndex);
+      html = html.slice(0, markerIndex) + block(locale, archiveRecords) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=1" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=2" data-life-media-route-style></head>');
+    }
+    if (!html.includes('data-life-media-route-script')) {
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=1" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
