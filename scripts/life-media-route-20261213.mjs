@@ -407,7 +407,11 @@ const scenes = [
       ru: ['Разговор продолжается', 'Личный сайт должен оставлять место для ответа и встречи'],
       ar: ['الحوار ما زال مفتوحاً', 'هنا مجال للرد واللقاء']
     }
-  }
+  },
+  {"chapter":"origin","image":"/assets/recordings/zB-Q1QawmZo.jpg","href":"https://www.youtube.com/watch?v=zB-Q1QawmZo","source":"Igor Vepretski · YouTube","text":{"he":["איך מרגישה הגירה","קטע אישי מהערוץ שלי"],"en":["What it feels like to immigrate","A personal clip from my channel"],"ru":["Как ощущается иммиграция","Личный фрагмент с моего канала"],"ar":["كيف تبدو تجربة الهجرة","مقطع شخصي من قناتي"]}},
+  {"chapter":"voice","image":"/assets/recordings/XmJOj1vzBlQ.jpg","href":"https://www.youtube.com/watch?v=XmJOj1vzBlQ","source":"Igor Vepretski · Mishgal · 2025-01-14","text":{"he":["חינוך, חברה ופוליטיקה — שיחה עם משעל","19:20 · ראיון מלא"],"en":["Education, society and politics with Mishgal","19:20 · Full interview"],"ru":["Об образовании, обществе и политике с Мишгалем","19:20 · Полное интервью"],"ar":["حوار مع مشعال عن التعليم والمجتمع والسياسة","19:20 · المقابلة الكاملة"]}},
+  {"chapter":"starton","image":"/assets/recordings/ZbJOUaNPmD8.jpg","href":"https://www.youtube.com/watch?v=ZbJOUaNPmD8","source":"Igor Vepretski · StartOn · upload 2026-09-24","text":{"he":["StartOn בבית הנשיא — מהארכיון","0:37 · תיעוד מהערוץ שלי"],"en":["StartOn at the President’s Residence, from the archive","0:37 · Footage from my channel"],"ru":["StartOn в резиденции президента: из архива","0:37 · Запись с моего канала"],"ar":["StartOn في مقر الرئيس، من الأرشيف","0:37 · تسجيل من قناتي"]}},
+  {"chapter":"music","image":"/assets/recordings/g9sibxfsjys.jpg","href":"https://www.youtube.com/watch?v=g9sibxfsjys","source":"Igor Vepretski · 2023-10-23","text":{"he":["הרעיון לאלבום היפ־הופ עם נוער בסיכון","1:00 · רעיון ליצירה, לא טענה על השלמת המיזם"],"en":["An idea for a hip-hop album with young people at risk","1:00 · A creative idea, not a claim of completion"],"ru":["Идея хип-хоп-альбома с подростками в трудной ситуации","1:00 · Творческий замысел, а не утверждение о завершении"],"ar":["فكرة ألبوم هيب هوب مع شباب في ظروف صعبة","1:00 · فكرة إبداعية وليست ادعاء بإتمام المشروع"]}}
 ];
 
 
@@ -871,6 +875,123 @@ function renderStream(locale, streamRecords) {
     '</section>';
 }
 
+
+/* Public release IDs reviewed in the existing source registries.
+ * These are distinct publication objects, not additional unique life events.
+ * No raw Meta export, family post, invented thumbnail or metric is imported. */
+const additionalPublicationLanes = {
+  '2104798440468728':'now','2540787639682821':'now','2880007062346246':'now','1570058141427278':'now',
+  'DZL8R4mIsNx':'music','DTCDBnmjCwg':'research','DXp34xCjA6D':'music','DbsmmH6MJD9':'music','DJP8IEvC4GT':'music',
+  '1747103464':'music','1606899778':'music','1723819112':'music','eIH_vuc1cO0':'voice'
+};
+const publicationCopy = {
+  he:['עוד מהפרסומים שלי','לפרסום המקורי','פתיחת נגן חיצוני','תצוגה מקדימה של הפרסום','הנגן נטען רק לפי בקשה'],
+  en:['More of my original publications','Original publication','Open external player','Original publication preview','Player loads only on request'],
+  ru:['Другие мои публикации','Первоисточник','Открыть внешний плеер','Превью публикации','Плеер загружается только по запросу'],
+  ar:['المزيد من منشوراتي الأصلية','المنشور الأصلي','فتح المشغل الخارجي','معاينة المنشور الأصلي','يتم تحميل المشغل عند الطلب فقط']
+};
+export function selectAdditionalPublications(rows, usedUrls) {
+  const seen=new Set(usedUrls);
+  return rows.flatMap(row=>{
+    const chapter=additionalPublicationLanes[row.id];
+    if(!chapter || seen.has(row.url) || !row.title || !row.evidence) return [];
+    let url; try {url=new URL(row.url)} catch {return []}
+    const id=String(row.id);
+    if(url.protocol!=='https:' || url.username || url.password || url.port) return [];
+    let image='',player='';
+    if(row.platform==='Facebook' && /^\d+$/.test(id) && url.hostname==='www.facebook.com' && url.pathname.endsWith('/videos/'+id+'/') && row.evidence.includes('official Facebook video plugin')) {
+      player='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url.href)+'&show_text=false';
+    } else if(row.platform==='Instagram' && /^[A-Za-z0-9_-]+$/.test(id) && url.hostname==='www.instagram.com' && ['/p/'+id+'/','/reel/'+id+'/'].includes(url.pathname) && row.evidence.includes('Official public Instagram embed')) {
+      player=url.href+'embed/';
+    } else if(row.platform==='YouTube' && /^[A-Za-z0-9_-]{11}$/.test(id) && url.href==='https://www.youtube.com/watch?v='+id && row.evidence.includes('decoded and reviewed')) {
+      image='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    } else if(row.platform==='Apple Music' && /^\d+$/.test(id) && url.hostname==='music.apple.com' && url.pathname.endsWith('/'+id) && row.evidence.includes('artwork decoded and reviewed')) {
+      let art;try{art=new URL(row.image)}catch{return []}
+      if(art.protocol!=='https:' || art.hostname!=='is1-ssl.mzstatic.com' || art.username || art.password || art.port) return [];
+      image=art.href;
+    } else return [];
+    seen.add(row.url);
+    return [{id,chapter,title:row.title,platform:row.platform,href:url.href,image,player}];
+  });
+}
+
+// Reuse the precise Facebook editorial allowlist already used by chapter galleries,
+// plus verified public owner uploads already admitted to the TikTok gallery.
+const facebookChapterIds = {
+  'DMG-159':'impact','DMG-045':'impact','DMG-308':'impact',
+  'DMG-170':'music','DMG-046':'impact','DMG-068':'music','DMG-069':'voice','DMG-053':'now'
+};
+const publicationMetaCopy = {
+  he:['פרסומים והפצות מהארכיון','פרסום שלי','הפצה חיצונית','צפיות','תצפית מתוארכת'],
+  en:['Publications and distribution from the archive','My publication','External distribution','Views','Dated observation'],
+  ru:['Публикации и распространение из архива','Моя публикация','Внешнее распространение','Просмотры','Данные на дату'],
+  ar:['منشورات وتوزيع من الأرشيف','منشوري','توزيع خارجي','مشاهدات','رصد مؤرخ']
+};
+export function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
+  const seen=new Set(usedUrls);
+  const results=[];
+  for(const row of facebookRows){
+    const chapter=facebookChapterIds[row.id];
+    if(!chapter||seen.has(row.url)||row.platform!=='Facebook'||row.archive_only!==false||row.political!==false||row.source_class!=='public-url'||!row.title)continue;
+    let url;try{url=new URL(row.url)}catch{continue}
+    if(url.protocol!=='https:'||url.username||url.password||url.port||url.hostname!=='www.facebook.com'||!/^\/[\w.-]+\/videos\/(?:[^/]+\/)?\d+\/$/.test(url.pathname)||url.search||url.hash)continue;
+    const external=/^external /i.test(row.relationship||'');
+    if(!external&&!/^owned /i.test(row.relationship||''))continue;
+    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0&&row.date==='captured 2026-08-20'?row.metrics.views:null;
+    seen.add(row.url);
+    results.push({id:row.id,chapter,title:row.title,platform:'Facebook',href:url.href,image:'',player:'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url.href)+'&show_text=false',external,views,observed:views!==null?'2026-08-20':''});
+  }
+  for(const row of verifiedRows){
+    if(row.platform!=='TikTok'||row.owned!==true||row.archive_only===true||!row.title||seen.has(row.url)||row.verification?.checked_at!=='2026-12-04'||!row.verification?.method?.includes('matching player video ID'))continue;
+    let url;try{url=new URL(row.url)}catch{continue}
+    const id=url.pathname.match(/^\/@igor\.vepretski\/video\/(\d+)$/)?.[1];
+    if(!id||row.id!=='tiktok-public-'+id||url.protocol!=='https:'||url.hostname!=='www.tiktok.com'||url.username||url.password||url.port||url.search||url.hash)continue;
+    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0&&row.metric_as_of==='2026-12-04'?row.metrics.views:null;
+    seen.add(row.url);
+    results.push({id:row.id,chapter:'impact',title:row.title,platform:'TikTok',href:url.href,image:'',player:'https://www.tiktok.com/player/v1/'+id,external:false,views,observed:views!==null?row.metric_as_of:''});
+  }
+  // Facebook first, then higher observed views within TikTok. No cross-platform ranking.
+  return results.sort((a,b)=>a.platform===b.platform?(b.views??-1)-(a.views??-1):a.platform==='Facebook'?-1:1);
+}
+
+
+// Exact public-channel metadata, dated 2026-12-06. Titles are source titles;
+// native players require visitor action; no unreviewed stills or private media.
+const furtherVideoChapters = {
+  'C0v8GwOoXoQ':'now','cScvxSNbutk':'now','d3Lz-UkVvr4':'music',
+  'lLOTStCqRpI':'voice','BzKzKyicLE4':'voice','n9Xyx-96bNw':'now',
+  'jE97U69fmEc':'music','Xsea3ePcDDw':'music','C_gIXXaeasI':'origin',
+  'sQE6QZvJh9E':'music','aoV7Geh2Lus':'music','TkLu_dOWKB8':'music',
+  '1xKnaonFb-4':'impact','zaMtD5ZrKF0':'origin','RZZ2SdCSGac':'origin',
+  'yxa7rtDrnfs':'impact','xYkj997RRMg':'music'
+};
+export function selectFurtherVideos(rows, usedUrls) {
+  const seen=new Set(usedUrls);
+  return rows.flatMap(row=>{
+    const chapter=furtherVideoChapters[row.id];
+    const id=String(row.id||'');
+    if(!chapter||row.platform!=='YouTube'||row.source!=='YouTube via vidIQ'||row.metadataSource!=='YouTube via vidIQ'||row.asOf!=='2026-12-06'||row.archive_only===true||!row.title||!/^[A-Za-z0-9_-]{11}$/.test(id)||row.url!=='https://www.youtube.com/watch?v='+id||seen.has(row.url))return [];
+    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0?row.metrics.views:null;
+    const published=/^\d{4}-\d{2}-\d{2}$/.test(row.date||'')?row.date:'';
+    seen.add(row.url);
+    return [{id,chapter,title:row.title,platform:'YouTube',href:row.url,image:'',player:'https://www.youtube-nocookie.com/embed/'+id,views,observed:views!==null?row.asOf:'',published}];
+  });
+}
+
+export function renderAdditionalPublications(locale, items) {
+  if(!items.length)return '';
+  const c=publicationCopy[locale];
+  const meta=publicationMetaCopy[locale];
+  return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
+    '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
+      (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
+      '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
+      (Number.isFinite(item.views)&&item.observed?'<p class="life-publication-observation"><strong dir="ltr">'+new Intl.NumberFormat(locale).format(item.views)+'</strong> '+escapeHtml(meta[3])+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
+      (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
+      '<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c[1])+' ↗</a></div></article>'
+  ).join('')+'</div></div>';
+}
+
 const visitorRoutes = {
   "he": {
     "heading": "מה מסקרן אותך?",
@@ -974,6 +1095,7 @@ const visitorRoutes = {
   }
 };
 
+
 function renderVisitorRoutes(locale) {
   const { heading, items } = visitorRoutes[locale];
   const frames = [
@@ -1002,7 +1124,7 @@ const albumChapters = {
   ar: ['البداية','الخدمة والرحلة','لحظات غيّرت كل شيء','صوتي العام','العطاء للمجتمع','داخل أفكاري','الفصل التالي']
 };
 
-function block(locale, archiveRecords, streamRecords, routeScenes) {
+function block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) {
   const c = copy[locale];
   const chapters = albumChapters[locale];
   const chapterNav = sections.map(([key], index) =>
@@ -1026,12 +1148,13 @@ function block(locale, archiveRecords, streamRecords, routeScenes) {
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
-      '<div class="life-media-grid">' + cards + '</div></section>';
+      '<div class="life-media-grid">' + cards + '</div>' + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
   };
   const lanes = sections.map((keys, chapter) =>
     '<div data-life-chapter="' + (chapter + 1) + '">' +
     keys.map((key, position) => renderLane(key, chapter, position)).join('') + '</div>'
   ).join('');
+
 
   const stream = renderStream(locale, streamRecords);
   const archive = renderArchive(locale, archiveRecords);
@@ -1055,6 +1178,19 @@ function block(locale, archiveRecords, streamRecords, routeScenes) {
     '</div></section>';
 }
 
+// The home reframe places #story inside a closed <details>. Inserting at
+// that marker hid the entire media route. Keep it before the reframe/navigation
+// block, outside the archive disclosure and immediately after personal moments.
+export function placeVisibleLifeMediaRoute(html, routeMarkup, locale) {
+  const resetIndex=html.indexOf('<section class="igor-home-reset"');
+  const archiveIndex=html.indexOf('<details class="home-deep-archive"');
+  const storyIndex=html.indexOf('<section class="story" id="story"');
+  const markerIndex=archiveIndex>=0
+    ? (resetIndex>=0&&resetIndex<archiveIndex?resetIndex:archiveIndex)
+    : storyIndex;
+  if(markerIndex<0)throw new Error('Life media route missing archive marker for '+locale);
+  return html.slice(0,markerIndex)+routeMarkup+html.slice(markerIndex);
+}
 export async function installLifeMediaRoute(output) {
   const sourceStyle = path.join(process.cwd(), 'styles', styleName);
   const targetStyle = path.join(output, 'styles', styleName);
@@ -1181,6 +1317,13 @@ export async function installLifeMediaRoute(output) {
   console.log('LIFE_MEDIA_REDISCOVERED: ' + rediscovered + ' public recordings with matching local posters');
   console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
 
+  const reviewed = await Promise.all(['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json'].map(async name=>JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge',name),'utf8')).records));
+  const additionalPublications=selectAdditionalPublications(reviewed.flat(),new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href)]));
+  const [distributionLedger,verified]=await Promise.all(['master-public-record-20260918.json','verified-public-media-20261204.json'].map(async name=>JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge',name),'utf8')).records));
+  additionalPublications.push(...selectPublicDistribution(distributionLedger,verified,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
+  const impact=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','impact-public-posts-20261205.json'),'utf8')).records;
+  additionalPublications.push(...selectFurtherVideos(impact,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
+  console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
   await fs.copyFile(sourceScript, targetScript);
@@ -1201,9 +1344,10 @@ export async function installLifeMediaRoute(output) {
         throw new Error('Invalid homepage boundaries for ' + locale);
       }
       const next = body.slice(0, hero.end) + renderVisitorRoutes(locale) +
-        body.slice(hero.end, archive.start) + block(locale, archiveRecords, streamRecords, routeScenes) +
+        body.slice(hero.end, archive.start) + block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) +
         body.slice(archive.start);
       html = html.replace(main[0], () => main[1] + next + main[3]);
+
     }
     if (!html.includes('data-life-media-route-style')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=6" data-life-media-route-style></head>');
