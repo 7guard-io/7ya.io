@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { aliasRoutes as aliases, canonicalRoutes } from './site-contract.mjs';
+import { checkSitemap } from './check-sitemap.mjs';
 
 const root = process.cwd();
 let failures = 0;
@@ -288,6 +289,7 @@ for (const file of [
   'favicon.svg', '404.html', 'sw.js', 'service-worker.js', 'release.json'
 ]) read(file);
 
+try { await checkSitemap(root); } catch (error) { fail(error.message); }
 const sitemap = read('sitemap.xml');
 for (const route of canonicalRoutes) {
   const loc = `https://7ya.io/${route ? `${route}/` : ''}`;

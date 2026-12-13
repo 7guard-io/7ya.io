@@ -3,10 +3,10 @@ import path from 'node:path';
 
 const locales=['he','en','ru','ar'];
 const strings=[
- ['ארכיון המוזיקה שלי','קליפים מקוריים וסינגלים שיצאו בשם איגור או עידו ופרצקי. לכל יצירה יש קישור למקור.','לקליפ המקורי','לפתיחת הנגן','סגירת הנגן','להאזנה ב־Amazon Music','לארכיון המוזיקה','הוצאה רשמית'],
- ['My music archive','Original videos and released singles credited to Igor or Ido Vepretski. Each recording links to its source.','Original video','Load player','Close player','Listen on Amazon Music','Open the music archive','Official release'],
- ['Мой музыкальный архив','Оригинальные клипы и синглы, выпущенные под именем Игоря или Идо Вепрецкого. У каждой записи есть ссылка на источник.','Оригинальный клип','Открыть плеер','Закрыть плеер','Слушать в Amazon Music','Открыть музыкальный архив','Официальный релиз'],
- ['أرشيف موسيقاي','مقاطع أصلية وأغانٍ منفردة صدرت باسم إيغور أو إيدو فيبريتسكي. لكل تسجيل رابط إلى مصدره.','الفيديو الأصلي','فتح المشغّل','إغلاق المشغّل','استمع عبر Amazon Music','افتح أرشيف الموسيقى','إصدار رسمي']
+ ['ארכיון המוזיקה שלי','איגור ופרצקי (עידו) — אותו יוצר; חלק מהיצירות מופיעות במקורות תחת שם האמן Ido Vepretski. לכל יצירה יש קישור למקור.','לקליפ המקורי','לפתיחת הנגן','סגירת הנגן','להאזנה ב־Amazon Music','לארכיון המוזיקה','הוצאה רשמית'],
+ ['My music archive','Igor Vepretski (Ido) — one artist; some releases use the artist name Ido Vepretski. Each recording links to its original source.','Original video','Load player','Close player','Listen on Amazon Music','Open the music archive','Official release'],
+ ['Мой музыкальный архив','Игорь Вепрецкий (Идо) — один артист; некоторые релизы опубликованы под именем Ido Vepretski. У каждой записи есть ссылка на источник.','Оригинальный клип','Открыть плеер','Закрыть плеер','Слушать в Amazon Music','Открыть музыкальный архив','Официальный релиз'],
+ ['أرشيف موسيقاي','إيغور فيبريتسكي (إيدو) — فنان واحد؛ بعض الإصدارات منشورة باسم Ido Vepretski. لكل تسجيل رابط إلى مصدره الأصلي.','الفيديو الأصلي','فتح المشغّل','إغلاق المشغّل','استمع عبر Amazon Music','افتح أرشيف الموسيقى','إصدار رسمي']
 ];
 const videos=[
  ['jRjZjpqAgEw','BIZZI','NAWAN feat. Vepretski · Nawan1','jRjZjpqAgEw.webp',480,360],
