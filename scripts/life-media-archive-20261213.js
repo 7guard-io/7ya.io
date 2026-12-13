@@ -25,3 +25,24 @@
     button.addEventListener('click', () => update(button.dataset.lifeArchiveFilter || 'all'));
   });
 })();
+
+/* External players are opt-in. No third-party iframe is loaded before a click. */
+document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    let url; try{url=new URL(button.dataset.lifePublicationPlayer)}catch{return}
+    const allowed=url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&(
+      (url.hostname==='www.facebook.com'&&url.pathname==='/plugins/video.php')||
+      (url.hostname==='www.instagram.com'&&/^\/(?:p|reel)\/[A-Za-z0-9_-]+\/embed\/$/.test(url.pathname))
+    );
+    if(!allowed)return;
+    const card=button.closest('[data-life-publication]');
+    if(!card || card.querySelector('iframe'))return;
+    const frame=document.createElement('iframe');
+    frame.src=url.href;frame.title=card.querySelector('h5')?.textContent||'Original publication';
+    frame.loading='lazy';frame.referrerPolicy='no-referrer';
+    frame.setAttribute('allowfullscreen','');frame.setAttribute('allow','fullscreen; encrypted-media; picture-in-picture');
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups');
+    button.insertAdjacentElement('afterend',frame);
+    button.disabled=true;
+  });
+});
