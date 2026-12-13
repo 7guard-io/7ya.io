@@ -186,16 +186,19 @@ export async function installOriginalChapterIndex(out){
   "2fTGH_s_btw":["מאחורי הרשתות החברתיות — שיטות עבודה","Behind social media — working methods","Как устроены соцсети — методы работы","خلف وسائل التواصل — أساليب العمل"],
   "RNWrGvipAqY":["תהליך יצירה — באיזו שפה להקליט?","Creative process — which language to record in?","Творческий процесс — на каком языке записывать?","العملية الإبداعية — بأي لغة نسجل؟"],
   "HtQtsRF0tmw":["מרכז טכנולוגי בחולון — שיחה ברוסית","Holon technology center — Russian-language discussion","Технологический центр в Холоне — беседа","مركز تكنولوجي في حولون — حوار باللغة الروسية"],
-  "M25mWyG7TLg":["BIZZI עם NAWAN — פרסום מוזיקלי","BIZZI with NAWAN — music publication","BIZZI с NAWAN — музыкальная публикация","BIZZI مع NAWAN — إصدار موسيقي"]
+  "M25mWyG7TLg":["BIZZI עם NAWAN — פרסום מוזיקלי","BIZZI with NAWAN — music publication","BIZZI с NAWAN — музыкальная публикация","BIZZI مع NAWAN — إصدار موسيقي"],
+  "DYGmSk2Pyms":["כולם מוכנים? — פרסום היפ־הופ","Everyone ready? — hip-hop publication","Все готовы? — публикация о хип-хопе","هل الجميع مستعد؟ — منشور هيب هوب"],
+  "jY4GcUNVOQg":["חצופה — פרסום מוזיקלי","Hatzufa — music publication","Хацуфа — музыкальная публикация","هاتسوفا — منشور موسيقي"]
  };
  const portfolioRoutes={
   journey:["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw"],
   starton:["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw"],
   speaker:["R_zfXdJ5URU","HtQtsRF0tmw"],
-  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA"],
+  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA","DYGmSk2Pyms","jY4GcUNVOQg"],
   influence:["5SFPoRsI7U8","2fTGH_s_btw"],
-  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys"]
+  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys","DYGmSk2Pyms","jY4GcUNVOQg"]
  };
+ const localPortfolioPosters=new Set(['DYGmSk2Pyms','jY4GcUNVOQg']);
  const portfolioIndex=new Map();
  for(const [id,captions] of Object.entries(portfolioCaptions)){
   const row=impact.find(r=>r.platform==='YouTube'&&r.id===id&&r.url==='https://www.youtube.com/watch?v='+id);
@@ -203,7 +206,7 @@ export async function installOriginalChapterIndex(out){
   assert.match(id,/^[A-Za-z0-9_-]{11}$/);
   assert.equal(captions.length,locales.length);
   assert.ok(![...filmIndex.values()].some(v=>v.video===id),id+' already in contextual films');
-  portfolioIndex.set(id,{url:row.url,captions,poster:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
+  portfolioIndex.set(id,{url:row.url,captions,poster:localPortfolioPosters.has(id)?'/assets/recordings/'+id+'-reviewed.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
  }
  const existingSourceIds=html=>{
   const ids=new Set();
