@@ -199,6 +199,12 @@ for (const locale of ['he', ...locales]) {
   if (!mobile.includes(`href="${prefix}chat/" data-chat-entry`) || !mobile.includes(`href="${prefix}talk/" data-talk-entry`)) {
     failures.push(locale + ': mobile chat and event entry points must be distinct');
   }
+  const desktop = (html.match(/<nav class="launch-nav"[^>]*>[\s\S]*?<\/nav>/i) || [''])[0];
+  const plainNav = {he:['מקורות','מחקר'],en:['Sources','Research'],ru:['Источники','Исследования'],ar:['المصادر','الأبحاث']};
+  for (const [i, route] of ['evidence','research'].entries()) {
+    const expected = 'href="'+prefix+route+'/">'+plainNav[locale][i]+'</a>';
+    if (!desktop.includes(expected) || !mobile.includes(expected)) failures.push(locale + ': inconsistent plain-language navigation -> ' + route);
+  }
   const languageMenu = (html.match(/class="mobile-nav-languages">([\s\S]*?)<\/div>/) || [])[1] || '';
   for (const code of ['he','en','ru','ar']) {
     const href = code === 'he' ? '/' : '/' + code + '/';
