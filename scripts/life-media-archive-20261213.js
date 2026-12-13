@@ -1,28 +1,4 @@
 (() => {
-  const openTarget = (hash) => {
-    if (!hash || hash === '#') return;
-    let id;
-    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
-    const target = document.getElementById(id);
-    if (!target) return;
-    let parent = target.parentElement;
-    while (parent) {
-      if (parent.tagName === 'DETAILS') parent.open = true;
-      parent = parent.parentElement;
-    }
-    return target;
-  };
-  // Legacy chapter anchors remain usable after the editorial archive was collapsed.
-  openTarget(location.hash);
-  window.addEventListener('hashchange', () => {
-    const target = openTarget(location.hash);
-    if (target) target.scrollIntoView({block: 'start'});
-  });
-  document.addEventListener('click', (event) => {
-    const anchor = event.target.closest?.('a[href^="#"]');
-    if (anchor) openTarget(anchor.hash);
-  });
-
   const root = document.querySelector('[data-life-media-archive]');
   if (!root) return;
   const copy = {
@@ -78,4 +54,35 @@
   search.addEventListener('input', update);
   clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
   update();
+})();
+
+(() => {
+  const nav = document.querySelector('.life-media-chapters');
+  if (!nav) return;
+  const entries = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
+    link, target: document.getElementById(link.getAttribute('href').slice(1))
+  })).filter(item => item.target);
+  if (!entries.length) return;
+  const activate = (target) => entries.forEach(({link,target: section}) => {
+    if (section === target) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+  entries.forEach(({link,target}) => link.addEventListener('click', () => activate(target)));
+  if (!('IntersectionObserver' in window)) return;
+  let observer;
+  function observeChapters() {
+    observer?.disconnect();
+    const height = document.documentElement.clientHeight;
+    const line = Math.floor(Math.min(height * .3, 240));
+    const bottom = Math.max(0, height - line - 1);
+    // Percent margins use viewport width. A one-pixel band works in landscape, too.
+    observer = new IntersectionObserver(changes => {
+      for (const change of changes) {
+        if (change.isIntersecting) activate(change.target.querySelector('.life-media-lane') || change.target);
+      }
+    }, {rootMargin: '-' + line + 'px 0px -' + bottom + 'px 0px'});
+    entries.forEach(({target}) => observer.observe(target.closest('[data-life-chapter]') || target));
+  }
+  observeChapters();
+  window.addEventListener('resize', observeChapters, {passive:true});
 })();

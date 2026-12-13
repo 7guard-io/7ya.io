@@ -18,19 +18,21 @@ test('documentary media is outside the collapsed archive in all four languages',
       item,
       {...item,id:'fixture-duplicate',src:'/assets/duplicate.webp'},
       {...item,id:'fixture-private',src:'/assets/private.webp',rights:'private',sha256:'private'},
+      {...item,id:'fixture-escape',src:'/assets/../outside.webp',sha256:'escape'},
       {...item,id:'fixture-missing',src:'/assets/missing.webp',sha256:'missing'}
     ]}));
+    await fs.writeFile(path.join(output,'outside.webp'),'fixture');
     for (const name of ['public','duplicate','private']) await fs.writeFile(path.join(output,'assets',name+'.webp'),'fixture');
     for (const locale of ['','en','ru','ar']) {
-      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><details class="home-deep-archive"><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
     }
-    await fs.writeFile(path.join(output,'assets/recordings/Fixture001A.webp'),'fixture');
-    await fs.writeFile(path.join(output,'assets/recordings/Fixture001B.webp'),'fixture');
+    await fs.writeFile(path.join(output,'assets/recordings/U2d_hulZAC0.webp'),'fixture');
+    await fs.writeFile(path.join(output,'assets/recordings/Fixture001C.webp'),'fixture');
     await fs.writeFile(path.join(output,'knowledge/master-public-record-20260918.json'),JSON.stringify({records:[
-      {title:'Original recording fixture',url:'https://www.youtube.com/watch?v=Fixture001A',political:false},
-      {title:'Duplicate recording fixture',url:'https://youtu.be/Fixture001A',political:false},
-      {title:'Excluded recording fixture',url:'https://www.youtube.com/watch?v=Fixture001B',political:true},
-      {title:'Missing poster fixture',url:'https://www.youtube.com/watch?v=Fixture001C',political:false}
+      {title:'כותרת ההקלטה המקורית',url:'https://www.youtube.com/watch?v=U2d_hulZAC0',political:false},
+      {title:'Duplicate recording fixture',url:'https://youtu.be/U2d_hulZAC0',political:false},
+      {title:'Excluded recording fixture',url:'https://www.youtube.com/watch?v=Fixture001C',political:false},
+      {title:'Missing poster fixture',url:'https://www.youtube.com/watch?v=pGABP5n6DnM',political:false}
     ]}));
     process.chdir(root);
     await installLifeMediaRoute(output);
@@ -42,11 +44,24 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.ok(route >= 0 && route < archive, 'visible route must precede details: '+locale);
       assert.equal((html.match(/data-life-media-route id=/g)||[]).length,1);
       assert.match(html,/data-archive-id="fixture-public"/);
-      assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing)"/);
-      assert.match(html,/Original recording fixture/);
+      assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
+      assert.ok(html.includes('</nav></section><nav class="life-visitor-routes"'), 'portal follows the whole hero');
+      const matches = [...html.matchAll(/<img src="\/assets\/recordings\/U2d_hulZAC0.webp" alt="([^"]+)"/g)];
+      assert.equal(matches.length, 1, locale + ' exact approved poster, once');
+      assert.match(matches[0][1], {'':/כותרת ההקלטה המקורית/, en:/at risk/, ru:/риска/, ar:/للخطر/}[locale]);
+      if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
+      assert.ok(html.includes('href="/assets/public.webp"'));
       assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
-      assert.match(html,/life-media-archive-20261213\.js\?v=3/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=4/);
     }
+    // Even an approved poster is ineligible when the current public record changes scope.
+    await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
+    await fs.writeFile(path.join(output,'knowledge/master-public-record-20260918.json'),JSON.stringify({records:[
+      {title:'Restricted',url:'https://youtu.be/pGABP5n6DnM',political:true}
+    ]}));
+    await fs.writeFile(path.join(output,'index.html'),'<html><head></head><body><main><section id="home"></section><details data-home-deep-archive></details></main></body></html>');
+    await installLifeMediaRoute(output);
+    assert.ok(!(await fs.readFile(path.join(output,'index.html'),'utf8')).includes('pGABP5n6DnM'));
   } finally {
     process.chdir(cwd);
     await fs.rm(root,{recursive:true,force:true});

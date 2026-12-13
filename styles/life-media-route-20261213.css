@@ -660,6 +660,52 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait 
   }
 }
 
+
+/* Visitor-first navigation: four direct paths, keyboard accessible, RTL-safe. */
+.life-visitor-routes{margin:0 0 clamp(1.8rem,4vw,3rem)}
+.life-visitor-routes h3{margin:0 0 1rem;color:#f4f0e7;font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.2}
+.life-visitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.life-visitor-link{position:relative;display:flex;flex-direction:column;gap:.6rem;min-height:116px;padding:1rem 2.2rem 1rem 1rem;border:1px solid #4b5055;border-radius:12px;background:linear-gradient(145deg,#24292e,#15191d);color:#f4f0e7;text-decoration:none;transition:border-color .18s ease,background .18s ease}
+[dir=rtl] .life-visitor-link{padding:1rem 1rem 1rem 2.2rem}
+.life-visitor-link strong{font-size:1.1rem;line-height:1.25}
+.life-visitor-link span:not(.life-visitor-arrow){color:#c5c6c8;font-size:.88rem;line-height:1.5}
+.life-visitor-arrow{position:absolute;inset-inline-end:.85rem;inset-block-start:1rem;color:#dcff34;font-size:1.2rem}
+.life-visitor-link:hover,.life-visitor-link:focus-visible{border-color:#dcff34;background:#262d32}
+.life-visitor-link:focus-visible{outline:2px solid #dcff34;outline-offset:3px}
+.life-media-lane{scroll-margin-top:5rem}
+@media(max-width:900px){.life-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.life-visitor-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.life-visitor-link,.life-media-card,.life-media-card img,.life-media-chapters a{transition:none;transform:none}}
+
+/* CINEMATIC PORTAL · V5. Existing public frames; no new tracking or dependencies. */
+body.home-page .life-visitor-routes{width:min(1240px,100%);margin:0 auto clamp(2rem,5vw,5rem);padding:clamp(12px,2vw,24px) 0}
+body.home-page .life-visitor-routes h3{font-size:clamp(1.65rem,3vw,3rem);letter-spacing:-.045em;margin:0 0 .85rem}
+body.home-page .life-visitor-grid{gap:clamp(8px,1.2vw,16px)}
+body.home-page .life-visitor-link{isolation:isolate;display:flex;justify-content:flex-end;min-height:clamp(220px,24vw,320px);padding:0;overflow:hidden;border-radius:18px;border:1px solid #626664;background:#131718;box-shadow:inset 0 1px 0 #ffffff24,0 14px 35px #0004}
+body.home-page .life-visitor-frame{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s ease}
+body.home-page .life-visitor-link::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#080b0d12 0%,#080b0d35 28%,#080b0de8 75%,#080b0d 100%);pointer-events:none}
+body.home-page .life-visitor-copy{display:flex;flex-direction:column;gap:.35rem;padding:1rem 1.15rem 1.2rem!important;overflow-wrap:anywhere}
+body.home-page .life-visitor-copy small{color:#d3a461;font:700 .8rem/1.3 ui-monospace,monospace;letter-spacing:.1em}
+body.home-page .life-visitor-copy strong{color:#fff;font-size:clamp(1.3rem,2vw,1.8rem)}
+body.home-page .life-visitor-copy>span{color:#e1e4e0;font-size:.92rem}
+body.home-page .life-visitor-arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff66;border-radius:50%;background:#101617d9;color:#fff;inset-block-start:12px;inset-inline-end:12px}
+body.home-page .life-visitor-link:hover .life-visitor-frame,body.home-page .life-visitor-link:focus-visible .life-visitor-frame{transform:scale(1.045)}
+body.home-page .life-visitor-link:focus-visible{outline:3px solid #dcff34;outline-offset:3px}
+body.home-page .life-media-chapters a[aria-current=location]{border-color:#d3a461;background:#2e2c23}
+body.home-page .life-media-lane:target{border-top-color:#d3a461}
+body.home-page .life-media-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+body.home-page .life-media-card{grid-column:span 4;display:flex;flex-direction:column;border-radius:14px;background:linear-gradient(155deg,#202727,#111615);box-shadow:inset 0 1px 0 #ffffff16}
+body.home-page .life-media-card:first-child{grid-column:span 8;grid-row:span 2}
+body.home-page .life-media-card-media{flex:none;aspect-ratio:16/10;min-height:0}
+body.home-page .life-media-card img{min-height:0;height:100%;object-fit:cover}
+body.home-page .life-media-card:first-child .life-media-card-media{aspect-ratio:16/10}
+body.home-page .life-media-card:first-child .life-media-card-body>strong{font-size:clamp(1.65rem,3vw,2.8rem)}
+body.home-page .life-media-card-body{min-height:0;overflow-wrap:anywhere}
+@media(max-width:900px){body.home-page .life-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.home-page .life-media-card,body.home-page .life-media-card:first-child{grid-column:auto;grid-row:auto}body.home-page .life-media-card:first-child{grid-column:1/-1}}
+@media(max-width:620px){body.home-page .life-visitor-routes{padding-inline:0}body.home-page .life-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.home-page .life-visitor-link{min-height:210px;border-radius:13px}body.home-page .life-visitor-copy{padding:.7rem!important}body.home-page .life-visitor-copy strong{font-size:1.15rem}body.home-page .life-visitor-copy>span{font-size:.8rem}body.home-page .life-visitor-arrow{width:32px;height:32px;inset-block-start:8px;inset-inline-end:8px}body.home-page .life-media-grid{grid-template-columns:1fr}body.home-page .life-media-card:first-child{grid-column:auto}body.home-page .life-media-route-inner{width:min(100% - 1.1rem,1240px)}}
+@media(max-width:360px){body.home-page .life-visitor-grid{grid-template-columns:1fr}body.home-page .life-visitor-link{min-height:200px}}
+@media(prefers-reduced-motion:reduce){body.home-page .life-visitor-frame{transition:none!important;transform:none!important}body.home-page .life-media-card{transition:none!important;transform:none!important}}
+
 /* Editorial archive: visible, searchable, mobile-first, no decorative empty space. */
 .life-media-route .life-archive-searchbar{display:flex;align-items:stretch;gap:.65rem;margin-block:1.35rem .6rem;max-width:46rem}
 .life-media-route .life-archive-search{min-width:0;flex:1;min-height:48px;padding:.75rem 1rem;background:#151b18;color:#f4f0e7;border:1px solid #777b72;border-radius:4px;font:inherit;font-size:16px}
@@ -678,4 +724,23 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait 
 }
 @media(prefers-reduced-motion:reduce){
  .life-media-route *,.life-media-route *::before,.life-media-route *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* Vary the lead frame without changing reading or tab order. */
+body.home-page .life-media-route [data-life-chapter]{min-inline-size:0}
+body.home-page .life-media-route .life-media-chapters a{white-space:normal;min-inline-size:9rem}
+body.home-page .life-media-route .life-media-chapters strong{line-height:1.35}
+body.home-page .life-media-route [data-life-more]{width:100%;max-width:100%;margin-block:1rem}
+body.home-page .life-media-route [data-life-more]>summary{cursor:pointer;min-height:48px}
+body.home-page .life-media-route [data-life-more]>summary:focus-visible{outline:2px solid #d3a461;outline-offset:4px}
+@media(min-width:901px){
+ body.home-page .life-media-route [data-life-chapter] .life-media-card{grid-column:span 6;grid-row:auto}
+ body.home-page .life-media-route :is(#life-media-origin,#life-media-starton) .life-media-card{grid-column:span 4}
+ body.home-page .life-media-route :is(#life-media-origin,#life-media-starton) .life-media-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
+ body.home-page .life-media-route #life-media-service .life-media-card:first-child{grid-column:span 7}
+ body.home-page .life-media-route #life-media-service .life-media-card:last-child{grid-column:span 5}
+ body.home-page .life-media-route #life-media-voice .life-media-card:first-child{grid-column:span 5}
+ body.home-page .life-media-route #life-media-voice .life-media-card:last-child{grid-column:span 7}
+ body.home-page .life-media-route #life-media-music .life-media-card{grid-column:span 4}
+ body.home-page .life-media-route #life-media-music .life-media-card-media{aspect-ratio:16/9}
 }
