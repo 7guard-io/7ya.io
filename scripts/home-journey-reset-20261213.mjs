@@ -97,9 +97,18 @@ const copy = {
 
 function block(locale, content) {
   const c = copy[locale];
-  const route = c.route.map((item) => '<a class="home-route-card" href="' + item[4] + '"><span>' + item[0] + '</span><div><strong>' + item[1] + '</strong><h3>' + item[2] + '</h3><p>' + item[3] + '</p></div><b>↗</b></a>').join('');
+  // Use existing public, source-linked archival visuals; no invented period imagery.
+  const chapterImages = [
+    '/assets/recordings/EsaD-lVsKHc.jpg',
+    '/assets/personal-moments-20261204/kS2CRiqRaXo.webp',
+    '/assets/recordings/AE5hDzLM5XU.webp',
+    '/assets/personal-moments-20261204/SOx8DUXFIEw.webp',
+    '/assets/personal-hero-20260716/igor-executive.webp'
+  ];
+  const route = c.route.map((item, index) => '<a class="home-route-card home-cinematic-card" href="' + item[4] + '"><img src="' + chapterImages[index] + '" alt="" loading="lazy" decoding="async"><span aria-hidden="true">' + item[0] + '</span><div><strong>' + item[1] + '</strong><h3>' + item[2] + '</h3><p>' + item[3] + '</p></div><b aria-hidden="true">↗</b></a>').join('');
   const work = c.work.map((item) => '<a class="home-work-card" href="' + item[4] + '"><img src="' + item[0] + '" alt="' + item[2] + '" loading="lazy" decoding="async"><div><small>' + item[1] + '</small><h3>' + item[2] + '</h3><p>' + item[3] + '</p><b>↗</b></div></a>').join('');
-  const voices = c.voices.map((item) => '<a href="' + item[2] + '" target="_blank" rel="noreferrer"><span>' + item[0] + '</span><strong>' + item[1] + '</strong><b>↗</b></a>').join('');
+  const voiceImages = ['/assets/recordings/AE5hDzLM5XU.webp', null, '/assets/recordings/3h-oEuW8GJI.webp'];
+  const voices = c.voices.map((item, index) => '<a class="home-voice-feature" href="' + item[2] + '" target="_blank" rel="noopener noreferrer">' + (voiceImages[index] ? '<img src="' + voiceImages[index] + '" alt="" loading="lazy" decoding="async">' : '<div class="home-voice-press" aria-hidden="true"><span>mynet</span><i>HOLON / PRESS</i></div>') + '<span>' + item[0] + '</span><strong>' + item[1] + '</strong><b aria-hidden="true">↗</b></a>').join('');
   const actions = c.actions.map((item) => '<a href="' + item[1] + '">' + item[0] + ' <b>↗</b></a>').join('');
   return '<section class="igor-home-reset" data-igor-home-reset aria-labelledby="igor-home-reset-title" dir="' + c.dir + '">' +
     '<div class="igor-home-reset-inner">' +
@@ -140,7 +149,7 @@ export async function installPersonalLifeRoute(output) {
     const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
     let html = await fs.readFile(file, 'utf8');
     html = reframe(html, locale);
-    if (!html.includes('data-home-journey-reset')) html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=1" data-home-journey-reset></head>');
+    if (!html.includes('data-home-journey-reset')) html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=2" data-home-journey-reset></head>');
     await fs.writeFile(file, html, 'utf8');
   }
 }
