@@ -171,3 +171,61 @@ for(const [,file] of homes){
   assert.doesNotMatch(img,/loading="lazy"/);
 }
 console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic dimensions passed');
+
+/* Recovered Life Album interactions: verify the real runtime with a small DOM fixture. */
+{
+  const navigation = fs.readFileSync('scripts/life-album-navigation-20261203.js','utf8');
+  class Element {
+    constructor(classes=[]) {
+      this.dataset={};this.attrs={};this.children=[];this.hidden=false;this.events={};this.style={};
+      this.classList={contains:value=>classes.includes(value)};
+    }
+    append(...items){this.children.push(...items)}
+    prepend(item){this.children.unshift(item)}
+    setAttribute(key,value){this.attrs[key]=value}
+    getAttribute(key){return this.attrs[key]??null}
+    removeAttribute(key){delete this.attrs[key]}
+    addEventListener(key,fn){this.events[key]=fn}
+    get childElementCount(){return this.children.length}
+    querySelectorAll(key){return this.select?.[key]||[]}
+    querySelector(key){return this.querySelectorAll(key)[0]||null}
+    before(element){this.beforeEl=element}
+    after(element){this.nextElementSibling=element}
+    getBoundingClientRect(){return {top:0}}
+  }
+  const ids=['home','personal-moments','audience-pulse','story','work','originals','media','now'];
+  for(const [locale,file] of homes){
+    const html=fs.readFileSync(file,'utf8');
+    const storyHtml=html.match(/<section class="story" id="story"[\s\S]*?<\/section>/)?.[0]||'';
+    const chapterTypes=[...storyHtml.matchAll(/class="chapter (origin|service|turning)"/g)].map(match=>match[1]);
+    assert.deepEqual(chapterTypes,['origin','service','service','service','turning','turning']);
+    assert.ok(storyHtml.includes('class="source-shot" href="https://www.youtube.com/watch?v=kS2CRiqRaXo"'));
+    const sections=Object.fromEntries(ids.map(id=>[id,new Element()]));
+    const nav=new Element();
+    nav.select={'.life-album-chapters a[href^="#"]':ids.map(id=>{const link=new Element();link.setAttribute('href','#'+id);return link;})};
+    const path=new Element(),chapters=chapterTypes.map(type=>new Element(['chapter',type]));
+    const interview=new Element();interview.setAttribute('href','https://www.youtube.com/watch?v=kS2CRiqRaXo');
+    chapters[3].select={'a.source-shot':[interview]};
+    path.select={':scope > article.chapter':chapters};
+    const document={documentElement:{lang:locale},getElementById:id=>sections[id],createElement:()=>new Element(),
+      querySelector:key=>key==='[data-life-album-index]'?nav:key==='#story .story-path'?path:key==='[data-life-period-selector]'?path.beforeEl:null};
+    const window={addEventListener(){},requestAnimationFrame(fn){fn()},innerHeight:800};
+    new Function('document','window',navigation)(document,window);
+    const buttons=path.beforeEl.children[1].children;
+    assert.equal(buttons.length,4);
+    const visible=[];
+    for(const button of buttons){
+      button.events.click();
+      visible.push(chapters.filter(chapter=>!chapter.hidden).length);
+      assert.equal(button.attrs['aria-pressed'],'true');
+      assert.equal(buttons.filter(b=>b.attrs['aria-pressed']==='true').length,1);
+    }
+    assert.deepEqual(visible,[6,1,3,2]);
+    buttons[0].events.click();
+    assert.ok(chapters.every(chapter=>!chapter.hidden));
+    assert.equal(interview.children[0].src,'/assets/personal-moments-20261204/kS2CRiqRaXo.webp');
+    assert.ok(fs.existsSync('assets/personal-moments-20261204/kS2CRiqRaXo.webp'));
+    assert.equal(ids.filter(id=>sections[id].nextElementSibling).length,3);
+  }
+  console.log('RECOVERED_LIFE_JOURNEY: four locales, era filter, reset, handoffs and source poster passed');
+}
