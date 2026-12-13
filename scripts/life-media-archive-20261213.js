@@ -33,7 +33,8 @@ document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
     const allowed=url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&(
       (url.hostname==='www.facebook.com'&&url.pathname==='/plugins/video.php')||
       (url.hostname==='www.instagram.com'&&/^\/(?:p|reel)\/[A-Za-z0-9_-]+\/embed\/$/.test(url.pathname))||
-      (url.hostname==='www.tiktok.com'&&/^\/player\/v1\/\d+$/.test(url.pathname)&&!url.search&&!url.hash)
+      (url.hostname==='www.tiktok.com'&&/^\/player\/v1\/\d+$/.test(url.pathname)&&!url.search&&!url.hash)||
+      (url.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[A-Za-z0-9_-]{11}$/.test(url.pathname)&&!url.search&&!url.hash)
     );
     if(!allowed)return;
     const card=button.closest('[data-life-publication]');
