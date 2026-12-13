@@ -673,3 +673,8 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait 
 .life-publication-copy button{background:#fff;border:1px solid #879786;padding:8px 12px;border-radius:4px;cursor:pointer}
 .life-publication-copy iframe{width:100%;height:420px;border:0;background:white}
 .life-publication-copy button:focus-visible,.life-publication-copy a:focus-visible{outline:3px solid #49633e;outline-offset:2px}
+
+.life-publication-observation{margin:0;padding-block:8px;border-block:1px solid #c9c9bc;line-height:1.4;font-size:.9rem}
+.life-publication-observation strong{font-size:1.4rem;font-variant-numeric:tabular-nums;color:#284c37}
+.life-publication-observation small{display:block;margin-top:4px}
+.life-publication-copy iframe.life-publication-vertical-player{height:clamp(360px,65vh,600px)}
