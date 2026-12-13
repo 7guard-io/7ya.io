@@ -132,10 +132,23 @@ function reframe(html, locale) {
   const firstPerson = matchOne(current, /<section\b[^>]*class=["'][^"']*first-person-video[^"']*["'][^>]*>[\s\S]*?<\/section>/i, 'first person video');
   // The public feed subscription is nested inside personal-moments.
   // Preserve the complete top-level element rather than stopping at its first closing section.
-  const momentSections = topLevelChildren(current).filter(({opening}) =>
-    /^<section\b/i.test(opening) && /\sclass=["'][^"']*\bpersonal-moments\b[^"']*["']/i.test(opening));
+  // The real build nests personal moments inside a compact disclosure. Walk
+  // complete element boundaries and move the intact section, not its wrapper.
+  const momentSections = [];
+  function findMoments(source) {
+    for (const {start,end,opening} of topLevelChildren(source)) {
+      const element=source.slice(start,end);
+      if (/^<section\b/i.test(opening) && /\sclass=["'][^"']*\bpersonal-moments\b[^"']*["']/i.test(opening)) {
+        momentSections.push(element); continue;
+      }
+      if (!element.includes('personal-moments') || /^<(script|style|textarea)\b/i.test(opening)) continue;
+      const close=element.lastIndexOf('</');
+      if(close>=opening.length) findMoments(element.slice(opening.length,close));
+    }
+  }
+  findMoments(current);
   if (momentSections.length !== 1) throw new Error('Expected one personal moments section for ' + locale);
-  const moments = current.slice(momentSections[0].start, momentSections[0].end);
+  const moments = momentSections[0];
   let remainder = current;
   for (const fragment of [hero, album, firstPerson, moments]) remainder = remainder.replace(fragment, '');
   // Preserve the existing top-level service, editorial, and media surfaces.

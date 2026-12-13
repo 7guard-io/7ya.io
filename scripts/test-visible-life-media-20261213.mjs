@@ -75,10 +75,11 @@ test('home reframe preserves nested public-feed subscription in personal moments
   const output = await fs.mkdtemp(path.join(os.tmpdir(), '7ya-nested-moments-'));
   const moments = '<section class="personal-moments"><div><section data-public-feed-subscription><p>Feed</p></section><p>After feed</p></div></section>';
   const fold = '<details class="seven-compact-fold"><summary>Archive</summary><section id="story"></section></details>';
+  const wrapped = '<details class="seven-compact-fold"><summary>Moments</summary><div class="seven-compact-content">'+moments+'</div></details>';
   try {
     for (const dir of ['styles','en','ru','ar']) await fs.mkdir(path.join(output,dir), {recursive:true});
     for (const locale of ['','en','ru','ar']) {
-      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section>Hero</section></nav></section><nav class="life-album-index"></nav><section class="first-person-video"></section>'+moments+fold+'<section id="preserved"></section></main></body></html>');
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section>Hero</section></nav></section><nav class="life-album-index"></nav><section class="first-person-video"></section>'+(locale?wrapped:moments)+fold+'<section id="preserved"></section></main></body></html>');
     }
     await installPersonalLifeRoute(output);
     for (const locale of ['','en','ru','ar']) {
