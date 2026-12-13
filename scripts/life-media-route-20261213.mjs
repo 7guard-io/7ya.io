@@ -1,0 +1,395 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const styleName = 'life-media-route-20261213.css';
+const locales = ['he', 'en', 'ru', 'ar'];
+
+const copy = {
+  he: {
+    dir: 'rtl',
+    eyebrow: 'MEDIA IS THE STORY · 16 סצנות אמיתיות',
+    title: 'לא לקרוא על החיים. לפגוש אותם בפריימים.',
+    intro: 'המסלול הזה מחבר בין האדם, השירות, הקול הציבורי, StartOn, המוזיקה והמחקר — דרך מדיה מקורית ומקורות שאפשר לפתוח ולבדוק.',
+    chapters: {
+      origin: ['01', 'מקור', 'האדם לפני המערכת', 'חרקיב → בת ים → חולון'],
+      service: ['02', 'שירות', 'אחריות במדים ומחוץ להם', 'ביטחון · משטרה · הנהגה'],
+      starton: ['03', 'StartOn', 'מהסיפור לפעולה', 'הזדמנות לצעירים'],
+      music: ['04', 'מוזיקה', 'קול, במה ושיתוף פעולה', 'יצירה שנשארת'],
+      voice: ['05', 'קול ציבורי', 'להיכנס לשיחה', 'ראיונות · פוסטים · דיאלוג'],
+      research: ['06', 'מחקר', 'לשאול, לבדוק, לבנות', 'זיכרון ציבורי וכלים'],
+      impact: ['07', 'השפעה', 'כשהתוכן יוצא ממני', 'הפצה · קהל · עקבות'],
+      now: ['08', 'עכשיו', 'הפרק שעדיין נכתב', '7YA · פעולה · קשר']
+    },
+    processTitle: 'איך להשתמש באתר הזה',
+    processIntro: 'האתר לא מבקש שתאמינו לי. הוא נותן לכם דרך לפגוש, לפתוח מקור, לבדוק ולהחליט לאן להמשיך.',
+    process: [
+      ['01', 'פוגשים', 'את האדם והקול', 'מתחילים בסצנה, לא בסיסמה.', '/igor-vepretski/'],
+      ['02', 'צופים', 'במקור עצמו', 'וידאו, תמונה או פרסום שמחזיקים את הרגע.', '/media/'],
+      ['03', 'בודקים', 'מקור · תאריך · מדד', 'הקשר לפני מסקנה. ראיות לפני רושם.', '/evidence/'],
+      ['04', 'פועלים', 'מה אפשר לעשות עכשיו', 'StartOn, יצירה, שיחה או צעד משלכם.', '/create/']
+    ],
+    footerTitle: 'בחרו את הדרך שלכם',
+    footerLinks: [['הסיפור המלא', '/journey/'], ['כל המדיה', '/media/'], ['StartOn', '/starton/'], ['דברו איתי', '/contact/']],
+    sourceLabel: 'למקור',
+    snapshotLabel: 'צילום מצב מאומת'
+  },
+  en: {
+    dir: 'ltr',
+    eyebrow: 'MEDIA IS THE STORY · 16 VERIFIED SCENES',
+    title: 'Do not read about the life. Meet it in frames.',
+    intro: 'This route connects the person, service, public voice, StartOn, music and research through original media and sources you can open and check.',
+    chapters: {
+      origin: ['01', 'ORIGIN', 'The person before the system', 'Kharkiv → Bat Yam → Holon'],
+      service: ['02', 'SERVICE', 'Responsibility in uniform and beyond', 'Security · police · leadership'],
+      starton: ['03', 'STARTON', 'From story to action', 'Opportunity for young people'],
+      music: ['04', 'MUSIC', 'Voice, stage and collaboration', 'Creation that remains'],
+      voice: ['05', 'PUBLIC VOICE', 'Enter the conversation', 'Interviews · posts · dialogue'],
+      research: ['06', 'RESEARCH', 'Ask, check, build', 'Public memory and tools'],
+      impact: ['07', 'IMPACT', 'When the work travels', 'Distribution · audience · traces'],
+      now: ['08', 'NOW', 'The chapter still being written', '7YA · action · contact']
+    },
+    processTitle: 'How to use this site',
+    processIntro: 'The site does not ask you to believe me. It gives you a way to meet, open a source, check and choose where to go next.',
+    process: [
+      ['01', 'MEET', 'The person and the voice', 'Start with a scene, not a slogan.', '/igor-vepretski/'],
+      ['02', 'WATCH', 'The source itself', 'A video, image or publication holding the moment.', '/media/'],
+      ['03', 'CHECK', 'Source · date · metric', 'Context before conclusion. Evidence before impression.', '/evidence/'],
+      ['04', 'ACT', 'What can happen next', 'StartOn, creation, conversation or your own step.', '/create/']
+    ],
+    footerTitle: 'Choose your route',
+    footerLinks: [['The full story', '/journey/'], ['All media', '/media/'], ['StartOn', '/starton/'], ['Talk to Igor', '/contact/']],
+    sourceLabel: 'Open source',
+    snapshotLabel: 'Verified snapshot'
+  },
+  ru: {
+    dir: 'ltr',
+    eyebrow: 'MEDIA IS THE STORY · 16 ПРОВЕРЕННЫХ СЦЕН',
+    title: 'Не читайте о жизни. Встретьте её в кадрах.',
+    intro: 'Этот маршрут соединяет человека, службу, публичный голос, StartOn, музыку и исследования через оригинальные материалы и проверяемые источники.',
+    chapters: {
+      origin: ['01', 'ИСТОКИ', 'Человек до системы', 'Харьков → Бат-Ям → Холон'],
+      service: ['02', 'СЛУЖБА', 'Ответственность в форме и за её пределами', 'Безопасность · полиция · лидерство'],
+      starton: ['03', 'STARTON', 'От истории к действию', 'Возможности для молодёжи'],
+      music: ['04', 'МУЗЫКА', 'Голос, сцена и сотрудничество', 'Творчество, которое остаётся'],
+      voice: ['05', 'ПУБЛИЧНЫЙ ГОЛОС', 'Войти в разговор', 'Интервью · посты · диалог'],
+      research: ['06', 'ИССЛЕДОВАНИЯ', 'Спросить, проверить, построить', 'Память и инструменты'],
+      impact: ['07', 'ВЛИЯНИЕ', 'Когда работа выходит наружу', 'Распространение · аудитория · следы'],
+      now: ['08', 'СЕЙЧАС', 'Глава всё ещё пишется', '7YA · действие · связь']
+    },
+    processTitle: 'Как пользоваться сайтом',
+    processIntro: 'Сайт не просит верить Игорю. Он даёт путь: встретить, открыть источник, проверить и выбрать следующий шаг.',
+    process: [
+      ['01', 'ВСТРЕТИТЬ', 'Человека и голос', 'Начните со сцены, не со слогана.', '/igor-vepretski/'],
+      ['02', 'ПОСМОТРЕТЬ', 'Сам источник', 'Видео, фото или публикация, которые держат момент.', '/media/'],
+      ['03', 'ПРОВЕРИТЬ', 'Источник · дата · метрика', 'Контекст до вывода. Доказательства до впечатления.', '/evidence/'],
+      ['04', 'ДЕЙСТВОВАТЬ', 'Что можно сделать дальше', 'StartOn, творчество, разговор или ваш шаг.', '/create/']
+    ],
+    footerTitle: 'Выберите свой маршрут',
+    footerLinks: [['Полная история', '/journey/'], ['Все медиа', '/media/'], ['StartOn', '/starton/'], ['Связаться', '/contact/']],
+    sourceLabel: 'Открыть источник',
+    snapshotLabel: 'Проверенный снимок'
+  },
+  ar: {
+    dir: 'rtl',
+    eyebrow: 'MEDIA IS THE STORY · 16 مشهداً موثقاً',
+    title: 'لا تقرأ عن الحياة. قابلها في الإطارات.',
+    intro: 'يربط هذا المسار بين الإنسان والخدمة والصوت العام وStartOn والموسيقى والبحث عبر مواد أصلية ومصادر يمكن فتحها والتحقق منها.',
+    chapters: {
+      origin: ['01', 'البداية', 'الإنسان قبل النظام', 'خاركوف ← بات يام ← حولون'],
+      service: ['02', 'الخدمة', 'المسؤولية بالزي وخارجه', 'الأمن · الشرطة · القيادة'],
+      starton: ['03', 'STARTON', 'من القصة إلى الفعل', 'فرص للشباب'],
+      music: ['04', 'الموسيقى', 'الصوت والمسرح والتعاون', 'إبداع يبقى'],
+      voice: ['05', 'الصوت العام', 'الدخول إلى الحوار', 'مقابلات · منشورات · حوار'],
+      research: ['06', 'البحث', 'اسأل، تحقّق، ابنِ', 'ذاكرة عامة وأدوات'],
+      impact: ['07', 'الأثر', 'حين يخرج العمل إلى الناس', 'توزيع · جمهور · آثار'],
+      now: ['08', 'الآن', 'فصل ما زال يُكتب', '7YA · فعل · تواصل']
+    },
+    processTitle: 'كيف تستخدم الموقع',
+    processIntro: 'الموقع لا يطلب منك أن تصدقني. إنه يمنحك طريقاً للقاء وفتح المصدر والتحقق واختيار الخطوة التالية.',
+    process: [
+      ['01', 'قابل', 'الإنسان والصوت', 'ابدأ بمشهد، لا بشعار.', '/igor-vepretski/'],
+      ['02', 'شاهد', 'المصدر نفسه', 'فيديو أو صورة أو منشور يحمل اللحظة.', '/media/'],
+      ['03', 'تحقّق', 'المصدر · التاريخ · المقياس', 'السياق قبل الاستنتاج. الدليل قبل الانطباع.', '/evidence/'],
+      ['04', 'تحرّك', 'ما الذي يمكن فعله الآن', 'StartOn أو إبداع أو حوار أو خطوتك الخاصة.', '/create/']
+    ],
+    footerTitle: 'اختر طريقك',
+    footerLinks: [['القصة الكاملة', '/journey/'], ['كل الوسائط', '/media/'], ['StartOn', '/starton/'], ['تحدث مع إيغور', '/contact/']],
+    sourceLabel: 'فتح المصدر',
+    snapshotLabel: 'لقطة موثقة'
+  }
+};
+
+const scenes = [
+  {
+    chapter: 'origin',
+    image: '/assets/personal-hero-20260716/igor-closeup.webp',
+    href: '/igor-vepretski/',
+    source: '7YA ORIGINAL · PERSONAL PORTRAIT',
+    text: {
+      he: ['האדם לפני המערכת', 'חרקיב → בת ים → חולון · נקודת הפתיחה'],
+      en: ['The person before the system', 'Kharkiv → Bat Yam → Holon · the starting point'],
+      ru: ['Человек до системы', 'Харьков → Бат-Ям → Холон · точка начала'],
+      ar: ['الإنسان قبل النظام', 'خاركوف ← بات يام ← حولون · نقطة البداية']
+    }
+  },
+  {
+    chapter: 'origin',
+    image: '/assets/personal-moments-20261204/fxFAUrb1h0M.webp',
+    href: 'https://www.youtube.com/watch?v=fxFAUrb1h0M',
+    source: 'PERSONAL VIDEO · SOURCE-LINKED',
+    text: {
+      he: ['הסיפור בקול שלי', 'וידאו אישי · המקור המקורי פתוח לבדיקה'],
+      en: ['The story in my voice', 'Personal video · the original source is open to check'],
+      ru: ['История моим голосом', 'Личное видео · оригинальный источник открыт'],
+      ar: ['القصة بصوتي', 'فيديو شخصي · المصدر الأصلي مفتوح للتحقق']
+    }
+  },
+  {
+    chapter: 'service',
+    image: '/assets/personal-hero-20260716/igor-speaker.webp',
+    href: '/talk/',
+    source: '7YA ORIGINAL · FIRST-PERSON RECORD',
+    text: {
+      he: ['לדבר מתוך ניסיון', 'הקול הציבורי יוצא מתוך חיים ועבודה'],
+      en: ['Speak from experience', 'A public voice built from life and work'],
+      ru: ['Говорить из опыта', 'Публичный голос, выросший из жизни и работы'],
+      ar: ['التحدث من الخبرة', 'صوت عام خرج من الحياة والعمل']
+    }
+  },
+  {
+    chapter: 'service',
+    image: '/assets/personal-moments-20261204/kS2CRiqRaXo.webp',
+    href: 'https://www.youtube.com/watch?v=kS2CRiqRaXo',
+    source: 'SERVICE RECORD · SOURCE-LINKED',
+    text: {
+      he: ['שירות, אחריות ומערכת', 'רגע מתועד מתוך שנות השירות והאחריות'],
+      en: ['Service, responsibility and systems', 'A documented moment from years of service'],
+      ru: ['Служба, ответственность и система', 'Зафиксированный момент из лет службы'],
+      ar: ['الخدمة والمسؤولية والنظام', 'لحظة موثقة من سنوات الخدمة']
+    }
+  },
+  {
+    chapter: 'starton',
+    image: '/assets/personal-moments-20261204/SOx8DUXFIEw.webp',
+    href: 'https://www.youtube.com/watch?v=SOx8DUXFIEw',
+    source: 'STARTON · ORIGINAL VIDEO',
+    text: {
+      he: ['StartOn — מהסיפור לפעולה', 'מרחב הזדמנות לצעירים שנבנה מתוך ניסיון'],
+      en: ['StartOn — from story to action', 'A space of opportunity for young people'],
+      ru: ['StartOn — от истории к действию', 'Пространство возможностей для молодёжи'],
+      ar: ['StartOn — من القصة إلى الفعل', 'مساحة فرص للشباب']
+    }
+  },
+  {
+    chapter: 'starton',
+    image: '/assets/recordings/hDcKJ46PBJ4.jpg',
+    href: 'https://www.youtube.com/watch?v=hDcKJ46PBJ4',
+    source: 'STARTON · FIELD RECORD',
+    text: {
+      he: ['לחזור לשכונה עם כלים', 'Jesse Cohen הוא לא רק עבר — הוא נקודת פעולה'],
+      en: ['Return to the neighborhood with tools', 'Jesse Cohen is not only the past — it is a point of action'],
+      ru: ['Вернуться в район с инструментами', 'Jesse Cohen — не только прошлое, но и точка действия'],
+      ar: ['العودة إلى الحي بالأدوات', 'Jesse Cohen ليس الماضي فقط، بل نقطة عمل']
+    }
+  },
+  {
+    chapter: 'music',
+    image: '/assets/personal-moments-20261204/jRjZjpqAgEw.webp',
+    href: 'https://www.youtube.com/watch?v=jRjZjpqAgEw',
+    source: 'MUSIC · BIZZI × VEPRETSKI',
+    text: {
+      he: ['BIZZI × Vepretski', 'המוזיקה היא חלק מהביוגרפיה, לא קישוט'],
+      en: ['BIZZI × Vepretski', 'Music is part of the biography, not decoration'],
+      ru: ['BIZZI × Vepretski', 'Музыка — часть биографии, а не украшение'],
+      ar: ['BIZZI × Vepretski', 'الموسيقى جزء من السيرة وليست زينة']
+    }
+  },
+  {
+    chapter: 'music',
+    image: 'https://i.ytimg.com/vi/2HGMUN2jDwQ/hqdefault.jpg',
+    href: 'https://www.youtube.com/watch?v=2HGMUN2jDwQ',
+    source: 'PUBLIC VIDEO · 129.7K VIEWS',
+    metric: '129,731 views · 07.12.2026',
+    text: {
+      he: ['מת על אקסל', 'פרסום מוזיקלי שנשאר בתוך התרבות הציבורית'],
+      en: ['Crazy About Excel', 'A music release that stayed in public culture'],
+      ru: ['Без ума от Excel', 'Музыкальный релиз, оставшийся в публичной культуре'],
+      ar: ['مهووس بإكسل', 'إصدار موسيقي بقي في الثقافة العامة']
+    }
+  },
+  {
+    chapter: 'voice',
+    image: 'https://i.ytimg.com/vi/AE5hDzLM5XU/hqdefault.jpg',
+    href: 'https://www.youtube.com/watch?v=AE5hDzLM5XU',
+    source: 'CHANNEL 13 · EXTERNAL SOURCE',
+    text: {
+      he: ['ראיון שמוציא את הסיפור החוצה', 'מקור חיצוני שמפגיש את הדרך עם קהל חדש'],
+      en: ['An interview that carries the story outward', 'An external source meeting the path with a new audience'],
+      ru: ['Интервью, которое выносит историю наружу', 'Внешний источник встречает путь с новой аудиторией'],
+      ar: ['مقابلة تُخرج القصة إلى الناس', 'مصدر خارجي يعرّف جمهوراً جديداً على المسار']
+    }
+  },
+  {
+    chapter: 'voice',
+    image: 'https://i.ytimg.com/vi/3h-oEuW8GJI/hqdefault.jpg',
+    href: 'https://www.youtube.com/watch?v=3h-oEuW8GJI',
+    source: 'EXTERNAL CONVERSATION · SOURCE-LINKED',
+    text: {
+      he: ['שיחה ארוכה, בלי קיצור דרך', 'הקשר נבנה דרך זמן, שאלות והקשבה'],
+      en: ['A long conversation, no shortcut', 'Context is built through time, questions and listening'],
+      ru: ['Длинный разговор без короткого пути', 'Контекст строится через время, вопросы и внимание'],
+      ar: ['حوار طويل بلا اختصار', 'السياق يُبنى بالوقت والأسئلة والاستماع']
+    }
+  },
+  {
+    chapter: 'research',
+    image: '/assets/personal-hero-20260716/igor-executive.webp',
+    href: '/research/',
+    source: '7YA ORIGINAL · RESEARCH DESK',
+    text: {
+      he: ['לשאול, לבדוק, לבנות', 'ניסיון אישי הופך לשאלות, מקורות וכלים'],
+      en: ['Ask, check, build', 'Personal experience becomes questions, sources and tools'],
+      ru: ['Спросить, проверить, построить', 'Личный опыт превращается в вопросы и инструменты'],
+      ar: ['اسأل، تحقّق، ابنِ', 'التجربة الشخصية تتحول إلى أسئلة ومصادر وأدوات']
+    }
+  },
+  {
+    chapter: 'research',
+    image: '/assets/recordings/xyNS6o07uEo.webp',
+    href: 'https://www.youtube.com/watch?v=xyNS6o07uEo',
+    source: 'PUBLIC RESEARCH VIDEO · SOURCE-LINKED',
+    text: {
+      he: ['זהות, עלייה והחיים שבין לבין', 'הסיפור האישי פוגש שאלה ציבורית רחבה יותר'],
+      en: ['Identity, immigration and the in-between', 'A personal story meets a wider public question'],
+      ru: ['Идентичность, переезд и жизнь между мирами', 'Личная история встречается с общественным вопросом'],
+      ar: ['الهوية والهجرة والحياة بينهما', 'القصة الشخصية تلتقي بسؤال عام أوسع']
+    }
+  },
+  {
+    chapter: 'impact',
+    image: 'https://i.ytimg.com/vi/k9haTADKG3M/hqdefault.jpg',
+    href: 'https://www.youtube.com/shorts/k9haTADKG3M',
+    source: 'JOY STICK · EXTERNAL DISTRIBUTION',
+    metric: '5,132,419 views · 07.12.2026',
+    text: {
+      he: ['Joy stick · כשהתוכן יוצא ממני', 'הפצה חיצונית עם צילום מצב מתועד'],
+      en: ['Joy stick · when the work travels', 'External distribution with a dated snapshot'],
+      ru: ['Joy stick · когда работа выходит наружу', 'Внешнее распространение с датированным снимком'],
+      ar: ['Joy stick · حين يخرج العمل إلى الناس', 'انتشار خارجي مع لقطة مؤرخة']
+    }
+  },
+  {
+    chapter: 'impact',
+    image: 'https://i.ytimg.com/vi/ByBQX5K9z6U/hqdefault.jpg',
+    href: 'https://www.youtube.com/watch?v=ByBQX5K9z6U',
+    source: 'PUBLIC LECTURE · ORIGINAL RECORD',
+    text: {
+      he: ['איך כוכב TikTok משנה את העולם?', 'מהמסך אל שיחה על אחריות, קהל והשפעה'],
+      en: ['How does a TikTok star change the world?', 'From the screen to a conversation about responsibility and impact'],
+      ru: ['Как звезда TikTok меняет мир?', 'От экрана к разговору об ответственности и влиянии'],
+      ar: ['كيف يغيّر نجم TikTok العالم؟', 'من الشاشة إلى حديث عن المسؤولية والأثر']
+    }
+  },
+  {
+    chapter: 'now',
+    image: '/assets/igor-home-portrait-20260712.webp',
+    href: '/contact/',
+    source: '7YA ORIGINAL · NOW',
+    text: {
+      he: ['מה עכשיו?', 'הפרק הבא נבנה דרך אנשים, כלים ומעשים'],
+      en: ['What now?', 'The next chapter is built through people, tools and action'],
+      ru: ['Что дальше?', 'Следующая глава строится людьми, инструментами и действиями'],
+      ar: ['ماذا الآن؟', 'الفصل التالي يُبنى بالناس والأدوات والعمل']
+    }
+  },
+  {
+    chapter: 'now',
+    image: '/assets/personal-moments-20261204/EsaD-lVsKHc.webp',
+    href: 'https://www.youtube.com/watch?v=EsaD-lVsKHc',
+    source: 'EXTERNAL VIDEO · PUBLIC SOURCE',
+    text: {
+      he: ['השיחה עדיין פתוחה', 'גם אתר אישי צריך להשאיר מקום לתגובה ולמפגש'],
+      en: ['The conversation stays open', 'A personal site should leave room for response and encounter'],
+      ru: ['Разговор продолжается', 'Личный сайт должен оставлять место для ответа и встречи'],
+      ar: ['الحوار ما زال مفتوحاً', 'الموقع الشخصي должен оставлять место للرد والвстречи']
+    }
+  }
+];
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[character]));
+}
+
+function localizePath(locale, href) {
+  if (!href.startsWith('/') || locale === 'he' || href.startsWith('/' + locale + '/')) return href;
+  return '/' + locale + href;
+}
+
+function textFor(scene, locale) {
+  return scene.text[locale] || scene.text.en;
+}
+
+function block(locale) {
+  const c = copy[locale];
+  const chapterKeys = Object.keys(c.chapters);
+  const chapterNav = chapterKeys.map((key) => {
+    const item = c.chapters[key];
+    return '<a href="#life-media-' + key + '"><span>' + item[0] + '</span><strong>' + item[1] + '</strong></a>';
+  }).join('');
+
+  const lanes = chapterKeys.map((key) => {
+    const meta = c.chapters[key];
+    const cards = scenes.filter((scene) => scene.chapter === key).map((scene, index) => {
+      const [title, note] = textFor(scene, locale);
+      const imageLoading = index === 0 ? 'eager' : 'lazy';
+      const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
+      const href = escapeHtml(scene.href.startsWith('/') ? localizePath(locale, scene.href) : scene.href);
+      return '<a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
+        '<span class="life-media-card-media"><img src="' + escapeHtml(scene.image) + '" alt="' + escapeHtml(title) + '" loading="' + imageLoading + '" decoding="async"></span>' +
+        '<span class="life-media-card-body"><span class="life-media-card-meta"><small>' + escapeHtml(scene.source) + '</small>' + metric + '</span><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(c.sourceLabel || 'Open source') + ' ↗</em></span>' +
+        '</a>';
+    }).join('');
+    return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
+      '<header class="life-media-lane-head"><span>' + meta[0] + '</span><div><p>' + escapeHtml(meta[1]) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[2]) + '</h3><small>' + escapeHtml(meta[3]) + '</small></div><b>' + scenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
+      '<div class="life-media-grid">' + cards + '</div></section>';
+  }).join('');
+
+  const process = c.process.map((step) => '<a class="life-process-step" href="' + escapeHtml(localizePath(locale, step[4])) + '"><span>' + step[0] + '</span><strong>' + escapeHtml(step[1]) + '</strong><h3>' + escapeHtml(step[2]) + '</h3><p>' + escapeHtml(step[3]) + '</p><b>↗</b></a>').join('');
+  const footerLinks = c.footerLinks.map((item) => '<a href="' + escapeHtml(localizePath(locale, item[1])) + '">' + escapeHtml(item[0]) + ' <b>↗</b></a>').join('');
+
+  return '<section class="life-media-route" data-life-media-route id="life-media-route" dir="' + c.dir + '" aria-labelledby="life-media-route-title">' +
+    '<div class="life-media-route-inner">' +
+      '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
+      '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
+      '<div class="life-media-lanes">' + lanes + '</div>' +
+      '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
+      '<footer class="life-media-footer"><h2>' + escapeHtml(c.footerTitle) + '</h2><div>' + footerLinks + '</div></footer>' +
+    '</div></section>';
+}
+
+export async function installLifeMediaRoute(output) {
+  const sourceStyle = path.join(process.cwd(), 'styles', styleName);
+  const targetStyle = path.join(output, 'styles', styleName);
+  await fs.copyFile(sourceStyle, targetStyle);
+
+  for (const locale of locales) {
+    const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
+    let html = await fs.readFile(file, 'utf8');
+    if (!html.includes('data-life-media-route')) {
+      const marker = '<details class="home-deep-archive"';
+      const markerIndex = html.indexOf(marker);
+      if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
+      html = html.slice(0, markerIndex) + block(locale) + html.slice(markerIndex);
+    }
+    if (!html.includes('data-life-media-route-style')) {
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=1" data-life-media-route-style></head>');
+    }
+    await fs.writeFile(file, html, 'utf8');
+  }
+}
