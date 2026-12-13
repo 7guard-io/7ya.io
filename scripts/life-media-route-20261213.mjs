@@ -521,8 +521,9 @@ export async function installLifeMediaRoute(output) {
     const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
     let html = await fs.readFile(file, 'utf8');
     if (!html.includes('data-life-media-route')) {
-      const marker = '<details class="home-deep-archive"';
-      const markerIndex = html.indexOf(marker);
+      const markers = ['<section class="story" id="story"', '<details class="home-deep-archive"'];
+      const marker = markers.find((candidate) => html.includes(candidate));
+      const markerIndex = marker ? html.indexOf(marker) : -1;
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
       html = html.slice(0, markerIndex) + block(locale, archiveRecords) + html.slice(markerIndex);
     }
