@@ -52,6 +52,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.match(html,/data-archive-id="fixture-public"/);
       assert.match(html,/data-life-publication="facebook-russian-identity-statusim-2023"/);
       assert.doesNotMatch(html,/Private source fixture/);
+      assert.match(html,/<span data-ya-original lang="en" dir="auto">Public source fixture<\/span>/);
       assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
       assert.ok(html.includes('</nav></section><nav class="life-visitor-routes"'), 'portal follows the whole hero');
       const matches = [...html.matchAll(/<img src="\/assets\/recordings\/U2d_hulZAC0.webp" alt="([^"]+)"/g)];
