@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {refreshCuratedFeed,renderRss,renderTelegramJoin,renderCommunityTools} from './public-feed-subscription.mjs';
+import {refreshCuratedFeed,renderRss,renderTelegramJoin,renderCommunityTools,globalChannels,renderGlobalRss,renderGlobalChannels} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
  const feed=await read('api/feed.json'),social=await read('knowledge/social-corpus-20260918.json');
@@ -60,4 +60,35 @@ test('Community tools preserve original source links, localized labels and the e
   variants.add(html);
  }
  assert.equal(variants.size,4);
+});
+
+test('four global RSS channels preserve unique curated source IDs and exact publication URLs',async()=>{
+ const feed=await read('api/feed.json'),ids=new Set();
+ assert.equal(globalChannels.length,4);
+ for(const channel of globalChannels){
+  const xml=renderGlobalRss(channel,feed);
+  assert.ok(xml.includes('https://7ya.io/feeds/'+channel.key+'.xml'));
+  assert.ok(xml.includes('<language>en</language>'));
+  assert.equal((xml.match(/<item>/g)||[]).length,channel.items.length);
+  for(const [id,title] of channel.items){
+   assert.ok(!ids.has(id));ids.add(id);
+   const row=feed.items.find(r=>r.id===id);assert.ok(row);
+   assert.ok(xml.includes('<guid isPermaLink="false">7ya:'+id+'</guid>'));
+   assert.ok(xml.includes(row.url.replace(/&/g,'&amp;')));
+   assert.ok(title.length>5);
+  }
+ }
+ assert.equal(ids.size,12);
+});
+test('global channel discovery links remain localized and use only existing public destinations',()=>{
+ for(const lang of ['he','en','ru','ar']){
+  const html=renderGlobalChannels(lang),prefix=lang==='he'?'/':'/'+lang+'/';
+  assert.ok(html.includes('id="global-channels"'));
+  assert.equal((html.match(/data-global-feed=/g)||[]).length,4);
+  for(const channel of globalChannels){
+   assert.ok(html.includes('href="/feeds/'+channel.key+'.xml"'));
+   assert.ok(html.includes('href="'+prefix+channel.route+'/"'));
+  }
+  assert.ok(html.includes('https://t.me/igor7vepretski'));
+ }
 });
