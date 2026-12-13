@@ -1,3 +1,4 @@
+import { installProfessionalDossier } from './professional-dossier-20261213.mjs';
 import { installPublicConversation } from './public-conversation-pilot.mjs';
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
 import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
@@ -395,6 +396,8 @@ for (const locale of ['en','ru','ar']) {
     await fs.writeFile(file,page,'utf8');
   }
 }
+
+await installProfessionalDossier(output);
 
 const deploymentMeta = {
   schema_version: 1,
