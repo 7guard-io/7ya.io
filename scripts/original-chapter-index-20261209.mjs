@@ -206,7 +206,7 @@ export async function installOriginalChapterIndex(out){
   assert.match(id,/^[A-Za-z0-9_-]{11}$/);
   assert.equal(captions.length,locales.length);
   assert.ok(![...filmIndex.values()].some(v=>v.video===id),id+' already in contextual films');
-  portfolioIndex.set(id,{url:row.url,captions,poster:localPortfolioPosters.has(id)?'/assets/recordings/'+id+'-reviewed.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
+  portfolioIndex.set(id,{url:row.url,captions,poster:manifest.records.find(r=>r.source===row.url)?.src||(localPortfolioPosters.has(id)?'/assets/recordings/'+id+'-reviewed.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg')});
  }
  const existingSourceIds=html=>{
   const ids=new Set();

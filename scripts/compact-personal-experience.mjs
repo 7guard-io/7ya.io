@@ -1,3 +1,4 @@
+import {viralFront,viralFrontStyle} from './viral-front-20261213.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { lifePublications, albumStyle } from './life-publications.mjs';
@@ -374,7 +375,7 @@ export function humanOpening(hero,locale){
  .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
  .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
  .replace(/(<\/div>)(\s*<figure class="portrait">)/,extra+'$1$2')
- .replace(/(<div class="hero-copy"(?:\s[^>]*?)?>)/,lifePremiere(locale)+'<div class="life-premiere-identity">$1')
+ .replace(/(<div class="hero-copy"(?:\s[^>]*?)?>)/,lifePremiere(locale)+viralFront(locale)+'<div class="life-premiere-identity">$1')
  .replace('</figure>','</figure></div>'+recognitionPanel(locale)+montage+livingWorlds(locale));
 }
 
@@ -399,7 +400,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+recognitionStyle+premiereStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+recognitionStyle+premiereStyle+viralFrontStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){

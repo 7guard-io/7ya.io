@@ -219,7 +219,9 @@ test('Recovered public portfolio films are available in the intended worlds and 
     assert.ok(approved.has(id)&&expected.includes(id),locale+route+' unexpected film '+id);
     assert.equal(url,'https://www.youtube.com/watch?v='+id);
     const local=['DYGmSk2Pyms','jY4GcUNVOQg'].includes(id);
-    assert.equal(poster,local?'/assets/recordings/'+id+'-reviewed.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
+    const registry=JSON.parse(await fs.readFile('data/public-media.json','utf8'));
+    const canonical=registry.records.find(r=>r.source===url);
+    assert.equal(poster,canonical?.src||(local?'/assets/recordings/'+id+'-reviewed.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'));
     if(local)assert.ok((await fs.stat('dist'+poster)).size>0,poster);
    }
    added+=cards.length;
@@ -227,3 +229,6 @@ test('Recovered public portfolio films are available in the intended worlds and 
  }
  assert.ok(added>0,'Recovery must render actual new contextual cards, not only catalog entries');
 });
+
+
+test('reviewed portfolio thumbnails are actual source-linked scenes in the visible home album across four locales',async()=>{const manifest=JSON.parse(await fs.readFile('data/public-media.json','utf8'));for(const id of ["R_zfXdJ5URU","s6aTBikwhKk","3XxoBtSL2pg","5SFPoRsI7U8","2Dk1J4y-CXs"]){const record=manifest.records.find(r=>r.id==='portfolio-'+id);assert.ok(record,id);assert.equal(record.source,'https://www.youtube.com/watch?v='+id);assert.ok((await fs.stat('dist'+record.src)).size>2000);for(const locale of ['','en/','ru/','ar/']){const html=await fs.readFile('dist/'+locale+'index.html','utf8');const cards=[...html.matchAll(/<article class="life-media-scene">[\s\S]*?<\/article>/g)].map(m=>m[0]);const matching=cards.filter(c=>c.includes(record.src)&&c.includes(record.source));assert.equal(matching.length,1,locale+id);}}});
