@@ -197,9 +197,9 @@ test('Recovered public portfolio films are available in the intended worlds and 
   journey:["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw"],
   starton:["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw"],
   speaker:["R_zfXdJ5URU","HtQtsRF0tmw"],
-  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA"],
+  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA","DYGmSk2Pyms","jY4GcUNVOQg"],
   influence:["5SFPoRsI7U8","2fTGH_s_btw"],
-  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys"]
+  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys","DYGmSk2Pyms","jY4GcUNVOQg"]
  };
  const impact=JSON.parse(await fs.readFile('knowledge/impact-public-posts-20261205.json','utf8'));
  const approved=new Set(Object.values(routes).flat());
@@ -218,7 +218,9 @@ test('Recovered public portfolio films are available in the intended worlds and 
    for(const [,id,url,poster] of cards){
     assert.ok(approved.has(id)&&expected.includes(id),locale+route+' unexpected film '+id);
     assert.equal(url,'https://www.youtube.com/watch?v='+id);
-    assert.equal(poster,'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
+    const local=['DYGmSk2Pyms','jY4GcUNVOQg'].includes(id);
+    assert.equal(poster,local?'/assets/recordings/'+id+'-reviewed.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
+    if(local)assert.ok((await fs.stat('dist'+poster)).size>0,poster);
    }
    added+=cards.length;
   }
