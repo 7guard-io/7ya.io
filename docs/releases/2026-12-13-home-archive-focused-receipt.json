@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "receipt_type": "cloudflare-pages-production-release",
+  "release_id": "2026-12-13-home-archive-collapsed-by-default",
+  "append_only": true,
+  "released_at_jerusalem": "2026-12-13",
+  "repository": "7guard-io/7ya.io",
+  "production_branch": "main",
+  "release_pr": 667,
+  "source_commit": "f61e66a4d63cd5c6d8723ff4c89baba5e3a07bde",
+  "change": "The homepage publication archive now starts collapsed; all 556 records, filters, links, metrics, and source metadata remain available.",
+  "cloudflare": {
+    "project": "7ya-io",
+    "deployment_id": "99156f87-291b-4f77-8064-5cf8fe3627a5",
+    "check_run_id": 150965043039,
+    "check_run_url": "https://github.com/7guard-io/7ya.io/runs/150965043039",
+    "status": "success",
+    "production_origins": [
+      "https://7ya.io/",
+      "https://7ya-io.pages.dev/"
+    ]
+  },
+  "production_verification": {
+    "unique_marker_probe": "https://7ya.io/deploy-meta.json?releaseProbe=667-final-20261213T0838",
+    "marker_http_status": 200,
+    "source_commit": "f61e66a4d63cd5c6d8723ff4c89baba5e3a07bde",
+    "source_branch": "main",
+    "cache_control": "no-cache, no-store, must-revalidate",
+    "homepage_archive_collapsed": true,
+    "route_checks": [
+      {
+        "path": "/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/igor-vepretski/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/igor-vepretski/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/starton/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/starton/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/media/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/media/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/evidence/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/evidence/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/research/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/research/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/library/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/library/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      },
+      {
+        "path": "/contact/",
+        "http_status": 200,
+        "title": true,
+        "description": true,
+        "canonical": "https://7ya.io/contact/",
+        "viewport": true,
+        "meta_noindex": false,
+        "nosniff": true
+      }
+    ],
+    "api_health": {
+      "path": "/api/health/",
+      "http_status": 200,
+      "provider": "cloudflare-pages",
+      "status": "ok",
+      "cache_control": "no-store",
+      "nosniff": true
+    },
+    "visual_review": {
+      "desktop": true,
+      "mobile_viewport_screenshot": false
+    },
+    "preview_interactions": [
+      "Archive collapsed on fresh load",
+      "Open button reveals controls and records",
+      "Joy stick search returns two records",
+      "Clearing search restores 556 records"
+    ]
+  },
+  "validation": {
+    "check_content_os": "passed on exact PR source snapshot",
+    "test_public_registry": {
+      "passed": 3,
+      "failed": 0,
+      "exact_pr_source_snapshot": true
+    },
+    "build_cloudflare": "passed through Cloudflare Pages on the release commit",
+    "aggregate_release_gate_invoked_as_one_local_command": false
+  },
+  "rollback_target": {
+    "cloudflare_deployment_id": "7c017ad1-c6df-4bf8-8a52-564cb906f7bf",
+    "source_commit": "e4e50b9b8e674a0c81ae3bba9e6ef597849d6b38",
+    "procedure": "Restore the prior immutable Cloudflare Pages deployment or revert the focused change."
+  },
+  "limitations": [
+    "No separate mobile viewport screenshot; this release changes only the native HTML details open state and does not change responsive CSS."
+  ]
+}
