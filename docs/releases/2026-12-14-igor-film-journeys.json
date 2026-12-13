@@ -1,0 +1,2621 @@
+{
+  "schema_version": 1,
+  "receipt_type": "cloudflare-pages-production-release",
+  "release_id": "2026-12-14-igor-reviewed-film-journeys",
+  "append_only": true,
+  "verified_at_jerusalem": "2026-12-14T00:50:35+02:00",
+  "repository": "7guard-io/7ya.io",
+  "production_branch": "main",
+  "release_pr": 689,
+  "source_commit": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+  "artifact_source_tree": "ee6df225268341f1749a5be3c3278f0131c4ebba",
+  "change": "Connect six opening sources, three primary actions, 21 individually reviewed films, chapter navigation, the existing cross-platform highlights and contact. Add /feeds/films.xml. Retain original media links.",
+  "media": {
+    "source": "data/reviewed-story-films.json",
+    "placements_new_to_home": 21,
+    "new_video_uploads": 0,
+    "social_highlights": 12,
+    "chapters_with_next_actions": 8,
+    "tiktok_observation": "2026-12-13",
+    "tiktok_public_posts": 118,
+    "changed_counter_sets_since_2026_12_10": 57,
+    "rule": "An appearance in another chapter is not a new publication. Use publication dates for videos and independent observation dates for counters."
+  },
+  "cloudflare": {
+    "project": "7ya-io",
+    "preview": {
+      "source_commit": "207b4d6a6ee7baa1a7d315265d5b4fb4c2386d94",
+      "deployment_id": "22e2478f-50fa-455c-9a91-c5b00dd68a83",
+      "check_run": "https://github.com/7guard-io/7ya.io/runs/151269158809",
+      "conclusion": "success"
+    },
+    "production": {
+      "source_commit": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+      "deployment_id": "5648b071-c0bf-4ca3-a79b-cc184cc4d79e",
+      "check_run": "https://github.com/7guard-io/7ya.io/runs/151272978900",
+      "conclusion": "success"
+    },
+    "markers": [
+      {
+        "base": "https://7ya.io",
+        "nonce": "643e76866b-1797202046861544763",
+        "commit": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+        "branch": "main",
+        "release": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+        "build": "7ya-643e76866bd8",
+        "provider": "cloudflare-pages",
+        "films": 21,
+        "bridges": 8,
+        "seq": 1,
+        "module": true,
+        "film_rss": true,
+        "status": "ok",
+        "ok": true
+      },
+      {
+        "base": "https://7ya-io.pages.dev",
+        "nonce": "643e76866b-1797202046862884955",
+        "commit": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+        "branch": "main",
+        "release": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+        "build": "7ya-643e76866bd8",
+        "provider": "cloudflare-pages",
+        "films": 21,
+        "bridges": 8,
+        "seq": 1,
+        "module": true,
+        "film_rss": true,
+        "status": "ok",
+        "ok": true
+      }
+    ]
+  },
+  "validation": {
+    "reviewed_head": "207b4d6a6ee7baa1a7d315265d5b4fb4c2386d94",
+    "ci_local_exit": 0,
+    "release_gate_exit": 0,
+    "static_references": 10127,
+    "manifest_entries": 449,
+    "privacy_scanned_files": 318,
+    "restricted_matches": 0,
+    "production_and_preview_same_source_tree": true,
+    "github_actions": "No workflow runs reported on the PR head. Cloudflare Pages check runs tracked separately.",
+    "preview": {
+      "method": "Chromium on ordinary home URLs. Secondary page tests used cached responses from the same origin and restricted media requests to intro and film assets.",
+      "home": [
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 191,
+          "story_top_px": 2598,
+          "primary_actions": [
+            "#watch-my-story",
+            "/starton/",
+            "/contact/"
+          ]
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 2833,
+          "primary_actions": [
+            "#watch-my-story",
+            "/starton/",
+            "/contact/"
+          ]
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 173,
+          "story_top_px": 2547,
+          "primary_actions": [
+            "#watch-my-story",
+            "/en/starton/",
+            "/en/contact/"
+          ]
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 2934,
+          "primary_actions": [
+            "#watch-my-story",
+            "/en/starton/",
+            "/en/contact/"
+          ]
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 177,
+          "story_top_px": 2862,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ru/starton/",
+            "/ru/contact/"
+          ]
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 3284,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ru/starton/",
+            "/ru/contact/"
+          ]
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 177,
+          "story_top_px": 2628,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ar/starton/",
+            "/ar/contact/"
+          ]
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 2759,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ar/starton/",
+            "/ar/contact/"
+          ]
+        }
+      ],
+      "navigation": "Menu, story target, search, topic filtering, no-match recovery, filtered queue and originals, single movie, next, Escape, chapter expansion and archive search.",
+      "secondary": [
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        }
+      ],
+      "http_canonical_metadata": [
+        {
+          "path": "/",
+          "status": 200,
+          "canon": "https://7ya.io/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/starton/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/media/",
+          "status": 200,
+          "canon": "https://7ya.io/media/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/library/",
+          "status": 200,
+          "canon": "https://7ya.io/library/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/journey/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/talk/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/speaker/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/create/",
+          "status": 200,
+          "canon": "https://7ya.io/create/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/igor-vepretski/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/influence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/contact/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/research/",
+          "status": 200,
+          "canon": "https://7ya.io/research/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/evidence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/music/",
+          "status": 200,
+          "canon": "https://7ya.io/influence/#music-archive",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/starton/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/media/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/media/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/library/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/library/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/journey/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/talk/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/speaker/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/create/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/create/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/igor-vepretski/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/influence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/contact/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/research/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/research/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/evidence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/music/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/influence/#music-archive",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/starton/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/media/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/media/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/library/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/library/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/journey/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/talk/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/speaker/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/create/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/create/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/igor-vepretski/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/influence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/contact/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/research/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/research/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/evidence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/music/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/influence/#music-archive",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/",
+          "status": 200,
+          "canon": "https://7ya.io/en/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/en/starton/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/media/",
+          "status": 200,
+          "canon": "https://7ya.io/en/media/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/library/",
+          "status": 200,
+          "canon": "https://7ya.io/en/library/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/en/journey/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/en/talk/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/en/speaker/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/create/",
+          "status": 200,
+          "canon": "https://7ya.io/en/create/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/en/igor-vepretski/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/en/influence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/en/contact/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/research/",
+          "status": 200,
+          "canon": "https://7ya.io/en/research/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/en/evidence/",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/music/",
+          "status": 200,
+          "canon": "https://7ya.io/en/influence/#music-archive",
+          "robots": "noindex",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        }
+      ],
+      "aliases": "Music redirects to the localized #music-archive. Search uses #archive-search and the reviewed strip uses #story-films."
+    },
+    "production": {
+      "method": "Chromium on ordinary home URLs. Secondary page tests used cached responses from the same origin and restricted media requests to intro and film assets.",
+      "home": [
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 191,
+          "story_top_px": 2598,
+          "primary_actions": [
+            "#watch-my-story",
+            "/starton/",
+            "/contact/"
+          ]
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 2833,
+          "primary_actions": [
+            "#watch-my-story",
+            "/starton/",
+            "/contact/"
+          ]
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 173,
+          "story_top_px": 2547,
+          "primary_actions": [
+            "#watch-my-story",
+            "/en/starton/",
+            "/en/contact/"
+          ]
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 2934,
+          "primary_actions": [
+            "#watch-my-story",
+            "/en/starton/",
+            "/en/contact/"
+          ]
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 177,
+          "story_top_px": 2862,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ru/starton/",
+            "/ru/contact/"
+          ]
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 3284,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ru/starton/",
+            "/ru/contact/"
+          ]
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 1440,
+          "name_top_px": 177,
+          "story_top_px": 2628,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ar/starton/",
+            "/ar/contact/"
+          ]
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "status": "pass",
+          "header_images": 6,
+          "film_posters_after_scrolling_and_decode": 21,
+          "content_width": 390,
+          "name_top_px": 109,
+          "story_top_px": 2759,
+          "primary_actions": [
+            "#watch-my-story",
+            "/ar/starton/",
+            "/ar/contact/"
+          ]
+        }
+      ],
+      "navigation": "Menu, story target, search, topic filtering, no-match recovery, filtered queue and originals, single movie, next, Escape, chapter expansion and archive search.",
+      "secondary": [
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "he",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "en",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ru",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "starton",
+          "content_width": 390,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "starton",
+          "content_width": 1440,
+          "selected_films": 3,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "journey",
+          "content_width": 1440,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "journey",
+          "content_width": 390,
+          "selected_films": 9,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "media",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "library",
+          "content_width": 1440,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "library",
+          "content_width": 390,
+          "selected_films": 13,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "media",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "talk",
+          "content_width": 390,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "talk",
+          "content_width": 1440,
+          "selected_films": 8,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "influence",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "influence",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "create",
+          "content_width": 390,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "create",
+          "content_width": 1440,
+          "selected_films": 7,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "speaker",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "speaker",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "igor-vepretski",
+          "content_width": 390,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 390,
+          "path": "contact",
+          "content_width": 390,
+          "selected_films": 0,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "igor-vepretski",
+          "content_width": 1440,
+          "selected_films": 11,
+          "status": "pass"
+        },
+        {
+          "lang": "ar",
+          "viewport_width": 1440,
+          "path": "contact",
+          "content_width": 1440,
+          "selected_films": 0,
+          "status": "pass"
+        }
+      ],
+      "http_canonical_metadata": [
+        {
+          "path": "/",
+          "status": 200,
+          "canon": "https://7ya.io/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/starton/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/media/",
+          "status": 200,
+          "canon": "https://7ya.io/media/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/library/",
+          "status": 200,
+          "canon": "https://7ya.io/library/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/journey/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/talk/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/speaker/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/create/",
+          "status": 200,
+          "canon": "https://7ya.io/create/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/igor-vepretski/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/influence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/contact/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/research/",
+          "status": 200,
+          "canon": "https://7ya.io/research/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/evidence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/music/",
+          "status": 200,
+          "canon": "https://7ya.io/influence/#music-archive",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/starton/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/media/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/media/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/library/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/library/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/journey/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/talk/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/speaker/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/create/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/create/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/igor-vepretski/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/influence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/contact/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/research/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/research/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/evidence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ru/music/",
+          "status": 200,
+          "canon": "https://7ya.io/ru/influence/#music-archive",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/starton/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/media/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/media/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/library/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/library/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/journey/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/talk/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/speaker/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/create/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/create/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/igor-vepretski/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/influence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/contact/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/research/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/research/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/evidence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/ar/music/",
+          "status": 200,
+          "canon": "https://7ya.io/ar/influence/#music-archive",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/",
+          "status": 200,
+          "canon": "https://7ya.io/en/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/starton/",
+          "status": 200,
+          "canon": "https://7ya.io/en/starton/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/media/",
+          "status": 200,
+          "canon": "https://7ya.io/en/media/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/library/",
+          "status": 200,
+          "canon": "https://7ya.io/en/library/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/journey/",
+          "status": 200,
+          "canon": "https://7ya.io/en/journey/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/talk/",
+          "status": 200,
+          "canon": "https://7ya.io/en/talk/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/speaker/",
+          "status": 200,
+          "canon": "https://7ya.io/en/speaker/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/create/",
+          "status": 200,
+          "canon": "https://7ya.io/en/create/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/igor-vepretski/",
+          "status": 200,
+          "canon": "https://7ya.io/en/igor-vepretski/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/influence/",
+          "status": 200,
+          "canon": "https://7ya.io/en/influence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/contact/",
+          "status": 200,
+          "canon": "https://7ya.io/en/contact/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/research/",
+          "status": 200,
+          "canon": "https://7ya.io/en/research/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/evidence/",
+          "status": 200,
+          "canon": "https://7ya.io/en/evidence/",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        },
+        {
+          "path": "/en/music/",
+          "status": 200,
+          "canon": "https://7ya.io/en/influence/#music-archive",
+          "robots": null,
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin"
+        }
+      ],
+      "aliases": "Music redirects to the localized #music-archive. Search uses #archive-search and the reviewed strip uses #story-films."
+    },
+    "runtime": {
+      "merge_commit_ci_local_exit": 0,
+      "merge_commit_release_gate_exit": 0,
+      "public_health": "200 ok",
+      "directory": "GET /api/guide configured. The public directory test returned 200 and six links without generative inference.",
+      "JS_and_CSS": "The public and preview story module and stylesheet matched their tested SHA-256 on an independent network.",
+      "production_publication": "Both hosts returned identical source and release markers in independent cache-busted probes on the workstation and in external HTTP checks.",
+      "playback_preview": "In Edge, the five-film humor filter started with IQc7qgXhYbs and automatically advanced from the end of the 59-second video to the next published title, חינוך רוסי. The second film advanced past 9 s. The first Jesse Cohen source also started in the complete 21-film sequence. The local 12-second album MP4 progressed from 2.43 to 4.55 seconds in Chromium.",
+      "playback_production": "In Edge on the public canonical URL the 21-entry playlist started with the intended Jesse Cohen film. Observed playback at 0.83, 1.83, 2.83, 3.84 and 4.84 seconds of 64.98 seconds.",
+      "mobile_story_to_contact": {
+        "rows": [
+          {
+            "step": "films",
+            "url": "https://7ya.io/#story-films",
+            "status": 200,
+            "top": 109.859375
+          },
+          {
+            "step": "films about StartOn",
+            "count": 3,
+            "title": "איפה יקום המתחם הטכנולוגי?"
+          },
+          {
+            "step": "project",
+            "route": "/starton/",
+            "url": "https://7ya.io/starton/",
+            "title": "StartOn בג׳סי כהן"
+          },
+          {
+            "step": "contact",
+            "url": "https://7ya.io/contact/",
+            "href": "https://t.me/vepretski",
+            "label": "לתיאום שיחה"
+          }
+        ],
+        "errors": []
+      },
+      "metricool": [
+        {
+          "origin": "https://7ya.io",
+          "sha": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+          "snapshot": "2026-12-13",
+          "posts": 118,
+          "totals": {
+            "views": 292374,
+            "likes": 11183,
+            "comments": 1011,
+            "shares": 2145
+          },
+          "verifiedRoutes": [
+            "/",
+            "/influence/",
+            "/en/",
+            "/en/influence/",
+            "/ru/",
+            "/ru/influence/",
+            "/ar/",
+            "/ar/influence/"
+          ]
+        },
+        {
+          "origin": "https://7ya-io.pages.dev",
+          "sha": "643e76866bd8d0c4455f798f51f712bbcb2b960e",
+          "snapshot": "2026-12-13",
+          "posts": 118,
+          "totals": {
+            "views": 292374,
+            "likes": 11183,
+            "comments": 1011,
+            "shares": 2145
+          },
+          "verifiedRoutes": [
+            "/",
+            "/influence/",
+            "/en/",
+            "/en/influence/",
+            "/ru/",
+            "/ru/influence/",
+            "/ar/",
+            "/ar/influence/"
+          ]
+        }
+      ],
+      "production_sample": "The Hebrew story section started at 2,833 CSS pixels from the top at 390 px wide, compared with 6,919 on the pre-release domain. These are layout measurements of the Hebrew homepage in Chromium."
+    }
+  },
+  "rollback_target": {
+    "source_commit": "a8e7635a2fb5b97f1c182434763b8aa86e0fd843",
+    "deployment_id": "71349465-77b8-484d-9d83-045f4e6da869",
+    "check_run": "https://github.com/7guard-io/7ya.io/runs/151240646311",
+    "conclusion": "success",
+    "procedure": "Restore the identified preceding Cloudflare Pages production deployment or revert the merge of PR 689."
+  },
+  "limitations": [
+    "Full playback of all 21 external videos was not tested. One preview playback run stalled in Edge. The cloud browser could open the YouTube player but media requests failed there. A separate Edge run confirmed the filtered transition.",
+    "No public feed importer was enabled for unreviewed material. Future approved source additions require a build and a release.",
+    "The checks did not measure field Web Vitals, establish full WCAG conformance or cover every historic archive item.",
+    "The public guide test used direct navigation only. No contact message was sent.",
+    "The secondary-page test closed Chromium after completing all 80 interactions. Some pending Cloudflare background script requests were cancelled during shutdown."
+  ]
+}
