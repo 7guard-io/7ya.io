@@ -753,6 +753,30 @@ export function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
   return results.sort((a,b)=>a.platform===b.platform?(b.views??-1)-(a.views??-1):a.platform==='Facebook'?-1:1);
 }
 
+
+// Exact public-channel metadata, dated 2026-12-06. Titles are source titles;
+// native players require visitor action; no unreviewed stills or private media.
+const furtherVideoChapters = {
+  'C0v8GwOoXoQ':'now','cScvxSNbutk':'now','d3Lz-UkVvr4':'music',
+  'lLOTStCqRpI':'voice','BzKzKyicLE4':'voice','n9Xyx-96bNw':'now',
+  'jE97U69fmEc':'music','Xsea3ePcDDw':'music','C_gIXXaeasI':'origin',
+  'sQE6QZvJh9E':'music','aoV7Geh2Lus':'music','TkLu_dOWKB8':'music',
+  '1xKnaonFb-4':'impact','zaMtD5ZrKF0':'origin','RZZ2SdCSGac':'origin',
+  'yxa7rtDrnfs':'impact','xYkj997RRMg':'music'
+};
+export function selectFurtherVideos(rows, usedUrls) {
+  const seen=new Set(usedUrls);
+  return rows.flatMap(row=>{
+    const chapter=furtherVideoChapters[row.id];
+    const id=String(row.id||'');
+    if(!chapter||row.platform!=='YouTube'||row.source!=='YouTube via vidIQ'||row.metadataSource!=='YouTube via vidIQ'||row.asOf!=='2026-12-06'||row.archive_only===true||!row.title||!/^[A-Za-z0-9_-]{11}$/.test(id)||row.url!=='https://www.youtube.com/watch?v='+id||seen.has(row.url))return [];
+    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0?row.metrics.views:null;
+    const published=/^\d{4}-\d{2}-\d{2}$/.test(row.date||'')?row.date:'';
+    seen.add(row.url);
+    return [{id,chapter,title:row.title,platform:'YouTube',href:row.url,image:'',player:'https://www.youtube-nocookie.com/embed/'+id,views,observed:views!==null?row.asOf:'',published}];
+  });
+}
+
 export function renderAdditionalPublications(locale, items) {
   if(!items.length)return '';
   const c=publicationCopy[locale];
@@ -760,7 +784,7 @@ export function renderAdditionalPublications(locale, items) {
   return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
     '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
       (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3]+': '+item.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
-      '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+
+      '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
       (Number.isFinite(item.views)&&item.observed?'<p class="life-publication-observation"><strong dir="ltr">'+new Intl.NumberFormat(locale).format(item.views)+'</strong> '+escapeHtml(meta[3])+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
       (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
       '<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c[1])+' ↗</a></div></article>'
@@ -838,6 +862,8 @@ export async function installLifeMediaRoute(output) {
   const additionalPublications=selectAdditionalPublications(reviewed.flat(),new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href)]));
   const [ledger,verified]=await Promise.all(['master-public-record-20260918.json','verified-public-media-20261204.json'].map(async name=>JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge',name),'utf8')).records));
   additionalPublications.push(...selectPublicDistribution(ledger,verified,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
+  const impact=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','impact-public-posts-20261205.json'),'utf8')).records;
+  additionalPublications.push(...selectFurtherVideos(impact,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
