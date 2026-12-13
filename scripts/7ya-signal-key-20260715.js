@@ -225,6 +225,31 @@
     ru: { reset:'Новый чат', sources:'Оригинальные источники', joke:'Рассмеши меня', media:'Покажи интервью или музыку Игоря', copied:'Скопировано', copy:'Копировать' },
     ar: { reset:'محادثة جديدة', sources:'استكشف المصادر الأصلية', joke:'أضحكني قليلًا', media:'أرني مقابلة أو موسيقى لإيغور', copied:'تم النسخ', copy:'نسخ' },
   }[locale];
+  // A suggested next move is temporary UI, not a stored task or a claim of execution.
+  const growthCopy = {
+    he: {title:'הצעד הבא שלך',review:'לבדוק התקדמות',prefix:'עזור לי לבדוק התקדמות בצעד הבא: ',stages:['גילוי','מיקוד','תכנון','פעולה','בדיקה']},
+    en: {title:'Your next move',review:'Review progress',prefix:'Help me review progress on this next move: ',stages:['Discover','Clarify','Plan','Act','Review']},
+    ru: {title:'Ваш следующий шаг',review:'Проверить прогресс',prefix:'Помоги оценить прогресс по этому шагу: ',stages:['Поиск','Уточнение','План','Действие','Проверка']},
+    ar: {title:'خطوتك التالية',review:'مراجعة التقدم',prefix:'ساعدني على مراجعة التقدم في هذه الخطوة: ',stages:['استكشاف','توضيح','تخطيط','تنفيذ','مراجعة']}
+  }[locale];
+  function addGrowthMove(growth) {
+    const stages = ['discover','clarify','plan','act','review'];
+    const stage = stages.indexOf(growth?.stage);
+    const action = typeof growth?.nextAction === 'string' ? growth.nextAction.trim() : '';
+    if(stage < 0 || !action || action.length > 300) return;
+    const row = element('div','ya-signal-growth');
+    row.append(element('div','ya-signal-source-label',growthCopy.title+' · '+growthCopy.stages[stage]));
+    row.append(element('p','ya-signal-growth-action',action));
+    const buttons = element('div','ya-signal-links');
+    const review = element('button','ya-signal-copy',growthCopy.review);
+    review.type='button';
+    review.addEventListener('click',()=>{
+      if(busy) return;
+      input.value = growthCopy.prefix+action;
+      resizeInput(); input.focus();
+    });
+    buttons.append(review); row.append(buttons); messages.append(row);
+  }
   const publicSourceHosts = new Set(['holon.mynet.co.il','www.zman.co.il','theoptimist.news','www.hidabroot.org','www.youtube.com']);
   function addPublicSources(items) {
     if (!Array.isArray(items)) return;
@@ -321,6 +346,7 @@
         : data.links;
       addLinks(actionLinks);
       addPublicSources(data.related_sources);
+      addGrowthMove(data.growth);
       if (navigator.clipboard?.writeText) {
         const copyRow=element('div','ya-signal-links');
         const copyButton=element('button','ya-signal-copy',extras.copy);
