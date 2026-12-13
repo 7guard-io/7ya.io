@@ -1449,6 +1449,99 @@
       "theme": "starton",
       "featured": false,
       "source_note": "Public LinkedIn post indexed by web search"
+    },
+    {
+      "id": "li-public-7155454127370600448",
+      "platform": "LinkedIn",
+      "kind": "external_creator_appearance",
+      "title": "מוחות בתנועה — פרק 18: פרסום המארחים",
+      "summary": "פרסום של הפודקאסט על אירוח בנושא נוער בסיכון ו־StartOn.",
+      "url": "https://www.linkedin.com/posts/minds-in-motion-podcast-%D7%9E%D7%95%D7%97%D7%95%D7%AA-%D7%91%D7%AA%D7%A0%D7%95%D7%A2%D7%94-%D7%94%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98_%D7%97%D7%91%D7%A8%D7%99%D7%9D-%D7%99%D7%A7%D7%A8%D7%99%D7%9D-%D7%91%D7%A8%D7%95%D7%9B%D7%99%D7%9D-%D7%94%D7%91%D7%90%D7%99%D7%9D-%D7%9C%D7%A4%D7%A8%D7%A7-18-%D7%91%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98-activity-7155454127370600448-Iye1",
+      "owned": false,
+      "theme": "voice",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-public-7197552505034010625",
+      "platform": "LinkedIn",
+      "kind": "owner_video",
+      "title": "שלוש שנים בדרך ל־StartOn",
+      "summary": "סרטון ועדכון היסטורי על תהליך פיתוח מרכז נוער ובקשת שותפים טכנולוגיים.",
+      "url": "https://www.linkedin.com/posts/vepretski_%D7%90%D7%99-%D7%A9%D7%9D-%D7%9C%D7%A4%D7%A0%D7%99%D7%99-3-%D7%A9%D7%A0%D7%99%D7%9D-%D7%A2%D7%96%D7%91%D7%AA%D7%99-%D7%94%D7%9B%D7%95%D7%9C-%D7%95%D7%99%D7%A6%D7%90%D7%AA%D7%99-%D7%9C%D7%9E%D7%A1%D7%A2-activity-7197552505034010625-MmXU",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-public-7077193146585014272",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "מקריירה ביטחונית לשיווק דיגיטלי",
+      "summary": "פרסום אישי על בניית תשתית שיווק, יצירת תוכן והכשרה ב־Jolt; תגובות זמינות במקור.",
+      "url": "https://www.linkedin.com/posts/vepretski_digitalmarketing-contentmarketingstrategy-activity-7077193146585014272-FHoC",
+      "owned": true,
+      "theme": "now",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-public-7145689710412156928",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "בקשת שותפות ל־StartOn",
+      "summary": "פנייה היסטורית לקהילה המקצועית לתמיכה במיזם.",
+      "url": "https://www.linkedin.com/posts/vepretski_%D7%91%D7%91%D7%A7%D7%A9%D7%94-%D7%AA%D7%A2%D7%96%D7%A8%D7%95-%D7%9C%D7%99-%D7%91%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98-%D7%94%D7%97%D7%A9%D7%95%D7%91-%D7%94%D7%96%D7%94-starton-activity-7145689710412156928-zR4W",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-newsletter-6995484076883234816",
+      "platform": "LinkedIn",
+      "kind": "public_surface",
+      "title": "טור דעה אחרת — ניוזלטר",
+      "summary": "עמוד הניוזלטר המקורי בלינקדאין.",
+      "url": "https://www.linkedin.com/newsletters/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%98%D7%95%D7%A8-%D7%93%D7%A2%D7%94-%D7%90%D7%97%D7%A8%D7%AA-6995484076883234816",
+      "owned": true,
+      "theme": "research",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-article-starton-20240518",
+      "platform": "LinkedIn",
+      "date": "2024-05-18",
+      "kind": "owner_post",
+      "title": "StartOn — הדרך לשותפות טכנולוגית",
+      "summary": "מאמר אישי על התקדמות התכנון והצורך בשותפים, לא עדות להשלמת המרכז.",
+      "url": "https://www.linkedin.com/pulse/%D7%A0%D7%A9%D7%90%D7%A8-%D7%A8%D7%A7-%D7%93%D7%91%D7%A8-%D7%90%D7%97%D7%93-%D7%9C%D7%94%D7%92%D7%A9%D7%9E%D7%AA-%D7%94%D7%97%D7%9C%D7%95%D7%9D-%D7%96%D7%A7%D7%95%D7%A7%D7%99%D7%9D-%D7%9C%D7%97%D7%91%D7%A8%D7%AA-%D7%98%D7%9B%D7%A0%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94-%D7%9C%D7%9E%D7%AA%D7%9F-vepretski-mo1uf",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-article-education-20221208",
+      "platform": "LinkedIn",
+      "date": "2022-12-08",
+      "kind": "owner_post",
+      "title": "כללי המשחק השתנו - חינוך בעידן המודרני",
+      "summary": "טור דעה על חינוך, נורמות חברתיות, תשומת לב ברשתות ותפקידם של מודלים לחיקוי לנוער.",
+      "url": "https://www.linkedin.com/pulse/%D7%9B%D7%9C%D7%9C%D7%99-%D7%94%D7%9E%D7%A9%D7%97%D7%A7-%D7%94%D7%A9%D7%AA%D7%A0%D7%95-%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%91%D7%A2%D7%99%D7%93%D7%9F-%D7%94%D7%9E%D7%95%D7%93%D7%A8%D7%A0%D7%99-%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-igor-vepretski",
+      "owned": true,
+      "theme": "research",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "LinkedIn author article inspected via public cached page on 2026-12-13; page identifies author and date. Cached counters: 38 reactions, 30 comments, snapshot date unknown; not live. No new visual asset verified. Separate publication surface for existing Zman Israel editorial DMG-118, not an independent work."
     }
   ],
   "source_notes": {
@@ -1458,6 +1551,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 75,
-  "total_record_count": 80
+  "public_projection_count": 82,
+  "total_record_count": 87
 }

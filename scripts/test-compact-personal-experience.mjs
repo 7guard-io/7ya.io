@@ -203,7 +203,14 @@ test('reviewed public covers match their exact source URLs and exclude placehold
   }
   const rejected=cards.find(c=>c.includes('7503449606756925440'));
   assert.ok(rejected&&!rejected.includes('<img '));
-  assert.equal(cards.length,339);
+  // Keep the existing 339 cards and assert the six newly projected LinkedIn publications.
+  assert.equal(cards.length,345);
+  const corpus=JSON.parse((await import('node:fs')).readFileSync('knowledge/social-corpus-20260918.json','utf8')).moments;
+  for(const id of ['li-public-7155454127370600448','li-public-7197552505034010625','li-public-7077193146585014272','li-public-7145689710412156928','li-article-starton-20240518','li-article-education-20221208']){
+   const record=corpus.find(r=>r.id===id);
+   assert.ok(record?.url,id);
+   assert.equal(cards.filter(card=>card.includes(record.url)).length,1,id);
+  }
  }
 });
 
@@ -383,10 +390,12 @@ test('recognition answers the visitor before exposing the full source trail',()=
   const panel=recognitionPanel(locale), at=panel.indexOf('<details');
   assert.ok(at>0,'expand the remaining sources on demand');
   const primary=panel.slice(0,at);
-  for(const url of ['https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M','https://www.youtube.com/watch?v=2HGMUN2jDwQ','https://www.tiktok.com/@igor.vepretski/video/7704679704673996053',prefix+'influence/#meta-standouts','lan2lan.sta2sim'])assert.ok(primary.includes(url),url);
+  for(const url of ['https://www.youtube.com/watch?v=AE5hDzLM5XU','https://www.youtube.com/watch?v=O3v309CA4ao','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/','https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M'])assert.ok(primary.includes(url),url);
+  assert.ok(primary.indexOf('AE5hDzLM5XU')<primary.indexOf('k9haTADKG3M'));
+  assert.ok(primary.indexOf('O3v309CA4ao')<primary.indexOf('k9haTADKG3M'));
   assert.equal((primary.match(/<li>/g)||[]).length,6);
-  for(const metric of [/5[, ]132[, ]272/,/213[, ]000/,/129[, ]728/,/4[, ]124/,/91[, ]170/])assert.match(primary,metric);
-  assert.ok(primary.includes('VIRAL ALL TIME'));
+  for(const metric of [/5[, ]132[, ]272/,/213[, ]000/,/129[, ]728/,/4[, ]124/,/91[, ]170/])assert.match(panel,metric);
+  assert.ok(panel.slice(at).includes('VIRAL ALL TIME'));
   assert.ok(panel.includes('6977884403410563072'));
   assert.ok(panel.includes('https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/'));
   assert.ok(panel.includes('https://www.tiktok.com/@igor.vepretski/video/7704679704673996053'));
@@ -395,10 +404,11 @@ test('recognition answers the visitor before exposing the full source trail',()=
  }
 });
 
-test('the lead recognition image uses the exact first-party packaged poster',()=>{
+test('the lead recognition image uses the original TV interview poster',()=>{
  for(const locale of ['he','en','ru','ar']){
   const first=recognitionPanel(locale).split('<details')[0];
-  assert.match(first,/src="\/assets\/recordings\/k9haTADKG3M\.jpg"/);
+  assert.equal(first.match(/<img src="([^"]+)"/)?.[1],"/assets/recordings/AE5hDzLM5XU.webp");
+  assert.match(first,/src="\/assets\/recordings\/O3v309CA4ao\.webp"/);
  }
 });
 

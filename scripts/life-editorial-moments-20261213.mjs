@@ -2,7 +2,8 @@ import {isPubliclyExposable,publicUrl,allowedMetrics} from './public-projection-
 import {playerFor} from './publication-atlas-build.mjs';
 
 // Editorial selection from existing public records; no family or minor-specific posts.
-const socialChapters = {'linkedin-starton-20260913':'starton','linkedin-founder-led-20260701':'starton','instagram-help-or-dont-20231003':'voice','instagram-special-ingredient-20231123':'impact','facebook-cost-statusim-20221014':'impact','instagram-road-remembers-20251227':'now','li-public-7101517264306208768':'now','ig-public-Df6R0B_gAf8':'music','ig-public-DfZteNqAR1n':'music','ig-public-DbqUcI1Mwj9':'music','li-public-7016706339124965377':'voice','li-public-7296848193462394880':'starton',
+const socialChapters = {
+  "li-article-education-20221208":"research","li-public-7155454127370600448":"voice","li-public-7197552505034010625":"starton","li-public-7077193146585014272":"now","li-public-7145689710412156928":"starton","li-newsletter-6995484076883234816":"research","li-article-starton-20240518":"starton",'linkedin-starton-20260913':'starton','linkedin-founder-led-20260701':'starton','instagram-help-or-dont-20231003':'voice','instagram-special-ingredient-20231123':'impact','facebook-cost-statusim-20221014':'impact','instagram-road-remembers-20251227':'now','li-public-7101517264306208768':'now','ig-public-Df6R0B_gAf8':'music','ig-public-DfZteNqAR1n':'music','ig-public-DbqUcI1Mwj9':'music','li-public-7016706339124965377':'voice','li-public-7296848193462394880':'starton',
  'facebook-left-police-20230701':'service',
  'facebook-channel13-starton-2022':'starton',
  'facebook-hazinor-legacy-hit':'music',
@@ -24,7 +25,8 @@ const socialChapters = {'linkedin-starton-20260913':'starton','linkedin-founder-
  'press-optimist-20260922':'starton',
  'podomatic-minds-20240122':'voice'
 };
-const pressChapters={'DMG-300':'voice','DMG-320':'music','DMG-336':'music','DMG-178':'music','DMG-179':'music','DMG-343':'voice','DMG-106':'starton','DMG-116':'voice','DMG-290':'starton','DMG-118':'research','DMG-103':'voice','DMG-098':'starton','DMG-099':'origin','DMG-100':'service'};
+const pressChapters={
+  "DMG-296":"voice","DMG-297":"voice",'DMG-300':'voice','DMG-320':'music','DMG-336':'music','DMG-178':'music','DMG-179':'music','DMG-343':'voice','DMG-106':'starton','DMG-116':'voice','DMG-290':'starton','DMG-118':'research','DMG-103':'voice','DMG-098':'starton','DMG-099':'origin','DMG-100':'service'};
 const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';
 export function selectEditorialMoments(social,ledger,usedUrls){
  const seen=new Set([...usedUrls].map(v=>publicUrl(v)||v)),out=[];
