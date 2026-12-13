@@ -130,7 +130,12 @@ function reframe(html, locale) {
   const hero = current.slice(heroes[0].start, heroes[0].end);
   const album = matchOne(current, /<nav\b[^>]*class=["'][^"']*life-album-index[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, 'life album index');
   const firstPerson = matchOne(current, /<section\b[^>]*class=["'][^"']*first-person-video[^"']*["'][^>]*>[\s\S]*?<\/section>/i, 'first person video');
-  const moments = matchOne(current, /<section\b[^>]*class=["'][^"']*personal-moments[^"']*["'][^>]*>[\s\S]*?<\/section>/i, 'personal moments');
+  // The public feed subscription is nested inside personal-moments.
+  // Preserve the complete top-level element rather than stopping at its first closing section.
+  const momentSections = topLevelChildren(current).filter(({opening}) =>
+    /^<section\b/i.test(opening) && /\sclass=["'][^"']*\bpersonal-moments\b[^"']*["']/i.test(opening));
+  if (momentSections.length !== 1) throw new Error('Expected one personal moments section for ' + locale);
+  const moments = current.slice(momentSections[0].start, momentSections[0].end);
   let remainder = current;
   for (const fragment of [hero, album, firstPerson, moments]) remainder = remainder.replace(fragment, '');
   // Preserve the existing top-level service, editorial, and media surfaces.
