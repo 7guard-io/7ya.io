@@ -819,8 +819,16 @@ const streamCopy = {
   ar: { eyebrow: 'MEDIA STREAM · تدفق الوسائط', title: 'المزيد من الحياة يدخل إلى التمرير.', intro: 'تدفق إضافي من المواد البصرية الموجودة في أرشيف 7YA: صور شخصية وأمريكا وأبحاث وإطارات عامة. كل بطاقة تُبقي السياق أو المصدر مفتوحاً.', nav: 'تدفق الوسائط', external: 'فتح المصدر العام ↗', internal: 'متابعة الرحلة ↗' }
 };
 
+const archiveSearchCopy = {
+  he: ['חיפוש באלבום החיים', 'חפשו שם, נושא או רגע…', 'לא נמצאו פריטים. נסו חיפוש אחר.'],
+  en: ['Search the life album', 'Search a name, topic or moment…', 'No matching items. Try another search.'],
+  ru: ['Поиск по альбому жизни', 'Имя, тема или момент…', 'Ничего не найдено. Попробуйте другой запрос.'],
+  ar: ['البحث في ألبوم الحياة', 'ابحث عن اسم أو موضوع أو لحظة…', 'لا توجد نتائج. جرّب بحثاً آخر.']
+};
+
 function renderArchive(locale, archiveRecords) {
   const c = archiveCopy[locale];
+  const [searchLabel, searchPlaceholder, emptyLabel] = archiveSearchCopy[locale];
   const filterKeys = ['all', 'origin', 'service', 'starton', 'music', 'voice', 'now'].filter((key) =>
     key === 'all' || archiveRecords.some((record) => archiveChapterFor(record) === key)
   );
@@ -845,8 +853,10 @@ function renderArchive(locale, archiveRecords) {
   }).join('');
   return '<section class="life-archive-expansion" id="life-media-archive" data-life-media-archive data-total="' + archiveRecords.length + '" aria-labelledby="life-media-archive-title">' +
     '<header><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + ' · <span data-life-archive-count>' + archiveRecords.length + '</span></p><h2 id="life-media-archive-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
+    '<label class="life-archive-search"><span>' + escapeHtml(searchLabel) + '</span><input type="search" data-life-archive-search autocomplete="off" placeholder="' + escapeHtml(searchPlaceholder) + '"></label>' +
     '<div class="life-archive-controls" role="group" aria-label="' + escapeHtml(c.nav) + '">' + filters + '</div>' +
-    '<p class="life-archive-status"><strong data-life-archive-count>' + archiveRecords.length + '</strong> ' + escapeHtml(c.countSuffix) + '</p>' +
+    '<p class="life-archive-status" role="status" aria-live="polite"><strong data-life-archive-count>' + archiveRecords.length + '</strong> ' + escapeHtml(c.countSuffix) + '</p>' +
+    '<p class="life-archive-empty" data-life-archive-empty hidden>' + escapeHtml(emptyLabel) + '</p>' +
     '<div class="life-archive-grid">' + cards + '</div>' +
     '</section>';
 }
@@ -1083,10 +1093,10 @@ export async function installLifeMediaRoute(output) {
       html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, routeScenes) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=4" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=5" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
-      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=2" data-life-media-route-script defer></script></body>');
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=3" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
