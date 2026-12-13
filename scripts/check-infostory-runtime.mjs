@@ -49,12 +49,40 @@ const verifiedMoments = [
   '/assets/personal-moments-20261204/jRjZjpqAgEw.webp',
   '/assets/personal-hero-20260716/igor-executive.webp',
 ];
+// The original seven moments remain mandatory. Additional reviewed media is explicit.
+const recognized = [
+  '/assets/recordings/AE5hDzLM5XU.webp',
+  '/assets/recordings/3h-oEuW8GJI.webp',
+  '/assets/recordings/EsaD-lVsKHc.jpg',
+];
+const approvedOther = [
+  verifiedHero,
+  '/assets/achievement-evidence-20261210/academic-results.png',
+  '/assets/achievement-evidence-20261210/professional-recommendation.webp',
+  '/assets/achievement-evidence-20261210/municipal-role.webp',
+  '/assets/achievement-evidence-20261210/academic-reference.webp',
+  '/assets/achievement-evidence-20261210/jolt-dm.webp',
+  '/assets/achievement-evidence-20261210/jolt-meta.webp',
+  '/assets/achievement-evidence-20261210/jolt-google.webp',
+  '/assets/recordings/k9haTADKG3M.jpg',
+  '/assets/recordings/k9haTADKG3M.jpg',
+  '/assets/recordings/2HGMUN2jDwQ.webp',
+  '/assets/recordings/0O3tpLwJg4Y.jpg',
+];
 const rest = home.replace(moments, '');
 const images = imagePaths(moments);
-imagePaths(rest).join() === verifiedHero && images.join() === verifiedMoments.join() &&
-  [verifiedHero, ...verifiedMoments].every(src => fs.existsSync(path.join(root, src.slice(1))))
-  ? pass('Personal homepage uses verified local portrait and seven sourced local previews')
+imagePaths(rest).join() === approvedOther.join() && images.join() === [...verifiedMoments,...recognized].join() &&
+  [...approvedOther,...verifiedMoments,...recognized].every(src => {const f=path.join(root,src.slice(1));return fs.existsSync(f)&&fs.statSync(f).isFile()&&fs.statSync(f).size>0;})
+  ? pass('Personal homepage uses explicitly reviewed local original media and document previews')
   : fail('Unexpected or missing personal homepage image');
+for(const [id,src] of [['AE5hDzLM5XU',recognized[0]],['3h-oEuW8GJI',recognized[1]],['EsaD-lVsKHc',recognized[2]]]){
+ for(const locale of ['', 'en/', 'ru/', 'ar/']){
+  const page=read(locale+'index.html');
+  const card=[...page.matchAll(/<a\b[^>]*data-recognition-source="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)].find(m=>m[1]===id)?.[0]||'';
+  requireText(card,'href="https://www.youtube.com/watch?v='+id+'"',locale+'original recognition '+id);
+  requireText(card,'src="'+src+'"',locale+'local exact-source poster '+id);
+ }
+}
 
 for (const forbiddenImageHost of ['scontent.fbcdn.net', 'i.ytimg.com', 'media.licdn.com', 'storage.hidabroot.org', 'pic1.yitweb.co.il']) {
   excludeText(home, forbiddenImageHost, 'Personal homepage image sources');
