@@ -124,7 +124,9 @@ test('Hebrew personal moments retain seven original previews and three source-ma
     const card=section.match(new RegExp('<a[^>]*data-recognition-source="'+id+'"[^>]*>[\\s\\S]*?</a>'))?.[0];
     assert.ok(card,id);
     assert.ok(card.includes('href="https://www.youtube.com/watch?v='+id+'"'),id);
-    assert.ok(card.includes('src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"'),id);
+    const poster='/assets/recordings/'+id+(id==='EsaD-lVsKHc'?'.jpg':'.webp');
+    assert.ok(card.includes('src="'+poster+'"'),id);
+    assert.ok(fs.statSync(poster.slice(1)).size>0,poster);
   }
   assert.ok(html.indexOf(section)<html.indexOf('id="start-here"'));
   assert.equal((html.match(/id="personal-moments"/g)||[]).length,1);
