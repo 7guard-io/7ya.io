@@ -229,3 +229,28 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   }
   console.log('RECOVERED_LIFE_JOURNEY: four locales, era filter, reset, handoffs and source poster passed');
 }
+
+/* Protect the thematic publication expansion: reviewed exact objects only. */
+{
+  const {selectAdditionalPublications,selectPublicDistribution,renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
+  const rows=name=>JSON.parse(fs.readFileSync(name,'utf8')).records;
+  const seen=new Set(rows('data/public-media.json').map(r=>r.source));
+  const reviewed=[...rows('knowledge/reviewed-media-chapters-20261208.json'),...rows('knowledge/reviewed-public-media-expansion-20261208.json')];
+  const initial=selectAdditionalPublications(reviewed,seen);
+  const ledger=rows('knowledge/master-public-record-20260918.json');
+  const verified=rows('knowledge/verified-public-media-20261204.json');
+  const prior=new Set([...seen,...initial.map(r=>r.href)]);
+  const distribution=selectPublicDistribution(ledger,verified,prior);
+  const all=[...initial,...distribution];
+  assert.ok(initial.length>=13,'Reviewed release coverage must not regress');
+  assert.ok(distribution.filter(r=>r.platform==='Facebook').length>=7,'Facebook expansion must not regress');
+  assert.ok(distribution.filter(r=>r.platform==='TikTok').length>=19,'Verified TikTok expansion must not regress');
+  assert.equal(new Set(all.map(r=>r.href)).size,all.length);
+  assert.equal(selectPublicDistribution(ledger.map(r=>({...r,archive_only:true})),verified.map(r=>({...r,owned:false})),prior).length,0);
+  for(const locale of ['he','en','ru','ar']){
+    const html=renderAdditionalPublications(locale,all);
+    assert.equal((html.match(/data-life-publication="/g)||[]).length,all.length);
+    assert.doesNotMatch(html,/<iframe\b/,'No external player may load before visitor action');
+  }
+  console.log('LIFE_MEDIA_PUBLICATIONS: verified source eligibility, deduplication and four-language rendering');
+}
