@@ -473,3 +473,17 @@ body.home-page .life-archive-card:focus-visible {
     grid-column: auto;
   }
 }
+
+
+/* FINAL HERO OVERRIDE · defeat legacy locale crop rule */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(72svh, 650px) !important;
+  aspect-ratio: 4 / 5 !important;
+  object-fit: cover !important;
+  object-position: 50% 32% !important;
+  border: 0 !important;
+}
