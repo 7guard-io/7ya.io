@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compactHomepage,topLevelChildren,humanOpening,recognitionPanel} from './compact-personal-experience.mjs';
+import {compactHomepage,topLevelChildren,humanOpening,recognitionPanel,lifePremiere} from './compact-personal-experience.mjs';
 test('retain original sections and deep anchor IDs while grouping nonessential homepage material',()=>{
  const source='<html><head></head><body><main><section id="home"><h1>Person</h1></section><section id="editorial-opening"><img src="/real.webp"><h2>Media</h2></section><section id="media"><div id="nested"><p>Original content</p></div><script>const x="<div>";</script></section><section id="work">Original work</section><section id="listen"><audio controls></audio></section></main></body></html>';
  for(const l of ['he','en','ru','ar']){
@@ -475,3 +475,5 @@ test('StartOn field notes remains discoverable, source-linked and opt-in',async(
  for(const match of article.matchAll(/href="#([^"]+)"/g))assert.ok(article.includes('id="'+match[1]+'"'));
  for(const match of article.matchAll(/<img src="\/(assets\/[^"]+)"/g))await fs.access(new URL('../'+match[1],import.meta.url));
 });
+
+test('six authentic premiere scenes precede profile copy in all locales',()=>{const hero='<section data-first-fold-life id="home"><div class="hero-copy" lang="he" dir="rtl"><p class="eyebrow">Intro</p><h1 id="home-title">Person</h1><p class="mobile-home-intro">Intro</p></div><figure class="portrait"><img src="/assets/igor-home-portrait-20260712.webp"></figure></section>';for(const l of ['he','en','ru','ar']){const p=lifePremiere(l),h=humanOpening(hero,l);assert.equal((p.match(/data-premiere-kind=/g)||[]).length,6);assert.ok(h.indexOf('data-life-premiere')<h.indexOf('class="hero-copy" lang='));assert.ok(p.includes('AE5hDzLM5XU'));assert.ok(p.includes('O3v309CA4ao'));assert.ok(p.includes('starton-president-hall.webp'));assert.ok(p.includes('legacy-holon-newspaper-cover.webp'));assert.ok(!p.includes('<iframe'));}});
