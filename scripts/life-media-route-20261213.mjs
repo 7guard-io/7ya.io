@@ -412,7 +412,7 @@ const scenes = [
 const streamItem = (chapter, image, href, source, text) => ({ chapter, image, href, source, text });
 
 const streamScenes = [
-  streamItem('origin', '/assets/igor-hero-20260715.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
+  streamItem('origin', '/assets/igor-hero-storm-20260715.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
     he: ['האדם בפריים פתוח', 'דיוקן אישי שמכניס אותנו למסע לפני ההקשר.'],
     en: ['The person in an open frame', 'A personal portrait that enters the journey before the context.'],
     ru: ['Человек в открытом кадре', 'Личный портрет, который вводит в путь до контекста.'],
