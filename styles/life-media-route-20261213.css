@@ -659,3 +659,20 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait 
     aspect-ratio: 16 / 10;
   }
 }
+
+
+/* Visitor-first navigation: four direct paths, keyboard accessible, RTL-safe. */
+.life-visitor-routes{margin:0 0 clamp(1.8rem,4vw,3rem)}
+.life-visitor-routes h3{margin:0 0 1rem;color:#f4f0e7;font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.2}
+.life-visitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.life-visitor-link{position:relative;display:flex;flex-direction:column;gap:.6rem;min-height:116px;padding:1rem 2.2rem 1rem 1rem;border:1px solid #4b5055;border-radius:12px;background:linear-gradient(145deg,#24292e,#15191d);color:#f4f0e7;text-decoration:none;transition:border-color .18s ease,background .18s ease}
+[dir=rtl] .life-visitor-link{padding:1rem 1rem 1rem 2.2rem}
+.life-visitor-link strong{font-size:1.1rem;line-height:1.25}
+.life-visitor-link span:not(.life-visitor-arrow){color:#c5c6c8;font-size:.88rem;line-height:1.5}
+.life-visitor-arrow{position:absolute;inset-inline-end:.85rem;inset-block-start:1rem;color:#dcff34;font-size:1.2rem}
+.life-visitor-link:hover,.life-visitor-link:focus-visible{border-color:#dcff34;background:#262d32}
+.life-visitor-link:focus-visible{outline:2px solid #dcff34;outline-offset:3px}
+.life-media-lane{scroll-margin-top:5rem}
+@media(max-width:900px){.life-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.life-visitor-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.life-visitor-link,.life-media-card,.life-media-card img,.life-media-chapters a{transition:none;transform:none}}
