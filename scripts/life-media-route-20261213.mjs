@@ -984,7 +984,7 @@ export function renderAdditionalPublications(locale, items) {
   const meta=publicationMetaCopy[locale];
   return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
     '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
-      (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3]+': '+item.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
+      (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
       '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
       (Number.isFinite(item.views)&&item.observed?'<p class="life-publication-observation"><strong dir="ltr">'+new Intl.NumberFormat(locale).format(item.views)+'</strong> '+escapeHtml(meta[3])+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
       (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
