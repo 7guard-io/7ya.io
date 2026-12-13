@@ -67,3 +67,33 @@ test('documentary media is outside the collapsed archive in all four languages',
     await fs.rm(root,{recursive:true,force:true});
   }
 });
+
+
+test('home reframe preserves nested public-feed subscription in personal moments in all locales', async () => {
+  const { installPersonalLifeRoute } = await import('./home-journey-reset-20261213.mjs');
+  const { topLevelChildren } = await import('./compact-personal-experience.mjs');
+  const output = await fs.mkdtemp(path.join(os.tmpdir(), '7ya-nested-moments-'));
+  const moments = '<section class="personal-moments"><div><section data-public-feed-subscription><p>Feed</p></section><p>After feed</p></div></section>';
+  const fold = '<details class="seven-compact-fold"><summary>Archive</summary><section id="story"></section></details>';
+  try {
+    for (const dir of ['styles','en','ru','ar']) await fs.mkdir(path.join(output,dir), {recursive:true});
+    for (const locale of ['','en','ru','ar']) {
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section>Hero</section></nav></section><nav class="life-album-index"></nav><section class="first-person-video"></section>'+moments+fold+'<section id="preserved"></section></main></body></html>');
+    }
+    await installPersonalLifeRoute(output);
+    for (const locale of ['','en','ru','ar']) {
+      const html = await fs.readFile(path.join(output,locale,'index.html'),'utf8');
+      const main = html.match(/<main>([\s\S]*?)<\/main>/)[1];
+      const children = topLevelChildren(main);
+      const match = children.find(({opening}) => opening.includes('class="personal-moments"'));
+      assert.ok(match, locale + ': moments remain top-level');
+      assert.equal(main.slice(match.start,match.end), moments);
+      assert.equal((main.match(/data-public-feed-subscription/g)||[]).length,1);
+      const archive = children.find(({opening}) => opening.includes('data-home-deep-archive'));
+      assert.ok(archive && main.slice(archive.start,archive.end).includes(fold));
+      assert.ok(children.some(({opening}) => opening.includes('id="preserved"')));
+    }
+  } finally {
+    await fs.rm(output,{recursive:true,force:true});
+  }
+});
