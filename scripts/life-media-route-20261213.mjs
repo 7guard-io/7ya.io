@@ -689,7 +689,7 @@ const publicationCopy = {
   ru:['Другие мои публикации','Первоисточник','Открыть внешний плеер','Превью публикации','Плеер загружается только по запросу'],
   ar:['المزيد من منشوراتي الأصلية','المنشور الأصلي','فتح المشغل الخارجي','معاينة المنشور الأصلي','يتم تحميل المشغل عند الطلب فقط']
 };
-function selectAdditionalPublications(rows, usedUrls) {
+export function selectAdditionalPublications(rows, usedUrls) {
   const seen=new Set(usedUrls);
   return rows.flatMap(row=>{
     const chapter=additionalPublicationLanes[row.id];
@@ -726,7 +726,7 @@ const publicationMetaCopy = {
   ru:['Публикации и распространение из архива','Моя публикация','Внешнее распространение','Просмотры','Данные на дату'],
   ar:['منشورات وتوزيع من الأرشيف','منشوري','توزيع خارجي','مشاهدات','رصد مؤرخ']
 };
-function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
+export function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
   const seen=new Set(usedUrls);
   const results=[];
   for(const row of facebookRows){
@@ -753,7 +753,7 @@ function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
   return results.sort((a,b)=>a.platform===b.platform?(b.views??-1)-(a.views??-1):a.platform==='Facebook'?-1:1);
 }
 
-function renderAdditionalPublications(locale, items) {
+export function renderAdditionalPublications(locale, items) {
   if(!items.length)return '';
   const c=publicationCopy[locale];
   const meta=publicationMetaCopy[locale];
