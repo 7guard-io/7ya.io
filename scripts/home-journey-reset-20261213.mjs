@@ -118,7 +118,7 @@ function matchOne(source, expression, label) {
 }
 
 function reframe(html, locale) {
-  const mainMatch = html.match(/(<main\\b[^>]*>)([\\s\\S]*?)(<\\/main>)/i);
+  const mainMatch = html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
   if (!mainMatch) throw new Error('Home reframe missing main for ' + locale);
   const current = mainMatch[2];
   const hero = matchOne(current, /<section\b[^>]*\bid=["']home["'][^>]*>[\s\S]*?<\/section>/i, 'hero');
