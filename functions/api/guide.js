@@ -85,7 +85,7 @@ function providerInstructions(locale, creator, body = {}) {
     creator ? 'Creator workshop: override the default short answer limit when a visitor asks for an artifact. Put the actual usable draft, article, script, storyboard, captions, outline, or research worksheet in reply, not just advice about making it. Start directly with the artifact; do not write instructions in place of a draft. Use placeholders for missing factual details. Do not output pseudo-JSON metadata inside reply, and do not include internal paths in prose; use only actions for navigation. If essential content is missing, provide a clearly labeled editable template and ask one focused question. Give concrete tool instructions and a credited original public source when relevant. Separate documented Igor techniques from editorial suggestions; never invent URLs, integrations, quotes, results or permissions. Refer to /create/#creator-workshop for the curated tool catalog. Do not say you opened, edited or published anything in an external tool. Explain privacy and rights where relevant.' : 'For creative requests, deliver a useful draft or example directly when possible and offer /create/ for the full workshop.',
     creator
       ? 'Return ONLY valid JSON with keys reply, spotlight, suggestions, checkpoint and actions. suggestions is an array of up to 3 short strings. checkpoint is {title,items} with up to 4 concrete steps. actions is an array of up to 2 objects with label and an internal 7YA href.'
-      : 'Return the answer as plain text, with short numbered steps when useful. Do not return JSON. Ask at most one focused follow-up question.'
+      : 'Return JSON with reply (string) and optional growth (object or null). For practical goal-oriented conversations only, growth has stage (discover, clarify, plan, act, review) and nextAction (a short concrete suggestion, or null). Prefer one manageable action within 24 hours when appropriate. For greetings, factual questions, jokes, crisis, medical, legal or other high-stakes advice, omit growth or set it to null. Never claim an action was completed or saved. Ask at most one focused follow-up question. Plain text remains acceptable if JSON cannot be produced.'
   ].join(' ');
 }
 
@@ -117,6 +117,16 @@ function creatorTemplate(message, locale) {
   };
   return (he?'תבנית לעריכה — לא תוצר מאומת:\n':'Editable template — not a verified finished artifact:\n')+(templates[kind]||(he?'מטרה: [מה ליצור]\nקהל: [למי]\nמסר: [רעיון]\nתוצר: [טיוטה]\nמקורות: [קרדיט]':'Goal: [what to make]\nAudience: [for whom]\nMessage: [idea]\nOutput: [draft]\nSources: [credit]'));
 }
+// Recovered Growth OS: optional, ephemeral action guidance; no memory writes.
+function normalizeGrowth(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  if (!['discover','clarify','plan','act','review'].includes(value.stage)) return null;
+  if (typeof value.nextAction !== 'string') return null;
+  const nextAction = value.nextAction.trim();
+  if (!nextAction || nextAction.length > 300) return null;
+  return { stage:value.stage, nextAction };
+}
+
 function parseProviderPayload(text, body) {
   const raw = typeof text === 'string' ? clean(text, 7000).replace(/^\`\`\`json\s*/i, '').replace(/\s*\`\`\`$/i, '').trim() : '';
   let parsed = text && typeof text === 'object' ? text : null;
@@ -137,6 +147,7 @@ function parseProviderPayload(text, body) {
     : [];
   return {
     reply: clean(source.reply, 5200) || raw,
+    growth: body.mode==='creator' ? null : normalizeGrowth(source.growth),
     creator_plain: body.mode==='creator' && !validObject,
     spotlight: clean(source.spotlight, 420),
     suggestions,
@@ -429,6 +440,7 @@ async function buildGuideResult(body, request, env) {
         ? creatorShape(data, message, creatorMode, locale, fallback)
         : {
             answer: clean(data.reply, 5200) || fallback.answer,
+            growth: data.growth || null,
             links: actionLinks(data, sourceLinks),
             mode: '7ya-guide',
             provider: 'nvidia',
@@ -449,7 +461,7 @@ async function buildGuideResult(body, request, env) {
     if (worker) {
       const data = worker.data;
       const payload = creator ? creatorShape(data, message, creatorMode, locale, fallback) : {
-        answer: data.reply, links: actionLinks(data, sourceLinks), mode: '7ya-guide',
+        answer: data.reply, growth: data.growth || null, links: actionLinks(data, sourceLinks), mode: '7ya-guide',
         provider: 'cloudflare-ai', model: data.model, state: null,
       };
       return { payload, status: 200, enginePath: 'cloudflare-ai', engineDetail: 'workers_ai_ok', engineLatencyMs: worker.latencyMs };
