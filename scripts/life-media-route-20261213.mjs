@@ -713,13 +713,55 @@ function selectAdditionalPublications(rows, usedUrls) {
     return [{id,chapter,title:row.title,platform:row.platform,href:url.href,image,player}];
   });
 }
+
+// Reuse the precise Facebook editorial allowlist already used by chapter galleries,
+// plus verified public owner uploads already admitted to the TikTok gallery.
+const facebookChapterIds = {
+  'DMG-159':'impact','DMG-045':'impact','DMG-308':'impact',
+  'DMG-170':'music','DMG-046':'impact','DMG-068':'music','DMG-069':'voice','DMG-053':'now'
+};
+const publicationMetaCopy = {
+  he:['פרסומים והפצות מהארכיון','פרסום שלי','הפצה חיצונית','צפיות','תצפית מתוארכת'],
+  en:['Publications and distribution from the archive','My publication','External distribution','Views','Dated observation'],
+  ru:['Публикации и распространение из архива','Моя публикация','Внешнее распространение','Просмотры','Данные на дату'],
+  ar:['منشورات وتوزيع من الأرشيف','منشوري','توزيع خارجي','مشاهدات','رصد مؤرخ']
+};
+function selectPublicDistribution(facebookRows, verifiedRows, usedUrls) {
+  const seen=new Set(usedUrls);
+  const results=[];
+  for(const row of facebookRows){
+    const chapter=facebookChapterIds[row.id];
+    if(!chapter||seen.has(row.url)||row.platform!=='Facebook'||row.archive_only!==false||row.political!==false||row.source_class!=='public-url'||!row.title)continue;
+    let url;try{url=new URL(row.url)}catch{continue}
+    if(url.protocol!=='https:'||url.username||url.password||url.port||url.hostname!=='www.facebook.com'||!/^\/[\w.-]+\/videos\/(?:[^/]+\/)?\d+\/$/.test(url.pathname)||url.search||url.hash)continue;
+    const external=/^external /i.test(row.relationship||'');
+    if(!external&&!/^owned /i.test(row.relationship||''))continue;
+    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0&&row.date==='captured 2026-08-20'?row.metrics.views:null;
+    seen.add(row.url);
+    results.push({id:row.id,chapter,title:row.title,platform:'Facebook',href:url.href,image:'',player:'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url.href)+'&show_text=false',external,views,observed:views!==null?'2026-08-20':''});
+  }
+  for(const row of verifiedRows){
+    if(row.platform!=='TikTok'||row.owned!==true||row.archive_only===true||!row.title||seen.has(row.url)||row.verification?.checked_at!=='2026-12-04'||!row.verification?.method?.includes('matching player video ID'))continue;
+    let url;try{url=new URL(row.url)}catch{continue}
+    const id=url.pathname.match(/^\/@igor\.vepretski\/video\/(\d+)$/)?.[1];
+    if(!id||row.id!=='tiktok-public-'+id||url.protocol!=='https:'||url.hostname!=='www.tiktok.com'||url.username||url.password||url.port||url.search||url.hash)continue;
+    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0&&row.metric_as_of==='2026-12-04'?row.metrics.views:null;
+    seen.add(row.url);
+    results.push({id:row.id,chapter:'impact',title:row.title,platform:'TikTok',href:url.href,image:'',player:'https://www.tiktok.com/player/v1/'+id,external:false,views,observed:views!==null?row.metric_as_of:''});
+  }
+  // Facebook first, then higher observed views within TikTok. No cross-platform ranking.
+  return results.sort((a,b)=>a.platform===b.platform?(b.views??-1)-(a.views??-1):a.platform==='Facebook'?-1:1);
+}
+
 function renderAdditionalPublications(locale, items) {
   if(!items.length)return '';
   const c=publicationCopy[locale];
-  return '<div class="life-publications"><h4>'+escapeHtml(c[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
+  const meta=publicationMetaCopy[locale];
+  return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
     '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
       (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3]+': '+item.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
-      '<div class="life-publication-copy"><small>'+escapeHtml(item.platform)+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+
+      '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+
+      (Number.isFinite(item.views)&&item.observed?'<p class="life-publication-observation"><strong dir="ltr">'+new Intl.NumberFormat(locale).format(item.views)+'</strong> '+escapeHtml(meta[3])+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
       (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
       '<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c[1])+' ↗</a></div></article>'
   ).join('')+'</div></div>';
@@ -794,6 +836,8 @@ export async function installLifeMediaRoute(output) {
 
   const reviewed = await Promise.all(['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json'].map(async name=>JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge',name),'utf8')).records));
   const additionalPublications=selectAdditionalPublications(reviewed.flat(),new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href)]));
+  const [ledger,verified]=await Promise.all(['master-public-record-20260918.json','verified-public-media-20261204.json'].map(async name=>JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge',name),'utf8')).records));
+  additionalPublications.push(...selectPublicDistribution(ledger,verified,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
