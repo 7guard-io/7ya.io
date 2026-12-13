@@ -34,7 +34,10 @@ export function selectEditorialMoments(social,ledger,usedUrls){
    if(!chapter||!r.title||r.political===true||!isPubliclyExposable(r,layer))continue;
    const href=publicUrl(r.url);
    if(seen.has(href))continue;
-   const external=layer==='ledger'?!String(r.relationship).startsWith('owned '):r.owned===false;
+   const relationship=String(r.relationship||'').trim().toLowerCase();
+   const external=layer==='social'?r.owned===false:
+     /^(?:owned)(?:[ /]|$)/.test(relationship)?false:
+     /^(?:external\b|brand publisher distribution\b|record-label external distribution\b)/.test(relationship)?true:undefined;
    if(layer==='social'&&typeof r.owned!=='boolean')continue;
    const observed=date(r.metric_as_of);
    const metrics=observed&&r.metric_source?allowedMetrics(r.metrics):{};
