@@ -330,7 +330,8 @@ test('homepage gallery uses the existing full archive, all platform choices and 
   const html=homeArchivePanel(sample,l);
   assert.match(html,/id="home-media-archive"/);
   assert.match(html,/data-impact-index="\/knowledge\/impact-archive-20261205.json"/);
-  assert.match(html,/data-impact-details open/);
+  assert.match(html,/data-impact-details>/);
+  assert.doesNotMatch(html,/data-impact-details open/);
   for(const name of ['query','platform','owner','sort','year','results','status','more'])assert.ok(html.includes('data-impact-'+name),name);
   assert.match(html,/<option value="visual">/);
   assert.match(html,/<option value="YouTube">/);
