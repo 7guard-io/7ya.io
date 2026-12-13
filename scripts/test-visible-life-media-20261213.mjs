@@ -34,6 +34,10 @@ test('documentary media is outside the collapsed archive in all four languages',
       {title:'Excluded recording fixture',url:'https://www.youtube.com/watch?v=Fixture001C',political:false},
       {title:'Missing poster fixture',url:'https://www.youtube.com/watch?v=pGABP5n6DnM',political:false}
     ]}));
+    await fs.mkdir(path.join(root,'knowledge'), {recursive:true});
+    for (const name of ['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json','master-public-record-20260918.json','verified-public-media-20261204.json','impact-public-posts-20261205.json']) {
+      await fs.writeFile(path.join(root,'knowledge',name),JSON.stringify({records:[]}));
+    }
     process.chdir(root);
     await installLifeMediaRoute(output);
     await installLifeMediaRoute(output);
