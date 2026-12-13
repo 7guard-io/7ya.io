@@ -181,6 +181,8 @@ export async function installOriginalChapterIndex(out){
   'ZbJOUaNPmD8':['StartOn — פרסום אישי מבית הנשיא','StartOn — personal video from the President’s Residence','StartOn — личное видео из резиденции президента','StartOn — فيديو شخصي من مقر الرئيس'],
   '5SFPoRsI7U8':['תושבי עפולה מתגייסים לתרומות — תיעוד קהילתי','Afula residents mobilize donations — community footage','Жители Афулы собирают пожертвования — репортаж','سكان العفولة يحشدون التبرعات — توثيق مجتمعي'],
   '2Dk1J4y-CXs':['יצירת תוכן שיווקי — נופש בישראל','Marketing content — a holiday in Israel','Маркетинговый контент — отдых в Израиле','صناعة محتوى تسويقي — عطلة في إسرائيل'],
+  'g9sibxfsjys':['רעיון לאלבום היפ־הופ לנוער בסיכון','A proposal for a hip-hop album for at-risk youth','Идея хип-хоп-альбома для подростков группы риска','مقترح ألبوم هيب هوب للشباب المعرضين للخطر'],
+  'YM1hVWP-qgA':['StartOn — מתוך שיחה על הדרך מהמשטרה לעשייה חברתית','StartOn — a conversation about the path from policing to social work','StartOn — разговор о пути от полиции к общественной деятельности','StartOn — حديث عن المسار من الشرطة إلى العمل المجتمعي'],
   "g9sibxfsjys":["רעיון לאלבום היפ הופ עם נוער בסיכון","A hip-hop album project for at-risk youth","Проект хип-хоп-альбома для подростков группы риска","مشروع ألبوم هيب هوب للشباب المعرضين للخطر"],
   "YM1hVWP-qgA":["StartOn — קטע שיחה מהארכיון","StartOn — an archived conversation excerpt","StartOn — фрагмент архивной беседы","StartOn — مقتطف حوار من الأرشيف"],
   "2fTGH_s_btw":["מאחורי הרשתות החברתיות — שיטות עבודה","Behind social media — working methods","Как устроены соцсети — методы работы","خلف وسائل التواصل — أساليب العمل"],
