@@ -1,0 +1,9 @@
+# Use scripts/ as build context; do not upload the whole repository to an external runner.
+FROM mcr.microsoft.com/playwright:v1.56.1-noble
+WORKDIR /qa
+RUN npm init -y && npm install --save-exact --ignore-scripts --no-audit --no-fund playwright@1.56.1 @axe-core/playwright@4.14.1 axe-core@4.14.1
+COPY check-browser-acceptance.mjs check-deployed-revision.mjs run-browser-qa.sh ./
+RUN chmod 755 /qa/run-browser-qa.sh && mkdir -p /qa/evidence && chown pwuser:pwuser /qa/evidence
+USER pwuser
+ENV QA_OUTPUT=/qa/evidence
+ENTRYPOINT ["/qa/run-browser-qa.sh"]
