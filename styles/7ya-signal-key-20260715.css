@@ -50,3 +50,10 @@
 
 /* Accessible service links, distinct from copy controls. */
 .ya-signal-navigation,.ya-signal-original-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;width:100%}.ya-signal-navigation a,.ya-signal-original-sources a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;box-sizing:border-box;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;background:rgba(243,209,138,.07);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.ya-signal-navigation a::after{content:"\2197";flex-shrink:0}.ya-signal-navigation a:hover,.ya-signal-original-sources a:hover{background:rgba(243,209,138,.16)}
+
+/* Temporary Growth OS action, rendered only for a valid provider suggestion. */
+.ya-signal-growth{margin-block:6px 12px;padding:12px;border:1px solid #879786;border-inline-start:3px solid #49633e;border-radius:6px;background:#f2efe8;color:#19231f;overflow-wrap:anywhere}
+.ya-signal-growth .ya-signal-source-label{color:#425047;font-size:12px;font-weight:700}
+.ya-signal-growth-action{margin:8px 0;line-height:1.5;font-size:14px;color:#19231f}
+.ya-signal-growth button{min-height:44px;color:#19231f;background:#fff;border:1px solid #879786;cursor:pointer}
+.ya-signal-growth button:focus-visible{outline:3px solid #49633e;outline-offset:2px}
