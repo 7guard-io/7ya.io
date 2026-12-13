@@ -172,8 +172,40 @@ export async function installOriginalChapterIndex(out){
    assert.equal(captions.length,locales.length);
    filmIndex.set(id,{url:row.url,video,captions,poster});
  }
+
+ // Restore exact original publications from the public portfolio and impact catalog.
+ // The preview is the source video's own thumbnail, not a newly generated image.
+ // Only the individually reviewed four public video IDs may enter this rail.
+ const portfolioCaptions={
+  'R_zfXdJ5URU':['StartOn — ראיון באולפן העולם הבוקר','StartOn — interview on HaOlam HaBoker','StartOn — интервью в студии HaOlam HaBoker','StartOn — مقابلة في استوديو HaOlam HaBoker'],
+  'ZbJOUaNPmD8':['StartOn — פרסום אישי מבית הנשיא','StartOn — personal video from the President’s Residence','StartOn — личное видео из резиденции президента','StartOn — فيديو شخصي من مقر الرئيس'],
+  '5SFPoRsI7U8':['תושבי עפולה מתגייסים לתרומות — תיעוד קהילתי','Afula residents mobilize donations — community footage','Жители Афулы собирают пожертвования — репортаж','سكان العفولة يحشدون التبرعات — توثيق مجتمعي'],
+  '2Dk1J4y-CXs':['יצירת תוכן שיווקי — נופש בישראל','Marketing content — a holiday in Israel','Маркетинговый контент — отдых в Израиле','صناعة محتوى تسويقي — عطلة في إسرائيل']
+ };
+ const portfolioRoutes={
+  journey:['R_zfXdJ5URU','ZbJOUaNPmD8','5SFPoRsI7U8'],
+  starton:['R_zfXdJ5URU','ZbJOUaNPmD8'],
+  speaker:['R_zfXdJ5URU'],
+  media:['R_zfXdJ5URU','5SFPoRsI7U8','2Dk1J4y-CXs'],
+  influence:['5SFPoRsI7U8'],
+  create:['2Dk1J4y-CXs']
+ };
+ const portfolioIndex=new Map();
+ for(const [id,captions] of Object.entries(portfolioCaptions)){
+  const row=impact.find(r=>r.platform==='YouTube'&&r.id===id&&r.url==='https://www.youtube.com/watch?v='+id);
+  assert.ok(row&&row.title,id+' exact public impact catalog record required');
+  assert.match(id,/^[A-Za-z0-9_-]{11}$/);
+  assert.equal(captions.length,locales.length);
+  assert.ok(![...filmIndex.values()].some(v=>v.video===id),id+' already in contextual films');
+  portfolioIndex.set(id,{url:row.url,captions,poster:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
+ }
+ const portfolioCards=(route,l,existingHtml)=> (portfolioRoutes[route]||[]).filter(id=>!existingHtml.includes(id)).map(id=>{
+  const v=portfolioIndex.get(id);assert.ok(v,id);
+  const cap=v.captions[locales.indexOf(l)];
+  return '<a data-portfolio-video-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(filmCopy[l][2])+'</small></span></a>';
+ }).join('');
  const topicNav=l=>'<div class="film-topics">'+topics.map(([key,title])=>'<a href="#films-'+key+'">'+escape(title[locales.indexOf(l)])+'</a>').join('')+'</div>';
- const filmStrip=(route,l)=>{
+ const filmStrip=(route,l,existingHtml='')=>{
    const copy=filmCopy[l], ids=filmRoutes[route].map(x=>'DMG-'+x);
    assert.equal(new Set(ids).size,ids.length);
    assert.ok(ids.length>=2);
@@ -182,7 +214,7 @@ export async function installOriginalChapterIndex(out){
      const cap=v.captions[locales.indexOf(l)];
      return '<a data-route-archive-id="'+id+'" href="'+escape(v.url)+'" target="_blank" rel="noopener noreferrer"><span class="film-poster"><img src="'+escape(v.poster)+'" width="480" height="360" loading="lazy" decoding="async" alt="'+escape(cap)+'"><b aria-hidden="true">▶</b></span><span class="film-caption">'+escape(cap)+'<small>YouTube · '+escape(copy[2])+'</small>'+metricHtml(v.url,l)+'</span></a>';
    };
-   const cards=route?ids.map(card).join(''):topics.map(([key,title,group])=>
+   const cards=route?ids.map(card).join('')+portfolioCards(route,l,existingHtml):topics.map(([key,title,group])=>
      '<div class="film-group" id="films-'+key+'"><h4>'+escape(title[locales.indexOf(l)])+'</h4><div class="film-strip">'+group.map(id=>card('DMG-'+id)).join('')+'</div></div>'
    ).join('');
    return '<div class="seven-context-films" data-seven-context-films aria-label="'+escape(copy[0])+'"><h3>'+escape(copy[0])+'</h3><p>'+escape(copy[1])+'</p>'+(route?'<div class="film-strip">'+cards+'</div>':cards)+'</div>';
@@ -202,7 +234,7 @@ export async function installOriginalChapterIndex(out){
   assert.ok(home.chapters.every((c,i)=>c.items.includes(homeLeads[i])));
   const homeExtra=home.chapters.flatMap((c,i)=>c.items.filter(id=>id!==homeLeads[i]).map(id=>figure(id,c,false)));
   const rows=isHome?'<div class="chapter-grid chapter-leads">'+home.chapters.map((c,i)=>figure(homeLeads[i],c,true,i===0)).join('')+'</div>'+(homeExtra.length?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+homeExtra.length+')</summary><div class="chapter-grid">'+homeExtra.join('')+'</div></details>':''):journey.chapters.map(c=>'<div class="chapter-row" id="chapter-'+c.id+'"><h3>'+escape(c['label_'+l])+'</h3>'+(c.items.length?'<div class="chapter-grid">'+c.items.slice(0,3).map(id=>figure(id,c,false)).join('')+'</div>'+(c.items.length>3?'<details class="chapter-more"><summary>'+escape(moreLabel)+' ('+(c.items.length-3)+')</summary><div class="chapter-grid">'+c.items.slice(3).map(id=>figure(id,c,false)).join('')+'</div></details>':''):'<p class="chapter-gap">'+escape(t[4])+'</p>'+(c.id==='service'?serviceSourceRail(l,false):''))+'</div>').join('');
-  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+(isHome?topicNav(l)+filmStrip('',l)+serviceSourceRail(l,true)+rows:rows+filmStrip('journey',l))+'</section>';
+  const block='<section class="original-chapter-index" id="original-chapters" '+(isHome?'data-home-chapters':'data-journey-chapters')+' aria-labelledby="original-chapters-title"><header><h2 id="original-chapters-title">'+escape(t[0])+'</h2><p>'+escape(t[1])+'</p></header>'+(isHome?topicNav(l)+filmStrip('',l)+serviceSourceRail(l,true)+rows:rows+filmStrip('journey',l,h))+'</section>';
   assert.ok(h.includes('</main>')&&h.includes('</head>'));
   assert.ok(!h.includes('id="original-chapters"'));
   // Place the originals directly after the existing hero, without cutting nested sections.
@@ -246,7 +278,7 @@ export async function installOriginalChapterIndex(out){
   const previewCount=layout==='evidence'?2:4;
   const routePreview=scenes.slice(0,previewCount).join('');
   const routeMore=scenes.length>previewCount?'<details class="route-more"><summary>'+escape(moreRouteLabel)+' ('+(scenes.length-previewCount)+')</summary><div class="route-scenes route-scenes-expanded">'+scenes.slice(previewCount).join('')+'</div></details>':'';
-  const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes route-scenes-preview">'+routePreview+'</div>'+routeMore+filmStrip(route,l)+'</section>';
+  const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes route-scenes-preview">'+routePreview+'</div>'+routeMore+filmStrip(route,l,h)+'</section>';
   const main=h.match(/<main\b[^>]*>/i);assert.ok(main,route);let boundary=main.index+main[0].length;
   if(Object.hasOwn(utilityRoutes,route)){
     // Do not put a film wall ahead of a form, dashboard or conversation entry.
