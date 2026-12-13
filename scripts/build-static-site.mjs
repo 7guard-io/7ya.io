@@ -36,6 +36,7 @@ import { installCompactExperience } from './compact-personal-experience.mjs';
 import { installChapterGalleries } from './chapter-galleries-20261208.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
 import { installPersonalLifeRoute } from './home-journey-reset-20261213.mjs';
+import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
@@ -362,6 +363,7 @@ await installPublicFeedSubscription(output);
 await installPublicConversation(output);
 // Keep the public homepage personal and progressive: deep archive remains available on demand.
 await installPersonalLifeRoute(output);
+await installLifeMediaRoute(output);
 
 // Research is a documentary entry, not a generic archive teaser. The late shared
 // archive installer prepends its feature to <main>; keep those sources intact
