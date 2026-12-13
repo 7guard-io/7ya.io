@@ -49,13 +49,23 @@ const addedStories=[
   ['BIZZI עם NAWAN','BIZZI with NAWAN','BIZZI с NAWAN','BIZZI مع NAWAN'],
   ['קליפ מקורי שיצרנו יחד; המקור כאן הוא הפרסום בערוץ של NAWAN.','An original collaboration; this is the release on NAWAN’s channel.','Совместный оригинальный клип в публикации на канале NAWAN.','مقطع أصلي مشترك، والرابط يقود إلى الإصدار على قناة NAWAN.']]
 ];
-const sequence=['life','roots','service','interview','press','identity','fraud','fatherhood','radio','music'];
-const edition=sequence.map(id=>[...stories,...addedStories].find(r=>r[0]===id));
+// Two owner-reviewed public videos already catalogued in reviewed-public-media-expansion-20261208.json.
+// Dates are intentionally omitted where the review has no publication date.
+const extraScenes=[
+ ['values','https://www.youtube.com/watch?v=hisArYLNszw','https://i.ytimg.com/vi/hisArYLNszw/hqdefault.jpg',480,360,'Igor Vepretski · YouTube','',0,
+  ['ילדות, עוני וערכים','Childhood, poverty and values','Детство, бедность и ценности','الطفولة والفقر والقيم'],
+  ['שיחה אישית על ילדות בעוני ועל היחס לחומריות. זהו זיכרון המסופר בדיעבד, לא צילום מהילדות.','A personal account of growing up in poverty and attitudes toward material possessions. A later recollection, not childhood footage.','Личный рассказ о бедности в детстве и отношении к материальным вещам. Позднее воспоминание, не детская съёмка.','رواية شخصية عن الفقر في الطفولة والنظرة إلى الماديات. شهادة لاحقة وليست تصويراً من الطفولة.']],
+ ['technology','https://www.youtube.com/watch?v=3u9j0U6ugf0','https://i.ytimg.com/vi/3u9j0U6ugf0/hqdefault.jpg',480,360,'Igor Vepretski · YouTube','',0,
+  ['מרחב טכנולוגי בשכונות מצוקה','Technology spaces in disadvantaged neighborhoods','Технологическое пространство в неблагополучных районах','مساحة تقنية في الأحياء المحرومة'],
+  ['פרסום מקורי על הרעיון של מרחב טכנולוגי בשכונה.','An original publication about the idea of a neighborhood technology space.','Оригинальная публикация об идее технологического пространства в районе.','منشور أصلي عن فكرة مساحة تقنية في الحي.']]
+];
+const sequence=['life','roots','values','service','interview','press','technology','identity','fraud','fatherhood','radio','music'];
+const edition=sequence.map(id=>[...stories,...addedStories,...extraScenes].find(r=>r[0]===id));
 const playerLabels=[
  ['נגן באתר','סגור נגן'],['Play here','Close player'],
  ['Смотреть здесь','Закрыть плеер'],['شغّل هنا','أغلق المشغّل'],
 ];
-const sourceKind={roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3};
+const sourceKind={values:0,technology:0,roots:0,life:0,service:0,interview:0,press:1,identity:2,fraud:2,fatherhood:2,radio:0,music:3};
 const css=`
 /* Documentary reading and cinema; reuse the V3 primitives, not a new palette. */
 main>.hero{min-block-size:0;align-items:center;padding-block-end:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,4rem)}
@@ -105,13 +115,34 @@ main>.hero .portrait-caption strong{font-size:clamp(1.6rem,3vw,2.5rem)}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) img{display:none}
 .journey-video-frame:has(.seven-media-slot:not([hidden])) button{position:static;background:var(--7ya-obsidian);padding:.3rem .65rem;margin-block-end:.35rem}
 #journey-public-echo{scroll-margin-block-start:4rem}
+/* Documentary sequence: full-width scenes, not a grid of interchangeable cards. */
+.journey-sources{background:#f5efe4;color:#26241f;border:0;padding:clamp(1rem,4vw,3.5rem)}
+.journey-sources h2{color:#26241f}
+.journey-scene-index{display:flex;flex-wrap:wrap;gap:.35rem 1rem;padding:1rem 0 1.5rem;border-block-end:1px solid #b8aa94}
+.journey-scene-index a{color:#544431;margin:0;font-size:.95rem;min-height:44px}
+.journey-sources .journey-sources-grid{display:flex;flex-direction:column;gap:0}
+.journey-sources .journey-sources-grid article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(1rem,4vw,4rem);row-gap:.6rem;border:0;border-block-end:1px solid #b8aa94;border-radius:0;padding:clamp(1.2rem,4vw,3.5rem) 0;background:transparent;color:#26241f;scroll-margin-top:6rem;align-content:center}
+.journey-sources .journey-sources-grid article[data-seven-embed] :is(small,a){color:#544431}
+.journey-sources .journey-video-frame{grid-column:1;grid-row:1/span 4;margin:0;align-self:center}
+.journey-sources article[data-seven-embed] :is(small,h3,p,a){grid-column:2}
+.journey-sources .journey-sources-grid article:nth-child(even) .journey-video-frame{grid-column:2}
+.journey-sources article:nth-child(even)[data-seven-embed] :is(small,h3,p,a){grid-column:1}
+.journey-sources article[data-seven-embed] h3{font-size:clamp(1.6rem,3.2vw,2.7rem);line-height:1.18;margin:0;color:#26241f}
+.journey-sources article[data-seven-embed] img{aspect-ratio:16/9;object-fit:contain;background:#201f1b}
+.journey-sources article:not([data-seven-embed]){grid-template-columns:minmax(0,1fr);max-width:62ch;margin-inline:auto;width:100%}
+.journey-sources article[data-journey-story="life"]{background:#e8ddc9;padding:clamp(1rem,3vw,2rem)}
+.journey-sources article[data-journey-story="music"]{background:#26241f;color:#f5efe4;padding:clamp(1rem,3vw,2rem)}
+.journey-sources article[data-journey-story="music"] :is(h3,a,small,p){color:#f5efe4}
+@media(max-width:720px){.journey-sources .journey-sources-grid article{display:flex;gap:.6rem;padding-block:1.4rem}.journey-sources .journey-video-frame{width:100%}.journey-scene-index{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity}.journey-scene-index a{flex:0 0 auto;scroll-snap-align:start}.journey-sources article[data-seven-embed] h3{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){.journey-sources *{scroll-behavior:auto}}
+
 @media(max-width:800px){.journey-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.journey-sources-grid{grid-template-columns:minmax(0,1fr)}.journey-sources article[data-journey-story="life"]{grid-column:auto}.journey-sources{width:calc(100% - 1.5rem)}main>.hero .actions{display:grid;grid-template-columns:minmax(0,1fr)}main>.hero .btn{white-space:normal;text-align:center}}
 `;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
 export async function installJourneyPublicStories(output){
- for(const row of edition)if(row[2])await fs.access(path.join(output,row[2].slice(1)));
+ for(const row of edition)if(row[2]?.startsWith('/'))await fs.access(path.join(output,row[2].slice(1)));
  for(const [i,lang] of langs.entries()){
   const [title,desc,jump,...actions]=intro[i];
   const [own,press,external,shared,continueLabel,recordingLabel,musicLabel,pressLabel,pubLabel]=sourceLabels[i];
@@ -122,12 +153,12 @@ export async function installJourneyPublicStories(output){
   const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
     const title=esc(t[i]);
     const playable=img&&url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
-    const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`:'';
+    const photo=img?`<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
     const box=playable?`<div class="journey-video-frame">${photo}<button type="button" data-seven-play data-seven-close="${esc(close)}" aria-expanded="false" aria-controls="journey-video-${id}" hidden>${esc(play)}</button><div id="journey-video-${id}" class="seven-media-slot" hidden></div></div>`:photo;
     const hook=playable?` data-seven-embed="https://www.youtube-nocookie.com/embed/${playable}" data-seven-player-title="${title}"`:'';
-    return `<article data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`;
+    return `<article id="journey-scene-${id}" data-journey-story="${id}"${hook}>${box}<small><bdi dir="ltr">${source}</bdi> · ${esc(types[sourceKind[id]])}${date?` · ${esc(pubLabel)} <time datetime="${date}"><bdi>${date}</bdi></time>`:''}</small><h3>${title}</h3><p>${esc(d[i])}</p><a href="${esc(url)}" aria-label="${esc(actions[action]+': '+t[i])}">${actions[action]} <span aria-hidden="true">↗</span></a></article>`;
   }).join('');
-  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
+  const block=`<section class="journey-sources" id="journey-public-echo" tabindex="-1" aria-labelledby="journey-sources-title"><header><h2 id="journey-sources-title">${title}</h2><p>${desc}</p></header><nav class="journey-scene-index" aria-label="${esc(jump)}">${edition.map(([id,,,,,,,,titles])=>`<a href="#journey-scene-${id}">${esc(titles[i])}</a>`).join('')}</nav><div class="journey-sources-grid">${cards}</div><nav class="journey-source-path" aria-label="${esc(continueLabel)}"><strong>${esc(continueLabel)}</strong>${links}</nav></section>`;
   const file=path.join(output,lang==='he'?'':lang,'journey','index.html');
   const s=await fs.readFile(file,'utf8');
   const old=/<section\b[^>]+id="journey-public-echo"[^>]*>[\s\S]*?<\/section>/i;
