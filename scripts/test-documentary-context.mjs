@@ -194,12 +194,12 @@ test('Every canonical page exposes additional exact contextual film sources, wit
 
 test('Recovered public portfolio films are available in the intended worlds and preserve source identity',async()=>{
  const routes={
-  journey:['R_zfXdJ5URU','ZbJOUaNPmD8','5SFPoRsI7U8'],
-  starton:['R_zfXdJ5URU','ZbJOUaNPmD8'],
-  speaker:['R_zfXdJ5URU'],
-  media:['R_zfXdJ5URU','5SFPoRsI7U8','2Dk1J4y-CXs'],
-  influence:['5SFPoRsI7U8'],
-  create:['2Dk1J4y-CXs']
+  journey:["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw"],
+  starton:["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw"],
+  speaker:["R_zfXdJ5URU","HtQtsRF0tmw"],
+  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA"],
+  influence:["5SFPoRsI7U8","2fTGH_s_btw"],
+  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys"]
  };
  const impact=JSON.parse(await fs.readFile('knowledge/impact-public-posts-20261205.json','utf8'));
  const approved=new Set(Object.values(routes).flat());
