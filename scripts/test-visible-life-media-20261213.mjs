@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
+
+test('documentary media is outside the collapsed archive in all four languages', async () => {
+  const cwd = process.cwd();
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), '7ya-visible-media-'));
+  const output = path.join(root, 'dist');
+  try {
+    for (const dir of ['styles','scripts','data','dist/styles','dist/assets','dist/assets/recordings','dist/knowledge','dist/en','dist/ru','dist/ar']) await fs.mkdir(path.join(root,dir), {recursive:true});
+    await fs.copyFile(path.join(cwd,'styles/life-media-route-20261213.css'),path.join(root,'styles/life-media-route-20261213.css'));
+    await fs.copyFile(path.join(cwd,'scripts/life-media-archive-20261213.js'),path.join(root,'scripts/life-media-archive-20261213.js'));
+    const item = {id:'fixture-public',src:'/assets/public.webp',rights:'owned',kind:'photo',caption_en:'Public fixture',sha256:'fixture-hash'};
+    await fs.writeFile(path.join(root,'data/public-media.json'),JSON.stringify({records:[
+      item,
+      {...item,id:'fixture-duplicate',src:'/assets/duplicate.webp'},
+      {...item,id:'fixture-private',src:'/assets/private.webp',rights:'private',sha256:'private'},
+      {...item,id:'fixture-escape',src:'/assets/../outside.webp',sha256:'escape'},
+      {...item,id:'fixture-missing',src:'/assets/missing.webp',sha256:'missing'}
+    ]}));
+    await fs.writeFile(path.join(output,'outside.webp'),'fixture');
+    for (const name of ['public','duplicate','private']) await fs.writeFile(path.join(output,'assets',name+'.webp'),'fixture');
+    for (const locale of ['','en','ru','ar']) {
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
+    }
+    await fs.writeFile(path.join(output,'assets/recordings/U2d_hulZAC0.webp'),'fixture');
+    await fs.writeFile(path.join(output,'assets/recordings/Fixture001C.webp'),'fixture');
+    await fs.writeFile(path.join(output,'knowledge/master-public-record-20260918.json'),JSON.stringify({records:[
+      {title:'כותרת ההקלטה המקורית',url:'https://www.youtube.com/watch?v=U2d_hulZAC0',political:false},
+      {title:'Duplicate recording fixture',url:'https://youtu.be/U2d_hulZAC0',political:false},
+      {title:'Excluded recording fixture',url:'https://www.youtube.com/watch?v=Fixture001C',political:false},
+      {title:'Missing poster fixture',url:'https://www.youtube.com/watch?v=pGABP5n6DnM',political:false}
+    ]}));
+    process.chdir(root);
+    await installLifeMediaRoute(output);
+    await installLifeMediaRoute(output);
+    for (const locale of ['','en','ru','ar']) {
+      const html = await fs.readFile(path.join(output,locale,'index.html'),'utf8');
+      const route = html.indexOf('data-life-media-route id=');
+      const archive = html.indexOf('<details class="home-deep-archive"');
+      assert.ok(route >= 0 && route < archive, 'visible route must precede details: '+locale);
+      assert.equal((html.match(/data-life-media-route id=/g)||[]).length,1);
+      assert.match(html,/data-archive-id="fixture-public"/);
+      assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
+      assert.ok(html.includes('</nav></section><nav class="life-visitor-routes"'), 'portal follows the whole hero');
+      const matches = [...html.matchAll(/<img src="\/assets\/recordings\/U2d_hulZAC0.webp" alt="([^"]+)"/g)];
+      assert.equal(matches.length, 1, locale + ' exact approved poster, once');
+      assert.match(matches[0][1], {'':/כותרת ההקלטה המקורית/, en:/at risk/, ru:/риска/, ar:/للخطر/}[locale]);
+      if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
+      assert.ok(html.includes('href="/assets/public.webp"'));
+      assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=4/);
+    }
+    // Even an approved poster is ineligible when the current public record changes scope.
+    await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
+    await fs.writeFile(path.join(output,'knowledge/master-public-record-20260918.json'),JSON.stringify({records:[
+      {title:'Restricted',url:'https://youtu.be/pGABP5n6DnM',political:true}
+    ]}));
+    await fs.writeFile(path.join(output,'index.html'),'<html><head></head><body><main><section id="home"></section><details data-home-deep-archive></details></main></body></html>');
+    await installLifeMediaRoute(output);
+    assert.ok(!(await fs.readFile(path.join(output,'index.html'),'utf8')).includes('pGABP5n6DnM'));
+  } finally {
+    process.chdir(cwd);
+    await fs.rm(root,{recursive:true,force:true});
+  }
+});
+
+
+test('home reframe preserves nested public-feed subscription in personal moments in all locales', async () => {
+  const { installPersonalLifeRoute } = await import('./home-journey-reset-20261213.mjs');
+  const { topLevelChildren } = await import('./compact-personal-experience.mjs');
+  const output = await fs.mkdtemp(path.join(os.tmpdir(), '7ya-nested-moments-'));
+  const moments = '<section class="personal-moments"><div><section data-public-feed-subscription><p>Feed</p></section><p>After feed</p></div></section>';
+  const fold = '<details class="seven-compact-fold"><summary>Archive</summary><section id="story"></section></details>';
+  const wrapped = '<details class="seven-compact-fold"><summary>Moments</summary><div class="seven-compact-content">'+moments+'</div></details>';
+  try {
+    for (const dir of ['styles','en','ru','ar']) await fs.mkdir(path.join(output,dir), {recursive:true});
+    for (const locale of ['','en','ru','ar']) {
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section>Hero</section></nav></section><nav class="life-album-index"></nav><section class="first-person-video"></section>'+(locale?wrapped:moments)+fold+'<section id="preserved"></section></main></body></html>');
+    }
+    await installPersonalLifeRoute(output);
+    for (const locale of ['','en','ru','ar']) {
+      const html = await fs.readFile(path.join(output,locale,'index.html'),'utf8');
+      const main = html.match(/<main>([\s\S]*?)<\/main>/)[1];
+      const children = topLevelChildren(main);
+      const match = children.find(({opening}) => opening.includes('class="personal-moments"'));
+      assert.ok(match, locale + ': moments remain top-level');
+      assert.equal(main.slice(match.start,match.end), moments);
+      assert.equal((main.match(/data-public-feed-subscription/g)||[]).length,1);
+      const archive = children.find(({opening}) => opening.includes('data-home-deep-archive'));
+      assert.ok(archive && main.slice(archive.start,archive.end).includes(fold));
+      assert.ok(children.some(({opening}) => opening.includes('id="preserved"')));
+    }
+  } finally {
+    await fs.rm(output,{recursive:true,force:true});
+  }
+});

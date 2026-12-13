@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { topLevelChildren } from './compact-personal-experience.mjs';
 import { shouldCopyPublicSource } from './public-registry-output.mjs';
 
 const styleName = 'life-media-route-20261213.css';
@@ -9,18 +10,18 @@ const locales = ['he', 'en', 'ru', 'ar'];
 const copy = {
   he: {
     dir: 'rtl',
-    eyebrow: 'MEDIA IS THE STORY · אלבום חיים אמיתי',
-    title: 'לא לקרוא על החיים. לפגוש אותם בפריימים.',
-    intro: 'המסלול הזה מחבר בין האדם, השירות, הקול הציבורי, StartOn, המוזיקה והמחקר — דרך מדיה מקורית ומקורות שאפשר לפתוח ולבדוק.',
+    eyebrow: 'אלבום החיים שלי · 1990 ועד היום',
+    title: 'החיים אינם קו ישר.',
+    intro: 'בחרו רגע מהדרך שלי. אפשר להתחיל בשכונה שבה גדלתי, לעלות איתי לבמה או לשמוע למה חזרתי לג׳סי כהן.',
     chapters: {
-      origin: ['01', 'מקור', 'האדם לפני המערכת', 'חרקיב → בת ים → חולון'],
-      service: ['02', 'שירות', 'אחריות במדים ומחוץ להם', 'ביטחון · משטרה · הנהגה'],
-      starton: ['03', 'StartOn', 'מהסיפור לפעולה', 'הזדמנות לצעירים'],
-      music: ['04', 'מוזיקה', 'קול, במה ושיתוף פעולה', 'יצירה שנשארת'],
-      voice: ['05', 'קול ציבורי', 'להיכנס לשיחה', 'ראיונות · פוסטים · דיאלוג'],
-      research: ['06', 'מחקר', 'לשאול, לבדוק, לבנות', 'זיכרון ציבורי וכלים'],
-      impact: ['07', 'השפעה', 'כשהתוכן יוצא ממני', 'הפצה · קהל · עקבות'],
-      now: ['08', 'עכשיו', 'הפרק שעדיין נכתב', '7YA · פעולה · קשר']
+      origin: ['מקור', 'האדם לפני המערכת', 'חרקיב → בת ים → חולון'],
+      service: ['שירות', 'אחריות במדים ומחוץ להם', 'ביטחון · משטרה · הנהגה'],
+      starton: ['StartOn', 'מהסיפור לפעולה', 'הזדמנות לצעירים'],
+      music: ['מוזיקה', 'קול, במה ושיתוף פעולה', 'יצירה שנשארת'],
+      voice: ['קול ציבורי', 'להיכנס לשיחה', 'ראיונות · פוסטים · דיאלוג'],
+      research: ['מחקר', 'לשאול, לבדוק, לבנות', 'זיכרון ציבורי וכלים'],
+      impact: ['השפעה', 'כשהתוכן יוצא ממני', 'הפצה · קהל · עקבות'],
+      now: ['עכשיו', 'הפרק שעדיין נכתב', '7YA · פעולה · קשר']
     },
     processTitle: 'איך להשתמש באתר הזה',
     processIntro: 'האתר לא מבקש שתאמינו לי. הוא נותן לכם דרך לפגוש, לפתוח מקור, לבדוק ולהחליט לאן להמשיך.',
@@ -37,18 +38,18 @@ const copy = {
   },
   en: {
     dir: 'ltr',
-    eyebrow: 'MEDIA IS THE STORY · VERIFIED LIFE ALBUM',
-    title: 'Do not read about the life. Meet it in frames.',
-    intro: 'This route connects the person, service, public voice, StartOn, music and research through original media and sources you can open and check.',
+    eyebrow: 'My life album · 1990 to today',
+    title: 'Life is never a straight line.',
+    intro: 'Start in the neighborhood where I grew up, join me on stage or hear why I returned to Jesse Cohen.',
     chapters: {
-      origin: ['01', 'ORIGIN', 'The person before the system', 'Kharkiv → Bat Yam → Holon'],
-      service: ['02', 'SERVICE', 'Responsibility in uniform and beyond', 'Security · police · leadership'],
-      starton: ['03', 'STARTON', 'From story to action', 'Opportunity for young people'],
-      music: ['04', 'MUSIC', 'Voice, stage and collaboration', 'Creation that remains'],
-      voice: ['05', 'PUBLIC VOICE', 'Enter the conversation', 'Interviews · posts · dialogue'],
-      research: ['06', 'RESEARCH', 'Ask, check, build', 'Public memory and tools'],
-      impact: ['07', 'IMPACT', 'When the work travels', 'Distribution · audience · traces'],
-      now: ['08', 'NOW', 'The chapter still being written', '7YA · action · contact']
+      origin: ['ORIGIN', 'The person before the system', 'Kharkiv → Bat Yam → Holon'],
+      service: ['SERVICE', 'Responsibility in uniform and beyond', 'Security · police · leadership'],
+      starton: ['STARTON', 'From story to action', 'Opportunity for young people'],
+      music: ['MUSIC', 'Voice, stage and collaboration', 'Creation that remains'],
+      voice: ['PUBLIC VOICE', 'Enter the conversation', 'Interviews · posts · dialogue'],
+      research: ['RESEARCH', 'Ask, check, build', 'Public memory and tools'],
+      impact: ['IMPACT', 'When the work travels', 'Distribution · audience · traces'],
+      now: ['NOW', 'The chapter still being written', '7YA · action · contact']
     },
     processTitle: 'How to use this site',
     processIntro: 'The site does not ask you to believe me. It gives you a way to meet, open a source, check and choose where to go next.',
@@ -65,18 +66,18 @@ const copy = {
   },
   ru: {
     dir: 'ltr',
-    eyebrow: 'MEDIA IS THE STORY · ПРОВЕРЕННЫЙ АЛЬБОМ ЖИЗНИ',
-    title: 'Не читайте о жизни. Встретьте её в кадрах.',
-    intro: 'Этот маршрут соединяет человека, службу, публичный голос, StartOn, музыку и исследования через оригинальные материалы и проверяемые источники.',
+    eyebrow: 'Мой альбом · с 1990 года по сегодня',
+    title: 'Жизнь не идёт по прямой.',
+    intro: 'Загляните в район, где я вырос, выйдите со мной на сцену или узнайте, почему я вернулся в Джесси Коэн.',
     chapters: {
-      origin: ['01', 'ИСТОКИ', 'Человек до системы', 'Харьков → Бат-Ям → Холон'],
-      service: ['02', 'СЛУЖБА', 'Ответственность в форме и за её пределами', 'Безопасность · полиция · лидерство'],
-      starton: ['03', 'STARTON', 'От истории к действию', 'Возможности для молодёжи'],
-      music: ['04', 'МУЗЫКА', 'Голос, сцена и сотрудничество', 'Творчество, которое остаётся'],
-      voice: ['05', 'ПУБЛИЧНЫЙ ГОЛОС', 'Войти в разговор', 'Интервью · посты · диалог'],
-      research: ['06', 'ИССЛЕДОВАНИЯ', 'Спросить, проверить, построить', 'Память и инструменты'],
-      impact: ['07', 'ВЛИЯНИЕ', 'Когда работа выходит наружу', 'Распространение · аудитория · следы'],
-      now: ['08', 'СЕЙЧАС', 'Глава всё ещё пишется', '7YA · действие · связь']
+      origin: ['ИСТОКИ', 'Человек до системы', 'Харьков → Бат-Ям → Холон'],
+      service: ['СЛУЖБА', 'Ответственность в форме и за её пределами', 'Безопасность · полиция · лидерство'],
+      starton: ['STARTON', 'От истории к действию', 'Возможности для молодёжи'],
+      music: ['МУЗЫКА', 'Голос, сцена и сотрудничество', 'Творчество, которое остаётся'],
+      voice: ['ПУБЛИЧНЫЙ ГОЛОС', 'Войти в разговор', 'Интервью · посты · диалог'],
+      research: ['ИССЛЕДОВАНИЯ', 'Спросить, проверить, построить', 'Память и инструменты'],
+      impact: ['ВЛИЯНИЕ', 'Когда работа выходит наружу', 'Распространение · аудитория · следы'],
+      now: ['СЕЙЧАС', 'Глава всё ещё пишется', '7YA · действие · связь']
     },
     processTitle: 'Как пользоваться сайтом',
     processIntro: 'Сайт не просит верить Игорю. Он даёт путь: встретить, открыть источник, проверить и выбрать следующий шаг.',
@@ -93,18 +94,18 @@ const copy = {
   },
   ar: {
     dir: 'rtl',
-    eyebrow: 'MEDIA IS THE STORY · ألبوم حياة موثق',
-    title: 'لا تقرأ عن الحياة. قابلها في الإطارات.',
-    intro: 'يربط هذا المسار بين الإنسان والخدمة والصوت العام وStartOn والموسيقى والبحث عبر مواد أصلية ومصادر يمكن فتحها والتحقق منها.',
+    eyebrow: 'ألبوم حياتي · من 1990 إلى اليوم',
+    title: 'الحياة لا تسير في خط مستقيم.',
+    intro: 'ابدأ من الحي الذي نشأت فيه، أو رافقني إلى المسرح، أو اسمع لماذا عدت إلى جيسي كوهين.',
     chapters: {
-      origin: ['01', 'البداية', 'الإنسان قبل النظام', 'خاركوف ← بات يام ← حولون'],
-      service: ['02', 'الخدمة', 'المسؤولية بالزي وخارجه', 'الأمن · الشرطة · القيادة'],
-      starton: ['03', 'STARTON', 'من القصة إلى الفعل', 'فرص للشباب'],
-      music: ['04', 'الموسيقى', 'الصوت والمسرح والتعاون', 'إبداع يبقى'],
-      voice: ['05', 'الصوت العام', 'الدخول إلى الحوار', 'مقابلات · منشورات · حوار'],
-      research: ['06', 'البحث', 'اسأل، تحقّق، ابنِ', 'ذاكرة عامة وأدوات'],
-      impact: ['07', 'الأثر', 'حين يخرج العمل إلى الناس', 'توزيع · جمهور · آثار'],
-      now: ['08', 'الآن', 'فصل ما زال يُكتب', '7YA · فعل · تواصل']
+      origin: ['البداية', 'الإنسان قبل النظام', 'خاركوف ← بات يام ← حولون'],
+      service: ['الخدمة', 'المسؤولية بالزي وخارجه', 'الأمن · الشرطة · القيادة'],
+      starton: ['STARTON', 'من القصة إلى الفعل', 'فرص للشباب'],
+      music: ['الموسيقى', 'الصوت والمسرح والتعاون', 'إبداع يبقى'],
+      voice: ['الصوت العام', 'الدخول إلى الحوار', 'مقابلات · منشورات · حوار'],
+      research: ['البحث', 'اسأل، تحقّق، ابنِ', 'ذاكرة عامة وأدوات'],
+      impact: ['الأثر', 'حين يخرج العمل إلى الناس', 'توزيع · جمهور · آثار'],
+      now: ['الآن', 'فصل ما زال يُكتب', '7YA · فعل · تواصل']
     },
     processTitle: 'كيف تستخدم الموقع',
     processIntro: 'الموقع لا يطلب منك أن تصدقني. إنه يمنحك طريقاً للقاء وفتح المصدر والتحقق واختيار الخطوة التالية.',
@@ -404,7 +405,7 @@ const scenes = [
       he: ['השיחה עדיין פתוחה', 'גם אתר אישי צריך להשאיר מקום לתגובה ולמפגש'],
       en: ['The conversation stays open', 'A personal site should leave room for response and encounter'],
       ru: ['Разговор продолжается', 'Личный сайт должен оставлять место для ответа и встречи'],
-      ar: ['الحوار ما زال مفتوحاً', 'الموقع الشخصي должен оставлять место للرد والвстречи']
+      ar: ['الحوار ما زال مفتوحاً', 'هنا مجال للرد واللقاء']
     }
   }
 ];
@@ -697,7 +698,7 @@ const streamScenes = [
     he: ['SUPERNOAH · חזרה', 'המסלול חוזר תמיד מן הרעיון אל האדם.'],
     en: ['SUPERNOAH · Return', 'The route always returns from the idea to the person.'],
     ru: ['SUPERNOAH · Возвращение', 'Маршрут всегда возвращается от идеи к человеку.'],
-    ar: ['SUPERNOAH · Возвращение', 'المسار يعود دائماً من الفكرة إلى الإنسان.']
+    ar: ['SUPERNOAH · العودة', 'المسار يعود دائماً من الفكرة إلى الإنسان.']
   }),
   streamItem('origin', '/assets/us-archive-20261209/welcome-1200.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
     he: ['אמריקה · כניסה לארכיון', 'פריים מתוך שכבת מיאמי וארצות הברית במסע החיים.'],
@@ -828,18 +829,18 @@ function renderArchive(locale, archiveRecords) {
     '<button type="button" class="life-archive-filter" data-life-archive-filter="' + key + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
     escapeHtml(c.filters[key]) + '</button>'
   ).join('');
-  const cards = archiveRecords.map((record, index) => {
-    const title = record['caption_' + locale] || record.caption_en || record.alt || record.id;
+  const cards = archiveRecords.map((record) => {
+    const title = record['caption_' + locale] || record.caption_en || (locale === 'he' && record.alt) || record.id;
     const chapter = archiveChapterFor(record);
     const source = record.source || record.src;
-    const href = source.startsWith('/') ? localizePath(locale, source) : source;
+    const href = source.startsWith('/') && !source.startsWith('/assets/') ? localizePath(locale, source) : source;
     const rights = c.rights[record.rights] || c.rights['external-citation'];
     const kind = c.kinds[record.kind] || String(record.kind || '').toUpperCase();
     const date = record.date ? c.dated + record.date : c.undated;
     const note = record.rights === 'owned' ? c.noteOwned : record.rights === 'cc0' ? c.noteOpen : c.noteExternal;
     const credit = record.credit ? '<small class="life-archive-card-credit">' + escapeHtml(record.credit) + '</small>' : '';
     return '<a class="life-archive-card" data-life-archive-card data-archive-chapter="' + chapter + '" data-archive-id="' + escapeHtml(record.id) + '" href="' + escapeHtml(href) + '"' + (href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
-      '<span class="life-archive-card-media"><img src="' + escapeHtml(record.src) + '" alt="' + escapeHtml(title) + '" loading="' + (index < 3 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
+      '<span class="life-archive-card-media"><img src="' + escapeHtml(record.src) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></span>' +
       '<span class="life-archive-card-body"><small>' + escapeHtml(rights + ' · ' + kind + ' · ' + date) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span>' + credit + '<em>' + escapeHtml(c.source) + ' ↗</em></span>' +
       '</a>';
   }).join('');
@@ -855,12 +856,12 @@ function renderArchive(locale, archiveRecords) {
 
 function renderStream(locale, streamRecords) {
   const c = streamCopy[locale];
-  const cards = streamRecords.map((item, index) => {
+  const cards = streamRecords.map((item) => {
     const [title, note] = textFor(item, locale);
     const href = escapeHtml(item.href.startsWith('/') ? localizePath(locale, item.href) : item.href);
     const external = item.href.startsWith('http');
     return '<a class="life-media-stream-card" href="' + href + '"' + (external ? ' target="_blank" rel="noreferrer"' : '') + '>' +
-      '<span class="life-media-stream-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
+      '<span class="life-media-stream-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></span>' +
       '<span class="life-media-stream-body"><small>' + escapeHtml(item.source) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(external ? c.external : c.internal) + '</em></span>' +
       '</a>';
   }).join('');
@@ -991,17 +992,29 @@ function renderVisitorRoutes(locale) {
     escapeHtml(heading) + '</h3><div class="life-visitor-grid">' + links + '</div></nav>';
 }
 
+// The narrative has seven chapters. Keep all eight original deep links:
+// music and research are two parts of the same creative chapter.
+const sections = [['origin'], ['service'], ['impact'], ['voice'], ['starton'], ['music', 'research'], ['now']];
+const albumChapters = {
+  he: ['התחלה','שירות ומסע','רגעים ששינו הכול','הקול הציבורי','להחזיר לחברה','בתוך הראש שלי','הפרק הבא'],
+  en: ['Beginnings','Service and travel','Turning points','My public voice','Giving back','Inside my mind','The next chapter'],
+  ru: ['Начало','Служба и путь','Поворотные моменты','Мой голос','Помогать другим','Мои мысли','Следующая глава'],
+  ar: ['البداية','الخدمة والرحلة','لحظات غيّرت كل شيء','صوتي العام','العطاء للمجتمع','داخل أفكاري','الفصل التالي']
+};
+
 function block(locale, archiveRecords, streamRecords, routeScenes) {
   const c = copy[locale];
-  const chapterKeys = Object.keys(c.chapters);
-  const chapterNav = chapterKeys.map((key) => {
-    const item = c.chapters[key];
-    return '<a href="#life-media-' + key + '"><span>' + item[0] + '</span><strong>' + item[1] + '</strong></a>';
-  }).join('') + '<a href="#life-media-stream"><span>∞</span><strong>' + escapeHtml(streamCopy[locale].nav) + '</strong></a><a href="#life-media-archive"><span>+</span><strong>' + escapeHtml(archiveCopy[locale].nav) + '</strong></a>';
+  const chapters = albumChapters[locale];
+  const chapterNav = sections.map(([key], index) =>
+    '<a href="#life-media-' + key + '"><span>0' + (index + 1) + '</span><strong>' +
+    escapeHtml(chapters[index]) + '</strong></a>'
+  ).join('') + '<a href="#life-media-stream"><span>∞</span><strong>' + escapeHtml(streamCopy[locale].nav) + '</strong></a><a href="#life-media-archive"><span>+</span><strong>' + escapeHtml(archiveCopy[locale].nav) + '</strong></a>';
 
-  const lanes = chapterKeys.map((key) => {
+  const renderLane = (key, chapter, position) => {
     const meta = c.chapters[key];
-    const cards = routeScenes.filter((scene) => scene.chapter === key).map((scene, index) => {
+    const label = key === 'music' ? chapters[chapter] + ' · ' + meta[0] : position ? meta[0] : chapters[chapter];
+    const number = '0' + (chapter + 1);
+    const cards = routeScenes.filter((scene) => scene.chapter === key).map((scene) => {
       const [title, note] = textFor(scene, locale);
       const imageLoading = 'lazy';
       const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
@@ -1012,21 +1025,32 @@ function block(locale, archiveRecords, streamRecords, routeScenes) {
         '</a>';
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
-      '<header class="life-media-lane-head"><span>' + meta[0] + '</span><div><p>' + escapeHtml(meta[1]) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[2]) + '</h3><small>' + escapeHtml(meta[3]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
+      '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
       '<div class="life-media-grid">' + cards + '</div></section>';
-  }).join('');
+  };
+  const lanes = sections.map((keys, chapter) =>
+    '<div data-life-chapter="' + (chapter + 1) + '">' +
+    keys.map((key, position) => renderLane(key, chapter, position)).join('') + '</div>'
+  ).join('');
 
   const stream = renderStream(locale, streamRecords);
   const archive = renderArchive(locale, archiveRecords);
+  // Keep all eight lanes in the main flow. The two longer collections
+  // retain their IDs, navigation links, existing hash handler and copy.
+  const more = (label, size, content) =>
+    '<details class="seven-compact-fold" data-life-more><summary>' + escapeHtml(label) +
+    ' (' + size + ')</summary><div class="seven-compact-content">' + content + '</div></details>';
   const process = c.process.map((step) => '<a class="life-process-step" href="' + escapeHtml(localizePath(locale, step[4])) + '"><span>' + step[0] + '</span><strong>' + escapeHtml(step[1]) + '</strong><h3>' + escapeHtml(step[2]) + '</h3><p>' + escapeHtml(step[3]) + '</p><b>↗</b></a>').join('');
   const footerLinks = c.footerLinks.map((item) => '<a href="' + escapeHtml(localizePath(locale, item[1])) + '">' + escapeHtml(item[0]) + ' <b>↗</b></a>').join('');
 
   return '<section class="life-media-route" data-life-media-route id="life-media-route" dir="' + c.dir + '" aria-labelledby="life-media-route-title">' +
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
-      '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
-      '<div class="life-media-lanes">' + lanes + '</div>' + stream + archive +
-      '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
+      '<nav class="life-media-chapters" aria-labelledby="life-media-route-title">' + chapterNav + '</nav>' +
+      '<div class="life-media-lanes">' + lanes + '</div>' +
+      more(streamCopy[locale].nav, streamRecords.length, stream) +
+      more(archiveCopy[locale].nav, archiveRecords.length, archive) +
+      '<section class="life-process" aria-labelledby="life-process-title"><header><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
       '<footer class="life-media-footer"><h2>' + escapeHtml(c.footerTitle) + '</h2><div>' + footerLinks + '</div></footer>' +
     '</div></section>';
 }
@@ -1054,9 +1078,25 @@ export async function installLifeMediaRoute(output) {
   const sceneSources = new Set(routeScenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
   const sceneImages = new Set(routeScenes.map((scene) => scene.image));
   const archiveOrder = ['origin', 'service', 'starton', 'music', 'voice', 'now'];
-  const archiveRecords = (manifest.records || [])
-    .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
-    .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
+  const archiveRecords = [];
+  const archiveImages = new Set(sceneImages);
+  const archiveHashes = new Set();
+  for (const record of manifest.records || []) {
+    if (!record || typeof record.src !== 'string' || !record.src.startsWith('/assets/') ||
+        sceneSources.has(record.source) || archiveImages.has(record.src) ||
+        !['owned', 'external-citation', 'cc0'].includes(record.rights) ||
+        (record.sha256 && archiveHashes.has(record.sha256))) continue;
+    const relative = record.src.slice(1);
+    if (relative.split('/').some(part => !part || part === '.' || part === '..') || /[?#\\%]/.test(relative)) continue;
+    if (record.source && !/^(?:https:\/\/[^/]|\/(?!\/))/.test(record.source)) continue;
+    if (!shouldCopyPublicSource(process.cwd(), path.join(process.cwd(), relative))) continue;
+    const target = await fs.stat(path.join(output, relative)).catch(() => null);
+    if (!target?.isFile() || target.size === 0) continue;
+    archiveImages.add(record.src);
+    if (record.sha256) archiveHashes.add(record.sha256);
+    archiveRecords.push(record);
+  }
+  archiveRecords.sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
   const usedRouteImages = new Set([...routeScenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
   const usedRouteSources = new Set([...sceneSources, ...archiveRecords.map(record => record.source).filter(source => typeof source === 'string' && source.startsWith('http'))]);
   // Never link private or withheld archive derivatives, even when tracked in Git.
@@ -1072,6 +1112,73 @@ export async function installLifeMediaRoute(output) {
     if (item.href?.startsWith('http')) usedRouteSources.add(item.href);
     streamRecords.push(item);
   }
+  // Reuse only the public projection, not the raw source registry. Match a
+  // publication to its own existing, shipped poster (never a generic portrait).
+  // Localized editorial titles are keyed by reviewed recording, never by position.
+  // An arbitrary public record does not grant permission to show its poster.
+  const recordings = new Map([
+    ['U2d_hulZAC0', {
+      en:'Igor Vepretski and Fredi Moskovich on young people at risk',
+      ru:'Игорь Вепрецкий и Фреди Москович о подростках в группе риска',
+      ar:'إيغور فيبريتسكي وفريدي موسكوفيتش يتحدثان عن الشباب المعرّضين للخطر'
+    }],
+    ['pGABP5n6DnM', {
+      en:'Igor Vepretski on how crises shape a leader',
+      ru:'Игорь Вепрецкий о том, как кризисы формируют лидера',
+      ar:'إيغور فيبريتسكي عن دور الأزمات في تشكيل شخصية القائد'
+    }]
+  ]);
+  const videoId = (url) => {
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'https:') return null;
+      const host = u.hostname.toLowerCase();
+      let id = null;
+      if (host === 'youtu.be') id = u.pathname.split('/')[1];
+      if (['youtube.com','www.youtube.com','m.youtube.com'].includes(host)) {
+        id = u.pathname === '/watch' ? u.searchParams.get('v') :
+          /^\/(?:shorts|live)\/([^/]+)/.exec(u.pathname)?.[1];
+      }
+      return /^[\w-]{11}$/.test(id || '') ? id : null;
+    } catch { return null; }
+  };
+  const usedVideos = new Set([...routeScenes.map(s=>s.href), ...archiveRecords.map(r=>r.source),
+    ...streamRecords.map(s=>s.href)].map(videoId).filter(Boolean));
+  const publicLedgerPath = path.join(output, 'knowledge', 'master-public-record-20260918.json');
+  const ledger = await fs.readFile(publicLedgerPath, 'utf8').then(JSON.parse).catch(error => {
+    if (error.code === 'ENOENT') return {records:[]};
+    throw error;
+  });
+  let rediscovered = 0;
+  const note = {
+    he:'כותרת הפרסום המקורי. לצפייה בקטע המלא פתחו את המקור.',
+    en:'Watch the full recording on YouTube.',
+    ru:'Смотреть полную запись на YouTube.',
+    ar:'شاهد التسجيل الكامل على يوتيوب.'
+  };
+  for (const record of ledger.records || []) {
+    if (rediscovered === recordings.size) break;
+    if (record.political !== false || !record.title || typeof record.title !== 'string') continue;
+    const id = videoId(record.url);
+    if (!recordings.has(id) || usedVideos.has(id)) continue;
+    let poster;
+    for (const dir of ['recordings','personal-moments-20261204']) {
+      for (const ext of ['webp','jpg','png']) {
+        const relative = 'assets/' + dir + '/' + id + '.' + ext;
+        if (usedRouteImages.has('/'+relative) || !shouldCopyPublicSource(process.cwd(),path.join(process.cwd(),relative))) continue;
+        const stat = await fs.stat(path.join(output,relative)).catch(()=>null);
+        if (stat?.isFile() && stat.size > 0) { poster = '/'+relative; break; }
+      }
+      if (poster) break;
+    }
+    if (!poster) continue;
+    const text = Object.fromEntries(locales.map(locale => [locale, [locale === 'he' ? record.title : recordings.get(id)[locale], note[locale]]]));
+    streamRecords.push({chapter:'voice', image:poster, href:record.url,source:'YouTube · '+(record.publisher || 'original publication'),text});
+    usedVideos.add(id);
+    usedRouteImages.add(poster);
+    rediscovered++;
+  }
+  console.log('LIFE_MEDIA_REDISCOVERED: ' + rediscovered + ' public recordings with matching local posters');
   console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
 
   await fs.copyFile(sourceStyle, targetStyle);
@@ -1083,21 +1190,26 @@ export async function installLifeMediaRoute(output) {
     const file = path.join(output, locale === 'he' ? 'index.html' : locale + '/index.html');
     let html = await fs.readFile(file, 'utf8');
     if (!html.includes('data-life-media-route')) {
-      const markers = ['<section class="story" id="story"', '<details class="home-deep-archive"'];
-      const marker = markers.find((candidate) => html.includes(candidate));
-      const markerIndex = marker ? html.indexOf(marker) : -1;
-      if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, routeScenes) + html.slice(markerIndex);
-      // Put the visitor's four media-led paths immediately after the real portrait.
-      const hero = /<section\b[^>]*\bid=["']home["'][^>]*>[\s\S]*?<\/section>/i;
-      if (!hero.test(html)) throw new Error('Cinematic portal missing hero for ' + locale);
-      html = html.replace(hero, match => match + renderVisitorRoutes(locale));
+      const main = html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
+      if (!main) throw new Error('Missing main for ' + locale);
+      const body = main[2];
+      const children = topLevelChildren(body);
+      const hero = children.find(({opening}) => /^<section\b/i.test(opening) && /\sid=["']home["']/i.test(opening));
+      // Never insert at the legacy story marker inside a closed disclosure.
+      const archive = children.find(({opening}) => /^<details\b/i.test(opening) && /\sdata-home-deep-archive\b/i.test(opening));
+      if (!hero || !archive || hero.end > archive.start) {
+        throw new Error('Invalid homepage boundaries for ' + locale);
+      }
+      const next = body.slice(0, hero.end) + renderVisitorRoutes(locale) +
+        body.slice(hero.end, archive.start) + block(locale, archiveRecords, streamRecords, routeScenes) +
+        body.slice(archive.start);
+      html = html.replace(main[0], () => main[1] + next + main[3]);
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=5" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=6" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
-      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=3" data-life-media-route-script defer></script></body>');
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=4" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }

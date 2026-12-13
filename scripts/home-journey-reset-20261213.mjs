@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { topLevelChildren } from './compact-personal-experience.mjs';
 
 const styleName = 'home-journey-reset-20261213.css';
 const locales = ['he', 'en', 'ru', 'ar'];
@@ -121,15 +122,50 @@ function reframe(html, locale) {
   const mainMatch = html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
   if (!mainMatch) throw new Error('Home reframe missing main for ' + locale);
   const current = mainMatch[2];
-  const hero = matchOne(current, /<section\b[^>]*\bid=["']home["'][^>]*>[\s\S]*?<\/section>/i, 'hero');
+  // The hero contains nested sections. Moving a fragment of it breaks the
+  // outer nav and causes unrelated sections to escape the archive.
+  const heroes = topLevelChildren(current).filter(({opening}) =>
+    /^<section\b/i.test(opening) && /\sid=["']home["']/i.test(opening));
+  if (heroes.length !== 1) throw new Error('Expected one main hero for ' + locale);
+  const hero = current.slice(heroes[0].start, heroes[0].end);
   const album = matchOne(current, /<nav\b[^>]*class=["'][^"']*life-album-index[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, 'life album index');
   const firstPerson = matchOne(current, /<section\b[^>]*class=["'][^"']*first-person-video[^"']*["'][^>]*>[\s\S]*?<\/section>/i, 'first person video');
-  const moments = matchOne(current, /<section\b[^>]*class=["'][^"']*personal-moments[^"']*["'][^>]*>[\s\S]*?<\/section>/i, 'personal moments');
+  // The public feed subscription is nested inside personal-moments.
+  // Preserve the complete top-level element rather than stopping at its first closing section.
+  // The real build nests personal moments inside a compact disclosure. Walk
+  // complete element boundaries and move the intact section, not its wrapper.
+  const momentSections = [];
+  function findMoments(source) {
+    for (const {start,end,opening} of topLevelChildren(source)) {
+      const element=source.slice(start,end);
+      if (/^<section\b/i.test(opening) && /\sclass=["'][^"']*\bpersonal-moments\b[^"']*["']/i.test(opening)) {
+        momentSections.push(element); continue;
+      }
+      if (!element.includes('personal-moments') || /^<(script|style|textarea)\b/i.test(opening)) continue;
+      const close=element.lastIndexOf('</');
+      if(close>=opening.length) findMoments(element.slice(opening.length,close));
+    }
+  }
+  findMoments(current);
+  if (momentSections.length !== 1) throw new Error('Expected one personal moments section for ' + locale);
+  const moments = momentSections[0];
   let remainder = current;
   for (const fragment of [hero, album, firstPerson, moments]) remainder = remainder.replace(fragment, '');
-  const archive = '<details class="home-deep-archive" data-home-deep-archive><summary><span>' + copy[locale].archiveLabel + '</span><small>' + copy[locale].archiveText + '</small></summary><div class="home-deep-archive-body">' + remainder + '</div></details>';
-  const next = mainMatch[1] + hero + album + firstPerson + moments + block(locale) + archive + mainMatch[3];
-  return html.replace(mainMatch[0], next);
+  // Preserve the existing top-level service, editorial, and media surfaces.
+  // Only group the legacy disclosures. Do not move a nested card on its own.
+  const highlights = [];
+  const folds = topLevelChildren(remainder).filter(({opening}) =>
+    /^<details\b/i.test(opening) && /\bseven-compact-fold\b/.test(opening));
+  let cursor = 0;
+  const deferred = folds.map(({start, end}) => {
+    highlights.push(remainder.slice(cursor, start));
+    cursor = end;
+    return remainder.slice(start, end);
+  });
+  highlights.push(remainder.slice(cursor));
+  const archive = '<details class="home-deep-archive" data-home-deep-archive><summary><span>' + copy[locale].archiveLabel + '</span><small>' + copy[locale].archiveText + '</small></summary><div class="home-deep-archive-body">' + deferred.join('') + '</div></details>';
+  const next = mainMatch[1] + hero + album + firstPerson + moments + block(locale) + archive + highlights.join('') + mainMatch[3];
+  return html.replace(mainMatch[0], () => next);
 }
 
 export async function installPersonalLifeRoute(output) {

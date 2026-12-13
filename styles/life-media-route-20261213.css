@@ -705,3 +705,42 @@ body.home-page .life-media-card-body{min-height:0;overflow-wrap:anywhere}
 @media(max-width:620px){body.home-page .life-visitor-routes{padding-inline:0}body.home-page .life-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.home-page .life-visitor-link{min-height:210px;border-radius:13px}body.home-page .life-visitor-copy{padding:.7rem!important}body.home-page .life-visitor-copy strong{font-size:1.15rem}body.home-page .life-visitor-copy>span{font-size:.8rem}body.home-page .life-visitor-arrow{width:32px;height:32px;inset-block-start:8px;inset-inline-end:8px}body.home-page .life-media-grid{grid-template-columns:1fr}body.home-page .life-media-card:first-child{grid-column:auto}body.home-page .life-media-route-inner{width:min(100% - 1.1rem,1240px)}}
 @media(max-width:360px){body.home-page .life-visitor-grid{grid-template-columns:1fr}body.home-page .life-visitor-link{min-height:200px}}
 @media(prefers-reduced-motion:reduce){body.home-page .life-visitor-frame{transition:none!important;transform:none!important}body.home-page .life-media-card{transition:none!important;transform:none!important}}
+
+/* Editorial archive: visible, searchable, mobile-first, no decorative empty space. */
+.life-media-route .life-archive-searchbar{display:flex;align-items:stretch;gap:.65rem;margin-block:1.35rem .6rem;max-width:46rem}
+.life-media-route .life-archive-search{min-width:0;flex:1;min-height:48px;padding:.75rem 1rem;background:#151b18;color:#f4f0e7;border:1px solid #777b72;border-radius:4px;font:inherit;font-size:16px}
+.life-media-route .life-archive-search::placeholder{color:#b9bcb2}
+.life-media-route .life-archive-search:focus-visible,.life-media-route a:focus-visible,.life-media-route button:focus-visible{outline:2px solid #d3a461;outline-offset:3px}
+.life-media-route .life-archive-searchbar button:disabled{opacity:.5;cursor:default}
+.life-media-route .life-archive-empty{padding:1.2rem;border:1px solid #777b72;color:#f4f0e7}
+.life-media-route .life-archive-empty[hidden],.life-media-route .life-archive-card[hidden]{display:none!important}
+.life-media-route [id]{scroll-margin-block-start:6rem}
+.life-media-route .life-media-card-body,.life-media-route .life-archive-card-body,.life-media-route .life-media-stream-body{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){
+ .life-media-route .life-archive-searchbar{gap:.4rem}
+ .life-media-route .life-archive-card-body,.life-media-route .life-media-card-body{min-height:0;padding:1rem}
+ .life-media-route .life-media-stream-body{min-height:0}
+ .life-media-route .life-archive-controls{max-width:100%;overscroll-behavior-inline:contain}
+}
+@media(prefers-reduced-motion:reduce){
+ .life-media-route *,.life-media-route *::before,.life-media-route *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* Vary the lead frame without changing reading or tab order. */
+body.home-page .life-media-route [data-life-chapter]{min-inline-size:0}
+body.home-page .life-media-route .life-media-chapters a{white-space:normal;min-inline-size:9rem}
+body.home-page .life-media-route .life-media-chapters strong{line-height:1.35}
+body.home-page .life-media-route [data-life-more]{width:100%;max-width:100%;margin-block:1rem}
+body.home-page .life-media-route [data-life-more]>summary{cursor:pointer;min-height:48px}
+body.home-page .life-media-route [data-life-more]>summary:focus-visible{outline:2px solid #d3a461;outline-offset:4px}
+@media(min-width:901px){
+ body.home-page .life-media-route [data-life-chapter] .life-media-card{grid-column:span 6;grid-row:auto}
+ body.home-page .life-media-route :is(#life-media-origin,#life-media-starton) .life-media-card{grid-column:span 4}
+ body.home-page .life-media-route :is(#life-media-origin,#life-media-starton) .life-media-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
+ body.home-page .life-media-route #life-media-service .life-media-card:first-child{grid-column:span 7}
+ body.home-page .life-media-route #life-media-service .life-media-card:last-child{grid-column:span 5}
+ body.home-page .life-media-route #life-media-voice .life-media-card:first-child{grid-column:span 5}
+ body.home-page .life-media-route #life-media-voice .life-media-card:last-child{grid-column:span 7}
+ body.home-page .life-media-route #life-media-music .life-media-card{grid-column:span 4}
+ body.home-page .life-media-route #life-media-music .life-media-card-media{aspect-ratio:16/9}
+}
