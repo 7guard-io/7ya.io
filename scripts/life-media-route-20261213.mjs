@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { topLevelChildren } from './compact-personal-experience.mjs';
 import { shouldCopyPublicSource } from './public-registry-output.mjs';
+import {selectEditorialMoments} from './life-editorial-moments-20261213.mjs';
 
 const styleName = 'life-media-route-20261213.css';
 const scriptName = 'life-media-archive-20261213.js';
@@ -979,6 +980,12 @@ export function selectFurtherVideos(rows, usedUrls) {
   });
 }
 
+const editorialMetricLabels={
+ he:{views:'צפיות',plays:'הפעלות',likes:'לייקים',comments:'תגובות',shares:'שיתופים',reactions:'תגובות רגשיות',likes_reactions:'תגובות רגשיות',impressions:'חשיפות',reach:'הגעה',saves:'שמירות'},
+ en:{views:'views',plays:'plays',likes:'likes',comments:'comments',shares:'shares',reactions:'reactions',likes_reactions:'reactions',impressions:'impressions',reach:'reach',saves:'saves'},
+ ru:{views:'просмотры',plays:'воспроизведения',likes:'лайки',comments:'комментарии',shares:'репосты',reactions:'реакции',likes_reactions:'реакции',impressions:'показы',reach:'охват',saves:'сохранения'},
+ ar:{views:'مشاهدات',plays:'مرات التشغيل',likes:'إعجابات',comments:'تعليقات',shares:'مشاركات',reactions:'تفاعلات',likes_reactions:'تفاعلات',impressions:'مرات الظهور',reach:'الوصول',saves:'عمليات حفظ'}
+};
 export function renderAdditionalPublications(locale, items) {
   if(!items.length)return '';
   const c=publicationCopy[locale];
@@ -988,6 +995,7 @@ export function renderAdditionalPublications(locale, items) {
       (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
       '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
       (Number.isFinite(item.views)&&item.observed?'<p class="life-publication-observation"><strong dir="ltr">'+new Intl.NumberFormat(locale).format(item.views)+'</strong> '+escapeHtml(meta[3])+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
+      (item.observed&&item.metrics&&Object.keys(item.metrics).length?'<p class="life-publication-observation">'+Object.entries(item.metrics).map(([key,value])=>'<strong dir="ltr">'+new Intl.NumberFormat(locale).format(value)+'</strong> '+escapeHtml(editorialMetricLabels[locale][key]||key)).join(' · ')+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
       (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
       '<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c[1])+' ↗</a></div></article>'
   ).join('')+'</div></div>';
@@ -1326,6 +1334,8 @@ export async function installLifeMediaRoute(output) {
   additionalPublications.push(...selectPublicDistribution(distributionLedger,verified,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   const impact=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','impact-public-posts-20261205.json'),'utf8')).records;
   additionalPublications.push(...selectFurtherVideos(impact,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
+  const socialCorpus=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','social-corpus-20260918.json'),'utf8')).moments;
+  additionalPublications.push(...selectEditorialMoments(socialCorpus,distributionLedger,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });

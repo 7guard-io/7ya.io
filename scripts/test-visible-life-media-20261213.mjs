@@ -38,6 +38,7 @@ test('documentary media is outside the collapsed archive in all four languages',
     for (const name of ['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json','master-public-record-20260918.json','verified-public-media-20261204.json','impact-public-posts-20261205.json']) {
       await fs.writeFile(path.join(root,'knowledge',name),JSON.stringify({records:[]}));
     }
+    await fs.writeFile(path.join(root,'knowledge','social-corpus-20260918.json'),JSON.stringify({moments:[{id:'facebook-russian-identity-statusim-2023',title:'Public source fixture',platform:'Facebook',url:'https://www.facebook.com/example/posts/12345',owned:false,archive_only:false},{id:'facebook-left-police-20230701',title:'Private source fixture',platform:'Facebook',url:'https://www.facebook.com/example/posts/67890',owned:true,archive_only:true}]}));
     process.chdir(root);
     await installLifeMediaRoute(output);
     await installLifeMediaRoute(output);
@@ -49,6 +50,8 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.equal((html.match(/data-life-media-route id=/g)||[]).length,1);
       assert.ok(html.indexOf('class="first-person-video"') < route && route < html.indexOf('class="personal-moments"'), 'album follows the story film and precedes secondary collections: '+locale);
       assert.match(html,/data-archive-id="fixture-public"/);
+      assert.match(html,/data-life-publication="facebook-russian-identity-statusim-2023"/);
+      assert.doesNotMatch(html,/Private source fixture/);
       assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
       assert.ok(html.includes('</nav></section><nav class="life-visitor-routes"'), 'portal follows the whole hero');
       const matches = [...html.matchAll(/<img src="\/assets\/recordings\/U2d_hulZAC0.webp" alt="([^"]+)"/g)];
