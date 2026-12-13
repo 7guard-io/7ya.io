@@ -674,7 +674,58 @@ function renderStream(locale, streamRecords) {
     '</section>';
 }
 
-function block(locale, archiveRecords, streamRecords) {
+
+/* Public release IDs reviewed in the existing source registries.
+ * These are distinct publication objects, not additional unique life events.
+ * No raw Meta export, family post, invented thumbnail or metric is imported. */
+const additionalPublicationLanes = {
+  '2104798440468728':'now','2540787639682821':'now','2880007062346246':'now','1570058141427278':'now',
+  'DZL8R4mIsNx':'music','DTCDBnmjCwg':'research','DXp34xCjA6D':'music','DbsmmH6MJD9':'music','DJP8IEvC4GT':'music',
+  '1747103464':'music','1606899778':'music','1723819112':'music','eIH_vuc1cO0':'voice'
+};
+const publicationCopy = {
+  he:['עוד מהפרסומים שלי','לפרסום המקורי','פתיחת נגן חיצוני','תצוגה מקדימה של הפרסום','הנגן נטען רק לפי בקשה'],
+  en:['More of my original publications','Original publication','Open external player','Original publication preview','Player loads only on request'],
+  ru:['Другие мои публикации','Первоисточник','Открыть внешний плеер','Превью публикации','Плеер загружается только по запросу'],
+  ar:['المزيد من منشوراتي الأصلية','المنشور الأصلي','فتح المشغل الخارجي','معاينة المنشور الأصلي','يتم تحميل المشغل عند الطلب فقط']
+};
+function selectAdditionalPublications(rows, usedUrls) {
+  const seen=new Set(usedUrls);
+  return rows.flatMap(row=>{
+    const chapter=additionalPublicationLanes[row.id];
+    if(!chapter || seen.has(row.url) || !row.title || !row.evidence) return [];
+    let url; try {url=new URL(row.url)} catch {return []}
+    const id=String(row.id);
+    if(url.protocol!=='https:' || url.username || url.password || url.port) return [];
+    let image='',player='';
+    if(row.platform==='Facebook' && /^\d+$/.test(id) && url.hostname==='www.facebook.com' && url.pathname.endsWith('/videos/'+id+'/') && row.evidence.includes('official Facebook video plugin')) {
+      player='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url.href)+'&show_text=false';
+    } else if(row.platform==='Instagram' && /^[A-Za-z0-9_-]+$/.test(id) && url.hostname==='www.instagram.com' && ['/p/'+id+'/','/reel/'+id+'/'].includes(url.pathname) && row.evidence.includes('Official public Instagram embed')) {
+      player=url.href+'embed/';
+    } else if(row.platform==='YouTube' && /^[A-Za-z0-9_-]{11}$/.test(id) && url.href==='https://www.youtube.com/watch?v='+id && row.evidence.includes('decoded and reviewed')) {
+      image='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    } else if(row.platform==='Apple Music' && /^\d+$/.test(id) && url.hostname==='music.apple.com' && url.pathname.endsWith('/'+id) && row.evidence.includes('artwork decoded and reviewed')) {
+      let art;try{art=new URL(row.image)}catch{return []}
+      if(art.protocol!=='https:' || art.hostname!=='is1-ssl.mzstatic.com' || art.username || art.password || art.port) return [];
+      image=art.href;
+    } else return [];
+    seen.add(row.url);
+    return [{id,chapter,title:row.title,platform:row.platform,href:url.href,image,player}];
+  });
+}
+function renderAdditionalPublications(locale, items) {
+  if(!items.length)return '';
+  const c=publicationCopy[locale];
+  return '<div class="life-publications"><h4>'+escapeHtml(c[0])+'</h4><div class="life-publications-grid">'+items.map(item=>
+    '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
+      (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3]+': '+item.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
+      '<div class="life-publication-copy"><small>'+escapeHtml(item.platform)+'</small><h5 dir="auto">'+escapeHtml(item.title)+'</h5>'+
+      (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
+      '<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c[1])+' ↗</a></div></article>'
+  ).join('')+'</div></div>';
+}
+
+function block(locale, archiveRecords, streamRecords, additionalPublications) {
   const c = copy[locale];
   const chapterKeys = Object.keys(c.chapters);
   const chapterNav = chapterKeys.map((key) => {
@@ -696,7 +747,7 @@ function block(locale, archiveRecords, streamRecords) {
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + meta[0] + '</span><div><p>' + escapeHtml(meta[1]) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[2]) + '</h3><small>' + escapeHtml(meta[3]) + '</small></div><b>' + scenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
-      '<div class="life-media-grid">' + cards + '</div></section>';
+      '<div class="life-media-grid">' + cards + '</div>' + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
   }).join('');
 
   const stream = renderStream(locale, streamRecords);
@@ -741,6 +792,9 @@ export async function installLifeMediaRoute(output) {
   }
   console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
 
+  const reviewed = await Promise.all(['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json'].map(async name=>JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge',name),'utf8')).records));
+  const additionalPublications=selectAdditionalPublications(reviewed.flat(),new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href)]));
+  console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
   await fs.copyFile(sourceScript, targetScript);
@@ -754,7 +808,7 @@ export async function installLifeMediaRoute(output) {
       const marker = markers.find((candidate) => html.includes(candidate));
       const markerIndex = marker ? html.indexOf(marker) : -1;
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
-      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords) + html.slice(markerIndex);
+      html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, additionalPublications) + html.slice(markerIndex);
     }
     if (!html.includes('data-life-media-route-style')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=3" data-life-media-route-style></head>');
