@@ -975,10 +975,18 @@ const visitorRoutes = {
 
 function renderVisitorRoutes(locale) {
   const { heading, items } = visitorRoutes[locale];
-  const links = items.map(([title, description, href]) =>
-    '<a class="life-visitor-link" href="' + escapeHtml(localizePath(locale, href)) + '"><strong>' +
+  const frames = [
+    '/assets/personal-hero-20260716/igor-closeup.webp',
+    '/assets/personal-moments-20261204/jRjZjpqAgEw.webp',
+    '/assets/personal-hero-20260716/igor-executive.webp',
+    '/assets/personal-moments-20261204/SOx8DUXFIEw.webp'
+  ];
+  const links = items.map(([title, description, href], index) =>
+    '<a class="life-visitor-link" href="' + escapeHtml(localizePath(locale, href)) + '">' +
+    '<img class="life-visitor-frame" src="' + escapeHtml(frames[index]) + '" alt="" width="640" height="400" loading="lazy" decoding="async">' +
+    '<span class="life-visitor-copy"><small aria-hidden="true">0' + (index + 1) + '</small><strong>' +
     escapeHtml(title) + '</strong><span>' + escapeHtml(description) +
-    '</span><span class="life-visitor-arrow" aria-hidden="true">↗</span></a>').join('');
+    '</span></span><span class="life-visitor-arrow" aria-hidden="true">↗</span></a>').join('');
   return '<nav class="life-visitor-routes" aria-labelledby="life-visitor-title"><h3 id="life-visitor-title">' +
     escapeHtml(heading) + '</h3><div class="life-visitor-grid">' + links + '</div></nav>';
 }
@@ -1016,7 +1024,6 @@ function block(locale, archiveRecords, streamRecords, routeScenes) {
   return '<section class="life-media-route" data-life-media-route id="life-media-route" dir="' + c.dir + '" aria-labelledby="life-media-route-title">' +
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
-      renderVisitorRoutes(locale) +
       '<nav class="life-media-chapters" aria-label="Life Album chapters">' + chapterNav + '</nav>' +
       '<div class="life-media-lanes">' + lanes + '</div>' + stream + archive +
       '<section class="life-process" aria-labelledby="life-process-title"><header><p class="life-media-route-eyebrow">VISITOR PROCESS</p><h2 id="life-process-title">' + escapeHtml(c.processTitle) + '</h2><p>' + escapeHtml(c.processIntro) + '</p></header><div class="life-process-grid">' + process + '</div></section>' +
@@ -1081,6 +1088,10 @@ export async function installLifeMediaRoute(output) {
       const markerIndex = marker ? html.indexOf(marker) : -1;
       if (markerIndex < 0) throw new Error('Life media route missing archive marker for ' + locale);
       html = html.slice(0, markerIndex) + block(locale, archiveRecords, streamRecords, routeScenes) + html.slice(markerIndex);
+      // Put the visitor's four media-led paths immediately after the real portrait.
+      const hero = /<section\b[^>]*\bid=["']home["'][^>]*>[\s\S]*?<\/section>/i;
+      if (!hero.test(html)) throw new Error('Cinematic portal missing hero for ' + locale);
+      html = html.replace(hero, match => match + renderVisitorRoutes(locale));
     }
     if (!html.includes('data-life-media-route-style')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=4" data-life-media-route-style></head>');
