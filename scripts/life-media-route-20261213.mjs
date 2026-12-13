@@ -698,7 +698,8 @@ function block(locale, archiveRecords, streamRecords) {
       '<div class="life-media-grid">' + cards + '</div></section>';
   }).join('');
 
-  const stream = renderStream(locale, streamRecords);\n  const archive = renderArchive(locale, archiveRecords);
+  const stream = renderStream(locale, streamRecords);
+  const archive = renderArchive(locale, archiveRecords);
   const process = c.process.map((step) => '<a class="life-process-step" href="' + escapeHtml(localizePath(locale, step[4])) + '"><span>' + step[0] + '</span><strong>' + escapeHtml(step[1]) + '</strong><h3>' + escapeHtml(step[2]) + '</h3><p>' + escapeHtml(step[3]) + '</p><b>↗</b></a>').join('');
   const footerLinks = c.footerLinks.map((item) => '<a href="' + escapeHtml(localizePath(locale, item[1])) + '">' + escapeHtml(item[0]) + ' <b>↗</b></a>').join('');
 
@@ -724,7 +725,11 @@ export async function installLifeMediaRoute(output) {
   const archiveRecords = (manifest.records || [])
     .filter((record) => record && typeof record.src === 'string' && record.src.startsWith('/assets/') && !sceneSources.has(record.source) && !sceneImages.has(record.src))
     .sort((a, b) => archiveOrder.indexOf(archiveChapterFor(a)) - archiveOrder.indexOf(archiveChapterFor(b)));
-  const usedRouteImages = new Set([...scenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);\n  const streamRecords = streamScenes.filter((item) => item && item.image && !usedRouteImages.has(item.image));\n  console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');\n\n  await fs.copyFile(sourceStyle, targetStyle);
+  const usedRouteImages = new Set([...scenes.map((scene) => scene.image), ...archiveRecords.map((record) => record.src)]);
+  const streamRecords = streamScenes.filter((item) => item && item.image && !usedRouteImages.has(item.image));
+  console.log('LIFE_MEDIA_STREAM: ' + streamRecords.length + ' additional archive assets');
+
+  await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
   await fs.copyFile(sourceScript, targetScript);
   console.log('LIFE_MEDIA_ARCHIVE: ' + archiveRecords.length + ' additional catalog frames');
