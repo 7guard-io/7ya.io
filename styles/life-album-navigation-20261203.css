@@ -66,3 +66,23 @@ body.home-page .life-album-handoff-actions a:focus-visible {outline:3px solid #f
   body.home-page .life-album-handoff-actions {flex-shrink:1}
   body.home-page .life-album-handoff-actions a {flex:1 1 140px;overflow-wrap:anywhere}
 }
+
+/* Recovered Living Public Record: optional era selection, existing chronology unchanged. */
+body.home-page #story .life-period-selector {
+  margin:clamp(16px,3vw,30px) 0; padding:clamp(16px,2.5vw,26px);
+  background:#22231f; border:1px solid #5a554a; border-radius:8px; color:#f1eee6;
+}
+body.home-page #story .life-period-selector h3 {margin:0 0 12px;color:#f1eee6;font-size:1.18rem;letter-spacing:normal}
+body.home-page #story .life-period-buttons {display:flex;flex-wrap:wrap;gap:8px}
+body.home-page #story .life-period-buttons button {
+  min-height:44px; padding:9px 16px; font:inherit; font-weight:650; cursor:pointer;
+  border:1px solid #9a9386; border-radius:5px; background:transparent; color:#f1eee6;
+}
+body.home-page #story .life-period-buttons button[aria-pressed="true"] {background:#dfc18c;color:#171813;border-color:#dfc18c}
+body.home-page #story .life-period-buttons button:focus-visible {outline:3px solid #fff;outline-offset:3px}
+body.home-page #story .life-period-status {margin:10px 0 0;font-size:.85rem;color:#c7c4ba}
+body.home-page #story .story-path > article.chapter[hidden] {display:none!important}
+body.home-page #story .source-shot:has(.life-chapter-source-poster) {position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:0;background:#1c1d1c}
+body.home-page #story .life-chapter-source-poster {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111}
+body.home-page #story .source-shot:has(.life-chapter-source-poster) > span {position:relative;inset:auto;padding:12px;display:block}
+@media(max-width:620px){body.home-page #story .life-period-buttons button {flex:1 1 42%;overflow-wrap:anywhere}}
