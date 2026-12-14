@@ -166,7 +166,7 @@ test('Every canonical page exposes additional exact contextual film sources, wit
       assert.ok(cards.length>=2,prefix+route);
       const ids=cards.map(m=>m[1]);
       if(!route){
-        assert.equal(ids.length,24);
+        assert.equal(ids.length,33);
         const links=[...html.matchAll(/href="#(films-[a-z]+)"/g)].map(m=>m[1]);
         assert.equal(new Set(links).size,8);
         for(const link of links) assert.ok(html.includes('id="'+link+'"'));
@@ -194,12 +194,32 @@ test('Every canonical page exposes additional exact contextual film sources, wit
 
 test('Recovered public portfolio films are available in the intended worlds and preserve source identity',async()=>{
  const routes={
-  journey:["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw"],
-  starton:["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw"],
-  speaker:["R_zfXdJ5URU","HtQtsRF0tmw"],
-  media:["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA","DYGmSk2Pyms","jY4GcUNVOQg"],
-  influence:["5SFPoRsI7U8","2fTGH_s_btw"],
-  create:["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys","DYGmSk2Pyms","jY4GcUNVOQg"]
+  "journey":["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw","xyNS6o07uEo","NX5NHRfDNUQ","fxFAUrb1h0M"],
+  "starton":["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw","NX5NHRfDNUQ","vGLT5uKnll0","SOx8DUXFIEw"],
+  "speaker":["R_zfXdJ5URU","HtQtsRF0tmw","NX5NHRfDNUQ","D8E876SaWpI","KFbjQv243x8"],
+  "media":["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA","DYGmSk2Pyms","jY4GcUNVOQg","D8E876SaWpI","KFbjQv243x8","aFGLZHqwAXw","tL8ofb9d2dY"],
+  "influence":["5SFPoRsI7U8","2fTGH_s_btw","KFbjQv243x8","D8E876SaWpI","aFGLZHqwAXw"],
+  "create":["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys","DYGmSk2Pyms","jY4GcUNVOQg","aFGLZHqwAXw","tL8ofb9d2dY"],
+  "museum":["xyNS6o07uEo","NX5NHRfDNUQ","fxFAUrb1h0M","aFGLZHqwAXw"],
+  "history":["xyNS6o07uEo","fxFAUrb1h0M"],
+  "igor-vepretski":["NX5NHRfDNUQ","xyNS6o07uEo","fxFAUrb1h0M"],
+  "library":["D8E876SaWpI","KFbjQv243x8","NX5NHRfDNUQ","aFGLZHqwAXw","tL8ofb9d2dY"],
+  "research":["D8E876SaWpI","NX5NHRfDNUQ"],
+  "articles":["KFbjQv243x8","NX5NHRfDNUQ"],
+  "7ya":["fxFAUrb1h0M","tL8ofb9d2dY"],
+  "talk":["D8E876SaWpI","KFbjQv243x8","NX5NHRfDNUQ"],
+  "radar":["vGLT5uKnll0"],
+  "chat":["fxFAUrb1h0M"],
+  "go":["fxFAUrb1h0M"],
+  "entity":["fxFAUrb1h0M"],
+  "contact":["fxFAUrb1h0M"],
+  "ai":["D8E876SaWpI"],
+  "response-ai":["KFbjQv243x8"],
+  "verify":["KFbjQv243x8"],
+  "evidence":["KFbjQv243x8"],
+  "ledger":["KFbjQv243x8"],
+  "control":["fxFAUrb1h0M"],
+  "delta-audit":["SOx8DUXFIEw"]
  };
  const impact=JSON.parse(await fs.readFile('knowledge/impact-public-posts-20261205.json','utf8'));
  const approved=new Set(Object.values(routes).flat());
@@ -232,3 +252,12 @@ test('Recovered public portfolio films are available in the intended worlds and 
 
 
 test('reviewed portfolio thumbnails are actual source-linked scenes in the visible home album across four locales',async()=>{const manifest=JSON.parse(await fs.readFile('data/public-media.json','utf8'));for(const id of ["R_zfXdJ5URU","s6aTBikwhKk","3XxoBtSL2pg","5SFPoRsI7U8","2Dk1J4y-CXs"]){const record=manifest.records.find(r=>r.id==='portfolio-'+id);assert.ok(record,id);assert.equal(record.source,'https://www.youtube.com/watch?v='+id);assert.ok((await fs.stat('dist'+record.src)).size>2000);for(const locale of ['','en/','ru/','ar/']){const html=await fs.readFile('dist/'+locale+'index.html','utf8');const cards=[...html.matchAll(/<article class="life-media-scene">[\s\S]*?<\/article>/g)].map(m=>m[0]);const matching=cards.filter(c=>c.includes(record.src)&&c.includes(record.source));assert.equal(matching.length,1,locale+id);}}});
+
+
+test('Consolidated visible archive retains newly assigned contextual sources on every affected route', async()=>{
+ const expected={"journey":["DMG-175","DMG-016"],"museum":["DMG-081","DMG-022","DMG-327","DMG-292"],"history":["DMG-175","DMG-292"],"igor-vepretski":["DMG-291","DMG-087"],"starton":["DMG-292"],"speaker":["DMG-175"],"media":["DMG-025","DMG-087"],"library":["DMG-292","DMG-175","DMG-291","DMG-087"],"influence":["DMG-087","DMG-081","DMG-022"],"research":["DMG-292","DMG-175","DMG-087","DMG-293"],"articles":["DMG-016","DMG-292","DMG-175"],"evidence":["DMG-087"],"ledger":["DMG-291"],"go":["DMG-022","DMG-291"],"entity":["DMG-175","DMG-291"],"7ya":["DMG-022","DMG-349"],"talk":["DMG-175"],"create":["DMG-326","DMG-327","DMG-324","DMG-349"],"radar":["DMG-016","DMG-175"],"ai":["DMG-292","DMG-175"],"response-ai":["DMG-087","DMG-292"],"verify":["DMG-087"],"chat":["DMG-175","DMG-292"],"contact":["DMG-175","DMG-292"],"control":["DMG-175"],"delta-audit":["DMG-016"]};
+ for(const [route,ids] of Object.entries(expected))for(const locale of ['','en/','ru/','ar/']){
+  const html=await fs.readFile('dist/'+locale+route+'/index.html','utf8');
+  for(const id of ids)assert.ok(html.includes('data-route-archive-id="'+id+'"'),locale+route+' missing '+id);
+ }
+});
