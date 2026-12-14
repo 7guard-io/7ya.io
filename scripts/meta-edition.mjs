@@ -87,8 +87,8 @@ export function canonicalMetaHistoryRecords(reviewed,corpus){
    evidence_source:r.evidence_source,reviewed_at:r.reviewed_at||null,archive_only:false,source_class:'public-url'});
  }
  for(const r of reviewed.records){
-  if(!historyReviewIds.has(r.id)||r.archive_only||!r.title||!/official/i.test(r.evidence||''))continue;
-  const u=new URL(r.url),p=playerFor(r.url);
+  if(!historyReviewIds.has(r.id)||!isPubliclyExposable(r,'social')||!r.title||!/official/i.test(r.evidence||''))continue;
+  const u=new URL(publicUrl(r.url)),p=playerFor(r.url);
   if(!p?.social)continue;
   if(r.platform==='Instagram'){
    if(!['@igor.vepretski','@vepretski.igor'].includes(r.account)||!['www.instagram.com','instagram.com'].includes(u.hostname)||u.pathname.split('/').filter(Boolean).at(-1)!==r.id||p.url!==r.player)continue;
