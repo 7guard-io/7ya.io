@@ -64,6 +64,7 @@ const threads=[
     ]
   }
 ];
+export const lifeThreadImages = new Set(threads.map(t=>records.find(r=>r.id===t.photo)?.src).filter(Boolean));
 const langs=['he','en','ru','ar'];
 const words={"he":["שלושה מסלולים, חיים שלמים","בחרו חוט בסיפור. כל תחנה מובילה לרגעים ולמקורות המקוריים.","למקור","המשך המסלול","הארכיון והפרסומים"],"en":["Three paths through one life","Follow a thread. Each stop leads to moments and their original sources.","Original source","Continue the thread","Archive and publications"],"ru":["Три пути одной жизни","Выберите линию истории. Каждая остановка ведёт к моментам и первоисточникам.","Первоисточник","Продолжение истории","Архив и публикации"],"ar":["ثلاثة مسارات في حياة واحدة","اختر خيطاً من القصة. كل محطة تقود إلى لحظات ومصادرها الأصلية.","المصدر الأصلي","تابع المسار","الأرشيف والمنشورات"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
