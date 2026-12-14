@@ -37,3 +37,39 @@ test('three new visually reviewed public previews join the existing archive once
  for(const r of fresh){assert.equal(r.media.embed,r.url+'embed/');assert.equal(r.owner,true);assert.match(r.reviewScope,/full playback unverified/)}
  for(const l of ['he','en','ru','ar']){const h=recoveredMediaPanel(fresh,l,Array(28).fill('source'));for(const r of fresh)assert.ok(h.includes(r.url),l);assert.match(h,/data-yi-embed/);assert.doesNotMatch(h,/<iframe/);assert.doesNotMatch(h,/2026-12-08|08\.12\.2026/)}
 });
+
+test('public Meta selection keeps StartOn separate and deduplicates by native ID', async () => {
+  const {metaEdition,mergeMetaEdition}=await import('./meta-edition.mjs');
+  const selected=metaEdition();
+  assert.equal(selected.length,40);
+  assert.equal(selected.filter(r=>r.platform==='Instagram'&&r.owner).length,35);
+  assert.equal(selected.filter(r=>r.publisher==='StartOn · Facebook'&&!r.owner).length,5);
+  assert.equal(new Set(selected.map(r=>r.url)).size,40);
+  const previous={...selected[0],title:'Existing entry',url:selected[0].url+'/'};
+  const merged=mergeMetaEdition([previous]);
+  assert.equal(merged.length,40);
+  assert.ok(merged.includes(previous));
+  assert.deepEqual(mergeMetaEdition(merged),merged);
+  for(const r of selected){
+    const source=new URL(r.media.embed);
+    assert.equal(r.asOf,'2026-12-14');
+    if(r.platform==='Facebook')assert.equal(source.searchParams.get('href'),r.url);
+    else assert.equal(source.href,r.url+'embed/');
+    assert.equal(new URL(r.url).search,'');
+    if(r.url.includes('/posts/'))assert.equal(r.metrics.views,undefined);
+  }
+});
+
+test('all four locales keep the full collection on media and opt-in previews on themed pages',async()=>{
+  const {renderMetaEdition,metaEdition}=await import('./meta-edition.mjs');
+  for(const l of ['he','en','ru','ar']){
+    for(const [route,count] of Object.entries({'':3,media:40,articles:2,starton:2})){
+      const html=renderMetaEdition(l,route);
+      assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
+      assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
+      assert.equal(new Set([...html.matchAll(/data-social-item="([^"]+)"/g)].map(m=>m[1])).size,count);
+      if(route==='media')for(const row of metaEdition())assert.ok(html.includes('href="'+row.url+'"'));
+      if(route==='')assert.ok(html.includes((l==='he'?'':'/'+l)+'/media/#meta-edition'));
+    }
+  }
+});
