@@ -85,3 +85,13 @@ for(const lang of ['he','en','ru','ar'])test('MASTER 7 '+lang+' quiz answers cit
  }
  assert.match(count.textContent,/4\/5/);assert.equal(choices.children.length,0);nextQ.click();assert.equal(count.textContent,'1 / 5');
 });
+
+for(const lang of ['he','en','ru','ar'])for(const [route,theme] of Object.entries({media:'now',journey:'roots',library:'all',create:'now'}))test('discovery bridge '+lang+' '+route,()=>{
+ const prefix=lang==='he'?'':lang;
+ const html=fs.readFileSync(path.join('dist',prefix,route,'index.html'),'utf8');
+ const marker='data-discovery-bridge="'+route+'"';assert.equal(html.split(marker).length-1,1);
+ const block=html.match(/<aside class="gc-bridge"[\s\S]*?<\/aside>/)?.[0];assert.ok(block);
+ assert.ok(block.includes((prefix?'/'+prefix:'')+'/?gcTheme='+theme+'#generative-canon'));
+ const images=[...block.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);assert.equal(images.length,3);
+ for(const src of images){assert.ok(records.some(r=>r.src===src));assert.ok(fs.existsSync(path.join('dist',src.slice(1))))}
+});
