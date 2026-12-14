@@ -137,7 +137,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
       assert.ok(html.includes('href="/assets/public.webp"'));
       assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
-      assert.match(html,/life-media-archive-20261213\.js\?v=5/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=6/);
     }
     // Even an approved poster is ineligible when the current public record changes scope.
     await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
@@ -194,4 +194,20 @@ test('photo viewer enhances only local existing scene assets and retains source 
   assert.match(runtime,/opener\?\.focus\(\)/);
   assert.match(runtime,/group=entries\.filter\(item=>item\.lane===entry\.lane\)/);
   assert.match(style,/\.life-photo-full\{[^}]*object-fit:contain/);
+});
+
+test('album player opens, closes, switches, rejects unsafe URLs and retains source fallback', async () => {
+  const {runInNewContext}=await import('node:vm');
+  const {renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
+  const source=await fs.readFile(path.join(process.cwd(),'scripts/life-media-archive-20261213.js'),'utf8');
+  const runtime=source.slice(source.indexOf('let activeLifePlayer=null;'),source.indexOf('/* Browse the already-rendered'));
+  const make=(url)=>{let frame=null,click;const button={textContent:'Open',dataset:{lifePublicationPlayer:url,playerClose:'Close'},attrs:{'aria-expanded':'false'},addEventListener:(name,fn)=>{click=fn},closest:()=>card,setAttribute(k,v){this.attrs[k]=v},insertAdjacentElement(_,f){frame=f;f.remove=()=>{frame=null}}};const card={querySelector:s=>s==='iframe'?frame:{textContent:'Film'}};return {button,card,click:()=>click(),frame:()=>frame}};
+  const a=make('https://www.youtube-nocookie.com/embed/C_gIXXaeasI'),b=make('https://www.tiktok.com/player/v1/7704679704673996053'),bad=make('https://example.invalid/embed/unsafe');
+  let created=0;
+  runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a.button,b.button,bad.button],createElement:()=>{created++;return {setAttribute(){}}}}});
+  assert.equal(created,0);a.click();assert.equal(a.button.attrs['aria-expanded'],'true');assert.equal(a.button.textContent,'Close');assert.ok(a.frame());bad.click();assert.ok(a.frame());assert.equal(created,1);b.click();assert.equal(a.frame(),null);assert.equal(a.button.textContent,'Open');assert.equal(a.button.attrs['aria-expanded'],'false');assert.ok(b.frame());b.click();assert.equal(b.frame(),null);assert.equal(b.button.attrs['aria-expanded'],'false');b.click();assert.ok(b.frame());assert.equal(created,3);
+  for(const locale of ['he','en','ru','ar']){
+    const html=renderAdditionalPublications(locale,[{id:'example',title:'Example',platform:'YouTube',href:'https://www.youtube.com/watch?v=C_gIXXaeasI',player:'https://www.youtube-nocookie.com/embed/C_gIXXaeasI'}]);
+    assert.match(html,/aria-expanded="false" data-player-close="[^"]+"/);assert.match(html,/href="https:\/\/www.youtube.com\/watch\?v=C_gIXXaeasI"/);assert.doesNotMatch(html,/<iframe/);
+  }
 });

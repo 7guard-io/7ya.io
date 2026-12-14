@@ -88,8 +88,18 @@
 })();
 
 /* External players are opt-in. No third-party iframe is loaded before a click. */
+let activeLifePlayer=null;
 document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
+  const openLabel=button.textContent;
+  const close=()=>{
+    const frame=button.closest('[data-life-publication]')?.querySelector('iframe');
+    frame?.remove();
+    button.textContent=openLabel;
+    button.setAttribute('aria-expanded','false');
+    if(activeLifePlayer?.button===button)activeLifePlayer=null;
+  };
   button.addEventListener('click',()=>{
+    if(activeLifePlayer?.button===button){close();return;}
     let url; try{url=new URL(button.dataset.lifePublicationPlayer)}catch{return}
     const allowed=url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&(
       (url.hostname==='www.facebook.com'&&url.pathname==='/plugins/video.php')||
@@ -100,6 +110,7 @@ document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
     if(!allowed)return;
     const card=button.closest('[data-life-publication]');
     if(!card || card.querySelector('iframe'))return;
+    activeLifePlayer?.close();
     const frame=document.createElement('iframe');
     frame.src=url.href;frame.title=card.querySelector('h5')?.textContent||'Original publication';
     if(url.hostname==='www.tiktok.com')frame.className='life-publication-vertical-player';
@@ -107,7 +118,9 @@ document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
     frame.setAttribute('allowfullscreen','');frame.setAttribute('allow','fullscreen; encrypted-media; picture-in-picture');
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups');
     button.insertAdjacentElement('afterend',frame);
-    button.disabled=true;
+    button.textContent=button.dataset.playerClose || 'Close player';
+    button.setAttribute('aria-expanded','true');
+    activeLifePlayer={button,close};
   });
 });
 

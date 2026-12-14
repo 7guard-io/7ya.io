@@ -894,6 +894,7 @@ const additionalPublicationLanes = {
   'DUtryxIDLQ2':'impact','DZxDp1UAO0k':'impact',
   '4LjSps93LnMe1c1uYIfb2L':'music','6Lay9tA6tw7YeCAuighg9L':'music','1724569427':'music'
 };
+const publicationCloseCopy = {he:'סגור נגן',en:'Close player',ru:'Закрыть плеер',ar:'إغلاق المشغل'};
 const publicationCopy = {
   he:['עוד מהפרסומים שלי','לפרסום המקורי','פתיחת נגן חיצוני','תצוגה מקדימה של הפרסום','הנגן נטען רק לפי בקשה'],
   en:['More of my original publications','Original publication','Open external player','Original publication preview','Player loads only on request'],
@@ -1016,7 +1017,7 @@ export function renderAdditionalPublications(locale, items) {
       '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+publicationOriginalTitle(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
       (Number.isFinite(item.views)&&item.observed?'<p class="life-publication-observation"><strong dir="ltr">'+new Intl.NumberFormat(locale).format(item.views)+'</strong> '+escapeHtml(meta[3])+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
       (item.observed&&item.metrics&&Object.keys(item.metrics).length?'<p class="life-publication-observation">'+Object.entries(item.metrics).map(([key,value])=>'<strong dir="ltr">'+new Intl.NumberFormat(locale).format(value)+'</strong> '+escapeHtml(editorialMetricLabels[locale][key]||key)).join(' · ')+'<small>'+escapeHtml(meta[4]+' · '+item.observed)+'</small></p>':'')+
-      (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
+      (item.player?'<button type="button" data-life-publication-player="'+escapeHtml(item.player)+'" aria-expanded="false" data-player-close="'+escapeHtml(publicationCloseCopy[locale])+'">'+escapeHtml(c[2])+'</button><small>'+escapeHtml(c[4])+'</small>':'')+
       '<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c[1])+' ↗</a></div></article>'
   ).join('')+'</div></div>';
 }
@@ -1600,7 +1601,7 @@ export async function installLifeMediaRoute(output) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=10" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
-      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=5" data-life-media-route-script defer></script></body>');
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=6" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
