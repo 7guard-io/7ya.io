@@ -1,3 +1,4 @@
+import {renderLifeThreads,relatedLifeThreads} from './life-thread-map.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -1177,10 +1178,7 @@ function continueFrom(locale,key) {
 function block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) {
   const c = copy[locale];
   const chapters = albumChapters[locale];
-  const chapterNav = sections.map(([key], index) =>
-    '<a href="#life-media-' + key + '"><span>0' + (index + 1) + '</span><strong>' +
-    escapeHtml(chapters[index]) + '</strong></a>'
-  ).join('') + '<a href="#life-media-stream"><span>∞</span><strong>' + escapeHtml(streamCopy[locale].nav) + '</strong></a><a href="#life-media-archive"><span>+</span><strong>' + escapeHtml(archiveCopy[locale].nav) + '</strong></a>';
+  const chapterNav = renderLifeThreads(locale,c.chapters,streamCopy[locale].nav,archiveCopy[locale].nav);
 
   const renderLane = (key, chapter, position) => {
     const meta = c.chapters[key];
@@ -1198,7 +1196,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
-      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + continueFrom(locale,key) + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
+      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + relatedLifeThreads(locale,key,c.chapters) + continueFrom(locale,key) + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
   };
   const lanes = sections.map((keys, chapter) =>
     '<div data-life-chapter="' + (chapter + 1) + '">' +
@@ -1219,7 +1217,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
   return '<section class="life-media-route" data-life-media-route id="life-media-route" dir="' + c.dir + '" aria-labelledby="life-media-route-title">' +
     '<div class="life-media-route-inner">' +
       '<header class="life-media-route-head"><p class="life-media-route-eyebrow">' + escapeHtml(c.eyebrow) + '</p><h2 id="life-media-route-title">' + escapeHtml(c.title) + '</h2><p>' + escapeHtml(c.intro) + '</p></header>' +
-      '<nav class="life-media-chapters" aria-labelledby="life-media-route-title">' + chapterNav + '</nav>' +
+      chapterNav +
       '<div class="life-media-lanes">' + lanes + '</div>' +
       more(streamCopy[locale].nav, streamRecords.length, stream) +
       more(archiveCopy[locale].nav, archiveRecords.length, archive) +
@@ -1598,7 +1596,7 @@ export async function installLifeMediaRoute(output) {
 
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=10" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=11" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=7" data-life-media-route-script defer></script></body>');
