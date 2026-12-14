@@ -834,7 +834,7 @@ const streamCopy = {
   ar: { eyebrow: 'MEDIA STREAM · تدفق الوسائط', title: 'المزيد من الحياة يدخل إلى التمرير.', intro: 'تدفق إضافي من المواد البصرية الموجودة في أرشيف 7YA: صور شخصية وأمريكا وأبحاث وإطارات عامة. كل بطاقة تُبقي السياق أو المصدر مفتوحاً.', nav: 'تدفق الوسائط', external: 'فتح المصدر العام ↗', internal: 'متابعة الرحلة ↗' }
 };
 
-function renderArchive(locale, archiveRecords) {
+function renderArchive(locale, archiveRecords, promotedImages = new Set()) {
   const c = archiveCopy[locale];
   const filterKeys = ['all', 'origin', 'service', 'starton', 'music', 'voice', 'now'].filter((key) =>
     key === 'all' || archiveRecords.some((record) => archiveChapterFor(record) === key)
@@ -854,7 +854,7 @@ function renderArchive(locale, archiveRecords) {
     const note = record.rights === 'owned' ? c.noteOwned : record.rights === 'cc0' ? c.noteOpen : c.noteExternal;
     const credit = record.credit ? '<small class="life-archive-card-credit">' + escapeHtml(record.credit) + '</small>' : '';
     return '<a class="life-archive-card" data-life-archive-card data-archive-chapter="' + chapter + '" data-archive-id="' + escapeHtml(record.id) + '" href="' + escapeHtml(href) + '"' + (href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
-      '<span class="life-archive-card-media"><img src="' + escapeHtml(record.src) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></span>' +
+      (promotedImages.has(record.src) ? '' : '<span class="life-archive-card-media"><img src="' + escapeHtml(record.src) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></span>') +
       '<span class="life-archive-card-body"><small>' + escapeHtml(rights + ' · ' + kind + ' · ' + date) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span>' + credit + '<em>' + escapeHtml(c.source) + ' ↗</em></span>' +
       '</a>';
   }).join('');
@@ -868,14 +868,14 @@ function renderArchive(locale, archiveRecords) {
 
 
 
-function renderStream(locale, streamRecords) {
+function renderStream(locale, streamRecords, promotedImages = new Set()) {
   const c = streamCopy[locale];
   const cards = streamRecords.map((item) => {
     const [title, note] = textFor(item, locale);
     const href = escapeHtml(item.href.startsWith('/') ? localizePath(locale, item.href) : item.href);
     const external = item.href.startsWith('http');
     return '<a class="life-media-stream-card" href="' + href + '"' + (external ? ' target="_blank" rel="noreferrer"' : '') + '>' +
-      '<span class="life-media-stream-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></span>' +
+      (promotedImages.has(item.image) ? '' : '<span class="life-media-stream-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></span>') +
       '<span class="life-media-stream-body"><small>' + escapeHtml(item.source) + '</small><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(external ? c.external : c.internal) + '</em></span>' +
       '</a>';
   }).join('');
@@ -1206,8 +1206,9 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
   ).join('');
 
 
-  const stream = renderStream(locale, streamRecords);
-  const archive = renderArchive(locale, archiveRecords);
+  const promotedImages = new Set(chapterMoments.map(item=>item.image));
+  const stream = renderStream(locale, streamRecords, promotedImages);
+  const archive = renderArchive(locale, archiveRecords, promotedImages);
   // Keep all eight lanes in the main flow. The two longer collections
   // retain their IDs, navigation links, existing hash handler and copy.
   const more = (label, size, content) =>
@@ -1598,7 +1599,7 @@ export async function installLifeMediaRoute(output) {
 
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=11" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=12" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=7" data-life-media-route-script defer></script></body>');
