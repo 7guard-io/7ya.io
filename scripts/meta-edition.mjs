@@ -103,6 +103,12 @@ const picks={
   articles:['Dgp75nOAEIm','Dgf3j3dgFRp'],
   media:['1154023744094032','DgAqYq3gBHX','Dgp75nOAEIm']
 };
+const metricLabels={
+ he:{views:'צפיות',impressions:'חשיפות',likes:'לייקים',reactions:'תגובות־רגש',comments:'תגובות',shares:'שיתופים',saves:'שמירות'},
+ en:{views:'views',impressions:'impressions',likes:'likes',reactions:'reactions',comments:'comments',shares:'shares',saves:'saves'},
+ ru:{views:'просмотров',impressions:'показов',likes:'лайков',reactions:'реакций',comments:'комментариев',shares:'репостов',saves:'сохранений'},
+ ar:{views:'مشاهدة',impressions:'مرات الظهور',likes:'إعجابات',reactions:'تفاعلات',comments:'تعليقات',shares:'مشاركات',saves:'عمليات حفظ'}
+};
 const esc=value=>String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export function renderMetaEdition(locale,route,items=metaEdition()){
   const t=text[locale],index=languages.indexOf(locale),prefix=locale==='he'?'/':'/'+locale+'/';
@@ -110,14 +116,13 @@ export function renderMetaEdition(locale,route,items=metaEdition()){
   const isMedia=route==='media',ids=picks[route];
   function card(r,hero=false){
     const title=esc(r.titles[index]||r.title);
-    const {views,impressions,comments}=r.metrics;
-    const measure=views??impressions;
-    const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
-    const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
+    const caption=Object.entries(metricLabels[locale])
+      .filter(([key])=>Object.hasOwn(r.metrics,key)&&Number.isSafeInteger(r.metrics[key])&&r.metrics[key]>=0)
+      .map(([key,label])=>'<span data-meta-metric="'+key+'">'+fmt.format(r.metrics[key])+' '+label+'</span>').join(' · ');
     const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
     return '<article data-social-item="'+r.id+'">'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
-      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+
+      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p class="me-metrics">'+caption+'</p><small>'+t[17]+'<time dir="ltr">'+esc(r.asOf)+'</time> · Metricool</small>':'')+
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
       '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
   }
