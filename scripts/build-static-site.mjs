@@ -433,7 +433,8 @@ for(const rel of await walk(output)){
     await fs.writeFile(path.join(output,'knowledge',name),JSON.stringify({version:1,markup}),'utf8');
     html=html.replace(/<template data-ya-collection="[a-z]+">[\s\S]*?<\/template>/g,'')
       .replace(/\bdata-ya-atlas(?=\s|>)/,'data-ya-atlas data-ya-catalog="/knowledge/'+name+'"')
-      .replace(/publication-atlas-20261204\.js\?v=[^"'\s>]+/g,'publication-atlas-20261204.js?v=deferred-catalog-20261214');
+      .replace(/publication-atlas-20261204\.js\?v=[^"'\s>]+/g,'publication-atlas-20261204.js?v=topic-explorer-20261215')
+      .replace(/publication-atlas-20261204\.css\?v=[^"'\s>]+/g,'publication-atlas-20261204.css?v=topic-explorer-20261215');
     atlasDeferredPages++;
   }
   await fs.writeFile(file,html,'utf8');editorialSurfaces++;
