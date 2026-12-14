@@ -483,6 +483,12 @@ html[data-seven-cinema] .seven-worlds[data-worlds-visual] a:hover img {outline:1
   html[data-seven-cinema] .seven-worlds[data-worlds-visual] a{padding:4px 4px 8px}
 }
 @media(max-width:360px){html[data-seven-cinema] .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Respect the real, more-specific public-home cinematic cut cascade. */
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] {background:#171819!important;border-color:var(--cine-rule)!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] :is(.hero-copy,.portrait,.human-reel) {background:#171819!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .eyebrow {color:var(--cine-gold)!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .actions .btn.primary {background:var(--cine-gold)!important;color:#171411!important}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] img {object-fit:contain}
 html[data-seven-cinema] :is(.media-density-head,.story-head,.section-head,.personal-moments-head) h2 {text-wrap:balance}
 html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.shelf,.paper-card) {outline-offset:3px}
 html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.shelf,.paper-card):focus-visible {outline:3px solid #b68b4e}
@@ -553,6 +559,15 @@ function afterFirstFold(html){
   }
   return -1;
 }
+// The existing visitor portal has a strict adjacency contract with the hero.
+// Keep it untouched, and place the new index immediately after that portal.
+function afterVisitorPortal(html){
+  const heroEnd=afterFirstFold(html);
+  if(heroEnd<0)return -1;
+  const tail=html.slice(heroEnd);
+  const portal=tail.match(/^\s*<nav class="life-visitor-routes"[^>]*>[\s\S]*?<\/nav>/i);
+  return portal?heroEnd+portal[0].length:-1;
+}
 const worldLabels={
   he:['בית','מדיה','אלבום חיים','השפעה','StartOn','מחקר','גילוי'],
   en:['Home','Media','Life Album','Impact','StartOn','Research','Explore'],
@@ -576,13 +591,14 @@ for(const locale of ['he','en','ru','ar']){
       const cover=isHome&&availableWorldCovers[i]?'<img src="'+availableWorldCovers[i]+'" width="160" height="100" alt="" loading="lazy" decoding="async">':'';
       return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'>'+cover+'<small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
     }).join('')+'</nav>';
-    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=2">';
+    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=3">';
     const attr=' data-seven-cinema="20261215"';
     const marked=original.replace(/<html\b/i,match=>match+attr).replace('</head>',styleTag+'\n</head>');
-    const heroEnd=isHome?afterFirstFold(marked):-1;
-    const next=heroEnd>=0?marked.slice(0,heroEnd)+nav+'\n'+marked.slice(heroEnd):marked.replace(/<main(?=\s|>)/i,match=>nav+'\n'+match);
+    const portalEnd=isHome?afterVisitorPortal(marked):-1;
+    if(isHome&&portalEnd<0)throw Error('Cinematic: existing hero/visitor portal contract missing: '+rel);
+    const next=isHome?marked.slice(0,portalEnd)+'\n'+nav+'\n'+marked.slice(portalEnd):marked.replace(/<main(?=\s|>)/i,match=>nav+'\n'+match);
     // Enforce exact preservation rather than just comparing record counts.
-    if(next.replace(attr,'').replace(styleTag+'\n','').replace(nav+'\n','')!==original)throw Error('Cinematic content integrity failed: '+rel);
+    if(next.replace(attr,'').replace(styleTag+'\n','').replace((isHome?'\n':'')+nav+'\n','')!==original)throw Error('Cinematic content integrity failed: '+rel);
     await fs.writeFile(file,next,'utf8');cinematicPages++;
   }
 }
