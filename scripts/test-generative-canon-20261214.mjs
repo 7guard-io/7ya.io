@@ -95,3 +95,32 @@ for(const lang of ['he','en','ru','ar'])for(const [route,theme] of Object.entrie
  const images=[...block.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);assert.equal(images.length,3);
  for(const src of images){assert.ok(records.some(r=>r.src===src));assert.ok(fs.existsSync(path.join('dist',src.slice(1))))}
 });
+
+
+import {renderMomentConnections} from './generative-canon-build-20261214.mjs';
+test('connection map draws only shared catalog tags and escapes source text',()=>{
+ const base={width:100,height:80,src:'/assets/test.webp',source:'https://example.com/source?a=1&b=2',caption_en:'<source>',tags:[],chapters:[]};
+ const a={...base,tags:['jersey','starton']},b={...base,tags:['police']};
+ const html=renderMomentConnections('en',[a,b]);
+ assert.match(html,/data-gc-map-edge="roots-starton"/);
+ assert.doesNotMatch(html,/data-gc-map-edge="roots-police"/);
+ assert.match(html,/\?gcTheme=roots#generative-canon/);
+ assert.ok(html.includes('&lt;source&gt;'));
+ assert.ok(html.includes('a=1&amp;b=2'));
+ assert.doesNotMatch(html,/data-gc-map-theme="now"/);
+});
+for(const lang of ['he','en','ru','ar'])for(const route of ['index.html','influence/index.html'])test('moment map uses eligible media '+lang+' '+route,()=>{
+ const html=fs.readFileSync(path.join('dist',lang==='he'?'':lang,route),'utf8');
+ assert.equal((html.match(/data-gc-moment-map>/g)||[]).length,1);
+ const section=html.match(/<section id="generative-canon"[\s\S]*?<\/section>/)[0];
+ const ids=[...section.matchAll(/data-gc-id="([^"]+)"/g)].map(m=>m[1]);
+ const eligible=records.filter(r=>ids.includes(r.id));
+ const map=renderMomentConnections(lang,eligible);
+ assert.ok(section.includes(map));
+ for(const src of [...map.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1])){
+  assert.ok(eligible.some(r=>r.src===src));
+  assert.ok(fs.existsSync(path.join('dist',src.slice(1))));
+ }
+ for(const key of ['roots','police','starton','now'])assert.ok(map.includes('data-gc-map-theme="'+key+'"'));
+ assert.ok(map.includes('data-gc-map-edge="roots-starton"'));
+});
