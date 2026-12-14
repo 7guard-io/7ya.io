@@ -289,3 +289,30 @@ test('Context film cards provide opt-in players, exact source fallback and uniqu
   }
  }
 });
+
+
+test('Context players load only on click, switch within their own rail and keep blocked embeds hidden',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const runtime=await fs.readFile(new URL('./media-facades-20261204.js',import.meta.url),'utf8');
+ const rail={};
+ const make=(id,group,context=true,suffix='')=>{
+  const attrs={};
+  const button={hidden:true,textContent:'Play here',dataset:{sevenClose:'Close player'},setAttribute:(k,v)=>attrs[k]=v,addEventListener:(_,fn)=>button.click=fn};
+  const slot={hidden:true,children:[],replaceChildren(...children){this.children=children}};
+  const dataset={sevenEmbed:'https://www.youtube-nocookie.com/embed/'+id+suffix,sevenPlayerTitle:id,...(context?{contextFilmCard:''}:{})};
+  return {button,slot,attrs,dataset,closest:()=>group,querySelector:s=>s==='[data-seven-play]'?button:slot};
+ };
+ const a=make('R_zfXdJ5URU',rail),b=make('DYGmSk2Pyms',rail),blocked=make('hDcKJ46PBJ4',rail),invalid=make('bad',rail),query=make('R_zfXdJ5URU',rail,true,'?autoplay=1'),outside=make('fxFAUrb1h0M',null,false);
+ runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a,b,blocked,invalid,query,outside],createElement:tag=>({tag})}});
+ for(const item of [a,b,outside]){assert.equal(item.button.hidden,false);assert.equal(item.slot.hidden,true);assert.equal(item.slot.children.length,0)}
+ for(const item of [blocked,invalid,query])assert.equal(item.button.hidden,true);
+ outside.button.click();a.button.click();
+ assert.equal(a.slot.children[0].src,'https://www.youtube-nocookie.com/embed/R_zfXdJ5URU');
+ assert.equal(a.attrs['aria-expanded'],'true');
+ b.button.click();
+ assert.equal(a.slot.hidden,true);assert.equal(a.slot.children.length,0);assert.equal(a.attrs['aria-expanded'],'false');
+ assert.equal(b.slot.hidden,false);assert.equal(outside.slot.hidden,false);
+ b.button.click();
+ assert.equal(b.slot.hidden,true);assert.equal(b.slot.children.length,0);
+ assert.equal(b.attrs['aria-label'],'Play here — DYGmSk2Pyms');
+});
