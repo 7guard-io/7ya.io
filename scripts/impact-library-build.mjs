@@ -1,3 +1,4 @@
+import {mergeMetaEdition} from './meta-edition.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {playerFor} from './publication-atlas-build.mjs';
@@ -545,7 +546,8 @@ export async function installImpactLibrary(out){
   const cross=collectCrossMedia(initialRows,corpus.moments,ledger);
   const echoes=collectEchoGroups(corpus.moments,ledger);
   const reviewed=JSON.parse(await fs.readFile(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8'));
-  const rows=mergeReviewedMetaMedia(mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),reviewed.records,ledger));
+  const recovered=mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),reviewed.records,ledger);
+  const rows=mergeMetaEdition(mergeReviewedMetaMedia(recovered));
   const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
   if(cross.flat().length!==16)throw Error('Cross-media collection incomplete');
   if(meta.length!==9)throw Error('Meta standout collection incomplete');

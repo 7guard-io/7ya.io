@@ -1,0 +1,119 @@
+import {readFileSync} from 'node:fs';
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {playerFor} from './publication-atlas-build.mjs';
+import {topLevelChildren} from './compact-personal-experience.mjs';
+
+const edition=JSON.parse(readFileSync(new URL('../knowledge/meta-edition-20261214.json',import.meta.url),'utf8'));
+const languages=['he','en','ru','ar'];
+const topics=['initiative','civic','music','dance','day'];
+const links={
+  photo:'https://www.facebook.com/1154042590758814/posts/',
+  fbReel:'https://www.facebook.com/reel/',
+  igReel:'https://www.instagram.com/reel/',
+  album:'https://www.instagram.com/p/'
+};
+
+// Only the individually selected preview records are allowed in this edition.
+// Facebook here is the StartOn page, separate from Igor's personal accounts.
+export function metaEdition(){
+  const seen=new Set();
+  return edition.items.map(({id,type,date,topic,titles,metrics})=>{
+    const page=type==='photo'||type==='fbReel';
+    const platform=page?'Facebook':'Instagram';
+    const keys=type==='photo'?['comments','impressions','reactions','shares']:
+      page?['likes','views']:['comments','likes','saves','shares','views'];
+    if(!Object.hasOwn(links,type)||!topics.includes(topic)||typeof id!=='string'||
+       !(page?/^\d{12,20}$/:/^[\w-]{11}$/).test(id)||seen.has(id)||
+       ![1,4].includes(titles.length)||!titles.every(t=>typeof t==='string'&&t.trim())||
+       new Date(date).toISOString().slice(0,10)!==date||date>edition.asOf||
+       keys.join()!==Object.keys(metrics).sort().join()||
+       !Object.values(metrics).every(n=>Number.isSafeInteger(n)&&n>=0)) throw Error('Invalid Meta selection '+id);
+    seen.add(id);
+    const url=links[type]+id+(type==='photo'?'':'/');
+    const player=playerFor(url);
+    if(!player?.social)throw Error('No approved player for '+id);
+    return {id,platform,date,url,owner:!page,publisher:page?'StartOn · Facebook':'@igor.vepretski · Instagram',
+      title:titles[0],metrics,source:platform+' via Metricool',asOf:edition.asOf,
+      reviewScope:'Public embed preview and publisher, not full playback',previewDate:edition.asOf,
+      media:{embed:player.url},topic,titles};
+  });
+}
+
+export function mergeMetaEdition(rows){
+  const known=new Set(rows.map(r=>r.platform+':'+r.id));
+  const urls=new Set(rows.map(r=>r.url));
+  const added=metaEdition().filter(r=>!known.has(r.platform+':'+r.id)&&!urls.has(r.url));
+  // Keep existing records and observations intact, including on a second pass.
+  return [...added,...rows].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+
+const text={
+ he:['חדש מפייסבוק ומאינסטגרם','פייסבוק ואינסטגרם מהארכיון של איגור','הצגת הפרסום כאן','סגירה','למקור','לכל הפרסומים שנוספו','עוד בפרק הזה','צפיות','חשיפות','תגובות','לחיפוש בארכיון','יוזמה חברתית','שיח ציבורי','מהאולפן','תנועה וקצב','רגע מהיום','תמונה מהארכיון להקשר','הנתונים נכונים ל־'],
+ en:['New from Facebook and Instagram','Igor’s Facebook and Instagram archive','Show post here','Close','Original post','See all additions','More in this chapter','views','impressions','comments','Search the archive','Social action','Public debate','In the studio','Dance and rhythm','Everyday life','Archive photo for context','Figures as of '],
+ ru:['Новые публикации в Facebook и Instagram','Facebook и Instagram из архива Игоря','Открыть здесь','Закрыть','Источник','Все новые материалы','Ещё по теме','просмотров','показов','комментариев','Поиск по архиву','Социальные проекты','Общественная дискуссия','Из студии','Танцы и ритм','Повседневность','Фото из архива для контекста','Данные на '],
+ ar:['جديد فيسبوك وإنستغرام','فيسبوك وإنستغرام من أرشيف إيغور','عرض المنشور هنا','إغلاق','المصدر','كل الإضافات','المزيد في هذا الفصل','مشاهدة','مرات الظهور','تعليق','البحث في الأرشيف','مبادرة اجتماعية','نقاش عام','من الاستوديو','رقص وإيقاع','من الحياة اليومية','صورة من الأرشيف للسياق','البيانات بتاريخ ']
+};
+const feature={
+  '1154023744094032':'recordings/cRdXv2txHwA-reviewed.jpg',
+  '1150659071097166':'recordings/R58T4DQu33w.jpg',
+  'Dgf3j3dgFRp':'legacy-original-20261211/legacy-dfine-studio-conversation.webp',
+  'DfEpqUjgapt':'starton-public-portfolio-20261211/starton-tv-cover-1.webp',
+  'DgAqYq3gBHX':'legacy-original-20261211/legacy-studio-behind-scenes.webp',
+  'Dgp75nOAEIm':'legacy-original-20261211/legacy-lecture-presentation.webp'
+};
+const picks={
+  '':['1154023744094032','Dgf3j3dgFRp','1150659071097166'],
+  starton:['1154023744094032','DfEpqUjgapt'],
+  articles:['Dgp75nOAEIm','Dgf3j3dgFRp'],
+  media:['1154023744094032','DgAqYq3gBHX','Dgp75nOAEIm']
+};
+const esc=value=>String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+export function renderMetaEdition(locale,route,items=metaEdition()){
+  const t=text[locale],index=languages.indexOf(locale),prefix=locale==='he'?'/':'/'+locale+'/';
+  const fmt=new Intl.NumberFormat(locale);
+  const isMedia=route==='media',ids=picks[route];
+  function card(r,hero=false){
+    const title=esc(r.titles[index]||r.title);
+    const {views,impressions,comments}=r.metrics;
+    const measure=views??impressions;
+    const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
+    const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
+    const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
+    return '<article data-social-item="'+r.id+'">'+cover+'<div class="me-copy">'+
+      '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
+      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+
+      '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
+      '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
+  }
+  const leads=ids.map(id=>card(items.find(r=>r.id===id),true)).join('');
+  const groups=isMedia?topics.map((topic,i)=>{
+    const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id));
+    if(!list.length)return '';
+    const first=list.slice(0,3).map(r=>card(r)).join('');
+    const rest=list.slice(3);
+    const more=rest.length?'<details><summary>'+t[6]+' · '+fmt.format(rest.length)+'</summary><div class="me-grid">'+rest.map(r=>card(r)).join('')+'</div></details>':'';
+    return '<div class="me-topic" id="meta-'+topic+'"><h3>'+t[11+i]+'</h3><div class="me-grid">'+first+'</div>'+more+'</div>';
+  }).join(''):'';
+  const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
+  return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
+    '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
+    '<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool</small></section>';
+}
+
+// Insert into the final visible page after route composition, outside the folded archive.
+export async function installMetaEdition(out){
+  for(const locale of languages)for(const route of Object.keys(picks)){
+    const file=path.join(out,locale==='he'?'':locale,route,'index.html');
+    const html=await readFile(file,'utf8');
+    const main=html.match(/(<main\b[^>]*>)([\s\S]*?)<\/main>/i);
+    const children=topLevelChildren(main[2]);
+    const marker=route==='articles'?'id="professional-voices"':route?'id="story-films"':'class="viral-front"';
+    const target=children.find(el=>el.opening.includes(marker));
+    if(!target||html.includes('id="meta-edition"'))throw Error('Missing or duplicate Meta mount '+file);
+    const at=main.index+main[1].length+(route==='media'||!route?target.start:target.end);
+    let next=html.slice(0,at)+renderMetaEdition(locale,route)+html.slice(at);
+    if(!next.includes('src="/scripts/impact-library-20261205.js'))next=next.replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+    await writeFile(file,next.replace('</head>','<link rel="stylesheet" href="/styles/meta-edition.css?v=20261214"></head>'));
+  }
+}
