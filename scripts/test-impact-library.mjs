@@ -113,8 +113,10 @@ test('cross-media selection includes six documented source groups without duplic
  const {collectCrossMedia}=await import('./impact-library-build.mjs');
  const master=await read('master-public-record-20260918.json');
  const groups=collectCrossMedia(rows,corpus.moments,master.records);
- assert.deepEqual(groups.map(g=>g.length),[3,3,3,2,2,3]);
- assert.equal(new Set(groups.flat().map(r=>r.url)).size,16);
+ assert.deepEqual(groups.map(g=>g.length),[3,3,3,4,5,4]);
+ assert.equal(new Set(groups.flat().map(r=>r.url)).size,22);
+ assert.ok(['DMG-087','DMG-089','DMG-093'].every(id=>groups[4].some(r=>r.id===id)));
+ assert.ok(groups[5].some(r=>r.id==='DMG-020'));
  assert.ok(groups[0].every(r=>r.platform==='TikTok'&&r.metrics.views>0));
  assert.ok(groups[1].every(r=>r.platform==='YouTube'&&r.metrics.views>0));
  assert.ok(groups[2].every(r=>r.platform==='LinkedIn'&&r.asOf&&r.source));
@@ -126,8 +128,12 @@ test('external echoes preserve distinct publishers and source provenance, not in
  const {collectEchoGroups}=await import('./impact-library-build.mjs');
  const master=await read('master-public-record-20260918.json');
  const groups=collectEchoGroups(corpus.moments,master.records);
- assert.deepEqual(groups.map(g=>g.length),[3,5,5,2]);
- assert.equal(new Set(groups.flat().map(r=>r.url)).size,15);
+ assert.deepEqual(groups.map(g=>g.length),[4,5,5,2]);
+ assert.equal(new Set(groups.flat().map(r=>r.url)).size,16);
+ const hatzinor=groups[0].find(r=>r.id==='DMG-035');
+ assert.ok(hatzinor?.url.startsWith('https://www.facebook.com/share/'));
+ assert.equal(hatzinor.owner,false);
+ assert.equal(hatzinor.metrics,undefined);
  const hit=groups[2].find(r=>r.id==='DMG-001');
  assert.equal(hit.metrics.views,5132272);
  assert.equal(hit.owner,false);
@@ -423,5 +429,27 @@ test('reviewed source recovery joins the existing index without new counters or 
   assert.ok(html.includes('data-yi-embed'));
   assert.doesNotMatch(html,/<iframe/);
   assert.ok(html.includes(fb.url));
+ }
+});
+
+
+test('discussion archive includes every eligible dated positive comment count once, excluding highlights',async()=>{
+ const {discussionArchive,discussionArchivePanel,conversationLeaders,mergeVisualRows,collectMetaStandouts,collectEchoGroups}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const p=projectRegistries(await read('master-public-record-20260918.json'),corpus);
+ const base=compileImpact(dump.records,p.social.moments);
+ const rows=mergeVisualRows(base,collectMetaStandouts(base,p.master.records),collectEchoGroups(p.social.moments,p.master.records));
+ const leaders=conversationLeaders(rows,p.social.moments).flatMap(g=>g.records);
+ const key=r=>r.platform+':'+r.id;
+ const excluded=new Set(leaders.map(key));
+ const expected=rows.filter(r=>['Facebook','Instagram','TikTok','YouTube','LinkedIn'].includes(r.platform)&&directPost(r.url)?.[0]===r.platform&&directPost(r.url)?.[1]===r.id&&r.asOf&&r.source&&Number.isSafeInteger(r.metrics?.comments)&&r.metrics.comments>0&&!excluded.has(key(r)));
+ const groups=discussionArchive([...rows,...rows],leaders),actual=groups.flatMap(g=>g.records);
+ assert.ok(actual.length>0);
+ assert.deepEqual(actual.map(key).sort(),[...new Set(expected.map(key))].sort());
+ for(const l of ['he','en','ru','ar']){
+  const html=discussionArchivePanel(rows,p.social.moments,l,Array(28).fill('source'));
+  assert.ok(html.includes('id="discussion-archive"'));
+  assert.equal((html.match(/<article>/g)||[]).length,actual.length);
+  assert.doesNotMatch(html,/<iframe/);
  }
 });

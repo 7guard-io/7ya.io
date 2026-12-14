@@ -261,7 +261,8 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
     for(const id of [...newReleaseIds,...newVideoIds])assert.ok(rendered.includes('data-life-publication="'+id+'"'),locale+' '+id);
     assert.doesNotMatch(rendered,/<iframe\b/);
   }
-  assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id&&!r.image));
+  const promotedFilmIds=new Set(['weuWv0tBt1U','ZRrVRuSF4cA','s2cFUpNkVkI','RNWrGvipAqY','M25mWyG7TLg']);
+  assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id && (promotedFilmIds.has(r.id)?r.image==='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg':!r.image)), 'Only explicitly reviewed thematic films may have source-matched provider thumbnails');
   const all=[...initial,...distribution,...further];
   assert.ok(initial.length>=13,'Reviewed release coverage must not regress');
   assert.ok(distribution.filter(r=>r.platform==='Facebook').length>=7,'Facebook expansion must not regress');
