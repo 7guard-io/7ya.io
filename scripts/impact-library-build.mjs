@@ -649,7 +649,7 @@ export function facebookDiscoveryPanel(rows,l,c,prefix){
   const ranked=pool.filter(r=>Number.isSafeInteger(r.metrics[key])&&r.metrics[key]>0).sort((a,b)=>b.metrics[key]-a.metrics[key]||a.id.localeCompare(b.id)).slice(0,4);
   return ranked.length?'<section data-facebook-metric="'+key+'"><h3>'+esc(t[i+3])+'</h3><div class="yi-grid">'+ranked.map(r=>card(r,l,c)).join('')+'</div></section>':'';
  }).join('');
- const links=facebookNameQueries.map(q=>'<a href="https://www.facebook.com/search/posts/?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><bdi>'+esc(q)+'</bdi> ↗</a>').join(' ');
+ const links=facebookNameQueries.map(q=>'<a href="https://www.facebook.com/search/posts/?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><bdi>'+original(q)+'</bdi> ↗</a>').join(' ');
  return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><details open><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details>'+groups+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
 }
 
