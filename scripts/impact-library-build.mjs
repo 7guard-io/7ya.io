@@ -636,21 +636,49 @@ const facebookDiscoveryCopy={
  ar:['ماذا تجد عند البحث عن اسمي في فيسبوك؟','أبرز المنشورات في الأرشيف الموثق، مرتبة حسب كل مؤشر على حدة. ليست نتائج بحث مباشرة أو ترتيباً من فيسبوك.','ابحث عن صيغ الاسم في فيسبوك','حسب المشاهدات','حسب التفاعلات','حسب المشاركات','أرشيف الوسائط الكامل']
 };
 const facebookNameQueries=['איגור ופרצקי','עידו ופרצקי','איגור עידו ופרצקי','Igor Vepretski','Ido Vepretski','Igor Ido Vepretski','Игорь Вепрецкий','Igor Vepretsky','Игорь Вепретски','igor.vepretski','igor7vepretski','vepretski7','Vepretski #7YA'];
-export function facebookDiscoveryPanel(rows,l,c,prefix){
- const t=facebookDiscoveryCopy[l];
- const unique=new Map();
+
+const facebookArchiveCopy={
+ he:['כל המקורות הציבוריים שאותרו','פרסומים שלי','פרסומים עליי ובעמודים אחרים','קישורים מתועדים; פריטים ללא נתונים אינם מדורגים.','חיפוש גם במנועי חיפוש ציבוריים','לפי תגובות כתובות','לפי לייקים','חיפוש משולב: שם ומפרסם'],
+ en:['All located public sources','My publications','Mentions and external publishers','Documented links; items without metrics are not ranked.','Search public web indexes too','By comments','By likes','Combined name and publisher search'],
+ ru:['Все найденные публичные источники','Мои публикации','Упоминания и внешние страницы','Документированные ссылки; записи без показателей не ранжируются.','Поиск также в открытых веб-индексах','По комментариям','По отметкам «Нравится»','Поиск имени и издателя'],
+ ar:['جميع المصادر العامة التي تم العثور عليها','منشوراتي','إشارات ومنشورات خارجية','روابط موثقة؛ لا يتم ترتيب المواد التي لا تحتوي على مؤشرات.','البحث أيضاً في فهارس الويب العامة','حسب التعليقات','حسب الإعجابات','البحث بالاسم والناشر']
+};
+export function facebookPublicSources(rows,ledger){
+ const pool=new Map();
  for(const r of rows){
-  const p=directPost(r.url);
-  if(r.platform!=='Facebook'||p?.[0]!=='Facebook'||!r.asOf||!r.source||!r.metrics)continue;
-  const old=unique.get(p[1]);if(!old||r.asOf>old.asOf)unique.set(p[1],r);
+  const p=directPost(r.url);if(r.platform!=='Facebook'||p?.[0]!=='Facebook'||!r.title||typeof r.owner!=='boolean')continue;
+  const old=pool.get(p[1]);if(!old||String(r.asOf||'')>String(old.asOf||''))pool.set(p[1],r);
  }
- const pool=[...unique.values()];
- const groups=['views','reactions','shares'].map((key,i)=>{
+ for(const r of ledger){
+  if(r.platform!=='Facebook'||r.archive_only!==false||r.source_class!=='public-url'||!r.title)continue;
+  if(/private|digest|first-party email|native object|profile distribution surface/i.test(r.relationship+' '+r.date))continue;
+  if(/survival|טבח|הישרדות/i.test(r.title))continue;
+  const p=directPost(r.url);if(p?.[0]!=='Facebook'||pool.has(p[1]))continue;
+  const owner=/^owned\b/i.test(r.relationship||'');
+  if(!owner&&!/^(external|brand publisher|record-label|StartOn Facebook|affiliated)/i.test(r.relationship||''))continue;
+  const title=/הגננת מתקשרת/.test(r.title)?'תחילת השבוע הגננת מתקשרת':String(r.title).slice(0,220);
+  pool.set(p[1],{platform:'Facebook',id:p[1],url:p[2],title,publisher:r.publisher,owner,sourceOnly:true,date:/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date||'')?r.date:null});
+ }
+ return [...pool.values()];
+}
+export function facebookDiscoveryPanel(rows,l,c,prefix,ledger=[]){
+ const t=facebookDiscoveryCopy[l],a=facebookArchiveCopy[l],all=facebookPublicSources(rows,ledger),pool=all.filter(r=>r.asOf&&r.source&&r.metrics);
+ const labels=[t[3],t[4],t[5],a[5],a[6]];
+ const groups=['views','reactions','shares','comments','likes'].map((key,i)=>{
   const ranked=pool.filter(r=>Number.isSafeInteger(r.metrics[key])&&r.metrics[key]>0).sort((a,b)=>b.metrics[key]-a.metrics[key]||a.id.localeCompare(b.id)).slice(0,4);
-  return ranked.length?'<section data-facebook-metric="'+key+'"><h3>'+esc(t[i+3])+'</h3><div class="yi-grid">'+ranked.map(r=>card(r,l,c)).join('')+'</div></section>':'';
+  return ranked.length?'<section data-facebook-metric="'+key+'"><h3>'+esc(labels[i])+'</h3><div class="yi-grid">'+ranked.map(r=>card(r,l,c)).join('')+'</div></section>':'';
  }).join('');
- const links=facebookNameQueries.map(q=>'<a href="https://www.facebook.com/search/posts/?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><bdi>'+original(q)+'</bdi> ↗</a>').join(' ');
- return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><details open><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details>'+groups+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
+ const fb=q=>'https://www.facebook.com/search/posts/?q='+encodeURIComponent(q);
+ const link=(url,q)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><bdi>'+original(q)+'</bdi> ↗</a>';
+ const links=facebookNameQueries.map(q=>link(fb(q),q)).join(' ');
+ const web=facebookNameQueries.map(q=>link('https://www.google.com/search?q='+encodeURIComponent('site:facebook.com "'+q+'"'),q)).join(' ');
+ const publishers=['סטטוסים מצייצים','הצינור','הצינור לילה','חיים מצייצים','Hohavim','NewsOnlineIL','Dennis Charkov','Fredi Moskovich','XL Israel','StartOn'];
+ const targeted=publishers.map(q=>link(fb('Igor Vepretski '+q),q)).join(' ');
+ const lists=[true,false].map((owner,i)=>{
+  const found=all.filter(r=>r.owner===owner).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||x.title.localeCompare(y.title));
+  return '<details data-facebook-source-list="'+(owner?'owned':'external')+'"><summary>'+esc(a[i+1])+' · '+fmt(found.length,l)+'</summary><ul>'+found.map(r=>'<li>'+link(r.url,r.title)+(r.publisher?' · '+original(r.publisher):'')+'</li>').join('')+'</ul></details>';
+ }).join('');
+ return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><details open><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details>'+groups+'<section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'+lists+'</section><p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
 }
 
 export async function installImpactLibrary(out){
@@ -690,7 +718,7 @@ export async function installImpactLibrary(out){
       if(route==='influence'){
         const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
         const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l],impressionsCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:visualCopy[l][7],play:visualCopy[l][2],close:visualCopy[l][3],empty:c[23],posts:c[24],failure:c[27]}));
-        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header>'+facebookDiscoveryPanel(rows,l,c,prefix)+externalPanel+conversationPanel(rows,corpus.moments,l,c,prefix)+discussionArchivePanel(rows,corpus.moments,l,c)+recoveredMediaPanel(rows,l,c,conversationLeaders(rows,corpus.moments).flatMap(g=>g.records))+'<ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul><p data-tiktok-source-index>'+fmt(rows.filter(r=>r.discovery==='public-profile-index').length,l)+' · '+esc(bulkIndexCopy[l])+'</p>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
+        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header>'+facebookDiscoveryPanel(rows,l,c,prefix,ledger)+externalPanel+conversationPanel(rows,corpus.moments,l,c,prefix)+discussionArchivePanel(rows,corpus.moments,l,c)+recoveredMediaPanel(rows,l,c,conversationLeaders(rows,corpus.moments).flatMap(g=>g.records))+'<ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul><p data-tiktok-source-index>'+fmt(rows.filter(r=>r.discovery==='public-profile-index').length,l)+' · '+esc(bulkIndexCopy[l])+'</p>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
         const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
         h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script>\n</body>');
       }else{
@@ -699,7 +727,7 @@ export async function installImpactLibrary(out){
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
-        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+facebookDiscoveryPanel(rows,l,c,prefix)+externalPanel+screeningPanel(rows,l,c)+'<section class="yi" aria-label="Instagram">'+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)+'</section>').replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+facebookDiscoveryPanel(rows,l,c,prefix,ledger)+externalPanel+screeningPanel(rows,l,c)+'<section class="yi" aria-label="Instagram">'+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)+'</section>').replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
         if(route==='')h=insertAfterHome(h,'<nav class="yi-path"><a href="'+prefix+'media/#facebook-name-discovery">'+esc(facebookDiscoveryCopy[l][0])+' ↗</a></nav>'+externalPanel+viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261210-recovery">\n</head>');
