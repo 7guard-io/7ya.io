@@ -1,3 +1,4 @@
+import {selectChapterMoments,renderChapterMoments} from './life-chapter-moments-20261214.mjs';
 import {renderLifeThreads,relatedLifeThreads} from './life-thread-map.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -1178,6 +1179,7 @@ function continueFrom(locale,key) {
 function block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) {
   const c = copy[locale];
   const chapters = albumChapters[locale];
+  const chapterMoments=selectChapterMoments(archiveRecords,streamRecords,archiveChapterFor);
   const chapterNav = renderLifeThreads(locale,c.chapters,streamCopy[locale].nav,archiveCopy[locale].nav);
 
   const renderLane = (key, chapter, position) => {
@@ -1196,7 +1198,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
-      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + relatedLifeThreads(locale,key,c.chapters) + continueFrom(locale,key) + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
+      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + renderChapterMoments(locale,key,chapterMoments,localizePath) + relatedLifeThreads(locale,key,c.chapters) + continueFrom(locale,key) + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
   };
   const lanes = sections.map((keys, chapter) =>
     '<div data-life-chapter="' + (chapter + 1) + '">' +

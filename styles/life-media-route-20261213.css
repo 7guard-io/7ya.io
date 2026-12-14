@@ -838,3 +838,25 @@ body.home-page .life-photo-viewer{box-sizing:border-box;width:min(94vw,960px);ma
 @media(prefers-reduced-motion:reduce){.life-thread-map *,.life-related *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .life-thread-story small{display:flex;align-items:center;gap:.8rem}.life-thread-story small::after{content:'';width:clamp(3rem,14vw,9rem);height:2px;background:linear-gradient(90deg,#dcff34,#dcff3420);transform-origin:center;transition:transform .35s ease}.life-thread:focus-within .life-thread-story small::after,.life-thread:hover .life-thread-story small::after{transform:scaleX(1.12)}@media(prefers-reduced-motion:reduce){.life-thread-story small::after{transition:none;transform:none!important}}
+
+/* Open editorial contact sheets: more actual moments, not extra navigation. */
+.life-chapter-moments{margin-block:1.6rem 2rem;min-width:0}
+.life-chapter-moments h4{font-size:clamp(1.25rem,2.4vw,2rem);color:#f4f0e7;margin:0 0 .85rem;display:flex;align-items:center;gap:.75rem}
+.life-chapter-moments h4 span{font-size:.85rem;font-variant-numeric:tabular-nums;color:#c6ceb7;border:1px solid #5f6a5e;border-radius:30px;padding:.2rem .6rem}
+.life-moment-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.life-moment-tile{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #546057;border-radius:9px;background:#18221d;color:#f4f0e7;text-decoration:none}
+.life-moment-tile:first-child{grid-column:span 2}
+.life-moment-tile figure{margin:0;overflow:hidden;background:#0d1510;aspect-ratio:4/3}
+.life-moment-tile:first-child figure{aspect-ratio:16/9}
+.life-moment-tile img{width:100%;height:100%;display:block;object-fit:contain;transition:transform .25s ease}
+.life-moment-tile>div{display:grid;gap:.35rem;padding:.75rem;overflow-wrap:anywhere;align-content:start}
+.life-moment-tile small,.life-moment-tile span{color:#c4ccc1;font-size:.8rem}
+.life-moment-tile strong{font-size:1rem;line-height:1.4}
+.life-moment-tile em{font-size:.8rem;font-style:normal;color:#d6ebaf}
+.life-moment-tile:is(:hover,:focus-visible){border-color:#d6ebaf}
+.life-moment-tile:focus-visible{outline:2px solid #d6ebaf;outline-offset:2px}
+.life-moment-tile:hover img{transform:scale(1.025)}
+.life-moment-tile[data-moment-kind="document"] img{transform:none!important}
+@media(max-width:760px){.life-moment-mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.life-moment-tile:first-child{grid-column:1/-1}.life-moment-tile>div{padding:.6rem}}
+@media(max-width:360px){.life-moment-mosaic{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.life-moment-tile img{transition:none;transform:none!important}}
