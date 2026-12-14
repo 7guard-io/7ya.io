@@ -399,14 +399,14 @@ test('recognition answers the visitor before exposing the full source trail',()=
   for(const url of ['https://www.youtube.com/watch?v=AE5hDzLM5XU','https://www.youtube.com/watch?v=O3v309CA4ao','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/','https://www.instagram.com/reel/C-Is_PmMEZB/','https://www.youtube.com/shorts/k9haTADKG3M'])assert.ok(primary.includes(url),url);
   assert.ok(primary.indexOf('AE5hDzLM5XU')<primary.indexOf('k9haTADKG3M'));
   assert.ok(primary.indexOf('O3v309CA4ao')<primary.indexOf('k9haTADKG3M'));
-  assert.equal((primary.match(/<li>/g)||[]).length,6);
+  assert.equal((primary.match(/<li data-life-publication>/g)||[]).length,6);
   for(const metric of [/5[, ]132[, ]272/,/213[, ]000/,/129[, ]728/,/4[, ]124/,/91[, ]170/])assert.match(panel,metric);
   assert.ok(panel.slice(at).includes('VIRAL ALL TIME'));
   assert.ok(panel.includes('6977884403410563072'));
   assert.ok(panel.includes('https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/'));
   assert.ok(panel.includes('https://www.tiktok.com/@igor.vepretski/video/7704679704673996053'));
   for(const href of ['influence/#meta-standouts','influence/#external-echoes','library/#publication-atlas','go/#public-profiles'])assert.ok(panel.includes('href="'+prefix+href+'"'),href);
-  assert.equal((panel.match(/<li>/g)||[]).length,13);
+  assert.equal((panel.match(/<li data-life-publication>/g)||[]).length,13);
  }
 });
 
@@ -488,3 +488,5 @@ test('expanded viral highlights link to exact original video covers',()=>{for(co
 
 
 test('viral cards expose opt-in original players without eager third-party frames',()=>{for(const locale of ['he','en','ru','ar']){const html=viralFront(locale);assert.equal((html.match(/data-life-publication>/g)||[]).length,18);assert.match(html,/data-life-publication-player="https:\/\/www\.instagram\.com\/reel\/C-Is_PmMEZB\/embed\/"/);assert.match(html,/data-life-publication-player="https:\/\/www\.youtube-nocookie\.com\/embed\//);assert.match(html,/data-life-publication-player="https:\/\/www\.tiktok\.com\/player\/v1\//);assert.match(html,/data-life-publication-player="https:\/\/www\.facebook\.com\/plugins\/video\.php/);assert.doesNotMatch(html,/<iframe/);assert.doesNotMatch(html,/data-life-publication-player="https:\/\/www\.linkedin\.com/);}});
+
+ test('recognition exposes exact original interview and reel players before the archive disclosure',()=>{for(const locale of ['he','en','ru','ar']){const lead=recognitionPanel(locale).split('<details')[0];for(const id of ['AE5hDzLM5XU','O3v309CA4ao','k9haTADKG3M'])assert.ok(lead.includes('https://www.youtube-nocookie.com/embed/'+id),id);assert.ok(lead.includes('https://www.instagram.com/reel/C-Is_PmMEZB/embed/'));assert.doesNotMatch(lead,/<iframe/);}});
