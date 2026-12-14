@@ -45,7 +45,7 @@ export function selectEditorialMoments(social,ledger,usedUrls){
    const metrics=observed&&r.metric_source?allowedMetrics(r.metrics):{};
    // Reuse existing provider policy. Facebook posts and unsupported players remain source links.
    const p=playerFor(href);
-   const player=p&&(r.platform==='Instagram'||(r.platform==='Facebook'&&p.url.includes('/plugins/video.php')))?p.url:'';
+   const player=p&&((r.platform==='Instagram'&&/\/(?:p|reel)\//.test(new URL(p.url).pathname))||(r.platform==='Facebook'&&p.url.includes('/plugins/video.php'))||r.platform==='YouTube'||r.platform==='TikTok')?p.url:'';
    // Only original publisher art already registered for these exact sources.
    const reviewedLinkedIn=['linkedin-starton-20260913','linkedin-identity-20260911','linkedin-supernoah-20260909'];
    const publisherCovers={

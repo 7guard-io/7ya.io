@@ -1,3 +1,6 @@
+import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
+import {installMetaEdition} from './meta-edition.mjs';
+import {installRouteOriginalContext} from './route-original-context.mjs';
 import {installEditorialRouteCoherence} from './editorial-route-coherence.mjs';
 import { installStoryFilms } from './story-films.mjs';
 import { installProfessionalDossier } from './professional-dossier-20261213.mjs';
@@ -403,6 +406,9 @@ for (const locale of ['en','ru','ar']) {
 await installProfessionalDossier(output);
 await installStoryFilms(output);
 await installEditorialRouteCoherence(output);
+await installMetaEdition(output);
+await installRouteOriginalContext(output);
+await installLocalizedCorkboard(output);
 
 const deploymentMeta = {
   schema_version: 1,

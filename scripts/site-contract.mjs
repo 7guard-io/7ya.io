@@ -80,10 +80,13 @@ export const publicRootFiles = [
 export const publicDataDirectories = ['assets', 'knowledge'];
 
 export const publicStyleFiles = [
+  'digital-corkboard-20261214.css',
+  'discovery-journey-20261214.css',
   'story-films.css',
   'original-screening-room-20261205.css',
   'igor-context-20261205.css',
   'impact-library-20261205.css',
+  'meta-edition.css',
   'publication-atlas-20261204.css',
   'recordings-edition.css',
   'media-facades-20261204.css',
@@ -140,6 +143,7 @@ export const publicStyleFiles = [
 ];
 
 export const publicScriptFiles = [
+  'discovery-journey-20261214.js',
   'story-films.js',
   'impact-library-20261205.js',
   'publication-atlas-20261204.js',
