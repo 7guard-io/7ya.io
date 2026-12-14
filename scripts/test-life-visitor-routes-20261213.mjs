@@ -131,3 +131,32 @@ test('reviewed original recordings join their thematic lanes with opt-in players
   }
  }
 });
+
+
+test('cinematic visual index preserves hero and visitor portal adjacency across all four languages', async () => {
+  const routes=['','media','journey','influence','starton','research','library'];
+  for (const locale of ['he','en','ru','ar']) {
+    const prefix=locale==='he'?'':locale+'/';
+    for(const route of routes){
+      const html=await fs.readFile(path.join('dist',prefix,route,'index.html'),'utf8');
+      const navs=[...html.matchAll(/<nav class="seven-worlds"[^>]*>[\s\S]*?<\/nav>/g)];
+      assert.equal(navs.length,1,locale+' '+route+' cinematic nav count');
+      const nav=navs[0][0];
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),routes.map(r=>'/'+prefix+(r?r+'/':'')));
+      assert.equal((nav.match(/aria-current="page"/g)||[]).length,1);
+      for(const [,src] of nav.matchAll(/<img src="([^"]+)"/g)){
+        assert.match(src,/^\/assets\//);
+        assert.ok((await fs.stat(path.join('dist',src.slice(1)))).isFile(),src);
+      }
+      if(!route){
+        const portal=html.match(/<nav class="life-visitor-routes"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+        assert.ok(portal);
+        assert.ok(html.includes(portal+'\n'+nav),locale+' cinematic nav must follow original portal');
+        assert.ok(nav.includes('data-worlds-visual'));
+      }else{
+        assert.doesNotMatch(nav,/<img\b/);
+      }
+      assert.match(html,/7ya-cinematic-seven-worlds-20261215\.css\?v=3/);
+    }
+  }
+});
