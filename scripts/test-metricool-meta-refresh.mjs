@@ -77,3 +77,14 @@ test('all four locales keep the full collection on media and opt-in previews on 
     }
   }
 });
+
+test('shared Meta adapter updates exact owned Instagram records without changing publication dates or privacy',async()=>{
+ const {refreshMetaSocialMetric,reviewedMetaSocialRecords}=await import('./metricool-meta-refresh-20261214.mjs');
+ const rows=corpus.moments.map(refreshMetaSocialMetric);
+ const changed=rows.filter((r,i)=>r!==corpus.moments[i]);
+ assert.equal(changed.length,3);
+ for(const r of changed){const old=corpus.moments.find(x=>x.id===r.id);assert.equal(r.date,old.date);assert.equal(r.metric_as_of,'2026-12-14');assert.equal(r.metrics.plays,undefined);assert.equal(r.owned,true);assert.equal(refreshMetaSocialMetric(r),r);}
+ const row=corpus.moments.find(r=>r.id==='ig-public-DgHYVMmgbuz');
+ for(const r of [{...row,archive_only:true},{...row,owned:false},{...row,metric_as_of:'2026-12-15'}])assert.equal(refreshMetaSocialMetric(r),r);
+ const recovered=reviewedMetaSocialRecords();assert.equal(recovered.length,3);assert.ok(recovered.every(r=>r.archive_only===false&&r.owned===true&&r.metric_as_of==='2026-12-14'));assert.ok(!recovered.some(r=>r.url.includes('Dflv_QUgLkL')));
+});
