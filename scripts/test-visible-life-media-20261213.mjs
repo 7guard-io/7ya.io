@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
+import { installLifeMediaRoute, collectAchievementScenes } from './life-media-route-20261213.mjs';
 
 test('documentary media is outside the collapsed archive in all four languages', async () => {
   const cwd = process.cwd();
@@ -29,6 +29,21 @@ test('documentary media is outside the collapsed archive in all four languages',
       {...item,id:'fixture-escape',src:'/assets/../outside.webp',sha256:'escape'},
       {...item,id:'fixture-missing',src:'/assets/missing.webp',sha256:'missing'}
     ]}));
+    const achievements=[{"id":"achievement-20261210-1","name":"academic-results.png","chapter":"research"},{"id":"academic-reference","name":"academic-reference.webp","chapter":"research"},{"id":"academic-courses-1","name":"academic-courses-1.webp","chapter":"research"},{"id":"academic-courses-2","name":"academic-courses-2.webp","chapter":"research"},{"id":"jolt-dm","name":"jolt-dm.webp","chapter":"now"},{"id":"jolt-meta","name":"jolt-meta.webp","chapter":"now"},{"id":"jolt-google","name":"jolt-google.webp","chapter":"now"},{"id":"achievement-20261210-3","name":"municipal-role.webp","chapter":"service"},{"id":"achievement-20261210-2","name":"professional-recommendation.webp","chapter":"service"}];
+    await fs.mkdir(path.join(output,'assets/achievement-evidence-20261210'),{recursive:true});
+    const publicDocs={classification:'PUBLIC_REDACTED_EXCERPTS',records:[]};
+    for(const item of achievements){
+      const sourceLink='/assets/achievement-evidence-20261210/'+item.name;
+      const bytes='public redacted fixture '+item.id;
+      await fs.writeFile(path.join(output,sourceLink.slice(1)),bytes);
+      publicDocs.records.push({id:item.id,sourceLink,status:'DOCUMENTED',sha256:createHash('sha256').update(bytes).digest('hex')});
+    }
+    await fs.writeFile(path.join(root,'data/achievement-evidence-20261210.json'),JSON.stringify(publicDocs));
+    await fs.mkdir(path.join(output,'assets/us-archive-20261209'),{recursive:true});
+    await fs.writeFile(path.join(output,'assets/us-archive-20261209/times-square-761.webp'),'cleared archive fixture');
+    assert.equal((await collectAchievementScenes(output,{...publicDocs,classification:'PRIVATE'})).length,0);
+    assert.equal((await collectAchievementScenes(output,{...publicDocs,records:publicDocs.records.map(r=>({...r,sha256:'a'.repeat(64)}))})).length,0);
+    assert.equal((await collectAchievementScenes(output,publicDocs,new Set(publicDocs.records.map(r=>r.sourceLink)))).length,0);
     await fs.writeFile(path.join(output,'outside.webp'),'fixture');
     await fs.writeFile(path.join(output,'assets/police.webp'),'approved fixture');
     await fs.mkdir(path.join(output,'assets/meta-original-20261211'),{recursive:true});
@@ -78,6 +93,13 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.match(html,/data-archive-id="fixture-public"/);
       const service = html.split('id="life-media-service"')[1]?.split('</section>')[0];
       assert.ok(service?.includes('src="/assets/police.webp"'),locale+' approved photo promoted to service');
+      assert.ok(service.includes('src="/assets/us-archive-20261209/times-square-761.webp"'),locale+' cleared US portrait promoted to service and travel');
+      for(const item of achievements){
+        const chapter=html.split('id="life-media-'+item.chapter+'"')[1]?.split('</section>')[0];
+        const src='/assets/achievement-evidence-20261210/'+item.name;
+        assert.ok(chapter?.includes('src="'+src+'"')&&chapter.includes('href="https://7ya.io'+src+'"'),locale+' '+item.id+' visible and linked');
+        assert.equal(html.split('src="'+src+'"').length-1,1);
+      }
       assert.equal((html.match(/src="\/assets\/police\.webp"/g)||[]).length,1);
       assert.ok(!service.includes('/assets/tampered.webp'));
       assert.ok(!html.includes('/assets/withheld.webp'));
