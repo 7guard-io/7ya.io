@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {unifyPublicSources} from './unified-public-sources.mjs';
 import path from 'node:path';
 import {isPubliclyExposable, allowedMetrics} from './public-projection-policy.mjs';
 
@@ -46,6 +47,7 @@ export async function installPublicRegistries(output, sourceRoot=process.cwd()) 
   const [master,social]=await Promise.all([read('master-public-record-20260918.json'),read('social-corpus-20260918.json')]);
   const projected=projectRegistries(master,social);
   await Promise.all([
+    fs.writeFile(path.join(output,'knowledge/unified-public-sources.json'),JSON.stringify(unifyPublicSources(projected),null,2)+'\n'),
     fs.writeFile(path.join(output,'knowledge/master-public-record-20260918.json'),JSON.stringify(projected.master,null,2)+'\n'),
     fs.writeFile(path.join(output,'knowledge/social-corpus-20260918.json'),JSON.stringify(projected.social,null,2)+'\n')
   ]);

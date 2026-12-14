@@ -122,7 +122,11 @@
   function loadMedia(){if(!mediaPromise)mediaPromise=Promise.all([fetch('/data/public-media.json').then(r=>{if(!r.ok)throw Error(String(r.status));return r.json();}),achievementDocuments(),optionalPublicJSON('/knowledge/impact-archive-20261205.json'),optionalPublicJSON('/knowledge/research-library-20261204.json')]).then(([d,docs,impact,research])=>{if(!Array.isArray(d.records))throw Error('Invalid media collection');const rank={photo:0,video:1,press:2,document:3,art:4};return indexMedia([...d.records,...exhibitPhotos(),...docs,...researchVisuals(research),...atlasVideos(),...impactVisuals(impact)]).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));}).catch(e=>{mediaPromise=null;throw e;});return mediaPromise;}
   function mediaRecord(m){const caption=m['caption_'+language]||m.caption_en||m.alt||copy.untitled;return normalized({title:caption,summary:m.credit||'',date:m.date,platform:m.platform||(sourceKey(m.source).startsWith('yt:')?'YouTube':mediaCopy.source),publisher:m.publisher||'',kind:mediaCopy[m.kind]||(m.kind==='art'?expandedCopy.art:m.kind==='press'?expandedCopy.press:copy.type),url:m.source,verification:mediaCopy.source,theme:m.chapters?.[0]||'archive'},mediaCopy.name);}
   function visual(item){const m=previews.get(sourceKey(item.url));if(!m)return '<div class="archive-explorer-card__placeholder"><span dir="auto">'+esc(item.platform)+'</span><small>'+esc(labels.text)+'</small></div>';return '<a class="archive-explorer-card__visual'+(['photo','document','art'].includes(m.kind)?' archive-explorer-card__visual--photo':'')+'" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(m.src)+'" alt="'+esc(m['caption_'+language]||m.alt||item.title)+'"><span>'+esc(labels.preview)+' · '+esc(m.credit||item.platform)+'</span></a>'+(m.context?'<a class="archive-explorer-card__context" href="'+esc(m.context)+'">'+esc(photoCopy.exhibit)+' ↗</a>':'');}
+  const unifiedCopy={he:['ארכיון מאוחד','פרסום עצמי','הפצה חיצונית','בעלות לא הוכרעה','כל סוגי המקור','מועד מדידה','תצפיות מקור'],en:['Unified archive','Self-published','External distribution','Ownership unresolved','All source types','Metric date','Source observations'],ru:['Единый архив','Своя публикация','Внешнее распространение','Владелец не установлен','Все типы источников','Дата замера','Наблюдения'],ar:['الأرشيف الموحد','نشر ذاتي','توزيع خارجي','ملكية غير محسومة','كل أنواع المصادر','تاريخ القياس','مشاهدات المصدر']}[language];
+  const ownershipFilter=document.createElement('select');ownershipFilter.setAttribute('aria-label',unifiedCopy[4]);ownershipFilter.hidden=true;ui.platform.after(ownershipFilter);
+  ownershipFilter.replaceChildren(new Option(unifiedCopy[4],'all'),...['owned','external','unknown'].map((v,i)=>new Option(unifiedCopy[i+1],v)));
   const collections=new Map([
+    ['unified',{label:unifiedCopy[0],path:'/knowledge/unified-public-sources.json',key:'records'}],
     ['media',{label:mediaCopy.name,path:'/data/public-media.json',key:'records'}],
     ['photos',{label:photoCopy.name,path:'/data/public-media.json',key:'records'}],
     ['videos',{label:collectionCopy.videos,path:'/data/public-media.json',key:'records'}],
@@ -135,7 +139,7 @@
   ]);
   const state={collection:'media',records:[],query:'',year:'all',domain:'all',platform:'all',limit:24,phase:'loading'};
   const buttons=[...root.querySelectorAll('[data-archive-collection]')];
-  if(buttons.length){for(const id of ['art','documents','press','videos','photos','media']){const button=document.createElement('button');button.type='button';button.dataset.archiveCollection=id;button.textContent=collections.get(id).label;button.setAttribute('aria-pressed','false');buttons[0].before(button);buttons.unshift(button);}}
+  if(buttons.length){for(const id of ['art','documents','press','videos','photos','media','unified']){const button=document.createElement('button');button.type='button';button.dataset.archiveCollection=id;button.textContent=collections.get(id).label;button.setAttribute('aria-pressed','false');buttons[0].before(button);buttons.unshift(button);}}
   for(const b of buttons){const c=collections.get(b.dataset.archiveCollection);if(c)b.textContent=c.label;}
   const text=v=>String(v??'');
   const normalize=s=>text(s).normalize('NFKC').toLocaleLowerCase(language);
@@ -147,6 +151,7 @@
     type:text(item.kind||item.type||item.object_type||copy.type),url:publicUrl(item.url),
     verification:text(item.verification||item.evidence_tier||copy.status),
     metric:item.metric_display||item.metric?.value||Object.entries(item.metrics||{}).filter(([,v])=>v!==null&&v!==undefined).map(([k,v])=>`${k}: ${v}`).join(' · '),
+    ownership:item.ownership||'',observations:Array.isArray(item.observations)?item.observations.length:0,metricDate:text(item.metric_as_of),metricSource:text(item.metric_source),
     domain:text(item.act||item.theme||item.themes?.[0]||'archive')
   });
   const action=(name,label)=>`<button type="button" data-explorer-action="${name}">${esc(label)}</button>`;
@@ -167,11 +172,11 @@
   function render(append=false){
     if(state.phase!=='ready')return;
     const query=normalize(state.query).trim();
-    const items=state.records.filter(item=>(!query||normalize([item.title,item.summary,item.platform,item.publisher,item.type,item.domain].join(' ')).includes(query))&&(state.year==='all'||item.year===state.year)&&(state.domain==='all'||item.domain===state.domain)&&(state.platform==='all'||item.platform===state.platform));
+    const items=state.records.filter(item=>(state.collection!=='unified'||ownershipFilter.value==='all'||item.ownership===ownershipFilter.value)&&(!query||normalize([item.title,item.summary,item.platform,item.publisher,item.type,item.domain].join(' ')).includes(query))&&(state.year==='all'||item.year===state.year)&&(state.domain==='all'||item.domain===state.domain)&&(state.platform==='all'||item.platform===state.platform));
     const shown=items.slice(0,state.limit);
     ui.status.textContent=copy.count(numbers.format(shown.length),numbers.format(items.length),collections.get(state.collection).label);
     const existing=append?ui.grid.querySelectorAll('article').length:0;
-    const cards=shown.slice(existing).map(item=>`<article class="archive-explorer-card" tabindex="-1">${visual(item)}<small>${esc(item.source)} · ${esc(item.verification)}</small><h3 dir="auto">${esc(item.title)}</h3><p dir="auto">${esc(item.summary)}</p><div class="archive-explorer-card__meta">${esc(/^\d{4}$/.test(item.year)?item.year:copy.undated)} · ${esc(item.platform)}${item.publisher?` · ${esc(item.publisher)}`:''} · ${esc(item.type)}${item.metric?`<br>${esc(labels.snapshot)}<br>${esc(item.metric)}`:''}<br>${item.url?`<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.open)} ↗</a>`:esc(copy.noUrl)}</div></article>`).join('');
+    const cards=shown.slice(existing).map(item=>`<article class="archive-explorer-card" tabindex="-1">${visual(item)}<small>${esc(item.source)} · ${esc(item.verification)}${item.ownership?' · '+esc(unifiedCopy[['owned','external','unknown'].indexOf(item.ownership)+1]):''}${item.observations?' · '+esc(numbers.format(item.observations)+' '+unifiedCopy[6]):''}</small><h3 dir="auto">${esc(item.title)}</h3><p dir="auto">${esc(item.summary)}</p><div class="archive-explorer-card__meta">${esc(/^\d{4}$/.test(item.year)?item.year:copy.undated)} · ${esc(item.platform)}${item.publisher?` · ${esc(item.publisher)}`:''} · ${esc(item.type)}${item.metric?`<br>${esc(item.metricDate?unifiedCopy[5]+': '+item.metricDate+' · '+item.metricSource:labels.snapshot)}<br>${esc(item.metric)}`:''}<br>${item.url?`<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.open)} ↗</a>`:esc(copy.noUrl)}</div></article>`).join('');
     if(append){
       ui.grid.querySelector('[data-explorer-action="more"]')?.remove();
       ui.grid.insertAdjacentHTML('beforeend',cards);
@@ -193,6 +198,7 @@
     moreObserver?.disconnect();moreObserver=null;autoBudget=2;
     pending?.abort();const current=new AbortController();pending=current;
     Object.assign(state,{collection:id,records:[],year:'all',domain:'all',platform:'all',limit:24,phase:'loading'});
+    ownershipFilter.hidden=id!=='unified';ownershipFilter.value='all';
     options();
     ui.status.textContent=copy.loading;ui.grid.replaceChildren();ui.grid.setAttribute('aria-busy','true');ui.year.disabled=true;ui.domain.disabled=true;ui.platform.disabled=true;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.archiveCollection===id)));
@@ -215,6 +221,7 @@
     }finally{if(pending===current)ui.grid.setAttribute('aria-busy','false');}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>load(b.dataset.archiveCollection)));
+  ownershipFilter.addEventListener('change',()=>{state.limit=24;autoBudget=2;render();});
   ui.search.addEventListener('input',e=>{state.query=e.target.value;state.limit=24;autoBudget=2;render();});
   ui.year.addEventListener('change',e=>{state.year=e.target.value;state.limit=24;autoBudget=2;render();});
   ui.domain.addEventListener('change',e=>{state.domain=e.target.value;state.limit=24;autoBudget=2;render();});
@@ -224,7 +231,7 @@
     const a=e.target.closest('[data-explorer-action]');if(!a)return;
     if(a.dataset.explorerAction==='retry'){buttons.find(b=>b.dataset.archiveCollection===state.collection)?.focus();load(state.collection);return;}
     if(a.dataset.explorerAction==='clear'){
-      state.query='';state.year='all';state.domain='all';state.platform='all';state.limit=24;autoBudget=2;ui.search.value='';ui.year.value='all';ui.domain.value='all';ui.platform.value='all';render();ui.search.focus();
+      ownershipFilter.value='all';state.query='';state.year='all';state.domain='all';state.platform='all';state.limit=24;autoBudget=2;ui.search.value='';ui.year.value='all';ui.domain.value='all';ui.platform.value='all';render();ui.search.focus();
     }
     if(a.dataset.explorerAction==='more'){
       const before=ui.grid.querySelectorAll('article').length;autoBudget=0;state.limit+=24;render(true);
