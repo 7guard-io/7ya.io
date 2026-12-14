@@ -918,6 +918,7 @@ export function selectAdditionalPublications(rows, usedUrls) {
       player=url.href+'embed/';
     } else if(row.platform==='YouTube' && /^[A-Za-z0-9_-]{11}$/.test(id) && url.href==='https://www.youtube.com/watch?v='+id && row.evidence.includes('decoded and reviewed')) {
       image='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+      player='https://www.youtube-nocookie.com/embed/'+id;
     } else if(row.platform==='Spotify' && /^[A-Za-z0-9]{22}$/.test(id) && url.hostname==='open.spotify.com' && ['/album/'+id,'/track/'+id].includes(url.pathname) && !url.search && !url.hash && row.evidence.includes('exact artwork decoded and reviewed')) {
       let art;try{art=new URL(row.image)}catch{return []}
       if(art.protocol!=='https:'||art.hostname!=='image-cdn-fa.spotifycdn.com'||art.username||art.password||art.port||art.search||art.hash||!/^\/image\/[a-f0-9]{40}$/.test(art.pathname))return [];
