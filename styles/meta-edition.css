@@ -64,3 +64,11 @@
   min-height:44px;background:var(--paper);color:#142024;
 }
 .meta-edition .me-native-card .me-actions button[aria-expanded="true"]::before {content:none}
+/* Localized, opt-in catalog navigation. */
+.meta-edition .me-finder {padding:1rem;margin:0 0 1rem;border:1px solid #62523a;border-radius:10px;background:#20282b}
+.meta-edition .me-finder h3 {margin:0 0 .7rem}
+.meta-edition .me-finder-controls {display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+.meta-edition .me-finder-controls label {display:grid;gap:.35rem;flex:1 1 180px;font-size:.9rem}
+.meta-edition .me-finder-controls input,.meta-edition .me-finder-controls select,.meta-edition .me-finder-controls button {font:inherit;min-height:44px;border:1px solid #746449;border-radius:6px;padding:.5rem;background:#121719;color:var(--paper)}
+.meta-edition .me-finder-controls button {cursor:pointer}
+.meta-edition [data-me-results] {color:var(--gold);margin:.7rem 0 0;font-size:.9rem}

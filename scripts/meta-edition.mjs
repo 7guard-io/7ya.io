@@ -89,6 +89,12 @@ const text={
  ru:['Новые публикации в Facebook и Instagram','Facebook и Instagram из архива Игоря','Открыть здесь','Закрыть','Источник','Все новые материалы','Ещё по теме','просмотров','показов','комментариев','Поиск по архиву','Социальные проекты','Общественная дискуссия','Из студии','Танцы и ритм','Повседневность','Фото из архива для контекста','Данные на '],
  ar:['جديد فيسبوك وإنستغرام','فيسبوك وإنستغرام من أرشيف إيغور','عرض المنشور هنا','إغلاق','المصدر','كل الإضافات','المزيد في هذا الفصل','مشاهدة','مرات الظهور','تعليق','البحث في الأرشيف','مبادرة اجتماعية','نقاش عام','من الاستوديو','رقص وإيقاع','من الحياة اليومية','صورة من الأرشيف للسياق','البيانات بتاريخ ']
 };
+const finderText={
+ he:['חיפוש בפרסומי Meta','חיפוש לפי כותרת או מפרסם','כל הפלטפורמות','פרסומים תואמים','לא נמצאו פרסומים','ניקוי'],
+ en:['Find Meta posts','Search titles or publishers','All platforms','matching posts','No matching posts','Clear'],
+ ru:['Поиск публикаций Meta','Название или автор','Все платформы','подходящих публикаций','Нет результатов','Сбросить'],
+ ar:['البحث في منشورات ميتا','البحث بالعنوان أو الناشر','كل المنصات','منشورات مطابقة','لا توجد نتائج','مسح']
+};
 const feature={
   '1154023744094032':'recordings/cRdXv2txHwA-reviewed.jpg',
   '1150659071097166':'recordings/R58T4DQu33w.jpg',
@@ -152,10 +158,12 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
     const more=rest.length?'<details><summary>'+t[6]+' · '+fmt.format(rest.length)+'</summary><div class="me-grid">'+rest.map(r=>card(r)).join('')+'</div></details>':'';
     return '<div class="me-topic" id="meta-'+topic+'"><h3>'+t[11+i]+'</h3><div class="me-grid">'+first+'</div>'+more+'</div>';
   }).join(''):'';
+  const f=finderText[locale];
+  const finder=isMedia?'<div class="me-finder" hidden data-me-finder><h3>'+f[0]+'</h3><div class="me-finder-controls"><label><span>'+f[1]+'</span><input type="search" data-me-query placeholder="'+f[1]+'"></label><label><span>'+f[2]+'</span><select data-me-platform-filter><option value="">'+f[2]+'</option><option>Instagram</option><option>Facebook</option></select></label><button type="button" data-me-clear>'+f[5]+'</button></div><p role="status" data-me-results data-label="'+f[3]+'" data-empty="'+f[4]+'"></p></div>':'';
   const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
   return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
     '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
-    '<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
+    finder+'<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
 }
 
 // Insert into the final visible page after route composition, outside the folded archive.
@@ -172,6 +180,7 @@ export async function installMetaEdition(out){
     const at=main.index+main[1].length+(route==='media'||!route?target.start:target.end);
     let next=html.slice(0,at)+renderMetaEdition(locale,route)+html.slice(at);
     if(!next.includes('src="/scripts/impact-library-20261205.js'))next=next.replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
-    await writeFile(file,next.replace('</head>','<link rel="stylesheet" href="/styles/meta-edition.css?v=20261214-arc1"></head>'));
+    if(route==='media')next=next.replace('</body>','<script src="/scripts/meta-finder-20261214.js" defer></script></body>');
+    await writeFile(file,next.replace('</head>','<link rel="stylesheet" href="/styles/meta-edition.css?v=20261214-find1"></head>'));
   }
 }

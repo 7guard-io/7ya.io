@@ -146,6 +146,7 @@ export const publicScriptFiles = [
   'generative-canon-20261214.js',
   'story-films.js',
   'impact-library-20261205.js',
+  'meta-finder-20261214.js',
   'publication-atlas-20261204.js',
   'recording-player.js',
   'media-facades-20261204.js',
