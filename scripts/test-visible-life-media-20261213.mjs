@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 
 test('documentary media is outside the collapsed archive in all four languages', async () => {
@@ -14,7 +15,11 @@ test('documentary media is outside the collapsed archive in all four languages',
     await fs.copyFile(path.join(cwd,'styles/life-media-route-20261213.css'),path.join(root,'styles/life-media-route-20261213.css'));
     await fs.copyFile(path.join(cwd,'scripts/life-media-archive-20261213.js'),path.join(root,'scripts/life-media-archive-20261213.js'));
     const item = {id:'fixture-public',src:'/assets/public.webp',rights:'owned',kind:'photo',caption_en:'Public fixture',sha256:'fixture-hash'};
+    const approved = {id:'police-photo',src:'/assets/police.webp',rights:'owned',kind:'photo',source:'https://7ya.io/assets/police.webp',credit:'Personal archive',caption_he:'תצלום משטרה',caption_en:'Police photo',caption_ru:'Фото полиции',caption_ar:'صورة الشرطة',sha256:createHash('sha256').update('approved fixture').digest('hex')};
     await fs.writeFile(path.join(root,'data/public-media.json'),JSON.stringify({records:[
+      approved,
+      {...approved,id:'legacy-service-portrait',src:'/assets/tampered.webp',source:'https://7ya.io/assets/tampered.webp',sha256:'a'.repeat(64)},
+      {...approved,id:'starton-president-hall',src:'/assets/withheld.webp',source:'https://7ya.io/assets/withheld.webp',rights:'private'},
       item,
       {...item,id:'fixture-duplicate',src:'/assets/duplicate.webp'},
       {...item,id:'fixture-private',src:'/assets/private.webp',rights:'private',sha256:'private'},
@@ -22,6 +27,9 @@ test('documentary media is outside the collapsed archive in all four languages',
       {...item,id:'fixture-missing',src:'/assets/missing.webp',sha256:'missing'}
     ]}));
     await fs.writeFile(path.join(output,'outside.webp'),'fixture');
+    await fs.writeFile(path.join(output,'assets/police.webp'),'approved fixture');
+    await fs.writeFile(path.join(output,'assets/tampered.webp'),'modified fixture');
+    await fs.writeFile(path.join(output,'assets/withheld.webp'),'approved fixture');
     for (const name of ['public','duplicate','private']) await fs.writeFile(path.join(output,'assets',name+'.webp'),'fixture');
     for (const locale of ['','en','ru','ar']) {
       await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><section class="first-person-video"></section><section class="personal-moments"></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
@@ -50,6 +58,11 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.equal((html.match(/data-life-media-route id=/g)||[]).length,1);
       assert.ok(html.indexOf('class="first-person-video"') < route && route < html.indexOf('class="personal-moments"'), 'album follows the story film and precedes secondary collections: '+locale);
       assert.match(html,/data-archive-id="fixture-public"/);
+      const service = html.split('id="life-media-service"')[1]?.split('</section>')[0];
+      assert.ok(service?.includes('src="/assets/police.webp"'),locale+' approved photo promoted to service');
+      assert.equal((html.match(/src="\/assets\/police\.webp"/g)||[]).length,1);
+      assert.ok(!service.includes('/assets/tampered.webp'));
+      assert.ok(!html.includes('/assets/withheld.webp'));
       assert.match(html,/data-life-publication="facebook-russian-identity-statusim-2023"/);
       assert.doesNotMatch(html,/Private source fixture/);
       assert.match(html,/<span data-ya-original lang="en" dir="auto">Public source fixture<\/span>/);
