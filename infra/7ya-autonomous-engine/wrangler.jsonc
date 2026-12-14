@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "7ya-autonomous-engine",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "7ya-archive",
+      "database_id": "da3fa0b3-70c9-4a4e-9d1a-3eecfcc5f163"
+    }
+  ],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "api.7ya.io",
+      "custom_domain": true
+    }
+  ]
+}
