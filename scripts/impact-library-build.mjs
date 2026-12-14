@@ -131,7 +131,7 @@ export function mergeRecoveredPublicMedia(rows,reviewed,ledger){
    if(target.hostname!=='www.facebook.com'||target.pathname!=='/plugins/video.php'||directPost(src.href)?.[1]!==p[1]||src.hostname!=='www.facebook.com')continue;
   }else if(target.href!==new URL(player.url).href)continue;
   const date=/^\d{4}-\d{2}-\d{2}$/.test(r.date??'')?r.date:null;
-  all.set(key,{...(old||{platform:p[0],id:p[1],url:p[2],title:String(r.title).slice(0,220),owner:true,date}),date:old?.date||date,recovery:'reviewed-media',reviewedAt:'2026-12-08',media:{embed:player.url,...(player.image?{poster:player.image}:{})}});
+  all.set(key,{...(old||{platform:p[0],id:p[1],url:p[2],title:String(r.title).slice(0,220),owner:true,date}),date:old?.date||date,recovery:'reviewed-media',reviewedAt:r.reviewedAt==='2026-12-14'?r.reviewedAt:'2026-12-08',media:{embed:player.url,...(player.image?{poster:player.image}:{})}});
  }
  for(const id of facebookHistoryIds){
   const r=ledger.find(x=>x.id===id&&x.archive_only===false&&x.source_class==='public-url'&&x.platform==='Facebook');
@@ -629,7 +629,8 @@ export async function installImpactLibrary(out){
   const cross=collectCrossMedia(initialRows,corpus.moments,ledger);
   const echoes=collectEchoGroups(corpus.moments,ledger);
   const reviewed=JSON.parse(await fs.readFile(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8'));
-  const recovered=mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),reviewed.records,ledger);
+  const catalogRecovery=JSON.parse(await fs.readFile(new URL('../knowledge/reviewed-public-catalog-recovery-20261214.json',import.meta.url),'utf8'));
+  const recovered=mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),[...reviewed.records,...catalogRecovery.records],ledger);
   const rows=mergeMetaEdition(mergeReviewedMetaMedia(recovered));
   const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
   if(cross.slice(0,2).some(group=>group.length!==3)||cross.length!==mediaIds.length+2||cross.slice(2).some((group,i)=>group.length!==mediaIds[i].length)||new Set(cross.flat().map(r=>r.url)).size!==cross.flat().length)throw Error('Cross-media collection incomplete or duplicated');
