@@ -1190,7 +1190,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
       const imageLoading = 'lazy';
       const metric = scene.metric ? '<strong class="life-media-metric">' + escapeHtml(scene.metric) + '</strong>' : '';
       const href = escapeHtml(scene.href.startsWith('/') ? localizePath(locale, scene.href) : scene.href);
-      return '<article class="life-media-scene"><a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
+      return '<article class="life-media-scene"' + (scene.kind==='document'?' data-life-document':'') + '><a class="life-media-card" href="' + href + '"' + (scene.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : '') + '>' +
         '<span class="life-media-card-media"><img src="' + escapeHtml(scene.image) + '" alt="' + escapeHtml(title) + '" loading="' + imageLoading + '" decoding="async"></span>' +
         '<span class="life-media-card-body"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(note) + '</span><em>' + escapeHtml(c.sourceLabel || 'Open source') + ' ↗</em></span>' +
         '</a><details class="life-media-source-details"><summary>' + escapeHtml(sceneDetailsLabels[locale]) + '</summary><div class="life-media-card-meta"><small dir="auto">' + escapeHtml(scene.source) + '</small>' + metric + '</div></details></article>';
@@ -1355,7 +1355,7 @@ export async function collectAchievementScenes(output, registry, existingImages=
     if(!shouldCopyPublicSource(process.cwd(),path.join(process.cwd(),image.slice(1))))continue;
     const bytes=await fs.readFile(path.join(output,image.slice(1))).catch(()=>null);
     if(!bytes?.length||createHash('sha256').update(bytes).digest('hex')!==record.sha256)continue;
-    result.push({chapter,image,href:'https://7ya.io'+image,source:'7YA · Public redacted original excerpt',text:Object.fromEntries(locales.map((l,i)=>[l,[titles[i],achievementNote[i]]]))});
+    result.push({chapter,image,kind:'document',href:'https://7ya.io'+image,source:'7YA · Public redacted original excerpt',text:Object.fromEntries(locales.map((l,i)=>[l,[titles[i],achievementNote[i]]]))});
     seenHashes.add(record.sha256);seenImages.add(image);
   }
   return result;
@@ -1592,7 +1592,7 @@ export async function installLifeMediaRoute(output) {
 
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=8" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=9" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
       html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=4" data-life-media-route-script defer></script></body>');
