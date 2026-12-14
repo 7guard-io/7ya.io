@@ -1013,6 +1013,38 @@
         "views": 97,
         "likes": 1
       }
+    },
+    {
+      "id": "1328997451715653",
+      "type": "fbReel",
+      "topic": "civic",
+      "date": "2025-03-20",
+      "titles": [
+        "דיון על מנהיגות בישראל",
+        "Discussion on leadership in Israel",
+        "Дискуссия о лидерстве в Израиле",
+        "نقاش حول القيادة في إسرائيل"
+      ],
+      "metrics": {
+        "views": 54,
+        "likes": 0
+      }
+    },
+    {
+      "id": "631814719640642",
+      "type": "fbReel",
+      "topic": "initiative",
+      "date": "2025-03-20",
+      "titles": [
+        "נוער, מסכים והפער הדיגיטלי",
+        "Youth, screens and the digital divide",
+        "Молодёжь, экраны и цифровое неравенство",
+        "الشباب والشاشات والفجوة الرقمية"
+      ],
+      "metrics": {
+        "views": 45,
+        "likes": 0
+      }
     }
   ]
 }

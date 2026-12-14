@@ -247,12 +247,12 @@ test('ledger relationship labels do not infer ownership for affiliated or associ
 
 test('all reviewed Meta edition records are searchable with original sources and StartOn remains separate',async()=>{
  const {metaAtlasRecords}=await import('./meta-edition.mjs');const meta=metaAtlasRecords();
- assert.equal(meta.length,57);assert.equal(meta.filter(r=>r.owned).length,52);assert.equal(meta.filter(r=>r.kind==='affiliated_starton_publication').length,5);
+ assert.equal(meta.length,59);assert.equal(meta.filter(r=>r.owned).length,52);assert.equal(meta.filter(r=>r.kind==='affiliated_starton_publication').length,7);
  for(const l of ['he','en','ru','ar']){
   const h=buildAtlas(social,master,l,[],[],meta);
   const block=h.match(/<template data-ya-collection="meta">([\s\S]*?)<\/template>/)?.[1];assert.ok(block);assert.match(h,/data-ya-scope="meta"/);
   for(const r of meta){const encoded=r.url.replace(/&/g,'&amp;');assert.ok(block.includes('href="'+encoded+'"'),r.id)}
-  assert.equal((block.match(/<article class="ya-card/g)||[]).length,57);
+  assert.equal((block.match(/<article class="ya-card/g)||[]).length,59);
   assert.doesNotMatch(block,/<iframe|Dg0Fm5YgQN5/);
   const fb=block.split('</article>').find(x=>x.includes('1154023744094032'));assert.match(fb,/StartOn/);
  }
