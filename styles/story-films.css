@@ -248,3 +248,25 @@ body.home-page main>.viral-front {box-sizing:border-box}
   html[data-7ya-locale] body.home-page .launch-header .launch-nav {align-items:center!important}
   html[data-7ya-locale] body.home-page .launch-header .launch-nav>a {display:inline-flex!important;align-items:center!important;min-height:44px}
 }
+
+/* Original publication, directly in the visitor's opening scene. */
+.iv-route-opening{margin:clamp(1rem,3vw,2rem) 0 0;max-width:34rem;min-width:0;text-align:start}.iv-route-opening a{display:block;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:12px;overflow:hidden}.iv-route-opening img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#111;max-height:19rem}.iv-route-opening figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem;padding:.8rem 1rem;line-height:1.45;font-size:.95rem}.iv-route-opening figcaption span{text-decoration:underline;text-underline-offset:3px}.iv-route-opening a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media(max-width:600px){.iv-route-opening img{max-height:13rem}.iv-route-opening figcaption{font-size:.85rem;padding:.65rem}}
+
+/* The reviewed frame is the focal point, not a fourth narrow grid cell. */
+section[data-iv-intro][data-documentary-atmosphere]:has(.iv-route-opening){
+  grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+  grid-template-rows:auto auto auto; align-items:center;
+  gap:clamp(.5rem,1.5vw,1.4rem) clamp(1.25rem,4vw,4rem);
+  padding:clamp(1.4rem,4vw,3.75rem); min-height:0;
+  background-image:linear-gradient(135deg,#f5f4f0,#e8ece9);
+}
+section[data-iv-intro]:has(.iv-route-opening)>:is(.eyebrow,h1,p){grid-column:1; margin:0}
+section[data-iv-intro]:has(.iv-route-opening)>.iv-route-opening{grid-column:2;grid-row:1/span 3;align-self:center;width:100%;max-width:32rem;margin:0;justify-self:center}
+.iv-route-opening img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none}
+.iv-route-opening figcaption{background:#f5f4f0;color:#22282b;line-height:1.4}
+.iv-route-opening a{border-color:#87928e}
+@media(max-width:760px){
+  section[data-iv-intro][data-documentary-atmosphere]:has(.iv-route-opening){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:.75rem;padding:1.25rem}
+  section[data-iv-intro]:has(.iv-route-opening)>.iv-route-opening{grid-column:1;grid-row:auto;max-width:none}
+  .iv-route-opening figcaption{padding:.7rem .8rem}
+}

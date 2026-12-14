@@ -142,10 +142,22 @@ function homeNavigation(html,locale) {
     .replace(/(<a class="mobile-site-brand"[^>]*>[\s\S]*?<\/a>)/, brand=>brand+direct);
 }
 
+const routeOpeningMedia = {media:'portfolio-s6aTBikwhKk', library:'portfolio-R_zfXdJ5URU'};
+const sourceAction={"he":"\u05dc\u05e6\u05e4\u05d9\u05d9\u05d4 \u05d1\u05de\u05e7\u05d5\u05e8","en":"Watch the original","ru":"\u0421\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b","ar":"\u0634\u0627\u0647\u062f \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0623\u0635\u0644\u064a"};
+function openingMedia(hero, route, locale, records) {
+  const id=routeOpeningMedia[route]; if(!id)return hero;
+  const r=records.find(item=>item.id===id);
+  if(!r || r.representation!=='original-publication-poster' || !r.src.startsWith('/assets/') || !r['caption_'+locale] || !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(r.source))throw Error('Invalid reviewed opening media: '+id);
+  const cap=esc(r['caption_'+locale]);
+  const figure='<figure class="iv-route-opening" data-opening-media="'+esc(id)+'"><a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+cap+'" decoding="async" fetchpriority="high"><figcaption><strong>'+cap+'</strong><span>'+esc(sourceAction[locale])+' &#8599;</span></figcaption></a></figure>';
+  return hero.replace('</section>',figure+'</section>');
+}
+
 export async function installStoryFilms(out) {
-  const [catalog,selection] = await Promise.all([
+  const [catalog,selection,media] = await Promise.all([
     readJSON(path.join(out, 'knowledge/impact-archive-20261205.json')),
-    readJSON('data/reviewed-story-films.json')
+    readJSON('data/reviewed-story-films.json'),
+    readJSON('data/public-media.json')
   ]);
   const films = reviewedFilms(catalog.records, selection.records);
   const byDate = [...films].sort((a,b)=> Date.parse(b.published)-Date.parse(a.published));
@@ -164,7 +176,7 @@ export async function installStoryFilms(out) {
       // Move a complete section so that headings and actions remain together.
       const intro = children.find(c=>/<h1\b/.test(main[2].slice(c.start,c.end)));
       if (!intro) throw Error('Missing page title '+file);
-      const hero = editIntroduction(main[2].slice(intro.start,intro.end),route,locale)
+      const hero = openingMedia(editIntroduction(main[2].slice(intro.start,intro.end),route,locale),route,locale,media.records)
         .replace(/^<section\b/,'<section data-iv-intro');
       const others = main[2].slice(0,intro.start) + main[2].slice(intro.end);
       let list = '';
@@ -198,7 +210,7 @@ export async function installStoryFilms(out) {
       }
       next = homeNavigation(next.replace(body[1],()=>content),locale);
     }
-    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=2"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
+    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=3"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
       .replace('</body>', '<script type="module" src="/scripts/story-films.js?v=3"></script></body>'));
   }
 }
