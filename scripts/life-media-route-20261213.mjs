@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { topLevelChildren } from './compact-personal-experience.mjs';
 import { shouldCopyPublicSource } from './public-registry-output.mjs';
 import {selectEditorialMoments} from './life-editorial-moments-20261213.mjs';
@@ -1251,13 +1252,58 @@ export async function installLifeMediaRoute(output) {
     existingSources.add(item.href);
     existingImages.add(item.image);
   }
+  // Promote already approved original archival photographs into their life chapters.
+  // The canonical record supplies the exact image, source, captions and credit.
+  // No new raw/private archive path or unreviewed photograph can enter this lane.
+  const visibleOriginals = {
+    'legacy-holon-newspaper-cover':'origin',
+    'police-photo':'service',
+    'police-cert':'service',
+    'legacy-service-portrait':'service',
+    'starton-president-hall':'starton',
+    'starton-president-meeting':'starton',
+    'starton-team-garden':'starton',
+    'legacy-starton-working-portrait':'starton',
+    'legacy-studio-behind-scenes':'music',
+    'legacy-creative-collaboration':'music',
+    'legacy-lecture-presentation':'voice',
+    'legacy-radio-studio-conversation':'voice',
+    'legacy-dfine-studio-conversation':'voice'
+  };
+  const originalNote = {
+    he:'מהארכיון המקורי · לפתיחת המקור',
+    en:'From the original archive · open the source',
+    ru:'Из оригинального архива · открыть источник',
+    ar:'من الأرشيف الأصلي · افتح المصدر'
+  };
+  const promotedHashes = new Set();
+  for (const record of manifest.records || []) {
+    if (!record || !Object.hasOwn(visibleOriginals,record.id) ||
+        !['owned','external-citation','cc0'].includes(record.rights) ||
+        !['photo','document'].includes(record.kind) ||
+        !/^\/assets\/[\w/-]+\.(?:webp|jpg|png)$/.test(record.src || '') ||
+        !/^https:\/\/[^/]/.test(record.source || '') ||
+        !/^[a-f0-9]{64}$/.test(record.sha256 || '') ||
+        !record.credit || locales.some(l=>typeof record['caption_'+l] !== 'string' || !record['caption_'+l].trim()) ||
+        existingImages.has(record.src) || existingSources.has(record.source) || promotedHashes.has(record.sha256)) continue;
+    const relative = record.src.slice(1);
+    if (!shouldCopyPublicSource(process.cwd(), path.join(process.cwd(),relative))) continue;
+    const bytes = await fs.readFile(path.join(output,relative)).catch(()=>null);
+    if (!bytes?.length || createHash('sha256').update(bytes).digest('hex') !== record.sha256) continue;
+    routeScenes.push({chapter:visibleOriginals[record.id],image:record.src,href:record.source,
+      source:record.credit,text:Object.fromEntries(locales.map(l=>[l,[record['caption_'+l],originalNote[l]]]))});
+    existingImages.add(record.src);
+    existingSources.add(record.source);
+    promotedHashes.add(record.sha256);
+  }
+  console.log('LIFE_MEDIA_VISIBLE_ORIGINALS: '+promotedHashes.size+' promoted canonical archival images');
   console.log('LIFE_MEDIA_THEMATIC: ' + (routeScenes.length - scenes.length) + ' additional source-linked frames');
   const sceneSources = new Set(routeScenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
   const sceneImages = new Set(routeScenes.map((scene) => scene.image));
   const archiveOrder = ['origin', 'service', 'starton', 'music', 'voice', 'now'];
   const archiveRecords = [];
   const archiveImages = new Set(sceneImages);
-  const archiveHashes = new Set();
+  const archiveHashes = new Set(promotedHashes);
   for (const record of manifest.records || []) {
     if (!record || typeof record.src !== 'string' || !record.src.startsWith('/assets/') ||
         sceneSources.has(record.source) || archiveImages.has(record.src) ||
