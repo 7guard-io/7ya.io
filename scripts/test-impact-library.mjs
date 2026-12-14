@@ -113,8 +113,10 @@ test('cross-media selection includes six documented source groups without duplic
  const {collectCrossMedia}=await import('./impact-library-build.mjs');
  const master=await read('master-public-record-20260918.json');
  const groups=collectCrossMedia(rows,corpus.moments,master.records);
- assert.deepEqual(groups.map(g=>g.length),[3,3,3,2,2,3]);
- assert.equal(new Set(groups.flat().map(r=>r.url)).size,16);
+ assert.deepEqual(groups.map(g=>g.length),[3,3,3,4,5,4]);
+ assert.equal(new Set(groups.flat().map(r=>r.url)).size,22);
+ assert.ok(['DMG-087','DMG-089','DMG-093'].every(id=>groups[4].some(r=>r.id===id)));
+ assert.ok(groups[5].some(r=>r.id==='DMG-020'));
  assert.ok(groups[0].every(r=>r.platform==='TikTok'&&r.metrics.views>0));
  assert.ok(groups[1].every(r=>r.platform==='YouTube'&&r.metrics.views>0));
  assert.ok(groups[2].every(r=>r.platform==='LinkedIn'&&r.asOf&&r.source));
@@ -126,8 +128,12 @@ test('external echoes preserve distinct publishers and source provenance, not in
  const {collectEchoGroups}=await import('./impact-library-build.mjs');
  const master=await read('master-public-record-20260918.json');
  const groups=collectEchoGroups(corpus.moments,master.records);
- assert.deepEqual(groups.map(g=>g.length),[3,5,5,2]);
- assert.equal(new Set(groups.flat().map(r=>r.url)).size,15);
+ assert.deepEqual(groups.map(g=>g.length),[4,5,5,2]);
+ assert.equal(new Set(groups.flat().map(r=>r.url)).size,16);
+ const hatzinor=groups[0].find(r=>r.id==='DMG-035');
+ assert.ok(hatzinor?.url.startsWith('https://www.facebook.com/share/'));
+ assert.equal(hatzinor.owner,false);
+ assert.equal(hatzinor.metrics,undefined);
  const hit=groups[2].find(r=>r.id==='DMG-001');
  assert.equal(hit.metrics.views,5132272);
  assert.equal(hit.owner,false);
