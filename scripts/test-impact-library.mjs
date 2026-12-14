@@ -469,3 +469,5 @@ test('external publisher gallery uses exact source embeds and preserves unavaila
   assert.ok(!html.includes('plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fhazinor'));
  }
 });
+
+test('catalog recovery publishes only reviewed public native IDs with no invented dates or counters',async()=>{const {mergeRecoveredPublicMedia,recoveredMediaPanel}=await import('./impact-library-build.mjs');const {records}=await read('reviewed-public-catalog-recovery-20261214.json');assert.equal(records.length,8);const rows=mergeRecoveredPublicMedia([],records,[]);assert.equal(rows.length,8);assert.equal(new Set(rows.map(x=>x.id)).size,8);for(const row of rows){assert.equal(row.reviewedAt,'2026-12-14');assert.equal(row.date,null);assert.equal(row.metrics,undefined);assert.equal(row.media.embed,row.url+'embed/');assert.equal(row.owner,true);}for(const l of ['he','en','ru','ar']){const html=recoveredMediaPanel(rows,l,Array(28).fill('source'));for(const row of rows)assert.ok(html.includes(row.url));assert.doesNotMatch(html,/drive\.google\.com/);}});
