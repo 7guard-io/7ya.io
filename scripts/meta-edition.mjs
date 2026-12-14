@@ -104,7 +104,29 @@ const picks={
   media:['1154023744094032','DgAqYq3gBHX','Dgp75nOAEIm']
 };
 const esc=value=>String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-export function renderMetaEdition(locale,route,items=metaEdition()){
+// The public catalog and the visitor-facing edition must expose the same reviewed records.
+const recoveredEditorial={
+  'DfXJfMjgm95':{topic:'day',titles:['ישראלים VS קווקזים','Israelis vs. Caucasians','Израильтяне и кавказцы','إسرائيليون مقابل قوقازيين']},
+  'Dfq3FNEgg5V':{topic:'music',titles:['קטע עם ״מת על אקסל״','Clip featuring “Met Al Excel”','Фрагмент с «Met Al Excel»','مقطع مع Met Al Excel']},
+  'DgJ5pbYg9F-':{topic:'music',titles:['קטע מול המיקרופון','A moment at the microphone','Фрагмент у микрофона','لحظة أمام الميكروفون']}
+};
+export function visitorMetaEdition(){
+  const items=metaEdition();
+  const known=new Set(items.map(r=>r.url));
+  for(const row of reviewedMetaSocialRecords()){
+    if(known.has(row.url))continue;
+    const id=new URL(row.url).pathname.split('/')[2];
+    const editorial=recoveredEditorial[id];
+    const player=playerFor(row.url);
+    if(!editorial||!player?.social)throw Error('Missing reviewed Meta presentation '+id);
+    items.push({id,platform:row.platform,date:row.date,url:row.url,publisher:row.publisher,
+      title:row.title,owner:row.owned,metrics:row.metrics,source:row.metric_source,asOf:row.metric_as_of,
+      media:{embed:player.url},...editorial});
+    known.add(row.url);
+  }
+  return items;
+}
+export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const t=text[locale],index=languages.indexOf(locale),prefix=locale==='he'?'/':'/'+locale+'/';
   const fmt=new Intl.NumberFormat(locale);
   const isMedia=route==='media',ids=picks[route];
@@ -115,7 +137,7 @@ export function renderMetaEdition(locale,route,items=metaEdition()){
     const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
     const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
     const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
-    return '<article data-social-item="'+r.id+'">'+cover+'<div class="me-copy">'+
+    return '<article data-social-item="'+r.id+'" data-me-platform="'+esc(r.platform)+'"'+(hero?'':' class="me-native-card"')+'>'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
       '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
@@ -150,6 +172,6 @@ export async function installMetaEdition(out){
     const at=main.index+main[1].length+(route==='media'||!route?target.start:target.end);
     let next=html.slice(0,at)+renderMetaEdition(locale,route)+html.slice(at);
     if(!next.includes('src="/scripts/impact-library-20261205.js'))next=next.replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
-    await writeFile(file,next.replace('</head>','<link rel="stylesheet" href="/styles/meta-edition.css?v=20261214"></head>'));
+    await writeFile(file,next.replace('</head>','<link rel="stylesheet" href="/styles/meta-edition.css?v=20261214-arc1"></head>'));
   }
 }
