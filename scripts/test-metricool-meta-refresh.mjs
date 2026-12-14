@@ -100,3 +100,15 @@ test('Meta edition shows all present metrics, including zero, without relabeling
   assert.ok(!card.includes('data-meta-metric="impressions"'));
  }
 });
+
+test('all 41 approved records expose observed reach independently of views and impressions',async()=>{
+ const {metaEdition,renderMetaEdition}=await import('./meta-edition.mjs');
+ const records=metaEdition();
+ assert.equal(records.filter(r=>Number.isSafeInteger(r.reach)&&r.reach>=0).length,41);
+ const reel=records.find(r=>r.id==='Dg2Iab3AIhK');
+ assert.equal(reel.reach,470);assert.equal(reel.metrics.views,811);
+ for(const locale of ['he','en','ru','ar']){
+  const html=renderMetaEdition(locale,'media');
+  assert.equal((html.match(/data-meta-metric="reach"/g)||[]).length,41);
+ }
+});
