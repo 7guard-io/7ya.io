@@ -67,12 +67,12 @@ test('public Meta selection keeps StartOn separate and deduplicates by native ID
 test('all four locales keep the full collection on media and opt-in previews on themed pages',async()=>{
   const {renderMetaEdition,metaEdition}=await import('./meta-edition.mjs');
   for(const l of ['he','en','ru','ar']){
-    for(const [route,count] of Object.entries({'':3,media:41,articles:2,starton:2})){
+    for(const [route,count] of Object.entries({'':3,media:44,articles:2,starton:2})){
       const html=renderMetaEdition(l,route);
       assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
       assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
       assert.equal(new Set([...html.matchAll(/data-social-item="([^"]+)"/g)].map(m=>m[1])).size,count);
-      if(route==='media')for(const row of metaEdition())assert.ok(html.includes('href="'+row.url+'"'));
+      if(route==='media'){const {canonicalMetaRecords}=await import('./meta-edition.mjs');for(const row of canonicalMetaRecords())assert.ok(html.includes('href="'+row.url+'"'),row.url);}
       if(route==='')assert.ok(html.includes((l==='he'?'':'/'+l)+'/media/#meta-edition'));
     }
   }

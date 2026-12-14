@@ -44,3 +44,23 @@
   .meta-edition figure img {aspect-ratio:16/9}
   .meta-edition .me-top a {padding:.3rem 0}
 }
+
+/* A source-linked player facade, never an invented screenshot. */
+.meta-edition .me-native-card .me-actions button {
+  width:100%;min-height:112px;display:grid;place-content:center;gap:.45rem;
+  text-align:center;border:1px solid #746449;border-radius:8px;
+  background:linear-gradient(145deg,#293136,#14191d);color:var(--paper);
+}
+.meta-edition .me-native-card[data-me-platform="Instagram"] .me-actions button {
+  background:linear-gradient(145deg,#452d49,#20262c 65%);
+}
+.meta-edition .me-native-card[data-me-platform="Facebook"] .me-actions button {
+  background:linear-gradient(145deg,#234269,#20262c 65%);
+}
+.meta-edition .me-native-card .me-actions button::before {
+  content:"▶";display:block;font-size:1.5rem;color:var(--gold);
+}
+.meta-edition .me-native-card .me-actions button[aria-expanded="true"] {
+  min-height:44px;background:var(--paper);color:#142024;
+}
+.meta-edition .me-native-card .me-actions button[aria-expanded="true"]::before {content:none}
