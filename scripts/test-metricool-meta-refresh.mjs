@@ -100,3 +100,19 @@ test('canonical Meta JSON catalog is unique, explicit, and shared by all locale 
  assert.doesNotMatch(JSON.stringify(catalog),/Dflv_QUgLkL|access_token|private_note|cdn/);
  for(const l of ['he','en','ru','ar'])assert.ok(renderMetaEdition(l,'media').includes('href="/api/meta-public.json"'));
 });
+
+test('Meta cards show all documented counters separately, including zero, with dated attribution',async()=>{
+ const {metaEdition,renderMetaEdition}=await import('./meta-edition.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=renderMetaEdition(locale,'media');
+  for(const row of metaEdition()){
+   const card=html.split('data-social-item="'+row.id+'"')[1].split('</article>')[0];
+   for(const [key,value] of Object.entries(row.metrics)){
+    assert.ok(card.includes('data-meta-metric="'+key+'">'+new Intl.NumberFormat(locale).format(value)+' '),locale+' '+row.id+' '+key);
+   }
+   assert.equal((card.match(/data-meta-metric=/g)||[]).length,Object.keys(row.metrics).length);
+   assert.ok(card.includes(row.asOf)&&card.includes('Metricool'));
+   if(Object.hasOwn(row.metrics,'impressions'))assert.ok(!card.includes('data-meta-metric="views"'));
+  }
+ }
+});
