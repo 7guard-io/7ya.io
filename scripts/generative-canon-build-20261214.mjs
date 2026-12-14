@@ -26,7 +26,7 @@ export async function installGenerativeCanon(out){
    // Preserve the documentary first fold; put the generator immediately before the cinematic gateway.
    const point=rel==='index.html'?/<section class="cinematic-gateway"/:/<section id="digital-corkboard"/;
    if(!point.test(html))throw Error('Missing generator anchor '+file);
-   html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=master7-1"><script src="/scripts/generative-canon-20261214.js?v=master7-1" defer></script>\n</head>');
+   html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=master7-2"><script src="/scripts/generative-canon-20261214.js?v=master7-2" defer></script>\n</head>');
    html=html.replace(point,m=>board+m);
    await fs.writeFile(file,html,'utf8');
   }
