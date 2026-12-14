@@ -93,3 +93,24 @@ test('three illustrated threads link every life lane to original media and relat
   assert.ok(nav.includes('href="#life-media-stream"')&&nav.includes('href="#life-media-archive"'));
  }
 });
+
+test('recovered chapter moments are directly visible, unique and localized across all four homepages',async()=>{
+ let baseline;
+ for(const locale of ['he','en','ru','ar']){
+  const html=await fs.readFile(path.join('dist',locale==='he'?'':locale,'index.html'),'utf8');
+  const sections=[...html.matchAll(/data-chapter-moments="([^"]+)" data-moment-count="(\d+)"/g)];
+  const images=[...html.matchAll(/data-moment-image="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(images.length>0,locale+' no recovered chapter moments');
+  assert.equal(new Set(images).size,images.length,locale+' duplicate recovered asset');
+  assert.equal(sections.reduce((n,m)=>n+Number(m[2]),0),images.length);
+  assert.ok(sections.length>=2,locale+' no thematic spread');
+  for(const m of sections){
+   const lane=html.indexOf('id="life-media-'+m[1]+'"');
+   const pos=html.indexOf(m[0]);
+   assert.ok(lane>=0&&pos>lane&&pos<html.indexOf('</section>',lane));
+  }
+  for(const img of images)assert.ok((await fs.stat(path.join('dist',img.slice(1)))).isFile(),img);
+  baseline??=images;assert.deepEqual(images,baseline,locale+' image parity');
+  console.log('VISIBLE_CHAPTER_MOMENTS '+locale+' '+images.length+' '+sections.map(m=>m[1]+':'+m[2]).join(' '));
+ }
+});
