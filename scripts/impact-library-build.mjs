@@ -635,7 +635,7 @@ const facebookDiscoveryCopy={
  ru:['Что находят по моему имени в Facebook?','Заметные публикации из документированного архива, отдельно по каждому показателю. Это не живая выдача и не рейтинг поиска Facebook.','Поиск вариантов имени в Facebook','По просмотрам','По реакциям','По репостам','Весь медиаархив'],
  ar:['ماذا تجد عند البحث عن اسمي في فيسبوك؟','أبرز المنشورات في الأرشيف الموثق، مرتبة حسب كل مؤشر على حدة. ليست نتائج بحث مباشرة أو ترتيباً من فيسبوك.','ابحث عن صيغ الاسم في فيسبوك','حسب المشاهدات','حسب التفاعلات','حسب المشاركات','أرشيف الوسائط الكامل']
 };
-const facebookNameQueries=['איגור ופרצקי','עידו ופרצקי','איגור עידו ופרצקי','Igor Vepretski','Ido Vepretski','Igor Ido Vepretski','Игорь Вепрецкий','Igor Vepretsky','Игорь Вепретски','igor.vepretski','igor7vepretski','vepretski7','Vepretski #7YA'];
+const facebookNameQueries=['איגור ופרצקי','עידו ופרצקי','איגור עידו ופרצקי','Igor Vepretski','Ido Vepretski','Igor Ido Vepretski','Игорь Вепрецкий','Igor Vepretsky','Игорь Вепретски','igor.vepretski','igor7vepretski','vepretski7','Vepretski #7YA','איגור ופרנצקי','עידוופרצקי','Igor Vepretzki','igorvepretski','vepretski.igor','Игорь Вепрецки','إيغور فيبريتسكي'];
 
 const facebookArchiveCopy={
  he:['כל המקורות הציבוריים שאותרו','פרסומים שלי','פרסומים עליי ובעמודים אחרים','קישורים מתועדים; פריטים ללא נתונים אינם מדורגים.','חיפוש גם במנועי חיפוש ציבוריים','לפי תגובות כתובות','לפי לייקים','חיפוש משולב: שם ומפרסם'],
@@ -661,6 +661,30 @@ export function facebookPublicSources(rows,ledger){
  }
  return [...pool.values()];
 }
+
+const facebookReferenceCopy={
+ he:['מקורות עצמאיים וקישורים היסטוריים','כתבות המספקות הקשר לפרסומי פייסבוק','שישה קישורים שהופיעו באוסף הציבורי שלי','קישורי שיתוף אינם פרסומים נוספים בדירוג. פתיחת המדיה המקורית תלויה בזמינות בפייסבוק.','פרופילים מקושרים ממקורות ציבוריים','מקור: Linktree','מקור: מיינדסט'],
+ en:['Independent references and historic links','Articles contextualizing Facebook posts','Six links listed in my public collection','Share links are not additional ranked posts. Original playback depends on Facebook availability.','Profiles linked by public sources','Source: Linktree','Source: Mindset'],
+ ru:['Независимые источники и исторические ссылки','Статьи о публикациях в Facebook','Шесть ссылок из моей открытой подборки','Ссылки для распространения не считаются отдельными публикациями в рейтинге. Доступ зависит от Facebook.','Профили из открытых источников','Источник: Linktree','Источник: Mindset'],
+ ar:['مراجع مستقلة وروابط تاريخية','مقالات تشرح سياق منشورات فيسبوك','ستة روابط من مجموعتي العامة','روابط المشاركة ليست منشورات إضافية في الترتيب. يعتمد التشغيل على توفر فيسبوك.','ملفات شخصية مرتبطة بمصادر عامة','المصدر: Linktree','المصدر: Mindset']
+};
+const facebookIndependentReferences=[
+ ['מעקב · 25.07.2023 — כתבה על פוסט האבהות','https://maakav.org.il/2023/07/25/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%90%D7%91%D7%90-%D7%9E%D7%95%D7%A9%D7%9C%D7%9D-%D7%9B%D7%99%D7%A6%D7%93-%D7%9C%D7%92%D7%93%D7%9C-%D7%92%D7%99%D7%91%D7%95%D7%A8/'],
+ ['הידברות · אבא מושלם','https://www.hidabroot.org/article/1179015']
+];
+const facebookHistoricalLinks=[
+ ['סטטוסים מצייצים · אבא מושלם','https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0icaS4EV3EFHPbtTaexx3X4Lo9UGQD22Nvm8xzkpJRqiJSLro9D3zNp1PX6SJ26iPl'],
+ ['הצינור · אבהות בגיל צעיר','https://www.facebook.com/share/dqGdZ7qSWmim9wjA/'],
+ ['סטטוסים מצייצים · להיות שוטר בשומר חומות','https://www.facebook.com/share/p/8re8YuCrThhjPEse/'],
+ ['סטטוסים מצייצים · הנרי האלוף','https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0fLDvPkLmF846Jhme65ETbkcNRTcTK8z3s3XojRtfe3eCdTnmSCK4icTmn5rdxcCRl'],
+ ['סטטוסים מצייצים · תחילת השבוע הגננת מתקשרת','https://www.facebook.com/lan2lan.sta2sim/posts/pfbid02FW4Q9ZWvN8K1Q6vpSy9ndnDiXPYgRbEs59JC2XANo2dSnhufQJbxRVWoXzdkcfa9l'],
+ ['סטטוסים מצייצים · סיפור זהות','https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0VyLgUHZ6KLoY953QnCkSnWkSUtLqmV7NeeW6NmB2bABFh1R7bkRzj8Lw5imUeHckl']
+];
+function facebookReferences(l,link){
+ const t=facebookReferenceCopy[l],list=items=>'<ul>'+items.map(([title,url])=>'<li>'+link(url,title)+'</li>').join('')+'</ul>';
+ return '<section data-facebook-references><h3>'+esc(t[0])+'</h3><h4>'+esc(t[1])+'</h4>'+list(facebookIndependentReferences)+'<h4>'+esc(t[2])+'</h4><p>'+esc(t[3])+'</p>'+list(facebookHistoricalLinks)+'<p>'+link('https://linktr.ee/igor.vepretski',t[5])+'</p><h4>'+esc(t[4])+'</h4>'+list([['Facebook /vepretski','https://www.facebook.com/vepretski/'],['Facebook /1112231098','https://www.facebook.com/1112231098/']])+'<p>'+link('https://mindsetisreal.podbean.com/e/igor-vepretzki-102/',t[6])+'</p></section>';
+}
+
 export function facebookDiscoveryPanel(rows,l,c,prefix,ledger=[]){
  const t=facebookDiscoveryCopy[l],a=facebookArchiveCopy[l],all=facebookPublicSources(rows,ledger),pool=all.filter(r=>r.asOf&&r.source&&r.metrics);
  const labels=[t[3],t[4],t[5],a[5],a[6]];
@@ -673,12 +697,12 @@ export function facebookDiscoveryPanel(rows,l,c,prefix,ledger=[]){
  const links=facebookNameQueries.map(q=>link(fb(q),q)).join(' ');
  const web=facebookNameQueries.map(q=>link('https://www.google.com/search?q='+encodeURIComponent('site:facebook.com "'+q+'"'),q)).join(' ');
  const publishers=['סטטוסים מצייצים','הצינור','הצינור לילה','חיים מצייצים','Hohavim','NewsOnlineIL','Dennis Charkov','Fredi Moskovich','XL Israel','StartOn'];
- const targeted=publishers.map(q=>link(fb('Igor Vepretski '+q),q)).join(' ');
+ const targeted=publishers.flatMap(q=>['Igor Vepretski','איגור ופרצקי'].map(name=>link(fb(name+' '+q),q+' · '+name))).join(' ');
  const lists=[true,false].map((owner,i)=>{
   const found=all.filter(r=>r.owner===owner).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||x.title.localeCompare(y.title));
   return '<details data-facebook-source-list="'+(owner?'owned':'external')+'"><summary>'+esc(a[i+1])+' · '+fmt(found.length,l)+'</summary><ul>'+found.map(r=>'<li>'+link(r.url,r.title)+(r.publisher?' · '+original(r.publisher):'')+'</li>').join('')+'</ul></details>';
  }).join('');
- return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><details open><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details>'+groups+'<section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'+lists+'</section><p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
+ return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><details open><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details>'+groups+'<section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'+lists+'</section>'+facebookReferences(l,link)+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
 }
 
 export async function installImpactLibrary(out){
