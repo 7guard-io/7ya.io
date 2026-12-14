@@ -47,7 +47,7 @@ export function ledgerRelationship(row){
  if(/^owned(?:\s|$)/i.test(value))return 'owned';
  return 'unknown';
 }
-const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='ledger'?ledgerRelationship(row)==='owned':row.owned===true,external:layer==='ledger'?ledgerRelationship(row)==='external':(row.owned===false||String(row.kind).startsWith('external_')),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
+const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='ledger'?ledgerRelationship(row)==='owned':row.owned===true,affiliated:row.kind==='affiliated_starton_publication',external:layer==='ledger'?ledgerRelationship(row)==='external':(row.kind!=='affiliated_starton_publication'&&(row.owned===false||String(row.kind).startsWith('external_'))),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
 const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות מדיה נפרדים',sourceDate:'תאריך המקור'},en:{media:'Video & podcasts',newMedia:'Distinct media sources',sourceDate:'Source date'},ru:{media:'Видео и подкасты',newMedia:'Отдельные медиаисточники',sourceDate:'Дата источника'},ar:{media:'فيديو وبودكاست',newMedia:'مصادر إعلامية منفصلة',sourceDate:'تاريخ المصدر'}};
 const extraVideoIds=['hDcKJ46PBJ4','qOt4MSs7aOg','AE5hDzLM5XU','kS2CRiqRaXo','O3v309CA4ao','EsaD-lVsKHc','rQbAXagOZBU','2HGMUN2jDwQ','K2w_U45Q6ic'];
 const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
@@ -82,7 +82,7 @@ function sourcePoster(row,l,title,metric){
 }
 function card(row,l,c,visual=false){
   const player=visual?playerFor(row.url):null;
-  const relation=row.owned?c.owned:row.external?c.external:c.unknown;
+  const relation=row.owned?c.owned:row.affiliated?'StartOn':row.external?c.external:c.unknown;
   const sourceLabel=!player&&row.platform==='Facebook'?({he:'פתיחה בפייסבוק ↗',en:'Open on Facebook ↗',ru:'Открыть в Facebook ↗',ar:'افتح على فيسبوك ↗'})[l]:c.source;
   const title=row.id==='facebook-mial-hohavim'?'תחילת השבוע הגננת מתקשרת':(row.title||row.id);
   const loadPost=({he:'הצגת הפוסט באתר',en:'Show post here',ru:'Открыть публикацию здесь',ar:'اعرض المنشور هنا'})[l];
@@ -91,7 +91,7 @@ function card(row,l,c,visual=false){
   const metric=row.metricDate&&row.metricSource?Object.entries(row.metrics).filter(([k,v])=>ALLOWED_METRIC_KEYS.includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0).map(([k,v])=>esc(number(v,l)+' '+k)).join(' · '):'';
   return '<article class="ya-card'+(!player?' ya-source-only':'')+'" data-platform="'+esc(row.platform)+'">'+(!player?.image?sourcePoster(row,l,title,metric):'')+media+'<div class="ya-card-body"><p class="ya-meta">'+sourceText(row.platform)+' · '+esc([row.date||row.sourceDate||c.undated,relation].filter(Boolean).join(' · '))+' · '+sourceText([row.publisher,row.kind,row.theme].filter(Boolean).join(' · '))+'</p><h3 dir="auto">'+sourceText(title)+'</h3>'+(metric?'<p class="ya-metric">'+metric+'<br>'+sourceText(row.metricSource)+' · '+esc(row.metricDate)+'</p>':'')+'<a href="'+esc(row.url)+'" rel="noopener noreferrer" target="_blank">'+esc(sourceLabel)+'</a>'+contextLinks(row,l,c)+'</div></article>';
 }
-export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
+export function buildAtlas(social,master,l='he',snapshots=[],additional=[],approvedMeta=[]){
   const c={...copy[l],...labels[l]}, prefix=l==='he'?'/':'/'+l+'/';
   const updates=new Map(snapshots.map(r=>[publicUrl(r.url),r]));
   // Archive-only records remain in the source registry, not public atlas projections.
@@ -101,6 +101,9 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
     const dated=update&&date(update.metric_as_of)&&typeof update.metric_source==='string'&&update.metric_source.trim()&&update.metrics&&typeof update.metrics==='object'&&!Array.isArray(update.metrics);
     return normalize(dated&&(!r.metric_as_of||update.metric_as_of>=r.metric_as_of)?{...r,metric_as_of:update.metric_as_of,metric_source:update.metric_source,metrics:allowedMetrics(update.metrics)}:r,'social');
   }).filter(r=>r.url);
+  const meta=approvedMeta.filter(r=>isPubliclyExposable(r,'social')).map(r=>normalize(r,'social')).filter(r=>r.url);
+  const existing=new Set(s.map(r=>playerFor(r.url)?.url||r.url));
+  for(const row of meta){const key=playerFor(row.url)?.url||row.url;if(!existing.has(key)){s.push(row);existing.add(key);}}
   const m=master.records.filter(r=>isPubliclyExposable(r,'ledger')).map(r=>normalize(r,'ledger')).filter(r=>r.url);
   const distinctMedia=new Map();
   for(const row of [...s,...m]){if(social.moments.some(item=>item.id===row.id&&item.archive_only))continue;const p=playerFor(row.url);if(p&&!distinctMedia.has(p.url))distinctMedia.set(p.url,row);}
@@ -127,26 +130,28 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[]){
     if(!externalBySource.has(key))externalBySource.set(key,row);
   }
   const external=[...externalBySource.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const templates=[['media',media],['social',s],['ledger',m],['external',external]].map(([key,rows])=>'<template data-ya-collection="'+key+'">'+rows.map(r=>card(r,l,c,Boolean(playerFor(r.url)))).join('')+'</template>').join('');
+  const templates=[['media',media],['social',s],['ledger',m],['external',external],... (meta.length?[['meta',meta]]:[])].map(([key,rows])=>'<template data-ya-collection="'+key+'">'+rows.map(r=>card(r,l,c,Boolean(playerFor(r.url)))).join('')+'</template>').join('');
   const links=[['igor-vepretski/',c.life],['research/',c.research],['media/',c.music],['starton/',c.mission],['library/',c.library]].map(([route,label])=>'<a href="'+prefix+route+'">'+esc(label)+' ↗</a>').join('');
-  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p><a class="ya-search-jump" href="#archive-search" data-ya-search-jump hidden>'+esc(searchJumpCopy[l])+'</a></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+primary.map(r=>card(r,l,c,true)).join('')+'</div><div data-ya-controls hidden id="archive-search" tabindex="-1" aria-labelledby="archive-search-title" role="region"><h3 id="archive-search-title">'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="media" aria-pressed="true">'+esc(c.media)+'</button><button type="button" data-ya-scope="social" aria-pressed="false">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><button type="button" data-ya-scope="external" aria-pressed="false">'+esc(c.external)+' · '+number(external.length,l)+'</button><input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
+  return '<section id="publication-atlas" class="ya-atlas" data-ya-atlas lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="ya-atlas-title"><header class="ya-atlas-head"><p class="ya-kicker">7YA / PUBLICATION &amp; MEDIA ATLAS</p><h2 id="ya-atlas-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><div class="ya-stats">'+stats+'</div><p class="ya-note">'+esc(c.note)+'</p><a class="ya-search-jump" href="#archive-search" data-ya-search-jump hidden>'+esc(searchJumpCopy[l])+'</a></header><h3>'+esc(c.feature)+'</h3><div class="ya-feature">'+primary.map(r=>card(r,l,c,true)).join('')+'</div><div data-ya-controls hidden id="archive-search" tabindex="-1" aria-labelledby="archive-search-title" role="region"><h3 id="archive-search-title">'+esc(c.map)+'</h3><div class="ya-map ya-controls">'+map+'</div><div class="ya-controls"><button type="button" data-ya-scope="media" aria-pressed="true">'+esc(c.media)+'</button><button type="button" data-ya-scope="social" aria-pressed="false">'+esc(c.social)+'</button><button type="button" data-ya-scope="ledger" aria-pressed="false">'+esc(c.ledger)+'</button><button type="button" data-ya-scope="external" aria-pressed="false">'+esc(c.external)+' · '+number(external.length,l)+'</button>'+(meta.length?'<button type="button" data-ya-scope="meta" aria-pressed="false">Meta · '+number(meta.length,l)+'</button>':'')+'<input type="search" data-ya-search aria-label="'+esc(c.search)+'" placeholder="'+esc(c.search)+'"><select data-ya-platform aria-label="'+esc(c.all)+'" data-all="'+esc(c.all)+'"><option value="">'+esc(c.all)+'</option></select></div><p data-ya-status data-label="'+esc(c.result)+'" aria-live="polite" class="ya-note"></p><div data-ya-results class="ya-results"></div><button type="button" data-ya-more class="ya-more" hidden>'+esc(c.more)+'</button></div>'+templates+'<noscript><p>'+esc(c.fallback)+'</p></noscript><footer class="ya-footer">'+links+'<a href="/knowledge/social-corpus-20260918.json">Social JSON ↗</a><a href="/knowledge/master-public-record-20260918.json">Ledger JSON ↗</a></footer></section>';
 }
 const searchJumpCopy={he:"לחיפוש ולסינון בארכיון",en:"Search and filter the archive",ru:"Поиск и фильтры архива",ar:"البحث والتصفية في الأرشيف"};
 
 export async function installPublicationAtlas(output){
   const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
   const [social,master,snapshot,supplemental]=await Promise.all([read('social-corpus-20260918.json'),read('master-public-record-20260918.json'),read('metricool-public-tiktok-snapshot-20261204.json'),read('verified-public-media-20261204.json')]);
+  const {metaAtlasRecords}=await import('./meta-edition.mjs');
+  const approvedMeta=metaAtlasRecords();
   for(const locale of Object.keys(copy)){
     for(const route of ['','library','influence','media']){
       const file=path.join(output,locale==='he'?'':locale,route,'index.html');
       let html=await fs.readFile(file,'utf8');
       if(html.includes('data-ya-atlas'))throw new Error('Duplicate publication atlas: '+file);
-      const markup=buildAtlas({...social,moments:social.moments.map(refreshPublicSocialMetric)},master,locale,snapshot.records,supplemental.records.map(refreshPublicSocialMetric));
+      const markup=buildAtlas({...social,moments:social.moments.map(refreshPublicSocialMetric)},master,locale,snapshot.records,supplemental.records.map(refreshPublicSocialMetric),approvedMeta);
       const anchor=route===''?/<section\b[^>]*\bid="personal-moments"[^>]*>[\s\S]*?<\/section>/i:route==='library'?/<section\b[^>]*class="living-explorer"[^>]*>/i:null;
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
-      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=external-scope-20261214">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=external-scope-20261214" defer></script>\n</body>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=meta-canonical-20261214">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=meta-canonical-20261214" defer></script>\n</body>');
       await fs.writeFile(file,html,'utf8');
     }
   }
