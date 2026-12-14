@@ -4,6 +4,7 @@ export {publicUrl,isPubliclyExposable,ALLOWED_METRIC_KEYS,allowedMetrics} from '
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {refreshPublicSocialMetric} from './metricool-public-refresh-20261206.mjs';
+import {refreshMetaSocialMetric,reviewedMetaSocialRecords} from './metricool-meta-refresh-20261214.mjs';
 
 const copy={
 he:{title:'כל הפרסומים. סיפור אחד.',intro:'המדיה המקורית, הכתבות וההפצות החיצוניות — חקרו את הסיפור מתוך המקורות עצמם.',feature:'רגעים מצולמים',social:'קורפוס חברתי',ledger:'מאגר ציבורי',links:'רשומות עם קישור ציבורי',indexed:'רשומות במאגר',curated:'רגעים בקורפוס',note:'השכבות עשויות לחפוף. אלו רשומות, לא מספר אנשים. מדדים ללא תאריך צילום מצב אינם מוצגים.',play:'נגן באתר',source:'למקור ↗',search:'חיפוש כותרת, תחום, פלטפורמה או מפרסם',all:'כל הפלטפורמות',result:'רשומות תואמות',more:'הצג עוד',map:'מפת מקורות לפי פלטפורמה',fallback:'המקורות המלאים זמינים בקובצי הארכיון.',owned:'תוכן שלי',external:'הפצה חיצונית',unknown:'קשר לפי המקור',undated:'תאריך לא ידוע',life:'אלבום החיים',research:'מחקר',music:'מוזיקה ומדיה',mission:'StartOn',library:'ספריית המקורות'},
@@ -140,13 +141,13 @@ export async function installPublicationAtlas(output){
   const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
   const [social,master,snapshot,supplemental]=await Promise.all([read('social-corpus-20260918.json'),read('master-public-record-20260918.json'),read('metricool-public-tiktok-snapshot-20261204.json'),read('verified-public-media-20261204.json')]);
   const {metaAtlasRecords}=await import('./meta-edition.mjs');
-  const approvedMeta=metaAtlasRecords();
+  const approvedMeta=[...metaAtlasRecords(),...reviewedMetaSocialRecords()];
   for(const locale of Object.keys(copy)){
     for(const route of ['','library','influence','media']){
       const file=path.join(output,locale==='he'?'':locale,route,'index.html');
       let html=await fs.readFile(file,'utf8');
       if(html.includes('data-ya-atlas'))throw new Error('Duplicate publication atlas: '+file);
-      const markup=buildAtlas({...social,moments:social.moments.map(refreshPublicSocialMetric)},master,locale,snapshot.records,supplemental.records.map(refreshPublicSocialMetric),approvedMeta);
+      const markup=buildAtlas({...social,moments:social.moments.map(refreshPublicSocialMetric).map(refreshMetaSocialMetric)},master,locale,snapshot.records,supplemental.records.map(refreshPublicSocialMetric).map(refreshMetaSocialMetric),approvedMeta);
       const anchor=route===''?/<section\b[^>]*\bid="personal-moments"[^>]*>[\s\S]*?<\/section>/i:route==='library'?/<section\b[^>]*class="living-explorer"[^>]*>/i:null;
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
