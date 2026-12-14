@@ -38,3 +38,14 @@ export function mergeReviewedMetaMedia(rows){
  }
  return [...all.values()];
 }
+
+/** Same approved observations in public social/atlas format, preserving source publication date. */
+export function refreshMetaSocialMetric(row){
+ if(row.archive_only===true||row.owned!==true)return row;
+ const next=refreshReviewedInstagram({...row,owner:row.owned,asOf:row.metric_as_of,source:row.metric_source});
+ if(next.asOf!==metaSnapshotDate||next.source!==metaMetricSource||(row.metric_as_of||'')>=metaSnapshotDate)return row;
+ return {...row,metric_as_of:next.asOf,metric_source:next.source,metric_display:null,metrics:{...next.metrics}};
+}
+export function reviewedMetaSocialRecords(){
+ return mergeReviewedMetaMedia([]).map(r=>({id:'meta-reviewed-'+r.id,platform:r.platform,url:r.url,title:r.title,date:r.date,publisher:'@igor.vepretski · Instagram',owned:true,kind:'owned_meta_publication',theme:'media',metric_as_of:r.asOf,metric_source:r.source,metrics:{...r.metrics},archive_only:false,source_class:'public-url'}));
+}
