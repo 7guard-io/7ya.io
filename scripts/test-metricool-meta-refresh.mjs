@@ -88,3 +88,15 @@ test('shared Meta adapter updates exact owned Instagram records without changing
  for(const r of [{...row,archive_only:true},{...row,owned:false},{...row,metric_as_of:'2026-12-15'}])assert.equal(refreshMetaSocialMetric(r),r);
  const recovered=reviewedMetaSocialRecords();assert.equal(recovered.length,3);assert.ok(recovered.every(r=>r.archive_only===false&&r.owned===true&&r.metric_as_of==='2026-12-14'));assert.ok(!recovered.some(r=>r.url.includes('Dflv_QUgLkL')));
 });
+
+test('canonical Meta JSON catalog is unique, explicit, and shared by all locale views',async()=>{
+ const {canonicalMetaRecords,buildMetaPublicCatalog,renderMetaEdition}=await import('./meta-edition.mjs');
+ const catalog=buildMetaPublicCatalog();assert.equal(catalog.complete_history,false);assert.equal(catalog.live,false);
+ assert.deepEqual(catalog.counts,{records:44,instagram:39,facebook_starton:5,owned:39});
+ assert.deepEqual(catalog.records,canonicalMetaRecords());
+ assert.equal(new Set(catalog.records.map(r=>r.url)).size,44);
+ assert.ok(catalog.records.every(r=>r.metric_as_of&&r.metric_source&&r.archive_only===false));
+ assert.ok(catalog.records.filter(r=>r.platform==='Facebook').every(r=>r.owned===false&&r.publisher==='StartOn · Facebook'));
+ assert.doesNotMatch(JSON.stringify(catalog),/Dflv_QUgLkL|access_token|private_note|cdn/);
+ for(const l of ['he','en','ru','ar'])assert.ok(renderMetaEdition(l,'media').includes('href="/api/meta-public.json"'));
+});
