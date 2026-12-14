@@ -53,11 +53,23 @@
     limit=12;
     render();
   }
+  const openMedia = new WeakMap();
+  const closeLabel = ({he:'סגירת התצוגה',en:'Close viewer',ru:'Закрыть просмотр',ar:'إغلاق العرض'})[document.documentElement.lang] || 'Close viewer';
+  function closeViewer(media) {
+    const original=openMedia.get(media);if(!original)return;
+    media.replaceChildren(...original.nodes);
+    media.className=original.className;
+    openMedia.delete(media);
+    media.querySelector('[data-ya-play]')?.focus({preventScroll:true});
+  }
   root.addEventListener('click', e => {
     const button=e.target.closest('button'); if (!button || !root.contains(button)) return;
+    if(button.hasAttribute('data-ya-close')){closeViewer(button.closest('.ya-media'));return;}
     if (button.dataset.yaPlay) {
       let u; try { u = new URL(button.dataset.yaPlay); } catch { return; }
-      const known=['www.youtube-nocookie.com','www.tiktok.com','open.spotify.com'].includes(u.hostname);
+      const known=(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname))||
+        (u.hostname==='www.tiktok.com'&&/^\/player\/v1\/\d+$/.test(u.pathname))||
+        (u.hostname==='open.spotify.com'&&/^\/embed\/(episode|track|show|album)\/[A-Za-z0-9]+$/.test(u.pathname));
       const instagram=u.hostname==='www.instagram.com'&&/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/embed\/$/.test(u.pathname);
       let facebook=false;
       if(u.hostname==='www.facebook.com'&&/^\/plugins\/(post|video)\.php$/.test(u.pathname)){
@@ -67,8 +79,17 @@
       const media=button.closest('.ya-media'); if(!media)return;
       const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.yaLabel || button.textContent;
       iframe.allow='encrypted-media; picture-in-picture; fullscreen'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
+      openMedia.set(media,{nodes:[...media.childNodes],className:media.className});
+      media.classList.add('ya-viewer-open');
       if (u.hostname==='www.tiktok.com'||instagram||facebook) media.classList.add('ya-vertical');
-      media.replaceChildren(iframe); iframe.focus(); return;
+      if(instagram||facebook)media.classList.add('ya-viewer-social');
+      const bar=document.createElement('div');bar.className='ya-viewer-bar';
+      const close=document.createElement('button');close.type='button';close.setAttribute('data-ya-close','');close.textContent=closeLabel;
+      const provider=document.createElement('span');provider.textContent=u.hostname.replace(/^www\./,'');
+      const originalLink=media.closest('.ya-card')?.querySelector('.ya-card-body > a');
+      bar.append(provider);
+      if(originalLink){const fallback=originalLink.cloneNode(true);fallback.className='ya-viewer-source';fallback.target='_blank';fallback.rel='noopener noreferrer';bar.append(fallback);}
+      bar.append(close);media.replaceChildren(bar,iframe);close.focus({preventScroll:true});return;
     }
     if (button.dataset.yaScope) {search.value='';platform.value='';setCollection(button.dataset.yaScope);}
     if (button.dataset.yaFilter) {search.value='';setPlatform(button.dataset.yaFilter,'ledger');status.scrollIntoView({block:'nearest'});}
