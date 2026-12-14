@@ -38,7 +38,7 @@ import { installOriginalScreeningRoom } from './original-screening-room.mjs';
 import { installIgorContext } from './igor-context-build.mjs';
 import { installSpeakerRecording } from './speaker-leadership-edition.mjs';
 import { installPublicationAtlas } from './publication-atlas-build.mjs';
-import { installCompactExperience } from './compact-personal-experience.mjs';
+import { installCompactExperience, topLevelChildren } from './compact-personal-experience.mjs';
 import { installChapterGalleries } from './chapter-galleries-20261208.mjs';
 import { installPersonalEditorial } from './personal-editorial-build.mjs';
 import { installPersonalLifeRoute } from './home-journey-reset-20261213.mjs';
@@ -604,6 +604,54 @@ for(const locale of ['he','en','ru','ar']){
 }
 console.log('CINEMATIC_SEVEN_WORLDS: '+cinematicPages+' routes; original HTML preserved');
 
+
+
+/* Page composition: keep the primary visitor story visible and collect secondary
+   archives under one native disclosure. Preserve all original section markup. */
+const composeCss="\nhtml[data-seven-composed]{--compose-width:1180px;--compose-edge:clamp(14px,3vw,40px);--compose-space:clamp(24px,5vw,60px);--compose-bg:#141617;--compose-panel:#202324;--compose-ink:#f4efe6;--compose-muted:#bdbdb5;--compose-gold:#e5c28c;--compose-rule:#393b39}\nhtml[data-seven-composed] main{min-width:0}\nhtml[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-route-editorial,.seven-chapter-gallery,.original-screening-room,.meta-edition,.achievement-exhibit,.research-library,.life-media-route,.original-chapter-index,.recording-edition,.living-explorer,.mixed-life-mosaic,.seven-route-depth,.seven-compose-more){box-sizing:border-box;width:min(var(--compose-width),calc(100% - 2 * var(--compose-edge)));max-width:var(--compose-width);margin:var(--compose-space) auto;padding:clamp(14px,3vw,32px);border-radius:10px;box-shadow:none}\nhtml[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index,.mixed-life-mosaic,.seven-compose-more){background:var(--compose-bg);color:var(--compose-ink);border:1px solid var(--compose-rule)}\nhtml[data-seven-composed] :is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index) :is(h2,h3){text-wrap:balance;line-height:1.25;letter-spacing:normal}\nhtml[data-seven-composed] .yi-grid article,html[data-seven-composed] .ya-card{border-radius:6px;box-shadow:none;background:var(--compose-panel);border-color:var(--compose-rule)}\nhtml[data-seven-composed] .yi-grid .yi-visual img{aspect-ratio:16/10;object-fit:contain;background:#111314}\nhtml[data-seven-composed] .yi-grid .yi-meta{font-size:.76rem;line-height:1.45}\nhtml[data-seven-composed] .yi-grid article>a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}\nhtml[data-seven-composed] .iv-route-guide{box-sizing:border-box;width:min(var(--compose-width),calc(100% - 2 * var(--compose-edge)));margin:12px auto 24px;box-shadow:none;border-radius:8px}\nhtml[data-seven-composed] .iv-route-guide>div{gap:6px}\nhtml[data-seven-composed] .iv-route-guide a{border-radius:5px;min-height:40px}\nhtml[data-seven-composed] .seven-compose-more{padding:0;overflow:visible}\nhtml[data-seven-composed] .seven-compose-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:60px;padding:18px 22px;color:var(--compose-ink);font-size:clamp(1rem,2vw,1.3rem);font-weight:650;list-style:none}\nhtml[data-seven-composed] .seven-compose-more>summary::-webkit-details-marker{display:none}\nhtml[data-seven-composed] .seven-compose-more>summary::after{content:'+';font-size:1.6rem;font-weight:400;color:var(--compose-gold)}\nhtml[data-seven-composed] .seven-compose-more[open]>summary::after{content:'−'}\nhtml[data-seven-composed] .seven-compose-more[open]>summary{border-bottom:1px solid var(--compose-rule)}\nhtml[data-seven-composed] .seven-compose-content{min-width:0;padding:clamp(8px,2vw,20px)}\nhtml[data-seven-composed] .seven-compose-content>*{max-width:100%;box-sizing:border-box}\nhtml[data-seven-composed] .seven-compose-more :focus-visible{outline:2px solid var(--compose-gold);outline-offset:4px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]){border:0;background:transparent;gap:5px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]) a{min-height:44px;padding:5px;border-radius:5px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]) a small{font-size:10px}\nhtml[data-seven-composed] .ya-topic-bar>div{gap:5px}\nhtml[data-seven-composed] .yi-metric-panel>summary{background:#272b2b;color:var(--compose-gold)}\n@media(max-width:600px){\n html[data-seven-composed]{--compose-edge:10px;--compose-space:24px}\n html[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index,.mixed-life-mosaic){padding:14px}\n html[data-seven-composed] .yi-grid{grid-template-columns:1fr!important}\n html[data-seven-composed] .yi-grid article{grid-column:auto!important;padding:12px}\n html[data-seven-composed] .seven-compose-more>summary{padding:15px}\n html[data-seven-composed] .seven-compose-content{padding:5px}\n}\n";
+const composeJs="(()=>{function reveal(){if(!location.hash)return;let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const el=document.getElementById(id);if(!el)return;let p=el.parentElement,changed=false;while(p){if(p.tagName==='DETAILS'&&!p.open){p.open=true;changed=true}p=p.parentElement}if(changed)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}window.addEventListener('hashchange',reveal);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^=\"#\"]');if(a&&a.hash===location.hash)reveal()});reveal()})();";
+await fs.writeFile(path.join(output,'styles','7ya-page-composition-20261215.css'),composeCss,'utf8');
+await fs.writeFile(path.join(output,'scripts','7ya-page-composition-20261215.js'),composeJs,'utf8');
+const composeLabels={he:'עוד סיפורים, מדיה ומקורות',en:'More stories, media and sources',ru:'Другие истории, медиа и источники',ar:'المزيد من القصص والوسائط والمصادر'};
+const composeSecondary={
+ media:['meta-edition','original-media-gallery','recordings','propagation','social-impact','igor-youtube-archive','longform','youtube-live','impact-context-media'],
+ influence:['generative-canon','digital-corkboard','social-impact-timeline','music-archive','public-channels','live-social-corpus','master-public-record','impact-context-media'],
+ library:['library-data-shelves','impact-context-media'],
+ journey:['journey-public-echo','public-conversation-iv-2024-002','public-story-connections','snapshot','impact-context-media'],
+ history:['history-public-network','impact-context-media'],
+ 'igor-vepretski':['impact-context-media'],
+ articles:['recordings','articles-public-writing','impact-context-media'],
+ starton:['meta-edition','starton-field-notes','impact-context-media'],
+ create:['impact-context-media'],
+ contact:['impact-context-media']
+};
+let composedPages=0,composedSections=0;
+for(const rel of await walk(output)){
+ if(!rel.endsWith('.html')||/^(?:admin|api|control|healthz)\//.test(rel))continue;
+ const file=path.join(output,rel);let html=await fs.readFile(file,'utf8');
+ if(!html.includes('data-seven-editorial=')||!html.includes('</head>'))continue;
+ const parts=rel.split('/');const locale=['en','ru','ar'].includes(parts[0])?parts.shift():'he';
+ const route=parts.length>1?parts[0]:'';
+ const selected=composeSecondary[route];
+ if(selected){
+  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  if(main){
+   const body=main[1],children=topLevelChildren(body),secondary=children.filter(e=>selected.some(id=>e.opening.includes('id="'+id+'"')));
+   if(secondary.length){
+    let revised='',cursor=0;const content=[];
+    for(const e of secondary){revised+=body.slice(cursor,e.start);content.push(body.slice(e.start,e.end));cursor=e.end}
+    revised+=body.slice(cursor);
+    revised+='<details class="seven-compose-more" data-seven-compose-more><summary>'+composeLabels[locale]+'</summary><div class="seven-compose-content">'+content.join('\n')+'</div></details>';
+    // Ensure all relocated original blocks remain exact and occur once.
+    for(const block of content)if(revised.split(block).length!==2)throw Error('Composition content integrity: '+rel);
+    html=html.replace(main[0],()=>main[0].replace(body,()=>revised));composedSections+=secondary.length;
+   }
+  }
+ }
+ html=html.replace(/<html\b/i,'<html data-seven-composed="20261215"').replace('</head>','<link rel="stylesheet" href="/styles/7ya-page-composition-20261215.css?v=1">\n</head>').replace('</body>','<script src="/scripts/7ya-page-composition-20261215.js?v=1" defer></script>\n</body>');
+ await fs.writeFile(file,html,'utf8');composedPages++;
+}
+console.log('PAGE_COMPOSITION: '+composedPages+' pages; '+composedSections+' secondary sections retained in disclosure');
 
 const deploymentMeta = {
   schema_version: 1,
