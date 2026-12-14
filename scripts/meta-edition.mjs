@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {playerFor} from './publication-atlas-build.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
-import {reviewedMetaSocialRecords} from './metricool-meta-refresh-20261214.mjs';
+import {reviewedMetaSocialRecords,refreshMetaSocialMetric} from './metricool-meta-refresh-20261214.mjs';
 import {allowedMetrics,isPubliclyExposable} from './public-projection-policy.mjs';
 
 const edition=JSON.parse(readFileSync(new URL('../knowledge/meta-edition-20261214.json',import.meta.url),'utf8'));
@@ -199,6 +199,46 @@ export function visitorMetaEdition(){
   }
   return items;
 }
+
+const showcaseCopy={
+ he:['המובילים ב־Meta','פרופילים ומקורות','פרסומים מובילים לפי מדד','צפיות · Instagram','ניגונים היסטוריים · Instagram','הכי הרבה תגובות לפרסום','שיתופים','חשיפות · Facebook','תגובות רגשיות · Facebook','פתחו את המקור והדיון','דירוג מתוך רשומות ציבוריות שנבדקו בלבד, לא כל היסטוריית החשבון. טקסט התגובות ודירוג תגובות בודדות אינם זמינים במקור הנתונים.','מדדים זמינים חלקית','קישור לפרופיל · דירוג לא מאומת','עמוד משויך, לא פרופיל אישי','פרסומים היסטוריים · מדדים מקורבים לפי המקור'],
+ en:['Meta highlights','Profiles and sources','Top publications by metric','Views · Instagram','Historical plays · Instagram','Most-commented posts','Shares','Impressions · Facebook','Reactions · Facebook','Open original post and discussion','Ranked from reviewed public records only, not the entire account history. Individual comment text and comment rankings are unavailable in the data source.','Partial metrics available','Profile link · ranking unverified','Affiliated page, not a personal profile','Historical posts · rounded figures as reported'],
+ ru:['Лучшее в Meta','Профили и источники','Лучшие публикации по метрике','Просмотры · Instagram','Исторические воспроизведения · Instagram','Больше всего комментариев','Репосты','Показы · Facebook','Реакции · Facebook','Открыть оригинал и обсуждение','Рейтинг только по проверенным публичным записям, не по всей истории аккаунта. Тексты отдельных комментариев и их рейтинг недоступны.','Частичные метрики','Ссылка на профиль · рейтинг не проверен','Связанная страница, не личный профиль','Исторические публикации · округлённые данные источника'],
+ ar:['أبرز منشورات ميتا','الملفات والمصادر','أفضل المنشورات حسب المقياس','المشاهدات · إنستغرام','مرات التشغيل التاريخية · إنستغرام','المنشورات الأكثر تعليقًا','المشاركات','مرات الظهور · فيسبوك','التفاعلات · فيسبوك','افتح المنشور الأصلي والنقاش','الترتيب ضمن السجلات العامة التي تمت مراجعتها فقط، وليس كامل تاريخ الحساب. نصوص التعليقات الفردية وترتيبها غير متاحين في مصدر البيانات.','مقاييس جزئية متاحة','رابط الملف · الترتيب غير موثق','صفحة مرتبطة وليست ملفًا شخصيًا','منشورات تاريخية · أرقام مقربة وفق المصدر']
+};
+const showcaseProfiles=[
+ ['Instagram · @igor.vepretski','https://www.instagram.com/igor.vepretski/',11],
+ ['Instagram · @vepretski.igor','https://www.instagram.com/vepretski.igor/',12],
+ ['Facebook · /vepretski7','https://www.facebook.com/vepretski7',12],
+ ['Facebook · /vepretski (legacy)','https://www.facebook.com/vepretski',12],
+ ['Threads · @igor.vepretski','https://www.threads.net/@igor.vepretski',12],
+ ['StartOn · Facebook','https://www.facebook.com/1154042590758814',13]
+];
+// Already published historical records with exact post URLs; never rank account aggregates.
+const showcaseHistoricalIds=new Set(['ig-public-C-Is_PmMEZB','instagram-pinned-20251024','instagram-pinned-20250104','ig-public-DgHYVMmgbuz','ig-public-Df6R0B_gAf8']);
+const showcaseCorpus=JSON.parse(readFileSync(new URL('../knowledge/social-corpus-20260918.json',import.meta.url),'utf8')).moments;
+export function metaShowcaseRanks(items=visitorMetaEdition()){
+ const rows=items.map(r=>({...r}));
+ const urls=new Set(rows.map(r=>r.url));
+ for(const row of showcaseCorpus){
+  if(!showcaseHistoricalIds.has(row.id)||!row.owned||!isPubliclyExposable(row,'social')||urls.has(row.url))continue;
+  const current=refreshMetaSocialMetric(row);
+  rows.push({id:row.id,platform:row.platform,title:row.title,url:row.url,date:row.date,publisher:'@igor.vepretski · Instagram',metrics:allowedMetrics(current.metrics),source:current.metric_source,asOf:current.metric_as_of});
+  urls.add(row.url);
+ }
+ const top=(key,platform)=>rows.filter(r=>(!platform||r.platform===platform)&&Number.isFinite(r.metrics?.[key])&&r.metrics[key]>0).sort((a,b)=>b.metrics[key]-a.metrics[key]||a.url.localeCompare(b.url)).slice(0,5);
+ return [['views','Instagram'],['plays','Instagram'],['comments'],['shares'],['impressions','Facebook'],['reactions','Facebook']].map(([key,platform])=>({key,rows:top(key,platform)}));
+}
+export function renderMetaShowcase(locale,items){
+ const t=showcaseCopy[locale],fmt=new Intl.NumberFormat(locale),i=languages.indexOf(locale);
+ const profiles=showcaseProfiles.map(([label,url,status])=>'<article><div class="me-copy"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><bdi>'+esc(label)+'</bdi> ↗</a><small>'+t[status]+'</small></div></article>').join('');
+ const ranks=metaShowcaseRanks(items).map(({key,rows},idx)=>{
+  if(!rows.length)return '';
+  return '<article><div class="me-copy"><h4>'+t[3+idx]+'</h4><ol>'+rows.map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(t[9])+'"><bdi>'+esc(r.titles?.[i]||r.title)+'</bdi> ↗</a><p><strong>'+fmt.format(r.metrics[key])+'</strong></p><small><bdi>'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+esc(r.asOf)+'</time> · '+esc(r.source)+'</small></li>').join('')+'</ol></div></article>';
+ }).join('');
+ return '<div class="me-showcase" id="meta-top-showcase"><h3>'+t[0]+'</h3><p>'+t[10]+'</p><h4>'+t[1]+'</h4><div class="me-grid">'+profiles+'</div><h3>'+t[2]+'</h3><div class="me-grid">'+ranks+'</div></div>';
+}
+
 export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const t=text[locale],index=languages.indexOf(locale),prefix=locale==='he'?'/':'/'+locale+'/';
   const fmt=new Intl.NumberFormat(locale);
@@ -232,7 +272,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
   return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
     '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
-    finder+'<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
+    ((!route||isMedia)?renderMetaShowcase(locale,items):'')+finder+'<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
 }
 
 // Insert into the final visible page after route composition, outside the folded archive.
