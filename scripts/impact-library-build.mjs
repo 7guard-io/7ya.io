@@ -571,7 +571,7 @@ export async function installImpactLibrary(out){
   const reviewed=JSON.parse(await fs.readFile(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8'));
   const rows=mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),reviewed.records,ledger);
   const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
-  if(cross.flat().length!==16)throw Error('Cross-media collection incomplete');
+  if(cross.slice(0,2).some(group=>group.length!==3)||cross.length!==mediaIds.length+2||cross.slice(2).some((group,i)=>group.length!==mediaIds[i].length)||new Set(cross.flat().map(r=>r.url)).size!==cross.flat().length)throw Error('Cross-media collection incomplete or duplicated');
   if(meta.length!==9)throw Error('Meta standout collection incomplete');
   const voices=collectMetaVoices(corpus.moments);
   if(rows.filter(r=>r.platform==='YouTube').length<330||rows.filter(r=>r.platform==='TikTok').length<110)throw new Error('Impact archive incomplete');
