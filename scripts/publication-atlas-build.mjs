@@ -140,8 +140,8 @@ const searchJumpCopy={he:"לחיפוש ולסינון בארכיון",en:"Search
 export async function installPublicationAtlas(output){
   const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
   const [social,master,snapshot,supplemental]=await Promise.all([read('social-corpus-20260918.json'),read('master-public-record-20260918.json'),read('metricool-public-tiktok-snapshot-20261204.json'),read('verified-public-media-20261204.json')]);
-  const {canonicalMetaRecords}=await import('./meta-edition.mjs');
-  const approvedMeta=canonicalMetaRecords();
+  const {canonicalMetaRecords,loadMetaHistoryRecords}=await import('./meta-edition.mjs');
+  const approvedMeta=[...canonicalMetaRecords(),...loadMetaHistoryRecords()];
   for(const locale of Object.keys(copy)){
     for(const route of ['','library','influence','media']){
       const file=path.join(output,locale==='he'?'':locale,route,'index.html');
@@ -152,7 +152,7 @@ export async function installPublicationAtlas(output){
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
-      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=meta-canonical-20261214">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=meta-canonical-20261214" defer></script>\n</body>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=meta-history-20261214">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=meta-history-20261214" defer></script>\n</body>');
       await fs.writeFile(file,html,'utf8');
     }
   }
