@@ -19,3 +19,22 @@ export function refreshInstagramEditorial(row){
  const {views,likes,comments,shares}=next.metrics;
  return {...row,date:next.asOf,source:next.source,primary:'views',metrics:{views,likes,comments,shares}};
 }
+
+// Original public Instagram embed previews visually reviewed on 2026-12-14.
+// Titles describe the visible frame/audio label only; full playback is not verified.
+// Family-themed candidate remains private pending full privacy review.
+const reviewedNew=[
+ ['DfXJfMjgm95','2026-11-05','ישראלים VS קווקזים',5875,145,8,186,11],
+ ['Dfq3FNEgg5V','2026-11-13','קטע עם ״מת על אקסל״',4990,30,0,11,4],
+ ['DgJ5pbYg9F-','2026-11-25','קטע מול המיקרופון',4093,364,38,38,9]
+];
+export function mergeReviewedMetaMedia(rows){
+ const all=new Map(rows.map(r=>[r.platform+':'+r.id,r]));
+ for(const [id,date,title,views,likes,comments,shares,saves] of reviewedNew){
+  const key='Instagram:'+id;
+  if(all.has(key))continue;
+  const url='https://www.instagram.com/reel/'+id+'/';
+  all.set(key,{platform:'Instagram',id,url,title,owner:true,date,asOf:metaSnapshotDate,source:metaMetricSource,metrics:{views,likes,comments,shares,saves},recovery:'reviewed-media',reviewedAt:metaSnapshotDate,reviewScope:'Official public embed preview and account visually verified; full playback unverified',media:{embed:url+'embed/'}});
+ }
+ return [...all.values()];
+}

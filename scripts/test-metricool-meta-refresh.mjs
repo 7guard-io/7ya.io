@@ -26,3 +26,14 @@ test('all four homepage editions show the same new snapshot and original link',(
  assert.ok(card.includes('2026-12-14')&&card.includes('Instagram via Metricool')&&card.includes('https://www.instagram.com/reel/DgHYVMmgbuz/'),l);
  }
 });
+
+test('three new visually reviewed public previews join the existing archive once; family candidate stays out',async()=>{
+ const {mergeReviewedMetaMedia}=await import('./metricool-meta-refresh-20261214.mjs');
+ const {recoveredMediaPanel}=await import('./impact-library-build.mjs');
+ const merged=mergeReviewedMetaMedia(rows),fresh=merged.filter(r=>r.reviewedAt===metaSnapshotDate);
+ assert.equal(fresh.length,3);assert.equal(merged.length,rows.length+3);
+ assert.equal(mergeReviewedMetaMedia(merged).length,merged.length);
+ assert.ok(!merged.some(r=>r.id==='Dflv_QUgLkL'));
+ for(const r of fresh){assert.equal(r.media.embed,r.url+'embed/');assert.equal(r.owner,true);assert.match(r.reviewScope,/full playback unverified/)}
+ for(const l of ['he','en','ru','ar']){const h=recoveredMediaPanel(fresh,l,Array(28).fill('source'));for(const r of fresh)assert.ok(h.includes(r.url),l);assert.match(h,/data-yi-embed/);assert.doesNotMatch(h,/<iframe/);assert.doesNotMatch(h,/2026-12-08|08\.12\.2026/)}
+});
