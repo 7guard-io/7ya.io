@@ -211,7 +211,7 @@ export async function installStoryFilms(out) {
       }
       next = homeNavigation(next.replace(body[1],()=>content),locale);
     }
-    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=4"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
+    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=5"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
       .replace('</body>', '<script type="module" src="/scripts/story-films.js?v=3"></script></body>'));
   }
 }
