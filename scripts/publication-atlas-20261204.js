@@ -11,11 +11,37 @@
   const collator = new Intl.Collator(document.documentElement.lang || 'en', {sensitivity:'base'});
   const cardsByScope = new Map(templates.map(t => [t.dataset.yaCollection, [...t.content.children]]));
   const cards = () => cardsByScope.get(collection) || [];
-  const platformsByScope = new Map([...cardsByScope].map(([key,rows]) => [key, new Set(rows.map(c => c.dataset.platform).filter(Boolean))]));
+  const platformsByScope = new Map();
+  function indexPlatforms(){platformsByScope.clear();for(const [key,rows] of cardsByScope)platformsByScope.set(key,new Set(rows.map(c=>c.dataset.platform).filter(Boolean)));}
+  indexPlatforms();
+  const locale = document.documentElement.lang || 'en';
+  const loadCopy = ({he:['פתח את כל הפרסומים','טוען את הקטלוג…','הקטלוג לא נטען. אפשר לנסות שוב או לפתוח את המקורות למטה.'],en:['Open the full collection','Loading the catalog…','The catalog could not load. Retry or open the sources below.'],ru:['Открыть полную коллекцию','Загрузка каталога…','Каталог не загрузился. Повторите попытку или откройте источники ниже.'],ar:['افتح المجموعة الكاملة','جارٍ تحميل الفهرس…','تعذر تحميل الفهرس. حاول مجددًا أو افتح المصادر أدناه.']})[locale] || ['Open the full collection','Loading the catalog…','The catalog could not load. Retry or open the sources below.'];
+  const loadButton=document.createElement('button');loadButton.type='button';loadButton.className='ya-more';loadButton.dataset.yaLoad='';loadButton.textContent=loadCopy[0];
+  status.after(loadButton);loadButton.hidden=cardsByScope.size>0;
+  let loading=null;
+  function ensureCatalog(){
+    if(cardsByScope.size)return Promise.resolve(true);
+    if(loading)return loading;
+    const src=root.dataset.yaCatalog||'';
+    if(!/^\/knowledge\/atlas-collections-[a-f0-9]{20}\.json$/.test(src)){status.textContent=loadCopy[2];return Promise.resolve(false);}
+    status.textContent=loadCopy[1];loadButton.disabled=true;controls.setAttribute('aria-busy','true');
+    loading=(async()=>{try{
+      const res=await fetch(src,{credentials:'same-origin'});if(!res.ok)throw Error('catalog HTTP');
+      const data=await res.json();if(data.version!==1||typeof data.markup!=='string')throw Error('catalog schema');
+      const doc=new DOMParser().parseFromString(data.markup,'text/html');
+      const found=[...doc.querySelectorAll('template[data-ya-collection]')];
+      const accepted=new Set(['media','social','ledger','external','meta']);
+      if(!found.length||found.some(t=>!accepted.has(t.dataset.yaCollection)))throw Error('catalog scopes');
+      for(const t of found)cardsByScope.set(t.dataset.yaCollection,[...t.content.children].filter(c=>c.matches('article.ya-card')));
+      if(!cardsByScope.has('media')||!cardsByScope.has('ledger')){cardsByScope.clear();throw Error('catalog incomplete');}
+      indexPlatforms();options();loadButton.hidden=true;return true;
+    }catch{cardsByScope.clear();indexPlatforms();status.textContent=loadCopy[2];return false;}finally{controls.removeAttribute('aria-busy');loadButton.disabled=false;loading=null;}})();
+    return loading;
+  }
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase();
   function options() {
     const selected = platform.value;
-    const names = [...new Set([...platformsByScope.values()].flatMap(group => [...group]))].sort(collator.compare);
+    const names = [...new Set([...platformsByScope.values()].flatMap(group => [...group]).concat([...root.querySelectorAll('[data-ya-filter]')].map(b=>b.dataset.yaFilter)))].sort(collator.compare);
     platform.replaceChildren(new Option(platform.dataset.all, ''), ...names.map(n => new Option(n,n)));
     if (names.includes(selected)) platform.value = selected;
   }
@@ -91,17 +117,18 @@
       if(originalLink){const fallback=originalLink.cloneNode(true);fallback.className='ya-viewer-source';fallback.target='_blank';fallback.rel='noopener noreferrer';bar.append(fallback);}
       bar.append(close);media.replaceChildren(bar,iframe);close.focus({preventScroll:true});return;
     }
-    if (button.dataset.yaScope) {search.value='';platform.value='';setCollection(button.dataset.yaScope);}
-    if (button.dataset.yaFilter) {search.value='';setPlatform(button.dataset.yaFilter,'ledger');status.scrollIntoView({block:'nearest'});}
+    if(button===loadButton){ensureCatalog().then(ok=>{if(ok)render();});return;}
+    if (button.dataset.yaScope) {search.value='';platform.value='';collection=button.dataset.yaScope;limit=12;ensureCatalog().then(ok=>{if(ok)render();});}
+    if (button.dataset.yaFilter) {search.value='';platform.value=button.dataset.yaFilter;ensureCatalog().then(ok=>{if(ok){setPlatform(platform.value,'ledger');status.scrollIntoView({block:'nearest'});}});}
     if (button===more) {limit+=12;render(true);}
   });
-  search.addEventListener('input',()=>{limit=12;render();});
-  platform.addEventListener('change',()=>setPlatform(platform.value));
-  controls.hidden=false; options();render();
+  search.addEventListener('input',()=>{limit=12;ensureCatalog().then(ok=>{if(ok)render();});});
+  platform.addEventListener('change',()=>ensureCatalog().then(ok=>{if(ok)setPlatform(platform.value);}));
+  controls.hidden=false;options();if(cardsByScope.size)render();else status.textContent=loadCopy[0];
   const jump = $('[data-ya-search-jump]');
   if (jump) {
     jump.hidden = false;
-    jump.addEventListener('click', () => controls.focus({preventScroll:true}));
-    if (location.hash === '#archive-search') requestAnimationFrame(() => controls.scrollIntoView({block:'start'}));
+    jump.addEventListener('click', () => {controls.focus({preventScroll:true});ensureCatalog().then(ok=>{if(ok)render();});});
+    if (location.hash === '#archive-search') {ensureCatalog().then(ok=>{if(ok)render();});requestAnimationFrame(() => controls.scrollIntoView({block:'start'}));}
   }
 })();
