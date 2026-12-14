@@ -1268,7 +1268,13 @@ export async function installLifeMediaRoute(output) {
     'legacy-creative-collaboration':'music',
     'legacy-lecture-presentation':'voice',
     'legacy-radio-studio-conversation':'voice',
-    'legacy-dfine-studio-conversation':'voice'
+    'legacy-dfine-studio-conversation':'voice',
+    'starton-tv-cover-1':'starton',
+    'starton-tv-cover-2':'starton',
+    'starton-tv-cover-3':'starton',
+    'legacy-starton-discussion':'starton',
+    'legacy-public-reception':'now',
+    'legacy-public-group-portrait':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',

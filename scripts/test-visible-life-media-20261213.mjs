@@ -18,6 +18,8 @@ test('documentary media is outside the collapsed archive in all four languages',
     const approved = {id:'police-photo',src:'/assets/police.webp',rights:'owned',kind:'photo',source:'https://7ya.io/assets/police.webp',credit:'Personal archive',caption_he:'תצלום משטרה',caption_en:'Police photo',caption_ru:'Фото полиции',caption_ar:'صورة الشرطة',sha256:createHash('sha256').update('approved fixture').digest('hex')};
     await fs.writeFile(path.join(root,'data/public-media.json'),JSON.stringify({records:[
       approved,
+      {...approved,id:'starton-tv-cover-1',src:'/assets/tv-cover.webp',kind:'document',source:'https://starton.org.il/example-cover.png',sha256:createHash('sha256').update('original cover fixture').digest('hex')},
+      {...approved,id:'legacy-public-reception',src:'/assets/public-reception.webp',source:'https://7ya.io/assets/public-reception.webp',sha256:createHash('sha256').update('public reception fixture').digest('hex')},
       {...approved,id:'legacy-service-portrait',src:'/assets/tampered.webp',source:'https://7ya.io/assets/tampered.webp',sha256:'a'.repeat(64)},
       {...approved,id:'starton-president-hall',src:'/assets/withheld.webp',source:'https://7ya.io/assets/withheld.webp',rights:'private'},
       item,
@@ -28,6 +30,8 @@ test('documentary media is outside the collapsed archive in all four languages',
     ]}));
     await fs.writeFile(path.join(output,'outside.webp'),'fixture');
     await fs.writeFile(path.join(output,'assets/police.webp'),'approved fixture');
+    await fs.writeFile(path.join(output,'assets/tv-cover.webp'),'original cover fixture');
+    await fs.writeFile(path.join(output,'assets/public-reception.webp'),'public reception fixture');
     await fs.writeFile(path.join(output,'assets/tampered.webp'),'modified fixture');
     await fs.writeFile(path.join(output,'assets/withheld.webp'),'approved fixture');
     for (const name of ['public','duplicate','private']) await fs.writeFile(path.join(output,'assets',name+'.webp'),'fixture');
@@ -63,6 +67,11 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.equal((html.match(/src="\/assets\/police\.webp"/g)||[]).length,1);
       assert.ok(!service.includes('/assets/tampered.webp'));
       assert.ok(!html.includes('/assets/withheld.webp'));
+      for (const [lane,asset,source] of [['starton','tv-cover.webp','https://starton.org.il/example-cover.png'],['now','public-reception.webp','https://7ya.io/assets/public-reception.webp']]) {
+        const chapter=html.split('id="life-media-'+lane+'"')[1]?.split('</section>')[0];
+        assert.ok(chapter?.includes('src="/assets/'+asset+'"') && chapter.includes('href="'+source+'"'),locale+' original scene in '+lane);
+        assert.equal(html.split('src="/assets/'+asset+'"').length-1,1);
+      }
       assert.match(html,/data-life-publication="facebook-russian-identity-statusim-2023"/);
       assert.doesNotMatch(html,/Private source fixture/);
       assert.match(html,/<span data-ya-original lang="en" dir="auto">Public source fixture<\/span>/);
