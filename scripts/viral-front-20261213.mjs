@@ -15,7 +15,7 @@ export const viralFrontStyle="<style data-viral-front-style>.viral-front{margin:
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Same opt-in provider contract as the life archive. Never substitute a cover or claim playback is verified.
 const playerCopy={he:['פתיחת נגן','סגירת נגן'],en:['Open player','Close player'],ru:['Открыть плеер','Закрыть плеер'],ar:['فتح المشغل','إغلاق المشغل']};
-function inlinePlayer(row,locale){
+export function inlinePlayer(row,locale){
  const p=playerFor(row.url);if(!p)return '';
  const u=new URL(p.url);
  if(!((u.hostname==='www.instagram.com'&&/^\/(?:p|reel)\//.test(u.pathname))||(u.hostname==='www.facebook.com'&&u.pathname==='/plugins/video.php')||u.hostname==='www.tiktok.com'||u.hostname==='www.youtube-nocookie.com'))return '';
