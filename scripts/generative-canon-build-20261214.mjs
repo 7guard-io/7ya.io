@@ -7,6 +7,7 @@ en:['Generate your own journey','Choose a theme or search the archive. Every com
 ru:['Создайте свой маршрут','Выберите тему или найдите материалы в архиве. Каждый маршрут состоит из оригинальных материалов.','Поиск в архиве','Все','Корни и район','Служба и полиция','StartOn','Культура и медиа','Создать маршрут','Пересобрать','Поделиться','Источник','Нет совпадений. Попробуйте другой запрос.','материалов в маршруте','Ссылка скопирована','Дата публикации','Дата события'],
 ar:['أنشئ رحلتك الخاصة','اختر موضوعًا أو ابحث في الأرشيف. كل رحلة تتكون من مواد أصلية دون اختلاق حقائق.','ابحث في الأرشيف','الكل','الجذور والحي','الخدمة والشرطة','StartOn','الثقافة والإعلام','أنشئ رحلة','أعد التركيب','شارك الرحلة','المصدر','لا توجد نتائج. جرّب كلمة أخرى.','مواد في الرحلة','تم نسخ الرابط','تاريخ النشر','تاريخ الحدث']};
 
+const actionCopy={"he":["מה תרצו לעשות עכשיו?","שמרו אוסף מקורות","פתחו את 7YA Create","גלו את StartOn","דברו איתי","עוד מדיה מקורית"],"en":["What would you like to do next?","Save source collection","Open 7YA Create","Explore StartOn","Get in touch","More original media"],"ru":["Что вы хотите сделать дальше?","Сохранить подборку источников","Открыть 7YA Create","Узнать о StartOn","Связаться","Больше оригинальных материалов"],"ar":["ماذا تريد أن تفعل الآن؟","احفظ مجموعة المصادر","افتح 7YA Create","اكتشف StartOn","تواصل معي","المزيد من الوسائط الأصلية"]};
 const bridgeRoutes={
  media:{theme:'now',ids:['channel13-interview','music-bizzi','podcast'],anchor:/<section class="media-density-strip"/},
  journey:{theme:'roots',ids:['roots','return-interview','police-voice'],anchor:/<section class="signal"/},
@@ -14,10 +15,10 @@ const bridgeRoutes={
  create:{theme:'now',ids:['legacy-creative-collaboration','vibe','research-conversation'],anchor:/<section class="workspace" id="creator"/}
 };
 const bridgeCopy={
- he:['המשך למסע האישי','שלושה רגעים מקוריים כנקודת פתיחה. בחר מסלול, גלה מקורות, אתגר את עצמך וצור אוסף משלך.','התחל במסע','מדיה ותרבות','מסע חיים','ספריית המקורות','יצירה והשראה'],
- en:['Continue to your discovery journey','Three original moments to start. Choose a path, discover sources, take the challenge and create your own collection.','Start discovery','Media & culture','Life journey','Source library','Creation & inspiration'],
- ru:['Продолжите личное путешествие','Три оригинальных момента для начала. Выберите маршрут, найдите источники, пройдите проверку и создайте свою коллекцию.','Начать знакомство','Медиа и культура','Жизненный путь','Библиотека источников','Творчество и вдохновение'],
- ar:['تابع رحلة الاكتشاف الشخصية','ثلاث لحظات أصلية للبداية. اختر مسارًا واكتشف المصادر وجرّب التحدي وأنشئ مجموعتك الخاصة.','ابدأ الاكتشاف','الإعلام والثقافة','رحلة الحياة','مكتبة المصادر','الإبداع والإلهام']
+ he:['המשך למסע האישי','שלושה רגעים מקוריים כנקודת פתיחה. בחר מסלול, גלה מקורות, צור אוסף משלך.','התחל במסע','מדיה ותרבות','מסע חיים','ספריית המקורות','יצירה והשראה'],
+ en:['Continue to your discovery journey','Three original moments to start. Choose a path, discover sources, create your own collection.','Start discovery','Media & culture','Life journey','Source library','Creation & inspiration'],
+ ru:['Продолжите личное путешествие','Три оригинальных момента для начала. Выберите маршрут, найдите источники, создайте свою коллекцию.','Начать знакомство','Медиа и культура','Жизненный путь','Библиотека источников','Творчество и вдохновение'],
+ ar:['تابع رحلة الاكتشاف الشخصية','ثلاث لحظات أصلية للبداية. اختر مسارًا واكتشف المصادر وأنشئ مجموعتك الخاصة.','ابدأ الاكتشاف','الإعلام والثقافة','رحلة الحياة','مكتبة المصادر','الإبداع والإلهام']
 };
 export function renderDiscoveryBridge(lang,route,eligible){
  const config=bridgeRoutes[route],t=bridgeCopy[lang],prefix=lang==='he'?'':'/'+lang;
@@ -25,7 +26,7 @@ export function renderDiscoveryBridge(lang,route,eligible){
  if(!records.length)return '';
  const images=records.map(r=>'<a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(r.src)+'" alt="'+esc(r['caption_'+lang])+'" width="'+Number(r.width)+'" height="'+Number(r.height)+'" loading="lazy" decoding="async"><span>'+esc(r['caption_'+lang])+'</span></a>').join('');
  const href=prefix+'/?gcTheme='+config.theme+'#generative-canon';
- return '<aside class="gc-bridge" data-discovery-bridge="'+esc(route)+'" aria-label="'+esc(t[0])+'"><div><p class="gc-bridge-kicker">7YA / MASTER 7 / '+esc(t[3+Object.keys(bridgeRoutes).indexOf(route)])+'</p><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><a class="gc-bridge-cta" href="'+esc(href)+'">'+esc(t[2])+' ↗</a></div><div class="gc-bridge-media">'+images+'</div></aside>';
+ return '<aside class="gc-bridge" data-discovery-bridge="'+esc(route)+'" aria-label="'+esc(t[0])+'"><div><p class="gc-bridge-kicker">7YA / EXPLORE / '+esc(t[3+Object.keys(bridgeRoutes).indexOf(route)])+'</p><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><a class="gc-bridge-cta" href="'+esc(href)+'">'+esc(t[2])+' ↗</a></div><div class="gc-bridge-media">'+images+'</div></aside>';
 }
 
 
@@ -67,14 +68,14 @@ export async function installGenerativeCanon(out){
  for(const [lang,t] of Object.entries(copy)){
   const prefix=lang==='he'?'':lang;
   const cards=eligible.map((r,i)=>'<article class="gc-card" data-gc-id="'+esc(r.id)+'" data-gc-tags="'+esc([...r.tags,...r.chapters].join(' '))+'" data-gc-search="'+esc([r.id,r.kind,...r.tags,...r.chapters,...Object.keys(copy).map(l=>r['caption_'+l])].join(' '))+'"'+(i>=6?' hidden':'')+'><a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+esc(r.src)+'" alt="'+esc(r['caption_'+lang])+'" width="'+Number(r.width)+'" height="'+Number(r.height)+'"></a><div><small>'+esc(r.date&&['publication','event'].includes(r.date_type)?(r.date_type==='publication'?t[15]:t[16])+': '+r.date:'')+'</small><h3>'+esc(r['caption_'+lang])+'</h3><a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer">'+esc(t[11])+' ↗</a></div></article>').join('');
-  const board='<section id="generative-canon" class="gc-board" data-gc data-copy="'+esc(JSON.stringify({empty:t[12],count:t[13],copied:t[14]}))+'"><header><p class="gc-kicker">7YA / GENERATIVE CANON</p><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+renderMomentConnections(lang,eligible)+'<form class="gc-controls" hidden><label>'+esc(t[2])+'<input name="q" type="search" maxlength="100" autocomplete="off"></label><label><span class="gc-sr">'+esc(t[3])+'</span><select name="theme">'+['all','roots','police','starton','now'].map((v,i)=>'<option value="'+v+'">'+esc(t[3+i])+'</option>').join('')+'</select></label><button type="submit">'+esc(t[8])+'</button><button type="button" data-gc-next>'+esc(t[9])+'</button><button type="button" data-gc-share>'+esc(t[10])+'</button></form><p class="gc-status" role="status" aria-live="polite"></p><div class="gc-grid">'+cards+'</div></section>';
+  const board='<section id="generative-canon" class="gc-board" data-gc data-copy="'+esc(JSON.stringify({empty:t[12],count:t[13],copied:t[14]}))+'"><header><p class="gc-kicker">7YA / GENERATIVE CANON</p><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+renderMomentConnections(lang,eligible)+'<form class="gc-controls" hidden><label>'+esc(t[2])+'<input name="q" type="search" maxlength="100" autocomplete="off"></label><label><span class="gc-sr">'+esc(t[3])+'</span><select name="theme">'+['all','roots','police','starton','now'].map((v,i)=>'<option value="'+v+'">'+esc(t[3+i])+'</option>').join('')+'</select></label><button type="submit">'+esc(t[8])+'</button><button type="button" data-gc-next>'+esc(t[9])+'</button><button type="button" data-gc-share>'+esc(t[10])+'</button></form><p class="gc-status" role="status" aria-live="polite"></p><div class="gc-grid">'+cards+'</div><div class="gc-discovery" data-gc-action-hub><h3>'+esc(actionCopy[lang][0])+'</h3><div class="gc-discovery-actions"><button type="button" data-gc-save>'+esc(actionCopy[lang][1])+'</button>'+['create','starton','contact','media'].map((route,i)=>'<a class="gc-bridge-cta" href="/'+(prefix?prefix+'/':'')+route+'/">'+esc(actionCopy[lang][i+2])+' ↗</a>').join('')+'</div></div></section>';
   for(const rel of ['index.html','influence/index.html']){
    const file=path.join(out,prefix,rel);let html=await fs.readFile(file,'utf8');
    if(html.includes('id="generative-canon"')||!html.includes('</head>'))throw Error('Invalid generator insertion '+file);
    // Keep the generator outside the documentary hero and its collapsed navigation.
    const point=rel==='index.html'?/<section class="life-media-route" data-life-media-route id="life-media-route"/:/<section id="digital-corkboard"/;
    if(!point.test(html))throw Error('Missing generator anchor '+file);
-   html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=master7-4"><script src="/scripts/generative-canon-20261214.js?v=master7-4" defer></script>\n</head>');
+   html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=action-1"><script src="/scripts/generative-canon-20261214.js?v=action-1" defer></script>\n</head>');
    html=html.replace(point,m=>board+m);
    await fs.writeFile(file,html,'utf8');
   }
@@ -82,7 +83,7 @@ export async function installGenerativeCanon(out){
    const file=path.join(out,prefix,route,'index.html');let html=await fs.readFile(file,'utf8');
    const bridge=renderDiscoveryBridge(lang,route,eligible);
    if(!bridge||html.includes('data-discovery-bridge=')||!html.includes('</head>'))throw Error('Invalid discovery bridge '+file);
-   html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=master7-4">\n</head>');
+   html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=action-1">\n</head>');
    const point=config.anchor.test(html)?config.anchor:/<\/main>/;
    if(!point.test(html))throw Error('Missing discovery bridge anchor '+file);
    html=html.replace(point,m=>bridge+m);

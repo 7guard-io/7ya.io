@@ -24,71 +24,21 @@ for(const lang of ['he','en','ru','ar'])for(const route of ['index.html','influe
 }
 
 import vm from 'node:vm';
-test('MASTER 7 runtime parses and keeps progress local',()=>{
+test('action runtime parses without quiz or tracking',()=>{
  const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
  assert.doesNotThrow(()=>new vm.Script(js));
- assert.match(js,/7ya\.discovery\.v1/);
- assert.match(js,/sources\.size>=7/);
- assert.match(js,/state\.exported/);
- assert.match(js,/localStorage\.setItem/);
- assert.doesNotMatch(js,/\bfetch\s*\(|sendBeacon|XMLHttpRequest/);
- assert.match(fs.readFileSync('dist/styles/generative-canon-20261214.css','utf8'),/\.gc-discovery-meter/);
+ assert.doesNotMatch(js,/quiz|localStorage|MASTER 7|discovery\.v1/);
+ assert.match(js,/data-gc-save/);
+ assert.match(js,/7ya-source-collection\.txt/);
 });
-
-class DiscoveryEl {
- constructor(){this.children=[];this.dataset={};this.listeners={};this.hidden=false;this.value='';this.textContent=''}
- append(...es){for(const e of es){this.children=this.children.filter(x=>x!==e);this.children.push(e)}}
- setAttribute(k,v){this[k]=v}
- addEventListener(k,v){(this.listeners[k]??=[]).push(v)}
- fire(k,e={preventDefault(){}}){for(const f of this.listeners[k]||[])f(e)}
- click(){this.fire('click')}
- remove(){}
- insertBefore(e){this.panel=e}
-}
-for(const lang of ['he','en','ru','ar'])test('MASTER 7 '+lang+' discovery progression, duplicate sources, export, persistence and reset',()=>{
- const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
- const storage=new Map();let downloads=0;
- function setup(){
-  const root=new DiscoveryEl(),grid=new DiscoveryEl(),form=new DiscoveryEl(),status=new DiscoveryEl(),next=new DiscoveryEl(),share=new DiscoveryEl();
-  form.q=new DiscoveryEl();form.theme=new DiscoveryEl();root.dataset.copy=JSON.stringify({count:'items',empty:'empty',copied:'copied'});
-  root.querySelector=s=>({'form':form,'.gc-grid':grid,'.gc-status':status,'[data-gc-next]':next,'[data-gc-share]':share})[s];
-  const tags=['immigration','jersey','police','starton','now','now','now','now'];
-  const cards=tags.map((t,i)=>{const c=new DiscoveryEl(),a=new DiscoveryEl(),h=new DiscoveryEl();c.dataset={gcId:'c'+i,gcTags:t,gcSearch:t};a.href='https://example.com/'+(i===7?6:i);h.textContent=t;c.querySelector=s=>s==='h3'?h:a;a.closest=s=>s==='[data-gc-id]'?c:a;c.anchor=a;return c});
-  grid.append(...cards);
-  const u=class extends URL{static createObjectURL(){downloads++;return 'blob:test'}static revokeObjectURL(){}};
-  const context={document:{documentElement:{lang},querySelector:()=>root,createElement:()=>new DiscoveryEl(),body:new DiscoveryEl()},location:{search:'',href:'https://7ya.io/'},URL:u,URLSearchParams,Blob,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setTimeout:f=>f(),navigator:{}};
-  vm.runInNewContext(js,context);
-  const [,,meter,summary,steps,actions]=root.panel.children;
-  return {meter,summary,steps,actions,grid,cards,form,next,open:i=>grid.fire('click',{target:cards[i].anchor})};
- }
- const x=setup();assert.equal(x.meter.value,0);assert.equal(x.steps.children.length,7);assert.equal(x.cards.filter(c=>!c.hidden).length,6);
- for(let i=0;i<6;i++)x.open(i);assert.equal(x.meter.value,5);
- x.next.click();x.open(6);assert.equal(x.meter.value,6);x.open(7);assert.equal(x.meter.value,6);
- x.actions.children[0].click();assert.equal(x.meter.value,7);assert.match(x.summary.textContent,/100%/);assert.equal(downloads,1);
- const y=setup();assert.equal(y.meter.value,7);y.form.q.value='no-match';y.form.fire('submit');assert.equal(y.actions.children[0].disabled,true);y.actions.children[1].click();assert.equal(y.meter.value,0);
-});
-
-for(const lang of ['he','en','ru','ar'])test('MASTER 7 '+lang+' quiz answers cite original records',()=>{
- const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
- const root=new DiscoveryEl(),grid=new DiscoveryEl(),form=new DiscoveryEl(),status=new DiscoveryEl(),next=new DiscoveryEl(),share=new DiscoveryEl();
- form.q=new DiscoveryEl();form.theme=new DiscoveryEl();root.dataset.copy=JSON.stringify({count:'items',empty:'empty',copied:'copied'});
- root.querySelector=s=>({'form':form,'.gc-grid':grid,'.gc-status':status,'[data-gc-next]':next,'[data-gc-share]':share})[s];
- const ids=['roots','return-interview','police-voice','starton','music-bizzi'];
- const cards=ids.map((id,i)=>{const c=new DiscoveryEl(),a=new DiscoveryEl(),h=new DiscoveryEl(),img=new DiscoveryEl();c.dataset={gcId:id,gcTags:['immigration','jersey','police','starton','now'][i],gcSearch:id};a.href='https://example.com/'+id;h.textContent=id;img.src='https://example.com/'+id+'.jpg';c.querySelector=s=>s==='h3'?h:s==='img'?img:a;return c});
- grid.append(...cards);
- const el=()=>{const e=new DiscoveryEl();e.replaceChildren=(...children)=>{e.children=children};return e};
- vm.runInNewContext(js,{document:{documentElement:{lang},querySelector:()=>root,createElement:el,body:el()},location:{search:'',href:'https://7ya.io/'},URL,URLSearchParams,Blob,localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout,navigator:{}});
- const quiz=root.panel.children[6],[,,count,,choices,feedback,nextQ]=quiz.children;
- assert.equal(choices.children.length,3);assert.equal(nextQ.hidden,true);
- for(let i=0;i<5;i++){
-  const correct=choices.children.find(c=>c.textContent===ids[i]);assert.ok(correct);
-  const pick=i===1?choices.children.find(c=>c!==correct):correct;pick.click();
-  assert.equal(pick.dataset.answer,i===1?'incorrect':'correct');
-  assert.ok(choices.children.every(c=>c.disabled));assert.equal(feedback.children[1].src,'https://example.com/'+ids[i]+'.jpg');
-  assert.equal(feedback.children[2].href,'https://example.com/'+ids[i]);assert.equal(nextQ.hidden,false);
-  pick.click();nextQ.click();
- }
- assert.match(count.textContent,/4\/5/);assert.equal(choices.children.length,0);nextQ.click();assert.equal(count.textContent,'1 / 5');
+for(const lang of ['he','en','ru','ar'])for(const route of ['index.html','influence/index.html'])test('action hub '+lang+' '+route,()=>{
+ const html=fs.readFileSync(path.join('dist',lang==='he'?'':lang,route),'utf8');
+ assert.equal((html.match(/data-gc-action-hub/g)||[]).length,1);
+ assert.ok(!html.includes('data-dj-quiz'));
+ assert.ok(!html.includes('id="discovery-journey"'));
+ assert.match(html,/data-gc-save/);
+ const prefix=lang==='he'?'':'/'+lang;
+ for(const p of ['create','starton','contact','media'])assert.ok(html.includes('href="'+prefix+'/'+p+'/'));
 });
 
 for(const lang of ['he','en','ru','ar'])for(const [route,theme] of Object.entries({media:'now',journey:'roots',library:'all',create:'now'}))test('discovery bridge '+lang+' '+route,()=>{
