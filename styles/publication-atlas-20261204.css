@@ -43,3 +43,26 @@
 .ya-atlas .ya-media.ya-viewer-open.ya-audio iframe{height:352px;aspect-ratio:auto}
 
 .ya-atlas .ya-viewer-bar{flex-wrap:wrap}.ya-atlas .ya-viewer-bar .ya-viewer-source{align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:.8rem;color:#d8f8ba}
+
+/* Documentary archive: fewer competing cards, clear topic and date navigation. */
+html[data-seven-editorial] .ya-atlas{background:#181d1c;border-color:#414a45;color:#f3f1ec}
+html[data-seven-editorial] .ya-atlas :is(a,.ya-kicker,.ya-stat strong,.ya-metric){color:#e0c99d}
+html[data-seven-editorial] .ya-atlas .ya-stat{border-color:#414a45}
+html[data-seven-editorial] .ya-atlas .ya-card{background:#222826;border-color:#414a45;border-radius:8px}
+html[data-seven-editorial] .ya-atlas .ya-controls button,html[data-seven-editorial] .ya-atlas .ya-more{background:#252c29;border-color:#46504a;border-radius:6px}
+html[data-seven-editorial] .ya-atlas button[aria-pressed=true]{background:#e0c99d;color:#181d1c;border-color:#e0c99d}
+html[data-seven-editorial] .ya-atlas .ya-media button span{border-color:#e0c99d}
+.ya-atlas .ya-topic-bar{margin:0 0 28px;padding:18px 0;border-block:1px solid #414a45}
+.ya-atlas .ya-topic-bar h3{margin:0 0 12px}
+.ya-atlas .ya-topic-bar>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ya-atlas .ya-topic-bar button{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;padding:12px;background:#252c29;color:#f3f1ec;border:1px solid #46504a;border-radius:6px;cursor:pointer}
+.ya-atlas .ya-topic-bar button span{color:#e0c99d}
+.ya-atlas .ya-feature-more{grid-column:1/-1;min-width:0;border:1px solid #414a45;border-radius:8px;padding:12px}
+.ya-atlas .ya-feature-more summary{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650;color:#e0c99d}
+.ya-atlas .ya-feature-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.ya-atlas .ya-refine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ya-atlas .ya-refine label{display:grid;gap:6px;font-size:.85rem}
+.ya-atlas .ya-refine select{width:100%;background:#202624;border-color:#46504a}
+html[data-seven-editorial] .ya-atlas :focus-visible{outline-color:#e0c99d}
+@media(max-width:850px){.ya-atlas .ya-feature-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ya-atlas .ya-topic-bar>div{grid-template-columns:repeat(2,minmax(0,1fr))}.ya-atlas .ya-topic-bar button{font-size:.86rem;padding:9px}.ya-atlas .ya-feature-more-grid{grid-template-columns:1fr}.ya-atlas .ya-refine{gap:8px}.ya-atlas .ya-refine select{padding:8px}}
