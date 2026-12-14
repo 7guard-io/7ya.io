@@ -270,7 +270,7 @@ export function conversationLeaders(rows,corpus){
 export function conversationPanel(rows,corpus,l,c,prefix){
  const t=conversationCopy[l],groups=conversationLeaders(rows,corpus);
  return '<div class="yi-conversation" data-conversation-first><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+groups.map(({platform,records})=>'<section class="yi-more-viral" data-conversation-platform="'+esc(platform)+'"><h4>'+esc(platform)+' · '+esc(platform==='Facebook'?t[5]:t[6])+'</h4><details'+(platform==='Facebook'?' open':'')+'><summary>'+esc(t[4])+' · '+fmt(records.length,l)+'</summary><div class="yi-grid">'+records.map(r=>{
-  const voices=r.quotes.length?'<div class="yi-conversation-voices"><b>'+esc(t[2])+'</b>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'</div>':'<p class="yi-meta">'+esc(t[3])+'</p>';
+  const voices=r.quotes.length?'<details class="yi-conversation-voices" data-yi-verified-responses><summary>'+esc(interactiveMetricCopy[l][5])+' · '+fmt(r.quotes.length,l)+'</summary><div><b>'+esc(t[2])+'</b>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'</div></details>':'<p class="yi-meta">'+esc(t[3])+'</p>';
   return card(r,l,c).replace('</article>',()=>voices+'</article>');
  }).join('')+'</div></details></section>').join('')+'<nav class="yi-path"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a> · <a href="'+prefix+'influence/#discussion-archive">'+esc(discussionArchiveCopy[l][3])+' ↗</a></nav></div>';
 }
@@ -493,9 +493,26 @@ export function screeningPanel(rows,l,c){
  return '<section class="yi yi-screening" id="screening-album" aria-labelledby="screening-title"><header><h2 id="screening-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><a href="#impact-browser">'+esc(t[6])+' ↗</a></header><div class="yi-grid">'+screeningSelection(rows).map(r=>card(r,l,c)).join('')+'</div></section><section id="media-watch-library" class="yi" aria-labelledby="media-watch-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><h2 id="media-watch-title">'+esc(t[2])+'</h2><details id="impact-browser" data-impact-details open><summary>'+esc(t[6])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="YouTube">YouTube</option><option value="TikTok">TikTok</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option></select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select>'+yearFilter(rows,l)+'<select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a></p></noscript></details></section>';
 }
 
+
+const interactiveMetricCopy={
+ he:['חשיפה ומעורבות','חשיפה והפעלה','מעורבות הקהל','המספרים הם מדדים נפרדים, לא אחוזים ולא מספר אנשים ייחודיים.','תגובות מתועדות','הצגת תגובות מהמקור'],
+ en:['Exposure & engagement','Exposure & playback','Audience engagement','Separate counters, not percentages or unique people.','Documented responses','Read responses from the source'],
+ ru:['Охват и взаимодействия','Показы и воспроизведения','Взаимодействия аудитории','Отдельные показатели, не проценты и не уникальные зрители.','Документированные отклики','Читать отклики из источника'],
+ ar:['الظهور والتفاعل','الظهور والتشغيل','تفاعل الجمهور','عدادات منفصلة، وليست نسباً أو أعداد أشخاص فريدين.','ردود موثقة','قراءة الردود من المصدر']
+};
+function metricLabel(k,l,c){return k==='plays'?playCopy[l]:k==='impressions'?impressionsCopy[l]:c[15+keys.indexOf(k)];}
+function interactionMetrics(r,l,c){
+ const t=interactiveMetricCopy[l],known=keys.filter(k=>Number.isSafeInteger(r.metrics?.[k])&&r.metrics[k]>=0);
+ if(!known.length||!r.asOf||!r.source)return '<p class="yi-meta">'+esc(c[14])+'</p>';
+ const exposure=['views','plays','impressions'],engagement=['likes','reactions','comments','shares','saves'];
+ const cells=group=>group.filter(k=>known.includes(k)).map(k=>'<div class="yi-metric-cell" data-yi-metric="'+k+'"><span>'+esc(metricLabel(k,l,c))+'</span><strong><bdi>'+fmt(r.metrics[k],l)+'</bdi></strong></div>').join('');
+ const preview=known.slice(0,2).map(k=>'<bdi>'+fmt(r.metrics[k],l)+'</bdi> '+esc(metricLabel(k,l,c))).join(' · ');
+ return '<details class="yi-metric-panel" data-yi-metric-panel><summary><span>'+esc(t[0])+'</span><small>'+preview+'</small></summary><div class="yi-metric-body">'+(exposure.some(k=>known.includes(k))?'<h5>'+esc(t[1])+'</h5><div class="yi-metric-grid">'+cells(exposure)+'</div>':'')+(engagement.some(k=>known.includes(k))?'<h5>'+esc(t[2])+'</h5><div class="yi-metric-grid">'+cells(engagement)+'</div>':'')+'<p class="yi-meta">'+esc(t[3])+'</p></div></details><p class="yi-meta"><time>'+esc(r.asOf)+'</time> · <span data-ya-original lang="en">'+esc(r.source)+'</span></p>';
+}
+
 function card(r,l,c){
   return '<article>'+visualMarkup(r,l)+'<p class="yi-meta">'+original(r.publisher||r.platform)+' · '+esc(r.owner?c[8]:visualCopy[l][7])+(r.date?' · <time>'+esc(r.date)+'</time>':'')+(durationText(r.durationSeconds)?' · <bdi>'+durationText(r.durationSeconds)+'</bdi>':'')+'</p><h4><span data-ya-original lang="'+(/[\u0590-\u05ff]/u.test(r.title)?'he':/[\u0400-\u04ff]/u.test(r.title)?'ru':'en')+'" dir="auto">'+esc(r.title)+'</span></h4>'
-    +(r.metrics?'<p>'+keys.filter(k=>Number.isInteger(r.metrics[k])).map(k=>'<b>'+fmt(r.metrics[k],l)+'</b> '+esc((k==='plays'?playCopy[l]:k==='impressions'?impressionsCopy[l]:c[15+keys.indexOf(k)]))).join(' · ')+'</p><p class="yi-meta"><time>'+esc(r.asOf)+'</time> · <span data-ya-original lang="en">'+esc(r.source)+'</span></p>':'<p class="yi-meta">'+esc(c[14])+'</p>')
+    +interactionMetrics(r,l,c)
     +'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c[11])+' ↗</a></article>';
 }
 
