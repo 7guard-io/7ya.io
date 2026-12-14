@@ -27,7 +27,7 @@ export function auditMetaCoverage(edition,batches){
       const item=approved.get(key);
       if(!item){stat.unmatched++;continue}
       stat.matched++;
-      for(let i=0;i<spec.keys.length;i++){const k=spec.keys[i],v=values[i];if(v!==null&&v!==''&&Object.hasOwn(item.metrics,k)&&Number(v)!==item.metrics[k])drift.push({type:spec.type,id,metric:k,previous:item.metrics[k],observed:Number(v)})}
+      for(let i=0;i<spec.keys.length;i++){const k=spec.keys[i],v=values[i],previous=k==='reach'?item.reach:item.metrics[k];if(v!==null&&v!==''&&Number.isSafeInteger(previous)&&Number(v)!==previous)drift.push({type:spec.type,id,metric:k,previous,observed:Number(v)})}
     }
   }
   return {coverageComplete:false,counts,approvedMetricDrift:drift};
