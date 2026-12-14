@@ -485,3 +485,6 @@ test('viral showcase does not truncate existing hero section contracts',()=>{con
 
 
 test('expanded viral highlights link to exact original video covers',()=>{for(const locale of ['he','en','ru','ar']){const h=viralFront(locale);for(const [id,asset] of [['jRjZjpqAgEw','jRjZjpqAgEw.webp'],['EsaD-lVsKHc','EsaD-lVsKHc.jpg'],['R58T4DQu33w','R58T4DQu33w.jpg']]){const link=h.split('<a class="viral-front-card"').find(c=>c.includes('href="https://www.youtube.com/watch?v='+id+'"'));assert.ok(link?.split('</a>')[0].includes('src="/assets/recordings/'+asset+'"'),locale+id);}}});
+
+
+test('viral cards expose opt-in original players without eager third-party frames',()=>{for(const locale of ['he','en','ru','ar']){const html=viralFront(locale);assert.equal((html.match(/data-life-publication>/g)||[]).length,18);assert.match(html,/data-life-publication-player="https:\/\/www\.instagram\.com\/reel\/C-Is_PmMEZB\/embed\/"/);assert.match(html,/data-life-publication-player="https:\/\/www\.youtube-nocookie\.com\/embed\//);assert.match(html,/data-life-publication-player="https:\/\/www\.tiktok\.com\/player\/v1\//);assert.match(html,/data-life-publication-player="https:\/\/www\.facebook\.com\/plugins\/video\.php/);assert.doesNotMatch(html,/<iframe/);assert.doesNotMatch(html,/data-life-publication-player="https:\/\/www\.linkedin\.com/);}});
