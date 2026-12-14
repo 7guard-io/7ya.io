@@ -533,6 +533,27 @@ export function metricoolSummaryTotals(sample){
   return totals;
 }
 
+
+const widgetCopy={
+ he:['עולם המדיה המחובר','בחרו פלטפורמה וצפו בתוכן המקורי. הנגן נטען רק בבחירה; המקור תמיד זמין.','כל הארכיון','ערוץ הקהילה','RSS'],
+ en:['Connected media universe','Choose a platform to explore original media. Players load only on request; the source remains available.','Full archive','Community channel','RSS'],
+ ru:['Медиа в одном пространстве','Выберите платформу. Плеер загружается только по запросу, оригинальная ссылка всегда доступна.','Весь архив','Канал сообщества','RSS'],
+ ar:['عالم الوسائط المتصل','اختر المنصة لاستكشاف المحتوى الأصلي. يتم تحميل المشغل عند الطلب ويبقى رابط المصدر متاحًا.','الأرشيف الكامل','قناة المجتمع','RSS']
+};
+export function connectedWidgetPanel(groups,l,c,prefix){
+ const [title,note,archive,community,rss]=widgetCopy[l];
+ const unique=new Map();
+ for(const r of groups.flat()){if(r?.url&&!unique.has(r.url))unique.set(r.url,r);}
+ const candidates=[...unique.values()];
+ const platforms=['YouTube','Instagram','Facebook','TikTok','Spotify','LinkedIn'];
+ const choices=platforms.map((platform,i)=>{
+   const r=candidates.find(x=>x.platform===platform&&x.media?.embed)||candidates.find(x=>x.platform===platform);
+   if(!r)return '';
+   return '<details name="7ya-connected-platform"'+(i===0?' open':'')+' data-7ya-widget-platform="'+esc(platform)+'" style="border:1px solid #8885;border-radius:12px;padding:.7rem;min-width:0"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">'+esc(platform)+'</summary><div class="yi-grid">'+card(r,l,c)+'</div></details>';
+ }).join('');
+ return '<section class="yi" id="connected-media-widgets" aria-labelledby="connected-media-title"><h3 id="connected-media-title">'+esc(title)+'</h3><p>'+esc(note)+'</p><div style="display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))">'+choices+'</div><nav class="yi-path"><a href="'+prefix+'influence/#public-impact">'+esc(archive)+'</a><a href="https://t.me/igor7vepretski" target="_blank" rel="noopener noreferrer">'+esc(community)+'</a><a href="/feed.xml">'+esc(rss)+'</a></nav></section>';
+}
+
 export async function installImpactLibrary(out){
   const read=async p=>JSON.parse(await fs.readFile(path.join(out,'knowledge',p),'utf8'));
   const {records}=await read(file);
@@ -575,8 +596,8 @@ export async function installImpactLibrary(out){
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
-        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)+'<section class="yi" aria-label="Instagram">'+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)+'</section>').replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
-        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)+connectedWidgetPanel([meta,cross.flat(),standout(rows)],l,c,prefix)+'<section class="yi" aria-label="Instagram">'+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)+'</section>').replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial,corpus.moments)+connectedWidgetPanel([meta,cross.flat(),standout(rows)],l,c,prefix)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261210-recovery">\n</head>');
       await fs.writeFile(target,h);
