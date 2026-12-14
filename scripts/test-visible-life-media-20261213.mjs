@@ -137,7 +137,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
       assert.ok(html.includes('href="/assets/public.webp"'));
       assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
-      assert.match(html,/life-media-archive-20261213\.js\?v=6/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=7/);
     }
     // Even an approved poster is ineligible when the current public record changes scope.
     await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
@@ -205,7 +205,7 @@ test('album player opens, closes, switches, rejects unsafe URLs and retains sour
   const a=make('https://www.youtube-nocookie.com/embed/C_gIXXaeasI'),b=make('https://www.tiktok.com/player/v1/7704679704673996053'),bad=make('https://example.invalid/embed/unsafe');
   let created=0;
   runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a.button,b.button,bad.button],createElement:()=>{created++;return {setAttribute(){}}}}});
-  assert.equal(created,0);a.click();assert.equal(a.button.attrs['aria-expanded'],'true');assert.equal(a.button.textContent,'Close');assert.ok(a.frame());bad.click();assert.ok(a.frame());assert.equal(created,1);b.click();assert.equal(a.frame(),null);assert.equal(a.button.textContent,'Open');assert.equal(a.button.attrs['aria-expanded'],'false');assert.ok(b.frame());b.click();assert.equal(b.frame(),null);assert.equal(b.button.attrs['aria-expanded'],'false');b.click();assert.ok(b.frame());assert.equal(created,3);
+  assert.equal(created,0);a.click();assert.equal(a.button.attrs['aria-expanded'],'true');assert.equal(a.button.textContent,'Close');assert.ok(a.frame());assert.equal(a.frame().referrerPolicy,'strict-origin-when-cross-origin');bad.click();assert.ok(a.frame());assert.equal(created,1);b.click();assert.equal(a.frame(),null);assert.equal(a.button.textContent,'Open');assert.equal(a.button.attrs['aria-expanded'],'false');assert.ok(b.frame());assert.equal(b.frame().referrerPolicy,'no-referrer');b.click();assert.equal(b.frame(),null);assert.equal(b.button.attrs['aria-expanded'],'false');b.click();assert.ok(b.frame());assert.equal(created,3);
   for(const locale of ['he','en','ru','ar']){
     const html=renderAdditionalPublications(locale,[{id:'example',title:'Example',platform:'YouTube',href:'https://www.youtube.com/watch?v=C_gIXXaeasI',player:'https://www.youtube-nocookie.com/embed/C_gIXXaeasI'}]);
     assert.match(html,/aria-expanded="false" data-player-close="[^"]+"/);assert.match(html,/href="https:\/\/www.youtube.com\/watch\?v=C_gIXXaeasI"/);assert.doesNotMatch(html,/<iframe/);
