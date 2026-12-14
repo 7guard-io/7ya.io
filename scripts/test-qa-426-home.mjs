@@ -243,6 +243,23 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   const distribution=selectPublicDistribution(ledger,verified,prior);
   const further=selectFurtherVideos(rows('knowledge/impact-public-posts-20261205.json'),new Set([...prior,...distribution.map(r=>r.href)]));
   assert.ok(further.length>=17,'Additional verified channel metadata coverage must not regress');
+  // Test exact newly reviewed source objects in isolation; the album pipeline still deduplicates against earlier lanes.
+  const newReleaseIds=["DUtryxIDLQ2","DZxDp1UAO0k","4LjSps93LnMe1c1uYIfb2L","6Lay9tA6tw7YeCAuighg9L","1724569427"];
+  const newVideoIds=["2Z0dnj9eWa4","1Ml7kPWNU7w","c6ueWxKXNg0"];
+  const newReleases=selectAdditionalPublications(reviewed.filter(r=>newReleaseIds.includes(r.id)),new Set());
+  const newVideos=selectFurtherVideos(rows('knowledge/impact-public-posts-20261205.json').filter(r=>newVideoIds.includes(r.id)),new Set());
+  assert.deepEqual(newReleases.map(r=>r.id).sort(),newReleaseIds.slice().sort());
+  assert.deepEqual(newVideos.map(r=>r.id).sort(),newVideoIds.slice().sort());
+  assert.ok(newVideos.every(r=>r.chapter==='starton'&&!r.image&&r.player));
+  assert.ok(newReleases.filter(r=>r.platform==='Spotify').every(r=>r.image.startsWith('https://image-cdn-fa.spotifycdn.com/image/')&&!r.player));
+  const malformed=reviewed.filter(r=>r.platform==='Spotify').map(r=>({...r,image:'https://example.invalid/image/ab67616d00001e021f87fa0a36a8eccd9640cc82'}));
+  assert.equal(selectAdditionalPublications(malformed,new Set()).length,0);
+  assert.equal(selectAdditionalPublications(reviewed,new Set(newReleases.map(r=>r.href))).filter(r=>newReleaseIds.includes(r.id)).length,0);
+  for(const locale of ['he','en','ru','ar']){
+    const rendered=renderAdditionalPublications(locale,[...newReleases,...newVideos]);
+    for(const id of [...newReleaseIds,...newVideoIds])assert.ok(rendered.includes('data-life-publication="'+id+'"'),locale+' '+id);
+    assert.doesNotMatch(rendered,/<iframe\b/);
+  }
   assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id&&!r.image));
   const all=[...initial,...distribution,...further];
   assert.ok(initial.length>=13,'Reviewed release coverage must not regress');
