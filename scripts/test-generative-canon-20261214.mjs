@@ -62,3 +62,26 @@ for(const lang of ['he','en','ru','ar'])test('MASTER 7 '+lang+' discovery progre
  x.actions.children[0].click();assert.equal(x.meter.value,7);assert.match(x.summary.textContent,/100%/);assert.equal(downloads,1);
  const y=setup();assert.equal(y.meter.value,7);y.form.q.value='no-match';y.form.fire('submit');assert.equal(y.actions.children[0].disabled,true);y.actions.children[1].click();assert.equal(y.meter.value,0);
 });
+
+for(const lang of ['he','en','ru','ar'])test('MASTER 7 '+lang+' quiz answers cite original records',()=>{
+ const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
+ const root=new DiscoveryEl(),grid=new DiscoveryEl(),form=new DiscoveryEl(),status=new DiscoveryEl(),next=new DiscoveryEl(),share=new DiscoveryEl();
+ form.q=new DiscoveryEl();form.theme=new DiscoveryEl();root.dataset.copy=JSON.stringify({count:'items',empty:'empty',copied:'copied'});
+ root.querySelector=s=>({'form':form,'.gc-grid':grid,'.gc-status':status,'[data-gc-next]':next,'[data-gc-share]':share})[s];
+ const ids=['roots','return-interview','police-voice','starton','music-bizzi'];
+ const cards=ids.map((id,i)=>{const c=new DiscoveryEl(),a=new DiscoveryEl(),h=new DiscoveryEl(),img=new DiscoveryEl();c.dataset={gcId:id,gcTags:['immigration','jersey','police','starton','now'][i],gcSearch:id};a.href='https://example.com/'+id;h.textContent=id;img.src='https://example.com/'+id+'.jpg';c.querySelector=s=>s==='h3'?h:s==='img'?img:a;return c});
+ grid.append(...cards);
+ const el=()=>{const e=new DiscoveryEl();e.replaceChildren=(...children)=>{e.children=children};return e};
+ vm.runInNewContext(js,{document:{documentElement:{lang},querySelector:()=>root,createElement:el,body:el()},location:{search:'',href:'https://7ya.io/'},URL,URLSearchParams,Blob,localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout,navigator:{}});
+ const quiz=root.panel.children[6],[,,count,,choices,feedback,nextQ]=quiz.children;
+ assert.equal(choices.children.length,3);assert.equal(nextQ.hidden,true);
+ for(let i=0;i<5;i++){
+  const correct=choices.children.find(c=>c.textContent===ids[i]);assert.ok(correct);
+  const pick=i===1?choices.children.find(c=>c!==correct):correct;pick.click();
+  assert.equal(pick.dataset.answer,i===1?'incorrect':'correct');
+  assert.ok(choices.children.every(c=>c.disabled));assert.equal(feedback.children[1].src,'https://example.com/'+ids[i]+'.jpg');
+  assert.equal(feedback.children[2].href,'https://example.com/'+ids[i]);assert.equal(nextQ.hidden,false);
+  pick.click();nextQ.click();
+ }
+ assert.match(count.textContent,/4\/5/);assert.equal(choices.children.length,0);nextQ.click();assert.equal(count.textContent,'1 / 5');
+});
