@@ -2,6 +2,11 @@ import {readFile,writeFile,access} from 'node:fs/promises';
 import path from 'node:path';
 import {topLevelChildren} from './compact-personal-experience.mjs';
 const routes={
+  talk:{match:'data-seven-route-editorial',ids:['legacy-lecture-presentation','legacy-radio-studio-conversation']},
+  research:{match:'data-seven-route-editorial',ids:['legacy-dfine-studio-conversation']},
+  create:{match:'id="creator-workshop"',ids:['legacy-studio-behind-scenes','legacy-starton-working-portrait']},
+  contact:{match:'data-seven-route-editorial',ids:['legacy-public-meeting','legacy-lecture-presentation']},
+  media:{match:'id="original-media-gallery"',ids:['police-photo','legacy-service-portrait','legacy-starton-working-portrait']},
   entity:{match:'id="timeline"',ids:['police-photo','legacy-starton-working-portrait']},
   articles:{match:'press-intro',ids:['legacy-radio-studio-conversation']},
   '7ya':{match:'class="identity"',cards:{Igor:'legacy-service-portrait',StartOn:'legacy-starton-working-portrait','History Song':'legacy-studio-behind-scenes','7YA':'legacy-creative-collaboration'}}
@@ -32,5 +37,5 @@ export async function installRouteOriginalContext(out){
   page=page.replace(main[0],()=>main[1]+body.slice(0,target.start)+section+body.slice(target.end)+'</main>').replace('</head>',css+'</head>');
   await writeFile(file,page,'utf8');count+=figures.size;
  }
- console.log('ROUTE_ORIGINAL_CONTEXT: '+count+' localized placements across 12 pages');
+ console.log('ROUTE_ORIGINAL_CONTEXT: '+count+' localized placements across '+(Object.keys(routes).length*Object.keys(labels).length)+' pages');
 }
