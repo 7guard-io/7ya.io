@@ -17,3 +17,48 @@ for(const lang of ['he','en','ru','ar'])for(const route of ['index.html','influe
  if(route==='index.html')assert.ok(html.indexOf('data-first-fold-life')<html.indexOf('id="generative-canon"'));
  });
 }
+
+import vm from 'node:vm';
+test('MASTER 7 runtime parses and keeps progress local',()=>{
+ const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
+ assert.doesNotThrow(()=>new vm.Script(js));
+ assert.match(js,/7ya\.discovery\.v1/);
+ assert.match(js,/sources\.size>=7/);
+ assert.match(js,/state\.exported/);
+ assert.match(js,/localStorage\.setItem/);
+ assert.doesNotMatch(js,/\bfetch\s*\(|sendBeacon|XMLHttpRequest/);
+ assert.match(fs.readFileSync('dist/styles/generative-canon-20261214.css','utf8'),/\.gc-discovery-meter/);
+});
+
+class DiscoveryEl {
+ constructor(){this.children=[];this.dataset={};this.listeners={};this.hidden=false;this.value='';this.textContent=''}
+ append(...es){for(const e of es){this.children=this.children.filter(x=>x!==e);this.children.push(e)}}
+ setAttribute(k,v){this[k]=v}
+ addEventListener(k,v){(this.listeners[k]??=[]).push(v)}
+ fire(k,e={preventDefault(){}}){for(const f of this.listeners[k]||[])f(e)}
+ click(){this.fire('click')}
+ remove(){}
+ insertBefore(e){this.panel=e}
+}
+for(const lang of ['he','en','ru','ar'])test('MASTER 7 '+lang+' discovery progression, duplicate sources, export, persistence and reset',()=>{
+ const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
+ const storage=new Map();let downloads=0;
+ function setup(){
+  const root=new DiscoveryEl(),grid=new DiscoveryEl(),form=new DiscoveryEl(),status=new DiscoveryEl(),next=new DiscoveryEl(),share=new DiscoveryEl();
+  form.q=new DiscoveryEl();form.theme=new DiscoveryEl();root.dataset.copy=JSON.stringify({count:'items',empty:'empty',copied:'copied'});
+  root.querySelector=s=>({'form':form,'.gc-grid':grid,'.gc-status':status,'[data-gc-next]':next,'[data-gc-share]':share})[s];
+  const tags=['immigration','jersey','police','starton','now','now','now','now'];
+  const cards=tags.map((t,i)=>{const c=new DiscoveryEl(),a=new DiscoveryEl(),h=new DiscoveryEl();c.dataset={gcId:'c'+i,gcTags:t,gcSearch:t};a.href='https://example.com/'+(i===7?6:i);h.textContent=t;c.querySelector=s=>s==='h3'?h:a;a.closest=s=>s==='[data-gc-id]'?c:a;c.anchor=a;return c});
+  grid.append(...cards);
+  const u=class extends URL{static createObjectURL(){downloads++;return 'blob:test'}static revokeObjectURL(){}};
+  const context={document:{documentElement:{lang},querySelector:()=>root,createElement:()=>new DiscoveryEl(),body:new DiscoveryEl()},location:{search:'',href:'https://7ya.io/'},URL:u,URLSearchParams,Blob,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setTimeout:f=>f(),navigator:{}};
+  vm.runInNewContext(js,context);
+  const [,,meter,summary,steps,actions]=root.panel.children;
+  return {meter,summary,steps,actions,grid,cards,form,next,open:i=>grid.fire('click',{target:cards[i].anchor})};
+ }
+ const x=setup();assert.equal(x.meter.value,0);assert.equal(x.steps.children.length,7);assert.equal(x.cards.filter(c=>!c.hidden).length,6);
+ for(let i=0;i<6;i++)x.open(i);assert.equal(x.meter.value,5);
+ x.next.click();x.open(6);assert.equal(x.meter.value,6);x.open(7);assert.equal(x.meter.value,6);
+ x.actions.children[0].click();assert.equal(x.meter.value,7);assert.match(x.summary.textContent,/100%/);assert.equal(downloads,1);
+ const y=setup();assert.equal(y.meter.value,7);y.form.q.value='no-match';y.form.fire('submit');assert.equal(y.actions.children[0].disabled,true);y.actions.children[1].click();assert.equal(y.meter.value,0);
+});
