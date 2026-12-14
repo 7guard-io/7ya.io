@@ -83,8 +83,8 @@ export function addPressArchive(html,locale,route) {
  const [question,pressLabel,mediaLabel,writingLabel]=wayfinding[locale];
  const archiveBase=home?base+'articles/':'';
  const chip=(href,label,count)=>`<a href="${href}">${count?`<bdi class="press-chip-count">${count}</bdi>`:''}<span>${e(label)}</span><span class="press-chip-arrow" aria-hidden="true">${href.startsWith('#')?'↓':'↗'}</span></a>`;
- const guide=`<nav class="press-chip-guide" aria-label="${e(question)}"><span class="press-chip-question">${e(question)}</span><div>${chip(home?'#press-preview':'#press-archive',pressLabel,coverage.length)}${chip(archiveBase+'#press-history',mediaLabel,media.length)}${chip('#editorial-writing',writingLabel)}</div></nav>`;
- const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive><h2 id="${home?'press-preview':'press-archive'}">${e(title)}</h2><p>${e(intro)}</p>${list(coverage)}<p><a href="${mynetMirror}">${e(mynetMirrorLabels[locale])} ↗</a></p>${home?link:`<h2 id="press-history">${e(archive)}</h2>${list(media)}`}</div>`;
+ const guide=`<nav class="press-chip-guide" aria-label="${e(question)}"><span class="press-chip-question">${e(question)}</span><div>${chip(home?'#press-preview':'#press-archive',pressLabel,home?coverage.length-1:coverage.length)}${chip(archiveBase+'#press-history',mediaLabel,media.length)}${chip('#editorial-writing',writingLabel)}</div></nav>`;
+ const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive><h2 id="${home?'press-preview':'press-archive'}">${e(title)}</h2><p>${e(intro)}</p>${list(home?coverage.filter(row=>row[2]!=='https://batyam.mynet.co.il/local_news/article/hkqlyb5lc'):coverage)}${home?'':`<p><a href="${mynetMirror}">${e(mynetMirrorLabels[locale])} ↗</a></p>`}${home?link:`<h2 id="press-history">${e(archive)}</h2>${list(media)}`}</div>`;
  const writing=/(<h2)(>[^<]+<\/h2><div class="recording-links">)/i;
  if(!writing.test(html))throw new Error('Missing existing writing section: '+locale+'/'+route);
  const withWriting=html.replace(writing,'$1 id="editorial-writing"$2');
