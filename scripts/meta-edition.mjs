@@ -3,6 +3,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {playerFor} from './publication-atlas-build.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
+import {reviewedMetaSocialRecords} from './metricool-meta-refresh-20261214.mjs';
+import {allowedMetrics,isPubliclyExposable} from './public-projection-policy.mjs';
 
 const edition=JSON.parse(readFileSync(new URL('../knowledge/meta-edition-20261214.json',import.meta.url),'utf8'));
 const languages=['he','en','ru','ar'];
@@ -49,6 +51,28 @@ export function metaAtlasRecords(){
   theme:r.topic,metrics:{...r.metrics},metric_as_of:r.asOf,metric_source:r.source,
   archive_only:false,source_class:'public-url'
  }));
+}
+
+
+/** Single approved Meta catalog used by public views and the machine-readable export. */
+export function canonicalMetaRecords(){
+ const seen=new Set(),records=[];
+ for(const r of [...metaAtlasRecords(),...reviewedMetaSocialRecords()]){
+  if(!isPubliclyExposable(r,'social')||seen.has(r.url))throw Error('Invalid or duplicate approved Meta record');
+  seen.add(r.url);
+  records.push({id:r.id,platform:r.platform,title:r.title,url:r.url,date:r.date,publisher:r.publisher,
+   owned:r.owned===true,kind:r.kind,theme:r.theme,metrics:allowedMetrics(r.metrics),metric_as_of:r.metric_as_of,
+   metric_source:r.metric_source,archive_only:false,source_class:'public-url'});
+ }
+ return records.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
+}
+export function buildMetaPublicCatalog(){
+ const records=canonicalMetaRecords();
+ return {schema_version:1,scope:'reviewed public Meta records only',complete_history:false,live:false,
+  counts:{records:records.length,instagram:records.filter(r=>r.platform==='Instagram').length,
+   facebook_starton:records.filter(r=>r.kind==='affiliated_starton_publication').length,
+   owned:records.filter(r=>r.owned).length},
+  records};
 }
 
 export function mergeMetaEdition(rows){
@@ -109,11 +133,12 @@ export function renderMetaEdition(locale,route,items=metaEdition()){
   const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
   return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
     '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
-    '<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool</small></section>';
+    '<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
 }
 
 // Insert into the final visible page after route composition, outside the folded archive.
 export async function installMetaEdition(out){
+  await writeFile(path.join(out,'api','meta-public.json'),JSON.stringify(buildMetaPublicCatalog(),null,2)+'\n');
   for(const locale of languages)for(const route of Object.keys(picks)){
     const file=path.join(out,locale==='he'?'':locale,route,'index.html');
     const html=await readFile(file,'utf8');
