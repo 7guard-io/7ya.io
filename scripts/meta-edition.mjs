@@ -40,6 +40,17 @@ export function metaEdition(){
   });
 }
 
+
+/** Approved edition -> common public atlas format. No unreviewed provider records. */
+export function metaAtlasRecords(){
+ return metaEdition().map(r=>({
+  id:'meta-edition-'+r.id,platform:r.platform,title:r.title,url:r.url,date:r.date,
+  publisher:r.publisher,owned:r.owner,kind:r.owner?'owned_meta_publication':'affiliated_starton_publication',
+  theme:r.topic,metrics:{...r.metrics},metric_as_of:r.asOf,metric_source:r.source,
+  archive_only:false,source_class:'public-url'
+ }));
+}
+
 export function mergeMetaEdition(rows){
   const known=new Set(rows.map(r=>r.platform+':'+r.id));
   const urls=new Set(rows.map(r=>r.url));
