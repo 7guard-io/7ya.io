@@ -70,7 +70,7 @@ test('documentary media is outside the collapsed archive in all four languages',
     }
     // Use real reviewed public records to exercise the complete generated lane, not only selectors.
     const releaseIds=['DUtryxIDLQ2','DZxDp1UAO0k','4LjSps93LnMe1c1uYIfb2L','6Lay9tA6tw7YeCAuighg9L','1724569427'];
-    const videoIds=['2Z0dnj9eWa4','1Ml7kPWNU7w','c6ueWxKXNg0'];
+    const videoIds=['2Z0dnj9eWa4','1Ml7kPWNU7w','c6ueWxKXNg0','weuWv0tBt1U','ZRrVRuSF4cA','s2cFUpNkVkI','RNWrGvipAqY','M25mWyG7TLg'];
     for(const [name,ids] of [
       ['reviewed-media-chapters-20261208.json',releaseIds],
       ['reviewed-public-media-expansion-20261208.json',releaseIds],
@@ -117,7 +117,10 @@ test('documentary media is outside the collapsed archive in all four languages',
       for(const [lane,ids] of [
         ['music',['4LjSps93LnMe1c1uYIfb2L','6Lay9tA6tw7YeCAuighg9L','1724569427']],
         ['impact',['DUtryxIDLQ2','DZxDp1UAO0k']],
-        ['starton',videoIds]
+        ['starton',videoIds.slice(0,3)],
+        ['origin',videoIds.slice(3,5)],
+        ['service',videoIds.slice(5,6)],
+        ['music',videoIds.slice(6)]
       ]){
         const chapter=html.split('id="life-media-'+lane+'"')[1]?.split('</section>')[0];
         assert.ok(chapter,locale+' '+lane);
@@ -137,7 +140,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
       assert.ok(html.includes('href="/assets/public.webp"'));
       assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
-      assert.match(html,/life-media-archive-20261213\.js\?v=7/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=8/);
     }
     // Even an approved poster is ineligible when the current public record changes scope.
     await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
@@ -209,5 +212,32 @@ test('album player opens, closes, switches, rejects unsafe URLs and retains sour
   for(const locale of ['he','en','ru','ar']){
     const html=renderAdditionalPublications(locale,[{id:'example',title:'Example',platform:'YouTube',href:'https://www.youtube.com/watch?v=C_gIXXaeasI',player:'https://www.youtube-nocookie.com/embed/C_gIXXaeasI'}]);
     assert.match(html,/aria-expanded="false" data-player-close="[^"]+"/);assert.match(html,/href="https:\/\/www.youtube.com\/watch\?v=C_gIXXaeasI"/);assert.doesNotMatch(html,/<iframe/);
+  }
+});
+
+
+test('promoted chapter films retain exact sources, dated metrics and deduplicate URL aliases', async () => {
+  const {selectFurtherVideos,renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
+  const rows=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','impact-public-posts-20261205.json'),'utf8')).records;
+  const ids=['weuWv0tBt1U','ZRrVRuSF4cA','s2cFUpNkVkI','RNWrGvipAqY','M25mWyG7TLg'];
+  const records=rows.filter(row=>ids.includes(row.id));
+  const items=selectFurtherVideos([...records,...records],new Set());
+  assert.equal(items.length,5);
+  for(const item of items){
+    assert.equal(item.href,'https://www.youtube.com/watch?v='+item.id);
+    assert.equal(item.image,'https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg');
+    assert.equal(item.player,'https://www.youtube-nocookie.com/embed/'+item.id);
+    if(item.id==='s2cFUpNkVkI')assert.equal(item.views,null);
+    else assert.match(item.observed,/^2026-12-0[56]$/);
+  }
+  assert.equal(selectFurtherVideos(records,new Set(['https://youtu.be/weuWv0tBt1U','https://www.youtube.com/shorts/ZRrVRuSF4cA'])).length,3);
+  assert.equal(selectFurtherVideos(records.map(row=>({...row,archive_only:true})),new Set()).length,0);
+  assert.equal(selectFurtherVideos(records.map(row=>({...row,political:true})),new Set()).length,0);
+  assert.equal(selectFurtherVideos(records.map(row=>({...row,url:'https://example.invalid/'+row.id})),new Set()).length,0);
+  for(const locale of ['he','en','ru','ar']){
+    const html=renderAdditionalPublications(locale,items);
+    assert.equal((html.match(/data-life-publication="/g)||[]).length,5);
+    assert.equal((html.match(/data-life-publication-player=/g)||[]).length,5);
+    assert.doesNotMatch(html,/<iframe\b/);
   }
 });

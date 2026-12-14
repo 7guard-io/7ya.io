@@ -38,3 +38,14 @@ body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-s
 @media(max-width:480px) {
   .seven-media-has-poster .seven-media-summary {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Provider-aware geometry: preserve portrait reels instead of squeezing them into 16:9.
+   Only affects opt-in frames; original-source links and the provider allowlist stay intact. */
+.seven-media-slot iframe:is([src^="https://www.instagram.com/reel/"],[src^="https://www.tiktok.com/player/v1/"]){
+  display:block;width:100%!important;max-width:360px!important;height:auto!important;
+  aspect-ratio:9/16;margin-inline:auto!important;border:0;background:#101310
+}
+.seven-media-slot iframe[src^="https://www.instagram.com/p/"]{
+  display:block;width:100%!important;max-width:540px!important;height:clamp(360px,75vh,640px)!important;
+  aspect-ratio:auto;margin-inline:auto!important;border:0;background:#101310
+}

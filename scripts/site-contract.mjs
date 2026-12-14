@@ -86,6 +86,7 @@ export const publicStyleFiles = [
   'original-screening-room-20261205.css',
   'igor-context-20261205.css',
   'impact-library-20261205.css',
+  'meta-edition.css',
   'publication-atlas-20261204.css',
   'recordings-edition.css',
   'media-facades-20261204.css',
