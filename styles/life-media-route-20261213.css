@@ -796,3 +796,17 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human
 /* Original document excerpts are evidence, not decorative crops. Preserve the entire raster. */
 body.home-page .life-media-scene[data-life-document] .life-media-card-media{aspect-ratio:4/3;background:#f3f0e8;padding:8px;box-sizing:border-box}
 body.home-page .life-media-scene[data-life-document] .life-media-card img{object-fit:contain!important;object-position:center;filter:none!important;transform:none!important;min-height:0}
+
+
+/* Full-frame photo reading mode, with native modal focus and no cropped documents. */
+body.home-page .life-media-scene>.life-photo-open{align-self:stretch;min-height:44px;border:1px solid #a9b3a7;background:#202b24;color:#fff;font:inherit;cursor:pointer;text-align:start;padding:8px 14px}
+body.home-page .life-photo-viewer{box-sizing:border-box;width:min(94vw,960px);max-width:94vw;max-height:92dvh;overflow:auto;padding:16px;border:1px solid #77877b;border-radius:10px;background:#111b16;color:#f5f1e7}
+.life-photo-viewer::backdrop{background:rgba(0,0,0,.82)}
+.life-photo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.life-photo-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid #a9b3a7;border-radius:4px;color:#f5f1e7;background:#202b24;font:inherit;text-decoration:none;cursor:pointer}
+.life-photo-action:disabled{opacity:.45;cursor:default}
+.life-photo-action:focus-visible{outline:3px solid #d3a461;outline-offset:2px}
+.life-photo-full{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain;margin-block:12px;background:#0b110e}
+.life-photo-full[hidden],.life-photo-error[hidden]{display:none}
+.life-photo-caption{color:#f5f1e7;overflow-wrap:anywhere;margin-block:8px 12px}
+@media(max-width:600px){body.home-page .life-photo-viewer{padding:10px}.life-photo-action{padding:6px 8px}.life-photo-full{max-height:56dvh}}
