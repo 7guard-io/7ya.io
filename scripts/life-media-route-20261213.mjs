@@ -1274,7 +1274,12 @@ export async function installLifeMediaRoute(output) {
     'starton-tv-cover-3':'starton',
     'legacy-starton-discussion':'starton',
     'legacy-public-reception':'now',
-    'legacy-public-group-portrait':'now'
+    'legacy-public-group-portrait':'now',
+    'meta-vis-00168':'now',
+    'meta-vis-00319':'music',
+    'meta-vis-00651':'now',
+    'meta-vis-00657':'voice',
+    'meta-vis-00659':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',
@@ -1286,7 +1291,10 @@ export async function installLifeMediaRoute(output) {
   for (const record of manifest.records || []) {
     if (!record || !Object.hasOwn(visibleOriginals,record.id) ||
         !['owned','external-citation','cc0'].includes(record.rights) ||
-        !['photo','document'].includes(record.kind) ||
+        (!['photo','document'].includes(record.kind) && !(record.kind === 'video' &&
+          record.representation === 'original-publication-poster' &&
+          /^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') &&
+          /^https:\/\/www\.(?:instagram|facebook)\.com\//.test(record.source || ''))) ||
         !/^\/assets\/[\w/-]+\.(?:webp|jpg|png)$/.test(record.src || '') ||
         !/^https:\/\/[^/]/.test(record.source || '') ||
         !/^[a-f0-9]{64}$/.test(record.sha256 || '') ||
