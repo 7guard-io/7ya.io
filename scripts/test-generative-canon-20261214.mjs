@@ -14,7 +14,12 @@ for(const lang of ['he','en','ru','ar'])for(const route of ['index.html','influe
  assert.ok(ids.length>=10);assert.equal(new Set(ids).size,ids.length);
  for(const id of ids){const r=records.find(x=>x.id===id);assert.ok(r&&r['caption_'+lang]&&r.source);assert.ok(fs.existsSync(path.join('dist',r.src.slice(1))))}
  assert.equal((section.match(/class="gc-card"[^>]* hidden>/g)||[]).length,ids.length-6);
- if(route==='index.html')assert.ok(html.indexOf('data-first-fold-life')<html.indexOf('id="generative-canon"'));
+ if(route==='index.html'){
+  const lifeRoute=html.indexOf('<section class="life-media-route" data-life-media-route id="life-media-route"');
+  const hero=html.match(/<section class="hero[^>]*id="home"[\s\S]*?<nav class="life-visitor-routes"/i)?.[0];
+  assert.ok(hero && !hero.includes('id="generative-canon"'));
+  assert.ok(lifeRoute>0 && html.indexOf('id="generative-canon"')<lifeRoute);
+ }
  });
 }
 

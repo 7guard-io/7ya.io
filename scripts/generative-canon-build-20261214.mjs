@@ -71,8 +71,8 @@ export async function installGenerativeCanon(out){
   for(const rel of ['index.html','influence/index.html']){
    const file=path.join(out,prefix,rel);let html=await fs.readFile(file,'utf8');
    if(html.includes('id="generative-canon"')||!html.includes('</head>'))throw Error('Invalid generator insertion '+file);
-   // Preserve the documentary first fold; put the generator immediately before the cinematic gateway.
-   const point=rel==='index.html'?/<section class="cinematic-gateway"/:/<section id="digital-corkboard"/;
+   // Keep the generator outside the documentary hero and its collapsed navigation.
+   const point=rel==='index.html'?/<section class="life-media-route" data-life-media-route id="life-media-route"/:/<section id="digital-corkboard"/;
    if(!point.test(html))throw Error('Missing generator anchor '+file);
    html=html.replace('</head>','<link rel="stylesheet" href="/styles/generative-canon-20261214.css?v=master7-4"><script src="/scripts/generative-canon-20261214.js?v=master7-4" defer></script>\n</head>');
    html=html.replace(point,m=>board+m);
