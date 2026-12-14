@@ -18,6 +18,8 @@ test('canonical source and context labels are rendered in all four locales',()=>
   const html=renderConversation(record,photo,lang);
   assert.ok(html.includes(record.url));
   assert.ok(html.includes(photo.src));
+  assert.ok(html.includes('data-embed-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7240289437606150145"'));
+  assert.ok(html.includes('aria-expanded="false"'));
   assert.ok(html.includes('datetime="2024-09-13"'));
   assert.doesNotMatch(html,/\b190\b|\b10 comments\b|<iframe/i);
   assert.equal((html.match(/data-public-record="IV-2024-002"/g)||[]).length,1);
