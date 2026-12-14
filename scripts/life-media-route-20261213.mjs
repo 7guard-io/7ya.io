@@ -890,7 +890,9 @@ function renderStream(locale, streamRecords) {
 const additionalPublicationLanes = {
   '2104798440468728':'now','2540787639682821':'now','2880007062346246':'now','1570058141427278':'now',
   'DZL8R4mIsNx':'music','DTCDBnmjCwg':'research','DXp34xCjA6D':'music','DbsmmH6MJD9':'music','DJP8IEvC4GT':'music',
-  '1747103464':'music','1606899778':'music','1723819112':'music','eIH_vuc1cO0':'voice'
+  '1747103464':'music','1606899778':'music','1723819112':'music','eIH_vuc1cO0':'voice',
+  'DUtryxIDLQ2':'impact','DZxDp1UAO0k':'impact',
+  '4LjSps93LnMe1c1uYIfb2L':'music','6Lay9tA6tw7YeCAuighg9L':'music','1724569427':'music'
 };
 const publicationCopy = {
   he:['עוד מהפרסומים שלי','לפרסום המקורי','פתיחת נגן חיצוני','תצוגה מקדימה של הפרסום','הנגן נטען רק לפי בקשה'],
@@ -913,6 +915,10 @@ export function selectAdditionalPublications(rows, usedUrls) {
       player=url.href+'embed/';
     } else if(row.platform==='YouTube' && /^[A-Za-z0-9_-]{11}$/.test(id) && url.href==='https://www.youtube.com/watch?v='+id && row.evidence.includes('decoded and reviewed')) {
       image='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    } else if(row.platform==='Spotify' && /^[A-Za-z0-9]{22}$/.test(id) && url.hostname==='open.spotify.com' && ['/album/'+id,'/track/'+id].includes(url.pathname) && !url.search && !url.hash && row.evidence.includes('exact artwork decoded and reviewed')) {
+      let art;try{art=new URL(row.image)}catch{return []}
+      if(art.protocol!=='https:'||art.hostname!=='image-cdn-fa.spotifycdn.com'||art.username||art.password||art.port||art.search||art.hash||!/^\/image\/[a-f0-9]{40}$/.test(art.pathname))return [];
+      image=art.href;
     } else if(row.platform==='Apple Music' && /^\d+$/.test(id) && url.hostname==='music.apple.com' && url.pathname.endsWith('/'+id) && row.evidence.includes('artwork decoded and reviewed')) {
       let art;try{art=new URL(row.image)}catch{return []}
       if(art.protocol!=='https:' || art.hostname!=='is1-ssl.mzstatic.com' || art.username || art.password || art.port) return [];
@@ -972,7 +978,8 @@ const furtherVideoChapters = {
   'jE97U69fmEc':'music','Xsea3ePcDDw':'music','C_gIXXaeasI':'origin',
   'sQE6QZvJh9E':'music','aoV7Geh2Lus':'music','TkLu_dOWKB8':'music',
   '1xKnaonFb-4':'impact','zaMtD5ZrKF0':'origin','RZZ2SdCSGac':'origin',
-  'yxa7rtDrnfs':'impact','xYkj997RRMg':'music'
+  'yxa7rtDrnfs':'impact','xYkj997RRMg':'music',
+  '2Z0dnj9eWa4':'starton','1Ml7kPWNU7w':'starton','c6ueWxKXNg0':'starton'
 };
 export function selectFurtherVideos(rows, usedUrls) {
   const seen=new Set(usedUrls);
