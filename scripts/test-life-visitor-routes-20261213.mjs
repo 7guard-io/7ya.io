@@ -20,7 +20,7 @@ test('life album visitor navigation is present and usable in all four built loca
     for (const href of links.slice(1)) {
       assert.ok((await fs.stat(path.join('dist',href.slice(1),'index.html'))).isFile(),href);
     }
-    assert.ok(html.includes('life-media-route-20261213.css?v=11'),locale+': stale style URL');
+    assert.ok(html.includes('life-media-route-20261213.css?v=12'),locale+': stale style URL');
   }
 });
 
@@ -109,7 +109,7 @@ test('recovered chapter moments are directly visible, unique and localized acros
    const pos=html.indexOf(m[0]);
    assert.ok(lane>=0&&pos>lane&&pos<html.indexOf('</section>',lane));
   }
-  for(const img of images)assert.ok((await fs.stat(path.join('dist',img.slice(1)))).isFile(),img);
+  for(const img of images){assert.ok((await fs.stat(path.join('dist',img.slice(1)))).isFile(),img);const route=html.split('id="life-media-route"')[1]?.split('<footer class="life-media-footer"')[0];assert.equal(route.split('src="'+img+'"').length-1,1,locale+' duplicate image in life route: '+img);}
   baseline??=images;assert.deepEqual(images,baseline,locale+' image parity');
   console.log('VISIBLE_CHAPTER_MOMENTS '+locale+' '+images.length+' '+sections.map(m=>m[1]+':'+m[2]).join(' '));
  }
