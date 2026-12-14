@@ -911,7 +911,7 @@ export function selectAdditionalPublications(rows, usedUrls) {
     let image='',player='';
     if(row.platform==='Facebook' && /^\d+$/.test(id) && url.hostname==='www.facebook.com' && url.pathname.endsWith('/videos/'+id+'/') && row.evidence.includes('official Facebook video plugin')) {
       player='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url.href)+'&show_text=false';
-    } else if(row.platform==='Instagram' && /^[A-Za-z0-9_-]+$/.test(id) && url.hostname==='www.instagram.com' && ['/p/'+id+'/','/reel/'+id+'/'].includes(url.pathname) && row.evidence.includes('Official public Instagram embed')) {
+    } else if(row.platform==='Instagram' && /^[A-Za-z0-9_-]+$/.test(id) && url.hostname==='www.instagram.com' && ['/p/'+id+'/','/reel/'+id+'/'].includes(url.pathname) && (row.evidence.includes('Official public Instagram embed') || row.evidence.includes('Official Instagram public embed matched exact object and uploader'))) {
       player=url.href+'embed/';
     } else if(row.platform==='YouTube' && /^[A-Za-z0-9_-]{11}$/.test(id) && url.href==='https://www.youtube.com/watch?v='+id && row.evidence.includes('decoded and reviewed')) {
       image='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
