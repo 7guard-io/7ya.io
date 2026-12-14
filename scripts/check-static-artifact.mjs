@@ -332,6 +332,31 @@ for(const locale of ['he','en','ru','ar']){
  if(!page.includes('id="academy"'))fail(relative+' missing Academy route anchor');
 }
 
+
+/* Meta release acceptance: the public JSON and all four locale views must agree
+ * with the approved source projection. A partial or missing export is a failed build.
+ */
+const {buildMetaPublicCatalog,loadMetaHistoryRecords}=await import('./meta-edition.mjs');
+const expectedMeta=buildMetaPublicCatalog(loadMetaHistoryRecords());
+let publicMeta;
+try{publicMeta=JSON.parse(await fs.readFile(path.join(output,'api/meta-public.json'),'utf8'));}catch{fail('Meta public catalog missing or invalid JSON');}
+if(publicMeta){
+ if(JSON.stringify(publicMeta)!==JSON.stringify(expectedMeta))fail('Meta public catalog differs from approved source projection');
+ const all=[...(publicMeta.records||[]),...(publicMeta.historical_records||[])];
+ if(new Set(all.map(r=>r.url)).size!==all.length||all.length<70)fail('Meta source coverage or deduplication regressed');
+ if(publicMeta.complete_history!==false||publicMeta.live!==false)fail('Meta dated archive falsely labeled complete or live');
+ for(const locale of ['he','en','ru','ar'])for(const route of ['','media','library','influence']){
+  const relative=path.posix.join(locale==='he'?'':locale,route,'index.html');
+  const html=await fs.readFile(path.join(output,relative),'utf8');
+  const template=html.match(/<template data-ya-collection="meta">([\s\S]*?)<\/template>/)?.[1]||'';
+  if((template.match(/<article class="ya-card/g)||[]).length!==all.length)fail(relative+' Meta archive count mismatch');
+  for(const record of all){
+   const url=record.url.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+   if(!template.includes('href="'+url+'"'))fail(relative+' missing reviewed Meta source '+record.id);
+  }
+ }
+}
+
 const cname = (await fs.readFile(path.join(output, 'CNAME'), 'utf8')).trim();
 if (cname !== '7ya.io') fail(`CNAME mismatch: ${cname}`);
 

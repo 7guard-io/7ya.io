@@ -3,8 +3,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {playerFor} from './publication-atlas-build.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
-import {reviewedMetaSocialRecords} from './metricool-meta-refresh-20261214.mjs';
-import {allowedMetrics,isPubliclyExposable} from './public-projection-policy.mjs';
+import {reviewedMetaSocialRecords,refreshMetaSocialMetric} from './metricool-meta-refresh-20261214.mjs';
+import {allowedMetrics,isPubliclyExposable,publicUrl} from './public-projection-policy.mjs';
 
 const edition=JSON.parse(readFileSync(new URL('../knowledge/meta-edition-20261214.json',import.meta.url),'utf8'));
 const languages=['he','en','ru','ar'];
@@ -66,13 +66,57 @@ export function canonicalMetaRecords(){
  }
  return records.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
 }
-export function buildMetaPublicCatalog(){
+
+/** Reuse explicitly selected, previously public and reviewed archive sources.
+ * This is historical recovery, never a fresh Meta API observation.
+ * No profile pages, family/minor candidates, or new political records.
+ */
+const historyReviewIds=new Set(['DZL8R4mIsNx','DTCDBnmjCwg','DXp34xCjA6D','DbsmmH6MJD9','DJP8IEvC4GT','2104798440468728','2540787639682821','2880007062346246','1570058141427278','DUtryxIDLQ2','DZxDp1UAO0k','DNulVGVWOO7']);
+const historyCorpusIds=new Set(['instagram-public-reel-20231017','instagram-help-or-dont-20231003','instagram-verified-archive-dcq','facebook-channel13-starton-2022','facebook-left-police-20230701','instagram-pinned-20251024','instagram-pinned-20250104','ig-public-DfoLs0SsWwL','ig-public-DfdIe_gA3sR','ig-public-Df6R0B_gAf8','ig-public-DfZteNqAR1n','ig-public-DgHYVMmgbuz','ig-public-DbqUcI1Mwj9','ig-public-C-Is_PmMEZB']);
+const historyDate=v=>/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(v||'')?v:null;
+export function canonicalMetaHistoryRecords(reviewed,corpus){
+ const known=new Set(canonicalMetaRecords().map(r=>r.url)),records=[];
+ function add(r){
+  const url=publicUrl(r.url);
+  if(!url||known.has(url)||!['Instagram','Facebook'].includes(r.platform)||!playerFor(url)?.social||!isPubliclyExposable(r,'social')||r.owned!==true)return;
+  known.add(url);
+  const metrics=r.metric_as_of&&r.metric_source?allowedMetrics(r.metrics):{};
+  records.push({id:r.id,platform:r.platform,title:r.title,url,date:historyDate(r.date),publisher:r.publisher||null,
+   owned:true,kind:'owned_meta_historical',theme:r.theme||'archive',metrics,
+   metric_as_of:Object.keys(metrics).length?r.metric_as_of:null,metric_source:Object.keys(metrics).length?r.metric_source:null,
+   evidence_source:r.evidence_source,reviewed_at:r.reviewed_at||null,archive_only:false,source_class:'public-url'});
+ }
+ for(const r of reviewed.records){
+  if(!historyReviewIds.has(r.id)||!isPubliclyExposable(r,'social')||!r.title||!/official/i.test(r.evidence||''))continue;
+  const u=new URL(publicUrl(r.url)),p=playerFor(r.url);
+  if(!p?.social)continue;
+  if(r.platform==='Instagram'){
+   if(!['@igor.vepretski','@vepretski.igor'].includes(r.account)||!['www.instagram.com','instagram.com'].includes(u.hostname)||u.pathname.split('/').filter(Boolean).at(-1)!==r.id||p.url!==r.player)continue;
+  }else if(r.platform==='Facebook'){
+   if(r.account!=='/vepretski7'||u.hostname!=='www.facebook.com'||u.pathname!=='/vepretski7/videos/'+r.id+'/')continue;
+   try{const embed=new URL(r.player);if(embed.origin!=='https://www.facebook.com'||embed.pathname!=='/plugins/video.php'||embed.searchParams.get('href')!==r.url)continue;}catch{continue}
+  }else continue;
+  add({id:'meta-history-'+r.id,platform:r.platform,url:r.url,title:r.title,date:r.date,publisher:r.account,owned:true,theme:r.kind,evidence_source:'Previously reviewed original source; playback unverified',reviewed_at:'2026-12-08'});
+ }
+ for(const raw of corpus.moments){
+  if(!historyCorpusIds.has(raw.id)||raw.owned!==true||!isPubliclyExposable(raw,'social'))continue;
+  const r=refreshMetaSocialMetric(raw);
+  add({...r,evidence_source:'Previously published public social corpus',publisher:r.publisher||null});
+ }
+ return records.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||a.id.localeCompare(b.id));
+}
+export function loadMetaHistoryRecords(){
+ const read=file=>JSON.parse(readFileSync(new URL('../knowledge/'+file,import.meta.url),'utf8'));
+ return canonicalMetaHistoryRecords(read('reviewed-public-media-expansion-20261208.json'),read('social-corpus-20260918.json'));
+}
+
+export function buildMetaPublicCatalog(history=[]){
  const records=canonicalMetaRecords();
  return {schema_version:1,scope:'reviewed public Meta records only',complete_history:false,live:false,
   counts:{records:records.length,instagram:records.filter(r=>r.platform==='Instagram').length,
    facebook_starton:records.filter(r=>r.kind==='affiliated_starton_publication').length,
    owned:records.filter(r=>r.owned).length},
-  records};
+  records,historical_counts:{records:history.length,instagram:history.filter(r=>r.platform==='Instagram').length,facebook_personal:history.filter(r=>r.platform==='Facebook').length},historical_records:history};
 }
 
 export function mergeMetaEdition(rows){
@@ -138,7 +182,7 @@ export function renderMetaEdition(locale,route,items=metaEdition()){
 
 // Insert into the final visible page after route composition, outside the folded archive.
 export async function installMetaEdition(out){
-  await writeFile(path.join(out,'api','meta-public.json'),JSON.stringify(buildMetaPublicCatalog(),null,2)+'\n');
+  await writeFile(path.join(out,'api','meta-public.json'),JSON.stringify(buildMetaPublicCatalog(loadMetaHistoryRecords()),null,2)+'\n');
   for(const locale of languages)for(const route of Object.keys(picks)){
     const file=path.join(out,locale==='he'?'':locale,route,'index.html');
     const html=await readFile(file,'utf8');

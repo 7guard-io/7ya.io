@@ -48,7 +48,7 @@ export function ledgerRelationship(row){
  if(/^owned(?:\s|$)/i.test(value))return 'owned';
  return 'unknown';
 }
-const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'?String(row.date||''):'',owned:layer==='ledger'?ledgerRelationship(row)==='owned':row.owned===true,affiliated:row.kind==='affiliated_starton_publication',external:layer==='ledger'?ledgerRelationship(row)==='external':(row.kind!=='affiliated_starton_publication'&&(row.owned===false||String(row.kind).startsWith('external_'))),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
+const normalize=(row,layer)=>({id:row.id,title:row.title,platform:row.platform||'Other',publisher:row.publisher||'',kind:row.kind||row.relationship||'',theme:row.theme||row.object_type||'',url:publicUrl(row.url),date:date(row.date),sourceDate:layer==='ledger'||/^\d{4}(?:-\d{2})?$/.test(String(row.date??''))?String(row.date||''):'',owned:layer==='ledger'?ledgerRelationship(row)==='owned':row.owned===true,affiliated:row.kind==='affiliated_starton_publication',external:layer==='ledger'?ledgerRelationship(row)==='external':(row.kind!=='affiliated_starton_publication'&&(row.owned===false||String(row.kind).startsWith('external_'))),metricDate:date(row.metric_as_of),metricSource:row.metric_source,metrics:allowedMetrics(row.metrics)});
 const labels={he:{media:'וידאו ופודקאסטים',newMedia:'מקורות מדיה נפרדים',sourceDate:'תאריך המקור'},en:{media:'Video & podcasts',newMedia:'Distinct media sources',sourceDate:'Source date'},ru:{media:'Видео и подкасты',newMedia:'Отдельные медиаисточники',sourceDate:'Дата источника'},ar:{media:'فيديو وبودكاست',newMedia:'مصادر إعلامية منفصلة',sourceDate:'تاريخ المصدر'}};
 const extraVideoIds=['hDcKJ46PBJ4','qOt4MSs7aOg','AE5hDzLM5XU','kS2CRiqRaXo','O3v309CA4ao','EsaD-lVsKHc','rQbAXagOZBU','2HGMUN2jDwQ','K2w_U45Q6ic'];
 const featuredIds=['youtube-story-20260421','youtube-starton-20260213','youtube-bizzi-2025','youtube-nawan-external-2025','youtube-first-upload-20111027','youtube-collab-20260606','tiktok-life-story-20260909','tiktok-hiphop-20260512'];
@@ -140,8 +140,8 @@ const searchJumpCopy={he:"לחיפוש ולסינון בארכיון",en:"Search
 export async function installPublicationAtlas(output){
   const read=async file=>JSON.parse(await fs.readFile(path.join(output,'knowledge',file),'utf8'));
   const [social,master,snapshot,supplemental]=await Promise.all([read('social-corpus-20260918.json'),read('master-public-record-20260918.json'),read('metricool-public-tiktok-snapshot-20261204.json'),read('verified-public-media-20261204.json')]);
-  const {canonicalMetaRecords}=await import('./meta-edition.mjs');
-  const approvedMeta=canonicalMetaRecords();
+  const {canonicalMetaRecords,loadMetaHistoryRecords}=await import('./meta-edition.mjs');
+  const approvedMeta=[...canonicalMetaRecords(),...loadMetaHistoryRecords()];
   for(const locale of Object.keys(copy)){
     for(const route of ['','library','influence','media']){
       const file=path.join(output,locale==='he'?'':locale,route,'index.html');
@@ -152,7 +152,7 @@ export async function installPublicationAtlas(output){
       if(anchor&&anchor.test(html))html=html.replace(anchor,m=>route===''?m+'\n'+markup:markup+'\n'+m);
       else if(/<main\b[^>]*>/i.test(html))html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+markup);
       else throw new Error('Atlas mount missing: '+file);
-      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=meta-canonical-20261214">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=meta-canonical-20261214" defer></script>\n</body>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/styles/publication-atlas-20261204.css?v=meta-history-20261214">\n</head>').replace('</body>','<script src="/scripts/publication-atlas-20261204.js?v=meta-history-20261214" defer></script>\n</body>');
       await fs.writeFile(file,html,'utf8');
     }
   }

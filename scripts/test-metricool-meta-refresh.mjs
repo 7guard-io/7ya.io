@@ -100,3 +100,23 @@ test('canonical Meta JSON catalog is unique, explicit, and shared by all locale 
  assert.doesNotMatch(JSON.stringify(catalog),/Dflv_QUgLkL|access_token|private_note|cdn/);
  for(const l of ['he','en','ru','ar'])assert.ok(renderMetaEdition(l,'media').includes('href="/api/meta-public.json"'));
 });
+
+test('historical Meta catalog includes 26 separately reviewed records, without invented counters or ownership',async()=>{
+ const {canonicalMetaHistoryRecords,canonicalMetaRecords,loadMetaHistoryRecords,buildMetaPublicCatalog}=await import('./meta-edition.mjs');
+ const review=JSON.parse(fs.readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8'));
+ const historical=canonicalMetaHistoryRecords(review,corpus);
+ assert.equal(historical.length,26);assert.deepEqual(historical,loadMetaHistoryRecords());
+ const catalog=buildMetaPublicCatalog(historical);
+ assert.deepEqual(catalog.historical_counts,{records:26,instagram:20,facebook_personal:6});
+ assert.equal(new Set([...catalog.records,...catalog.historical_records].map(r=>r.url)).size,70);
+ assert.equal(catalog.complete_history,false);assert.equal(catalog.live,false);
+ assert.ok(historical.every(r=>r.owned===true&&r.evidence_source&&r.archive_only===false));
+ assert.equal(historical.filter(r=>r.publisher==='@vepretski.igor').length,3);
+ assert.ok(historical.some(r=>r.id==='ig-public-C-Is_PmMEZB'&&r.metrics.plays===1200000&&r.metrics.views===undefined));
+ for(const r of historical.filter(r=>r.id.startsWith('meta-history-'))){assert.deepEqual(r.metrics,{});assert.equal(r.metric_as_of,null);}
+ const fixture=review.records.find(r=>r.id==='DTCDBnmjCwg');
+ for(const bad of [{...fixture,url:'invalid'},{...fixture,archive_only:true},{...fixture,archive_only:'false'},{...fixture,account:'@other'},{...fixture,player:'https://evil.example/'}])assert.equal(canonicalMetaHistoryRecords({records:[bad]},{moments:[]}).length,0);
+ const excluded=canonicalMetaHistoryRecords({records:[]},{moments:corpus.moments.map(r=>({...r,archive_only:true}))});
+ assert.deepEqual(excluded,[]);
+ assert.equal(canonicalMetaRecords().length,44);
+});
