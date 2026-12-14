@@ -687,10 +687,10 @@ function facebookReferences(l,link){
 
 export function facebookDiscoveryPanel(rows,l,c,prefix,ledger=[]){
  const t=facebookDiscoveryCopy[l],a=facebookArchiveCopy[l],all=facebookPublicSources(rows,ledger),pool=all.filter(r=>r.asOf&&r.source&&r.metrics);
- const labels=[t[3],t[4],t[5],a[5],a[6]];
- const groups=['views','reactions','shares','comments','likes'].map((key,i)=>{
+ const labels=[t[4],t[3],t[5],a[5],a[6]];
+ const groups=['reactions','views','shares','comments','likes'].map((key,i)=>{
   const ranked=pool.filter(r=>Number.isSafeInteger(r.metrics[key])&&r.metrics[key]>0).sort((a,b)=>b.metrics[key]-a.metrics[key]||a.id.localeCompare(b.id)).slice(0,4);
-  return ranked.length?'<section data-facebook-metric="'+key+'"><h3>'+esc(labels[i])+'</h3><div class="yi-grid">'+ranked.map(r=>card(r,l,c)).join('')+'</div></section>':'';
+  return ranked.length?'<section data-facebook-metric="'+key+'"><details'+(i===0?' open':'')+'><summary>'+esc(labels[i])+'</summary><div class="yi-grid">'+ranked.map(r=>card(r,l,c)).join('')+'</div></details></section>':'';
  }).join('');
  const fb=q=>'https://www.facebook.com/search/posts/?q='+encodeURIComponent(q);
  const link=(url,q)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><bdi>'+original(q)+'</bdi> ↗</a>';
@@ -702,7 +702,7 @@ export function facebookDiscoveryPanel(rows,l,c,prefix,ledger=[]){
   const found=all.filter(r=>r.owner===owner).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||x.title.localeCompare(y.title));
   return '<details data-facebook-source-list="'+(owner?'owned':'external')+'"><summary>'+esc(a[i+1])+' · '+fmt(found.length,l)+'</summary><ul>'+found.map(r=>'<li>'+link(r.url,r.title)+(r.publisher?' · '+original(r.publisher):'')+'</li>').join('')+'</ul></details>';
  }).join('');
- return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header><details open><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details>'+groups+'<section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'+lists+'</section>'+facebookReferences(l,link)+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
+ return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+groups+'<details><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details><section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'+lists+'</section>'+facebookReferences(l,link)+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
 }
 
 export async function installImpactLibrary(out){
