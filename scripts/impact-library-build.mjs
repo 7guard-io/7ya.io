@@ -532,6 +532,32 @@ export function metricoolSummaryTotals(sample){
   return totals;
 }
 
+const externalCopy={
+ he:['כשהעמודים הגדולים פרסמו אותי','לחיצה טוענת את המדיה אצל המפרסם המקורי, אם היא זמינה. אין כאן צילום מסך משוחזר.','נגן לא זמין בבדיקה קודמת; הקישור למקור נשמר.'],
+ en:['Published by other pages','Click to load media from the original publisher, where available. No reconstructed screenshots.','Player unavailable in a previous check; original link retained.'],
+ ru:['Публикации на других страницах','Нажмите для загрузки оригинальной публикации, если она доступна.','Плеер был недоступен; ссылка сохранена.'],
+ ar:['منشورات عبر صفحات أخرى','اضغط لتحميل الوسائط الأصلية إن توفرت.','المشغل لم يكن متاحاً؛ رابط المصدر محفوظ.']
+};
+export function externalPublisherPanel(corpus,ledger,l,c){
+ const t=externalCopy[l];
+ const selected=[
+  ['facebook-russian-identity-statusim-2023','סטטוסים מצייצים',false],
+  ['instagram-russian-identity-statusim','סטטוסים מצייצים · Instagram',false],
+  ['DMG-159','סטטוסים מצייצים · Facebook Video',false],
+  ['facebook-hazinor-legacy-hit','הצינור',true]
+ ];
+ const byId=new Map([...ledger,...corpus].map(r=>[r.id,r]));
+ const items=selected.flatMap(([id,publisher,sourceOnly])=>{
+  const r=byId.get(id),p=r&&directPost(r.url);
+  if(!p||r.archive_only||!(r.owned===false||/^external\b/.test(r.relationship||'')))return [];
+  const row={platform:p[0],id:p[1],url:p[2],title:r.title,publisher,owner:false,sourceOnly,date:/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date||'')?r.date:null};
+  if(!sourceOnly&&!playerFor(row.url))return [];
+  return [card(row,l,c).replace('</article>',()=> (sourceOnly?'<p class="yi-meta">'+esc(t[2])+'</p>':'')+'</article>')];
+ });
+ return '<section id="external-publisher-media" class="yi" aria-labelledby="external-publisher-title"><h3 id="external-publisher-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+items.join('')+'</div></section>';
+}
+
+
 export async function installImpactLibrary(out){
   const read=async p=>JSON.parse(await fs.readFile(path.join(out,'knowledge',p),'utf8'));
   const {records}=await read(file);
@@ -560,12 +586,12 @@ export async function installImpactLibrary(out){
     for(const route of ['','media','journey','history','igor-vepretski','library','articles','influence']){
       const target=path.join(folder,route,'index.html');let h=await fs.readFile(target,'utf8');
       const [metaTitle,metaNote,metaLink]=metaCopy[l];
-      const metaSection='<section id="meta-standouts" class="yi" aria-labelledby="meta-standouts-title"><h3 id="meta-standouts-title">'+esc(metaTitle)+'</h3><p>'+esc(metaNote)+'</p><div class="yi-grid">'+meta.map(r=>card(r,l,c)).join('')+'</div>'+voicesPanel(voices,l)+placesPanel(l)+'</section>'+crossMediaPanel(cross,l,c,prefix)+echoesPanel(echoes,l,c);
+      const externalPanel=externalPublisherPanel(corpus.moments,ledger,l,c); const metaSection='<section id="meta-standouts" class="yi" aria-labelledby="meta-standouts-title"><h3 id="meta-standouts-title">'+esc(metaTitle)+'</h3><p>'+esc(metaNote)+'</p><div class="yi-grid">'+meta.map(r=>card(r,l,c)).join('')+'</div>'+voicesPanel(voices,l)+placesPanel(l)+'</section>'+crossMediaPanel(cross,l,c,prefix)+echoesPanel(echoes,l,c);
       const summary='<p data-metricool-summary><strong>'+esc(sampleCopy[l])+'</strong> · '+fmt(sample.length,l)+' TikTok · '+['views','likes','comments','shares'].map(k=>fmt(sum(k),l)+' '+esc(c[15+keys.indexOf(k)])).join(' · ')+' · <time datetime="'+esc(snapshot)+'">'+esc(snapshot)+'</time> · Metricool'+metricoolFreshnessMarkup(snapshot,l)+'</p>';
       if(route==='influence'){
         const opts=counts.map(([p,n])=>'<option value="'+p+'">'+p+' ('+fmt(n,l)+')</option>').join('');
         const cfg=esc(JSON.stringify({keys,labels:[...c.slice(15,21),playCopy[l],impressionsCopy[l]],fallback:c[14],source:c[11],more:c[10],owner:c[8],external:visualCopy[l][7],play:visualCopy[l][2],close:visualCopy[l][3],empty:c[23],posts:c[24],failure:c[27]}));
-        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header>'+conversationPanel(rows,corpus.moments,l,c,prefix)+recoveredMediaPanel(rows,l,c,conversationLeaders(rows,corpus.moments).flatMap(g=>g.records))+'<ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
+        const content='<section id="public-impact" class="yi" aria-labelledby="yi-title" data-impact-index="/knowledge/'+prepared+'" data-impact-copy="'+cfg+'"><header><h2 id="yi-title">'+esc(c[0])+'</h2><p>'+esc(c[1])+'</p></header>'+externalPanel+conversationPanel(rows,corpus.moments,l,c,prefix)+recoveredMediaPanel(rows,l,c,conversationLeaders(rows,corpus.moments).flatMap(g=>g.records))+'<ul class="yi-counts">'+counts.map(([p,n])=>'<li><strong>'+fmt(n,l)+'</strong> '+p+'</li>').join('')+'</ul>'+summary+'<p>'+esc(c[12])+'</p><p>'+esc(c[13])+'</p><p><a href="'+prefix+'journey/">'+esc(c[25])+'</a> · <a href="#social-impact-timeline">'+esc(c[26])+'</a></p><h3>'+esc(c[3])+'</h3><div class="yi-grid">'+standout(rows).map(r=>card(r,l,c)).join('')+'</div><details id="impact-browser" data-impact-details open><summary>'+esc(c[22])+'</summary><div class="yi-filters"><input type="search" aria-label="'+esc(c[5])+'" placeholder="'+esc(c[5])+'" data-impact-query><select aria-label="'+esc(c[6])+'" data-impact-platform><option value="">'+esc(c[6])+'</option>'+opts+'</select><select aria-label="'+esc(c[7])+'" data-impact-owner><option value="">'+esc(c[7])+'</option><option value="original">'+esc(c[8])+'</option><option value="shared">'+esc(visualCopy[l][7])+'</option></select><select data-impact-sort aria-label="'+esc(visualCopy[l][8])+'">'+['date','views','likes','comments','shares','plays','reactions','impressions'].map((k,i)=>'<option value="'+k+'">'+esc(k==='impressions'?impressionsCopy[l]:visualCopy[l][8+i])+'</option>').join('')+'</select></div><p data-impact-status role="status"></p><div class="yi-grid" data-impact-results></div><button type="button" data-impact-more hidden>'+esc(c[10])+'</button><noscript><p><a href="https://www.youtube.com/playlist?list=UUyxk2AupRjm7KQ5EeWrV1Fw">YouTube ↗</a> · <a href="https://www.tiktok.com/@igor.vepretski">TikTok ↗</a></p></noscript></details>'+metaSection+'</section>';
         const before=/<section\b[^>]*\bid="publication-atlas"/i;if(!before.test(h))throw new Error('Missing impact archive mount '+target);
         h=h.replace(before,m=>content+'\n'+m).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script>\n</body>');
       }else{
@@ -574,8 +600,8 @@ export async function installImpactLibrary(out){
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
-        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
-        if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+externalPanel+screeningPanel(rows,l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+        if(route==='')h=insertAfterHome(h,externalPanel+viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261210-recovery">\n</head>');
       await fs.writeFile(target,h);

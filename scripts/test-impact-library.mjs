@@ -425,3 +425,17 @@ test('reviewed source recovery joins the existing index without new counters or 
   assert.ok(html.includes(fb.url));
  }
 });
+
+test('external publisher gallery uses exact source embeds and preserves unavailable players',async()=>{
+ const {externalPublisherPanel}=await import('./impact-library-build.mjs');
+ const ledger=(await read('master-public-record-20260918.json')).records;
+ for(const l of ['he','en','ru','ar']){
+  const html=externalPublisherPanel(corpus.moments,ledger,l,Array(28).fill('source'));
+  assert.equal((html.match(/data-yi-embed=/g)||[]).length,3);
+  assert.ok(html.includes('1236100457341531'));
+  assert.ok(html.includes('CsnfS5WoSw8'));
+  assert.ok(html.includes('10153274636619662'));
+  assert.ok(!html.includes('pfbid02FW4Q9ZWvN8K1Q6vpSy9ndnDiXPYgRbEs59JC2XANo2dSnhufQJbxRVWoXzdkcfa9l'));
+  assert.ok(!html.includes('plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fhazinor'));
+ }
+});
