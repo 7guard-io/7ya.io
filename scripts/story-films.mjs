@@ -185,7 +185,8 @@ export async function installStoryFilms(out) {
         if (!localFilms.some(f=>paths[route].includes(f.topic))) throw Error('Empty selection for '+file);
         list = reel(locale,route,localFilms);
       }
-      next = html.replace(main[0],()=>main[1]+hero+list+others+'</main>');
+      const tools = routeOpeningMedia[route] ? '<div class="iv-reader-tools" data-iv-reader-tools></div>' : '';
+      next = html.replace(main[0],()=>main[1]+hero+tools+list+others+'</main>');
       if (!list) {await writeFile(file,next);continue;}
     } else {
       const portal = children.find(c=>c.opening.includes('class="life-visitor-routes"'));
@@ -210,7 +211,7 @@ export async function installStoryFilms(out) {
       }
       next = homeNavigation(next.replace(body[1],()=>content),locale);
     }
-    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=3"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
+    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=4"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
       .replace('</body>', '<script type="module" src="/scripts/story-films.js?v=3"></script></body>'));
   }
 }

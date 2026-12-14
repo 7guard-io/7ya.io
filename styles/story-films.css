@@ -270,3 +270,17 @@ section[data-iv-intro]:has(.iv-route-opening)>.iv-route-opening{grid-column:2;gr
   section[data-iv-intro]:has(.iv-route-opening)>.iv-route-opening{grid-column:1;grid-row:auto;max-width:none}
   .iv-route-opening figcaption{padding:.7rem .8rem}
 }
+
+/* Reader tools stay in the reading flow on compact screens; opened dialogs remain overlays. */
+.iv-reader-tools{display:contents}
+@media(max-width:760px){
+  .iv-reader-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.65rem 8px 1.25rem;padding:.75rem 1rem;border:1px solid #87928e;border-radius:12px;background:#f5f4f0}
+  .iv-reader-tools .ya-signal-key,.iv-reader-tools .ya-signal-key[dir=ltr]{position:static;inset:auto;pointer-events:auto;flex:1 1 auto;min-width:0}
+  .iv-reader-tools .ya-signal-launcher{margin:0;min-height:48px;max-width:100%;box-shadow:none;backdrop-filter:none}
+  .iv-reader-tools .ya-signal-launcher-copy{min-width:0;overflow-wrap:anywhere}
+  .iv-reader-tools .ya-signal-key.open .ya-signal-launcher{visibility:hidden}
+  .iv-reader-tools .ya-signal-panel,.iv-reader-tools .ya-signal-key[dir=ltr] .ya-signal-panel{position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom) + var(--chat-keyboard,0px)) 8px;width:auto;height:calc(var(--chat-height,100dvh) - 24px - env(safe-area-inset-bottom));max-height:calc(var(--chat-height,100dvh) - 24px - env(safe-area-inset-bottom));z-index:2147483000}
+  .iv-reader-tools .control-trigger{position:static;inset:auto;min-height:48px;box-shadow:none;backdrop-filter:none}
+  .iv-reader-tools .control-trigger>span:not(.control-trigger-dot){display:inline}
+  .iv-reader-tools .control-trigger:focus-visible{outline:3px solid #49633e;outline-offset:3px}
+}
