@@ -20,7 +20,7 @@ test('life album visitor navigation is present and usable in all four built loca
     for (const href of links.slice(1)) {
       assert.ok((await fs.stat(path.join('dist',href.slice(1),'index.html'))).isFile(),href);
     }
-    assert.ok(html.includes('life-media-route-20261213.css?v=8'),locale+': stale style URL');
+    assert.ok(html.includes('life-media-route-20261213.css?v=10'),locale+': stale style URL');
   }
 });
 

@@ -98,7 +98,9 @@ test('all editions expose the person, six originals, three primary actions and o
     assert.ok(press.includes('href="'+prefix+'articles/#press-archive"'));
     assert.equal((main.match(/data-premiere-kind=/g)||[]).length,6);
     assert.equal((main.match(/class="iv-connections"/g)||[]).length,8);
-    assert.equal((main.match(/data-viral-id=/g)||[]).length,12);
+    const viralIds=[...main.matchAll(/data-viral-id="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(viralIds.length,18,file+' viral highlights');
+    assert.equal(new Set(viralIds).size,18,file+' duplicate viral highlights');
     const actions=main.match(/<div class="iv-actions">([\s\S]*?)<\/div>/)?.[1];
     assert.deepEqual([...actions.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['#watch-my-story',prefix+'starton/',prefix+'contact/']);
     assert.equal((page.match(/class="iv-films-link" href="#story-films"/g)||[]).length,2);
