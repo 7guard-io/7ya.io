@@ -137,7 +137,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
       assert.ok(html.includes('href="/assets/public.webp"'));
       assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
-      assert.match(html,/life-media-archive-20261213\.js\?v=4/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=5/);
     }
     // Even an approved poster is ineligible when the current public record changes scope.
     await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
@@ -182,4 +182,16 @@ test('home reframe preserves nested public-feed subscription in personal moments
   } finally {
     await fs.rm(output,{recursive:true,force:true});
   }
+});
+
+
+test('photo viewer enhances only local existing scene assets and retains source access', async () => {
+  const runtime = await fs.readFile(path.join(process.cwd(),'scripts/life-media-archive-20261213.js'),'utf8');
+  const style = await fs.readFile(path.join(process.cwd(),'styles/life-media-route-20261213.css'),'utf8');
+  assert.match(runtime,/\.life-media-scene > \.life-media-card/);
+  assert.match(runtime,/dialog\.showModal\(\)/);
+  assert.match(runtime,/source\.href=item\.card\.href/);
+  assert.match(runtime,/opener\?\.focus\(\)/);
+  assert.match(runtime,/group=entries\.filter\(item=>item\.lane===entry\.lane\)/);
+  assert.match(style,/\.life-photo-full\{[^}]*object-fit:contain/);
 });
