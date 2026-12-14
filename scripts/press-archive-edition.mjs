@@ -1,6 +1,7 @@
 // Original public publisher/creator links. Headings are editorial summaries.
 const coverage = [
  ['2011-04-26','NRG / Makor Rishon','https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html',['כתבת פרופיל מוקדמת: מהילדות לשירות','An early profile: from childhood to military service','Ранний профиль: от детства к службе','ملف مبكر: من الطفولة إلى الخدمة']],
+ ['2022-05-12','mynet · Bat Yam / Kobi Koankes','https://batyam.mynet.co.il/local_news/article/hkqlyb5lc',['תמונות השבוע: התצלום על החזרה לשכונה','Photos of the week: the return-to-the-neighborhood portrait','Фото недели: возвращение в район','صور الأسبوع: العودة إلى الحي']],
  ['2022-05-13','mynet Holon','https://holon.mynet.co.il/local_news/article/hjxqegkiq',['בחזרה לג׳סי כהן: הסיפור מאחורי StartOn','Back to Jesse Cohen: the story behind StartOn','Возвращение в Джесси Коэн: история StartOn','العودة إلى جيسي كوهين: قصة StartOn']],
  ['2022-05-22','13TV · HaOlam HaBoker','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/',['מהמשטרה ליוזמת נוער בשכונה','From police service to a youth initiative','От службы в полиции к молодёжной инициативе','من الشرطة إلى مبادرة للشباب']],
  ['2026-09-22','The Optimist News · Tanusha Narula','https://theoptimist.news/the-door-is-digital-the-change-is-human/',['ראיון כתוב: מה באמת יוצר שינוי בעבודה עם נוער','Written interview: what makes a difference in youth work','Интервью: что меняет жизнь молодёжи','حوار مكتوب: ما الذي يصنع فرقاً في العمل مع الشباب؟']]
@@ -21,6 +22,7 @@ const media = [
  ['2022','YouTube · StartOn','https://www.youtube.com/watch?v=SOpAglwkJ8I',['StartOn בתחילת הדרך: החזון לחלל אינטראקטיבי','Early StartOn footage: an interactive youth space','Раннее видео StartOn: интерактивная площадка для молодёжи','فيديو مبكر لـStartOn: مساحة تفاعلية للشباب'],'/assets/recordings/SOpAglwkJ8I.jpg'],
  ['2022','Shahar Kaikov · YouTube','https://www.youtube.com/watch?v=ASlpxqylMSg',['מנפצי תקרות הזכוכית: פרק 18 עם שחר קאיקוב','Breaking Glass Ceilings: episode 18 with Shahar Kaikov','«Разбивая стеклянные потолки»: выпуск 18 с Шахаром Кайковым','تحطيم السقوف الزجاجية: الحلقة 18 مع شاحار كايكوف'],'/assets/recordings/ASlpxqylMSg.jpg'],
  ['2022-09-20','Mindset · Shlomi Haster','https://mindsetisreal.podbean.com/e/igor-vepretzki-102/',['מיינדסט: מהדרך האישית ליזמות חברתית','Mindset: a personal path into social entrepreneurship','Mindset: личный путь к социальному предпринимательству','Mindset: رحلة شخصية إلى ريادة الأعمال الاجتماعية']],
+ ['2023-07-30','Xoox · TikTok mirror','https://viralvideos.xoox.co.il/Video%2C4830',['הפצה חיצונית של סרטון TikTok — עותק ארכיוני','External TikTok distribution — archive mirror','Внешнее распространение TikTok — архивная копия','إعادة نشر خارجية لفيديو تيك توك — نسخة أرشيفية']],
  ['2024-01-23','Mochot Betnua · Podomatic','https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00',['מוחות בתנועה: מנהיגות בחינוך ועבודה עם נוער','Minds in Motion: leadership in education and youth work','«Умы в движении»: лидерство в образовании и работа с молодёжью','عقول في حركة: القيادة في التعليم والعمل مع الشباب']]
 ];
 const copy = {
@@ -49,8 +51,10 @@ const rediscovered={
 };
 const bookUrl='https://vepretski.gumroad.com/l/rdawc';
 const talkListing='https://www.kolsherut.org.il/p/card/c/486017b6';
+const mynetMirror='https://kfarsaba.mynet.co.il/local_news/article/dukyqtsl6';
+const mynetMirrorLabels={he:'אותה גלריה במהדורת כפר סבא (הפצה נוספת, לא כתבה נפרדת)',en:'Same gallery in the Kfar Saba edition (syndication, not a separate story)',ru:'Та же галерея в издании Кфар-Сабы (перепубликация, не отдельная статья)',ar:'المعرض نفسه في إصدار كفار سابا (إعادة نشر، وليس مقالاً منفصلاً)'};
 const locales=['he','en','ru','ar'];
-const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
+const hosts=new Set(['www.makorrishon.co.il','holon.mynet.co.il','batyam.mynet.co.il','viralvideos.xoox.co.il','13tv.co.il','theoptimist.news','open.spotify.com','www.youtube.com','mindsetisreal.podbean.com','www.podomatic.com']);
 const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(date,locale)=>date.length===4?date:new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
 const seen=new Set();
@@ -80,7 +84,7 @@ export function addPressArchive(html,locale,route) {
  const archiveBase=home?base+'articles/':'';
  const chip=(href,label,count)=>`<a href="${href}">${count?`<bdi class="press-chip-count">${count}</bdi>`:''}<span>${e(label)}</span><span class="press-chip-arrow" aria-hidden="true">${href.startsWith('#')?'↓':'↗'}</span></a>`;
  const guide=`<nav class="press-chip-guide" aria-label="${e(question)}"><span class="press-chip-question">${e(question)}</span><div>${chip(home?'#press-preview':'#press-archive',pressLabel,coverage.length)}${chip(archiveBase+'#press-history',mediaLabel,media.length)}${chip('#editorial-writing',writingLabel)}</div></nav>`;
- const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive><h2 id="${home?'press-preview':'press-archive'}">${e(title)}</h2><p>${e(intro)}</p>${list(coverage)}${home?link:`<h2 id="press-history">${e(archive)}</h2>${list(media)}`}</div>`;
+ const section=`<div role="region" aria-label="${e(title)}" class="press-archive-edition" data-press-archive><h2 id="${home?'press-preview':'press-archive'}">${e(title)}</h2><p>${e(intro)}</p>${list(coverage)}<p><a href="${mynetMirror}">${e(mynetMirrorLabels[locale])} ↗</a></p>${home?link:`<h2 id="press-history">${e(archive)}</h2>${list(media)}`}</div>`;
  const writing=/(<h2)(>[^<]+<\/h2><div class="recording-links">)/i;
  if(!writing.test(html))throw new Error('Missing existing writing section: '+locale+'/'+route);
  const withWriting=html.replace(writing,'$1 id="editorial-writing"$2');
