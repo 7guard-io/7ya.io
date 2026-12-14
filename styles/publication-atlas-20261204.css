@@ -31,3 +31,15 @@
 .ya-atlas .ya-poster-label{font-size:11px;color:#d3dad2;line-height:1.35}.ya-atlas .ya-poster-platform{font-size:13px;font-weight:750;color:var(--poster-accent);text-transform:uppercase;letter-spacing:.05em}.ya-atlas .ya-poster-title{font-size:clamp(19px,2.3vw,28px);font-weight:750;line-height:1.2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ya-atlas .ya-poster-metrics{border-top:1px solid #526657;padding-top:9px;font-size:12px;font-weight:650;color:var(--poster-accent);line-height:1.55}.ya-atlas .ya-poster-metrics small{display:block;color:#c2cec3;font-size:11px;font-weight:400}.ya-atlas .ya-poster-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:#d0d9d0}.ya-atlas .ya-poster-footer span{color:var(--poster-accent);font-weight:700}.ya-atlas .ya-post-poster+.ya-media:not(:has(iframe)){aspect-ratio:auto;min-height:54px;max-height:none;height:auto;padding:5px}.ya-atlas .ya-post-poster+.ya-media:not(:has(iframe)) button{position:static;min-height:44px;background:none}.ya-atlas .ya-post-poster+.ya-media:not(:has(iframe)) button span{font-size:12px;padding:7px 10px}.ya-atlas .ya-post-poster+.ya-media:has(iframe){min-height:160px}
 @media(max-width:540px){.ya-atlas .ya-post-poster{min-height:210px;padding:16px}}
 @media(prefers-reduced-motion:reduce){.ya-atlas .ya-post-poster{transition:none}}
+
+/* An opened publication is a reading surface, not a trapped video tile. */
+.ya-atlas .ya-card:has(.ya-viewer-social){grid-column:1/-1}
+.ya-atlas .ya-media.ya-viewer-open,.ya-atlas .ya-feature .ya-media.ya-viewer-open{display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;height:auto;max-height:none;min-height:0;overflow:visible;padding:0}
+.ya-atlas .ya-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .6rem;background:#29352b;color:#e7efe0;font-size:.8rem;overflow-wrap:anywhere}
+.ya-atlas .ya-media.ya-viewer-open .ya-viewer-bar button{position:static;inset:auto;width:auto;height:auto;min-height:44px;display:block;background:#142019;border:1px solid #82977a;border-radius:7px;padding:.5rem .8rem;white-space:normal}
+.ya-atlas .ya-media.ya-viewer-open iframe{height:auto;aspect-ratio:16/9;min-height:0;max-height:none}
+.ya-atlas .ya-media.ya-viewer-open.ya-vertical iframe{aspect-ratio:9/13;max-height:660px}
+.ya-atlas .ya-media.ya-viewer-open.ya-viewer-social iframe{width:min(100%,650px);height:clamp(480px,78vh,760px);aspect-ratio:auto;max-height:none;align-self:center;background:#fff}
+.ya-atlas .ya-media.ya-viewer-open.ya-audio iframe{height:352px;aspect-ratio:auto}
+
+.ya-atlas .ya-viewer-bar{flex-wrap:wrap}.ya-atlas .ya-viewer-bar .ya-viewer-source{align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:.8rem;color:#d8f8ba}
