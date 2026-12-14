@@ -468,6 +468,25 @@ html[data-seven-cinema] .seven-worlds a span {font-size:clamp(.72rem,1.1vw,.95re
 html[data-seven-cinema] .seven-worlds a[aria-current=page] {background:var(--cine-gold);color:#161311!important;border-color:var(--cine-gold)}
 html[data-seven-cinema] .seven-worlds a[aria-current=page] small {color:#47361e}
 html[data-seven-cinema] .seven-worlds a:hover {border-color:var(--cine-gold)}
+/* The first impression is the existing authentic portrait, then the visual chapter index. */
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] {padding:6px;gap:6px;margin-block:18px 24px}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a {padding:5px 5px 10px;justify-content:flex-start;min-height:0;overflow:hidden}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] img {
+  width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;
+  display:block;border-radius:5px;background:#34312c;margin-bottom:5px
+}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a small {font-size:12px;font-variant-numeric:tabular-nums}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a[aria-current=page] img {outline:1px solid #634b29}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a:hover img {outline:1px solid var(--cine-gold)}
+@media(max-width:760px){
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-block:12px}
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] a{padding:4px 4px 8px}
+}
+@media(max-width:360px){html[data-seven-cinema] .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[data-seven-cinema] :is(.media-density-head,.story-head,.section-head,.personal-moments-head) h2 {text-wrap:balance}
+html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.shelf,.paper-card) {outline-offset:3px}
+html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.shelf,.paper-card):focus-visible {outline:3px solid #b68b4e}
+html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.shelf,.paper-card) img {max-width:100%}
 html[data-seven-cinema] .seven-worlds a:focus-visible {outline:3px solid #fff;outline-offset:2px}
 html[data-seven-cinema] section[data-matte-plate] {
   --cine-hero-bg:linear-gradient(120deg,#111315 0%,#22201c 67%,#30271b 100%);
@@ -507,6 +526,33 @@ html[data-seven-cinema] .index-grid>a {border-radius:9px;border-color:#8b785c}
 `;
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
 const worldRoutes=['','media','journey','influence','starton','research','library'];
+// Only reuse local, already published images from the corresponding public archive.
+const worldCovers=[
+  '/assets/igor-home-portrait-20260712.webp',
+  '/assets/recordings/AE5hDzLM5XU.webp',
+  '/assets/service-archive-20261208/police-archive.webp',
+  '/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
+  '/assets/starton-original-20261211/starton-president-hall.webp',
+  '/assets/research-original-20261210/supernoah-carousel-01-ark.jpg',
+  '/assets/recordings/k9haTADKG3M.jpg'
+];
+const availableWorldCovers=await Promise.all(worldCovers.map(async src=>{
+  try { const stat=await fs.stat(path.join(output,src.slice(1)));return stat.isFile()&&stat.size>0?src:null; }
+  catch { return null; }
+}));
+if(availableWorldCovers.some(src=>!src)) console.warn('CINEMATIC_WORLD_COVERS: unavailable cover omitted, original content unchanged');
+// Find the end of the first hero, accounting for nested section tags.
+function afterFirstFold(html){
+  const start=html.search(/<section\b[^>]*\bdata-first-fold-life(?:\s|=|>)/i);
+  if(start<0)return -1;
+  const tags=/<\/?section\b[^>]*>/gi;tags.lastIndex=start;
+  let depth=0,match;
+  while((match=tags.exec(html))){
+    depth+=/^<\//.test(match[0])?-1:1;
+    if(depth===0)return tags.lastIndex;
+  }
+  return -1;
+}
 const worldLabels={
   he:['בית','מדיה','אלבום חיים','השפעה','StartOn','מחקר','גילוי'],
   en:['Home','Media','Life Album','Impact','StartOn','Research','Explore'],
@@ -524,13 +570,17 @@ for(const locale of ['he','en','ru','ar']){
     // Only add a style link, a document marker and a separate navigation rail.
     // Existing HTML, links, source media, data attributes and scripts remain byte-for-byte intact.
     if(!/<main(?:\s|>)/i.test(original)||!original.includes('</head>')||!/<html\b/i.test(original))throw Error('Missing cinematic route shell: '+rel);
-    const nav='<nav class="seven-worlds" aria-label="'+worldNavLabels[locale]+'">'+worldRoutes.map((route,i)=>{
+    const isHome=active==='';
+    const nav='<nav class="seven-worlds"'+(isHome?' data-worlds-visual':'')+' aria-label="'+worldNavLabels[locale]+'">'+worldRoutes.map((route,i)=>{
       const href='/'+prefix+(route?route+'/':'');
-      return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'><small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
+      const cover=isHome&&availableWorldCovers[i]?'<img src="'+availableWorldCovers[i]+'" width="160" height="100" alt="" loading="lazy" decoding="async">':'';
+      return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'>'+cover+'<small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
     }).join('')+'</nav>';
-    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=1">';
+    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=2">';
     const attr=' data-seven-cinema="20261215"';
-    const next=original.replace(/<html\b/i,match=>match+attr).replace('</head>',styleTag+'\n</head>').replace(/<main(?=\s|>)/i,match=>nav+'\n'+match);
+    const marked=original.replace(/<html\b/i,match=>match+attr).replace('</head>',styleTag+'\n</head>');
+    const heroEnd=isHome?afterFirstFold(marked):-1;
+    const next=heroEnd>=0?marked.slice(0,heroEnd)+nav+'\n'+marked.slice(heroEnd):marked.replace(/<main(?=\s|>)/i,match=>nav+'\n'+match);
     // Enforce exact preservation rather than just comparing record counts.
     if(next.replace(attr,'').replace(styleTag+'\n','').replace(nav+'\n','')!==original)throw Error('Cinematic content integrity failed: '+rel);
     await fs.writeFile(file,next,'utf8');cinematicPages++;
