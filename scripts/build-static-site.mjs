@@ -1,3 +1,4 @@
+import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
 import {installMetaEdition} from './meta-edition.mjs';
 import {installRouteOriginalContext} from './route-original-context.mjs';
 import {installEditorialRouteCoherence} from './editorial-route-coherence.mjs';
@@ -407,6 +408,7 @@ await installStoryFilms(output);
 await installEditorialRouteCoherence(output);
 await installMetaEdition(output);
 await installRouteOriginalContext(output);
+await installLocalizedCorkboard(output);
 
 const deploymentMeta = {
   schema_version: 1,
