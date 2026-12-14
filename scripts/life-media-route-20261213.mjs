@@ -1406,6 +1406,11 @@ export async function installLifeMediaRoute(output) {
     'starton-tv-cover-2':'starton',
     'starton-tv-cover-3':'starton',
     'legacy-starton-discussion':'starton',
+    'legacy-community-event':'origin',
+    'legacy-group-meeting':'now',
+    'legacy-public-meeting':'now',
+    'starton-founders-portrait':'starton',
+    'starton-explainer-cover':'starton',
     'legacy-public-reception':'now',
     'legacy-public-group-portrait':'now',
     'meta-vis-00168':'now',
@@ -1592,10 +1597,10 @@ export async function installLifeMediaRoute(output) {
 
     }
     if (!html.includes('data-life-media-route-style')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=9" data-life-media-route-style></head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/styles/' + styleName + '?v=10" data-life-media-route-style></head>');
     }
     if (!html.includes('data-life-media-route-script')) {
-      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=4" data-life-media-route-script defer></script></body>');
+      html = html.replace('</body>', '<script src="/scripts/' + scriptName + '?v=5" data-life-media-route-script defer></script></body>');
     }
     await fs.writeFile(file, html, 'utf8');
   }
