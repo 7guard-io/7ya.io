@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {filmEmbedUrl} from './story-films.js';
+import {filmEmbedUrl, filmTerms} from './story-films.js';
 import {reviewedFilms} from './story-films.mjs';
 import {reviewedCounters,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 
@@ -25,13 +25,20 @@ test('a filtered sequence starts with the first result and includes each selecte
   for(const invalid of [[],[first,first],[first,'other?url'],[null]])assert.throws(()=>filmEmbedUrl(invalid));
 });
 
+test('search handles Hebrew punctuation, Arabic diacritics, script and date variations',()=>{
+  assert.equal(filmTerms('גֶּ׳סִי כֹּהֵן'),filmTerms('גסי כהן'));
+  assert.equal(filmTerms('الْعَلَاقَة'),filmTerms('العلاقة'));
+  assert.equal(filmTerms('JOLT.il 2024-01'), 'jolt il 2024 01');
+  assert.equal(filmTerms('Джесси-Коэн'),'джесси коэн');
+});
+
 test('films require individual review and a matching approved public record',()=>{
-  assert.ok(films.length>=21);
+  assert.ok(films.length>=40);
   const first=selection[0], source=catalog.find(x=>x.id===first.id);
   for (const patch of [{rights:'private'},{topic:'other'},{published_at:'invalid'},{titles:{}},{publisher:'other'}]) {
     assert.throws(()=>reviewedFilms(catalog,[{...first,...patch}]));
   }
-  for (const patch of [{archive_only:true},{political:true},{owner:false},{owner:undefined},{media:{}},{owned:false},{private:true},{url:films[1].url}]) {
+  for (const patch of [{title:null},{title:''},{archive_only:true},{political:true},{owner:false},{owner:undefined},{media:{}},{owned:false},{private:true},{url:films[1].url}]) {
     assert.throws(()=>reviewedFilms([{...source,...patch}],[first]));
   }
   assert.throws(()=>reviewedFilms(catalog,[first,first]));
@@ -56,7 +63,7 @@ test('all editions expose the person, six originals, three primary actions and o
     assert.equal(reels?.length,1,file);
     assert.ok(main.indexOf('<h1')<main.indexOf(reels[0]));
     const strip=reels[0];
-    assert.match(page,/<script type="module" src="\/scripts\/story-films\.js\?v=2">/);
+    assert.match(page,/<script type="module" src="\/scripts\/story-films\.js\?v=3">/);
     assert.doesNotMatch(strip,/<iframe\b|poster_sha256|retrieved_at|reviewed_on|utm_/);
     assert.match(strip,/<button type="button" data-sequence hidden>/);
     assert.match(strip,/<details data-queue hidden>/);
@@ -71,9 +78,24 @@ test('all editions expose the person, six originals, three primary actions and o
       const f=films.find(f=>f.id===id);
       assert.ok(f&&strip.includes('src="'+f.image+'"')&&strip.includes('datetime="'+f.published+'"'));
       assert.equal(main.split('href="'+f.url+'"').length,2,file+' '+id);
+      assert.equal(strip.split('data-film-link hidden href="'+prefix+'#film-'+id+'"').length,2);
+      assert.ok(strip.includes('id="film-'+id+'"'));
     }
     if(route)continue;
     assert.deepEqual(ids,films.map(f=>f.id));
+    assert.match(strip,/data-film-filter="latest"/);
+    assert.match(strip,/id="new-films"/);
+    const batch=films.map(f=>f.review).sort().at(-1);
+    assert.equal((strip.match(/ data-added /g)||[]).length,films.filter(f=>f.review===batch).length);
+    assert.match(strip,/data-film-terms="[^"]*גסי כהן/);
+    assert.match(strip,/href="#press-preview"/);
+    assert.equal(main.split('id="press-preview"').length,2);
+    const press=main.match(/<div role="region"[^>]* data-press-archive>[\s\S]*?<\/div>/)?.[0];
+    assert.ok(press && main.indexOf(press)===main.indexOf(strip)+strip.length);
+    assert.equal((press.match(/class="press-illustration"/g)||[]).length,4);
+    for(const host of ['makorrishon.co.il','mynet.co.il','13tv.co.il','theoptimist.news'])
+      assert.equal((press.match(new RegExp('href="https://[^"]*'+host,'g'))||[]).length,1);
+    assert.ok(press.includes('href="'+prefix+'articles/#press-archive"'));
     assert.equal((main.match(/data-premiere-kind=/g)||[]).length,6);
     assert.equal((main.match(/class="iv-connections"/g)||[]).length,8);
     assert.equal((main.match(/data-viral-id=/g)||[]).length,12);
