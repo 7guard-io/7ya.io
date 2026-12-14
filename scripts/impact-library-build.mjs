@@ -269,10 +269,10 @@ export function conversationLeaders(rows,corpus){
 }
 export function conversationPanel(rows,corpus,l,c,prefix){
  const t=conversationCopy[l],groups=conversationLeaders(rows,corpus);
- return '<div class="yi-conversation" data-conversation-first><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+groups.map(({platform,records})=>'<section class="yi-more-viral" data-conversation-platform="'+esc(platform)+'"><h4>'+esc(platform)+' · '+esc(platform==='Facebook'?t[5]:t[6])+'</h4><div class="yi-grid">'+records.map(r=>{
+ return '<div class="yi-conversation" data-conversation-first><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+groups.map(({platform,records})=>'<section class="yi-more-viral" data-conversation-platform="'+esc(platform)+'"><h4>'+esc(platform)+' · '+esc(platform==='Facebook'?t[5]:t[6])+'</h4><details'+(platform==='Facebook'?' open':'')+'><summary>'+esc(t[4])+' · '+fmt(records.length,l)+'</summary><div class="yi-grid">'+records.map(r=>{
   const voices=r.quotes.length?'<div class="yi-conversation-voices"><b>'+esc(t[2])+'</b>'+r.quotes.map(q=>'<blockquote lang="he" dir="rtl">'+original(q)+'</blockquote>').join('')+'</div>':'<p class="yi-meta">'+esc(t[3])+'</p>';
   return card(r,l,c).replace('</article>',()=>voices+'</article>');
- }).join('')+'</div></section>').join('')+'<nav class="yi-path"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a> · <a href="'+prefix+'influence/#discussion-archive">'+esc(discussionArchiveCopy[l][3])+' ↗</a></nav></div>';
+ }).join('')+'</div></details></section>').join('')+'<nav class="yi-path"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a> · <a href="'+prefix+'influence/#discussion-archive">'+esc(discussionArchiveCopy[l][3])+' ↗</a></nav></div>';
 }
 
 
@@ -453,15 +453,16 @@ export function additionalViralGroups(rows){
  groups.push([...group(false,'YouTube',['views'],8),...group(false,'Instagram',['likes','plays'],5),...group(false,'Facebook',['reactions','views'],5)]);
  return groups;
 }
-function expandedViralMarkup(rows,l,c){
+function expandedViralMarkup(rows,l,c,excluded=[]){
+ const seen=new Set(excluded.map(r=>r.platform+':'+r.id));
  const t=expandedViralCopy[l];
- const groups=additionalViralGroups(rows).map((items,i)=>items.length?'<section class="yi-more-viral" aria-labelledby="viral-more-'+i+'"><h3 id="viral-more-'+i+'">'+esc(t[i+1])+'</h3><div class="yi-grid">'+items.map(r=>card(r,l,c)).join('')+'</div></section>':'').join('');
+ const groups=additionalViralGroups(rows).map((group,i)=>{const items=group.filter(r=>!seen.has(r.platform+':'+r.id));return items.length?'<section class="yi-more-viral" aria-labelledby="viral-more-'+i+'"><details><summary id="viral-more-'+i+'">'+esc(t[i+1])+' · '+fmt(items.length,l)+'</summary><div class="yi-grid">'+items.map(r=>card(r,l,c)).join('')+'</div></details></section>':'';}).join('');
  return '<div id="viral-more"><h3>'+esc(t[0])+'</h3><p>'+esc(t[6])+'</p>'+groups+'</div>';
 }
 
 export function viralPanel(rows,l,c,prefix,editorial=[],corpus=[]){
- const t=visualCopy[l];
- return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+(corpus.length?conversationPanel(rows,corpus,l,c,prefix)+recoveredMediaPanel(rows,l,c,[...conversationLeaders(rows,corpus).flatMap(g=>g.records),...viralSelection(rows),...additionalViralGroups(rows).flat()]):'')+'<div class="yi-grid">'+viralSelection(rows).map(r=>card(r,l,c)).join('')+'</div>'+expandedViralMarkup(rows,l,c)+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
+ const t=visualCopy[l],conversation=corpus.length?conversationLeaders(rows,corpus).flatMap(g=>g.records):[],used=new Set(conversation.map(r=>r.platform+':'+r.id)),leaders=viralSelection(rows).filter(r=>!used.has(r.platform+':'+r.id));
+ return '<section id="viral-first" class="yi yi-viral" aria-labelledby="viral-first-title"><header><h2 id="viral-first-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+(corpus.length?conversationPanel(rows,corpus,l,c,prefix)+recoveredMediaPanel(rows,l,c,[...conversationLeaders(rows,corpus).flatMap(g=>g.records),...viralSelection(rows),...additionalViralGroups(rows).flat()]):'')+'<div class="yi-grid">'+leaders.map(r=>card(r,l,c)).join('')+'</div>'+expandedViralMarkup(rows,l,c,conversation)+(editorial.length?'<h3>'+esc(t[5])+'</h3><div class="yi-grid">'+editorial.map(r=>card(r,l,c)).join('')+'</div>':'')+'<nav class="yi-path" aria-label="'+esc(t[4])+'"><a href="'+prefix+'influence/#impact-browser">'+esc(t[4])+' ↗</a><a href="'+prefix+'influence/#external-echoes">'+esc(t[5])+' ↗</a><a href="'+prefix+'influence/#meta-voices">'+esc(t[6])+' ↗</a></nav></section>';
 }
 function insertAfterHome(html,markup){
  const m=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);if(!m)throw Error('Missing homepage main');
