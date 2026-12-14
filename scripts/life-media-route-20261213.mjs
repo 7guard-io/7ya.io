@@ -982,16 +982,40 @@ const furtherVideoChapters = {
   'yxa7rtDrnfs':'impact','xYkj997RRMg':'music',
   '2Z0dnj9eWa4':'starton','1Ml7kPWNU7w':'starton','c6ueWxKXNg0':'starton'
 };
+// These exact source IDs already have provider thumbnails in the public mixed-life archive.
+// Give them a thematic home above the deep archive; do not count them as newly discovered.
+const promotedChapterFilms = {
+  'weuWv0tBt1U':'origin','ZRrVRuSF4cA':'origin',
+  's2cFUpNkVkI':'service','RNWrGvipAqY':'music','M25mWyG7TLg':'music'
+};
+function chapterVideoId(value) {
+  try {
+    const u=new URL(value);
+    if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+    const id=u.hostname==='youtu.be'?u.pathname.slice(1):
+      ['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)?
+        (u.pathname==='/watch'?u.searchParams.get('v'):/^\/(?:shorts|live|embed)\/([^/]+)$/.exec(u.pathname)?.[1]):null;
+    return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null;
+  } catch {return null}
+}
 export function selectFurtherVideos(rows, usedUrls) {
   const seen=new Set(usedUrls);
+  const seenIds=new Set([...seen].map(chapterVideoId).filter(Boolean));
   return rows.flatMap(row=>{
-    const chapter=furtherVideoChapters[row.id];
     const id=String(row.id||'');
-    if(!chapter||row.platform!=='YouTube'||row.source!=='YouTube via vidIQ'||row.metadataSource!=='YouTube via vidIQ'||row.asOf!=='2026-12-06'||row.archive_only===true||!row.title||!/^[A-Za-z0-9_-]{11}$/.test(id)||row.url!=='https://www.youtube.com/watch?v='+id||seen.has(row.url))return [];
-    const views=Number.isFinite(row.metrics?.views)&&row.metrics.views>=0?row.metrics.views:null;
+    const promoted=Object.hasOwn(promotedChapterFilms,id);
+    const chapter=promoted?promotedChapterFilms[id]:furtherVideoChapters[id];
+    const priorReview=row.source==='YouTube via vidIQ'&&row.metadataSource==='YouTube via vidIQ'&&row.asOf==='2026-12-06';
+    const exactReview=promoted&&(
+      (row.metadataSource==='YouTube via vidIQ'&&row.metadataAsOf==='2026-12-06'&&row.source==='YouTube public counters'&&row.asOf==='2026-12-05')||
+      (row.metadataSource==='vidIQ exact public video ID'&&row.metadataAsOf==='2026-12-08')
+    );
+    if(!chapter||row.platform!=='YouTube'||(!priorReview&&!exactReview)||row.archive_only===true||row.political===true||!row.title||!/^[A-Za-z0-9_-]{11}$/.test(id)||row.url!=='https://www.youtube.com/watch?v='+id||seen.has(row.url)||seenIds.has(id))return [];
+    const datedMetric=priorReview||(row.source==='YouTube public counters'&&row.asOf==='2026-12-05');
+    const views=datedMetric&&Number.isFinite(row.metrics?.views)&&row.metrics.views>=0?row.metrics.views:null;
     const published=/^\d{4}-\d{2}-\d{2}$/.test(row.date||'')?row.date:'';
-    seen.add(row.url);
-    return [{id,chapter,title:row.title,platform:'YouTube',href:row.url,image:'',player:'https://www.youtube-nocookie.com/embed/'+id,views,observed:views!==null?row.asOf:'',published}];
+    seen.add(row.url);seenIds.add(id);
+    return [{id,chapter,title:row.title,platform:'YouTube',href:row.url,image:promoted?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'',player:'https://www.youtube-nocookie.com/embed/'+id,views,observed:views!==null?row.asOf:'',published}];
   });
 }
 
