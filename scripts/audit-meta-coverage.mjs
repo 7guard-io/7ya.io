@@ -14,11 +14,13 @@ export function auditMetaCoverage(edition,batches){
     const stat=counts[batch.connector]??={returned:0,matched:0,unmatched:0,duplicates:0,invalid:0};
     for(const row of batch.rows){
       const [date,nativeId,link,...values]=row;
-      let u;try{u=new URL(link)}catch{stat.invalid++;continue}
-      const ig=batch.connector.startsWith('IG'),parts=u.pathname.split('/').filter(Boolean),id=parts.at(-1);
-      const validPath=ig?parts.length===2&&parts[0]===(spec.type==='album'?'p':'reel')&&/^[\w-]{11}$/.test(id):
-        /^\d+$/.test(id)&&(spec.type==='photo'?parts.length===3&&parts[0]==='1154042590758814'&&parts[1]==='posts':parts.length===2&&parts[0]==='reel');
-      if(u.protocol!=='https:'||u.username||u.password||u.port||u.search||u.hash||!(ig?['instagram.com','www.instagram.com']:['facebook.com','www.facebook.com']).includes(u.hostname)||!validPath||! /^\d{14}$/.test(date)||!(ig?/^\d+$/:/^\d+(?:_\d+)?$/).test(nativeId)||(!ig&&nativeId.split('_').at(-1)!==id)||values.length!==spec.keys.length||values.some(v=>v!==null&&v!==''&&!/^\d+$/.test(String(v)))){stat.invalid++;continue}
+      const ig=batch.connector.startsWith('IG');
+      const pattern=spec.type==='album'?/^https:\/\/(?:www\.)?instagram\.com\/p\/([\w-]{11})\/?$/:
+        spec.type==='igReel'?/^https:\/\/(?:www\.)?instagram\.com\/reel\/([\w-]{11})\/?$/:
+        spec.type==='photo'?/^https:\/\/(?:www\.)?facebook\.com\/1154042590758814\/posts\/(\d+)\/?$/:
+        /^https:\/\/(?:www\.)?facebook\.com\/reel\/(\d+)\/?$/;
+      const id=typeof link==='string'?link.match(pattern)?.[1]:undefined;
+      if(!id||!/^\d{14}$/.test(date)||!(ig?/^\d+$/:/^\d+(?:_\d+)?$/).test(nativeId)||(!ig&&String(nativeId).split('_').at(-1)!==id)||values.length!==spec.keys.length||values.some(v=>v!==null&&v!==''&&(!/^\d+$/.test(String(v))||!Number.isSafeInteger(Number(v))))){stat.invalid++;continue}
       const key=spec.type+':'+id;
       if(seen.has(key)){stat.duplicates++;continue}
       seen.add(key);stat.returned++;
