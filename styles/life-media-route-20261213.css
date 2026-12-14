@@ -792,3 +792,7 @@ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition>ul>li:not(:first-child):has(img) img{grid-row:1/span 2;margin:0!important;width:100%!important;max-height:100px!important}
 html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition>ul>li:not(:first-child):has(img) :is(strong,small){padding-inline:0!important}
 }
+
+/* Original document excerpts are evidence, not decorative crops. Preserve the entire raster. */
+body.home-page .life-media-scene[data-life-document] .life-media-card-media{aspect-ratio:4/3;background:#f3f0e8;padding:8px;box-sizing:border-box}
+body.home-page .life-media-scene[data-life-document] .life-media-card img{object-fit:contain!important;object-position:center;filter:none!important;transform:none!important;min-height:0}
