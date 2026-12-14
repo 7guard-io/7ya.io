@@ -6,6 +6,12 @@ import { topLevelChildren } from './compact-personal-experience.mjs';
 import { viralFront } from './viral-front-20261213.mjs';
 
 const languages = ['he', 'en', 'ru', 'ar'];
+const discovery = {
+  he:['נוספו לגלריה','העתקת קישור','הקישור הועתק','כתבות וראיונות'],
+  en:['Recently added','Copy link','Link copied','Press & interviews'],
+  ru:['Недавно добавлены','Скопировать ссылку','Ссылка скопирована','Пресса и интервью'],
+  ar:['أُضيفت مؤخرًا','نسخ الرابط','تم نسخ الرابط','صحافة ومقابلات']
+};
 const topics = {
   roots: ['שורשים ומסעות', 'Roots & journeys', 'Корни и путешествия', 'الجذور والرحلات'],
   starton: ['נוער ו־StartOn', 'Youth & StartOn', 'Молодёжь и StartOn', 'الشباب وStartOn'],
@@ -49,7 +55,7 @@ export function reviewedFilms(catalog, selections) {
     const rows = catalog.filter(r => r.id === id && r.platform === 'YouTube');
     const row = rows[0];
     if (!/^[\w-]{11}$/.test(id) || !Object.hasOwn(topics,topic) || rows.length !== 1 ||
-        row.url !== url || row.owner !== true || row.media?.embed !== 'https://www.youtube-nocookie.com/embed/'+id ||
+        row.url !== url || typeof row.title !== 'string' || !row.title.trim() || row.owner !== true || row.media?.embed !== 'https://www.youtube-nocookie.com/embed/'+id ||
         row.media?.poster !== 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg' ||
         row.archive_only || row.political || row.private || row.owned === false ||
         entry.publisher !== 'Igor Vepretski' || entry.rights !== 'public-embed' ||
@@ -62,42 +68,56 @@ export function reviewedFilms(catalog, selections) {
     }
     ids.add(id);
     hashes.add(hash);
-    return {id, topic, titles, url, published, original:row.title, image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+    return {id, topic, titles, url, published, review, original:row.title, image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
   });
 }
 
 function reel(locale, route, films) {
   const c = editions[locale], index = languages.indexOf(locale);
+  const [added, copy, copied, press] = discovery[locale];
   const prefix = locale === 'he' ? '/' : '/' + locale + '/';
   const selected = films.filter(f => paths[route].includes(f.topic));
   const filters = paths[route].map(topic => `<button type="button" data-film-filter="${topic}" aria-pressed="false">${esc(topics[topic][index])}</button>`).join('');
   const sequence = ['צפייה ברצף','Play in order','Смотреть подряд','تشغيل متتابع'][index];
   const sources = ['לסרטונים המקוריים','Original videos','Оригиналы видео','المقاطع الأصلية'][index];
-  const cards = selected.map(({topic, titles, id, url, image, published}) => {
+  const batch = films.map(f=>f.review).sort().at(-1);
+  const count = selected.filter(f=>f.review===batch).length;
+  const fresh = count && count < selected.length
+    ? `<button type="button" data-film-filter="latest" aria-pressed="false">${added} (${count})</button>` : '';
+  const cards = selected.map(({topic, titles, id, url, image, published, original, review}) => {
     const [destination, chapter] = connections[topic];
     const next = prefix + (route === destination ? '#life-media-' + chapter : destination + '/');
     const title = esc(titles[locale]);
-    return `<article class="iv-film" data-film-id="${id}" data-film-topic="${topic}" id="film-${id}">
-      <a class="iv-original" href="${url}" target="_blank" rel="noopener noreferrer">
+    // Index words from approved public titles only. Never use HTML or descriptions from a provider.
+    const terms = [...new Set([original, ...Object.values(titles), ...topics[topic]].join(' ')
+      .replace(/['’׳״"“”]/g,'').match(/[\p{L}\p{M}\p{N}]+/gu))].join(' ');
+    return `<article class="iv-film" data-film-id="${id}" data-film-topic="${topic}" data-film-terms="${esc(terms)}"${review===batch?' data-added':''} id="film-${id}">
+      <div class="iv-poster">
         <img src="${image}" alt="" width="480" height="360" decoding="async" loading="lazy" referrerpolicy="no-referrer">
-        <span dir="ltr">YouTube ↗︎</span><time datetime="${esc(published)}">${esc(['פורסם','Published','Публикация','تاريخ النشر'][index])} · <bdi dir="ltr">${published.slice(0,10)}</bdi></time>
+        <time datetime="${esc(published)}">${esc(['פורסם','Published','Публикация','تاريخ النشر'][index])} · <bdi dir="ltr">${published.slice(0,10)}</bdi></time>
         <h3>${title}</h3>
-      </a>
-      <div class="iv-film-links"><button type="button" data-film-play hidden aria-label="${esc(c[5])} · ${title}">▶︎ ${esc(c[5])}</button>
-      <a href="${next}">${esc(topics[topic][index])} ↗︎</a></div>
+        <button type="button" data-film-play hidden aria-label="${esc(c[5])} · ${title}"><span class="iv-play-symbol" aria-hidden="true"></span></button>
+      </div>
+      <div class="iv-film-source"><a class="iv-original" href="${url}" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="${esc(c[7])} · ${title}">YouTube ↗︎</a>
+        <a data-film-link hidden href="${prefix}#film-${id}" aria-label="${copy} · ${title}">${copy}</a>
+      </div>
+      <div class="iv-film-links"><a href="${next}">${esc(topics[topic][index])} ↗︎</a></div>
     </article>`;
   }).join('');
   return `<section id="story-films" class="iv-reel" data-films aria-labelledby="film-heading" dir="${index===0 || index===3?'rtl':'ltr'}">
-    <div class="iv-reel-head"><h2 id="film-heading">${esc(c[route?11:0])}</h2>
+    <div class="iv-reel-head"${fresh?' id="new-films"':''}><h2 id="film-heading">${esc(c[route?11:0])}</h2>
     <div class="iv-stepper" hidden><button type="button" data-prev aria-label="${esc(c[3])}" aria-controls="film-strip">‹</button><output aria-live="polite" dir="ltr"></output><button type="button" data-next aria-label="${esc(c[4])}" aria-controls="film-strip">›</button></div></div>
     <div class="iv-filters" hidden>
-      <div role="group" aria-labelledby="film-heading"><button type="button" data-film-filter="" aria-pressed="true">${esc(c[1])}</button>${paths[route].length>1?filters:''}</div>
-      <div class="iv-search"><label><input type="search" aria-label="${esc(c[2])}" placeholder="${esc(c[2])}" maxlength="80" autocomplete="off"></label>
-        <button type="button" data-sequence hidden><span aria-hidden="true">▶︎</span> <span>${sequence}</span></button></div>
+      <div role="group" aria-labelledby="film-heading"><button type="button" data-film-filter="" aria-pressed="true">${esc(c[1])}</button>${fresh}${paths[route].length>1?filters:''}</div>
+      <div class="iv-search"><label><input type="search" dir="auto" aria-label="${esc(c[2])}" placeholder="${esc(c[2])}" maxlength="80" autocomplete="off"></label>
+        <button type="button" data-sequence hidden><span class="iv-play-symbol" aria-hidden="true"></span> <span>${sequence}</span></button></div>
     </div>
     <p role="status" data-film-empty hidden>${esc(c[8])} <button type="button" data-reset>${esc(c[10])}</button></p>
+    <div role="status" data-link-status data-copied="${copied}"></div>
+    <input type="text" dir="ltr" data-link-field aria-label="${copy}" readonly hidden>
     <div id="film-strip" class="iv-strip" tabindex="0" role="group" aria-labelledby="film-heading">${cards}</div>
     <div class="iv-reel-foot">${route?`<a href="${prefix}#story-films">${esc(c[9])} ↗︎</a>`:`<a href="${prefix}contact/">${esc(c[15])} ↗︎</a>`}
+      ${route?'':`<a href="#press-preview">${press} ↓</a>`}
       <a href="https://t.me/igor7vepretski" target="_blank" rel="noopener noreferrer">${esc(c[16])} ↗︎</a><a href="/feeds/films.xml">RSS</a></div>
     <dialog aria-labelledby="screen-title"><div class="iv-dialog-head"><strong id="screen-title"></strong><button data-close type="button">${esc(c[6])} ×</button></div>
       <div data-screen></div><div class="iv-dialog-foot"><details data-queue hidden><summary>${sources}</summary><ol></ol></details><a data-original target="_blank" rel="noopener noreferrer">${esc(c[7])} ↗︎</a><button type="button" data-advance>${esc(c[4])} →</button></div></dialog>
@@ -159,7 +179,11 @@ export async function installStoryFilms(out) {
       const portal = children.find(c=>c.opening.includes('class="life-visitor-routes"'));
       if (!portal) throw Error('Missing visitor navigation '+file);
       const mount = main.index + main[1].length + portal.end;
-      next = html.slice(0,mount) + reel(locale,route,films) + viralFront(locale) + html.slice(mount);
+      // Bring the existing publisher list out of the nested archive, preserving its anchor and links.
+      const press = html.match(/<div role="region"[^>]* data-press-archive><h2 id="press-preview">[\s\S]*?<\/div>/);
+      if (!press || press.index < mount) throw Error('Missing press preview in '+file);
+      next = html.slice(0,mount) + reel(locale,route,films) + press[0] + viralFront(locale) +
+        html.slice(mount,press.index) + html.slice(press.index+press[0].length);
       // Put the second, much longer versions of the press and distribution lists
       // behind native disclosures. Retain every historical ID for hash navigation.
       const body = next.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
@@ -174,7 +198,7 @@ export async function installStoryFilms(out) {
       }
       next = homeNavigation(next.replace(body[1],()=>content),locale);
     }
-    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=1"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
-      .replace('</body>', '<script type="module" src="/scripts/story-films.js?v=2"></script></body>'));
+    await writeFile(file, next.replace('</head>', '<link rel="stylesheet" href="/styles/story-films.css?v=2"><link rel="alternate" type="application/rss+xml" title="Igor Vepretski · YouTube" href="/feeds/films.xml"></head>')
+      .replace('</body>', '<script type="module" src="/scripts/story-films.js?v=3"></script></body>'));
   }
 }

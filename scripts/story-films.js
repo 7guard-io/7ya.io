@@ -12,6 +12,13 @@ export function filmEmbedUrl(ids) {
   return embed.href;
 }
 
+// Normalize diacritics, geresh, quotation marks and dashes in both queries and titles.
+export function filmTerms(text) {
+  return text.normalize('NFKC').toLowerCase().replace(/['’׳״"“”]/g,'')
+    .replace(/[\u0591-\u05bd\u05bf\u05c1-\u05c7\u0640\u064b-\u065f\u0670]/g,'')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+}
+
 if (typeof document !== 'undefined') (() => {
   // Native horizontal scrolling works without JS. A full grid is available for
   // readers who prefer one-direction scrolling and for keyboard navigation.
@@ -52,9 +59,41 @@ if (typeof document !== 'undefined') (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const rtl = root.dir === 'rtl';
   let topic = '', visible = cards, playing = null, current = 0;
-  const clean = s => s.normalize('NFKC').toLocaleLowerCase().replace(/['’׳״"“”]/g,'').trim();
-  const captions = new Map(cards.map(card => [card,clean(card.querySelector('time').dateTime.slice(0,10)+' '+card.querySelector('h3').textContent + ' ' +
-    (filters.find(f=>f.dataset.filmFilter===card.dataset.filmTopic)?.textContent || card.querySelector('.iv-film-links a').textContent))]));
+  const captions = new Map(cards.map(card=>[card,filmTerms([
+    card.querySelector('time').dateTime.slice(0,10), card.querySelector('h3').textContent,
+    card.dataset.filmTerms, card.querySelector('.iv-film-links a').textContent
+  ].join(' '))]));
+  const message = get('[data-link-status]'), field = get('[data-link-field]');
+  let pending = 0, reset;
+  function clearCopy() {
+    pending++;
+    clearTimeout(reset);
+    field.hidden = true;
+    message.textContent = '';
+  }
+  for (const card of cards) {
+    const link = card.querySelector('[data-film-link]');
+    link.hidden = false;
+    link.addEventListener('click', async event=>{
+      if (event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      clearCopy();
+      const action = pending;
+      try {
+        await navigator.clipboard.writeText(link.href);
+        if (action!==pending) return;
+        message.textContent = message.dataset.copied;
+        reset = setTimeout(clearCopy,2500);
+      } catch {
+        if (action!==pending) return;
+        field.value = link.href;
+        field.hidden = false;
+        field.focus();
+        field.select();
+      }
+    });
+  }
+  field.addEventListener('keydown', e=>{if (e.key==='Escape') clearCopy();});
   function position() {
     const box = strip.getBoundingClientRect();
     const edge = rtl ? 'right' : 'left';
@@ -72,9 +111,11 @@ if (typeof document !== 'undefined') (() => {
     if (get('output').value !== label) get('output').value = label;
   }
   function update() {
-    const terms = clean(search.value).split(/\s+/);
+    clearCopy();
+    const terms = filmTerms(search.value).split(/\s+/);
     visible = cards.filter(card => {
-      const show = (!topic || card.dataset.filmTopic === topic) && terms.every(term=>captions.get(card).includes(term));
+      const match = topic==='latest' ? card.hasAttribute('data-added') : !topic || card.dataset.filmTopic===topic;
+      const show = match && terms.every(term=>captions.get(card).includes(term));
       card.hidden = !show;
       return show;
     });
@@ -94,9 +135,18 @@ if (typeof document !== 'undefined') (() => {
   }
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
-  filters.forEach(btn=>btn.addEventListener('click', () => { topic = btn.dataset.filmFilter; update(); }));
+  filters.forEach(btn=>btn.addEventListener('click', () => {
+    topic = btn.dataset.filmFilter;
+    if (topic === 'latest' || location.hash==='#new-films') {
+      history.replaceState(history.state,'',topic==='latest'?'#new-films':'#story-films');
+    }
+    update();
+  }));
   search.addEventListener('input',update);
-  get('[data-reset]').addEventListener('click', () => {topic='';search.value='';update();search.focus();});
+  get('[data-reset]').addEventListener('click', () => {
+    if (location.hash==='#new-films') history.replaceState(history.state,'','#story-films');
+    topic='';search.value='';update();search.focus();
+  });
   let queued = false;
   strip.addEventListener('scroll',() => {
     if (!queued) requestAnimationFrame(()=>{queued=false;position();});
@@ -125,6 +175,7 @@ if (typeof document !== 'undefined') (() => {
         const item = document.createElement('li');
         const link = c.querySelector('.iv-original').cloneNode(false);
         link.className = '';
+        link.removeAttribute('aria-label');
         link.textContent = c.querySelector('h3').textContent;
         item.append(link);
         list.append(item);
@@ -158,10 +209,23 @@ if (typeof document !== 'undefined') (() => {
     dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
   }
   const reveal = () => {
+    if (location.hash==='#new-films' && get('#new-films')) {
+      topic='latest';
+      search.value='';
+      update();
+      root.scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
+    if (location.hash==='#story-films' && topic==='latest') {
+      topic='';
+      update();
+      return;
+    }
     const target = cards.find(card=>location.hash === '#'+card.id);
     if (!target) return;
     if (target.hidden) {topic='';search.value='';update();}
-    target.scrollIntoView({block:'center',inline:'start'});
+    target.scrollIntoView({block:'center',inline:'start',behavior:'instant'});
+    target.querySelector('[data-film-play]:not([hidden]),.iv-original').focus({preventScroll:true});
   };
   addEventListener('hashchange',reveal);
   reveal();
