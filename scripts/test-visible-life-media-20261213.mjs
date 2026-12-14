@@ -99,6 +99,8 @@ test('documentary media is outside the collapsed archive in all four languages',
         const src='/assets/achievement-evidence-20261210/'+item.name;
         assert.ok(chapter?.includes('src="'+src+'"')&&chapter.includes('href="https://7ya.io'+src+'"'),locale+' '+item.id+' visible and linked');
         assert.equal(html.split('src="'+src+'"').length-1,1);
+        const card=chapter.split('<article class="life-media-scene"').find(part=>part.includes('src="'+src+'"'));
+        assert.ok(card?.startsWith(' data-life-document>'),locale+' '+item.id+' must use uncropped document presentation');
       }
       assert.equal((html.match(/src="\/assets\/police\.webp"/g)||[]).length,1);
       assert.ok(!service.includes('/assets/tampered.webp'));
