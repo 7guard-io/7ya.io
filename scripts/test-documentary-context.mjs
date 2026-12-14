@@ -261,3 +261,31 @@ test('Consolidated visible archive retains newly assigned contextual sources on 
   for(const id of ids)assert.ok(html.includes('data-route-archive-id="'+id+'"'),locale+route+' missing '+id);
  }
 });
+
+
+test('Context film cards provide opt-in players, exact source fallback and unique accessible controls in all editions',async()=>{
+ const {canonicalRoutes}=await import('./site-contract.mjs');
+ for(const route of canonicalRoutes)for(const locale of ['','en/','ru/','ar/']){
+  const html=await fs.readFile('dist/'+locale+(route?route+'/':'')+'index.html','utf8');
+  const cards=[...html.matchAll(/<div class="context-film-card"(?: data-context-film-card data-seven-embed="([^"]+)" data-seven-player-title="([^"]*)")?>([\s\S]*?)(?:<\/div><\/div>|<\/a><\/div>)/g)];
+  const anchors=[...html.matchAll(/<a data-(?:route-archive-id|portfolio-video-id)="[^"]+" href="([^"]+)"/g)];
+  assert.equal(cards.length,anchors.length,locale+route+' all cards have original links');
+  assert.equal((html.match(/<script[^>]*src="\/scripts\/media-facades-20261204.js(?:\?[^"]*)?"/g)||[]).length,1,locale+route+' one runtime');
+  const slots=new Set();
+  for(const [whole,embed,title] of cards){
+   const source=whole.match(/<a data-(?:route-archive-id|portfolio-video-id)="[^"]+" href="([^"]+)"/)?.[1];
+   assert.ok(source);
+   const id=new URL(source.replace(/&amp;/g,'&')).searchParams.get('v');
+   assert.match(id,/^[A-Za-z0-9_-]{11}$/);
+   assert.doesNotMatch(whole,/<iframe\b/i);
+   if(id==='hDcKJ46PBJ4'){assert.equal(embed,undefined);continue}
+   assert.equal(embed,'https://www.youtube-nocookie.com/embed/'+id);
+   assert.ok(title);
+   const slot='context-film-player-'+id;
+   assert.ok(whole.includes('aria-controls="'+slot+'" aria-expanded="false" hidden'));
+   assert.ok(whole.includes('id="'+slot+'" hidden'));
+   assert.ok(!slots.has(slot),locale+route+' duplicate '+slot);
+   slots.add(slot);
+  }
+ }
+});
