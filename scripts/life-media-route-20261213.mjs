@@ -1005,6 +1005,27 @@ const editorialMetricLabels={
  ar:{views:'مشاهدات',plays:'مرات التشغيل',likes:'إعجابات',comments:'تعليقات',shares:'مشاركات',reactions:'تفاعلات',likes_reactions:'تفاعلات',impressions:'مرات الظهور',reach:'الوصول',saves:'عمليات حفظ'}
 };
 // Preserve original publisher titles with their own language, not as translated interface copy.
+// Explicitly reviewed original uploads: YouTube oEmbed matched @Igor.vepretski and exact IDs on 2026-12-14.
+// Reuse the existing public metadata, but do not claim the owner of an upload owns the creative work.
+const recoveredRecordings = {
+ '4t8MQ2ol7NE':{chapter:'music',date:'2025-02-24'},
+ 'ab9IjB__3rA':{chapter:'voice',date:''},
+ 'UfvyxFbILHc':{chapter:'starton',date:''}
+};
+export function selectRecoveredRecordings(rows, usedUrls){
+ const seen=new Set([...usedUrls].map(value=>{
+  try{const u=new URL(value);return ['www.youtube.com','youtube.com','m.youtube.com'].includes(u.hostname)?u.searchParams.get('v')||u.pathname.split('/').pop():u.hostname==='youtu.be'||u.hostname==='music.youtube.com'?u.pathname.split('/').pop():value}catch{return value}
+ }));
+ const out=[];
+ for(const row of rows){
+  const id=String(row.id||''),entry=Object.hasOwn(recoveredRecordings,id)?recoveredRecordings[id]:null;
+  if(!entry||seen.has(id)||row.political===true||row.archive_only===true||row.platform!=='YouTube'||row.url!=='https://www.youtube.com/watch?v='+id||!row.title)continue;
+  seen.add(id);
+  out.push({id,chapter:entry.chapter,title:row.title,platform:'YouTube',href:row.url,player:'https://www.youtube-nocookie.com/embed/'+id,published:entry.date,image:''});
+ }
+ return out;
+}
+
 function publicationOriginalTitle(value) {
  const title=String(value??'');
  const lang=/[\u0590-\u05ff]/u.test(title)?'he':/[\u0400-\u04ff]/u.test(title)?'ru':/[\u0600-\u06ff]/u.test(title)?'ar':'en';
@@ -1571,6 +1592,7 @@ export async function installLifeMediaRoute(output) {
   additionalPublications.push(...selectFurtherVideos(impact,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   const socialCorpus=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','social-corpus-20260918.json'),'utf8')).moments;
   additionalPublications.push(...selectEditorialMoments(socialCorpus,distributionLedger,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
+  additionalPublications.push(...selectRecoveredRecordings(impact,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });
