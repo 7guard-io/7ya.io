@@ -459,8 +459,9 @@ test('external publisher gallery uses exact source embeds and preserves unavaila
  const ledger=(await read('master-public-record-20260918.json')).records;
  for(const l of ['he','en','ru','ar']){
   const html=externalPublisherPanel(corpus.moments,ledger,l,Array(28).fill('source'));
-  assert.equal((html.match(/data-yi-embed=/g)||[]).length,7);
+  assert.equal((html.match(/data-yi-embed=/g)||[]).length,14);
   for(const id of ['1001988224363397','731638290351809','751802867623766','DNh3rQfsVMJ'])assert.ok(html.includes(id),id);
+  for(const id of ['O3v309CA4ao','FyWSwDXX47A','mXAGZawQUPM','DHxxrglp1Gk','Q768zYsm7Cg','ASlpxqylMSg','fZklLCu7jKc']){assert.ok(html.includes('data-host-interview="'+id+'"'));assert.ok(html.includes('https://www.youtube-nocookie.com/embed/'+id));assert.ok(html.includes('https://www.youtube.com/watch?v='+id));} assert.ok(!html.includes('data-host-interview="U2d_hulZAC0"'));
   assert.ok(html.includes('1236100457341531'));
   assert.ok(html.includes('CsnfS5WoSw8'));
   assert.ok(html.includes('10153274636619662'));

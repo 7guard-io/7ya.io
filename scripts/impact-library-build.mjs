@@ -565,6 +565,33 @@ const externalCopy={
  ru:['Публикации на других страницах','Нажмите для загрузки оригинальной публикации, если она доступна.','Плеер был недоступен; ссылка сохранена.'],
  ar:['منشورات عبر صفحات أخرى','اضغط لتحميل الوسائط الأصلية إن توفرت.','المشغل لم يكن متاحاً؛ رابط المصدر محفوظ.']
 };
+// Reviewed against YouTube oEmbed on 2026-12-14. Exact publisher, not assumed from the interview guest.
+const reviewedHostInterviews=[
+ ['DMG-016','O3v309CA4ao','C14'],
+ ['DMG-021','FyWSwDXX47A','מיינדסט התפתחות אישית'],
+ ['DMG-020','mXAGZawQUPM','פודקאסט מוחות בתנועה עם אדיר ואדר'],
+ ['DMG-018','DHxxrglp1Gk','MNGame'],
+ ['DMG-019','Q768zYsm7Cg','נדלן וירושה'],
+ ['DMG-026','ASlpxqylMSg','Shahar Kaikov'],
+ ['DMG-027','fZklLCu7jKc','Shahar Kaikov']
+];
+const hostCopy={
+ he:['ראיונות מלאים אצל המארחים המקוריים','עטיפות מקור מ-YouTube · המפרסם אומת ב-14.12.2026','עוד ראיונות מקוריים'],
+ en:['Full interviews on the hosts’ channels','Original YouTube covers · publisher verified 2026-12-14','More original interviews'],
+ ru:['Полные интервью на каналах ведущих','Оригинальные обложки YouTube · издатель проверен 14.12.2026','Другие интервью'],
+ ar:['مقابلات كاملة على قنوات المضيفين','أغلفة يوتيوب الأصلية · تم التحقق من الناشر في 2026-12-14','مزيد من المقابلات الأصلية']
+};
+export function originalHostInterviewPanel(ledger,l,c){
+ const t=hostCopy[l];
+ const cards=reviewedHostInterviews.flatMap(([id,video,publisher])=>{
+  const r=ledger.find(x=>x.id===id&&x.archive_only===false&&x.source_class==='public-url'&&/^external\b/.test(x.relationship||''));
+  const p=r&&directPost(r.url);if(!p||p[0]!=='YouTube'||p[1]!==video||!playerFor(p[2]))return [];
+  const row={platform:p[0],id:p[1],url:p[2],title:r.title,publisher,owner:false};
+  return [card(row,l,c).replace('<article>','<article data-host-interview="'+video+'">')];
+ });
+ if(cards.length!==reviewedHostInterviews.length)throw Error('Missing source-matched host interview');
+ return '<section data-original-host-interviews aria-labelledby="original-host-interviews-title"><h3 id="original-host-interviews-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+cards.slice(0,3).join('')+'</div><details><summary>'+esc(t[2])+' · '+(cards.length-3)+'</summary><div class="yi-grid">'+cards.slice(3).join('')+'</div></details></section>';
+}
 export function externalPublisherPanel(corpus,ledger,l,c){
  const t=externalCopy[l];
  const selected=[
@@ -586,7 +613,7 @@ export function externalPublisherPanel(corpus,ledger,l,c){
   if(!sourceOnly&&!playerFor(row.url))return [];
   return [card(row,l,c).replace('</article>',()=> (sourceOnly?'<p class="yi-meta">'+esc(t[2])+'</p>':reviewed?'<p class="yi-meta">'+esc(({he:'תצוגת מקור נבדקה · נגינה מלאה לא אומתה',en:'Source preview reviewed · full playback unverified',ru:'Превью проверено · воспроизведение не подтверждено',ar:'تمت مراجعة معاينة المصدر · التشغيل الكامل غير مؤكد'})[l])+' · <time>2026-12-14</time></p>':'')+'</article>')];
  });
- return '<section id="external-publisher-media" class="yi" aria-labelledby="external-publisher-title"><h3 id="external-publisher-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+items.join('')+'</div></section>';
+ return '<section id="external-publisher-media" class="yi" aria-labelledby="external-publisher-title"><h3 id="external-publisher-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+items.join('')+'</div>'+originalHostInterviewPanel(ledger,l,c)+'</section>';
 }
 
 
