@@ -3,6 +3,7 @@ import path from 'node:path';
 import {playerFor} from './publication-atlas-build.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
 import {refreshPublishedTikTok,snapshotDate} from './metricool-public-refresh-20261206.mjs';
+import {refreshReviewedInstagram} from './metricool-meta-refresh-20261214.mjs';
 
 const copy={
  he:['פוסטים בולטים והשפעה לאורך השנים','מה פרסמתי, איך הקהל הגיב, ואילו סיפורים עברו לעמודים אחרים.','לכל הפרסומים והמדדים','הפרסומים הבולטים עם נתונים','לארכיון ומסננים','חיפוש לפי כותרת','כל הפלטפורמות','כל סוגי הפרסום','מקורי','הפצה חיצונית','עוד פרסומים','לפתיחה במקור','צילומי מצב, לא מדדים חיים ולא ספירה של אנשים ייחודיים. לא מחברים צפיות בין פלטפורמות.','YouTube: פלייליסט ההעלאות הציבוריות. TikTok: פוסטים שנמצאו דרך חשבון אחד ב־2026. פייסבוק ואינסטגרם: מקורות ציבוריים שנאספו עד כה, לא כל החשבונות או השנים.','אין מדד מאומת לפרסום','צפיות','לייקים','תגובות','שיתופים','שמירות','תגובות־רגש','צילומי מצב לפרסום','פתיחת רשימת הפרסומים','אין התאמות','פרסומים','המסע המלא','ציר ההשפעה','הפרסומים לא נטענו. אפשר לנסות שוב או לפתוח את המקורות.'],
@@ -386,7 +387,7 @@ export function viralSelection(rows){
  const add=r=>{if(r?.media?.embed)output.set(r.platform+':'+r.id,r)};
  // External creator view counts are explicitly separate from owned publications.
  for(const r of rows.filter(r=>!r.owner&&r.platform==='YouTube'&&r.metrics?.views>0).sort((a,b)=>b.metrics.views-a.metrics.views).slice(0,2))add(r);
- for(const [p,k] of [['TikTok','views'],['YouTube','views'],['Instagram','plays'],['Facebook','views'],['Facebook','reactions'],['Instagram','likes']]){
+ for(const [p,k] of [['TikTok','views'],['YouTube','views'],['Instagram','plays'],['Instagram','views'],['Facebook','views'],['Facebook','reactions'],['Instagram','likes']]){
   for(const r of rows.filter(r=>r.platform===p&&(p!=='YouTube'||r.owner)&&r.media?.embed&&r.metrics?.[k]>0&&r.asOf&&r.source).sort((a,b)=>b.metrics[k]-a.metrics[k]).slice(0,3))add(r);
  }
  return [...output.values()];
@@ -538,7 +539,7 @@ export async function installImpactLibrary(out){
   const snapshot=snapshotDate;
   const corpus=await read('social-corpus-20260918.json');
   const interviewEvidence=JSON.parse(await fs.readFile(new URL('../knowledge/youtube-interview-observations-20261207.json',import.meta.url),'utf8'));
-  const initialRows=mergeInterviewObservations(compileImpact(refreshPublishedTikTok(records),corpus.moments),interviewEvidence.records);
+  const initialRows=mergeInterviewObservations(compileImpact(refreshPublishedTikTok(records),corpus.moments),interviewEvidence.records).map(refreshReviewedInstagram);
   const ledger=(await read('master-public-record-20260918.json')).records;
   const meta=collectMetaStandouts(initialRows,ledger);
   const cross=collectCrossMedia(initialRows,corpus.moments,ledger);
