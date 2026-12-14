@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {contextualRoutes,buildAtlas,publicUrl,playerFor,withoutAtlasOriginals,isPubliclyExposable,allowedMetrics} from './publication-atlas-build.mjs';
+import {contextualRoutes,buildAtlas,publicUrl,playerFor,withoutAtlasOriginals,isPubliclyExposable,allowedMetrics,ledgerRelationship} from './publication-atlas-build.mjs';
 const social=JSON.parse(fs.readFileSync('knowledge/social-corpus-20260918.json','utf8'));
 const master=JSON.parse(fs.readFileSync('knowledge/master-public-record-20260918.json','utf8'));
 test('source URLs and player endpoints are constrained',()=>{
@@ -223,4 +223,24 @@ test('editorial posters link directly to approved original sources and never imp
   }
   const fixture=buildAtlas(social,master,'en');
   assert.match(fixture,/Editorial poster · not a screenshot/);
+});
+
+test('external publisher scope distinguishes ownership and preserves original-source safety gates',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const html=buildAtlas(social,master,locale);
+  const block=html.match(/<template data-ya-collection="external">([\s\S]*?)<\/template>/)?.[1];assert.ok(block);
+  assert.match(html,/data-ya-scope="external"/);
+  assert.match(block,/1236100457341531/);
+  assert.match(block,/u0uoy-903061791/);
+  assert.doesNotMatch(block,/<iframe/);
+  assert.doesNotMatch(block,/\/vepretski7\/videos\/715032976227492/);
+  const embeds=[...block.matchAll(/data-ya-play="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(embeds).size,embeds.length);
+ }
+});
+
+test('ledger relationship labels do not infer ownership for affiliated or associated accounts',()=>{
+ assert.equal(ledgerRelationship({relationship:'external host upload'}),'external');
+ assert.equal(ledgerRelationship({relationship:'owned Facebook video'}),'owned');
+ assert.equal(ledgerRelationship({relationship:'owned/associated dual-account reel'}),'unknown');
+ assert.equal(ledgerRelationship({relationship:'associated alternate-account reel'}),'unknown');
 });
