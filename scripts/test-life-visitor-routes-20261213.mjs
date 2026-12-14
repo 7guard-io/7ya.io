@@ -20,7 +20,7 @@ test('life album visitor navigation is present and usable in all four built loca
     for (const href of links.slice(1)) {
       assert.ok((await fs.stat(path.join('dist',href.slice(1),'index.html'))).isFile(),href);
     }
-    assert.ok(html.includes('life-media-route-20261213.css?v=10'),locale+': stale style URL');
+    assert.ok(html.includes('life-media-route-20261213.css?v=11'),locale+': stale style URL');
   }
 });
 
@@ -79,4 +79,17 @@ test('story cards retain original media and separate closed source details in al
     });
     reference??=signature;assert.deepEqual(signature,reference,locale+' source image or metric mismatch');
   }
+});
+
+test('three illustrated threads link every life lane to original media and related chapters',async()=>{
+ const order=['origin','service','starton','voice','impact','music','research','now'];
+ for(const locale of ['he','en','ru','ar']){
+  const h=await fs.readFile(path.join('dist',locale==='he'?'':locale,'index.html'),'utf8');
+  const nav=h.match(/<nav class="life-media-chapters life-thread-map"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);assert.equal((nav.match(/data-life-thread=/g)||[]).length,3);
+  assert.deepEqual([...nav.matchAll(/href="#life-media-(origin|service|starton|voice|impact|music|research|now)"/g)].map(x=>x[1]),order);
+  for(const m of nav.matchAll(/<img src="([^"]+)"/g))assert.ok((await fs.stat(path.join('dist',m[1].slice(1)))).isFile());
+  assert.equal((h.match(/<nav class="life-related"/g)||[]).length,8);
+  assert.ok(nav.includes('href="#life-media-stream"')&&nav.includes('href="#life-media-archive"'));
+ }
 });
