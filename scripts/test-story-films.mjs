@@ -161,7 +161,7 @@ test('editorial route guide connects 11 routes to verified local anchors and tas
  const {editorialRoutes:config}=await import('./editorial-route-coherence.mjs');
  const manifest=await json('data/public-media.json');
  for(const prefix of ['/','/en/','/ru/','/ar/'])for(const [route,c] of Object.entries(config)){
- const page=await read('dist'+prefix+route+'/index.html');const nav=page.match(/<nav class="iv-route-guide"[^>]*>[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,route+prefix);assert.equal(page.split('data-iv-route-guide').length,2);assert.ok(page.includes('/styles/story-films.css?v=5'));
+ const page=await read('dist'+prefix+route+'/index.html');const nav=page.match(/<nav class="iv-route-guide"[^>]*>[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,route+prefix);assert.equal(page.split('data-iv-route-guide').length,2);assert.equal(page.split('data-iv-reader-tools').length,2);assert.ok(page.includes('/styles/story-films.css?v=5'));
  for(const [target] of c.links){const href=target.startsWith('/')?(prefix==='/'?'':prefix.slice(0,-1))+target:'#'+target;assert.ok(nav.includes('href="'+href+'"'),href);if(!target.startsWith('/'))assert.ok(page.includes('id="'+target+'"'));}
  if(c.first){const film=page.indexOf('id="story-films"');assert.ok(page.indexOf('id="'+c.first+'"')<film,route+' primary before films');}
  if(c.photo){const r=manifest.records.find(x=>x.id===c.photo);assert.ok(page.includes('data-iv-context-image="'+r.id+'"'));assert.ok(page.includes('src="'+r.src+'"'));assert.ok(page.includes('href="'+r.source+'"'));assert.ok((await readFile('dist'+r.src)).length>0);}

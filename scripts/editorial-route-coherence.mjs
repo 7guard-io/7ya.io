@@ -368,7 +368,8 @@ export async function installEditorialRouteCoherence(out){
     if(config.first&&!first)throw Error('Primary section not top-level '+file);
     const rest=body.slice(intro.end);
     const after=first?rest.slice(0,first.start-intro.end)+rest.slice(first.end-intro.end):rest;
-    const next=body.slice(0,intro.start)+hero+nav+(first?body.slice(first.start,first.end):'')+after;
+    const tools=body.includes('data-iv-reader-tools')?'':'<div class="iv-reader-tools" data-iv-reader-tools></div>';
+    const next=body.slice(0,intro.start)+hero+nav+tools+(first?body.slice(first.start,first.end):'')+after;
     page=page.replace(main[0],()=>main[1]+next+'</main>');
     if(!page.includes('/styles/story-films.css?v=5'))page=page.replace('</head>','<link rel="stylesheet" href="/styles/story-films.css?v=5"></head>');
     await writeFile(file,page,'utf8');
