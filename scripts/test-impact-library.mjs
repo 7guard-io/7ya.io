@@ -425,3 +425,25 @@ test('reviewed source recovery joins the existing index without new counters or 
   assert.ok(html.includes(fb.url));
  }
 });
+
+
+test('discussion archive includes every eligible dated positive comment count once, excluding highlights',async()=>{
+ const {discussionArchive,discussionArchivePanel,conversationLeaders,mergeVisualRows,collectMetaStandouts,collectEchoGroups}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const p=projectRegistries(await read('master-public-record-20260918.json'),corpus);
+ const base=compileImpact(dump.records,p.social.moments);
+ const rows=mergeVisualRows(base,collectMetaStandouts(base,p.master.records),collectEchoGroups(p.social.moments,p.master.records));
+ const leaders=conversationLeaders(rows,p.social.moments).flatMap(g=>g.records);
+ const key=r=>r.platform+':'+r.id;
+ const excluded=new Set(leaders.map(key));
+ const expected=rows.filter(r=>['Facebook','Instagram','TikTok','YouTube','LinkedIn'].includes(r.platform)&&directPost(r.url)?.[0]===r.platform&&directPost(r.url)?.[1]===r.id&&r.asOf&&r.source&&Number.isSafeInteger(r.metrics?.comments)&&r.metrics.comments>0&&!excluded.has(key(r)));
+ const groups=discussionArchive([...rows,...rows],leaders),actual=groups.flatMap(g=>g.records);
+ assert.ok(actual.length>0);
+ assert.deepEqual(actual.map(key).sort(),[...new Set(expected.map(key))].sort());
+ for(const l of ['he','en','ru','ar']){
+  const html=discussionArchivePanel(rows,p.social.moments,l,Array(28).fill('source'));
+  assert.ok(html.includes('id="discussion-archive"'));
+  assert.equal((html.match(/<article>/g)||[]).length,actual.length);
+  assert.doesNotMatch(html,/<iframe/);
+ }
+});
