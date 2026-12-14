@@ -251,6 +251,7 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   assert.deepEqual(newReleases.map(r=>r.id).sort(),newReleaseIds.slice().sort());
   assert.deepEqual(newVideos.map(r=>r.id).sort(),newVideoIds.slice().sort());
   assert.ok(newVideos.every(r=>r.chapter==='starton'&&!r.image&&r.player));
+  assert.ok(newReleases.filter(r=>r.platform==='YouTube').every(r=>r.image&&r.player==='https://www.youtube-nocookie.com/embed/'+r.id),'Reviewed YouTube covers must also have opt-in original playback');
   assert.ok(newReleases.filter(r=>r.platform==='Spotify').every(r=>r.image.startsWith('https://image-cdn-fa.spotifycdn.com/image/')&&!r.player));
   const malformed=reviewed.filter(r=>r.platform==='Spotify').map(r=>({...r,image:'https://example.invalid/image/ab67616d00001e021f87fa0a36a8eccd9640cc82'}));
   assert.equal(selectAdditionalPublications(malformed,new Set()).length,0);
@@ -260,7 +261,8 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
     for(const id of [...newReleaseIds,...newVideoIds])assert.ok(rendered.includes('data-life-publication="'+id+'"'),locale+' '+id);
     assert.doesNotMatch(rendered,/<iframe\b/);
   }
-  assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id&&!r.image));
+  const promotedFilmIds=new Set(['weuWv0tBt1U','ZRrVRuSF4cA','s2cFUpNkVkI','RNWrGvipAqY','M25mWyG7TLg']);
+  assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id && (promotedFilmIds.has(r.id)?r.image==='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg':!r.image)), 'Only explicitly reviewed thematic films may have source-matched provider thumbnails');
   const all=[...initial,...distribution,...further];
   assert.ok(initial.length>=13,'Reviewed release coverage must not regress');
   assert.ok(distribution.filter(r=>r.platform==='Facebook').length>=7,'Facebook expansion must not regress');
