@@ -79,6 +79,20 @@ export const editorialRoutes={
         "أبرز اللحظات"
       ],
       [
+        "facebook-name-discovery",
+        "פייסבוק",
+        "Facebook",
+        "Facebook",
+        "فيسبوك"
+      ],
+      [
+        "impact-browser",
+        "חיפוש וסינון",
+        "Search & filter",
+        "Поиск и фильтры",
+        "البحث والتصفية"
+      ],
+      [
         "external-echoes",
         "הדים חיצוניים",
         "External coverage",
@@ -272,6 +286,20 @@ export const editorialRoutes={
         "Screening room",
         "Кинозал",
         "قاعة العرض"
+      ],
+      [
+        "facebook-name-discovery",
+        "פייסבוק",
+        "Facebook",
+        "Facebook",
+        "فيسبوك"
+      ],
+      [
+        "impact-browser",
+        "חיפוש וסינון",
+        "Search & filter",
+        "Поиск и фильтры",
+        "البحث والتصفية"
       ],
       [
         "original-standouts-gallery",
