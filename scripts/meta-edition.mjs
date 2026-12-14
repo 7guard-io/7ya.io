@@ -7,6 +7,73 @@ import {reviewedMetaSocialRecords} from './metricool-meta-refresh-20261214.mjs';
 import {allowedMetrics,isPubliclyExposable} from './public-projection-policy.mjs';
 
 const edition=JSON.parse(readFileSync(new URL('../knowledge/meta-edition-20261214.json',import.meta.url),'utf8'));
+// Exact reviewed public URLs matched to Metricool reach observations, 2026-12-14.
+const reachByUrl=new Map(Object.entries({
+  "https://www.instagram.com/p/Dgp75nOAEIm/": 406,
+  "https://www.instagram.com/p/Dgf3j3dgFRp/": 113,
+  "https://www.instagram.com/p/DgDJT8jALdI/": 152,
+  "https://www.instagram.com/reel/Dg3YGaSgJmK/": 182,
+  "https://www.instagram.com/reel/Dg2Iab3AIhK/": 470,
+  "https://www.instagram.com/reel/Dgj3QvGgGRu/": 245,
+  "https://www.instagram.com/reel/DgcQIpvg5hd/": 257,
+  "https://www.instagram.com/reel/DgZcZ3TAUN7/": 295,
+  "https://www.instagram.com/reel/DgVQSeZgk0y/": 284,
+  "https://www.instagram.com/reel/DgM8czTgwm7/": 329,
+  "https://www.instagram.com/reel/DgKcsCFg28G/": 170,
+  "https://www.instagram.com/reel/DgJ5pbYg9F-/": 3207,
+  "https://www.instagram.com/reel/DgJwndRg9Wj/": 284,
+  "https://www.instagram.com/reel/DgHns9Tgp9M/": 250,
+  "https://www.instagram.com/reel/DgCSkaOA4Mq/": 264,
+  "https://www.instagram.com/reel/DgCOKWcABvz/": 280,
+  "https://www.instagram.com/reel/DgAqYq3gBHX/": 331,
+  "https://www.instagram.com/reel/Df9PyhwgTAu/": 264,
+  "https://www.instagram.com/reel/Df9NTA9gJ9F/": 316,
+  "https://www.instagram.com/reel/Dfq3FNEgg5V/": 3510,
+  "https://www.instagram.com/reel/DfnaL08gH60/": 542,
+  "https://www.instagram.com/reel/Dfm6CLBAAhN/": 676,
+  "https://www.instagram.com/reel/DfmpPK_AJCW/": 596,
+  "https://www.instagram.com/reel/Dfjayb-gjsw/": 450,
+  "https://www.instagram.com/reel/DfiZVbHgrEZ/": 409,
+  "https://www.instagram.com/reel/DfiJCV-A01K/": 381,
+  "https://www.instagram.com/reel/Dfh61AxAOD4/": 331,
+  "https://www.instagram.com/reel/DfhKXphga_e/": 381,
+  "https://www.instagram.com/reel/Dfg2NtaAkW1/": 387,
+  "https://www.instagram.com/reel/Dff2BdZALUe/": 365,
+  "https://www.instagram.com/reel/DfefVAdgRHW/": 354,
+  "https://www.instagram.com/reel/DfcuF9ZgRUp/": 393,
+  "https://www.instagram.com/reel/Dfb5TtkgbzU/": 471,
+  "https://www.instagram.com/reel/DfZ4JnBg_0Q/": 385,
+  "https://www.instagram.com/reel/DfZteNqAR1n/": 672,
+  "https://www.instagram.com/reel/DfXJfMjgm95/": 3975,
+  "https://www.instagram.com/reel/DfViLx7g1pR/": 336,
+  "https://www.instagram.com/reel/DfVaLDrgnY-/": 429,
+  "https://www.instagram.com/reel/DfRj4lUg49h/": 483,
+  "https://www.instagram.com/reel/DfQMcHYAMH-/": 401,
+  "https://www.instagram.com/reel/DfO0CF6gvqj/": 367,
+  "https://www.instagram.com/reel/DfEpqUjgapt/": 365,
+  "https://www.instagram.com/reel/De83iAzAcj4/": 208,
+  "https://www.instagram.com/reel/De6-167AwKk/": 237,
+  "https://www.instagram.com/reel/De37_-gArjg/": 428,
+  "https://www.instagram.com/reel/De30RRWgssv/": 1345,
+  "https://www.instagram.com/reel/De3hEU7gHXn/": 343,
+  "https://www.instagram.com/reel/DezUjM5gGs0/": 248,
+  "https://www.instagram.com/reel/DeyvxNvgOum/": 392,
+  "https://www.instagram.com/reel/DeqqNuYgLsQ/": 255,
+  "https://www.instagram.com/reel/Deox9OaAZLp/": 235,
+  "https://www.instagram.com/reel/DejCjyUg4RQ/": 308,
+  "https://www.instagram.com/reel/DegRL-TguQF/": 215,
+  "https://www.instagram.com/reel/DecAld4A56Q/": 256,
+  "https://www.instagram.com/reel/DebbwObg72d/": 279,
+  "https://www.facebook.com/1154042590758814/posts/1154023744094032": 0,
+  "https://www.facebook.com/1154042590758814/posts/1150659071097166": 24,
+  "https://www.facebook.com/reel/2267511497357671/": 0,
+  "https://www.facebook.com/reel/3646539715498583/": 0,
+  "https://www.facebook.com/reel/569729015472071/": 0,
+  "https://www.facebook.com/reel/1328997451715653/": 0,
+  "https://www.facebook.com/reel/631814719640642/": 0
+}));
+const reachObservation=url=>reachByUrl.has(url)?{reach:reachByUrl.get(url),as_of:'2026-12-14',source:'Metricool'}:null;
+const reachLabels={he:'חשבונות שהגיעו אליהם',en:'accounts reached',ru:'охваченных аккаунтов',ar:'حسابات تم الوصول إليها'};
 const languages=['he','en','ru','ar'];
 const topics=['initiative','civic','music','dance','day'];
 const links={
@@ -62,7 +129,7 @@ export function canonicalMetaRecords(){
   seen.add(r.url);
   records.push({id:r.id,platform:r.platform,title:r.title,url:r.url,date:r.date,publisher:r.publisher,
    owned:r.owned===true,kind:r.kind,theme:r.theme,metrics:allowedMetrics(r.metrics),metric_as_of:r.metric_as_of,
-   metric_source:r.metric_source,archive_only:false,source_class:'public-url'});
+   metric_source:r.metric_source,archive_only:false,source_class:'public-url',...(reachObservation(r.url)?{reach_observation:reachObservation(r.url)}:{})});
  }
  return records.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
 }
@@ -141,11 +208,13 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
     const {views,impressions,comments}=r.metrics;
     const measure=views??impressions;
     const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
+    const reach=reachObservation(r.url);
+    const reachLine=reach?'<p class="me-reach">'+fmt.format(reach.reach)+' '+reachLabels[locale]+' · <time dir="ltr">'+reach.as_of+'</time></p>':'';
     const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
     const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
     return '<article data-social-item="'+r.id+'" data-me-platform="'+esc(r.platform)+'"'+(hero?'':' class="me-native-card"')+'>'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
-      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+
+      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+reachLine+
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
       '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
   }
