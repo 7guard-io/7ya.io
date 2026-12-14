@@ -41,17 +41,17 @@ test('three new visually reviewed public previews join the existing archive once
 test('public Meta selection keeps StartOn separate and deduplicates by native ID', async () => {
   const {metaEdition,mergeMetaEdition}=await import('./meta-edition.mjs');
   const selected=metaEdition();
-  assert.equal(selected.length,57);
+  assert.equal(selected.length,59);
   assert.equal(selected.filter(r=>r.platform==='Instagram'&&r.owner).length,52);
-  assert.equal(selected.filter(r=>r.publisher==='StartOn · Facebook'&&!r.owner).length,5);
-  assert.equal(new Set(selected.map(r=>r.url)).size,57);
+  assert.equal(selected.filter(r=>r.publisher==='StartOn · Facebook'&&!r.owner).length,7);
+  assert.equal(new Set(selected.map(r=>r.url)).size,59);
   const added=selected.find(r=>r.id==='Dg2Iab3AIhK');
   assert.equal(added.topic,'day');
   assert.deepEqual(added.metrics,{views:811,likes:8,comments:2,shares:0,saves:1});
   assert.ok(!selected.some(r=>r.id==='Dg0Fm5YgQN5'));
   const previous={...selected[0],title:'Existing entry',url:selected[0].url+'/'};
   const merged=mergeMetaEdition([previous]);
-  assert.equal(merged.length,57);
+  assert.equal(merged.length,59);
   assert.ok(merged.includes(previous));
   assert.deepEqual(mergeMetaEdition(merged),merged);
   for(const r of selected){
@@ -67,7 +67,7 @@ test('public Meta selection keeps StartOn separate and deduplicates by native ID
 test('all four locales keep the full collection on media and opt-in previews on themed pages',async()=>{
   const {renderMetaEdition,metaEdition}=await import('./meta-edition.mjs');
   for(const l of ['he','en','ru','ar']){
-    for(const [route,count] of Object.entries({'':3,media:60,articles:2,starton:2})){
+    for(const [route,count] of Object.entries({'':3,media:62,articles:2,starton:4})){
       const html=renderMetaEdition(l,route);
       assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
       assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
@@ -92,9 +92,9 @@ test('shared Meta adapter updates exact owned Instagram records without changing
 test('canonical Meta JSON catalog is unique, explicit, and shared by all locale views',async()=>{
  const {canonicalMetaRecords,buildMetaPublicCatalog,renderMetaEdition}=await import('./meta-edition.mjs');
  const catalog=buildMetaPublicCatalog();assert.equal(catalog.complete_history,false);assert.equal(catalog.live,false);
- assert.deepEqual(catalog.counts,{records:60,instagram:55,facebook_starton:5,owned:55});
+ assert.deepEqual(catalog.counts,{records:62,instagram:55,facebook_starton:7,owned:55});
  assert.deepEqual(catalog.records,canonicalMetaRecords());
- assert.equal(new Set(catalog.records.map(r=>r.url)).size,60);
+ assert.equal(new Set(catalog.records.map(r=>r.url)).size,62);
  assert.ok(catalog.records.every(r=>r.metric_as_of&&r.metric_source&&r.archive_only===false));
  assert.ok(catalog.records.filter(r=>r.platform==='Facebook').every(r=>r.owned===false&&r.publisher==='StartOn · Facebook'));
  assert.doesNotMatch(JSON.stringify(catalog),/Dflv_QUgLkL|access_token|private_note|cdn/);

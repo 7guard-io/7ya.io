@@ -149,7 +149,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
       '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
   }
-  const leads=ids.map(id=>card(items.find(r=>r.id===id),true)).join('');
+  const leads=ids.map(id=>card(items.find(r=>r.id===id),true)).join('')+(route==='starton'?['631814719640642','1328997451715653'].map(id=>card(items.find(r=>r.id===id))).join(''):'');
   const groups=isMedia?topics.map((topic,i)=>{
     const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id));
     if(!list.length)return '';

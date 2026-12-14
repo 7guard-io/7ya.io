@@ -459,7 +459,8 @@ test('external publisher gallery uses exact source embeds and preserves unavaila
  const ledger=(await read('master-public-record-20260918.json')).records;
  for(const l of ['he','en','ru','ar']){
   const html=externalPublisherPanel(corpus.moments,ledger,l,Array(28).fill('source'));
-  assert.equal((html.match(/data-yi-embed=/g)||[]).length,3);
+  assert.equal((html.match(/data-yi-embed=/g)||[]).length,7);
+  for(const id of ['1001988224363397','731638290351809','751802867623766','DNh3rQfsVMJ'])assert.ok(html.includes(id),id);
   assert.ok(html.includes('1236100457341531'));
   assert.ok(html.includes('CsnfS5WoSw8'));
   assert.ok(html.includes('10153274636619662'));

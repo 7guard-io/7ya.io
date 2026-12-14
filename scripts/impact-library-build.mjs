@@ -571,15 +571,20 @@ export function externalPublisherPanel(corpus,ledger,l,c){
   ['facebook-russian-identity-statusim-2023','סטטוסים מצייצים',false],
   ['instagram-russian-identity-statusim','סטטוסים מצייצים · Instagram',false],
   ['DMG-159','סטטוסים מצייצים · Facebook Video',false],
-  ['facebook-hazinor-legacy-hit','הצינור',true]
+  ['facebook-hazinor-legacy-hit','הצינור',true],
+  ['DMG-300','Fredi Moskovich',false],
+  ['DMG-308','Dennis Charkov',false],
+  ['DMG-170','Kostya Kolganov',false],
+  ['DMG-171','The Show Room Industry · Instagram',false]
  ];
  const byId=new Map([...ledger,...corpus].map(r=>[r.id,r]));
  const items=selected.flatMap(([id,publisher,sourceOnly])=>{
   const r=byId.get(id),p=r&&directPost(r.url);
   if(!p||r.archive_only||!(r.owned===false||/^external\b/.test(r.relationship||'')))return [];
+  const reviewed=['DMG-300','DMG-308','DMG-170','DMG-171'].includes(id);
   const row={platform:p[0],id:p[1],url:p[2],title:r.title,publisher,owner:false,sourceOnly,date:/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date||'')?r.date:null};
   if(!sourceOnly&&!playerFor(row.url))return [];
-  return [card(row,l,c).replace('</article>',()=> (sourceOnly?'<p class="yi-meta">'+esc(t[2])+'</p>':'')+'</article>')];
+  return [card(row,l,c).replace('</article>',()=> (sourceOnly?'<p class="yi-meta">'+esc(t[2])+'</p>':reviewed?'<p class="yi-meta">'+esc(({he:'תצוגת מקור נבדקה · נגינה מלאה לא אומתה',en:'Source preview reviewed · full playback unverified',ru:'Превью проверено · воспроизведение не подтверждено',ar:'تمت مراجعة معاينة المصدر · التشغيل الكامل غير مؤكد'})[l])+' · <time>2026-12-14</time></p>':'')+'</article>')];
  });
  return '<section id="external-publisher-media" class="yi" aria-labelledby="external-publisher-title"><h3 id="external-publisher-title">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><div class="yi-grid">'+items.join('')+'</div></section>';
 }
