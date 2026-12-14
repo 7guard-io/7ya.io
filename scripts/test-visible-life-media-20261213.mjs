@@ -53,6 +53,17 @@ test('documentary media is outside the collapsed archive in all four languages',
     for (const name of ['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json','master-public-record-20260918.json','verified-public-media-20261204.json','impact-public-posts-20261205.json']) {
       await fs.writeFile(path.join(root,'knowledge',name),JSON.stringify({records:[]}));
     }
+    // Use real reviewed public records to exercise the complete generated lane, not only selectors.
+    const releaseIds=['DUtryxIDLQ2','DZxDp1UAO0k','4LjSps93LnMe1c1uYIfb2L','6Lay9tA6tw7YeCAuighg9L','1724569427'];
+    const videoIds=['2Z0dnj9eWa4','1Ml7kPWNU7w','c6ueWxKXNg0'];
+    for(const [name,ids] of [
+      ['reviewed-media-chapters-20261208.json',releaseIds],
+      ['reviewed-public-media-expansion-20261208.json',releaseIds],
+      ['impact-public-posts-20261205.json',videoIds]
+    ]){
+      const real=JSON.parse(await fs.readFile(path.join(cwd,'knowledge',name),'utf8')).records;
+      await fs.writeFile(path.join(root,'knowledge',name),JSON.stringify({records:real.filter(row=>ids.includes(row.id))}));
+    }
     await fs.writeFile(path.join(root,'knowledge','social-corpus-20260918.json'),JSON.stringify({moments:[{id:'facebook-russian-identity-statusim-2023',title:'Public source fixture',platform:'Facebook',url:'https://www.facebook.com/example/posts/12345',owned:false,archive_only:false},{id:'facebook-left-police-20230701',title:'Private source fixture',platform:'Facebook',url:'https://www.facebook.com/example/posts/67890',owned:true,archive_only:true}]}));
     process.chdir(root);
     await installLifeMediaRoute(output);
@@ -79,6 +90,19 @@ test('documentary media is outside the collapsed archive in all four languages',
         assert.equal(html.split('src="/assets/'+asset+'"').length-1,1);
       }
       assert.match(html,/data-life-publication="facebook-russian-identity-statusim-2023"/);
+      for(const [lane,ids] of [
+        ['music',['4LjSps93LnMe1c1uYIfb2L','6Lay9tA6tw7YeCAuighg9L','1724569427']],
+        ['impact',['DUtryxIDLQ2','DZxDp1UAO0k']],
+        ['starton',videoIds]
+      ]){
+        const chapter=html.split('id="life-media-'+lane+'"')[1]?.split('</section>')[0];
+        assert.ok(chapter,locale+' '+lane);
+        for(const id of ids){
+          assert.ok(chapter.includes('data-life-publication="'+id+'"'),locale+' '+id+' must appear in its visible chapter');
+          assert.equal(html.split('data-life-publication="'+id+'"').length-1,1,locale+' '+id+' must occur only once');
+        }
+        assert.doesNotMatch(chapter,/<iframe\b/);
+      }
       assert.doesNotMatch(html,/Private source fixture/);
       assert.match(html,/<span data-ya-original lang="en" dir="auto">Public source fixture<\/span>/);
       assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
