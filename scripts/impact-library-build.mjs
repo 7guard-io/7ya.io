@@ -312,9 +312,9 @@ const mediaCopy={
 };
 const mediaIds=[
  ['linkedin-starton-20260913','linkedin-supernoah-20260909','linkedin-founder-led-20260701'],
- ['DMG-099','DMG-350'],
- ['DMG-016','DMG-175'],
- ['DMG-103','DMG-024','spotify-life-episode-20240101']
+ ['DMG-099','DMG-350','DMG-117','DMG-118'],
+ ['DMG-016','DMG-175','DMG-087','DMG-089','DMG-093'],
+ ['DMG-103','DMG-024','spotify-life-episode-20240101','DMG-020']
 ];
 const mediaHost=new Set(['www.linkedin.com','holon.mynet.co.il','www.zman.co.il','www.youtube.com','mindset.org.il','open.spotify.com']);
 export function collectCrossMedia(rows,corpus,ledger){
@@ -345,7 +345,7 @@ const echoCopy={
  ar:['عندما تنتشر القصة','منشورات مرتبطة بالموضوع؛ ترتيبها لا يثبت مسار المشاركة الفعلي.','الأبوّة — الشبكات والصحافة','StartOn — قصة في الإعلام','الموسيقى — تعاون ونشر خارجي','مقالاتي','مؤشرات الناشر الخارجي، لا حسابي','خريطة الانتشار','لقطة تاريخية','المؤشرات غير متاحة']
 };
 const echoGroups=[
- ['facebook-fatherhood-statusim','instagram-fatherhood-statusim-20230220','DMG-101'],
+ ['facebook-fatherhood-statusim','instagram-fatherhood-statusim-20230220','DMG-101','DMG-035'],
  ['DMG-100','DMG-099','DMG-098','DMG-016','DMG-103'],
  ['DMG-001','DMG-022','DMG-171','DMG-170','DMG-331'],
  ['DMG-117','DMG-118']
