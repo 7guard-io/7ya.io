@@ -724,7 +724,7 @@ const streamScenes = [
     ru: ['Америка · открытое пространство', 'Архив хранит места, где история получила дистанцию.'],
     ar: ['أمريكا · مساحة مفتوحة', 'يحفظ الأرشيف أيضاً الأماكن التي اكتسبت فيها القصة مسافة.']
   }),
-  streamItem('origin', '/assets/us-archive-20261209/times-square-761.webp', '/media/', 'US ARCHIVE · PUBLIC ASSET', {
+  streamItem('service', '/assets/us-archive-20261209/times-square-761.webp', '/journey/#us-archive', 'US ARCHIVE · PUBLIC ASSET', {
     he: ['אמריקה · עיר בתנועה', 'פריים שמוסיף קנה מידה למסע האישי.'],
     en: ['America · a city in motion', 'A frame that adds scale to the personal journey.'],
     ru: ['Америка · город в движении', 'Кадр, который добавляет масштаба личному пути.'],
@@ -1240,6 +1240,127 @@ export function placeVisibleLifeMediaRoute(html, routeMarkup, locale) {
   if(markerIndex<0)throw new Error('Life media route missing archive marker for '+locale);
   return html.slice(0,markerIndex)+routeMarkup+html.slice(markerIndex);
 }
+// Only explicitly listed, already-redacted public exhibits may be promoted.
+const achievementScenes = [
+  [
+    "achievement-20261210-1",
+    "academic-results.png",
+    "research",
+    [
+      "סיום לימודי תואר ראשון · 2021",
+      "Undergraduate results · 2021",
+      "Итоги бакалавриата · 2021",
+      "نتائج البكالوريوس · 2021"
+    ]
+  ],
+  [
+    "academic-reference",
+    "academic-reference.webp",
+    "research",
+    [
+      "המלצה אקדמית · 2022",
+      "Academic reference · 2022",
+      "Академическая рекомендация · 2022",
+      "توصية أكاديمية · 2022"
+    ]
+  ],
+  [
+    "academic-courses-1",
+    "academic-courses-1.webp",
+    "research",
+    [
+      "גיליון קורסים · חלק 1",
+      "Course results · part 1",
+      "Оценки по курсам · часть 1",
+      "نتائج المساقات · الجزء الأول"
+    ]
+  ],
+  [
+    "academic-courses-2",
+    "academic-courses-2.webp",
+    "research",
+    [
+      "גיליון קורסים · חלק 2",
+      "Course results · part 2",
+      "Оценки по курсам · часть 2",
+      "نتائج المساقات · الجزء الثاني"
+    ]
+  ],
+  [
+    "jolt-dm",
+    "jolt-dm.webp",
+    "now",
+    [
+      "הכשרת שיווק דיגיטלי · 2023",
+      "Digital marketing training · 2023",
+      "Обучение цифровому маркетингу · 2023",
+      "تدريب التسويق الرقمي · 2023"
+    ]
+  ],
+  [
+    "jolt-meta",
+    "jolt-meta.webp",
+    "now",
+    [
+      "הכשרת Meta Ads · 2023",
+      "Meta Ads training · 2023",
+      "Обучение Meta Ads · 2023",
+      "تدريب Meta Ads · 2023"
+    ]
+  ],
+  [
+    "jolt-google",
+    "jolt-google.webp",
+    "now",
+    [
+      "הכשרת Google Ads · 2023",
+      "Google Ads training · 2023",
+      "Обучение Google Ads · 2023",
+      "تدريب Google Ads · 2023"
+    ]
+  ],
+  [
+    "achievement-20261210-3",
+    "municipal-role.webp",
+    "service",
+    [
+      "תיעוד תפקיד בעיריית הרצליה",
+      "Herzliya municipal role record",
+      "Подтверждение должности в муниципалитете Герцлии",
+      "توثيق الوظيفة في بلدية هرتسليا"
+    ]
+  ],
+  [
+    "achievement-20261210-2",
+    "professional-recommendation.webp",
+    "service",
+    [
+      "המלצה מקצועית · 2024",
+      "Professional reference · 2024",
+      "Профессиональная рекомендация · 2024",
+      "توصية مهنية · 2024"
+    ]
+  ]
+];
+const achievementNote = ['קטע ציבורי ממסמך מקורי; פרטים מזהים הושמטו','Public excerpt from an original record; identifiers omitted','Публичный фрагмент оригинала; идентификаторы удалены','مقتطف عام من مستند أصلي؛ حُذفت بيانات التعريف'];
+export async function collectAchievementScenes(output, registry, existingImages=new Set()) {
+  if(registry?.classification!=='PUBLIC_REDACTED_EXCERPTS'||!Array.isArray(registry.records))return [];
+  const result=[], seenHashes=new Set(), seenImages=new Set(existingImages);
+  for(const [id,name,chapter,titles] of achievementScenes){
+    const image='/assets/achievement-evidence-20261210/'+name;
+    const matches=registry.records.filter(r=>r.id===id);
+    if(matches.length!==1)continue;
+    const record=matches[0];
+    if(record.sourceLink!==image||record.status!=='DOCUMENTED'||!/^[a-f0-9]{64}$/.test(record.sha256||'')||seenHashes.has(record.sha256)||seenImages.has(image))continue;
+    if(!shouldCopyPublicSource(process.cwd(),path.join(process.cwd(),image.slice(1))))continue;
+    const bytes=await fs.readFile(path.join(output,image.slice(1))).catch(()=>null);
+    if(!bytes?.length||createHash('sha256').update(bytes).digest('hex')!==record.sha256)continue;
+    result.push({chapter,image,href:'https://7ya.io'+image,source:'7YA · Public redacted original excerpt',text:Object.fromEntries(locales.map((l,i)=>[l,[titles[i],achievementNote[i]]]))});
+    seenHashes.add(record.sha256);seenImages.add(image);
+  }
+  return result;
+}
+
 export async function installLifeMediaRoute(output) {
   const sourceStyle = path.join(process.cwd(), 'styles', styleName);
   const targetStyle = path.join(output, 'styles', styleName);
@@ -1258,6 +1379,11 @@ export async function installLifeMediaRoute(output) {
     routeScenes.push(item);
     existingSources.add(item.href);
     existingImages.add(item.image);
+  }
+  const usPortrait=streamScenes.find(item=>item.image==='/assets/us-archive-20261209/times-square-761.webp');
+  if(usPortrait&&!existingImages.has(usPortrait.image)&&shouldCopyPublicSource(process.cwd(),path.join(process.cwd(),usPortrait.image.slice(1)))){
+    const stat=await fs.stat(path.join(output,usPortrait.image.slice(1))).catch(()=>null);
+    if(stat?.isFile()&&stat.size>0){routeScenes.push(usPortrait);existingImages.add(usPortrait.image);existingSources.add(usPortrait.href);}
   }
   // Promote already approved original archival photographs into their life chapters.
   // The canonical record supplies the exact image, source, captions and credit.
@@ -1317,6 +1443,10 @@ export async function installLifeMediaRoute(output) {
     existingSources.add(record.source);
     promotedHashes.add(record.sha256);
   }
+  const achievementRegistry=await fs.readFile(path.join(process.cwd(),'data','achievement-evidence-20261210.json'),'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return null;throw error});
+  const restoredAchievements=await collectAchievementScenes(output,achievementRegistry,existingImages);
+  for(const scene of restoredAchievements){routeScenes.push(scene);existingImages.add(scene.image);existingSources.add(scene.href);}
+  console.log('LIFE_MEDIA_ACHIEVEMENTS: '+restoredAchievements.length+' verified public original excerpts');
   console.log('LIFE_MEDIA_VISIBLE_ORIGINALS: '+promotedHashes.size+' promoted canonical archival images');
   console.log('LIFE_MEDIA_THEMATIC: ' + (routeScenes.length - scenes.length) + ' additional source-linked frames');
   const sceneSources = new Set(routeScenes.map((scene) => scene.href).filter((href) => href.startsWith('http')));
