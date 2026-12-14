@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {canonicalMetaRecords} from './meta-edition.mjs';
 
 const INPUT = 'knowledge/social-corpus-20260918.json';
 const TIMEOUT_MS = Number(process.env.MEDIA_VERIFY_TIMEOUT_MS || 10000);
@@ -40,6 +41,14 @@ function parseHttpUrl(value) {
 }
 
 function classifyPlatform(url) {
+  const u=new URL(url);
+  if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port){
+    if(['instagram.com','www.instagram.com'].includes(u.hostname)&&/^\/(p|reel|tv)\/[\w-]+\/?$/.test(u.pathname))return 'instagram';
+    if(['facebook.com','www.facebook.com','m.facebook.com'].includes(u.hostname)){
+      if(/^\/(?:reel\/|[\w.-]+\/videos\/(?:[^/]+\/)?)(\d+)\/?$/.test(u.pathname))return 'facebook_video';
+      if(/^\/[\w.-]+\/(?:posts|photos)\/(?:[^/]+\/)?(?:\d+|pfbid[A-Za-z0-9]+)\/?$/.test(u.pathname))return 'facebook_post';
+    }
+  }
   return platformMatchers.find(([, pattern]) => pattern.test(url))?.[0] || null;
 }
 
@@ -47,6 +56,14 @@ function embedCheckUrl(platform, sourceUrl) {
   const encoded = encodeURIComponent(sourceUrl);
   if (platform === 'youtube' || platform === 'vimeo') {
     return `https://www.${platform}.com/api/oembed.json?url=${encoded}&format=json`;
+  }
+  const metaEndpoints={instagram:'instagram_oembed',facebook_post:'oembed_post',facebook_video:'oembed_video'};
+  if(Object.hasOwn(metaEndpoints,platform)){
+    const source=new URL(sourceUrl);
+    source.search='';source.hash='';
+    const endpoint=new URL('https://graph.facebook.com/v27.0/'+metaEndpoints[platform]);
+    endpoint.searchParams.set('url',source.href);
+    return endpoint.href;
   }
   // Spotify, SoundCloud and Podbean require provider-specific embed handling.
   // Preserve them as candidates; do not infer that a playable embed exists.
@@ -228,6 +245,11 @@ for (const record of corpus.moments) {
   if (source && classifyPlatform(source.href)) embeds.push({ id: record.id, url: source.href });
 }
 
+// Audit the same reviewed Meta catalog that is published on the site.
+for (const record of canonicalMetaRecords()) {
+  const source=parseHttpUrl(record.url);
+  if(source&&classifyPlatform(source.href))embeds.push({id:record.id,url:source.href});
+}
 const uniqueAssets = [...new Map(assets.map(item => [item.url, item])).values()];
 const uniqueEmbeds = [...new Map(embeds.map(item => [item.url, item])).values()];
 const [assetResults, embedResults] = await Promise.all([
@@ -273,7 +295,7 @@ const report = {
     'HTTP reachability is a point-in-time observation, not proof of ownership or archival durability.',
     'A 403, timeout, or blocked HEAD/GET is unverified, not proof that the asset is deleted.',
     'Ephemeral-host flags request human review; this script does not download or mirror assets.',
-    'Only YouTube and Vimeo oEmbed responses are currently validated; other providers remain candidates.'
+    'YouTube, Vimeo and supported public Meta URLs use oEmbed; other providers remain candidates. A valid oEmbed response is not proof of playback, ownership or permission to republish media.'
   ]
 };
 
