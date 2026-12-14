@@ -17,3 +17,15 @@ for(const lang of ['he','en','ru','ar'])for(const route of ['index.html','influe
  if(route==='index.html')assert.ok(html.indexOf('data-first-fold-life')<html.indexOf('id="generative-canon"'));
  });
 }
+
+import vm from 'node:vm';
+test('MASTER 7 runtime parses and keeps progress local',()=>{
+ const js=fs.readFileSync('dist/scripts/generative-canon-20261214.js','utf8');
+ assert.doesNotThrow(()=>new vm.Script(js));
+ assert.match(js,/7ya\.discovery\.v1/);
+ assert.match(js,/sources\.size>=7/);
+ assert.match(js,/state\.exported/);
+ assert.match(js,/localStorage\.setItem/);
+ assert.doesNotMatch(js,/\bfetch\s*\(|sendBeacon|XMLHttpRequest/);
+ assert.match(fs.readFileSync('dist/styles/generative-canon-20261214.css','utf8'),/\.gc-discovery-meter/);
+});
