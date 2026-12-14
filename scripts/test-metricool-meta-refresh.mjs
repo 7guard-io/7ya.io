@@ -77,3 +77,38 @@ test('all four locales keep the full collection on media and opt-in previews on 
     }
   }
 });
+
+test('Meta coverage distinguishes exact edition matches from pending rows and invalid links',async()=>{
+ const {auditMetaCoverage}=await import('./audit-meta-coverage.mjs');
+ const edition={items:[{type:'igReel',id:'Dg2Iab3AIhK',metrics:{views:811,likes:8,comments:2,shares:0,saves:1}}]};
+ const row=['20261212105427','18032623964877917','https://www.instagram.com/reel/Dg2Iab3AIhK/','2','8','470','1','0','812'];
+ const pending=[...row];pending[2]='https://www.instagram.com/reel/abcdefghijk/';
+ const invalid=[...row];invalid[2]='https://instagram.com.evil.example/reel/Dg2Iab3AIhK/';
+ const result=auditMetaCoverage(edition,[{connector:'IGRE',rows:[row,row,pending,invalid]}]);
+ assert.deepEqual(result.counts.IGRE,{returned:2,matched:1,unmatched:1,duplicates:1,invalid:1});
+ assert.deepEqual(result.approvedMetricDrift,[{type:'igReel',id:'Dg2Iab3AIhK',metric:'views',previous:811,observed:812}]);
+ assert.equal(result.coverageComplete,false);
+ assert.doesNotMatch(JSON.stringify(result),/abcdefghijk/);
+});
+test('Meta edition shows all present metrics, including zero, without relabeling views as impressions',async()=>{
+ const {renderMetaEdition}=await import('./meta-edition.mjs');
+ for(const locale of ['he','en','ru','ar']){
+  const html=renderMetaEdition(locale,'media');
+  const card=html.match(/<article data-social-item="Dg2Iab3AIhK">[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card,locale);
+  for(const key of ['views','likes','comments','shares','saves'])assert.ok(card.includes('data-meta-metric="'+key+'"'),locale+key);
+  assert.ok(!card.includes('data-meta-metric="impressions"'));
+ }
+});
+
+test('all 41 approved records expose observed reach independently of views and impressions',async()=>{
+ const {metaEdition,renderMetaEdition}=await import('./meta-edition.mjs');
+ const records=metaEdition();
+ assert.equal(records.filter(r=>Number.isSafeInteger(r.reach)&&r.reach>=0).length,41);
+ const reel=records.find(r=>r.id==='Dg2Iab3AIhK');
+ assert.equal(reel.reach,470);assert.equal(reel.metrics.views,811);
+ for(const locale of ['he','en','ru','ar']){
+  const html=renderMetaEdition(locale,'media');
+  assert.equal((html.match(/data-meta-metric="reach"/g)||[]).length,41);
+ }
+});

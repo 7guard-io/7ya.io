@@ -18,7 +18,7 @@ const links={
 // Facebook here is the StartOn page, separate from Igor's personal accounts.
 export function metaEdition(){
   const seen=new Set();
-  return edition.items.map(({id,type,date,topic,titles,metrics})=>{
+  return edition.items.map(({id,type,date,topic,titles,metrics,reach})=>{
     const page=type==='photo'||type==='fbReel';
     const platform=page?'Facebook':'Instagram';
     const keys=type==='photo'?['comments','impressions','reactions','shares']:
@@ -28,13 +28,14 @@ export function metaEdition(){
        ![1,4].includes(titles.length)||!titles.every(t=>typeof t==='string'&&t.trim())||
        new Date(date).toISOString().slice(0,10)!==date||date>edition.asOf||
        keys.join()!==Object.keys(metrics).sort().join()||
-       !Object.values(metrics).every(n=>Number.isSafeInteger(n)&&n>=0)) throw Error('Invalid Meta selection '+id);
+       !Object.values(metrics).every(n=>Number.isSafeInteger(n)&&n>=0)||
+       (reach!==undefined&&(!Number.isSafeInteger(reach)||reach<0))) throw Error('Invalid Meta selection '+id);
     seen.add(id);
     const url=links[type]+id+(type==='photo'?'':'/');
     const player=playerFor(url);
     if(!player?.social)throw Error('No approved player for '+id);
     return {id,platform,date,url,owner:!page,publisher:page?'StartOn · Facebook':'@igor.vepretski · Instagram',
-      title:titles[0],metrics,source:platform+' via Metricool',asOf:edition.asOf,
+      title:titles[0],metrics,...(reach!==undefined?{reach}:{}),source:platform+' via Metricool',asOf:edition.asOf,
       reviewScope:'Public embed preview and publisher, not full playback',previewDate:edition.asOf,
       media:{embed:player.url},topic,titles};
   });
@@ -86,14 +87,20 @@ export function renderMetaEdition(locale,route,items=metaEdition()){
   const isMedia=route==='media',ids=picks[route];
   function card(r,hero=false){
     const title=esc(r.titles[index]||r.title);
-    const {views,impressions,comments}=r.metrics;
-    const measure=views??impressions;
-    const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
-    const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
+    const labels={
+      he:{reach:'אנשים שנחשפו לפרסום',views:'צפיות',impressions:'חשיפות',comments:'תגובות',likes:'לייקים',reactions:'תגובות רגש',shares:'שיתופים',saves:'שמירות'},
+      en:{reach:'people reached',views:'views',impressions:'impressions',comments:'comments',likes:'likes',reactions:'reactions',shares:'shares',saves:'saves'},
+      ru:{reach:'охват',views:'просмотров',impressions:'показов',comments:'комментариев',likes:'лайков',reactions:'реакций',shares:'репостов',saves:'сохранений'},
+      ar:{reach:'أشخاص تم الوصول إليهم',views:'مشاهدة',impressions:'مرات الظهور',comments:'تعليق',likes:'إعجاب',reactions:'تفاعل',shares:'مشاركة',saves:'حفظ'}
+    }[locale];
+    const measures={...r.metrics,...(r.reach!==undefined?{reach:r.reach}:{})};
+    const caption=['views','impressions','reach','likes','reactions','comments','shares','saves']
+      .filter(key=>Object.hasOwn(measures,key)&&Number.isSafeInteger(measures[key])&&measures[key]>=0)
+      .map(key=>'<span data-meta-metric="'+key+'">'+fmt.format(measures[key])+' '+labels[key]+'</span>').join(' · ');
     const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
     return '<article data-social-item="'+r.id+'">'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
-      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+
+      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p class="me-metrics">'+caption+'</p>':'')+
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
       '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
   }
