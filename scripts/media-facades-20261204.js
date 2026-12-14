@@ -12,6 +12,7 @@
     const facebook=u.hostname==='www.facebook.com'&&u.pathname==='/plugins/video.php'&&u.searchParams.get('show_text')==='false'&&[...u.searchParams.keys()].length===2&&(/^https:\/\/www\.facebook\.com\/(vepretski|vepretski7)\/videos\/[0-9]+\/$/.test(u.searchParams.get('href')||'')||reviewedFacebookVideos.has(u.searchParams.get('href')))&&!u.hash;
     const tiktok=u.hostname==='www.tiktok.com'&&/^\/player\/v1\/[0-9]{19}$/.test(u.pathname)&&!u.search&&!u.hash;
     if(!oldPlayer&&!instagram&&!facebook&&!tiktok)return;
+    if(typeof card.dataset.contextFilmCard==='string'&&(u.hostname!=='www.youtube-nocookie.com'||!/^\/embed\/[A-Za-z0-9_-]{11}$/.test(u.pathname)||u.search||u.hash))return;
     // Embedding explicitly disabled by the owner (production browser audit, 2026-12-08).
     // Keep the existing original-source link; never open a known-dead player.
     if(u.hostname==='www.youtube-nocookie.com' && u.pathname==='/embed/hDcKJ46PBJ4'){
@@ -20,9 +21,9 @@
     }
     button.hidden=false;
     const playLabel=button.textContent;
-    const reel=card.closest('[data-human-reel]');
+    const reel=card.closest('[data-human-reel],[data-seven-context-films]');
     const close=()=>{
-      slot.replaceChildren();slot.hidden=true;button.setAttribute('aria-expanded','false');button.textContent=playLabel;
+      slot.replaceChildren();slot.hidden=true;button.setAttribute('aria-expanded','false');button.textContent=playLabel;if(typeof card.dataset.contextFilmCard==='string')button.setAttribute('aria-label',playLabel+' — '+card.dataset.sevenPlayerTitle);
       if(reel&&activeReels.get(reel)===close)activeReels.delete(reel);
     };
     button.addEventListener('click',()=>{
@@ -37,6 +38,7 @@
       slot.replaceChildren(iframe);slot.hidden=false;
       button.setAttribute('aria-expanded','true');
       button.textContent=button.dataset.sevenClose || playLabel;
+      if(typeof card.dataset.contextFilmCard==='string')button.setAttribute('aria-label',button.textContent+' — '+card.dataset.sevenPlayerTitle);
     });
   });
 })();

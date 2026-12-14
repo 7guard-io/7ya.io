@@ -229,3 +229,82 @@ console.log('V3_TOKENS_HERO: primitive ownership, opaque contrast and intrinsic 
   }
   console.log('RECOVERED_LIFE_JOURNEY: four locales, era filter, reset, handoffs and source poster passed');
 }
+
+/* Protect the thematic publication expansion: reviewed exact objects only. */
+{
+  const {selectAdditionalPublications,selectPublicDistribution,selectFurtherVideos,renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
+  const rows=name=>JSON.parse(fs.readFileSync(name,'utf8')).records;
+  const seen=new Set(rows('data/public-media.json').map(r=>r.source));
+  const reviewed=[...rows('knowledge/reviewed-media-chapters-20261208.json'),...rows('knowledge/reviewed-public-media-expansion-20261208.json')];
+  const initial=selectAdditionalPublications(reviewed,seen);
+  const ledger=rows('knowledge/master-public-record-20260918.json');
+  const verified=rows('knowledge/verified-public-media-20261204.json');
+  const prior=new Set([...seen,...initial.map(r=>r.href)]);
+  const distribution=selectPublicDistribution(ledger,verified,prior);
+  const further=selectFurtherVideos(rows('knowledge/impact-public-posts-20261205.json'),new Set([...prior,...distribution.map(r=>r.href)]));
+  assert.ok(further.length>=17,'Additional verified channel metadata coverage must not regress');
+  // Test exact newly reviewed source objects in isolation; the album pipeline still deduplicates against earlier lanes.
+  const newReleaseIds=["DUtryxIDLQ2","DZxDp1UAO0k","4LjSps93LnMe1c1uYIfb2L","6Lay9tA6tw7YeCAuighg9L","1724569427"];
+  const newVideoIds=["2Z0dnj9eWa4","1Ml7kPWNU7w","c6ueWxKXNg0"];
+  const newReleases=selectAdditionalPublications(reviewed.filter(r=>newReleaseIds.includes(r.id)),new Set());
+  const newVideos=selectFurtherVideos(rows('knowledge/impact-public-posts-20261205.json').filter(r=>newVideoIds.includes(r.id)),new Set());
+  assert.deepEqual(newReleases.map(r=>r.id).sort(),newReleaseIds.slice().sort());
+  assert.deepEqual(newVideos.map(r=>r.id).sort(),newVideoIds.slice().sort());
+  assert.ok(newVideos.every(r=>r.chapter==='starton'&&!r.image&&r.player));
+  assert.ok(newReleases.filter(r=>r.platform==='Spotify').every(r=>r.image.startsWith('https://image-cdn-fa.spotifycdn.com/image/')&&!r.player));
+  const malformed=reviewed.filter(r=>r.platform==='Spotify').map(r=>({...r,image:'https://example.invalid/image/ab67616d00001e021f87fa0a36a8eccd9640cc82'}));
+  assert.equal(selectAdditionalPublications(malformed,new Set()).length,0);
+  assert.equal(selectAdditionalPublications(reviewed,new Set(newReleases.map(r=>r.href))).filter(r=>newReleaseIds.includes(r.id)).length,0);
+  for(const locale of ['he','en','ru','ar']){
+    const rendered=renderAdditionalPublications(locale,[...newReleases,...newVideos]);
+    for(const id of [...newReleaseIds,...newVideoIds])assert.ok(rendered.includes('data-life-publication="'+id+'"'),locale+' '+id);
+    assert.doesNotMatch(rendered,/<iframe\b/);
+  }
+  assert.ok(further.every(r=>r.player==='https://www.youtube-nocookie.com/embed/'+r.id&&!r.image));
+  const all=[...initial,...distribution,...further];
+  assert.ok(initial.length>=13,'Reviewed release coverage must not regress');
+  assert.ok(distribution.filter(r=>r.platform==='Facebook').length>=7,'Facebook expansion must not regress');
+  assert.ok(distribution.filter(r=>r.platform==='TikTok').length>=19,'Verified TikTok expansion must not regress');
+  assert.equal(new Set(all.map(r=>r.href)).size,all.length);
+  assert.equal(selectPublicDistribution(ledger.map(r=>({...r,archive_only:true})),verified.map(r=>({...r,owned:false})),prior).length,0);
+  for(const locale of ['he','en','ru','ar']){
+    const html=renderAdditionalPublications(locale,all);
+    assert.equal((html.match(/data-life-publication="/g)||[]).length,all.length);
+    assert.doesNotMatch(html,/<iframe\b/,'No external player may load before visitor action');
+  }
+  console.log('LIFE_MEDIA_PUBLICATIONS: verified source eligibility, deduplication and four-language rendering');
+}
+
+/* Media-first regression: the build must not put the album in closed details. */
+{
+  const {placeVisibleLifeMediaRoute}=await import('./life-media-route-20261213.mjs');
+  const fixture='<main><section id="personal-moments"></section><section class="igor-home-reset"></section><details class="home-deep-archive"><summary>More</summary><section class="story" id="story"></section></details></main>';
+  for(const locale of ['he','en','ru','ar']){
+    const result=placeVisibleLifeMediaRoute(fixture,'<section id="life-media-route">Original media</section>',locale);
+    assert.ok(result.indexOf('id="personal-moments"')<result.indexOf('id="life-media-route"'),locale);
+    assert.ok(result.indexOf('id="life-media-route"')<result.indexOf('<details class="home-deep-archive"'),locale+': media must be visible without opening details');
+    assert.ok(result.indexOf('id="life-media-route"')<result.indexOf('<section class="igor-home-reset"'),locale+': media precedes navigation summary');
+  }
+  console.log('LIFE_MEDIA_VISIBILITY: album stays outside collapsed archive');
+}
+
+/* Source parity: a translation must never erase or substitute documentary media. */
+{
+  const mosaicEntries = file => {
+    const html = fs.readFileSync(file,'utf8');
+    const section=html.match(/<section class="personal-moments"[\s\S]*?<\/section>/)?.[0]||'';
+    const cards=[...section.matchAll(/<a\b[^>]*class="personal-moment(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
+    assert.ok(cards.length>=10,file+': preserve the original ten moments');
+    return cards.map(card=>{
+      const href=card.match(/href="([^"]+)"/)?.[1];
+      const src=card.match(/<img[^>]*src="([^"]+)"/)?.[1];
+      assert.ok(href&&src,file+': every moment must have a visible preview and destination');
+      assert.ok(src.startsWith('/assets/'),file+': use the local original preview');
+      assert.ok(fs.existsSync(src.slice(1)),file+': missing media '+src);
+      return {href,src};
+    });
+  };
+  const original=mosaicEntries('index.html');
+  for(const file of ['en/index.html','ru/index.html','ar/index.html'])assert.deepEqual(mosaicEntries(file),original,file+': documentary source parity');
+  console.log('RECOVERED_EDITORIAL_MOSAIC: source-linked local previews preserved across all four locales');
+}

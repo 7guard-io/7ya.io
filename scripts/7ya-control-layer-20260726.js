@@ -97,7 +97,13 @@
     button.setAttribute('aria-controls', 'controlPalette');
     button.innerHTML = '<span class="control-trigger-dot" aria-hidden="true"></span><span>Control</span><kbd>⌘K</kbd>';
     button.addEventListener('click', openPalette);
-    document.body.append(button);
+    const readerTools = document.querySelector('[data-iv-reader-tools]');
+    if (readerTools) {
+      const label = ({he:'\u05db\u05dc\u05d9\u05dd',en:'Tools',ru:'\u0418\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b',ar:'\u0627\u0644\u0623\u062f\u0648\u0627\u062a'})[document.documentElement.lang] || 'Tools';
+      button.querySelector('span:not(.control-trigger-dot)').textContent = label;
+      button.setAttribute('aria-label',label);
+    }
+    (readerTools || document.body).append(button);
   }
 
   function buildPalette() {

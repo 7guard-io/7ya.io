@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "18Ui01mG3pU",
+      "topic": "roots",
+      "titles": {
+        "he": "בחזרה לג׳סי כהן",
+        "en": "Back to Jesse Cohen",
+        "ru": "Возвращение в Джесси-Коэн",
+        "ar": "العودة إلى جيسي كوهين"
+      },
+      "poster_sha256": "ed786d24861420a064a15d9cdad3ebf8040f4a26a0fb98347f9bc1ed06a6a334",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T12:23:53-07:00"
+    },
+    {
+      "id": "ijAUp0IuTkw",
+      "topic": "starton",
+      "titles": {
+        "he": "איפה יקום המתחם הטכנולוגי?",
+        "en": "Where will the tech space be?",
+        "ru": "Где откроется техноцентр?",
+        "ar": "أين سيُقام المركز التكنولوجي؟"
+      },
+      "poster_sha256": "6fbd52432184e3760b8071d11f8b5adde0f4f6e5450d536ad3a874ec2f550e68",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T12:22:41-07:00"
+    },
+    {
+      "id": "ELZq7IWiwGc",
+      "topic": "humor",
+      "titles": {
+        "he": "מה הקשר בין גובה לזוגיות?",
+        "en": "Does height matter in a relationship?",
+        "ru": "Важен ли рост в отношениях?",
+        "ar": "هل يهمّ الطول في العلاقة؟"
+      },
+      "poster_sha256": "c1660b8b4add5833536915b8e3e9dcbb942a8ce2bc81b91766b7d5f651b8c6a5",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-08-03T01:29:32-07:00"
+    },
+    {
+      "id": "9lu8AM5bTSU",
+      "topic": "studio",
+      "titles": {
+        "he": "המרכיב הסודי",
+        "en": "The secret ingredient",
+        "ru": "Секретный ингредиент",
+        "ar": "المكوّن السرّي"
+      },
+      "poster_sha256": "69e3d81e5d3d724375a6c0392c541f6274211fa62116400ab3dd6cadb5fe6f87",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-23T02:48:24-08:00"
+    },
+    {
+      "id": "8UJn7k0F6JQ",
+      "topic": "studio",
+      "titles": {
+        "he": "כך יצרנו את ״אני עידו״",
+        "en": "Making “I’m Ido”",
+        "ru": "Как мы создавали «Я Идо»",
+        "ar": "كيف صنعنا «أنا عيدو»"
+      },
+      "poster_sha256": "12d50b61248a91e77da30d03e02f4672aa309332a1bd9f863948fc5f80268741",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-01-22T11:47:17-08:00"
+    },
+    {
+      "id": "ARtwwF4bUN0",
+      "topic": "studio",
+      "titles": {
+        "he": "ראפ לכל מי שקוראים לו עידו",
+        "en": "A rap for everyone named Ido",
+        "ru": "Рэп для всех, кого зовут Идо",
+        "ar": "راب لكلّ من يحمل اسم عيدو"
+      },
+      "poster_sha256": "dca41c7f58f2c2701ef4b3edc8fd71550b2a1c08649f8d8f15ba2060e8d580c0",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-05-15T02:14:07-07:00"
+    },
+    {
+      "id": "8avD-V5S6Q0",
+      "topic": "roots",
+      "titles": {
+        "he": "ביקור בחוף הכלבים בהרצליה",
+        "en": "A visit to Herzliya’s dog beach",
+        "ru": "На пляже для собак в Герцлии",
+        "ar": "زيارة إلى شاطئ الكلاب في هرتسليا"
+      },
+      "poster_sha256": "ac13a184123c8c24fcc2e367bc7ed21447ab3d9f830d9f28aeb21d88fb0331c3",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-24T02:22:50-08:00"
+    },
+    {
+      "id": "IQc7qgXhYbs",
+      "topic": "humor",
+      "titles": {
+        "he": "כשהנעל יקרה מדי",
+        "en": "When the shoe costs too much",
+        "ru": "Когда кроссовки слишком дорогие",
+        "ar": "حين يكون الحذاء باهظ الثمن"
+      },
+      "poster_sha256": "a09177180e676659e21ef41fcae868b750da3cc1b650f3fd7606c00db8ead60e",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T15:46:10-08:00"
+    },
+    {
+      "id": "FfSybLLbonc",
+      "topic": "learning",
+      "titles": {
+        "he": "רגע מהלימודים ב־Jolt",
+        "en": "A moment at Jolt",
+        "ru": "Момент из учёбы в Jolt",
+        "ar": "لحظة من الدراسة في Jolt"
+      },
+      "poster_sha256": "7aafb9e390887ea5d5e854d348451ff87d18a4241cd4ef15e8834bc7375d93e5",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-01-14T12:57:49-08:00"
+    },
+    {
+      "id": "Tijc8vPrQQg",
+      "topic": "learning",
+      "titles": {
+        "he": "עוד רגע מתוך Jolt",
+        "en": "Another moment at Jolt",
+        "ru": "Ещё один момент из Jolt",
+        "ar": "لحظة أخرى من Jolt"
+      },
+      "poster_sha256": "061f4afee0bf44a4b6de125fb28b99b09334a30475f341ea21f5eb3490e5f362",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-16T11:06:53-08:00"
+    },
+    {
+      "id": "zHPLB5GTno0",
+      "topic": "roots",
+      "titles": {
+        "he": "על עוני, עושר ומה שמובן מאליו",
+        "en": "What we take for granted about wealth and poverty",
+        "ru": "Что мы принимаем за данность, говоря о богатстве и бедности",
+        "ar": "ما نعتبره بديهيًا في الفقر والغنى"
+      },
+      "poster_sha256": "9f4d70add21bb6827812ff66b752ab19b6e287d0afbde2ec90c8529efbe739f1",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T16:15:22-07:00"
+    },
+    {
+      "id": "2EW_Rh7okEM",
+      "topic": "starton",
+      "titles": {
+        "he": "הרעיון למרחב אינטראקטיבי לנוער",
+        "en": "An idea for an interactive youth space",
+        "ru": "Идея интерактивного пространства для подростков",
+        "ar": "فكرة مساحة تفاعلية للشباب"
+      },
+      "poster_sha256": "64650bb27fda99cbb9b09bbf2cbecea9030d0721462e3cddcebc8b079e99f3ec",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-05-07T12:29:49-07:00"
+    },
+    {
+      "id": "Syt705YSj2w",
+      "topic": "studio",
+      "titles": {
+        "he": "הזמינו אותי למפעל של אקסל",
+        "en": "A visit to the XL factory",
+        "ru": "На заводе XL",
+        "ar": "زيارة إلى مصنع XL"
+      },
+      "poster_sha256": "ed651adfc3241dc22a214815fd4f1a609266cf08c9e81887dc4882f706a87056",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-01-22T11:08:06-08:00"
+    },
+    {
+      "id": "x3ynPhXf350",
+      "topic": "humor",
+      "titles": {
+        "he": "חינוך רוסי, בגרסת המערכון",
+        "en": "Russian upbringing, in a sketch",
+        "ru": "Скетч о русском воспитании",
+        "ar": "التربية الروسية في مشهد كوميدي"
+      },
+      "poster_sha256": "cd2c01e2ba0082c6160bfcf9ab76a6cd6f02e1f32f9f8f01eedf19b74465e7f1",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-22T16:53:18-07:00"
+    },
+    {
+      "id": "bqrLfk2l9mM",
+      "topic": "roots",
+      "titles": {
+        "he": "מה זה בשבילי להיות ישראלי",
+        "en": "What being Israeli means to me",
+        "ru": "Что для меня значит быть израильтянином",
+        "ar": "ماذا يعني لي أن أكون إسرائيليًا"
+      },
+      "poster_sha256": "e857db9ddde4ec0d2d02db40daa4668a998df87b37397abead375ae6cf96df12",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-04-14T10:01:47-07:00"
+    },
+    {
+      "id": "iD-ZarpXOxQ",
+      "topic": "learning",
+      "titles": {
+        "he": "למה אנחנו תמיד רוצים עוד?",
+        "en": "Why do we always want more?",
+        "ru": "Почему нам всегда хочется большего?",
+        "ar": "لماذا نريد المزيد دائمًا؟"
+      },
+      "poster_sha256": "0c72e2fb635968057f738e360268f33322bbc1b2702efdef69f58d6db431be92",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-18T12:48:10-08:00"
+    },
+    {
+      "id": "bJHZdCLUct8",
+      "topic": "learning",
+      "titles": {
+        "he": "למה מי שמדבר חזק יותר לא בהכרח צודק",
+        "en": "A louder voice doesn’t make you right",
+        "ru": "Кто громче, тот не всегда прав",
+        "ar": "الصوت الأعلى ليس دائمًا على حقّ"
+      },
+      "poster_sha256": "e33d74fef4adeab80a588dcd98451f30bbe1d6bb949b2d38856cbd3980ef7c6a",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-21T10:58:23-08:00"
+    },
+    {
+      "id": "F6K9R8HwNxk",
+      "topic": "studio",
+      "titles": {
+        "he": "עונה לתגובות מטיקטוק",
+        "en": "Replying to TikTok comments",
+        "ru": "Отвечаю на комментарии в TikTok",
+        "ar": "أردّ على تعليقات تيك توك"
+      },
+      "poster_sha256": "c1a06b9d02da91b8cb6accf62b6e28cc79b9d664c958c1f1ab01cf740ff4d175",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-20T11:19:19-08:00"
+    },
+    {
+      "id": "gFccs9KR6eE",
+      "topic": "humor",
+      "titles": {
+        "he": "אותו דבר, בפחות מילים",
+        "en": "The same thing in fewer words",
+        "ru": "О том же, только короче",
+        "ar": "الفكرة نفسها بكلمات أقلّ"
+      },
+      "poster_sha256": "b5c2bde6aa9b0aa3932272bdb16e3b78523c0b5fc8aa66590a90f7443e71d37c",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-20T11:38:04-08:00"
+    },
+    {
+      "id": "FB4f4RS_pzo",
+      "topic": "learning",
+      "titles": {
+        "he": "לקחת אחריות על התוצאות",
+        "en": "Taking responsibility for the outcome",
+        "ru": "Ответственность за результат",
+        "ar": "تحمّل مسؤولية النتائج"
+      },
+      "poster_sha256": "1dcf09cbe3a31904e4c09863f72377c5790f15fe7da2f9b53941901038eb8b88",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T11:36:32-07:00"
+    },
+    {
+      "id": "rmKd9fREL1c",
+      "topic": "roots",
+      "titles": {
+        "he": "יומן מסע מבודפשט",
+        "en": "Budapest travel diary",
+        "ru": "Видеодневник из Будапешта",
+        "ar": "يوميات من بودابست"
+      },
+      "poster_sha256": "2dab0a656d906517325693dd9fba2b2f2f80aeb127f6b4ad6f300627d3030afb",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-01-22T00:17:27-08:00"
+    },
+    {
+      "id": "zEWmGuqr4zg",
+      "topic": "starton",
+      "titles": {
+        "he": "מה חסר כשאין גישה לטכנולוגיה?",
+        "en": "What happens without access to technology?",
+        "ru": "Что меняется без доступа к технологиям?",
+        "ar": "ماذا يعني غياب التكنولوجيا؟"
+      },
+      "poster_sha256": "3416cb80e5efcdd3c23c50026d36cf361f4cd54f0d3fa45d8335d7151e99bc5f",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T12:23:31-07:00"
+    },
+    {
+      "id": "FM8G_01P4aU",
+      "topic": "humor",
+      "titles": {
+        "he": "כשגרים עם שותפים",
+        "en": "Living with roommates",
+        "ru": "Когда живёшь с соседями",
+        "ar": "حين تتشارك السكن"
+      },
+      "poster_sha256": "72fb0cf7173ba155d69b99ce090174c878acac010c383bcc62b54c45d6fc0be5",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T16:25:15-08:00"
+    },
+    {
+      "id": "P-Y1Tt6jarE",
+      "topic": "learning",
+      "titles": {
+        "he": "עד כמה הסביבה משפיעה עלינו?",
+        "en": "How much do our surroundings shape us?",
+        "ru": "Как на нас влияет окружение?",
+        "ar": "كيف تؤثر فينا بيئتنا؟"
+      },
+      "poster_sha256": "e43e3b8f86ce7df4e0243146902ba22d7ae23a06a44ec20f53f53892aec05a22",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T11:37:21-07:00"
+    },
+    {
+      "id": "fzlL1f1dmP8",
+      "topic": "roots",
+      "titles": {
+        "he": "כשהחיים השתנו",
+        "en": "When life changed",
+        "ru": "Когда жизнь изменилась",
+        "ar": "حين تغيّرت الحياة"
+      },
+      "poster_sha256": "a0d83089faeead6ad1d2309a1285ead1f41f05249a9a16f2caac668f1f94842c",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T11:37:40-07:00"
+    },
+    {
+      "id": "JvZXP1PgOXU",
+      "topic": "humor",
+      "titles": {
+        "he": "עונה רק לתגובות ענייניות",
+        "en": "Only serious comments, please",
+        "ru": "Отвечаю только по делу",
+        "ar": "أردّ على التعليقات الجادّة فقط"
+      },
+      "poster_sha256": "75df524c6ef959bf0bce022ff78c1d152318537223e7d3b79055314d761ad523",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-04-30T02:02:25-07:00"
+    },
+    {
+      "id": "BGeMsfvTd1w",
+      "topic": "humor",
+      "titles": {
+        "he": "עונה רק לתגובות ענייניות · חלק 3",
+        "en": "Only serious comments, please · Part 3",
+        "ru": "Отвечаю только по делу · Часть 3",
+        "ar": "أردّ على التعليقات الجادّة فقط · الجزء ٣"
+      },
+      "poster_sha256": "0445162124b925d0639c3fbedd172c06f4fab5c27cf86fcf5f21775e1fd3a3dd",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-04-30T02:02:05-07:00"
+    },
+    {
+      "id": "eoAgnHOBnls",
+      "topic": "learning",
+      "titles": {
+        "he": "תנסו את זה · חלק 1 מתוך 3",
+        "en": "Try this · Part 1 of 3",
+        "ru": "Попробуйте · Часть 1 из 3",
+        "ar": "جرّبوا هذا · الجزء ١ من ٣"
+      },
+      "poster_sha256": "53d676ba16f79e628f500d0e9aa4ffc7394f2f8310d9ca80bb0489e71560ad1e",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-02T13:29:14-08:00"
+    },
+    {
+      "id": "jx2j1N1OJoo",
+      "topic": "learning",
+      "titles": {
+        "he": "תנסו את זה · חלק 2 מתוך 3",
+        "en": "Try this · Part 2 of 3",
+        "ru": "Попробуйте · Часть 2 из 3",
+        "ar": "جرّبوا هذا · الجزء ٢ من ٣"
+      },
+      "poster_sha256": "4a7432c652d688d7df3423eae7bfb92c08696a257d0fea8f67eb9593a9defd23",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-02T13:31:09-08:00"
+    },
+    {
+      "id": "cOj3JuB5gWs",
+      "topic": "learning",
+      "titles": {
+        "he": "תנסו את זה · חלק 3 מתוך 3",
+        "en": "Try this · Part 3 of 3",
+        "ru": "Попробуйте · Часть 3 из 3",
+        "ar": "جرّبوا هذا · الجزء ٣ من ٣"
+      },
+      "poster_sha256": "7597b1da8d3371074ba289c2ed0a0a0e3732bb6aba921304cf5b17be8eac6442",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-02T13:33:02-08:00"
+    },
+    {
+      "id": "IUuOOR9uM4U",
+      "topic": "humor",
+      "titles": {
+        "he": "כל אחד והסגנון שלו",
+        "en": "Everyone has a style",
+        "ru": "У каждого свой стиль",
+        "ar": "لكل شخص أسلوبه"
+      },
+      "poster_sha256": "99c5cc7da63cbdf75900eae525855417d1bfaaa99efeb059860db5ea78145edf",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T15:59:37-08:00"
+    },
+    {
+      "id": "wF1ocHFfCe4",
+      "topic": "roots",
+      "titles": {
+        "he": "אני לא יותר טוב ממישהו אחר",
+        "en": "I’m no better than anyone else",
+        "ru": "Я не лучше других",
+        "ar": "لست أفضل من الآخرين"
+      },
+      "poster_sha256": "def53c6885fe744180f4a6a4b0a3ead0239abbde8ab6d485f159efbbf02c251a",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T12:24:10-07:00"
+    },
+    {
+      "id": "93LiJFsQZFk",
+      "topic": "learning",
+      "titles": {
+        "he": "מילה למי שצריך קצת מוטיבציה",
+        "en": "A word of encouragement",
+        "ru": "Немного поддержки",
+        "ar": "كلمة تشجيع"
+      },
+      "poster_sha256": "b7d13fa84db09dc6e37cacce14a56bed36ea0ec26fdd82390ff0d84f50325dd3",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2021-10-26T11:17:56-07:00"
+    },
+    {
+      "id": "hl5U9jYCGZI",
+      "topic": "humor",
+      "titles": {
+        "he": "זה שירות!",
+        "en": "Now that’s service!",
+        "ru": "Вот это сервис!",
+        "ar": "هذه هي الخدمة!"
+      },
+      "poster_sha256": "5a42f00ffdd866d13a944184cbb3ae1073212cbfdf86208c0f45c240e6323f32",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T16:21:48-08:00"
+    },
+    {
+      "id": "EjNpNm7iRQM",
+      "topic": "learning",
+      "titles": {
+        "he": "מה המקום של חומריות בחיים?",
+        "en": "How much do possessions matter?",
+        "ru": "Какую роль играют вещи в нашей жизни?",
+        "ar": "ما مكانة الماديات في حياتنا؟"
+      },
+      "poster_sha256": "9d05f93173342afb32e76affcd92609a72565e5f9440a132b8484a3df112ef36",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T12:23:06-07:00"
+    },
+    {
+      "id": "DG81NLLlewQ",
+      "topic": "roots",
+      "titles": {
+        "he": "מהי אמונה בשבילי",
+        "en": "What faith means to me",
+        "ru": "Что для меня значит вера",
+        "ar": "ما الذي يعنيه الإيمان لي"
+      },
+      "poster_sha256": "11e82351c5258f4e961520984d7104409d5f85dbfab62d38978e85c4238393c7",
+      "reviewed_on": "2026-12-13",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-04-13T10:53:12-07:00"
+    },
+    {
+      "id": "Tj1NFMvj4aY",
+      "topic": "learning",
+      "titles": {
+        "he": "מה אתם בוחרים לשנת 2024?",
+        "en": "What would you choose for 2024?",
+        "ru": "Что выбираете на 2024 год?",
+        "ar": "ماذا تختارون لعام ٢٠٢٤؟"
+      },
+      "poster_sha256": "43a78a6483138d2ae219ff682748d7a7e6d9b1480084899297bb24f87aaf36f2",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-31T08:44:30-08:00"
+    },
+    {
+      "id": "c0rVYK3ewoY",
+      "topic": "learning",
+      "titles": {
+        "he": "על אמונה מעל הדעת",
+        "en": "On faith beyond reason",
+        "ru": "О вере выше разума",
+        "ar": "عن الإيمان فوق حدود العقل"
+      },
+      "poster_sha256": "9afe16b53a2e72cc337d913801b0129029e9307b9440a1f77121e7e9c2cc6085",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-30T14:11:20-08:00"
+    },
+    {
+      "id": "YUWgevGC2bo",
+      "topic": "humor",
+      "titles": {
+        "he": "הקדשה שרק חבר אמיתי ישלח",
+        "en": "A dedication only a true friend would send",
+        "ru": "Посвящение от настоящего друга",
+        "ar": "إهداء لا يرسله إلّا صديق حقيقي"
+      },
+      "poster_sha256": "a05780f38b293c108fa5a736eb7710ed2bcaf67383150ff816133bc41a6b7b01",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-03-24T02:40:31-07:00"
+    },
+    {
+      "id": "Ead4tIHXVWo",
+      "topic": "humor",
+      "titles": {
+        "he": "מתכננים חופשה כשהטיסה בספק",
+        "en": "Planning a holiday when the flight might be cancelled",
+        "ru": "Планируем отпуск, а рейс могут отменить",
+        "ar": "خطط العطلة حين تكون الرحلة مهدّدة بالإلغاء"
+      },
+      "poster_sha256": "41e626d7a33b423cc32d6f9c186de106d20abea69ddf57f68b0152d0847abd68",
+      "reviewed_on": "2026-12-14",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-02-26T12:17:10-08:00"
+    }
+  ]
+}

@@ -5,6 +5,17 @@ const coverage = [
  ['2022-05-22','13TV · HaOlam HaBoker','https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/',['מהמשטרה ליוזמת נוער בשכונה','From police service to a youth initiative','От службы в полиции к молодёжной инициативе','من الشرطة إلى مبادرة للشباب']],
  ['2026-09-22','The Optimist News · Tanusha Narula','https://theoptimist.news/the-door-is-digital-the-change-is-human/',['ראיון כתוב: מה באמת יוצר שינוי בעבודה עם נוער','Written interview: what makes a difference in youth work','Интервью: что меняет жизнь молодёжи','حوار مكتوب: ما الذي يصنع فرقاً في العمل مع الشباب؟']]
 ];
+// The service portrait is a related archive photo, separate from the newspaper article.
+const illustrations = {
+  '2011-04-26': ['/assets/legacy-original-20261211/legacy-service-portrait.webp',
+    ['תמונת ארכיון מהשירות','Service archive photo','Фото из архива службы','صورة من أرشيف الخدمة']],
+  '2022-05-13': ['/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
+    ['שער העיתון','Newspaper cover','Обложка газеты','غلاف الصحيفة']],
+  '2022-05-22': ['/assets/recordings/AE5hDzLM5XU.webp',
+    ['מתוך הראיון בערוץ 13','Channel 13 interview','Интервью на 13-м канале','من مقابلة القناة ١٣']],
+  '2026-09-22': ['https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg',
+    ['מתוך הכתבה','From the feature','Иллюстрация из статьи','من المقال']]
+};
 const media = [
  ['2020-09-19','Spotify · Igor Vepretski × Ron Nesher','https://open.spotify.com/track/6Lay9tA6tw7YeCAuighg9L',['מת על אקסל: הסינגל עם רון נשר','Met Al Excel: the single with Ron Nesher','Met Al Excel: сингл с Роном Нешером','Met Al Excel: أغنية مع رون نيشر']],
  ['2022','YouTube · StartOn','https://www.youtube.com/watch?v=SOpAglwkJ8I',['StartOn בתחילת הדרך: החזון לחלל אינטראקטיבי','Early StartOn footage: an interactive youth space','Раннее видео StartOn: интерактивная площадка для молодёжи','فيديو مبكر لـStartOn: مساحة تفاعلية للشباب'],'/assets/recordings/SOpAglwkJ8I.jpg'],
@@ -54,10 +65,16 @@ export function addPressArchive(html,locale,route) {
  const [title,intro,more,archive,source]=copy[locale], i=locales.indexOf(locale), base=locale==='he'?'/':'/'+locale+'/';
  const mount=/<section class="recording-edition[^"]*" id="recordings">/i;
  if(!mount.test(html))throw new Error('Missing press archive mount: '+locale+'/'+route);
- const stylesheet='<link rel="stylesheet" href="/styles/press-archive-20261204.css"></head>';
+ const stylesheet='<link rel="stylesheet" href="/styles/press-archive-20261204.css?v=2"></head>';
  const link=`<a class="press-archive-more" href="${base}articles/#press-archive">${e(more)} ↗</a>`;
  if(route==='media')return html.replace(mount,m=>m+link).replace('</head>',stylesheet);
- const list=rows=>'<ul class="press-archive-list">'+rows.map(([date,outlet,url,titles,poster])=>`<li><a href="${e(url)}">${poster?`<img src="${e(poster)}" width="320" height="180" alt="" loading="lazy" decoding="async">`:''}<span class="press-archive-detail"><small><span dir="auto">${e(outlet)}</span> · <time datetime="${e(date)}">${e(fmt(date,locale))}</time></small><strong>${e(titles[i])}</strong><span class="press-archive-source">${e(source)} ↗</span></span></a></li>`).join('')+'</ul>';
+ const picture = (date,poster) => {
+   if (poster) return `<img src="${e(poster)}" width="320" height="180" alt="" loading="lazy" decoding="async">`;
+   if (!illustrations[date]) return '';
+   const [src,labels]=illustrations[date];
+   return `<span class="press-illustration"><img src="${e(src)}" alt="" width="180" height="135" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>${e(labels[i])}</small></span>`;
+ };
+ const list=rows=>'<ul class="press-archive-list">'+rows.map(([date,outlet,url,titles,poster])=>`<li><a href="${e(url)}">${picture(date,poster)}<span class="press-archive-detail"><small><span dir="auto">${e(outlet)}</span> · <time datetime="${e(date)}">${e(fmt(date,locale))}</time></small><strong>${e(titles[i])}</strong><span class="press-archive-source">${e(source)} ↗</span></span></a></li>`).join('')+'</ul>';
  const home=route==='';
  const [question,pressLabel,mediaLabel,writingLabel]=wayfinding[locale];
  const archiveBase=home?base+'articles/':'';

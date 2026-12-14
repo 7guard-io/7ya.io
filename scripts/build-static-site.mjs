@@ -1,3 +1,6 @@
+import {installEditorialRouteCoherence} from './editorial-route-coherence.mjs';
+import { installStoryFilms } from './story-films.mjs';
+import { installProfessionalDossier } from './professional-dossier-20261213.mjs';
 import { installPublicConversation } from './public-conversation-pilot.mjs';
 import { installOriginalChapterIndex } from './original-chapter-index-20261209.mjs';
 import { installUsArchive } from './us-archive-exhibit-20261209.mjs';
@@ -40,15 +43,15 @@ import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
-const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261213-growth11" data-7ya-signal-key-assets="20260715">';
-const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261213-growth11" data-7ya-signal-key-assets="20260715" defer></script>';
+const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715">';
+const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715" defer></script>';
 const manifestTag = '<link rel="manifest" href="/site.webmanifest" data-7ya-pwa="20260817">';
 const appleTouchIconTag = '<link rel="apple-touch-icon" sizes="180x180" href="/assets/7ya-app-icon-180.png" data-7ya-app-icon="20260817">';
 const appleWebAppTitleTag = '<meta name="apple-mobile-web-app-title" content="7YA" data-7ya-app-icon="20260817">';
 const appleWebAppCapableTag = '<meta name="apple-mobile-web-app-capable" content="yes" data-7ya-app-icon="20260817">';
 const mobileWebAppCapableTag = '<meta name="mobile-web-app-capable" content="yes" data-7ya-app-icon="20260817">';
 const controlStyleTag = '<link rel="stylesheet" href="/styles/7ya-control-layer-20260726.css?v=1" data-7ya-control-assets="20260726">';
-const controlScriptTag = '<script src="/scripts/7ya-control-layer-20260726.js" data-7ya-control-assets="20260726" defer></script>';
+const controlScriptTag = '<script src="/scripts/7ya-control-layer-20260726.js?v=reader-tools12" data-7ya-control-assets="20260726" defer></script>';
 
 
 const personalMediaStyleTag = '<link rel="stylesheet" href="/styles/personal-media-runtime-20260921.css?v=1" data-7ya-personal-media="20260921">';
@@ -246,8 +249,8 @@ function injectSharedAssets(html, relative) {
   }
 
   html = html
-    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261213-growth11')
-    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261213-growth11');
+    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12')
+    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12');
 
   const headTags = [];
   const bodyTags = [];
@@ -264,6 +267,7 @@ function injectSharedAssets(html, relative) {
   if (!html.includes('data-7ya-personal-media="20260921"')) headTags.push(personalMediaStyleTag);
   if ((siteImpactEligible.has(relative) || sitePersonalAnchorEligible.has(relative)) && !html.includes('data-7ya-impact-layer="20260918"')) headTags.push(siteImpactStyleTag);
   if (!html.includes('personal-media-runtime-20260921.js')) bodyTags.unshift(personalMediaScriptTag);
+  html = html.replace(/\/scripts\/7ya-control-layer-20260726\.js(?:\?[^"'\s>]*)?/g,'/scripts/7ya-control-layer-20260726.js?v=reader-tools12');
   if (!html.includes('7ya-control-layer-20260726.js')) bodyTags.push(controlScriptTag);
   if (siteImpactEligible.has(relative) && !html.includes('data-seven-proof-layer')) bodyTags.unshift(siteImpactMarkup);
   if (siteImpactEligible.has(relative) && !html.includes('site-impact-layer-20260918.js')) bodyTags.push(siteImpactScriptTag);
@@ -395,6 +399,10 @@ for (const locale of ['en','ru','ar']) {
     await fs.writeFile(file,page,'utf8');
   }
 }
+
+await installProfessionalDossier(output);
+await installStoryFilms(output);
+await installEditorialRouteCoherence(output);
 
 const deploymentMeta = {
   schema_version: 1,

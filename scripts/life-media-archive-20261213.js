@@ -86,3 +86,112 @@
   observeChapters();
   window.addEventListener('resize', observeChapters, {passive:true});
 })();
+
+/* External players are opt-in. No third-party iframe is loaded before a click. */
+let activeLifePlayer=null;
+document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
+  const openLabel=button.textContent;
+  const close=()=>{
+    const frame=button.closest('[data-life-publication]')?.querySelector('iframe');
+    frame?.remove();
+    button.textContent=openLabel;
+    button.setAttribute('aria-expanded','false');
+    if(activeLifePlayer?.button===button)activeLifePlayer=null;
+  };
+  button.addEventListener('click',()=>{
+    if(activeLifePlayer?.button===button){close();return;}
+    let url; try{url=new URL(button.dataset.lifePublicationPlayer)}catch{return}
+    const allowed=url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&(
+      (url.hostname==='www.facebook.com'&&url.pathname==='/plugins/video.php')||
+      (url.hostname==='www.instagram.com'&&/^\/(?:p|reel)\/[A-Za-z0-9_-]+\/embed\/$/.test(url.pathname))||
+      (url.hostname==='www.tiktok.com'&&/^\/player\/v1\/\d+$/.test(url.pathname)&&!url.search&&!url.hash)||
+      (url.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[A-Za-z0-9_-]{11}$/.test(url.pathname)&&!url.search&&!url.hash)
+    );
+    if(!allowed)return;
+    const card=button.closest('[data-life-publication]');
+    if(!card || card.querySelector('iframe'))return;
+    activeLifePlayer?.close();
+    const frame=document.createElement('iframe');
+    frame.src=url.href;frame.title=card.querySelector('h5')?.textContent||'Original publication';
+    if(url.hostname==='www.tiktok.com')frame.className='life-publication-vertical-player';
+    frame.loading='lazy';
+    // YouTube requires the embedding origin (error 153 if missing). Keep the path private.
+    frame.referrerPolicy=url.hostname==='www.youtube-nocookie.com'?'strict-origin-when-cross-origin':'no-referrer';
+    frame.setAttribute('allowfullscreen','');frame.setAttribute('allow','fullscreen; encrypted-media; picture-in-picture');
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups');
+    button.insertAdjacentElement('afterend',frame);
+    button.textContent=button.dataset.playerClose || 'Close player';
+    button.setAttribute('aria-expanded','true');
+    activeLifePlayer={button,close};
+  });
+});
+
+
+/* Browse the already-rendered, local original-media exhibits without leaving the story.
+ * External source links remain unchanged; no new media, storage or third-party requests. */
+(() => {
+  const album = document.querySelector('[data-life-media-route]');
+  if (!album || typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+  const lang = (document.documentElement.lang || 'en').split('-')[0];
+  const labels = ({
+    he: ['הגדלת תמונה','אלבום תמונות','סגירה','הקודמת','הבאה','פתיחת המקור','התמונה לא נטענה'],
+    en: ['Enlarge image','Photo album','Close','Previous','Next','Open source','Image could not load'],
+    ru: ['Увеличить снимок','Фотоальбом','Закрыть','Предыдущий','Следующий','Открыть источник','Не удалось загрузить снимок'],
+    ar: ['تكبير الصورة','ألبوم الصور','إغلاق','السابق','التالي','فتح المصدر','تعذر تحميل الصورة']
+  })[lang] || ['Enlarge image','Photo album','Close','Previous','Next','Open source','Image could not load'];
+  const entries = [...album.querySelectorAll('.life-media-scene > .life-media-card')].flatMap(card => {
+    const img = card.querySelector('img');
+    const path = img?.getAttribute('src') || '';
+    if (!/^\/assets\/[\w/-]+\.(?:webp|jpg|jpeg|png)$/i.test(path)) return [];
+    return [{card, path, title: img.alt || labels[1], lane: card.closest('.life-media-lane')}];
+  });
+  if (!entries.length) return;
+  const node = (tag, className, value) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (value) el.textContent = value;
+    return el;
+  };
+  const button = (value) => { const b = node('button','life-photo-action',value); b.type = 'button'; return b; };
+  const dialog = node('dialog','life-photo-viewer');
+  dialog.setAttribute('aria-label',labels[1]);
+  const bar = node('div','life-photo-bar');
+  const heading = node('strong','',labels[1]);
+  const close = button(labels[2]);
+  bar.append(heading,close);
+  const image = node('img','life-photo-full');
+  image.decoding='async';
+  const caption = node('p','life-photo-caption');
+  caption.setAttribute('aria-live','polite');
+  const error = node('p','life-photo-error',labels[6]);
+  error.setAttribute('role','status');error.hidden=true;
+  const controls = node('div','life-photo-bar');
+  const prev=button(labels[3]),next=button(labels[4]),source=node('a','life-photo-action',labels[5]);
+  controls.append(prev,source,next);
+  dialog.append(bar,image,error,caption,controls);
+  document.body.append(dialog);
+  let group=[],index=0,opener=null;
+  const show = () => {
+    const item=group[index];
+    if(!item)return;
+    error.hidden=true;image.hidden=false;image.alt=item.title;image.src=item.path;
+    caption.textContent=item.title+' · '+(index+1)+' / '+group.length;
+    source.href=item.card.href;
+    if(item.card.target==='_blank'){source.target='_blank';source.rel='noopener noreferrer';}else{source.removeAttribute('target');source.removeAttribute('rel');}
+    prev.disabled=index===0;next.disabled=index===group.length-1;
+  };
+  image.addEventListener('error',()=>{error.hidden=false;image.hidden=true;});
+  close.addEventListener('click',()=>dialog.close());
+  prev.addEventListener('click',()=>{if(index>0){index--;show();if(prev.disabled)next.disabled?close.focus():next.focus();}});
+  next.addEventListener('click',()=>{if(index<group.length-1){index++;show();if(next.disabled)prev.disabled?close.focus():prev.focus();}});
+  dialog.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus();opener=null;});
+  for(const entry of entries){
+    const open=button(labels[0]);open.classList.add('life-photo-open');
+    open.setAttribute('aria-label',labels[0]+': '+entry.title);
+    entry.card.after(open);
+    open.addEventListener('click',()=>{
+      group=entries.filter(item=>item.lane===entry.lane);index=group.indexOf(entry);opener=open;
+      show();dialog.showModal();close.focus();
+    });
+  }
+})();

@@ -1339,7 +1339,7 @@
       "date_type": null,
       "place_he": null,
       "place_en": null,
-      "alt": "StartOn — ראיון על מרחבים טכנולוגיים לנוער",
+      "alt": "שיחה באולפן הרדיו — תצוגת הפרסום המקורי באינסטגרם",
       "source": "https://www.instagram.com/reel/Cy9Fhw7Md7o/",
       "rights": "external-citation",
       "credit": "Instagram · original public post preview · retrieved 2026-12-11",
@@ -1351,10 +1351,10 @@
       ],
       "impact": null,
       "sha256": "80bbe730952e2fed377aa19e28d10275f910d700d5a23f5c62c4998b02bd5054",
-      "caption_he": "StartOn — ראיון על מרחבים טכנולוגיים לנוער",
-      "caption_en": "StartOn — interview on youth technology spaces",
-      "caption_ru": "StartOn — интервью о технологических пространствах для молодёжи",
-      "caption_ar": "StartOn — مقابلة حول المساحات التقنية للشباب"
+      "caption_he": "שיחה באולפן הרדיו — תצוגת הפרסום המקורי באינסטגרם",
+      "caption_en": "Radio studio conversation — original Instagram preview",
+      "caption_ru": "Беседа в радиостудии — оригинальная публикация в Instagram",
+      "caption_ar": "حوار في استوديو الراديو — معاينة المنشور الأصلي على إنستغرام"
     },
     {
       "id": "meta-vis-00659",
@@ -1805,6 +1805,156 @@
       "caption_en": "Returning to the neighborhood — local newspaper cover",
       "caption_ru": "Возвращение в район — обложка местной газеты",
       "caption_ar": "العودة إلى الحي — غلاف الصحيفة المحلية"
+    },
+    {
+      "id": "portfolio-R_zfXdJ5URU",
+      "src": "/assets/recordings/R_zfXdJ5URU-portfolio.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/R_zfXdJ5URU-portfolio.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "StartOn — ראיון באולפן העולם הבוקר",
+      "caption_en": "StartOn — HaOlam HaBoker studio interview",
+      "caption_ru": "StartOn — интервью в студии HaOlam HaBoker",
+      "caption_ar": "StartOn — مقابلة في استوديو HaOlam HaBoker",
+      "alt": "StartOn — ראיון באולפן העולם הבוקר",
+      "source": "https://www.youtube.com/watch?v=R_zfXdJ5URU",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube original publication thumbnail; public IZI portfolio, reviewed 2026-12-13",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "eb6df7b32e5dbea57969394e9cea7d74a6a25cb0ace0343f16c322618075022c"
+    },
+    {
+      "id": "portfolio-s6aTBikwhKk",
+      "src": "/assets/recordings/s6aTBikwhKk-portfolio.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/s6aTBikwhKk-portfolio.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ערוץ 14 — חלל אינטראקטיבי לנוער בסיכון",
+      "caption_en": "Channel 14 — an interactive space for at-risk youth",
+      "caption_ru": "14-й канал — интерактивное пространство для подростков группы риска",
+      "caption_ar": "القناة 14 — مساحة تفاعلية للشباب المعرضين للخطر",
+      "alt": "ערוץ 14 — חלל אינטראקטיבי לנוער בסיכון",
+      "source": "https://www.youtube.com/watch?v=s6aTBikwhKk",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube original publication thumbnail; public IZI portfolio, reviewed 2026-12-13",
+      "tags": [
+        "starton"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "21e9f911b573ac7f900f327c4f56092d925dde2718139fc8ef1704f4f7d68e6b"
+    },
+    {
+      "id": "portfolio-3XxoBtSL2pg",
+      "src": "/assets/recordings/3XxoBtSL2pg-portfolio.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/3XxoBtSL2pg-portfolio.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ראיון נוסף על הונאת קשישים",
+      "caption_en": "Another interview about fraud against older people",
+      "caption_ru": "Ещё одно интервью о мошенничестве против пожилых",
+      "caption_ar": "مقابلة أخرى عن الاحتيال على كبار السن",
+      "alt": "ראיון נוסף על הונאת קשישים",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube original publication thumbnail; public IZI portfolio, reviewed 2026-12-13",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "d1386dddf1386d5bdaf8c0bceae430a1bbe0f068ca15e635d0ecfafa0e948681"
+    },
+    {
+      "id": "portfolio-5SFPoRsI7U8",
+      "src": "/assets/recordings/5SFPoRsI7U8-portfolio.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/5SFPoRsI7U8-portfolio.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תושבי עפולה נרתמים לתרומות — תיעוד קהילתי",
+      "caption_en": "Afula residents mobilize donations — community footage",
+      "caption_ru": "Жители Афулы собирают пожертвования — репортаж",
+      "caption_ar": "سكان العفولة يحشدون التبرعات — توثيق مجتمعي",
+      "alt": "תושבי עפולה נרתמים לתרומות — תיעוד קהילתי",
+      "source": "https://www.youtube.com/watch?v=5SFPoRsI7U8",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube original publication thumbnail; public IZI portfolio, reviewed 2026-12-13",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b7308dcfe8a468d74ce18c682a778fc2e9b9814195c1bba28651e778e0b54d0f"
+    },
+    {
+      "id": "portfolio-2Dk1J4y-CXs",
+      "src": "/assets/recordings/2Dk1J4y-CXs-portfolio.jpg",
+      "srcset": null,
+      "poster": "/assets/recordings/2Dk1J4y-CXs-portfolio.jpg",
+      "width": 480,
+      "height": 360,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "יצירת תוכן שיווקי — נופש בישראל",
+      "caption_en": "Marketing content — a holiday in Israel",
+      "caption_ru": "Маркетинговый контент — отдых в Израиле",
+      "caption_ar": "محتوى تسويقي — عطلة في إسرائيل",
+      "alt": "יצירת תוכן שיווקי — נופש בישראל",
+      "source": "https://www.youtube.com/watch?v=2Dk1J4y-CXs",
+      "rights": "external-citation",
+      "credit": "Igor Vepretski / YouTube original publication thumbnail; public IZI portfolio, reviewed 2026-12-13",
+      "tags": [
+        "now"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "8ccf8cafc5e22751ed3d10b462f171050006f7e46dadb6133dd282189c18061e"
     }
   ]
 }

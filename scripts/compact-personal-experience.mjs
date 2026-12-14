@@ -1,3 +1,4 @@
+import {viralFrontStyle} from './viral-front-20261213.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { lifePublications, albumStyle } from './life-publications.mjs';
@@ -343,12 +344,49 @@ export function recognitionPanel(locale){
  records[0][3]=v.joy;featured[0][3]=v.height;records[7][3]=v.father;records[6][3]=v.excel;
  const special=[prefix+'influence/#meta-standouts','',...v.special];
  const linkedin=['https://www.linkedin.com/posts/nati-zaretsky_%D7%A4%D7%92%D7%A9%D7%AA%D7%99-%D7%A1%D7%9C%D7%91-%D7%9E%D7%90%D7%9E%D7%99%D7%A0%D7%99%D7%9D-%D7%9E%D7%93%D7%95%D7%91%D7%A8-%D7%91igor-vepretski-activity-6977884403410563072-1izE','',...v.linkedin];
- const lead=[records[0],featured[0],special,records[6],records[7],featured[2]],rest=[featured[1],records[2],linkedin,records[4],records[5],records[1],records[3]];
+ const lead=[records[4],records[5],records[1],featured[1],records[0],featured[0]],rest=[special,records[6],records[7],featured[2],records[2],linkedin,records[3]];
+ const momentsLabel={"he":"רגעים משמעותיים · ראיונות, כתבות והשפעה","en":"Defining moments · interviews, press and impact","ru":"Ключевые моменты · интервью, пресса и влияние","ar":"لحظات مفصلية · مقابلات وصحافة وتأثير"}[locale];
  const card=([url,img,title,desc])=>'<li><a href="'+url+'"'+(url.startsWith('/')?'':' target="_blank" rel="noopener noreferrer"')+'>'+(img?'<img src="'+img+'" alt="'+esc(title)+'" width="480" height="360" loading="lazy" decoding="async">':'')+'<strong>'+esc(title)+' <span aria-hidden="true">↗</span></strong><small>'+esc(desc)+'</small></a></li>';
- return '<aside class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><h3 class="viral-recognition-label">'+esc(v.label)+'</h3><ul>'+lead.map(card).join('')+'</ul><details open><summary>'+esc(a[6])+'</summary><ul>'+rest.map(card).join('')+'</ul></details><nav aria-label="'+esc(t[10])+'">'+recognitionArchivePaths.map((path,i)=>'<a href="'+prefix+path+'">'+esc(a[7+i])+' ↗</a>').join('')+'</nav><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></aside>';
+ return '<aside class="human-recognition" data-human-recognition aria-labelledby="human-recognition-title"><h2 id="human-recognition-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><h3 class="viral-recognition-label">'+esc(momentsLabel)+'</h3><ul>'+lead.map(card).join('')+'</ul><details><summary>'+esc(a[6])+'</summary><h3>'+esc(v.label)+'</h3><ul>'+rest.map(card).join('')+'</ul></details><nav aria-label="'+esc(t[10])+'">'+recognitionArchivePaths.map((path,i)=>'<a href="'+prefix+path+'">'+esc(a[7+i])+' ↗</a>').join('')+'</nav><a class="human-recognition-more" href="'+prefix+'influence/">'+esc(t[10])+' ↗</a><p class="human-recognition-note">'+esc(t[11])+'</p></aside>';
 }
 const recognitionStyle='<style data-human-recognition-style>.human-recognition{margin:1.15rem 0;padding:clamp(.75rem,2vw,1.1rem);border:1px solid #bcb4a4;border-radius:12px;background:#fffaf0;color:#222b25;text-align:start;min-width:0}.human-recognition h2{font-size:clamp(1.35rem,2.6vw,2rem)!important;line-height:1.2;margin:0 0 .5rem!important;color:#222b25!important;letter-spacing:normal}.human-recognition p{font-size:.94rem;line-height:1.55;margin:.35rem 0 .7rem;color:#344438!important}.human-recognition ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;list-style:none;margin:0 0 .7rem;padding:0}.human-recognition li{min-width:0;margin:0}.human-recognition li a{display:flex;flex-direction:column;gap:.25rem;min-height:44px;padding:.55rem .6rem;border:1px solid #d4cbbb;border-radius:7px;text-decoration:none;color:#354a32!important;overflow-wrap:anywhere}.human-recognition li img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#e7e0d4;border-radius:4px;display:block}.human-recognition li:first-child strong{font-size:1.06rem}.human-recognition li:first-child a{border-color:#8c9a7e;background:#eef2e7}.human-recognition strong{font-size:.92rem;line-height:1.3;color:#354a32!important}.human-recognition small{font-size:.8rem;line-height:1.4;color:#475246!important}.human-recognition a:hover{text-decoration:underline}.human-recognition a:focus-visible{outline:3px solid #456243;outline-offset:2px}.human-recognition-more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#354a32!important}.human-recognition p.human-recognition-note{font-size:.75rem;margin:0;color:#475246!important}.human-recognition details summary{cursor:pointer;padding:.58rem 0;min-height:44px;font-weight:700}.human-recognition nav{display:flex;flex-wrap:wrap;gap:0 .7rem;margin-top:.3rem}.human-recognition nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.83rem;text-decoration:underline;color:#354a32!important}.human-recognition summary:focus-visible{outline:3px solid #456243;outline-offset:2px}@media(max-width:700px){.human-recognition ul{grid-template-columns:1fr}.human-recognition li a:has(img){display:grid;grid-template-columns:minmax(72px,30%) minmax(0,1fr);align-items:start;column-gap:.6rem}.human-recognition li img{grid-row:1/span 2}.human-recognition li strong,.human-recognition li small{min-width:0}}</style>';
 
+const premiereCopy={"he":["רגעים שעיצבו את חיי","לכל הרגעים","ערוץ 13","ערוץ 14","בבית הנשיא","שער העיתון","שנות השירות","מיינדסט"],"en":["Moments that shaped my life","Explore all moments","Channel 13","Channel 14","President’s Residence","On the front page","Years of service","Mindset"],"ru":["Моменты, изменившие мою жизнь","Все моменты","13-й канал","14-й канал","В резиденции президента","На первой полосе","Годы службы","Mindset"],"ar":["لحظات صنعت حياتي","كل اللحظات","القناة 13","القناة 14","في مقر الرئيس","على الصفحة الأولى","سنوات الخدمة","Mindset"]};
+const premiereRows=[["/assets/recordings/AE5hDzLM5XU.webp","https://www.youtube.com/watch?v=AE5hDzLM5XU","video"],["/assets/recordings/O3v309CA4ao.webp","https://www.youtube.com/watch?v=O3v309CA4ao","video"],["/assets/starton-original-20261211/starton-president-hall.webp","https://www.izi.co.il/app/assets/images/uploads_album/e18fcb6477/297227868_101515722676064_9027628710241410207_n.jpg","photo"],["/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp","https://holon.mynet.co.il/local_news/article/hjxqegkiq","press"],["/assets/service-archive-20261208/police-archive.webp","#service-visual-gallery","photo"],["/assets/recordings/NX5NHRfDNUQ.webp","https://www.youtube.com/watch?v=NX5NHRfDNUQ","video"]];
+const firstPerson = {
+  he: ['גדלתי בג׳סי כהן בחולון. אחרי השירות חזרתי לשכונה כדי להקים את StartOn, מקום שבו צעירים יוכלו ליצור בעזרת טכנולוגיה.', 'הסיפור שלי', 'העשייה שלי', 'דברו איתי', 'למה חזרתי לשכונה', 'הראיון בערוץ 13', 'תמונות ופרסומים נוספים', 'הכירו אותי', 'לצפייה בראיון'],
+  en: ['I grew up in Jesse Cohen, Holon. After my years in public service I returned to build StartOn, a place where young people can create with technology.', 'My story', 'My work', 'Contact me', 'Why I went back', 'The Channel 13 interview', 'More photos and publications', 'Get to know me', 'Watch the interview'],
+  ru: ['Я вырос в районе Джесси-Коэн в Холоне. После службы вернулся туда, чтобы создать StartOn — место, где подростки смогут воплощать идеи с помощью технологий.', 'Моя история', 'Мои проекты', 'Связаться', 'Почему я вернулся', 'Интервью на 13-м канале', 'Ещё фото и публикации', 'Обо мне', 'Смотреть интервью'],
+  ar: ['نشأت في حي جيسي كوهين في حولون. بعد سنوات الخدمة عدت إلى الحي لتأسيس StartOn، مكان يتيح للشباب أن يبدعوا باستخدام التكنولوجيا.', 'قصتي', 'عملي', 'تواصل معي', 'لماذا عدت إلى الحي', 'مقابلة القناة 13', 'المزيد من الصور والمنشورات', 'تعرّف إليّ', 'شاهد المقابلة']
+};
+export function lifePremiere(locale) {
+  const labels = premiereCopy[locale], t = firstPerson[locale];
+  const prefix = locale==='he' ? '/' : '/' + locale + '/';
+  const [image, video] = premiereRows[1];
+  const frames = [0,2,3,4,5].map(index => {
+    const [src, href, kind] = premiereRows[index];
+    const caption = index === 0 ? t[5] : labels[index+2];
+    return `<a class="iv-frame" data-premiere-kind="${kind}" href="${esc(href)}"${href.startsWith('#')?'':' target="_blank" rel="noopener noreferrer"'}>
+      <img src="${src}" alt="" decoding="async" loading="lazy"><span>${esc(caption)} <b aria-hidden="true">${kind==='video'?'▶︎':'↗︎'}</b></span>
+    </a>`;
+  }).join('');
+  return `<div class="iv-premiere" data-life-premiere>
+    <div class="iv-lead">
+      <div class="iv-intro">
+        <span class="iv-byline" dir="ltr"><i></i> IGOR VEPRETSKI &nbsp; / &nbsp; 7YA</span>
+        <h1 id="home-title">${esc(humanCopy[locale][0])}</h1>
+        <p>${esc(t[0])}</p>
+        <div class="iv-actions"><a href="#watch-my-story"><b aria-hidden="true">▶︎</b> ${esc(t[1])}</a><a href="${prefix}starton/">${esc(t[2])}</a><a href="${prefix}contact/">${esc(t[3])} ↗︎</a></div>
+      </div>
+      <a class="iv-feature" data-premiere-kind="video" href="${video}" target="_blank" rel="noopener noreferrer">
+        <img src="${image}" alt="" width="480" height="360" fetchpriority="high" decoding="async">
+        <span><b aria-hidden="true">▶︎</b><span>${esc(t[4])}<small>${esc(labels[3])} · ${esc(t[8])} ↗︎</small></span></span>
+      </a>
+    </div>
+    <div class="iv-titles"><h2>${esc(labels[0])}</h2><a href="#life-media-route">${esc(labels[1])} ↓</a></div>
+    <div class="iv-frames" role="group" aria-label="${esc(labels[0])}">${frames}</div>
+  </div>`;
+}
 export function humanOpening(hero,locale){
  if(!hero.includes('data-first-fold-life'))return hero;
  const l=humanCopy[locale],prefix=locale==='he'?'/':'/'+locale+'/';
@@ -364,12 +402,13 @@ export function humanOpening(hero,locale){
  const albumLabel={he:'אלבום החיים בתמונות',en:'Life in pictures',ru:'Жизнь в фотографиях',ar:'الحياة بالصور'}[locale];
  const albumLink='<a href="#life-media-route">'+esc(albumLabel)+' ↓</a>';
  const extra='<div class="human-paths">'+albumLink+servicePreview+serviceJump(locale)+'<a href="'+prefix+'starton/">'+esc(l[5])+' ↗</a><a href="'+prefix+'chat/">'+esc(l[6])+' ↗ <small>'+esc(l[7])+'</small></a></div>';
- return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3"')
- .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'7YA · THE HUMAN CUT'+b)
- .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+esc(l[0])+b)
+ return hero.replace('data-first-fold-life','data-first-fold-life data-human-cut="v3" data-premiere-layout')
+ .replace(/(<p class="eyebrow">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+esc(firstPerson[locale][7])+b)
+ .replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/,'')
  .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
  .replace(/(<\/div>)(\s*<figure class="portrait">)/,extra+'$1$2')
- .replace('</figure>','</figure>'+recognitionPanel(locale)+montage+livingWorlds(locale));
+ .replace(/(<div class="hero-copy"(?:\s[^>]*?)?>)/,lifePremiere(locale)+'<details class="iv-deeper"><summary>'+esc(firstPerson[locale][6])+'</summary><div class="life-premiere-identity">$1')
+ .replace('</figure>','</figure></div>'+recognitionPanel(locale)+montage+livingWorlds(locale)+'</details>');
 }
 
 export function compactHomepage(html,locale){
@@ -393,7 +432,7 @@ export function compactHomepage(html,locale){
  }
  close();out+=body.slice(cursor);
  if(n<2||!out.includes('data-seven-compact-tools'))throw Error('Homepage grouping incomplete '+locale);
- return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+recognitionStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
+ return html.replace(main[0],()=>main[0].replace(body,()=>out)).replace('</head>',style+albumStyle+serviceStyle+livingStyle+recognitionStyle+viralFrontStyle+'</head>').replace('</body>',runtime(locale)+'</body>');
 }
 export async function installCompactExperience(out){
  for(const locale of Object.keys(copy)){

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
+import { createHash } from 'node:crypto';
+import { installLifeMediaRoute, collectAchievementScenes } from './life-media-route-20261213.mjs';
 
 test('documentary media is outside the collapsed archive in all four languages', async () => {
   const cwd = process.cwd();
@@ -14,17 +15,46 @@ test('documentary media is outside the collapsed archive in all four languages',
     await fs.copyFile(path.join(cwd,'styles/life-media-route-20261213.css'),path.join(root,'styles/life-media-route-20261213.css'));
     await fs.copyFile(path.join(cwd,'scripts/life-media-archive-20261213.js'),path.join(root,'scripts/life-media-archive-20261213.js'));
     const item = {id:'fixture-public',src:'/assets/public.webp',rights:'owned',kind:'photo',caption_en:'Public fixture',sha256:'fixture-hash'};
+    const approved = {id:'police-photo',src:'/assets/police.webp',rights:'owned',kind:'photo',source:'https://7ya.io/assets/police.webp',credit:'Personal archive',caption_he:'תצלום משטרה',caption_en:'Police photo',caption_ru:'Фото полиции',caption_ar:'صورة الشرطة',sha256:createHash('sha256').update('approved fixture').digest('hex')};
     await fs.writeFile(path.join(root,'data/public-media.json'),JSON.stringify({records:[
+      approved,
+      {...approved,id:'meta-vis-00657',src:'/assets/meta-original-20261211/meta-vis-00657.webp',kind:'video',representation:'original-publication-poster',source:'https://www.instagram.com/reel/Cy9Fhw7Md7o/',sha256:createHash('sha256').update('social poster fixture').digest('hex')},
+      {...approved,id:'starton-tv-cover-1',src:'/assets/tv-cover.webp',kind:'document',source:'https://starton.org.il/example-cover.png',sha256:createHash('sha256').update('original cover fixture').digest('hex')},
+      {...approved,id:'legacy-public-reception',src:'/assets/public-reception.webp',source:'https://7ya.io/assets/public-reception.webp',sha256:createHash('sha256').update('public reception fixture').digest('hex')},
+      {...approved,id:'legacy-service-portrait',src:'/assets/tampered.webp',source:'https://7ya.io/assets/tampered.webp',sha256:'a'.repeat(64)},
+      {...approved,id:'starton-president-hall',src:'/assets/withheld.webp',source:'https://7ya.io/assets/withheld.webp',rights:'private'},
       item,
       {...item,id:'fixture-duplicate',src:'/assets/duplicate.webp'},
       {...item,id:'fixture-private',src:'/assets/private.webp',rights:'private',sha256:'private'},
       {...item,id:'fixture-escape',src:'/assets/../outside.webp',sha256:'escape'},
       {...item,id:'fixture-missing',src:'/assets/missing.webp',sha256:'missing'}
     ]}));
+    const achievements=[{"id":"achievement-20261210-1","name":"academic-results.png","chapter":"research"},{"id":"academic-reference","name":"academic-reference.webp","chapter":"research"},{"id":"academic-courses-1","name":"academic-courses-1.webp","chapter":"research"},{"id":"academic-courses-2","name":"academic-courses-2.webp","chapter":"research"},{"id":"jolt-dm","name":"jolt-dm.webp","chapter":"now"},{"id":"jolt-meta","name":"jolt-meta.webp","chapter":"now"},{"id":"jolt-google","name":"jolt-google.webp","chapter":"now"},{"id":"achievement-20261210-3","name":"municipal-role.webp","chapter":"service"},{"id":"achievement-20261210-2","name":"professional-recommendation.webp","chapter":"service"}];
+    await fs.mkdir(path.join(output,'assets/achievement-evidence-20261210'),{recursive:true});
+    const publicDocs={classification:'PUBLIC_REDACTED_EXCERPTS',records:[]};
+    for(const item of achievements){
+      const sourceLink='/assets/achievement-evidence-20261210/'+item.name;
+      const bytes='public redacted fixture '+item.id;
+      await fs.writeFile(path.join(output,sourceLink.slice(1)),bytes);
+      publicDocs.records.push({id:item.id,sourceLink,status:'DOCUMENTED',sha256:createHash('sha256').update(bytes).digest('hex')});
+    }
+    await fs.writeFile(path.join(root,'data/achievement-evidence-20261210.json'),JSON.stringify(publicDocs));
+    await fs.mkdir(path.join(output,'assets/us-archive-20261209'),{recursive:true});
+    await fs.writeFile(path.join(output,'assets/us-archive-20261209/times-square-761.webp'),'cleared archive fixture');
+    assert.equal((await collectAchievementScenes(output,{...publicDocs,classification:'PRIVATE'})).length,0);
+    assert.equal((await collectAchievementScenes(output,{...publicDocs,records:publicDocs.records.map(r=>({...r,sha256:'a'.repeat(64)}))})).length,0);
+    assert.equal((await collectAchievementScenes(output,publicDocs,new Set(publicDocs.records.map(r=>r.sourceLink)))).length,0);
     await fs.writeFile(path.join(output,'outside.webp'),'fixture');
+    await fs.writeFile(path.join(output,'assets/police.webp'),'approved fixture');
+    await fs.mkdir(path.join(output,'assets/meta-original-20261211'),{recursive:true});
+    await fs.writeFile(path.join(output,'assets/meta-original-20261211/meta-vis-00657.webp'),'social poster fixture');
+    await fs.writeFile(path.join(output,'assets/tv-cover.webp'),'original cover fixture');
+    await fs.writeFile(path.join(output,'assets/public-reception.webp'),'public reception fixture');
+    await fs.writeFile(path.join(output,'assets/tampered.webp'),'modified fixture');
+    await fs.writeFile(path.join(output,'assets/withheld.webp'),'approved fixture');
     for (const name of ['public','duplicate','private']) await fs.writeFile(path.join(output,'assets',name+'.webp'),'fixture');
     for (const locale of ['','en','ru','ar']) {
-      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
+      await fs.writeFile(path.join(output,locale,'index.html'),'<html><head></head><body><main><section id="home"><nav><section class="cinematic-gateway"></section></nav></section><section class="first-person-video"></section><section class="personal-moments"></section><details class="home-deep-archive" data-home-deep-archive><summary>Archive</summary><section class="story" id="story"></section></details></main></body></html>');
     }
     await fs.writeFile(path.join(output,'assets/recordings/U2d_hulZAC0.webp'),'fixture');
     await fs.writeFile(path.join(output,'assets/recordings/Fixture001C.webp'),'fixture');
@@ -34,6 +64,22 @@ test('documentary media is outside the collapsed archive in all four languages',
       {title:'Excluded recording fixture',url:'https://www.youtube.com/watch?v=Fixture001C',political:false},
       {title:'Missing poster fixture',url:'https://www.youtube.com/watch?v=pGABP5n6DnM',political:false}
     ]}));
+    await fs.mkdir(path.join(root,'knowledge'), {recursive:true});
+    for (const name of ['reviewed-media-chapters-20261208.json','reviewed-public-media-expansion-20261208.json','master-public-record-20260918.json','verified-public-media-20261204.json','impact-public-posts-20261205.json']) {
+      await fs.writeFile(path.join(root,'knowledge',name),JSON.stringify({records:[]}));
+    }
+    // Use real reviewed public records to exercise the complete generated lane, not only selectors.
+    const releaseIds=['DUtryxIDLQ2','DZxDp1UAO0k','4LjSps93LnMe1c1uYIfb2L','6Lay9tA6tw7YeCAuighg9L','1724569427'];
+    const videoIds=['2Z0dnj9eWa4','1Ml7kPWNU7w','c6ueWxKXNg0'];
+    for(const [name,ids] of [
+      ['reviewed-media-chapters-20261208.json',releaseIds],
+      ['reviewed-public-media-expansion-20261208.json',releaseIds],
+      ['impact-public-posts-20261205.json',videoIds]
+    ]){
+      const real=JSON.parse(await fs.readFile(path.join(cwd,'knowledge',name),'utf8')).records;
+      await fs.writeFile(path.join(root,'knowledge',name),JSON.stringify({records:real.filter(row=>ids.includes(row.id))}));
+    }
+    await fs.writeFile(path.join(root,'knowledge','social-corpus-20260918.json'),JSON.stringify({moments:[{id:'facebook-russian-identity-statusim-2023',title:'Public source fixture',platform:'Facebook',url:'https://www.facebook.com/example/posts/12345',owned:false,archive_only:false},{id:'facebook-left-police-20230701',title:'Private source fixture',platform:'Facebook',url:'https://www.facebook.com/example/posts/67890',owned:true,archive_only:true}]}));
     process.chdir(root);
     await installLifeMediaRoute(output);
     await installLifeMediaRoute(output);
@@ -43,7 +89,46 @@ test('documentary media is outside the collapsed archive in all four languages',
       const archive = html.indexOf('<details class="home-deep-archive"');
       assert.ok(route >= 0 && route < archive, 'visible route must precede details: '+locale);
       assert.equal((html.match(/data-life-media-route id=/g)||[]).length,1);
+      assert.ok(html.indexOf('class="first-person-video"') < route && route < html.indexOf('class="personal-moments"'), 'album follows the story film and precedes secondary collections: '+locale);
       assert.match(html,/data-archive-id="fixture-public"/);
+      const service = html.split('id="life-media-service"')[1]?.split('</section>')[0];
+      assert.ok(service?.includes('src="/assets/police.webp"'),locale+' approved photo promoted to service');
+      assert.ok(service.includes('src="/assets/us-archive-20261209/times-square-761.webp"'),locale+' cleared US portrait promoted to service and travel');
+      for(const item of achievements){
+        const chapter=html.split('id="life-media-'+item.chapter+'"')[1]?.split('</section>')[0];
+        const src='/assets/achievement-evidence-20261210/'+item.name;
+        assert.ok(chapter?.includes('src="'+src+'"')&&chapter.includes('href="https://7ya.io'+src+'"'),locale+' '+item.id+' visible and linked');
+        assert.equal(html.split('src="'+src+'"').length-1,1);
+        const card=chapter.split('<article class="life-media-scene"').find(part=>part.includes('src="'+src+'"'));
+        assert.ok(card?.startsWith(' data-life-document>'),locale+' '+item.id+' must use uncropped document presentation');
+      }
+      assert.equal((html.match(/src="\/assets\/police\.webp"/g)||[]).length,1);
+      assert.ok(!service.includes('/assets/tampered.webp'));
+      assert.ok(!html.includes('/assets/withheld.webp'));
+      const voice=html.split('id="life-media-voice"')[1]?.split('</section>')[0];
+      assert.ok(voice?.includes('src="/assets/meta-original-20261211/meta-vis-00657.webp"') && voice.includes('href="https://www.instagram.com/reel/Cy9Fhw7Md7o/"'),locale+' original social preview visible');
+      assert.equal(html.split('src="/assets/meta-original-20261211/meta-vis-00657.webp"').length-1,1);
+      for (const [lane,asset,source] of [['starton','tv-cover.webp','https://starton.org.il/example-cover.png'],['now','public-reception.webp','https://7ya.io/assets/public-reception.webp']]) {
+        const chapter=html.split('id="life-media-'+lane+'"')[1]?.split('</section>')[0];
+        assert.ok(chapter?.includes('src="/assets/'+asset+'"') && chapter.includes('href="'+source+'"'),locale+' original scene in '+lane);
+        assert.equal(html.split('src="/assets/'+asset+'"').length-1,1);
+      }
+      assert.match(html,/data-life-publication="facebook-russian-identity-statusim-2023"/);
+      for(const [lane,ids] of [
+        ['music',['4LjSps93LnMe1c1uYIfb2L','6Lay9tA6tw7YeCAuighg9L','1724569427']],
+        ['impact',['DUtryxIDLQ2','DZxDp1UAO0k']],
+        ['starton',videoIds]
+      ]){
+        const chapter=html.split('id="life-media-'+lane+'"')[1]?.split('</section>')[0];
+        assert.ok(chapter,locale+' '+lane);
+        for(const id of ids){
+          assert.ok(chapter.includes('data-life-publication="'+id+'"'),locale+' '+id+' must appear in its visible chapter');
+          assert.equal(html.split('data-life-publication="'+id+'"').length-1,1,locale+' '+id+' must occur only once');
+        }
+        assert.doesNotMatch(chapter,/<iframe\b/);
+      }
+      assert.doesNotMatch(html,/Private source fixture/);
+      assert.match(html,/<span data-ya-original lang="en" dir="auto">Public source fixture<\/span>/);
       assert.doesNotMatch(html,/data-archive-id="fixture-(duplicate|private|missing|escape)"/);
       assert.ok(html.includes('</nav></section><nav class="life-visitor-routes"'), 'portal follows the whole hero');
       const matches = [...html.matchAll(/<img src="\/assets\/recordings\/U2d_hulZAC0.webp" alt="([^"]+)"/g)];
@@ -52,7 +137,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       if (locale) assert.ok(!html.includes('כותרת ההקלטה המקורית'));
       assert.ok(html.includes('href="/assets/public.webp"'));
       assert.doesNotMatch(html,/Duplicate recording fixture|Excluded recording fixture|Missing poster fixture/);
-      assert.match(html,/life-media-archive-20261213\.js\?v=4/);
+      assert.match(html,/life-media-archive-20261213\.js\?v=7/);
     }
     // Even an approved poster is ineligible when the current public record changes scope.
     await fs.writeFile(path.join(output,'assets/recordings/pGABP5n6DnM.webp'),'fixture');
@@ -96,5 +181,33 @@ test('home reframe preserves nested public-feed subscription in personal moments
     }
   } finally {
     await fs.rm(output,{recursive:true,force:true});
+  }
+});
+
+
+test('photo viewer enhances only local existing scene assets and retains source access', async () => {
+  const runtime = await fs.readFile(path.join(process.cwd(),'scripts/life-media-archive-20261213.js'),'utf8');
+  const style = await fs.readFile(path.join(process.cwd(),'styles/life-media-route-20261213.css'),'utf8');
+  assert.match(runtime,/\.life-media-scene > \.life-media-card/);
+  assert.match(runtime,/dialog\.showModal\(\)/);
+  assert.match(runtime,/source\.href=item\.card\.href/);
+  assert.match(runtime,/opener\?\.focus\(\)/);
+  assert.match(runtime,/group=entries\.filter\(item=>item\.lane===entry\.lane\)/);
+  assert.match(style,/\.life-photo-full\{[^}]*object-fit:contain/);
+});
+
+test('album player opens, closes, switches, rejects unsafe URLs and retains source fallback', async () => {
+  const {runInNewContext}=await import('node:vm');
+  const {renderAdditionalPublications}=await import('./life-media-route-20261213.mjs');
+  const source=await fs.readFile(path.join(process.cwd(),'scripts/life-media-archive-20261213.js'),'utf8');
+  const runtime=source.slice(source.indexOf('let activeLifePlayer=null;'),source.indexOf('/* Browse the already-rendered'));
+  const make=(url)=>{let frame=null,click;const button={textContent:'Open',dataset:{lifePublicationPlayer:url,playerClose:'Close'},attrs:{'aria-expanded':'false'},addEventListener:(name,fn)=>{click=fn},closest:()=>card,setAttribute(k,v){this.attrs[k]=v},insertAdjacentElement(_,f){frame=f;f.remove=()=>{frame=null}}};const card={querySelector:s=>s==='iframe'?frame:{textContent:'Film'}};return {button,card,click:()=>click(),frame:()=>frame}};
+  const a=make('https://www.youtube-nocookie.com/embed/C_gIXXaeasI'),b=make('https://www.tiktok.com/player/v1/7704679704673996053'),bad=make('https://example.invalid/embed/unsafe');
+  let created=0;
+  runInNewContext(runtime,{URL,document:{querySelectorAll:()=>[a.button,b.button,bad.button],createElement:()=>{created++;return {setAttribute(){}}}}});
+  assert.equal(created,0);a.click();assert.equal(a.button.attrs['aria-expanded'],'true');assert.equal(a.button.textContent,'Close');assert.ok(a.frame());assert.equal(a.frame().referrerPolicy,'strict-origin-when-cross-origin');bad.click();assert.ok(a.frame());assert.equal(created,1);b.click();assert.equal(a.frame(),null);assert.equal(a.button.textContent,'Open');assert.equal(a.button.attrs['aria-expanded'],'false');assert.ok(b.frame());assert.equal(b.frame().referrerPolicy,'no-referrer');b.click();assert.equal(b.frame(),null);assert.equal(b.button.attrs['aria-expanded'],'false');b.click();assert.ok(b.frame());assert.equal(created,3);
+  for(const locale of ['he','en','ru','ar']){
+    const html=renderAdditionalPublications(locale,[{id:'example',title:'Example',platform:'YouTube',href:'https://www.youtube.com/watch?v=C_gIXXaeasI',player:'https://www.youtube-nocookie.com/embed/C_gIXXaeasI'}]);
+    assert.match(html,/aria-expanded="false" data-player-close="[^"]+"/);assert.match(html,/href="https:\/\/www.youtube.com\/watch\?v=C_gIXXaeasI"/);assert.doesNotMatch(html,/<iframe/);
   }
 });

@@ -4,6 +4,8 @@ import fs from 'node:fs/promises';
 import {compileImpact,standout,directPost} from './impact-library-build.mjs';
 import {refreshPublishedTikTok,refreshPublicSocialMetric,projectLegacyTikTokCard,snapshotDate} from './metricool-public-refresh-20261206.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../knowledge/'+f,import.meta.url),'utf8'));
+const latest=await read('metricool-public-tiktok-snapshot-'+snapshotDate.replaceAll('-','')+'.json');
+const countsFor=id=>latest.records.find(r=>r.url.endsWith('/'+id)).metrics;
 const dump=await read('impact-public-posts-20261205.json');
 const corpus=await read('social-corpus-20260918.json');
 const rows=compileImpact(dump.records,corpus.moments);
@@ -37,13 +39,14 @@ test('Metricool refresh preserves historic source and restricts updates to known
  assert.equal(changed.length,118);
  assert.ok(changed.every(r=>r.platform==='TikTok'&&r.asOf===snapshotDate&&r.source==='TikTok via Metricool'));
  assert.equal(dump.snapshot,'2026-12-05');
- assert.equal(refreshed.find(r=>r.id==='7704679704673996053').metrics.views,91945);
+ assert.deepEqual(refreshed.find(r=>r.id==='7704679704673996053').metrics,countsFor('7704679704673996053'));
  const rows=compileImpact(refreshed,corpus.moments);
  const t=rows.filter(r=>r.platform==='TikTok'&&r.asOf===snapshotDate&&r.source==='TikTok via Metricool');
  assert.equal(t.length,118);
- assert.equal(t.reduce((n,r)=>n+r.metrics.views,0),291243);
- assert.equal(t.reduce((n,r)=>n+r.metrics.comments,0),1011);
- assert.equal(t.reduce((n,r)=>n+r.metrics.shares,0),2140);
+ for (const key of ['views','likes','comments','shares']) {
+   const sum=rows=>rows.reduce((n,r)=>n+r.metrics[key],0);
+   assert.equal(sum(t),sum(latest.records));
+ }
  const original=dump.records.find(r=>r.id==='7704679704673996053');
  const foreign={...original,url:'https://www.tiktok.com/@other/video/'+original.id};
  const external={...original,owned:false};
@@ -61,7 +64,7 @@ test('same post observation feeds editorial and impact projections without widen
   assert.equal(next.metric_as_of,impact.asOf);
   assert.equal(next.metric_source,impact.source);
   assert.equal(next.url,old.url);
-  for(const excluded of [{...old,owned:false},{...old,archive_only:true},{...old,metric_as_of:'2026-12-11'}])assert.equal(refreshPublicSocialMetric(excluded),excluded);
+  for(const excluded of [{...old,owned:false},{...old,archive_only:true},{...old,metric_as_of:snapshotDate},{...old,private:true}])assert.equal(refreshPublicSocialMetric(excluded),excluded);
  }
 });
 
@@ -75,8 +78,7 @@ test('legacy editorial cards use the dated shared snapshot in four languages',as
    const projected=projectLegacyTikTokCard(html,l,route);
    const card=projected.match(new RegExp('<a\\b[^>]*href="'+url+'"[^>]*>[\\s\\S]*?<\\/a>','g')).find(x=>x.includes('<h3>#7YA × HIP-HOP</h3>'));
    assert.match(card,/data-metricool-card/);
-   assert.ok(card.includes(new Intl.NumberFormat(l).format(1218)));
-   assert.ok(!card.includes('1,202'));
+   assert.ok(card.includes(new Intl.NumberFormat(l).format(countsFor('7638959410114546965').views)));
    assert.ok(card.includes('Metricool · '+snapshotDate));
    assert.equal(projected.split(url).length,html.split(url).length);
   }

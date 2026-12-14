@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {snapshotDate} from './metricool-public-refresh-20261206.mjs';
 import {refreshCuratedFeed,renderRss,renderTelegramJoin,renderCommunityTools,globalChannels,renderGlobalRss,renderGlobalChannels,buildGlobalFeed} from './public-feed-subscription.mjs';
 const read=async f=>JSON.parse(await fs.readFile(new URL('../'+f,import.meta.url),'utf8'));
 test('curated feed preserves membership and refreshes only eligible source observations',async()=>{
@@ -9,8 +10,9 @@ test('curated feed preserves membership and refreshes only eligible source obser
  assert.deepEqual(next.items.map(i=>[i.id,i.url]),feed.items.map(i=>[i.id,i.url]));
  assert.equal(next.items.length,30);
  const row=next.items.find(i=>i.id==='tiktok-hiphop-20260512');
- assert.equal(row._7ya.metrics.views,1218);
- assert.equal(row._7ya.metric_as_of,'2026-12-10');
+ const latest=await read('knowledge/metricool-public-tiktok-snapshot-'+snapshotDate.replaceAll('-','')+'.json');
+ assert.equal(row._7ya.metrics.views,latest.records.find(r=>r.url===row.url).metrics.views);
+ assert.equal(row._7ya.metric_as_of,snapshotDate);
  assert.equal(row._7ya.metrics.reach,undefined);
  assert.equal(feed.items.find(i=>i.id===row.id)._7ya.metrics.views,1202);
  assert.deepEqual(next.items.filter(i=>i._7ya.platform!=='TikTok'),feed.items.filter(i=>i._7ya.platform!=='TikTok'));

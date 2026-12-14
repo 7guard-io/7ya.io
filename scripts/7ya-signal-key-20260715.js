@@ -189,7 +189,7 @@
 
   panel.append(header, messages, quick, form, footer);
   root.append(panel, launcher);
-  document.body.append(root);
+  (document.querySelector('[data-iv-reader-tools]') || document.body).append(root);
 
   function setOpen(open) {
     panel.hidden = !open;
