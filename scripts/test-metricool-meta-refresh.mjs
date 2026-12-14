@@ -72,7 +72,7 @@ test('all four locales keep the full collection on media and opt-in previews on 
       assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
       assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
       assert.equal(new Set([...html.matchAll(/data-social-item="([^"]+)"/g)].map(m=>m[1])).size,count);
-      if(route==='media'){const {canonicalMetaRecords}=await import('./meta-edition.mjs');for(const row of canonicalMetaRecords())assert.ok(html.includes('href="'+row.url+'"'),row.url);}
+      if(route==='media'){assert.match(html,/data-me-finder/);assert.match(html,/data-me-query/);assert.match(html,/data-me-platform-filter/);const {canonicalMetaRecords}=await import('./meta-edition.mjs');for(const row of canonicalMetaRecords())assert.ok(html.includes('href="'+row.url+'"'),row.url);}
       if(route==='')assert.ok(html.includes((l==='he'?'':'/'+l)+'/media/#meta-edition'));
     }
   }
