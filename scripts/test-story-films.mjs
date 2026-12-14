@@ -151,6 +151,8 @@ test('media and library open with distinct reviewed original posters in all four
     assert.ok(hero&&hero.includes('data-opening-media="'+id+'"')&&hero.includes('src="'+r.src+'"')&&hero.includes('href="'+r.source+'"'));
     const lang=prefix==='/'?'he':prefix.slice(1,-1);const labels={"he":"\u05dc\u05e6\u05e4\u05d9\u05d9\u05d4 \u05d1\u05de\u05e7\u05d5\u05e8","en":"Watch the original","ru":"\u0421\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b","ar":"\u0634\u0627\u0647\u062f \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0623\u0635\u0644\u064a"};assert.ok(hero.includes(labels[lang]),lang+' opening action');assert.doesNotMatch(hero,/\?{3,}/);assert.ok(hero.includes('fetchpriority="high"'));assert.doesNotMatch(hero,/<iframe\b/);
     assert.equal(page.split('data-opening-media="'+id+'"').length,2);
+    assert.equal(page.split('data-iv-reader-tools').length,2);
+    assert.ok(page.indexOf('data-iv-reader-tools')>page.indexOf('data-opening-media'));
     assert.ok((await readFile('dist'+r.src)).length>0);
   }
 });
