@@ -1,3 +1,4 @@
+import {installEditorialRouteCoherence} from './editorial-route-coherence.mjs';
 import { installStoryFilms } from './story-films.mjs';
 import { installProfessionalDossier } from './professional-dossier-20261213.mjs';
 import { installPublicConversation } from './public-conversation-pilot.mjs';
@@ -401,6 +402,7 @@ for (const locale of ['en','ru','ar']) {
 
 await installProfessionalDossier(output);
 await installStoryFilms(output);
+await installEditorialRouteCoherence(output);
 
 const deploymentMeta = {
   schema_version: 1,
