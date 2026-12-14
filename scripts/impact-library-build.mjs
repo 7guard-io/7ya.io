@@ -575,7 +575,7 @@ export async function installImpactLibrary(out){
         if(!mount.test(h))throw new Error('Missing impact shortcut mount '+target);
         h=h.replace(mount,m=>route===''?link+'\n'+m:m+'\n'+link);
         if(route==='articles')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+readingPanel(rows,l,c,prefix));
-        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
+        if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+screeningPanel(rows,l,c)+'<section class="yi" aria-label="Instagram">'+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)+'</section>').replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
         if(route==='')h=insertAfterHome(h,viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261210-recovery" defer></script></body>');
       }
       h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261210-recovery">\n</head>');
