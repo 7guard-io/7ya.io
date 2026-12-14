@@ -114,3 +114,20 @@ test('recovered chapter moments are directly visible, unique and localized acros
   console.log('VISIBLE_CHAPTER_MOMENTS '+locale+' '+images.length+' '+sections.map(m=>m[1]+':'+m[2]).join(' '));
  }
 });
+
+test('reviewed original recordings join their thematic lanes with opt-in players',async()=>{
+ const {selectRecoveredRecordings}=await import('./life-media-route-20261213.mjs');
+ const ids=['4t8MQ2ol7NE','ab9IjB__3rA','UfvyxFbILHc'];
+ const rows=ids.map(id=>({id,platform:'YouTube',title:'Public source',url:'https://www.youtube.com/watch?v='+id}));
+ assert.equal(selectRecoveredRecordings(rows,new Set(['https://youtu.be/'+ids[0]])).length,2);
+ assert.equal(selectRecoveredRecordings(rows.map(r=>({...r,archive_only:true})),new Set()).length,0);
+ for(const locale of ['he','en','ru','ar']){
+  const h=await fs.readFile(path.join('dist',locale==='he'?'':locale,'index.html'),'utf8');
+  for(const [id,lane] of ids.map((id,i)=>[id,['music','voice','starton'][i]])){
+   const block=h.split('id="life-media-'+lane+'"')[1]?.split('</section>')[0];
+   assert.ok(block?.includes('data-life-publication="'+id+'"'),locale+' '+id);
+   assert.ok(block.includes('data-life-publication-player="https://www.youtube-nocookie.com/embed/'+id+'"'));
+   assert.equal((h.split('data-life-publication="'+id+'"').length-1),1);
+  }
+ }
+});
