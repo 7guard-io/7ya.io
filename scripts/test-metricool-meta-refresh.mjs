@@ -41,17 +41,17 @@ test('three new visually reviewed public previews join the existing archive once
 test('public Meta selection keeps StartOn separate and deduplicates by native ID', async () => {
   const {metaEdition,mergeMetaEdition}=await import('./meta-edition.mjs');
   const selected=metaEdition();
-  assert.equal(selected.length,41);
-  assert.equal(selected.filter(r=>r.platform==='Instagram'&&r.owner).length,36);
+  assert.equal(selected.length,47);
+  assert.equal(selected.filter(r=>r.platform==='Instagram'&&r.owner).length,42);
   assert.equal(selected.filter(r=>r.publisher==='StartOn · Facebook'&&!r.owner).length,5);
-  assert.equal(new Set(selected.map(r=>r.url)).size,41);
+  assert.equal(new Set(selected.map(r=>r.url)).size,47);
   const added=selected.find(r=>r.id==='Dg2Iab3AIhK');
   assert.equal(added.topic,'day');
   assert.deepEqual(added.metrics,{views:811,likes:8,comments:2,shares:0,saves:1});
   assert.ok(!selected.some(r=>r.id==='Dg0Fm5YgQN5'));
   const previous={...selected[0],title:'Existing entry',url:selected[0].url+'/'};
   const merged=mergeMetaEdition([previous]);
-  assert.equal(merged.length,41);
+  assert.equal(merged.length,47);
   assert.ok(merged.includes(previous));
   assert.deepEqual(mergeMetaEdition(merged),merged);
   for(const r of selected){
@@ -67,7 +67,7 @@ test('public Meta selection keeps StartOn separate and deduplicates by native ID
 test('all four locales keep the full collection on media and opt-in previews on themed pages',async()=>{
   const {renderMetaEdition,metaEdition}=await import('./meta-edition.mjs');
   for(const l of ['he','en','ru','ar']){
-    for(const [route,count] of Object.entries({'':3,media:44,articles:2,starton:2})){
+    for(const [route,count] of Object.entries({'':3,media:50,articles:2,starton:2})){
       const html=renderMetaEdition(l,route);
       assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
       assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
@@ -92,11 +92,12 @@ test('shared Meta adapter updates exact owned Instagram records without changing
 test('canonical Meta JSON catalog is unique, explicit, and shared by all locale views',async()=>{
  const {canonicalMetaRecords,buildMetaPublicCatalog,renderMetaEdition}=await import('./meta-edition.mjs');
  const catalog=buildMetaPublicCatalog();assert.equal(catalog.complete_history,false);assert.equal(catalog.live,false);
- assert.deepEqual(catalog.counts,{records:44,instagram:39,facebook_starton:5,owned:39});
+ assert.deepEqual(catalog.counts,{records:50,instagram:45,facebook_starton:5,owned:45});
  assert.deepEqual(catalog.records,canonicalMetaRecords());
- assert.equal(new Set(catalog.records.map(r=>r.url)).size,44);
+ assert.equal(new Set(catalog.records.map(r=>r.url)).size,50);
  assert.ok(catalog.records.every(r=>r.metric_as_of&&r.metric_source&&r.archive_only===false));
  assert.ok(catalog.records.filter(r=>r.platform==='Facebook').every(r=>r.owned===false&&r.publisher==='StartOn · Facebook'));
  assert.doesNotMatch(JSON.stringify(catalog),/Dflv_QUgLkL|access_token|private_note|cdn/);
  for(const l of ['he','en','ru','ar'])assert.ok(renderMetaEdition(l,'media').includes('href="/api/meta-public.json"'));
 });
+test('six additional public dance reel previews retain exact source dates and dated Metricool observations',async()=>{const {canonicalMetaRecords,renderMetaEdition}=await import('./meta-edition.mjs');const rows=canonicalMetaRecords();for(const expected of [{"id":"DgCSkaOA4Mq","type":"igReel","topic":"dance","date":"2026-11-22","titles":["ריל תנועה עם מוזיקה רוסית","Dance reel with Russian music","Танцевальный ролик под русскую музыку","مقطع رقص مع موسيقى روسية"],"metrics":{"views":325,"likes":2,"comments":0,"shares":0,"saves":0}},{"id":"DfiZVbHgrEZ","type":"igReel","topic":"dance","date":"2026-11-09","titles":["ריקוד לילי עם She Lit","Night dance to She Lit","Ночной танец под She Lit","رقص ليلي على She Lit"],"metrics":{"views":486,"likes":3,"comments":2,"shares":1,"saves":0}},{"id":"Dff2BdZALUe","type":"igReel","topic":"dance","date":"2026-11-08","titles":["ריקוד עם 1942 Flows","Dance to 1942 Flows","Танец под 1942 Flows","رقص على 1942 Flows"],"metrics":{"views":430,"likes":3,"comments":0,"shares":0,"saves":0}},{"id":"DfcuF9ZgRUp","type":"igReel","topic":"dance","date":"2026-11-07","titles":["ריל מוזיקה בלילה","Nighttime music reel","Музыкальный ролик ночью","مقطع موسيقي ليلي"],"metrics":{"views":510,"likes":2,"comments":0,"shares":1,"saves":0}},{"id":"DfO0CF6gvqj","type":"igReel","topic":"dance","date":"2026-11-02","titles":["ריקוד עם STREET","Dance to STREET","Танец под STREET","رقص على STREET"],"metrics":{"views":448,"likes":1,"comments":0,"shares":0,"saves":0}},{"id":"DfZteNqAR1n","type":"igReel","topic":"dance","date":"2026-11-06","titles":["ריל תנועה עם Worship","Dance reel to Worship","Танцевальный ролик под Worship","مقطع رقص على Worship"],"metrics":{"views":816,"likes":2,"comments":0,"shares":5,"saves":0}}]){const row=rows.find(r=>r.url==='https://www.instagram.com/reel/'+expected.id+'/');assert.ok(row,expected.id);assert.deepEqual(row.metrics,expected.metrics);assert.equal(row.date,expected.date);for(const locale of ['he','en','ru','ar'])assert.ok(renderMetaEdition(locale,'media').includes(row.url));}});
