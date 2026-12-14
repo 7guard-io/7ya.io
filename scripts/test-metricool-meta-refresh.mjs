@@ -41,13 +41,17 @@ test('three new visually reviewed public previews join the existing archive once
 test('public Meta selection keeps StartOn separate and deduplicates by native ID', async () => {
   const {metaEdition,mergeMetaEdition}=await import('./meta-edition.mjs');
   const selected=metaEdition();
-  assert.equal(selected.length,40);
-  assert.equal(selected.filter(r=>r.platform==='Instagram'&&r.owner).length,35);
+  assert.equal(selected.length,41);
+  assert.equal(selected.filter(r=>r.platform==='Instagram'&&r.owner).length,36);
   assert.equal(selected.filter(r=>r.publisher==='StartOn · Facebook'&&!r.owner).length,5);
-  assert.equal(new Set(selected.map(r=>r.url)).size,40);
+  assert.equal(new Set(selected.map(r=>r.url)).size,41);
+  const added=selected.find(r=>r.id==='Dg2Iab3AIhK');
+  assert.equal(added.topic,'day');
+  assert.deepEqual(added.metrics,{views:811,likes:8,comments:2,shares:0,saves:1});
+  assert.ok(!selected.some(r=>r.id==='Dg0Fm5YgQN5'));
   const previous={...selected[0],title:'Existing entry',url:selected[0].url+'/'};
   const merged=mergeMetaEdition([previous]);
-  assert.equal(merged.length,40);
+  assert.equal(merged.length,41);
   assert.ok(merged.includes(previous));
   assert.deepEqual(mergeMetaEdition(merged),merged);
   for(const r of selected){
@@ -63,7 +67,7 @@ test('public Meta selection keeps StartOn separate and deduplicates by native ID
 test('all four locales keep the full collection on media and opt-in previews on themed pages',async()=>{
   const {renderMetaEdition,metaEdition}=await import('./meta-edition.mjs');
   for(const l of ['he','en','ru','ar']){
-    for(const [route,count] of Object.entries({'':3,media:40,articles:2,starton:2})){
+    for(const [route,count] of Object.entries({'':3,media:41,articles:2,starton:2})){
       const html=renderMetaEdition(l,route);
       assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
       assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
