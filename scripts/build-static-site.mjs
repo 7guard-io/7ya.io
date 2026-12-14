@@ -617,7 +617,7 @@ const composeSecondary={
  media:['meta-edition','original-media-gallery','recordings','propagation','social-impact','igor-youtube-archive','longform','youtube-live','impact-context-media'],
  influence:['generative-canon','digital-corkboard','social-impact-timeline','music-archive','public-channels','live-social-corpus','master-public-record','impact-context-media'],
  library:['library-data-shelves','impact-context-media'],
- journey:['journey-public-echo','public-conversation-iv-2024-002','public-story-connections','snapshot','impact-context-media'],
+ journey:['snapshot','impact-context-media'],
  history:['history-public-network','impact-context-media'],
  'igor-vepretski':['impact-context-media'],
  articles:['recordings','articles-public-writing','impact-context-media'],
