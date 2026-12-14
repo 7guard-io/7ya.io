@@ -113,7 +113,7 @@ document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
     activeLifePlayer?.close();
     const frame=document.createElement('iframe');
     frame.src=url.href;frame.title=card.querySelector('h5, .viral-front-card strong, .human-recognition li strong')?.textContent||'Original publication';
-    if(url.hostname==='www.tiktok.com')frame.className='life-publication-vertical-player';
+    if(url.hostname==='www.tiktok.com'||url.hostname==='www.instagram.com')frame.className='life-publication-vertical-player';
     frame.loading='lazy';
     // YouTube requires the embedding origin (error 153 if missing). Keep the path private.
     frame.referrerPolicy=url.hostname==='www.youtube-nocookie.com'?'strict-origin-when-cross-origin':'no-referrer';
