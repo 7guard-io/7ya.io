@@ -441,6 +441,104 @@ for(const rel of await walk(output)){
 }
 console.log('EDITORIAL_SYSTEM: '+editorialSurfaces+' public pages; deferred atlas: '+atlasDeferredPages);
 
+/* 7YA cinematic edition: presentation only, layered over the existing public artifact. */
+const cinematicCss = `
+html[data-seven-cinema] {
+  --cine-bg:#101214; --cine-panel:#1b1e21; --cine-ink:#f4efe6;
+  --cine-gold:#e5c28c; --cine-muted:#ccc5b9; --cine-rule:#65543e;
+}
+html[data-seven-cinema] :is(.launch-header,nav.seven-human-nav[data-seven-human-nav]){
+  background:#101214!important; border-bottom-color:var(--cine-rule)!important;
+}
+html[data-seven-cinema] .seven-worlds {
+  box-sizing:border-box; max-width:1240px; width:calc(100% - 24px);
+  margin:12px auto 20px; padding:4px; display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px;
+  background:var(--cine-bg); border:1px solid var(--cine-rule); border-radius:12px;
+  color:var(--cine-ink); font-family:system-ui,Arial,sans-serif;
+}
+html[data-seven-cinema] .seven-worlds a {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:3px; min-width:0; min-height:68px; padding:8px 4px; text-align:center;
+  color:var(--cine-ink)!important; background:var(--cine-panel); text-decoration:none!important;
+  border:1px solid #36332e; border-radius:8px; line-height:1.35; font-weight:650;
+}
+html[data-seven-cinema] .seven-worlds a small {color:var(--cine-gold); font-size:11px; letter-spacing:.08em}
+html[data-seven-cinema] .seven-worlds a span {font-size:clamp(.72rem,1.1vw,.95rem);overflow-wrap:anywhere}
+html[data-seven-cinema] .seven-worlds a[aria-current=page] {background:var(--cine-gold);color:#161311!important;border-color:var(--cine-gold)}
+html[data-seven-cinema] .seven-worlds a[aria-current=page] small {color:#47361e}
+html[data-seven-cinema] .seven-worlds a:hover {border-color:var(--cine-gold)}
+html[data-seven-cinema] .seven-worlds a:focus-visible {outline:3px solid #fff;outline-offset:2px}
+html[data-seven-cinema] section[data-matte-plate] {
+  --cine-hero-bg:linear-gradient(120deg,#111315 0%,#22201c 67%,#30271b 100%);
+  border:1px solid var(--cine-rule)!important; border-radius:14px!important;
+  color:var(--cine-ink)!important; background-color:var(--cine-bg)!important;
+  background-image:var(--cine-hero-bg)!important; color-scheme:dark;
+}
+html[data-seven-cinema] section[data-matte-plate][data-documentary-atmosphere] {
+  background-image:linear-gradient(110deg,rgba(12,14,16,.96),rgba(26,24,21,.87)),var(--doc-image,none)!important;
+}
+html[data-seven-cinema] section[data-matte-plate] :is(h1,h1 em,h1 strong) {
+  color:var(--cine-ink)!important; line-height:1.1!important; letter-spacing:normal!important;
+  text-wrap:balance;
+}
+html[data-seven-cinema] section[data-matte-plate] :is(h1 em,h1 strong,.eyebrow,.section-number) {color:var(--cine-gold)!important}
+html[data-seven-cinema] section[data-matte-plate] :is(.lead,.hero-lead,.hero-note,.source-note,.influence-contract) {color:var(--cine-muted)!important}
+html[data-seven-cinema] section[data-matte-plate]>p:not(.eyebrow) {color:var(--cine-muted)!important}
+html[data-seven-cinema] body.home-page #home .hero-copy h1 {font-size:clamp(2.6rem,6.8vw,6.8rem)!important;line-height:1.08!important;letter-spacing:normal!important}
+html[data-seven-cinema] section[data-matte-plate] :is(.btn,.button) {background:#242526!important;border-color:var(--cine-rule)!important;color:var(--cine-ink)!important}
+html[data-seven-cinema] section[data-matte-plate] :is(.btn.primary,.button.primary) {background:var(--cine-gold)!important;color:#171411!important;border-color:var(--cine-gold)!important}
+html[data-seven-cinema] section[data-matte-plate] :is(.portrait,.hero-media,.hero-portrait,.influence-portrait,.hero-visual) {border-radius:10px!important;outline:1px solid var(--cine-rule)!important}
+html[data-seven-cinema] :is(.media-density-card,.personal-moment,.dc-pin,.paper-card,.shelf,.story-card) {border-radius:10px!important}
+html[data-seven-cinema] :is(.media-density-card,.personal-moment,.shelf,.story-card) img {border-radius:8px}
+html[data-seven-cinema] .index-grid>a {border-radius:9px;border-color:#8b785c}
+@media(max-width:760px){
+  html[data-seven-cinema] .seven-worlds{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px auto 12px}
+  html[data-seven-cinema] .seven-worlds a{min-height:52px}
+  html[data-seven-cinema] section[data-matte-plate] h1{font-size:clamp(2rem,8vw,3.5rem)!important}
+  html[data-seven-cinema] body.home-page #home .hero-copy h1{font-size:clamp(2.25rem,10vw,4.2rem)!important}
+}
+@media(max-width:360px){html[data-seven-cinema] .seven-worlds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(forced-colors:active){
+  html[data-seven-cinema] section[data-matte-plate],html[data-seven-cinema] section[data-matte-plate][data-documentary-atmosphere]{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
+  html[data-seven-cinema] section[data-matte-plate] :is(h1,h1 em,h1 strong,p,.eyebrow,.section-number,.lead,.hero-lead,.hero-note,.source-note,.influence-contract){color:CanvasText!important}
+  html[data-seven-cinema] .seven-worlds a[aria-current=page]{outline:2px solid Highlight}
+}
+`;
+await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
+const worldRoutes=['','media','journey','influence','starton','research','library'];
+const worldLabels={
+  he:['בית','מדיה','אלבום חיים','השפעה','StartOn','מחקר','גילוי'],
+  en:['Home','Media','Life Album','Impact','StartOn','Research','Explore'],
+  ru:['Главная','Медиа','Альбом жизни','Влияние','StartOn','Исследования','Обзор'],
+  ar:['الرئيسية','الوسائط','ألبوم الحياة','التأثير','StartOn','الأبحاث','استكشاف']
+};
+const worldNavLabels={he:'שבעת העולמות של 7YA',en:'Seven worlds of 7YA',ru:'Семь миров 7YA',ar:'عوالم 7YA السبعة'};
+let cinematicPages=0;
+for(const locale of ['he','en','ru','ar']){
+  for(const active of worldRoutes){
+    const prefix=locale==='he'?'':locale+'/';
+    const rel=prefix+(active?active+'/':'')+'index.html';
+    const file=path.join(output,rel);
+    const original=await fs.readFile(file,'utf8');
+    // Only add a style link, a document marker and a separate navigation rail.
+    // Existing HTML, links, source media, data attributes and scripts remain byte-for-byte intact.
+    if(!/<main(?:\s|>)/i.test(original)||!original.includes('</head>')||!/<html\b/i.test(original))throw Error('Missing cinematic route shell: '+rel);
+    const nav='<nav class="seven-worlds" aria-label="'+worldNavLabels[locale]+'">'+worldRoutes.map((route,i)=>{
+      const href='/'+prefix+(route?route+'/':'');
+      return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'><small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
+    }).join('')+'</nav>';
+    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=1">';
+    const attr=' data-seven-cinema="20261215"';
+    const next=original.replace(/<html\b/i,match=>match+attr).replace('</head>',styleTag+'\n</head>').replace(/<main(?=\s|>)/i,match=>nav+'\n'+match);
+    // Enforce exact preservation rather than just comparing record counts.
+    if(next.replace(attr,'').replace(styleTag+'\n','').replace(nav+'\n','')!==original)throw Error('Cinematic content integrity failed: '+rel);
+    await fs.writeFile(file,next,'utf8');cinematicPages++;
+  }
+}
+console.log('CINEMATIC_SEVEN_WORLDS: '+cinematicPages+' routes; original HTML preserved');
+
+
 const deploymentMeta = {
   schema_version: 1,
   artifact: '7ya-static-site',
