@@ -50,6 +50,23 @@
   let records=null,pending=false,limit=pageSize;
   const norm=s=>String(s).normalize('NFKC').toLocaleLowerCase();
   const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+  const panelCopy=({he:['חשיפה ומעורבות','חשיפה והפעלה','מעורבות הקהל','המספרים הם מדדים נפרדים, לא אחוזים ולא מספר אנשים ייחודיים.'],en:['Exposure & engagement','Exposure & playback','Audience engagement','Separate counters, not percentages or unique people.'],ru:['Охват и взаимодействия','Показы и воспроизведения','Взаимодействия аудитории','Отдельные показатели, не проценты и не уникальные зрители.'],ar:['الظهور والتفاعل','الظهور والتشغيل','تفاعل الجمهور','عدادات منفصلة، وليست نسباً أو أعداد أشخاص فريدين.']})[local]||['Exposure & engagement','Exposure & playback','Audience engagement','Separate counters, not percentages or unique people.'];
+  function metricsPanel(r){
+    const known=c.keys.filter(k=>Number.isSafeInteger(r.metrics?.[k])&&r.metrics[k]>=0);
+    if(!known.length||!r.asOf||!r.source)return [make('p',c.fallback)];
+    const label=k=>c.labels[c.keys.indexOf(k)];
+    const details=make('details','');details.className='yi-metric-panel';details.dataset.yiMetricPanel='';
+    const summary=make('summary','');summary.append(make('span',panelCopy[0]),make('small',known.slice(0,2).map(k=>fmt.format(r.metrics[k])+' '+label(k)).join(' · ')));
+    const body=make('div','');body.className='yi-metric-body';
+    for(const [i,group] of [['views','plays','impressions'],['likes','reactions','comments','shares','saves']].entries()){
+      const selected=group.filter(k=>known.includes(k));if(!selected.length)continue;
+      const grid=make('div','');grid.className='yi-metric-grid';
+      for(const k of selected){const cell=make('div','');cell.className='yi-metric-cell';cell.dataset.yiMetric=k;const value=make('strong','');value.append(make('bdi',fmt.format(r.metrics[k])));cell.append(make('span',label(k)),value);grid.append(cell);}
+      body.append(make('h5',panelCopy[i+1]),grid);
+    }
+    const note=make('p',panelCopy[3]);note.className='yi-meta';body.append(note);details.append(summary,body);
+    const provenance=make('p',r.asOf+' · '+r.source);provenance.className='yi-meta';return [details,provenance];
+  }
   function render(){
     if(!records)return;
     const q=norm(search.value).trim();
@@ -67,8 +84,7 @@
         if(embedURL(r.media.embed))visual.append(button,slot);item.append(visual);
       }
       item.append(meta,title);if(r.summary){const summary=make('p',r.summary);summary.dir='auto';item.append(summary);}
-      if(r.metrics){item.append(make('p',c.keys.flatMap((key,i)=>Number.isInteger(r.metrics[key])?[fmt.format(r.metrics[key])+' '+c.labels[i]]:[]).join(' · ')),make('p',r.asOf+' · '+r.source));}
-      else item.append(make('p',c.fallback));
+      item.append(...metricsPanel(r));
       if(r.recovery){const labels={he:['נגן מקור נבדק · 08.12.2026 · הפעלה לא אומתה','קישור ארכיוני · הפעלה לא אומתה'],en:['Source embed reviewed · 2026-12-08 · playback unverified','Indexed source · playback unverified'],ru:['Адрес плеера проверен · 08.12.2026 · воспроизведение не подтверждено','Архивная ссылка · воспроизведение не проверено'],ar:['رابط المشغّل مراجع · 08.12.2026 · التشغيل غير مؤكد','رابط مؤرشف · التشغيل غير مؤكد']};const note=make('p',(labels[local]||labels.en)[r.recovery==='reviewed-media'?0:1]);note.className='yi-meta';item.append(note);}
       item.append(a);return item;
     }));
