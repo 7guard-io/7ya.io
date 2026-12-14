@@ -47,4 +47,38 @@ form.addEventListener('submit',refreshDiscovery);form.theme.addEventListener('ch
 save.addEventListener('click',()=>{const selected=[...grid.children].filter(c=>!c.hidden);if(!selected.length)return;const lines=['7YA · '+dc[0],link(),''];for(const c of selected)lines.push(c.querySelector('h3').textContent,sourceOf(c),'');const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=create('a');a.href=url;a.download='7ya-journey.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);state.exported=true;persist();refreshDiscovery();status.textContent=dc[13]});
 reset.addEventListener('click',()=>{state={opened:[],exported:false};persist();refreshDiscovery()});
 refreshDiscovery();
+
+/* Source literacy challenge: answers come from the approved public catalog, not AI inference. */
+const quizCopy={
+he:['אתגר המקורות','חמש שאלות קצרות. בחר את הרשומה המתאימה, ואז בדוק את המקור המקורי.','איזו רשומה עוסקת בילדות, הגירה ושייכות?','איזו רשומה מתעדת חזרה לג׳סי כהן?','איזו רשומה עוסקת בעזיבת המשטרה?','איזו רשומה מציגה חללים אינטראקטיביים לנוער בסיכון?','איזו רשומה מתעדת שיתוף פעולה מוזיקלי עם NAWAN בשם BIZZI?','נכון','התשובה הנכונה','פתח את המקור','לשאלה הבאה','התחל מחדש','תוצאה','השאלות בודקות זיהוי מקורות בלבד.'],
+en:['Source challenge','Five short questions. Choose the matching record, then check the original source.','Which record discusses childhood, migration and belonging?','Which record documents returning to Jesse Cohen?','Which record discusses leaving the police?','Which record presents interactive spaces for at-risk youth?','Which record documents the BIZZI music collaboration with NAWAN?','Correct','Correct answer','Open source','Next question','Restart','Result','The questions measure source recognition only.'],
+ru:['Проверка источников','Пять коротких вопросов. Выберите подходящую запись, затем проверьте первоисточник.','Какая запись посвящена детству, миграции и принадлежности?','Какая запись посвящена возвращению в Джесси Коэн?','Какая запись посвящена уходу из полиции?','Какая запись представляет интерактивные пространства для подростков группы риска?','Какая запись посвящена музыкальному проекту BIZZI с NAWAN?','Верно','Правильный ответ','Открыть источник','Следующий вопрос','Начать заново','Результат','Вопросы проверяют только распознавание источников.'],
+ar:['تحدي المصادر','خمسة أسئلة قصيرة. اختر السجل المناسب ثم تحقق من المصدر الأصلي.','أي سجل يتناول الطفولة والهجرة والانتماء؟','أي سجل يوثق العودة إلى حي جيسي كوهين؟','أي سجل يتناول مغادرة الشرطة؟','أي سجل يعرض مساحات تفاعلية للشباب المعرضين للخطر؟','أي سجل يوثق التعاون الموسيقي BIZZI مع NAWAN؟','صحيح','الإجابة الصحيحة','افتح المصدر','السؤال التالي','ابدأ من جديد','النتيجة','تقيس الأسئلة التعرف على المصادر فقط.']
+};
+const qc=quizCopy[locale]||quizCopy.en;
+const quizIds=['roots','return-interview','police-voice','starton','music-bizzi'];
+if(quizIds.every(id=>available.has(id))){
+ const quiz=create('div','gc-quiz'), qtitle=create('h3','',qc[0]), qintro=create('p','',qc[1]), qcount=create('p','gc-quiz-count'), question=create('h4',''), choices=create('div','gc-quiz-choices'), feedback=create('div','gc-quiz-feedback'), nextQ=create('button','gc-quiz-next',qc[10]);
+ feedback.setAttribute('aria-live','polite');nextQ.type='button';
+ quiz.append(qtitle,qintro,qcount,question,choices,feedback,nextQ);panel.append(quiz);
+ let qindex=0,score=0,answered=false;
+ const titleOf=id=>available.get(id).querySelector('h3').textContent;
+ function showQuestion(){
+  choices.replaceChildren();feedback.replaceChildren();answered=false;nextQ.hidden=true;
+  if(qindex===quizIds.length){qcount.textContent=qc[12]+' · '+score+'/'+quizIds.length;question.textContent=qc[13];nextQ.textContent=qc[11];nextQ.hidden=false;return}
+  qcount.textContent=(qindex+1)+' / '+quizIds.length;question.textContent=qc[qindex+2];nextQ.textContent=qc[10];
+  const options=[quizIds[qindex],quizIds[(qindex+1)%5],quizIds[(qindex+3)%5]];
+  const shift=(qindex+1)%3;options.push(...options.splice(0,shift));
+  for(const id of options){const button=create('button','',titleOf(id));button.type='button';choices.append(button);button.addEventListener('click',()=>{
+   if(answered)return;answered=true;const correct=id===quizIds[qindex];if(correct)score++;
+   for(const child of choices.children)child.disabled=true;button.dataset.answer=correct?'correct':'incorrect';
+   const answer=quizIds[qindex], card=available.get(answer), label=create('strong','',correct?qc[7]:qc[8]+': '+titleOf(answer));
+   const original=card.querySelector('img'), a=create('a','gc-quiz-source',qc[9]+' ↗');a.href=sourceOf(card);a.target='_blank';a.rel='noopener noreferrer';
+   feedback.append(label);if(original){const img=create('img','');img.src=original.src;img.alt=titleOf(answer);img.loading='lazy';feedback.append(img)}feedback.append(a);
+   nextQ.hidden=false;
+  })}
+ }
+ nextQ.addEventListener('click',()=>{if(qindex===quizIds.length){qindex=0;score=0}else if(answered)qindex++;showQuestion()});
+ showQuestion();
+}
 })();
