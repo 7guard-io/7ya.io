@@ -409,6 +409,7 @@ await installEditorialRouteCoherence(output);
 await installMetaEdition(output);
 await installRouteOriginalContext(output);
 await installLocalizedCorkboard(output);
+await (await import('./generative-canon-build-20261214.mjs')).installGenerativeCanon(output);
 
 const deploymentMeta = {
   schema_version: 1,
