@@ -1,5 +1,5 @@
 import {selectChapterMoments,renderChapterMoments} from './life-chapter-moments-20261214.mjs';
-import {renderLifeThreads,relatedLifeThreads} from './life-thread-map.mjs';
+import {renderLifeThreads,relatedLifeThreads,lifeThreadImages} from './life-thread-map.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -1179,7 +1179,7 @@ function continueFrom(locale,key) {
 function block(locale, archiveRecords, streamRecords, routeScenes, additionalPublications) {
   const c = copy[locale];
   const chapters = albumChapters[locale];
-  const chapterMoments=selectChapterMoments(archiveRecords,streamRecords,archiveChapterFor);
+  const chapterMoments=selectChapterMoments(archiveRecords,streamRecords,archiveChapterFor).filter(item=>!lifeThreadImages.has(item.image));
   const chapterNav = renderLifeThreads(locale,c.chapters,streamCopy[locale].nav,archiveCopy[locale].nav);
 
   const renderLane = (key, chapter, position) => {
@@ -1206,7 +1206,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
   ).join('');
 
 
-  const promotedImages = new Set(chapterMoments.map(item=>item.image));
+  const promotedImages = new Set([...lifeThreadImages,...chapterMoments.map(item=>item.image)]);
   const stream = renderStream(locale, streamRecords, promotedImages);
   const archive = renderArchive(locale, archiveRecords, promotedImages);
   // Keep all eight lanes in the main flow. The two longer collections
