@@ -511,3 +511,18 @@ test('viral response maps use only present interaction counts, with no inferred 
   assert.match(original,/<meter min="0" max="83292" value="717"/);
  }
 });
+
+
+test('fatherhood evidence map links the recorded Facebook, LinkedIn and press sources without adding viral cards',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const html=viralFront(locale);
+  const map=html.match(/<figure class="viral-theme-map"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(map,locale);
+  assert.equal((map.match(/<a href=/g)||[]).length,3);
+  assert.match(map,/760747985420866/);
+  assert.match(map,/7032741993654988800/);
+  assert.match(map,/hidabroot\.org\/article\/1179015/);
+  assert.match(map,/2026-06-08/);
+  assert.equal((html.match(/data-viral-id=/g)||[]).length,18);
+ }
+});
