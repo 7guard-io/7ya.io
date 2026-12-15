@@ -105,7 +105,7 @@ test('Every canonical editorial world has multiple original source-linked visual
       assert.equal(new Set(ids).size,ids.length);
       const preview=block.match(/<div class="route-scenes route-scenes-preview">([\s\S]*?)<\/div>/)?.[1];
       assert.ok(preview,prefix+route+' preview exists');
-      const limit=block.includes('data-layout="evidence"')?2:['museum','igor-vepretski','starton','speaker','media','library','history','influence','research'].includes(route)?12:4;
+      const limit=block.includes('data-layout="evidence"')?2:['museum','igor-vepretski','starton','speaker','media','library','history','influence','research'].includes(route)?12:route==='create'?8:4;
       const previewIds=[...preview.matchAll(/data-route-media-id="([^"]+)"/g)].map(m=>m[1]);
       assert.deepEqual(previewIds,ids.slice(0,limit),prefix+route+' bounded first view');
       const more=block.match(/<details class="route-more">([\s\S]*?)<\/details>/);
@@ -315,4 +315,16 @@ test('Context players load only on click, switch within their own rail and keep 
  b.button.click();
  assert.equal(b.slot.hidden,true);assert.equal(b.slot.children.length,0);
  assert.equal(b.attrs['aria-label'],'Play here — DYGmSk2Pyms');
+});
+
+
+test('Expanded contextual originals remain available in each selected world', async()=>{
+ const placements={"research":["yt-hkz2hKD3RnE","portfolio-3XxoBtSL2pg","yt-hisArYLNszw","legacy-lecture-presentation"],"create":["portfolio-2Dk1J4y-CXs","legacy-studio-behind-scenes","meta-vis-00652","music-excel"],"starton":["portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk"],"media":["portfolio-2Dk1J4y-CXs","portfolio-3XxoBtSL2pg","portfolio-R_zfXdJ5URU"],"museum":["portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk","portfolio-3XxoBtSL2pg","portfolio-5SFPoRsI7U8","portfolio-2Dk1J4y-CXs"]};
+ for(const [route,ids] of Object.entries(placements)) for(const locale of ['he','en','ru','ar']){
+  const prefix=locale==='he'?'':locale+'/';
+  const html=await fs.readFile('dist/'+prefix+route+'/index.html','utf8');
+  const block=html.match(/<section\\b[^>]*data-seven-route-editorial[^>]*>[\\s\\S]*?<\\/section>/)?.[0];
+  assert.ok(block,prefix+route);
+  for(const id of ids) assert.equal(block.split('data-route-media-id="'+id+'"').length-1,1,prefix+route+' '+id);
+ }
 });
