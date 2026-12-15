@@ -569,18 +569,21 @@ html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important
 }
 `;
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
-const worldRoutes=['','media','journey','influence','starton','research','library'];
+const worldRoutes=['','media','journey','influence','starton','research','library','create'];
+// Seven visitor worlds, separate from home and the archive index.
+const visitorWorlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
 // Only reuse local, already published images from the corresponding public archive.
 const worldCovers=[
-  '/assets/igor-home-portrait-20260712.webp',
-  '/assets/recordings/AE5hDzLM5XU.webp',
   '/assets/service-archive-20261208/police-archive.webp',
-  '/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
-  '/assets/starton-original-20261211/starton-president-hall.webp',
+  '/assets/recordings/AE5hDzLM5XU.webp',
+  'https://i.ytimg.com/vi/jRjZjpqAgEw/maxresdefault.jpg',
   '/assets/research-original-20261210/supernoah-carousel-01-ark.jpg',
-  '/assets/recordings/k9haTADKG3M.jpg'
+  '/assets/starton-original-20261211/starton-president-hall.webp',
+  '/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
+  '/assets/legacy-original-20261211/legacy-creative-collaboration.webp'
 ];
 const availableWorldCovers=await Promise.all(worldCovers.map(async src=>{
+  if(src==='https://i.ytimg.com/vi/jRjZjpqAgEw/maxresdefault.jpg')return src; // existing public BIZZI clip thumbnail
   try { const stat=await fs.stat(path.join(output,src.slice(1)));return stat.isFile()&&stat.size>0?src:null; }
   catch { return null; }
 }));
@@ -607,10 +610,10 @@ function afterVisitorPortal(html){
   return portal?heroEnd+portal[0].length:-1;
 }
 const worldLabels={
-  he:['בית','מדיה','אלבום חיים','השפעה','StartOn','מחקר','גילוי'],
-  en:['Home','Media','Life Album','Impact','StartOn','Research','Explore'],
-  ru:['Главная','Медиа','Альбом жизни','Влияние','StartOn','Исследования','Обзор'],
-  ar:['الرئيسية','الوسائط','ألبوم الحياة','التأثير','StartOn','الأبحاث','استكشاف']
+  he:['אלבום החיים','עולם המדיה','מוזיקה ותרבות','מחקר וידע','StartOn','העולם הוויראלי','7YA Create'],
+  en:['Life Album','Media Universe','Music & Culture','Intelligence','StartOn','Viral Universe','7YA Create'],
+  ru:['Альбом жизни','Мир медиа','Музыка и культура','Исследования и знания','StartOn','Вирусные публикации','7YA Create'],
+  ar:['ألبوم الحياة','عالم الوسائط','الموسيقى والثقافة','البحث والمعرفة','StartOn','المحتوى واسع الانتشار','7YA Create']
 };
 const worldNavLabels={he:'שבעת העולמות של 7YA',en:'Seven worlds of 7YA',ru:'Семь миров 7YA',ar:'عوالم 7YA السبعة'};
 let cinematicPages=0;
@@ -624,8 +627,8 @@ for(const locale of ['he','en','ru','ar']){
     // Existing HTML, links, source media, data attributes and scripts remain byte-for-byte intact.
     if(!/<main(?:\s|>)/i.test(original)||!original.includes('</head>')||!/<html\b/i.test(original))throw Error('Missing cinematic route shell: '+rel);
     const isHome=active==='';
-    const nav='<nav class="seven-worlds"'+(isHome?' data-worlds-visual':'')+' aria-label="'+worldNavLabels[locale]+'">'+worldRoutes.map((route,i)=>{
-      const href='/'+prefix+(route?route+'/':'');
+    const nav='<nav class="seven-worlds"'+(isHome?' data-worlds-visual':'')+' aria-label="'+worldNavLabels[locale]+'">'+visitorWorlds.map((route,i)=>{
+      const href='/'+prefix+(route.includes('#')?route:route+'/');
       const cover=isHome&&availableWorldCovers[i]?'<img src="'+availableWorldCovers[i]+'" width="160" height="100" alt="" loading="lazy" decoding="async">':'';
       return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'>'+cover+'<small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
     }).join('')+'</nav>';
@@ -652,14 +655,14 @@ await fs.writeFile(path.join(output,'styles','7ya-page-composition-20261215.css'
 await fs.writeFile(path.join(output,'scripts','7ya-page-composition-20261215.js'),composeJs,'utf8');
 const composeLabels={he:'עוד סיפורים, מדיה ומקורות',en:'More stories, media and sources',ru:'Другие истории, медиа и источники',ar:'المزيد من القصص والوسائط والمصادر'};
 const composeSecondary={
- media:['propagation','social-impact','igor-youtube-archive','longform','youtube-live','impact-context-media'],
- influence:['generative-canon','digital-corkboard','social-impact-timeline','music-archive','public-channels','live-social-corpus','master-public-record','impact-context-media'],
- library:['library-data-shelves','impact-context-media'],
+ media:['impact-context-media'],
+ influence:['master-public-record','impact-context-media'],
+ library:['impact-context-media'],
  journey:['snapshot','impact-context-media'],
  history:['history-public-network','impact-context-media'],
  'igor-vepretski':['impact-context-media'],
  articles:['recordings','articles-public-writing','impact-context-media'],
- starton:['meta-edition','starton-field-notes','impact-context-media'],
+ starton:['impact-context-media'],
  create:['impact-context-media'],
  contact:['impact-context-media']
 };
@@ -713,6 +716,40 @@ for (const [locale,copy] of Object.entries(lifeMotionCopy)) {
  html=html.replace(intro,m=>m+'<p class="motion-tagline">'+copy[0]+'</p><a class="motion-portrait" href="'+prefix+'/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" width="68" height="68" alt="'+copy[1]+'" decoding="async"><span>'+copy[2]+'</span></a>');
  html=html.replace(/<html\b/i,'<html data-ya-motion="20261215"').replace('</head>','<link rel="stylesheet" href="/styles/7ya-life-motion-20261215.css?v=2">\n</head>');
  await fs.writeFile(file,html,'utf8');
+}
+
+
+// Human Experience: route-specific editorial composition over original records.
+// Keep the full media and research sections visible; evidence-only depth remains optional.
+const humanWorldCss = `
+html[data-seven-world=journey]{--experience-accent:#a86a3e;--experience-paper:#fbf3e5}
+html[data-seven-world=media]{--experience-accent:#ff7849;--experience-paper:#e9eaf0}
+html[data-seven-world=influence]{--experience-accent:#a9436d;--experience-paper:#f8e8ee}
+html[data-seven-world=starton]{--experience-accent:#267d65;--experience-paper:#edf7ee}
+html[data-seven-world=research]{--experience-accent:#1d677d;--experience-paper:#e9f3f4}
+html[data-seven-world=library]{--experience-accent:#8d6b39;--experience-paper:#f6efdf}
+html[data-seven-world=create]{--experience-accent:#5e49b6;--experience-paper:#f2efff}
+html[data-seven-world]:not([data-seven-world=home]) body{background:var(--experience-paper,#f2f2ee)}
+html[data-seven-world]:not([data-seven-world=home]) main>section{border-block-start:3px solid var(--experience-accent,#ff5a1f)}
+html[data-seven-world]:not([data-seven-world=home]) main>section>header h2{font-size:clamp(1.65rem,3.4vw,3.2rem);line-height:1.14;text-wrap:balance}
+html[data-seven-world=journey] .life-media-grid>.life-media-scene:nth-child(3n+1){grid-column:span 8}
+html[data-seven-world=media] .original-screening-room,html[data-seven-world=media] .gemini-music-catalog{background:#101217;color:#f2f2ee;border-color:#454852}
+html[data-seven-world=media] .old-film-grid>.old-film-card:first-child{grid-column:1/-1}
+html[data-seven-world=media] .gemini-catalog-grid article{border-block-start:3px solid #ff7849}
+html[data-seven-world=influence] .life-media-card{border-inline-start:4px solid var(--experience-accent)}
+html[data-seven-world=starton] .life-media-lane{border-block-start-color:#267d65}
+html[data-seven-world=research] main>section,html[data-seven-world=library] main>section{scroll-margin-top:5rem}
+html[data-seven-world=create] .life-media-card{border-block-start:4px solid var(--experience-accent)}
+html[data-seven-world=home] .seven-worlds[data-worlds-visual] a span{font-size:clamp(.9rem,1.55vw,1.3rem);font-weight:750}
+@media(max-width:760px){html[data-seven-world=journey] .life-media-grid>.life-media-scene:nth-child(n),html[data-seven-world=media] .old-film-grid>.old-film-card:nth-child(n){grid-column:1/-1}}
+`;
+await fs.writeFile(path.join(output,'styles','7ya-human-experience-20261215.css'),humanWorldCss,'utf8');
+for(const locale of ['he','en','ru','ar']){
+ for(const route of worldRoutes){
+  const file=path.join(output,locale==='he'?'':locale,route,'index.html');
+  const page=await fs.readFile(file,'utf8');
+  await fs.writeFile(file,page.replace('</head>','<link rel="stylesheet" href="/styles/7ya-human-experience-20261215.css?v=1">\\n</head>'),'utf8');
+ }
 }
 
 const deploymentMeta = {
