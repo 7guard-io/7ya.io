@@ -650,6 +650,25 @@ export function visitorMetaEdition(){
   }
   return items;
 }
+
+const engagementLabels={
+ he:['לייקים','תגובות־רגש','תגובות','שיתופים','שמירות','בולטים בתגובה · Instagram','מבחר מתוך המהדורה הציבורית בלבד, לפי מדדים נפרדים. אין כאן דירוג של כלל ההיסטוריה או הוכחה לעמדת הקהל.'],
+ en:['Likes','Reactions','Comments','Shares','Saves','Standout responses · Instagram','Selected from the reviewed public edition only, by separate metrics. Not an all-time ranking or proof of sentiment.'],
+ ru:['Лайки','Реакции','Комментарии','Репосты','Сохранения','Заметный отклик · Instagram','Выбор из проверенного публичного выпуска по отдельным показателям. Не рейтинг за всё время и не оценка мнений.'],
+ ar:['إعجابات','تفاعلات','تعليقات','مشاركات','حفظ','تفاعل بارز · إنستغرام','اختيارات من الإصدار العام المراجع حسب مؤشرات منفصلة، وليست ترتيباً تاريخياً كاملاً أو دليلاً على المواقف.']
+};
+const responseKeys=['likes','reactions','comments','shares','saves'];
+export function selectMetaResponseHighlights(items,excluded=[]){
+ const seen=new Set(excluded);
+ const selected=[];
+ const pool=items.filter(r=>r.platform==='Instagram'&&r.owner===true);
+ for(const key of ['shares','likes','views']){
+  const eligible=pool.filter(r=>!seen.has(r.id)).map(r=>({r,m:latestMetaObservation(r.url,r.platform,r.owner)?.metrics??r.metrics})).filter(x=>Number.isSafeInteger(x.m[key])&&x.m[key]>0).sort((a,b)=>b.m[key]-a.m[key]||a.r.id.localeCompare(b.r.id));
+  if(eligible.length){selected.push({row:eligible[0].r,key});seen.add(eligible[0].r.id);}
+ }
+ return selected;
+}
+
 export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const t=text[locale],index=languages.indexOf(locale),prefix=locale==='he'?'/':'/'+locale+'/';
   const fmt=new Intl.NumberFormat(locale);
@@ -657,20 +676,23 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   function card(r,hero=false){
     const title=esc(r.titles[index]||r.title);
     const latest=latestMetaObservation(r.url,r.platform,r.owner);
-    const {views,impressions,comments}=latest?.metrics??r.metrics;
+    const metrics=latest?.metrics??r.metrics;
+    const {views,impressions}=metrics;
     const measure=views??impressions;
     const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
     const reach=latest?{reach:latest.reach,as_of:latest.as_of}:reachObservation(r.url);
     const reachLine=reach?'<p class="me-reach">'+fmt.format(reach.reach)+' '+reachLabels[locale]+' · <time dir="ltr">'+reach.as_of+'</time></p>':'';
-    const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
+    const engagement='<dl class="me-engagement" data-me-engagement style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:.6rem 0">'+responseKeys.flatMap((key,j)=>Number.isSafeInteger(metrics[key])&&metrics[key]>=0?['<div style="border:1px solid currentColor;border-radius:7px;padding:5px;min-width:0"><dt style="font-size:.8em">'+esc(engagementLabels[locale][j])+'</dt><dd style="margin:0;font-weight:700"><bdi>'+fmt.format(metrics[key])+'</bdi></dd></div>']:[]).join('')+'</dl>';
     const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
     return '<article data-social-item="'+r.id+'" data-me-platform="'+esc(r.platform)+'"'+(hero?'':' class="me-native-card"')+'>'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
-      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+(latest?'<small>Metricool · <time dir="ltr">'+latest.as_of+'</time></small>':'')+reachLine+
+      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+'</p>':'')+engagement+'<small>'+esc(latest?.source??r.source)+' · <time dir="ltr">'+esc(latest?.as_of??r.asOf)+'</time></small>'+reachLine+
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
       '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
   }
   const leads=ids.map(id=>card(items.find(r=>r.id===id),true)).join('')+(route==='starton'?['631814719640642','1328997451715653'].map(id=>card(items.find(r=>r.id===id))).join(''):'');
+  const highlights=route===''?selectMetaResponseHighlights(items,ids):[];
+  const featuredResponses=highlights.length?'<div class="me-topic" data-meta-response-highlights><h3>'+esc(engagementLabels[locale][5])+'</h3><p>'+esc(engagementLabels[locale][6])+'</p><div class="me-grid">'+highlights.map(({row,key})=>card(row).replace('<article ','<article data-me-highlight="'+key+'" ')).join('')+'</div></div>':'';
   const groups=isMedia?topics.map((topic,i)=>{
     const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id)).sort((a,b)=>{const group=r=>r.platform+':'+(r.metrics.views!==undefined?'views':'impressions');const score=r=>latestMetaObservation(r.url,r.platform,r.owner)?.metrics.views??r.metrics.views??r.metrics.impressions??0;return group(a).localeCompare(group(b))||score(b)-score(a)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
     if(!list.length)return '';
@@ -684,7 +706,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
   return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
     '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
-    finder+'<div class="me-grid">'+leads+'</div>'+groups+'<small>'+({he:'מהדורת בסיס: ',en:'Base edition: ',ru:'Базовый выпуск: ',ar:'الإصدار الأساسي: '})[locale]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
+    finder+'<div class="me-grid">'+leads+'</div>'+featuredResponses+groups+'<small>'+({he:'מהדורת בסיס: ',en:'Base edition: ',ru:'Базовый выпуск: ',ar:'الإصدار الأساسي: '})[locale]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
 }
 
 // Insert into the final visible page after route composition, outside the folded archive.

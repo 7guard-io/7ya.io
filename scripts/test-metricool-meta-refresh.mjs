@@ -67,7 +67,7 @@ test('public Meta selection keeps StartOn separate and deduplicates by native ID
 test('all four locales keep the full collection on media and opt-in previews on themed pages',async()=>{
   const {renderMetaEdition,metaEdition}=await import('./meta-edition.mjs');
   for(const l of ['he','en','ru','ar']){
-    for(const [route,count] of Object.entries({'':3,media:62,articles:2,starton:4})){
+    for(const [route,count] of Object.entries({'':6,media:62,articles:2,starton:4})){
       const html=renderMetaEdition(l,route);
       assert.doesNotMatch(html,/<iframe|https?:\/\/[^" ]*cdn/);
       assert.equal([...html.matchAll(/hidden data-yi-embed=/g)].length,count);
@@ -117,4 +117,21 @@ test('2026-12-15 observations preserve the previous snapshot and exclude unknown
  assert.equal(latestMetaObservation(url,'Facebook',true),null);
  assert.equal(latestMetaObservation('https://www.instagram.com/reel/Dflv_QUgLkL/','Instagram',true),null);
  for(const l of ['he','en','ru','ar']){const html=renderMetaEdition(l,'media');assert.match(html,/2026-12-15/);assert.ok(html.includes(url));assert.ok(html.includes(new Intl.NumberFormat(l).format(846)));}
+});
+
+
+test('Meta homepage highlights are distinct approved owned Instagram posts and use separately selected counters',async()=>{
+ const {visitorMetaEdition,selectMetaResponseHighlights,renderMetaEdition}=await import('./meta-edition.mjs');
+ const items=visitorMetaEdition(),picks=selectMetaResponseHighlights(items,['1154023744094032','Dgf3j3dgFRp','1150659071097166']);
+ assert.equal(picks.length,3);
+ assert.equal(new Set(picks.map(p=>p.row.id)).size,3);
+ assert.deepEqual(picks.map(p=>p.key),['shares','likes','views']);
+ assert.ok(picks.every(p=>p.row.platform==='Instagram'&&p.row.owner===true));
+ for(const l of ['he','en','ru','ar']){
+  const html=renderMetaEdition(l,'');
+  assert.equal((html.match(/data-me-highlight=/g)||[]).length,3);
+  assert.equal((html.match(/data-me-engagement/g)||[]).length,6);
+  for(const {row} of picks)assert.ok(html.includes(row.url));
+  assert.equal((renderMetaEdition(l,'media').match(/data-me-engagement/g)||[]).length,62);
+ }
 });
