@@ -177,6 +177,11 @@ test('viral visual selection uses distinct canonical records, dated external att
  for(const l of ['he','en','ru','ar']){
   const html=viralPanel(merged,l,Array(28).fill('source'),l==='he'?'/':'/'+l+'/');
   assert.ok(html.includes('id="viral-first"'));
+  assert.match(html,/<header>[\s\S]*?<\/header><div class="yi-grid yi-highlight-stage" data-yi-highlight-stage>/);
+  const ownVisual=selected.find(r=>r.owner&&r.media?.poster);
+  assert.ok(ownVisual,'expected an owned post with original artwork');
+  const firstCard=html.slice(html.indexOf('data-yi-highlight-stage')).match(/<article>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(firstCard?.includes(ownVisual.media.poster),'owned visual moment should lead without changing the selection');
   assert.ok(html.includes('influence/#impact-browser'));
   assert.ok(html.includes('data-yi-embed'));
   assert.ok(!html.includes('<iframe'));
