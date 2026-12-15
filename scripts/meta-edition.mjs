@@ -672,7 +672,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   }
   const leads=ids.map(id=>card(items.find(r=>r.id===id),true)).join('')+(route==='starton'?['631814719640642','1328997451715653'].map(id=>card(items.find(r=>r.id===id))).join(''):'');
   const groups=isMedia?topics.map((topic,i)=>{
-    const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id)).sort((a,b)=>{const score=r=>latestMetaObservation(r.url,r.platform,r.owner)?.metrics.views??r.metrics.views??r.metrics.impressions??0;return score(b)-score(a)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
+    const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id)).sort((a,b)=>{const group=r=>r.platform+':'+(r.metrics.views!==undefined?'views':'impressions');const score=r=>latestMetaObservation(r.url,r.platform,r.owner)?.metrics.views??r.metrics.views??r.metrics.impressions??0;return group(a).localeCompare(group(b))||score(b)-score(a)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
     if(!list.length)return '';
     const first=list.slice(0,3).map(r=>card(r)).join('');
     const rest=list.slice(3);
@@ -684,7 +684,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
   return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
     '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
-    finder+'<div class="me-grid">'+leads+'</div>'+groups+'<small>'+t[17]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
+    finder+'<div class="me-grid">'+leads+'</div>'+groups+'<small>'+({he:'מהדורת בסיס: ',en:'Base edition: ',ru:'Базовый выпуск: ',ar:'الإصدار الأساسي: '})[locale]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
 }
 
 // Insert into the final visible page after route composition, outside the folded archive.
