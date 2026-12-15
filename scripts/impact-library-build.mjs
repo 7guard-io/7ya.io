@@ -647,6 +647,23 @@ export function mergeTikTokPublicIndex(rows,discovered){
 }
 const bulkIndexCopy={he:'אינדקס מקורות TikTok: קישורי פרסום ציבוריים מהחשבון המקורי. המדיה, הכיתוב והנגינה טרם נבדקו בפריטים החדשים.',en:'TikTok source index: public publication links from the original account. New entries are not yet visually or playback reviewed.',ru:'Индекс TikTok: публичные ссылки исходного аккаунта. Новые записи ещё не проверены визуально и на воспроизведение.',ar:'فهرس TikTok: روابط منشورات عامة من الحساب الأصلي. لم تتم مراجعة الوسائط أو التشغيل للعناصر الجديدة بعد.'};
 
+
+// Exact publicly accessible source pages reviewed on 2026-12-15.
+// Only links and observed title/date metadata; no visual or playback clearance.
+const facebookSourceReview = new Set(["1148303418056397","2245139169733997","1708617593936516","1312568347717666","1147749361580983","2321352701765878","2176963439165833","1790000238219783","1217946059654730"]);
+export function mergeFacebookPublicIndex(rows,discovered){
+ const all=new Map(rows.map(r=>[r.platform+':'+r.id,r]));
+ for(const x of discovered){
+  const p=directPost(x.url);
+  if(!p||p[0]!=='Facebook'||p[1]!==x.id||!facebookSourceReview.has(x.id)||x.account!=='Igor Ido Vepretski'||x.checkedAt!=='2026-12-15'||x.evidence!=='public-source-metadata'||x.sourceOnly!==true||typeof x.title!=='string'||!x.title.trim()||x.title.length>120)continue;
+  if(p[2]!=='https://www.facebook.com/1112231098/videos/'+x.id+'/'&&p[2]!=='https://www.facebook.com/reel/'+x.id+'/')continue;
+  const key='Facebook:'+x.id;if(all.has(key))continue;
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(x.date??'')?x.date:null;
+  all.set(key,{platform:'Facebook',id:x.id,url:p[2],title:x.title,owner:true,publisher:x.account,date,sourceOnly:true,discovery:'public-source-metadata',indexedAt:x.checkedAt});
+ }
+ return [...all.values()];
+}
+
 const facebookDiscoveryCopy={
  he:['מה מוצאים כשמחפשים את השם שלי בפייסבוק?','הפרסומים הבולטים מתוך הארכיון המתועד, לפי מדד נפרד. לא תוצאות חיפוש חיות או דירוג של Facebook.','חיפוש ישיר לפי וריאציות השם בפייסבוק','לפי צפיות','לפי תגובות־רגש','לפי שיתופים','לכל ארכיון המדיה'],
  en:['What comes up when you search my name on Facebook?','Standout posts from the documented archive, ranked separately by metric. Not live search results or a Facebook search ranking.','Search name variants on Facebook','By views','By reactions','By shares','Full media archive'],
@@ -716,11 +733,12 @@ export function facebookDiscoveryPanel(rows,l,c,prefix,ledger=[]){
  const web=facebookNameQueries.map(q=>link('https://www.google.com/search?q='+encodeURIComponent('site:facebook.com "'+q+'"'),q)).join(' ');
  const publishers=['סטטוסים מצייצים','הצינור','הצינור לילה','חיים מצייצים','Hohavim','NewsOnlineIL','Dennis Charkov','Fredi Moskovich','XL Israel','StartOn'];
  const targeted=publishers.flatMap(q=>['Igor Vepretski','איגור ופרצקי'].map(name=>link(fb(name+' '+q),q+' · '+name))).join(' ');
+ const sourceNotice={he:'קישורי Facebook שאומתו לפי מטא־דאטה ציבורי בלבד; התוכן החזותי והנגינה טרם נבדקו.',en:'Facebook links verified from public source metadata only; visuals and playback have not been reviewed.',ru:'Ссылки Facebook проверены по открытым метаданным; изображение и воспроизведение не проверены.',ar:'تم التحقق من روابط فيسبوك من البيانات العامة فقط؛ لم تتم مراجعة المحتوى المرئي أو التشغيل.'};
  const lists=[true,false].map((owner,i)=>{
   const found=all.filter(r=>r.owner===owner).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||x.title.localeCompare(y.title));
   return '<details data-facebook-source-list="'+(owner?'owned':'external')+'"><summary>'+esc(a[i+1])+' · '+fmt(found.length,l)+'</summary><ul>'+found.map(r=>'<li>'+link(r.url,r.title)+(r.publisher?' · '+original(r.publisher):'')+'</li>').join('')+'</ul></details>';
  }).join('');
- return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+groups+'<details><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details><section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'+lists+'</section>'+facebookReferences(l,link)+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
+ return '<section id="facebook-name-discovery" class="yi" aria-labelledby="facebook-name-title"><header><h2 id="facebook-name-title">'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></header>'+groups+'<details><summary>'+esc(t[2])+'</summary><nav class="yi-path" aria-label="'+esc(t[2])+'">'+links+'</nav></details><details><summary>'+esc(a[4])+'</summary><nav class="yi-path">'+web+'</nav></details><details><summary>'+esc(a[7])+'</summary><nav class="yi-path">'+targeted+'</nav></details><section data-facebook-source-index="'+all.length+'"><h3>'+esc(a[0])+' · '+fmt(all.length,l)+'</h3><p>'+esc(a[3])+'</p>'<p>'+esc(sourceNotice[l])+'</p>'+lists+'</section>'+facebookReferences(l,link)+'<p><a href="'+prefix+'influence/#impact-browser">'+esc(t[6])+' ↗</a></p></section>';
 }
 
 export async function installImpactLibrary(out){
@@ -738,7 +756,8 @@ export async function installImpactLibrary(out){
   const catalogRecovery=JSON.parse(await fs.readFile(new URL('../knowledge/reviewed-public-catalog-recovery-20261214.json',import.meta.url),'utf8'));
   const recovered=mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),[...reviewed.records,...catalogRecovery.records],ledger);
   const bulk=JSON.parse(await fs.readFile(new URL('../knowledge/tiktok-public-index-20261214.json',import.meta.url),'utf8'));
-  const rows=mergeTikTokPublicIndex(mergeMetaEdition(mergeReviewedMetaMedia(recovered)),bulk.records);
+  const facebook=JSON.parse(await fs.readFile(new URL('../knowledge/facebook-public-index-20261215.json',import.meta.url),'utf8'));
+  const rows=mergeFacebookPublicIndex(mergeTikTokPublicIndex(mergeMetaEdition(mergeReviewedMetaMedia(recovered)),bulk.records),facebook.records);
   const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
   if(cross.slice(0,2).some(group=>group.length!==3)||cross.length!==mediaIds.length+2||cross.slice(2).some((group,i)=>group.length!==mediaIds[i].length)||new Set(cross.flat().map(r=>r.url)).size!==cross.flat().length)throw Error('Cross-media collection incomplete or duplicated');
   if(meta.length!==9)throw Error('Meta standout collection incomplete');
