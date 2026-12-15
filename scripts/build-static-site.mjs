@@ -772,13 +772,19 @@ for(const locale of ['he','en','ru','ar']){
   if(!route)links=visitorWorlds.map((r,i)=>['/'+prefix+(r.includes('#')?r:r+'/'),worldLabels[locale][i]]);
   else links=visitorSectionIds[route].map((id,i)=>{if(!html.includes('id="'+id+'"'))throw Error('Visitor section anchor missing: '+locale+'/'+route+'#'+id);return ['#'+id,c[route][i]]});
   links.push(['/'+prefix+'influence/#masterPublicSearch',c.archive]);
-  const nav='<nav class="visitor-action-nav" aria-label="'+c.heading+'"><strong>'+c.heading+'</strong><div>'+links.map(([href,label])=>'<a href="'+href+'">'+label+'</a>').join('')+'</div></nav>';
+  // Media-first entrances: reuse already published original covers, never generated artwork.
+  const exhibitCovers=!route?availableWorldCovers:route==='media'?['/assets/recordings/XmJOj1vzBlQ.jpg','/assets/recordings/cRdXv2txHwA-reviewed.jpg','/assets/recordings/AE5hDzLM5XU.webp','/assets/recordings/jRjZjpqAgEw.webp']:[];
+  const coverChecks=await Promise.all(exhibitCovers.map(async src=>{if(!src)return null;try{return (await fs.stat(pathModuleForExhibit(src))).isFile()?src:null}catch{return null}}));
+  function pathModuleForExhibit(src){return path.join(output,src.slice(1))}
+  const exhibit=coverChecks.length>0&&coverChecks.every(Boolean);
+  const nav='<nav class="visitor-action-nav'+(exhibit?' exhibit':'')+'" aria-label="'+c.heading+'"><strong>'+c.heading+'</strong><div>'+links.map(([href,label],i)=>'<a href="'+href+'">'+(exhibit&&coverChecks[i]?'<img src="'+coverChecks[i]+'" width="320" height="200" alt="" loading="lazy" decoding="async"><span>'+label+'</span>':label)+'</a>').join('')+'</div></nav>';
   if(!route){const anchor='<div class="iv-titles">';if(!html.includes(anchor))throw Error('Visitor home action anchor missing: '+locale);html=html.replace(anchor,nav+anchor)}
   else{const intro=/(<main\b[^>]*>\s*<section data-iv-intro\b[\s\S]*?<\/h1>)/i;if(!intro.test(html))throw Error('Visitor intro missing: '+locale+'/'+route);html=html.replace(intro,m=>m+nav)}
-  html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visitor-discovery-20261215.css?v=1">\n</head>').replace('</body>','<script src="/scripts/7ya-visitor-discovery-20261215.js?v=2" defer></script>\n</body>');
+  html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visitor-discovery-20261215.css?v=2">\n</head>').replace('</body>','<script src="/scripts/7ya-visitor-discovery-20261215.js?v=2" defer></script>\n</body>');
   await fs.writeFile(file,html,'utf8');
  }
 }
+await fs.appendFile(path.join(output,'styles','7ya-visitor-discovery-20261215.css'),"\n.visitor-action-nav.exhibit{background:#121316!important;border:0!important;padding:14px!important;color:#fff!important;max-width:1180px}.visitor-action-nav.exhibit>div{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}.visitor-action-nav.exhibit a{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:0!important;overflow:hidden!important;background:#22262c!important;color:#fff!important;border:1px solid #494b50!important;border-radius:10px!important;min-width:0!important}.visitor-action-nav.exhibit a img{display:block!important;width:100%!important;aspect-ratio:16/10!important;object-fit:contain!important;background:#101113!important}.visitor-action-nav.exhibit a span{padding:10px 4px;text-align:center;display:block;width:100%;box-sizing:border-box}.visitor-action-nav.exhibit a:last-child{grid-column:1/-1;min-height:44px;background:#ff5a1f!important;color:#0b0b0b!important;justify-content:center!important}.visitor-action-nav.exhibit strong{font-size:1.25rem!important;margin:0 0 12px!important}.visitor-action-nav.exhibit a:focus-visible{outline:3px solid #ff9a60!important}@media(max-width:600px){.visitor-action-nav.exhibit>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}.visitor-action-nav.exhibit a span{padding:8px 3px}.visitor-action-nav.exhibit{padding:10px!important}}\n",'utf8');
 console.log('VISITOR_DISCOVERY: 20 localized entry/collection routes; existing records retained');
 
 const deploymentMeta = {
