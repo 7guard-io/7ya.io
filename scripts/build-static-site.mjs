@@ -445,29 +445,30 @@ console.log('EDITORIAL_SYSTEM: '+editorialSurfaces+' public pages; deferred atla
 /* 7YA cinematic edition: presentation only, layered over the existing public artifact. */
 const cinematicCss = `
 html[data-seven-cinema] {
-  --cine-bg:#101214; --cine-panel:#1b1e21; --cine-ink:#f4efe6;
-  --cine-gold:#e5c28c; --cine-muted:#ccc5b9; --cine-rule:#65543e;
+  --cine-bg:#242b29; --cine-panel:#303a36; --cine-ink:#faf5eb;
+  --cine-gold:#e5c9a2; --cine-muted:#e0d9ce; --cine-rule:#62716a;
+  --life-canvas:#eeebe3; --life-paper:#fbf8f0; --life-ink:#252b27;
 }
 html[data-seven-cinema] :is(.launch-header,nav.seven-human-nav[data-seven-human-nav]){
-  background:#101214!important; border-bottom-color:var(--cine-rule)!important;
+  background:#202824!important; border-bottom-color:#46534a!important;
 }
 html[data-seven-cinema] .seven-worlds {
   box-sizing:border-box; max-width:1240px; width:calc(100% - 24px);
   margin:12px auto 20px; padding:4px; display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px;
-  background:var(--cine-bg); border:1px solid var(--cine-rule); border-radius:12px;
+  background:transparent; border:0; border-radius:0;
   color:var(--cine-ink); font-family:system-ui,Arial,sans-serif;
 }
 html[data-seven-cinema] .seven-worlds a {
   display:flex; flex-direction:column; justify-content:center; align-items:center;
   gap:3px; min-width:0; min-height:68px; padding:8px 4px; text-align:center;
-  color:var(--cine-ink)!important; background:var(--cine-panel); text-decoration:none!important;
-  border:1px solid #36332e; border-radius:8px; line-height:1.35; font-weight:650;
+  color:var(--life-ink)!important; background:var(--life-paper); text-decoration:none!important;
+  border:1px solid #d4d0c5; border-radius:3px; line-height:1.35; font-weight:650;
 }
-html[data-seven-cinema] .seven-worlds a small {color:var(--cine-gold); font-size:11px; letter-spacing:.08em}
+html[data-seven-cinema] .seven-worlds a small {color:#655342; font-size:11px; letter-spacing:.08em}
 html[data-seven-cinema] .seven-worlds a span {font-size:clamp(.72rem,1.1vw,.95rem);overflow-wrap:anywhere}
-html[data-seven-cinema] .seven-worlds a[aria-current=page] {background:var(--cine-gold);color:#161311!important;border-color:var(--cine-gold)}
-html[data-seven-cinema] .seven-worlds a[aria-current=page] small {color:#47361e}
+html[data-seven-cinema] .seven-worlds a[aria-current=page] {background:var(--cine-bg);color:var(--cine-ink)!important;border-color:var(--cine-bg)}
+html[data-seven-cinema] .seven-worlds a[aria-current=page] small {color:var(--cine-gold)}
 html[data-seven-cinema] .seven-worlds a:hover {border-color:var(--cine-gold)}
 /* The first impression is the existing authentic portrait, then the visual chapter index. */
 html[data-seven-cinema] .seven-worlds[data-worlds-visual] {padding:6px;gap:6px;margin-block:18px 24px}
@@ -485,8 +486,8 @@ html[data-seven-cinema] .seven-worlds[data-worlds-visual] a:hover img {outline:1
 }
 @media(max-width:360px){html[data-seven-cinema] .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Respect the real, more-specific public-home cinematic cut cascade. */
-html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] {background:#171819!important;border-color:var(--cine-rule)!important}
-html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] :is(.hero-copy,.portrait,.human-reel) {background:#171819!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] {background:var(--cine-bg)!important;border-color:var(--cine-rule)!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] :is(.hero-copy,.portrait,.human-reel) {background:var(--cine-bg)!important}
 html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .eyebrow {color:var(--cine-gold)!important}
 html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .hero-copy .actions .btn.primary {background:var(--cine-gold)!important;color:#171411!important}
 html[data-seven-cinema] .seven-worlds[data-worlds-visual] img {object-fit:contain}
@@ -496,13 +497,13 @@ html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.sh
 html[data-seven-cinema] :is(.media-density-card,.personal-moment,.story-card,.shelf,.paper-card) img {max-width:100%}
 html[data-seven-cinema] .seven-worlds a:focus-visible {outline:3px solid #fff;outline-offset:2px}
 html[data-seven-cinema] section[data-matte-plate] {
-  --cine-hero-bg:linear-gradient(120deg,#111315 0%,#22201c 67%,#30271b 100%);
-  border:1px solid var(--cine-rule)!important; border-radius:14px!important;
+  --cine-hero-bg:none;
+  border:0!important; border-radius:3px!important; box-shadow:none!important;
   color:var(--cine-ink)!important; background-color:var(--cine-bg)!important;
   background-image:var(--cine-hero-bg)!important; color-scheme:dark;
 }
 html[data-seven-cinema] section[data-matte-plate][data-documentary-atmosphere] {
-  background-image:linear-gradient(110deg,rgba(12,14,16,.96),rgba(26,24,21,.87)),var(--doc-image,none)!important;
+  background-image:none!important;
 }
 html[data-seven-cinema] section[data-matte-plate] :is(h1,h1 em,h1 strong) {
   color:var(--cine-ink)!important; line-height:1.1!important; letter-spacing:normal!important;
@@ -512,7 +513,7 @@ html[data-seven-cinema] section[data-matte-plate] :is(h1 em,h1 strong,.eyebrow,.
 html[data-seven-cinema] section[data-matte-plate] :is(.lead,.hero-lead,.hero-note,.source-note,.influence-contract) {color:var(--cine-muted)!important}
 html[data-seven-cinema] section[data-matte-plate]>p:not(.eyebrow) {color:var(--cine-muted)!important}
 html[data-seven-cinema] body.home-page #home .hero-copy h1 {font-size:clamp(2.6rem,6.8vw,6.8rem)!important;line-height:1.08!important;letter-spacing:normal!important}
-html[data-seven-cinema] section[data-matte-plate] :is(.btn,.button) {background:#242526!important;border-color:var(--cine-rule)!important;color:var(--cine-ink)!important}
+html[data-seven-cinema] section[data-matte-plate] :is(.btn,.button) {background:var(--cine-panel)!important;border-color:var(--cine-rule)!important;color:var(--cine-ink)!important}
 html[data-seven-cinema] section[data-matte-plate] :is(.btn.primary,.button.primary) {background:var(--cine-gold)!important;color:#171411!important;border-color:var(--cine-gold)!important}
 html[data-seven-cinema] section[data-matte-plate] :is(.portrait,.hero-media,.hero-portrait,.influence-portrait,.hero-visual) {border-radius:10px!important;outline:1px solid var(--cine-rule)!important}
 html[data-seven-cinema] :is(.media-density-card,.personal-moment,.dc-pin,.paper-card,.shelf,.story-card) {border-radius:10px!important}
@@ -525,6 +526,42 @@ html[data-seven-cinema] .index-grid>a {border-radius:9px;border-color:#8b785c}
   html[data-seven-cinema] body.home-page #home .hero-copy h1{font-size:clamp(2.25rem,10vw,4.2rem)!important}
 }
 @media(max-width:360px){html[data-seven-cinema] .seven-worlds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Life chapters: one matte material system, different atmospheres drawn from the
+   existing documentary story. Original media remains foreground content. */
+html[data-seven-world="home"]{--cine-bg:#252d29;--cine-panel:#364139;--cine-rule:#758174;--cine-gold:#ead0a7;--life-canvas:#ece8de}
+html[data-seven-world="journey"]{--cine-bg:#493b30;--cine-panel:#58493c;--cine-rule:#947e64;--cine-gold:#f0d4a5;--life-canvas:#eee6d9}
+html[data-seven-world="media"]{--cine-bg:#272d37;--cine-panel:#394353;--cine-rule:#77879b;--cine-gold:#ead1a8;--life-canvas:#e8eaed}
+html[data-seven-world="influence"]{--cine-bg:#40323a;--cine-panel:#51404b;--cine-rule:#957c88;--cine-gold:#f2d3bb;--life-canvas:#eee8e5}
+html[data-seven-world="starton"]{--cine-bg:#304439;--cine-panel:#415a48;--cine-rule:#86a08a;--cine-gold:#f1d8a9;--life-canvas:#e8eee2}
+html[data-seven-world="research"]{--cine-bg:#263b43;--cine-panel:#354e58;--cine-rule:#79959d;--cine-gold:#d7e5d9;--life-canvas:#e6eceb}
+html[data-seven-world="library"]{--cine-bg:#423d34;--cine-panel:#554d3f;--cine-rule:#928570;--cine-gold:#f1d7a9;--life-canvas:#eee9de}
+html[data-seven-cinema],html[data-seven-cinema] body{background:var(--life-canvas)!important}
+html[data-seven-cinema] body{color:var(--life-ink)}
+html[data-seven-cinema] section[data-matte-plate] {background:var(--cine-bg)!important;outline:0!important}
+html[data-seven-cinema] section[data-matte-plate]::before{background:none!important}
+html[data-seven-cinema] section[data-matte-plate] :is(.hero-media,.hero-portrait,.hero-visual,.portrait){box-shadow:none!important}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a{border-radius:3px;box-shadow:none}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] img{border-radius:0;background:var(--cine-bg)}
+html[data-seven-cinema] .seven-worlds a:focus-visible{outline:3px solid #405c47;outline-offset:3px}
+html[data-seven-cinema] .dc-board{background:var(--cine-bg)!important;border:0!important;border-radius:3px!important;box-shadow:none!important;color:var(--cine-ink)!important}
+html[data-seven-cinema] .dc-pin,html[data-seven-cinema] .dc-pin:hover,html[data-seven-cinema] .dc-pin:focus-within{transform:none;box-shadow:none;border-radius:3px}
+html[data-seven-cinema] .dc-pin::before,html[data-seven-cinema] .dc-threads{display:none}
+html[data-seven-cinema] .dc-photo img{background:var(--cine-panel);border-radius:0}
+html[data-seven-cinema] .dc-stats a{background:var(--cine-panel);border-color:var(--cine-rule);border-radius:3px}
+html[data-seven-cinema] .dc-stats b,html[data-seven-cinema] .dc-kicker{color:var(--cine-gold)}
+html[data-seven-cinema][data-seven-editorial] .iv-intro{background:var(--cine-bg)!important;border-color:var(--cine-rule)!important;box-shadow:none!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut]{background:var(--cine-bg)!important;box-shadow:none!important;border-radius:3px!important;border:0!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition{background:var(--cine-panel)!important;border-color:var(--cine-rule)!important}
+html[data-seven-cinema][data-7ya-locale] body.home-page #home.hero[data-first-fold-life][data-human-cut] .human-recognition li a{box-shadow:none!important;border-radius:3px!important}
+html[data-seven-cinema] :is(.life-visitor-routes,.life-album-index,.seven-compact-fold,.seven-compose-more){box-shadow:none!important}
+html[data-seven-cinema] :is(.section-intro,.media-density-head,.story-head,.section-head,.personal-moments-head) h2{line-height:1.2;letter-spacing:normal}
+html[data-seven-cinema] :is(.media-density-card,.story-card,.shelf,.paper-card){box-shadow:none!important;border-radius:4px!important}
+html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important}
+@media(prefers-reduced-motion:reduce){
+ html[data-seven-cinema] .dc-pin{transition:none}
+}
+
 @media(forced-colors:active){
   html[data-seven-cinema] section[data-matte-plate],html[data-seven-cinema] section[data-matte-plate][data-documentary-atmosphere]{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
   html[data-seven-cinema] section[data-matte-plate] :is(h1,h1 em,h1 strong,p,.eyebrow,.section-number,.lead,.hero-lead,.hero-note,.source-note,.influence-contract){color:CanvasText!important}
@@ -593,7 +630,7 @@ for(const locale of ['he','en','ru','ar']){
       return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'>'+cover+'<small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
     }).join('')+'</nav>';
     const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=3">';
-    const attr=' data-seven-cinema="20261215"';
+    const attr=' data-seven-cinema="20261215" data-seven-world="'+(active||'home')+'"';
     const marked=original.replace(/<html\b/i,match=>match+attr).replace('</head>',styleTag+'\n</head>');
     const portalEnd=isHome?afterVisitorPortal(marked):-1;
     if(isHome&&portalEnd<0)throw Error('Cinematic: existing hero/visitor portal contract missing: '+rel);
@@ -609,7 +646,7 @@ console.log('CINEMATIC_SEVEN_WORLDS: '+cinematicPages+' routes; original HTML pr
 
 /* Page composition: keep the primary visitor story visible and collect secondary
    archives under one native disclosure. Preserve all original section markup. */
-const composeCss="\nhtml[data-seven-composed]{--compose-width:1180px;--compose-edge:clamp(14px,3vw,40px);--compose-space:clamp(24px,5vw,60px);--compose-bg:#141617;--compose-panel:#202324;--compose-ink:#f4efe6;--compose-muted:#bdbdb5;--compose-gold:#e5c28c;--compose-rule:#393b39}\nhtml[data-seven-composed] main{min-width:0}\nhtml[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-route-editorial,.seven-chapter-gallery,.original-screening-room,.meta-edition,.achievement-exhibit,.research-library,.life-media-route,.original-chapter-index,.recording-edition,.living-explorer,.mixed-life-mosaic,.seven-route-depth,.seven-compose-more){box-sizing:border-box;width:min(var(--compose-width),calc(100% - 2 * var(--compose-edge)));max-width:var(--compose-width);margin:var(--compose-space) auto;padding:clamp(14px,3vw,32px);border-radius:10px;box-shadow:none}\nhtml[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index,.mixed-life-mosaic,.seven-compose-more){background:var(--compose-bg);color:var(--compose-ink);border:1px solid var(--compose-rule)}\nhtml[data-seven-composed] :is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index) :is(h2,h3){text-wrap:balance;line-height:1.25;letter-spacing:normal}\nhtml[data-seven-composed] .yi-grid article,html[data-seven-composed] .ya-card{border-radius:6px;box-shadow:none;background:var(--compose-panel);border-color:var(--compose-rule)}\nhtml[data-seven-composed] .yi-grid .yi-visual img{aspect-ratio:16/10;object-fit:contain;background:#111314}\nhtml[data-seven-composed] .yi-grid .yi-meta{font-size:.76rem;line-height:1.45}\nhtml[data-seven-composed] .yi-grid article>a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}\nhtml[data-seven-composed] .iv-route-guide{box-sizing:border-box;width:min(var(--compose-width),calc(100% - 2 * var(--compose-edge)));margin:12px auto 24px;box-shadow:none;border-radius:8px}\nhtml[data-seven-composed] .iv-route-guide>div{gap:6px}\nhtml[data-seven-composed] .iv-route-guide a{border-radius:5px;min-height:40px}\nhtml[data-seven-composed] .seven-compose-more{padding:0;overflow:visible}\nhtml[data-seven-composed] .seven-compose-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:60px;padding:18px 22px;color:var(--compose-ink);font-size:clamp(1rem,2vw,1.3rem);font-weight:650;list-style:none}\nhtml[data-seven-composed] .seven-compose-more>summary::-webkit-details-marker{display:none}\nhtml[data-seven-composed] .seven-compose-more>summary::after{content:'+';font-size:1.6rem;font-weight:400;color:var(--compose-gold)}\nhtml[data-seven-composed] .seven-compose-more[open]>summary::after{content:'−'}\nhtml[data-seven-composed] .seven-compose-more[open]>summary{border-bottom:1px solid var(--compose-rule)}\nhtml[data-seven-composed] .seven-compose-content{min-width:0;padding:clamp(8px,2vw,20px)}\nhtml[data-seven-composed] .seven-compose-content>*{max-width:100%;box-sizing:border-box}\nhtml[data-seven-composed] .seven-compose-more :focus-visible{outline:2px solid var(--compose-gold);outline-offset:4px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]){border:0;background:transparent;gap:5px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]) a{min-height:44px;padding:5px;border-radius:5px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]) a small{font-size:10px}\nhtml[data-seven-composed] .ya-topic-bar>div{gap:5px}\nhtml[data-seven-composed] .yi-metric-panel>summary{background:#272b2b;color:var(--compose-gold)}\n@media(max-width:600px){\n html[data-seven-composed]{--compose-edge:10px;--compose-space:24px}\n html[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index,.mixed-life-mosaic){padding:14px}\n html[data-seven-composed] .yi-grid{grid-template-columns:1fr!important}\n html[data-seven-composed] .yi-grid article{grid-column:auto!important;padding:12px}\n html[data-seven-composed] .seven-compose-more>summary{padding:15px}\n html[data-seven-composed] .seven-compose-content{padding:5px}\n}\n";
+const composeCss="\nhtml[data-seven-composed]{--compose-width:1180px;--compose-edge:clamp(14px,3vw,40px);--compose-space:clamp(24px,5vw,60px);--compose-bg:var(--cine-bg,#252d29);--compose-panel:var(--cine-panel,#364139);--compose-ink:var(--cine-ink,#faf5eb);--compose-muted:var(--cine-muted,#e0d9ce);--compose-gold:var(--cine-gold,#ead0a7);--compose-rule:var(--cine-rule,#758174)}\nhtml[data-seven-composed] main{min-width:0}\nhtml[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-route-editorial,.seven-chapter-gallery,.original-screening-room,.meta-edition,.achievement-exhibit,.research-library,.life-media-route,.original-chapter-index,.recording-edition,.living-explorer,.mixed-life-mosaic,.seven-route-depth,.seven-compose-more){box-sizing:border-box;width:min(var(--compose-width),calc(100% - 2 * var(--compose-edge)));max-width:var(--compose-width);margin:var(--compose-space) auto;padding:clamp(14px,3vw,32px);border-radius:10px;box-shadow:none}\nhtml[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index,.mixed-life-mosaic,.seven-compose-more){background:var(--compose-bg);color:var(--compose-ink);border:1px solid var(--compose-rule)}\nhtml[data-seven-composed] :is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index) :is(h2,h3){text-wrap:balance;line-height:1.25;letter-spacing:normal}\nhtml[data-seven-composed] .yi-grid article,html[data-seven-composed] .ya-card{border-radius:6px;box-shadow:none;background:var(--compose-panel);border-color:var(--compose-rule)}\nhtml[data-seven-composed] .yi-grid .yi-visual img{aspect-ratio:16/10;object-fit:contain;background:#111314}\nhtml[data-seven-composed] .yi-grid .yi-meta{font-size:.76rem;line-height:1.45}\nhtml[data-seven-composed] .yi-grid article>a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}\nhtml[data-seven-composed] .iv-route-guide{box-sizing:border-box;width:min(var(--compose-width),calc(100% - 2 * var(--compose-edge)));margin:12px auto 24px;box-shadow:none;border-radius:8px}\nhtml[data-seven-composed] .iv-route-guide>div{gap:6px}\nhtml[data-seven-composed] .iv-route-guide a{border-radius:5px;min-height:40px}\nhtml[data-seven-composed] .seven-compose-more{padding:0;overflow:visible}\nhtml[data-seven-composed] .seven-compose-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:60px;padding:18px 22px;color:var(--compose-ink);font-size:clamp(1rem,2vw,1.3rem);font-weight:650;list-style:none}\nhtml[data-seven-composed] .seven-compose-more>summary::-webkit-details-marker{display:none}\nhtml[data-seven-composed] .seven-compose-more>summary::after{content:'+';font-size:1.6rem;font-weight:400;color:var(--compose-gold)}\nhtml[data-seven-composed] .seven-compose-more[open]>summary::after{content:'−'}\nhtml[data-seven-composed] .seven-compose-more[open]>summary{border-bottom:1px solid var(--compose-rule)}\nhtml[data-seven-composed] .seven-compose-content{min-width:0;padding:clamp(8px,2vw,20px)}\nhtml[data-seven-composed] .seven-compose-content>*{max-width:100%;box-sizing:border-box}\nhtml[data-seven-composed] .seven-compose-more :focus-visible{outline:2px solid var(--compose-gold);outline-offset:4px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]){border:0;background:transparent;gap:5px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]) a{min-height:44px;padding:5px;border-radius:5px}\nhtml[data-seven-composed] .seven-worlds:not([data-worlds-visual]) a small{font-size:10px}\nhtml[data-seven-composed] .ya-topic-bar>div{gap:5px}\nhtml[data-seven-composed] .yi-metric-panel>summary{background:#272b2b;color:var(--compose-gold)}\n@media(max-width:600px){\n html[data-seven-composed]{--compose-edge:10px;--compose-space:24px}\n html[data-seven-composed] main>:is(.yi,.ya-atlas,.gc-board,.iv-reel,.seven-chapter-gallery,.original-screening-room,.meta-edition,.life-media-route,.original-chapter-index,.mixed-life-mosaic){padding:14px}\n html[data-seven-composed] .yi-grid{grid-template-columns:1fr!important}\n html[data-seven-composed] .yi-grid article{grid-column:auto!important;padding:12px}\n html[data-seven-composed] .seven-compose-more>summary{padding:15px}\n html[data-seven-composed] .seven-compose-content{padding:5px}\n}\n";
 const composeJs="(()=>{function reveal(){if(!location.hash)return;let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const el=document.getElementById(id);if(!el)return;let p=el.parentElement,changed=false;while(p){if(p.tagName==='DETAILS'&&!p.open){p.open=true;changed=true}p=p.parentElement}if(changed)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}window.addEventListener('hashchange',reveal);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^=\"#\"]');if(a&&a.hash===location.hash)reveal()});reveal()})();";
 await fs.writeFile(path.join(output,'styles','7ya-page-composition-20261215.css'),composeCss,'utf8');
 await fs.writeFile(path.join(output,'scripts','7ya-page-composition-20261215.js'),composeJs,'utf8');
