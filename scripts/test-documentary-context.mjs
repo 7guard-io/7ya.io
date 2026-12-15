@@ -319,12 +319,24 @@ test('Context players load only on click, switch within their own rail and keep 
 
 
 test('Expanded contextual originals remain available in each selected world', async()=>{
- const placements={"research":["yt-hkz2hKD3RnE","portfolio-3XxoBtSL2pg","yt-hisArYLNszw","legacy-lecture-presentation"],"create":["portfolio-2Dk1J4y-CXs","legacy-studio-behind-scenes","meta-vis-00652","music-excel"],"starton":["portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk"],"media":["portfolio-2Dk1J4y-CXs","portfolio-3XxoBtSL2pg","portfolio-R_zfXdJ5URU"],"museum":["portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk","portfolio-3XxoBtSL2pg","portfolio-5SFPoRsI7U8","portfolio-2Dk1J4y-CXs"]};
+ const placements={"research":["yt-hkz2hKD3RnE","portfolio-3XxoBtSL2pg","yt-hisArYLNszw","legacy-lecture-presentation"],"create":["portfolio-2Dk1J4y-CXs","meta-vis-00652","music-excel"],"starton":["portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk"],"media":["portfolio-2Dk1J4y-CXs","portfolio-3XxoBtSL2pg","portfolio-R_zfXdJ5URU"],"museum":["portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk","portfolio-3XxoBtSL2pg","portfolio-5SFPoRsI7U8","portfolio-2Dk1J4y-CXs"]};
  for(const [route,ids] of Object.entries(placements)) for(const locale of ['he','en','ru','ar']){
   const prefix=locale==='he'?'':locale+'/';
   const html=await fs.readFile('dist/'+prefix+route+'/index.html','utf8');
   const block=html.match(/<section\b[^>]*data-seven-route-editorial[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(block,prefix+route);
   for(const id of ids) assert.equal(block.split('data-route-media-id="'+id+'"').length-1,1,prefix+route+' '+id);
+ }
+});
+
+test('Create preserves the studio original in the dedicated workshop exactly once', async()=>{
+ const {records}=JSON.parse(await fs.readFile('data/public-media.json','utf8'));
+ const record=records.find(r=>r.id==='legacy-studio-behind-scenes');
+ assert.ok(record);
+ for(const prefix of ['','en/','ru/','ar/']){
+  const html=await fs.readFile('dist/'+prefix+'create/index.html','utf8');
+  assert.equal(html.split('data-route-original="'+record.id+'"').length-1,1,prefix+' workshop original');
+  assert.equal(html.split('data-route-media-id="'+record.id+'"').length-1,0,prefix+' no duplicate editorial placement');
+  assert.equal(html.split('src="'+record.src+'"').length-1,1,prefix+' single original image');
  }
 });
