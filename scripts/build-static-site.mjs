@@ -654,6 +654,9 @@ for(const rel of await walk(output)){
 }
 console.log('PAGE_COMPOSITION: '+composedPages+' pages; '+composedSections+' secondary sections retained in disclosure');
 
+// Gemini handoff: reviewed public music metadata, no private media export.
+await (await import('./gemini-music-catalog.mjs')).installGeminiCatalog(output);
+
 const deploymentMeta = {
   schema_version: 1,
   artifact: '7ya-static-site',
