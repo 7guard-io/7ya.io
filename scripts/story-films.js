@@ -26,7 +26,7 @@ if (typeof document !== 'undefined') (() => {
     he:['הצגת כל הפריטים','חזרה לשורה אחת'],en:['Show all items','Back to one row'],
     ru:['Показать всё','В одну строку'],ar:['عرض الكل','العودة إلى صف واحد']
   }[document.documentElement.lang.split('-')[0]] || ['Show all items','Back to one row'];
-  document.querySelectorAll('.life-media-grid,.life-publications-grid,.viral-front-track').forEach((list,n)=>{
+  document.querySelectorAll('.life-media-grid,.life-publications-grid').forEach((list,n)=>{
     if (list.children.length < 2) return;
     const toggle = document.createElement('button');
     list.id ||= 'iv-row-'+n;

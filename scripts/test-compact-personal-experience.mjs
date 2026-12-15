@@ -490,3 +490,39 @@ test('expanded viral highlights link to exact original video covers',()=>{for(co
 test('viral cards expose opt-in original players without eager third-party frames',()=>{for(const locale of ['he','en','ru','ar']){const html=viralFront(locale);assert.equal((html.match(/data-life-publication>/g)||[]).length,18);assert.match(html,/data-life-publication-player="https:\/\/www\.instagram\.com\/reel\/C-Is_PmMEZB\/embed\/"/);assert.match(html,/data-life-publication-player="https:\/\/www\.youtube-nocookie\.com\/embed\//);assert.match(html,/data-life-publication-player="https:\/\/www\.tiktok\.com\/player\/v1\//);assert.match(html,/data-life-publication-player="https:\/\/www\.facebook\.com\/plugins\/video\.php/);assert.doesNotMatch(html,/<iframe/);assert.doesNotMatch(html,/data-life-publication-player="https:\/\/www\.linkedin\.com/);}});
 
  test('recognition exposes exact original interview and reel players before the archive disclosure',()=>{for(const locale of ['he','en','ru','ar']){const lead=recognitionPanel(locale).split('<details')[0];for(const id of ['AE5hDzLM5XU','O3v309CA4ao','k9haTADKG3M'])assert.ok(lead.includes('https://www.youtube-nocookie.com/embed/'+id),id);assert.ok(lead.includes('https://www.instagram.com/reel/C-Is_PmMEZB/embed/'));assert.doesNotMatch(lead,/<iframe/);}});
+
+
+test('viral response maps use only present interaction counts, with no inferred diffusion or zero-fill',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const html=viralFront(locale);
+  const cards=html.split('<article class="viral-front-item"').slice(1);
+  assert.equal(cards.length,18);
+  for(const card of cards){
+   assert.match(card,/<figure class="viral-response"/);
+   for(const m of card.matchAll(/<meter min="0" max="(\d+)" value="(\d+)"/g)){
+    assert.ok(Number(m[1])>0);
+    assert.ok(Number(m[2])<=Number(m[1]));
+   }
+  }
+  const noDetails=cards.find(c=>c.includes('data-viral-id="DMG-079"'));
+  assert.ok(noDetails);assert.doesNotMatch(noDetails,/<meter/);
+  const original=cards.find(c=>c.includes('data-viral-id="DMG-001"'));
+  assert.ok(original);assert.match(original,/<meter min="0" max="83292" value="82575"/);
+  assert.match(original,/<meter min="0" max="83292" value="717"/);
+ }
+});
+
+
+test('fatherhood evidence map links the recorded Facebook, LinkedIn and press sources without adding viral cards',()=>{
+ for(const locale of ['he','en','ru','ar']){
+  const html=viralFront(locale);
+  const map=html.match(/<figure class="viral-theme-map"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(map,locale);
+  assert.equal((map.match(/<a href=/g)||[]).length,3);
+  assert.match(map,/760747985420866/);
+  assert.match(map,/7032741993654988800/);
+  assert.match(map,/hidabroot\.org\/article\/1179015/);
+  assert.match(map,/2026-06-08/);
+  assert.equal((html.match(/data-viral-id=/g)||[]).length,18);
+ }
+});

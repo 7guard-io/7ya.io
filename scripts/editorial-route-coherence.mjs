@@ -68,7 +68,7 @@ export const editorialRoutes={
     ]
   },
   "influence": {
-    "first": "original-standouts-gallery",
+    "first": "original-facebook-gallery",
     "photo": "legacy-radio-studio-conversation",
     "links": [
       [
