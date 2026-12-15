@@ -747,7 +747,7 @@ for(const locale of ['he','en','ru','ar']){
  for(const route of worldRoutes){
   const file=path.join(output,locale==='he'?'':locale,route,'index.html');
   const page=await fs.readFile(file,'utf8');
-  await fs.writeFile(file,page.replace('</head>','<link rel="stylesheet" href="/styles/7ya-human-experience-20261215.css?v=1">\\n</head>'),'utf8');
+  await fs.writeFile(file,page.replace('</head>','<link rel="stylesheet" href="/styles/7ya-human-experience-20261215.css?v=1">\n</head>'),'utf8');
  }
 }
 
