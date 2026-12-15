@@ -65,7 +65,7 @@ const additionalOriginals=expandedOriginals.filter(r=>!featuredOriginals.some(x=
  });
 
 // Public Facebook video objects, drawn from the existing ledger, not guessed URLs.
-const facebookVideoIds=["DMG-159","DMG-045","DMG-308","DMG-170","DMG-046","DMG-068","DMG-069","DMG-053","DMG-062","DMG-060","DMG-070"];
+const facebookVideoIds=["DMG-159","DMG-045","DMG-308","DMG-170","DMG-046","DMG-068","DMG-069","DMG-053","DMG-062","DMG-060","DMG-070","DMG-061","DMG-065","DMG-056","DMG-051","DMG-054"];
 const facebookRows=readRegistry('master-public-record-20260918.json').records;
 const facebookOriginals=facebookVideoIds.map(id=>{
  const r=facebookRows.find(x=>x.id===id);
@@ -84,10 +84,10 @@ const facebookCompanions=Object.fromEntries(Object.entries(facebookCompanionIds)
 }));
 const companionLabel={he:'גרסה מקבילה ב־YouTube · לא תמונה מפייסבוק',en:'Related YouTube edition · not a Facebook image',ru:'Версия на YouTube · не изображение из Facebook',ar:'نسخة على يوتيوب · ليست صورة من فيسبوك'};
 const facebookCopy={
- he:['פייסבוק — כשהסיפור יצא מגבולות החשבון שלי','פרסומים מקוריים שלי והפצות בעמודים אחרים. נגן הפלטפורמה נפתח רק לפי בקשה; הזמינות תלויה בפייסבוק.','פרסום שלי','פרסום חיצוני','מדדים היסטוריים מהארכיון, לא נתוני זמן אמת'],
- en:['Facebook — beyond my own account','My original publications and posts by other creators. The native player opens on request; availability depends on Facebook.','My publication','External publication','Historical archive observations, not live counters'],
- ru:['Facebook — за пределами моего аккаунта','Мои публикации и материалы других авторов. Плеер открывается по запросу; доступность зависит от Facebook.','Моя публикация','Внешняя публикация','Исторические данные архива, не текущие счётчики'],
- ar:['فيسبوك — خارج حدود حسابي','منشوراتي الأصلية ومنشورات ناشرين آخرين. يفتح المشغّل عند الطلب؛ يعتمد توفره على فيسبوك.','منشوري','منشور خارجي','ملاحظات تاريخية من الأرشيف، لا عدادات مباشرة']
+ he:['פייסבוק — הפרסומים שלי וההפצות שלהם','פרסומים מקוריים שלי והפצות בעמודים אחרים. נגן הפלטפורמה נפתח רק לפי בקשה; הזמינות תלויה בפייסבוק.','פרסום שלי','פרסום חיצוני','מדדים היסטוריים מהארכיון, לא נתוני זמן אמת'],
+ en:['Facebook — my original posts and their distribution','My original publications and posts by other creators. The native player opens on request; availability depends on Facebook.','My publication','External publication','Historical archive observations, not live counters'],
+ ru:['Facebook — мои публикации и их распространение','Мои публикации и материалы других авторов. Плеер открывается по запросу; доступность зависит от Facebook.','Моя публикация','Внешняя публикация','Исторические данные архива, не текущие счётчики'],
+ ar:['فيسبوك — منشوراتي الأصلية وانتشارها','منشوراتي الأصلية ومنشورات ناشرين آخرين. يفتح المشغّل عند الطلب؛ يعتمد توفره على فيسبوك.','منشوري','منشور خارجي','ملاحظات تاريخية من الأرشيف، لا عدادات مباشرة']
 };
 // Exact public video IDs with dated creator-channel observations from vidIQ.
 // Do not promote family/children-related entries without separate visual review.

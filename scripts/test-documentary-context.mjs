@@ -126,9 +126,9 @@ test('Every canonical editorial world has multiple original source-linked visual
   }
 });
 
-test('Facebook original archive exposes eleven exact source videos on media and influence', async()=>{
+test('Facebook original archive exposes sixteen exact source videos on media and influence', async()=>{
  const ledger=JSON.parse(await fs.readFile('knowledge/master-public-record-20260918.json','utf8'));
- const ids=['DMG-159','DMG-045','DMG-308','DMG-170','DMG-046','DMG-068','DMG-069','DMG-053','DMG-062','DMG-060','DMG-070'];
+ const ids=['DMG-159','DMG-045','DMG-308','DMG-170','DMG-046','DMG-068','DMG-069','DMG-053','DMG-062','DMG-060','DMG-070','DMG-061','DMG-065','DMG-056','DMG-051','DMG-054'];
  const records=ids.map(id=>ledger.records.find(r=>r.id===id));
  for(const locale of ['he','en','ru','ar'])for(const route of ['media','influence']){
   const prefix=locale==='he'?'':locale+'/';
