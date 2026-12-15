@@ -64,6 +64,13 @@ const additionalOriginals=expandedOriginals.filter(r=>!featuredOriginals.some(x=
   return [{id,platform:'Instagram',kind:'video',account:r.account,title:post?.title||'First-person testimony · עדות בגוף ראשון',date:post?.date||root.published_at.slice(0,10),url:r.url,player:p.url}];
  });
 
+
+// Exact owned public embed reviewed on 2026-12-15; no cleared thumbnail or full-playback claim.
+const cafeUrl='https://www.instagram.com/reel/DfC5yqqAh_M/';
+const cafePlayer=playerFor(cafeUrl);
+if(!cafePlayer?.social||gallerySeen.has('DfC5yqqAh_M'))throw Error('Invalid personal reel');
+gallerySeen.add('DfC5yqqAh_M');
+const reviewedPersonalReels=[{id:'DfC5yqqAh_M',platform:'Instagram',kind:'video',account:'@igor.vepretski · @vepretski.igor',title:'קטע בבית קפה',date:'2026-10-28',url:cafeUrl,player:cafePlayer.url,metric:{views:3585,likes:53,comments:2,shares:37,saves:8},asOf:'2026-12-15',metricSource:'Instagram via Metricool'}];
 // Public Facebook video objects, drawn from the existing ledger, not guessed URLs.
 const facebookGroups=[["music",["DMG-068","DMG-045","DMG-046","DMG-170","DMG-053"]],["creation",["DMG-051","DMG-054","DMG-057","DMG-052"]],["voice",["DMG-069","DMG-066","DMG-311","DMG-159"]],["moments",["DMG-062","DMG-060","DMG-070","DMG-061","DMG-065","DMG-056","DMG-064","DMG-055"]],["collaboration",["DMG-308"]]];
 const facebookVideoIds=facebookGroups.flatMap(([,ids])=>ids);
@@ -170,12 +177,12 @@ const css=`<style data-seven-chapter-gallery>
  #original-media-gallery .seven-chapter-card[data-featured-original]:nth-child(n+2):has(button[aria-expanded="true"]){grid-column:1/-1}
 }
 </style>`;
-export function chapterGallery(locale,route){
- const t=texts[locale], candidates=route==='standouts'?standoutOriginals:route==='facebook'?facebookOriginals:route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals,...creatorVideos,...creatorReels];
- const selection=route==='media'?[...candidates.filter(r=>r.image),...candidates.filter(r=>!r.image)]:candidates;
+export function chapterGallery(locale,route,facebookTheme=null){
+ const t=texts[locale], candidates=route==='standouts'?standoutOriginals:route==='facebook'?facebookOriginals.filter(r=>!facebookTheme||facebookThemeById.get(r.id)===facebookTheme):route==='influence'?records.filter(r=>r.kind==='music'):route==='starton'?records.filter(r=>startonIds.has(r.id)):[...featuredOriginals.filter(r=>!records.some(x=>x.id===r.id)),...records,...additionalOriginals,...archiveOriginals,...creatorVideos,...creatorReels,...reviewedPersonalReels];
+ const selection=route==='media'?[...candidates.filter(r=>r.image),...candidates.filter(r=>!r.image).sort((a,b)=>Number(Boolean(b.metricSource))-Number(Boolean(a.metricSource)))]:candidates;
  const previewCount=selection.filter(r=>r.image).length;
  const splitCopy={he:['תמונות וקטעי וידאו','פרסומים נוספים לצפייה לפי דרישה'],en:['Images and films','More publications on demand'],ru:['Изображения и видео','Другие публикации по запросу'],ar:['صور ومقاطع فيديو','منشورات إضافية عند الطلب']}[locale];
- const mediaNav=route==='facebook'?'<nav class="seven-gallery-jumps" aria-label="Facebook">'+facebookGroups.map(([theme,ids])=>'<a href="#facebook-theme-'+theme+'">'+esc(facebookThemeCopy[locale][theme])+' · '+ids.length+'</a>').join('')+'</nav>':route==='media'?'<nav class="seven-gallery-jumps" aria-label="'+esc(archiveCountCopy[locale])+'"><a href="#seven-visual-publications">'+previewCount+' · '+esc(splitCopy[0])+'</a><a href="#seven-on-demand-publications">'+(selection.length-previewCount)+' · '+esc(splitCopy[1])+'</a></nav>':'';
+ const mediaNav=route==='facebook'?'<nav class="seven-gallery-jumps" aria-label="Facebook">'+facebookGroups.filter(([theme])=>!facebookTheme||theme===facebookTheme).map(([theme,ids])=>'<a href="#facebook-theme-'+theme+'">'+esc(facebookThemeCopy[locale][theme])+' · '+ids.length+'</a>').join('')+'</nav>':route==='media'?'<nav class="seven-gallery-jumps" aria-label="'+esc(archiveCountCopy[locale])+'"><a href="#seven-visual-publications">'+previewCount+' · '+esc(splitCopy[0])+'</a><a href="#seven-on-demand-publications">'+(selection.length-previewCount)+' · '+esc(splitCopy[1])+'</a></nav>':'';
  const offset=route==='influence'?2:route==='starton'?4:0;
  const id='original-'+route+'-gallery';
  const cards=selection.map((r,i)=>{
@@ -190,6 +197,8 @@ export function chapterGallery(locale,route){
   const account=r.account==='סטטוסים מצייצים / lan2lan.sta2sim'&&locale!=='he'?'Statusim Metzaytzim / lan2lan.sta2sim':r.account;
   const standoutObservation=so?'<p class="facebook-archive-observation"><strong>'+esc(new Intl.NumberFormat(locale).format(r.metric.views)+' '+so[2])+'</strong><small>'+esc(so[3]+' · '+r.asOf)+'</small></p>':'';
 
+  const metricLabels={he:['צפיות','לייקים','תגובות','שיתופים','שמירות'],en:['views','likes','comments','shares','saves'],ru:['просмотры','лайки','комментарии','репосты','сохранения'],ar:['مشاهدات','إعجابات','تعليقات','مشاركات','حفظ']}[locale];
+  const personalObservation=r.metricSource?'<p class="facebook-archive-observation"><small>'+esc(r.metricSource+' · '+r.asOf)+'</small><span>'+esc(['views','likes','comments','shares','saves'].map((key,j)=>new Intl.NumberFormat(locale).format(r.metric[key])+' '+metricLabels[j]).join(' · '))+'</span></p>':'';
   const relation=fb?'<small>'+esc(fb[r.relation==='external'?3:2])+'</small>':'';
   const observation=fb&&Object.keys(r.metric||{}).length?'<p class="facebook-archive-observation"><small>'+esc(fb[4])+' · 2026-08-20</small><span dir="ltr">'+esc(Object.entries(r.metric).filter(([key,value])=>['views','likes_reactions','comments'].includes(key)&&Number.isFinite(value)).map(([key,value])=>new Intl.NumberFormat(locale).format(value)+' '+key.replace('_',' / ')).join(' · '))+'</span></p>':'';
 
@@ -197,16 +206,17 @@ export function chapterGallery(locale,route){
   const companionVisual=companion?'<a class="seven-facebook-companion" href="'+esc(companion.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(companion.image)+'" alt="" loading="lazy" decoding="async" width="480" height="360"><small>'+esc(companionLabel[locale])+' ↗</small></a>':'';
   const player=r.player?' data-seven-embed="'+esc(r.player)+'" data-seven-player-title="'+accessible+'"':'';
   const button=r.player?'<button type="button" data-seven-play data-seven-close="'+esc(t[8])+'" aria-expanded="false" aria-controls="'+slot+'" hidden>'+esc(t[7])+' ▶</button>':'';
-  return themeHeader+(route==='media'&&i===previewCount?'<h3 class="seven-gallery-section" id="seven-on-demand-publications">'+esc(splitCopy[1])+'</h3>':'')+'<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+(r.featured===true?' data-featured-original':'')+player+'>'+(companionVisual|| (r.image?'<a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a>':'<a class="seven-source-only" href="'+href+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.platform)+'</span><small>'+esc(sourceOnlyCopy[locale])+' ↗</small></a>'))+'<div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3>'+relation+observation+standoutObservation+'<div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
+  return themeHeader+(route==='media'&&i===previewCount?'<h3 class="seven-gallery-section" id="seven-on-demand-publications">'+esc(splitCopy[1])+'</h3>':'')+'<article class="seven-chapter-card"'+(r.kind==='music'?' data-release':'')+(r.featured===true?' data-featured-original':'')+player+'>'+(companionVisual|| (r.image?'<a href="'+href+'" aria-labelledby="'+slot+'-title" target="_blank" rel="noopener noreferrer"><img src="'+image+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"></a>':'<a class="seven-source-only" href="'+href+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.platform)+'</span><small>'+esc(sourceOnlyCopy[locale])+' ↗</small></a>'))+'<div class="seven-chapter-copy"><small dir="auto">'+esc(r.platform+' · '+account+(r.date?' · '+r.date:''))+'</small><h3 id="'+slot+'-title" dir="auto">'+original+'</h3>'+relation+observation+standoutObservation+personalObservation+'<div class="seven-chapter-actions">'+button+'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(t[6])+' ↗</a></div></div>'+(r.player?'<div class="seven-media-slot" id="'+slot+'" hidden></div>':'')+'</article>';
  }).join('');
- return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(route==='standouts'?standoutCopy[locale][0]:route==='facebook'?facebookCopy[locale][0]:t[offset])+'</h2><p>'+esc(route==='standouts'?standoutCopy[locale][1]:route==='facebook'?facebookCopy[locale][1]:t[offset+1])+'</p>'+(route==='media'?'<p class="seven-archive-count">'+selection.length+' · '+esc(archiveCountCopy[locale])+'</p>':'')+mediaNav+'</header><div class="seven-chapter-grid"'+(route==='media'?' id="seven-visual-publications"':'')+'>'+cards+'</div></section>';
+ return '<section id="'+id+'" class="seven-chapter-gallery" aria-labelledby="'+id+'-title"><header><h2 id="'+id+'-title">'+esc(route==='standouts'?standoutCopy[locale][0]:route==='facebook'?(facebookTheme?facebookThemeCopy[locale][facebookTheme]:facebookCopy[locale][0]):t[offset])+'</h2><p>'+esc(route==='standouts'?standoutCopy[locale][1]:route==='facebook'?facebookCopy[locale][1]:t[offset+1])+'</p>'+(route==='media'?'<p class="seven-archive-count">'+selection.length+' · '+esc(archiveCountCopy[locale])+'</p>':'')+mediaNav+'</header><div class="seven-chapter-grid"'+(route==='media'?' id="seven-visual-publications"':'')+'>'+cards+'</div></section>';
 }
 export async function installChapterGalleries(out){
  for(const locale of locales){
-  for(const route of ['media','influence','starton','journey']){
+  for(const route of ['media','influence','starton','journey','create','library']){
    const f=path.join(out,locale==='he'?'':locale,route,'index.html');let h=await fs.readFile(f,'utf8');
    if(!/<main\b[^>]*>/.test(h)||!h.includes('</head>'))throw Error('Missing chapter target '+locale+'/'+route);
-   const gallery=route==='journey'?serviceArchive(locale):(['media','influence'].includes(route)?chapterGallery(locale,'facebook')+chapterGallery(locale,'standouts'):'')+chapterGallery(locale,route);
+   const scoped={create:'creation',library:'voice'}[route];
+   const gallery=scoped?chapterGallery(locale,'facebook',scoped):route==='journey'?serviceArchive(locale):(['media','influence'].includes(route)?chapterGallery(locale,'facebook')+chapterGallery(locale,'standouts'):'')+chapterGallery(locale,route);
    if(route==='journey'&&h.includes('id="service-archive"'))continue;
    // Insert at a balanced top-level boundary, never inside an existing section.
    const main=h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
@@ -217,6 +227,7 @@ export async function installChapterGalleries(out){
    h=h.slice(0,offset)+gallery+h.slice(offset);
    const runtime=h.includes('/scripts/media-facades-20261204.js')?'':'<script src="/scripts/media-facades-20261204.js" defer></script>';
    h=h.replace('</head>',(route==='journey'?serviceStyle:css)+runtime+'</head>');
+   if(route==='influence'){const music=h.indexOf('id="music-archive"');if(music<0)throw Error('Missing music archive');const at=h.indexOf('</header>',music);if(at<0)throw Error('Missing music header');const link={he:'עוד קטעי מוזיקה וקצב מהפייסבוק שלי',en:'More music and rhythm from my Facebook',ru:'Ещё музыка и ритм из моего Facebook',ar:'المزيد من الموسيقى والإيقاع من فيسبوك الخاص بي'}[locale];h=h.slice(0,at)+'<p><a href="#facebook-theme-music">'+esc(link)+' ↗</a></p>'+h.slice(at);}
    await fs.writeFile(f,h,'utf8');
   }
  }

@@ -251,7 +251,7 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
 
 test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
- for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',120,82],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+ for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',121,82],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
 
 
@@ -441,7 +441,7 @@ test('expanded gallery presents unique registry videos and native opt-in players
   const embeds=[...html.matchAll(/data-seven-embed="([^"]+)"/g)].map(m=>m[1]);
   for(const id of expected){const matches=embeds.filter(v=>v.endsWith('/'+id));assert.equal(matches.length,1,id);}
   assert.ok(!html.includes('<iframe'));
-  assert.ok(html.includes('class="seven-archive-count">120 · '));
+  assert.ok(html.includes('class="seven-archive-count">121 · '));
  }
 });
 

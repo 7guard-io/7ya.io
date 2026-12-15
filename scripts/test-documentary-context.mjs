@@ -347,3 +347,14 @@ test('Create preserves the studio original in the dedicated workshop exactly onc
   assert.equal(html.split('src="'+record.src+'"').length-1,1,prefix+' single original image');
  }
 });
+
+
+test('thematic Facebook originals appear in their own worlds, and all gallery players pass the exact runtime allowlist', async()=>{
+ const ledger=JSON.parse(await fs.readFile('knowledge/master-public-record-20260918.json','utf8'));
+ const runtime=await fs.readFile(new URL('./media-facades-20261204.js',import.meta.url),'utf8');
+ const allowed=new Set(JSON.parse(runtime.match(/const reviewedFacebookVideos=new Set\((\[.*\])\);/)[1]));
+ for(const l of ['he','en','ru','ar']){const prefix=l==='he'?'':l+'/';
+ for(const [route,ids] of Object.entries({create:['DMG-051','DMG-054','DMG-057','DMG-052'],library:['DMG-069','DMG-066','DMG-311','DMG-159']})){const html=await fs.readFile('dist/'+prefix+route+'/index.html','utf8');const section=html.match(/<section id="original-facebook-gallery"[\s\S]*?<\/section>/)?.[0];assert.ok(section,route);assert.equal((section.match(/data-seven-embed=/g)||[]).length,ids.length);for(const id of ids){const row=ledger.records.find(r=>r.id===id);assert.ok(section.includes(encodeURIComponent(row.url)));assert.ok(allowed.has(row.url));}}
+ const influence=await fs.readFile('dist/'+prefix+'influence/index.html','utf8');const music= influence.match(/<section id="music-archive"[\s\S]*?<\/section>/)?.[0];assert.ok(music?.includes('href="#facebook-theme-music"'));
+ const media=await fs.readFile('dist/'+prefix+'media/index.html','utf8');const section=media.match(/<section id="original-facebook-gallery"[\s\S]*?<\/section>/)[0];for(const m of section.matchAll(/data-seven-embed="([^"]+)"/g)){const p=new URL(m[1].replaceAll('&amp;','&'));assert.ok(allowed.has(p.searchParams.get('href')),p.href);}assert.ok(media.includes('https://www.instagram.com/reel/DfC5yqqAh_M/embed/'));assert.ok(media.includes('Instagram via Metricool · 2026-12-15'));}
+});
