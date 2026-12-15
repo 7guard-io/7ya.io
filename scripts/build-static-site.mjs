@@ -569,16 +569,18 @@ html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important
 }
 `;
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
-const worldRoutes=['','media','journey','influence','starton','research','library'];
+const worldRoutes=['','media','journey','influence','starton','research','library','create'];
+// Seven visitor worlds, separate from home and the archive index.
+const visitorWorlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
 // Only reuse local, already published images from the corresponding public archive.
 const worldCovers=[
-  '/assets/igor-home-portrait-20260712.webp',
-  '/assets/recordings/AE5hDzLM5XU.webp',
   '/assets/service-archive-20261208/police-archive.webp',
-  '/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
-  '/assets/starton-original-20261211/starton-president-hall.webp',
+  '/assets/recordings/AE5hDzLM5XU.webp',
+  '/assets/recordings/jRjZjpqAgEw.webp',
   '/assets/research-original-20261210/supernoah-carousel-01-ark.jpg',
-  '/assets/recordings/k9haTADKG3M.jpg'
+  '/assets/starton-original-20261211/starton-president-hall.webp',
+  '/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
+  '/assets/legacy-original-20261211/legacy-creative-collaboration.webp'
 ];
 const availableWorldCovers=await Promise.all(worldCovers.map(async src=>{
   try { const stat=await fs.stat(path.join(output,src.slice(1)));return stat.isFile()&&stat.size>0?src:null; }
@@ -607,10 +609,10 @@ function afterVisitorPortal(html){
   return portal?heroEnd+portal[0].length:-1;
 }
 const worldLabels={
-  he:['בית','מדיה','אלבום חיים','השפעה','StartOn','מחקר','גילוי'],
-  en:['Home','Media','Life Album','Impact','StartOn','Research','Explore'],
-  ru:['Главная','Медиа','Альбом жизни','Влияние','StartOn','Исследования','Обзор'],
-  ar:['الرئيسية','الوسائط','ألبوم الحياة','التأثير','StartOn','الأبحاث','استكشاف']
+  he:['אלבום החיים','עולם המדיה','מוזיקה ותרבות','מחקר וידע','StartOn','העולם הוויראלי','7YA Create'],
+  en:['Life Album','Media Universe','Music & Culture','Intelligence','StartOn','Viral Universe','7YA Create'],
+  ru:['Альбом жизни','Мир медиа','Музыка и культура','Исследования и знания','StartOn','Вирусные публикации','7YA Create'],
+  ar:['ألبوم الحياة','عالم الوسائط','الموسيقى والثقافة','البحث والمعرفة','StartOn','المحتوى واسع الانتشار','7YA Create']
 };
 const worldNavLabels={he:'שבעת העולמות של 7YA',en:'Seven worlds of 7YA',ru:'Семь миров 7YA',ar:'عوالم 7YA السبعة'};
 let cinematicPages=0;
@@ -624,8 +626,8 @@ for(const locale of ['he','en','ru','ar']){
     // Existing HTML, links, source media, data attributes and scripts remain byte-for-byte intact.
     if(!/<main(?:\s|>)/i.test(original)||!original.includes('</head>')||!/<html\b/i.test(original))throw Error('Missing cinematic route shell: '+rel);
     const isHome=active==='';
-    const nav='<nav class="seven-worlds"'+(isHome?' data-worlds-visual':'')+' aria-label="'+worldNavLabels[locale]+'">'+worldRoutes.map((route,i)=>{
-      const href='/'+prefix+(route?route+'/':'');
+    const nav='<nav class="seven-worlds"'+(isHome?' data-worlds-visual':'')+' aria-label="'+worldNavLabels[locale]+'">'+visitorWorlds.map((route,i)=>{
+      const href='/'+prefix+(route.includes('#')?route:route+'/');
       const cover=isHome&&availableWorldCovers[i]?'<img src="'+availableWorldCovers[i]+'" width="160" height="100" alt="" loading="lazy" decoding="async">':'';
       return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'>'+cover+'<small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
     }).join('')+'</nav>';
@@ -652,14 +654,14 @@ await fs.writeFile(path.join(output,'styles','7ya-page-composition-20261215.css'
 await fs.writeFile(path.join(output,'scripts','7ya-page-composition-20261215.js'),composeJs,'utf8');
 const composeLabels={he:'עוד סיפורים, מדיה ומקורות',en:'More stories, media and sources',ru:'Другие истории, медиа и источники',ar:'المزيد من القصص والوسائط والمصادر'};
 const composeSecondary={
- media:['propagation','social-impact','igor-youtube-archive','longform','youtube-live','impact-context-media'],
- influence:['generative-canon','digital-corkboard','social-impact-timeline','music-archive','public-channels','live-social-corpus','master-public-record','impact-context-media'],
- library:['library-data-shelves','impact-context-media'],
+ media:['impact-context-media'],
+ influence:['master-public-record','impact-context-media'],
+ library:['impact-context-media'],
  journey:['snapshot','impact-context-media'],
  history:['history-public-network','impact-context-media'],
  'igor-vepretski':['impact-context-media'],
  articles:['recordings','articles-public-writing','impact-context-media'],
- starton:['meta-edition','starton-field-notes','impact-context-media'],
+ starton:['impact-context-media'],
  create:['impact-context-media'],
  contact:['impact-context-media']
 };
@@ -714,6 +716,92 @@ for (const [locale,copy] of Object.entries(lifeMotionCopy)) {
  html=html.replace(/<html\b/i,'<html data-ya-motion="20261215"').replace('</head>','<link rel="stylesheet" href="/styles/7ya-life-motion-20261215.css?v=2">\n</head>');
  await fs.writeFile(file,html,'utf8');
 }
+
+
+// Human Experience: route-specific editorial composition over original records.
+// Keep the full media and research sections visible; evidence-only depth remains optional.
+const humanWorldCss = `
+html[data-seven-world=journey]{--experience-accent:#a86a3e;--experience-paper:#fbf3e5}
+html[data-seven-world=media]{--experience-accent:#ff7849;--experience-paper:#e9eaf0}
+html[data-seven-world=influence]{--experience-accent:#a9436d;--experience-paper:#f8e8ee}
+html[data-seven-world=starton]{--experience-accent:#267d65;--experience-paper:#edf7ee}
+html[data-seven-world=research]{--experience-accent:#1d677d;--experience-paper:#e9f3f4}
+html[data-seven-world=library]{--experience-accent:#8d6b39;--experience-paper:#f6efdf}
+html[data-seven-world=create]{--experience-accent:#5e49b6;--experience-paper:#f2efff}
+html[data-seven-world]:not([data-seven-world=home]) body{background:var(--experience-paper,#f2f2ee)}
+html[data-seven-world]:not([data-seven-world=home]) main>section{border-block-start:3px solid var(--experience-accent,#ff5a1f)}
+html[data-seven-world]:not([data-seven-world=home]) main>section>header h2{font-size:clamp(1.65rem,3.4vw,3.2rem);line-height:1.14;text-wrap:balance}
+html[data-seven-world=journey] .life-media-grid>.life-media-scene:nth-child(3n+1){grid-column:span 8}
+html[data-seven-world=media] .original-screening-room,html[data-seven-world=media] .gemini-music-catalog{background:#101217;color:#f2f2ee;border-color:#454852}
+html[data-seven-world=media] .old-film-grid>.old-film-card:first-child{grid-column:1/-1}
+html[data-seven-world=media] .gemini-catalog-grid article{border-block-start:3px solid #ff7849}
+html[data-seven-world=influence] .life-media-card{border-inline-start:4px solid var(--experience-accent)}
+html[data-seven-world=starton] .life-media-lane{border-block-start-color:#267d65}
+html[data-seven-world=research] main>section,html[data-seven-world=library] main>section{scroll-margin-top:5rem}
+html[data-seven-world=create] .life-media-card{border-block-start:4px solid var(--experience-accent)}
+html[data-seven-world=home] .seven-worlds[data-worlds-visual] a span{font-size:clamp(.9rem,1.55vw,1.3rem);font-weight:750}
+@media(max-width:760px){html[data-seven-world=journey] .life-media-grid>.life-media-scene:nth-child(n),html[data-seven-world=media] .old-film-grid>.old-film-card:nth-child(n){grid-column:1/-1}}
+`;
+await fs.writeFile(path.join(output,'styles','7ya-human-experience-20261215.css'),humanWorldCss,'utf8');
+for(const locale of ['he','en','ru','ar']){
+ for(const route of worldRoutes){
+  const file=path.join(output,locale==='he'?'':locale,route,'index.html');
+  const page=await fs.readFile(file,'utf8');
+  await fs.writeFile(file,page.replace('</head>','<link rel="stylesheet" href="/styles/7ya-human-experience-20261215.css?v=1">\n</head>'),'utf8');
+ }
+}
+
+
+ // Visitor-first discovery: use existing destinations and canonical archive search.
+const visitorActionCopy={
+he:{heading:'מה תרצו לגלות?',archive:'חיפוש בכל הפרסומים',media:['חדר הקרנה','גלריית מדיה','ראיונות וכתבות','מוזיקה ותרבות'],influence:['השפעה ציבורית','פרסומים ותגובות','ציר זמן'],create:['סדנת יצירה','כלים מעשיים','קהילה'],journey:['פרקי חיים','תקופת השירות','ארה״ב']},
+en:{heading:'What would you like to explore?',archive:'Search all public records',media:['Screening room','Media gallery','Press and interviews','Music & Culture'],influence:['Public impact','Posts and discussion','Impact timeline'],create:['Creator workshop','Practical tools','Community'],journey:['Life chapters','Service archive','US chapter']},
+ru:{heading:'Что вы хотите открыть?',archive:'Поиск по публикациям',media:['Кинозал','Медиагалерея','Пресса и интервью','Музыка и культура'],influence:['Общественное влияние','Публикации и обсуждения','Хронология'],create:['Мастерская','Инструменты','Сообщество'],journey:['Главы жизни','Служба','США']},
+ar:{heading:'ماذا تريد أن تكتشف؟',archive:'البحث في المنشورات',media:['قاعة العرض','معرض الوسائط','الصحافة والمقابلات','الموسيقى والثقافة'],influence:['التأثير العام','المنشورات والنقاشات','التسلسل الزمني'],create:['ورشة الإبداع','أدوات عملية','المجتمع'],journey:['فصول الحياة','أرشيف الخدمة','الولايات المتحدة']}
+};
+const visitorSectionIds={media:['original-screening-room','original-media-gallery','press','gemini-music-catalog'],influence:['public-impact','discussion-archive','social-impact-timeline'],create:['creator-workshop','tools-for-good','community-tools'],journey:['original-chapters','service-archive','us-archive']};
+await fs.writeFile(path.join(output,'styles','7ya-visitor-discovery-20261215.css'),"\n.visitor-action-nav{box-sizing:border-box;max-width:1180px;width:calc(100% - 24px);margin:12px auto 20px;padding:12px;background:#F2F2EE;color:#0B0B0B;border:1px solid #A5A5A0;border-radius:8px}\n.visitor-action-nav strong{display:block;font:700 1rem/1.4 system-ui,Arial,sans-serif;color:inherit;margin-block-end:8px}\n.visitor-action-nav>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:6px}\n.visitor-action-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 8px;text-align:center;color:#0B0B0B!important;background:#fff;border:1px solid #8A8A8A;border-radius:5px;font:650 .86rem/1.3 system-ui,Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere}\n.visitor-action-nav a:last-child{background:#FF5A1F;border-color:#FF5A1F;color:#0B0B0B!important}\n.visitor-action-nav a:focus-visible,.visitor-page-controls button:focus-visible{outline:3px solid #FF5A1F;outline-offset:3px}\n#home .visitor-action-nav{background:#0B0B0B;color:#F2F2EE;border-color:#555;width:calc(100% - 20px);margin:8px auto}\n#home .visitor-action-nav a:not(:last-child){background:#242424;color:#F2F2EE!important;border-color:#666}\n[data-visitor-page-hidden]{display:none!important}\n.visitor-page-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0 22px;padding:12px;background:#F2F2EE;color:#0B0B0B;border:1px solid #8A8A8A;border-radius:6px}\n.visitor-page-controls button{min-height:44px;padding:8px 14px;border:1px solid #0B0B0B;border-radius:5px;background:#0B0B0B;color:#F2F2EE;font:600 .9rem system-ui,Arial,sans-serif;cursor:pointer}\n.visitor-page-controls button:disabled{opacity:.5;cursor:default}\n.visitor-page-controls [role=status]{flex-basis:100%;text-align:center;color:#0B0B0B;font:.85rem/1.4 system-ui,Arial,sans-serif}\n@media(max-width:600px){.visitor-action-nav>div{grid-template-columns:repeat(2,minmax(0,1fr))}.visitor-action-nav a{font-size:.79rem;min-height:44px}}\n@media print{[data-visitor-page-hidden]{display:revert!important}.visitor-page-controls{display:none!important}}\n\n/* Editorial contact sheets: original media and source controls remain intact. */\n.visitor-page-controls{grid-column:1/-1}\n@media(max-width:600px){\nhtml[data-seven-world=media] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-grid,html[data-seven-world=influence] #original-facebook-gallery .seven-chapter-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-gallery-section{grid-column:1/-1!important}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-card{grid-column:auto!important;min-width:0!important;max-width:none!important;width:auto!important}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-card:has(.seven-media-slot:not([hidden])){grid-column:1/-1!important}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-card img{width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:contain!important}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-copy{padding:8px!important;overflow-wrap:anywhere}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-copy h3{font-size:1rem!important;line-height:1.3!important}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-actions{display:flex!important;flex-direction:column;align-items:stretch!important;gap:5px}\nhtml[data-seven-world] :is(#original-media-gallery,#original-facebook-gallery) .seven-chapter-actions :is(button,a){min-height:44px;white-space:normal!important;text-align:center;justify-content:center;font-size:.8rem!important}\n}\n",'utf8');
+await fs.writeFile(path.join(output,'scripts','7ya-visitor-discovery-20261215.js'),"(()=>{const lang=document.documentElement.lang.slice(0,2),copy={he:['עוד פריטים','הצגת הכול','מוצגים','הצגת פחות'],en:['More items','Show all','Showing','Show fewer'],ru:['Ещё материалы','Показать всё','Показано','Показать меньше'],ar:['المزيد','عرض الكل','معروض','عرض أقل']}[lang]||['More items','Show all','Showing','Show fewer'];const groups=[];let n=0;const selector='#original-media-gallery .seven-chapter-grid,#original-facebook-gallery .seven-chapter-grid,#discussion-archive .yi-grid,#external-publisher-media .yi-grid,#screening-album .yi-grid,#recordings .recording-grid,#press .grid,#video .grid,#igor-youtube-archive .embed-grid,#longform .embed-grid,#original-chapters .chapter-grid,#journey-public-echo .journey-sources-grid,#work .work-grid';for(const grid of document.querySelectorAll(selector)){if(grid.closest('section')?.querySelector('input[type=search],input[type=text],select'))continue;const batches=[];let cards=[],heading=null;for(const child of Array.from(grid.children)){if(/^H[2-6]$/.test(child.tagName)){if(cards.length)batches.push({cards,heading});cards=[];heading=child}else if(['ARTICLE','A','FIGURE','LI'].includes(child.tagName))cards.push(child)}if(cards.length)batches.push({cards,heading});for(const batch of batches){const cards=batch.cards;if(cards.length<=6)continue;const size=6;let shown=6;grid.id||=('visitor-collection-'+(++n));const controls=document.createElement('div');controls.className='visitor-page-controls';controls.style.gridColumn='1 / -1';const status=document.createElement('span');status.setAttribute('role','status');const more=document.createElement('button'),all=document.createElement('button'),less=document.createElement('button');for(const b of [more,all,less]){b.type='button';b.setAttribute('aria-controls',grid.id)}more.textContent=copy[0];all.textContent=copy[1];less.textContent=copy[3];controls.append(status,more,all,less);cards.at(-1).after(controls);function render(){cards.forEach((c,i)=>c.toggleAttribute('data-visitor-page-hidden',i>=shown));status.textContent=copy[2]+' '+Math.min(shown,cards.length)+' / '+cards.length;more.disabled=shown>=cards.length;all.disabled=shown>=cards.length;less.disabled=shown<=size}function reveal(target){const i=cards.findIndex(c=>c===target||c.contains(target));if(i>=shown){shown=Math.min(cards.length,Math.ceil((i+1)/size)*size);render();return true}return false}more.addEventListener('click',()=>{const hadFocus=document.activeElement===more;shown=Math.min(cards.length,shown+size);render();if(more.disabled&&hadFocus)less.focus()});all.addEventListener('click',()=>{const hadFocus=document.activeElement===all;shown=cards.length;render();if(hadFocus)less.focus()});less.addEventListener('click',()=>{const hadFocus=document.activeElement===less;const activeIndex=cards.reduce((last,c,i)=>c.contains(document.activeElement)||c.querySelector('.seven-media-slot:not([hidden]) iframe')||Array.from(c.querySelectorAll('video,audio')).some(m=>!m.paused)?i:last,-1);const before=shown;shown=Math.min(shown,Math.max(size,Math.ceil((activeIndex+1)/size)*size));render();if(less.disabled&&hadFocus)more.focus();if(shown<before)requestAnimationFrame(()=>controls.scrollIntoView({block:'nearest'}))});groups.push(reveal);render()}}function hash(){if(!location.hash)return;try{const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&groups.map(fn=>fn(e)).some(Boolean))requestAnimationFrame(()=>e.scrollIntoView({block:'start'}))}catch{}}window.addEventListener('hashchange',hash);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^=\"#\"]');if(a&&a.hash===location.hash)hash()});hash()})();",'utf8');
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';const c=visitorActionCopy[locale];
+ const archivePage=await fs.readFile(path.join(output,prefix,'influence','index.html'),'utf8');
+ if(!archivePage.includes('id="masterPublicSearch"'))throw Error('Visitor archive search anchor missing: '+locale);
+ for(const route of ['',...Object.keys(visitorSectionIds)]){
+  const file=path.join(output,prefix,route,'index.html');let html=await fs.readFile(file,'utf8');
+  let links=[];
+  if(!route)links=visitorWorlds.map((r,i)=>['/'+prefix+(r.includes('#')?r:r+'/'),worldLabels[locale][i]]);
+  else links=visitorSectionIds[route].map((id,i)=>{if(!html.includes('id="'+id+'"'))throw Error('Visitor section anchor missing: '+locale+'/'+route+'#'+id);return ['#'+id,c[route][i]]});
+  links.push(['/'+prefix+'influence/#masterPublicSearch',c.archive]);
+  // Media-first entrances: reuse already published original covers, never generated artwork.
+  const exhibitCovers=!route?availableWorldCovers:route==='media'?['/assets/recordings/XmJOj1vzBlQ.jpg','/assets/recordings/cRdXv2txHwA-reviewed.jpg','/assets/recordings/AE5hDzLM5XU.webp','/assets/recordings/jRjZjpqAgEw.webp']:[];
+  const coverChecks=await Promise.all(exhibitCovers.map(async src=>{if(!src)return null;try{return (await fs.stat(pathModuleForExhibit(src))).isFile()?src:null}catch{return null}}));
+  function pathModuleForExhibit(src){return path.join(output,src.slice(1))}
+  const exhibit=coverChecks.length>0&&coverChecks.every(Boolean);
+  const nav='<nav class="visitor-action-nav'+(exhibit?' exhibit':'')+'" aria-label="'+c.heading+'"><strong>'+c.heading+'</strong><div>'+links.map(([href,label],i)=>'<a href="'+href+'">'+(exhibit&&coverChecks[i]?'<img src="'+coverChecks[i]+'" width="320" height="200" alt="" loading="lazy" decoding="async"><span>'+label+'</span>':label)+'</a>').join('')+'</div></nav>';
+  if(!route){const anchor='<div class="iv-titles">';if(!html.includes(anchor))throw Error('Visitor home action anchor missing: '+locale);html=html.replace(anchor,nav+anchor)}
+  else{const intro=/(<main\b[^>]*>\s*<section data-iv-intro\b[\s\S]*?<\/h1>)/i;if(!intro.test(html))throw Error('Visitor intro missing: '+locale+'/'+route);html=html.replace(intro,m=>m+nav)}
+  html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visitor-discovery-20261215.css?v=2">\n</head>').replace('</body>','<script src="/scripts/7ya-visitor-discovery-20261215.js?v=2" defer></script>\n</body>');
+  await fs.writeFile(file,html,'utf8');
+ }
+}
+await fs.appendFile(path.join(output,'styles','7ya-visitor-discovery-20261215.css'),"\n.visitor-action-nav.exhibit{background:#121316!important;border:0!important;padding:14px!important;color:#fff!important;max-width:1180px}.visitor-action-nav.exhibit>div{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}.visitor-action-nav.exhibit a{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:0!important;overflow:hidden!important;background:#22262c!important;color:#fff!important;border:1px solid #494b50!important;border-radius:10px!important;min-width:0!important}.visitor-action-nav.exhibit a img{display:block!important;width:100%!important;aspect-ratio:16/10!important;object-fit:contain!important;background:#101113!important}.visitor-action-nav.exhibit a span{padding:10px 4px;text-align:center;display:block;width:100%;box-sizing:border-box}.visitor-action-nav.exhibit a:last-child{grid-column:1/-1;min-height:44px;background:#ff5a1f!important;color:#0b0b0b!important;justify-content:center!important}.visitor-action-nav.exhibit strong{font-size:1.25rem!important;margin:0 0 12px!important}.visitor-action-nav.exhibit a:focus-visible{outline:3px solid #ff9a60!important}@media(max-width:600px){.visitor-action-nav.exhibit>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}.visitor-action-nav.exhibit a span{padding:8px 3px}.visitor-action-nav.exhibit{padding:10px!important}}\n",'utf8');
+console.log('VISITOR_DISCOVERY: 20 localized entry/collection routes; existing records retained');
+
+// Media Universe exhibition mode: keep every original section and provide direct collection access.
+// With JavaScript disabled, the full original archive remains visible.
+await fs.writeFile(path.join(output,'styles','7ya-media-collection-mode-20261215.css'),"[data-collection-hidden]{display:none!important}.media-collection-toggle{width:100%;min-height:44px;background:#292b30;color:#fff;border:1px solid #71747c;border-radius:8px;margin-top:8px;padding:10px;font:650 .9rem system-ui,sans-serif;cursor:pointer}.visitor-action-nav a[aria-current=true]{outline:2px solid #ff7849;outline-offset:2px}.media-collection-toggle:focus-visible{outline:3px solid #ff7849;outline-offset:2px}@media print{[data-collection-hidden]{display:revert!important}.media-collection-toggle{display:none!important}}.visitor-action-nav.exhibit a img{height:auto!important;aspect-ratio:16/10!important;max-height:140px!important}.visitor-action-nav.exhibit>div{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:600px){.visitor-action-nav.exhibit>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}.visitor-action-nav.exhibit a img{max-height:112px!important}}",'utf8');
+await fs.writeFile(path.join(output,'scripts','7ya-media-collection-mode-20261215.js'),"(()=>{const nav=document.querySelector('main .visitor-action-nav'),main=document.querySelector('main');if(!nav||!main)return;const sections=[...main.querySelectorAll(':scope > section')],hero=sections[0];if(!hero||!hero.contains(nav))return;const locale=document.documentElement.lang.slice(0,2);const labels={he:['כל האוספים','חזרה לאוסף הנבחר','תוכן ויראלי','ספריית הצפייה'],en:['All collections','Back to selected collection','Viral media','Watch library'],ru:['Все коллекции','К выбранной коллекции','Популярные видео','Видеотека'],ar:['جميع المجموعات','العودة للمجموعة المختارة','محتوى واسع الانتشار','مكتبة المشاهدة']}[locale]||['All collections','Back to selected collection','Viral media','Watch library'];const groups={'original-screening-room':['original-screening-room','story-films','recordings'],'original-media-gallery':['original-media-gallery','original-facebook-gallery','meta-edition'],'press':['press','external-publisher-media','external','starton','writing'],'gemini-music-catalog':['gemini-music-catalog','music'],'original-standouts-gallery':['original-standouts-gallery','facebook-name-discovery','propagation','social-impact'],'media-watch-library':['media-watch-library','publication-atlas','youtube-live','igor-youtube-archive','video','longform','screening-album']};const controls=nav.querySelector('div');if(!controls)return;for(const [id,label] of [['original-standouts-gallery',labels[2]],['media-watch-library',labels[3]]]){const section=document.getElementById(id);if(!section)continue;const a=document.createElement('a');a.href='#'+id;const source=section.querySelector('img')||document.querySelector('#publication-atlas img');if(source){const img=document.createElement('img');img.src=source.getAttribute('src');img.alt='';img.loading='lazy';img.decoding='async';a.append(img)}const span=document.createElement('span');span.textContent=label;a.append(span);controls.insertBefore(a,controls.lastElementChild)}const toggle=document.createElement('button');toggle.type='button';toggle.className='media-collection-toggle';nav.append(toggle);const links=[...nav.querySelectorAll('a[href^=\"#\"]')];let active='original-screening-room',all=false;function playing(s){return [...s.querySelectorAll('video,audio')].some(m=>!m.paused)||!!s.querySelector('.seven-media-slot:not([hidden]) iframe')}function render(){for(const s of sections){const keep=s===hero||s.classList.contains('cta')||playing(s)||s.contains(document.activeElement);s.toggleAttribute('data-collection-hidden',!all&&!keep&&!groups[active]?.includes(s.id))}toggle.textContent=all?labels[1]:labels[0];toggle.setAttribute('aria-expanded',String(all));for(const a of links){if(!all&&a.hash.slice(1)===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}}function revealHash(){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}if(!id){active='original-screening-room';all=false;render();return}const target=document.getElementById(id);if(!target)return;const section=sections.find(s=>s===target||s.contains(target));if(!section)return;const group=Object.keys(groups).find(k=>groups[k].includes(section.id));if(group){active=group;all=false}else if(section!==hero){all=true}render();for(let p=target.parentElement;p&&p!==main;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}toggle.addEventListener('click',()=>{all=!all;render()});window.addEventListener('hashchange',revealHash);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^=\"#\"]');if(a&&a.hash===location.hash)revealHash()});render();if(location.hash)revealHash()})();",'utf8');
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';
+ const file=path.join(output,prefix,'media','index.html');
+ let html=await fs.readFile(file,'utf8');
+ for(const id of ['original-screening-room','original-media-gallery','press','gemini-music-catalog','original-standouts-gallery','media-watch-library']){
+  if(!html.includes('id="'+id+'"'))throw Error('Missing media collection: '+locale+'/'+id);
+ }
+ html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-media-collection-mode-20261215.css?v=1">\n</head>').replace('</body>','<script src="/scripts/7ya-media-collection-mode-20261215.js?v=1" defer></script>\n</body>');
+ await fs.writeFile(file,html,'utf8');
+}
+console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full archive retained');
 
 const deploymentMeta = {
   schema_version: 1,
