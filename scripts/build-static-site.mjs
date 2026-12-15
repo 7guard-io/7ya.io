@@ -1,3 +1,4 @@
+import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
 import {installMetaEdition} from './meta-edition.mjs';
@@ -802,6 +803,8 @@ for(const locale of ['he','en','ru','ar']){
  await fs.writeFile(file,html,'utf8');
 }
 console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full archive retained');
+
+await installMustWatch(output);
 
 const deploymentMeta = {
   schema_version: 1,
