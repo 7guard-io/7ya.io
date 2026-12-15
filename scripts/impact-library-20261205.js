@@ -14,6 +14,7 @@
   }
   function posterURL(value){
     if(typeof value!=='string')return null;
+    if(/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(value))return value;
     if(/^\/assets\/recordings\/[\w-]{11}\.(?:jpg|webp)$/.test(value))return value;
     if(/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(value))return value;
     if(value==='https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg'||value==='https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg')return value;
