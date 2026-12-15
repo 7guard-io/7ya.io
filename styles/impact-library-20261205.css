@@ -61,3 +61,29 @@
 .yi details[data-yi-verified-responses]{margin-top:12px}
 .yi details[data-yi-verified-responses]>summary{color:#e0c99d;min-height:44px}
 @media(max-width:520px){.yi .yi-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yi .yi-metric-body{padding:8px}.yi .yi-metric-cell{padding:7px}.yi .yi-metric-panel>summary{padding-inline-start:9px}.yi .yi-metric-cell strong{font-size:.98rem}}
+
+/* Media-first highlight stage: one focal image, no cropped publication evidence.
+   Scope to the lead gallery; keep the archive and response drawers intact. */
+.yi-viral#viral-first{background:#111214;border-color:#33363a;color:#f5f3ef;border-radius:12px;padding:clamp(16px,3vw,36px)}
+#viral-first>header{max-width:68ch;margin-block-end:1.5rem}
+#viral-first>header h2{letter-spacing:-.025em;line-height:1.12}
+#viral-first>.yi-highlight-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+#viral-first>.yi-highlight-stage>article{display:grid;align-content:start;gap:.45rem;background:#1b1d20;border:1px solid #3e4146;border-radius:10px;padding:clamp(10px,1.7vw,18px);min-width:0}
+#viral-first>.yi-highlight-stage>article:first-child{grid-column:1/-1}
+#viral-first>.yi-highlight-stage .yi-visual{overflow:hidden;margin:0}
+#viral-first>.yi-highlight-stage .yi-visual img{aspect-ratio:4/3;object-fit:contain;background:#101113;border-radius:6px}
+#viral-first>.yi-highlight-stage>article:first-child .yi-visual img{aspect-ratio:16/9;max-height:540px}
+#viral-first>.yi-highlight-stage h4{font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.35}
+#viral-first>.yi-highlight-stage .yi-visual button:not([hidden]){min-height:48px}
+#viral-first>.yi-highlight-stage>article:has(.yi-player:not([hidden])){grid-column:1/-1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #viral-first>.yi-highlight-stage>article{transition:border-color .24s ease}
+ #viral-first>.yi-highlight-stage>article:hover{border-color:#d5c49d}
+}
+@media(max-width:650px){
+ #viral-first>.yi-highlight-stage{grid-template-columns:minmax(0,1fr)}
+ #viral-first>.yi-highlight-stage>article:first-child .yi-visual img{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){
+ #viral-first>.yi-highlight-stage *,#viral-first>.yi-highlight-stage *::before,#viral-first>.yi-highlight-stage *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
