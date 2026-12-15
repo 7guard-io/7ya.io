@@ -791,7 +791,7 @@ export async function installImpactLibrary(out){
         if(route==='media')h=h.replace(/<main\b[^>]*>/i,m=>m+'\n'+facebookDiscoveryPanel(rows,l,c,prefix,ledger)+externalPanel+screeningPanel(rows,l,c)+'<section class="yi" aria-label="Instagram">'+recoveredMediaPanel(rows.filter(r=>r.reviewedAt==='2026-12-14'),l,c)+'</section>').replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261215-evidence-cards" defer></script></body>');
         if(route==='')h=insertAfterHome(h,'<nav class="yi-path"><a href="'+prefix+'media/#facebook-name-discovery">'+esc(facebookDiscoveryCopy[l][0])+' ↗</a></nav>'+externalPanel+viralPanel(rows,l,c,prefix,editorial,corpus.moments)+homeArchivePanel(rows,l)).replace('</body>','<script src="/scripts/impact-library-20261205.js?v=20261215-evidence-cards" defer></script></body>');
       }
-      h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261215-evidence-cards">\n</head>');
+      h=h.replace('</head>','<link rel="stylesheet" href="/styles/impact-library-20261205.css?v=20261215-media-first">\n</head>');
       await fs.writeFile(target,h);
     }
   }
