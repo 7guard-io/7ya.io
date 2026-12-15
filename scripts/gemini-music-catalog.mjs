@@ -81,17 +81,25 @@ en:['Music, videos and cultural echoes','Official releases and artist profiles a
 ru:['Музыка, клипы и культурный отклик','Официальные релизы, профили артистов и публикации цифровой культуры.','Открыть источник','Профили артистов','Релизы и видео','Внешняя публикация'],
 ar:['الموسيقى والفيديو والصدى الثقافي','إصدارات رسمية وصفحات الفنان ومنشورات الثقافة الرقمية.','افتح المصدر','صفحات الفنان','الإصدارات والفيديو','منشور خارجي']
 };
+// Gemini Music_Screening_Room_v2: link equivalent releases already present in the canonical music archive.
+// Use only independently corroborated public video IDs; never expose staging or private Drive URLs.
+const linkedVideos=Object.freeze({
+ '0yhqIR9Odwfu0hsekd67xm':'jRjZjpqAgEw',
+ '3qNdMkJYEriPcnqtJPh9Pp':'2HGMUN2jDwQ',
+ '2nCRXH0UNhuR7J09qdreaw':'R58T4DQu33w'
+});
+const videoLabels={he:'הקליפ המקורי',en:'Original music video',ru:'Оригинальный клип',ar:'الفيديو الموسيقي الأصلي'};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderGeminiCatalog(locale){
  const [title,intro,open,profiles,releases,external]=copy[locale];
  const card=([kind,id,name,note,art])=>{
  const url=kind==='video'?'https://www.youtube.com/watch?v='+id:'https://open.spotify.com/'+kind+'/'+id;
  const img=kind==='video'?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':art?'https://image-cdn-fa.spotifycdn.com/image/'+art:null;
- return '<article data-gemini-media-id="'+id+'">'+(img?'<img src="'+img+'" width="320" height="'+(kind==='video'?240:320)+'" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">':'')+'<div><small dir="auto">'+esc(note)+(id==='H9tn761ou3Y'?' · '+external:'')+'</small><h3 dir="auto">'+esc(name)+'</h3><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+open+' ↗</a></div></article>';
+ return '<article data-gemini-media-id="'+id+'">'+(img?'<img src="'+img+'" width="320" height="'+(kind==='video'?240:320)+'" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">':'')+'<div><small dir="auto">'+esc(note)+(id==='H9tn761ou3Y'?' · '+external:'')+'</small><h3 dir="auto">'+esc(name)+'</h3><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+open+' ↗</a>'+(linkedVideos[id]?'<a class="gemini-related-video" href="https://www.youtube.com/watch?v='+linkedVideos[id]+'" target="_blank" rel="noopener noreferrer">'+videoLabels[locale]+' ↗</a>':'')+'</div></article>';
  };
  return '<section id="gemini-music-catalog" class="gemini-music-catalog" aria-labelledby="gemini-catalog-title"><header><h2 id="gemini-catalog-title">'+title+'</h2><p>'+intro+'</p></header><h3>'+profiles+'</h3><div class="gemini-catalog-grid">'+rows.filter(r=>r[0]==='artist').map(card).join('')+'</div><h3>'+releases+'</h3><div class="gemini-catalog-grid">'+rows.filter(r=>r[0]!=='artist').map(card).join('')+'</div></section>';
 }
-const css='<style data-gemini-catalog-css>.gemini-music-catalog{box-sizing:border-box;width:min(1120px,calc(100% - 28px));margin:2rem auto;padding:clamp(14px,3vw,30px);background:#151719;color:#f2f2ee;border:1px solid #414345;border-radius:10px;scroll-margin-top:5rem}.gemini-music-catalog h2,.gemini-music-catalog h3{color:#f2f2ee!important;margin:.6em 0;line-height:1.25}.gemini-music-catalog p,.gemini-music-catalog small{color:#bbb!important}.gemini-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.gemini-catalog-grid article{min-width:0;border:1px solid #444;border-radius:6px;overflow:hidden;background:#202224}.gemini-catalog-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#101112;display:block}.gemini-catalog-grid article>div{padding:12px}.gemini-catalog-grid a{display:inline-flex;align-items:center;min-height:44px;color:#e5c28c!important;text-decoration:underline}.gemini-catalog-grid a:focus-visible{outline:2px solid #e5c28c}</style>';
+const css='<style data-gemini-catalog-css>.gemini-music-catalog{box-sizing:border-box;width:min(1120px,calc(100% - 28px));margin:2rem auto;padding:clamp(14px,3vw,30px);background:#151719;color:#f2f2ee;border:1px solid #414345;border-radius:10px;scroll-margin-top:5rem}.gemini-music-catalog h2,.gemini-music-catalog h3{color:#f2f2ee!important;margin:.6em 0;line-height:1.25}.gemini-music-catalog p,.gemini-music-catalog small{color:#bbb!important}.gemini-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.gemini-catalog-grid article{min-width:0;border:1px solid #444;border-radius:6px;overflow:hidden;background:#202224}.gemini-catalog-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#101112;display:block}.gemini-catalog-grid article>div{padding:12px}.gemini-catalog-grid a{display:inline-flex;align-items:center;min-height:44px;color:#e5c28c!important;text-decoration:underline}.gemini-catalog-grid .gemini-related-video{display:flex;width:fit-content;border-block-start:1px solid #444}.gemini-catalog-grid a:focus-visible{outline:2px solid #e5c28c}</style>';
 export async function installGeminiCatalog(out){
  for(const locale of Object.keys(copy)){
  const file=path.join(out,locale==='he'?'':locale,'media','index.html');
