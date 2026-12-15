@@ -10,6 +10,7 @@ for(const l of locales)test('reviewed Gemini media '+l,()=>{
  assert.equal((h.match(/data-gemini-media-id=/g)||[]).length,10);
  assert.equal(new Set([...h.matchAll(/data-gemini-media-id="([^"]+)"/g)].map(m=>m[1])).size,10);
  assert.equal((h.match(/<img /g)||[]).length,7);
+ assert.equal((h.match(/<img [^>]*alt=""/g)||[]).length,7,"covers duplicate adjacent titles");
  assert.doesNotMatch(h,/drive\.google|docs\.google|7bvyBbgoGXUSQNdZlhf13I|<iframe|<script/);
  assert.match(h,/7jbbLh0bQ6P7eSZ6v3JQ4Y/);
  assert.match(h,/H9tn761ou3Y/);
