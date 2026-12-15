@@ -126,9 +126,9 @@ test('Every canonical editorial world has multiple original source-linked visual
   }
 });
 
-test('Facebook original archive exposes eight exact source videos on media and influence', async()=>{
+test('Facebook original archive exposes eleven exact source videos on media and influence', async()=>{
  const ledger=JSON.parse(await fs.readFile('knowledge/master-public-record-20260918.json','utf8'));
- const ids=['DMG-159','DMG-045','DMG-308','DMG-170','DMG-046','DMG-068','DMG-069','DMG-053'];
+ const ids=['DMG-159','DMG-045','DMG-308','DMG-170','DMG-046','DMG-068','DMG-069','DMG-053','DMG-062','DMG-060','DMG-070'];
  const records=ids.map(id=>ledger.records.find(r=>r.id===id));
  for(const locale of ['he','en','ru','ar'])for(const route of ['media','influence']){
   const prefix=locale==='he'?'':locale+'/';
@@ -137,7 +137,13 @@ test('Facebook original archive exposes eight exact source videos on media and i
   assert.equal(sections.length,1,prefix+route);
   const section=sections[0];
   assert.equal((section.match(/data-seven-embed=/g)||[]).length,records.length);
-  assert.doesNotMatch(section,/<iframe|<img\b/i);
+  assert.doesNotMatch(section,/<iframe\b/i);
+  const companions=[...section.matchAll(/<a class="seven-facebook-companion" href="([^"]+)"[^>]*><img src="([^"]+)"/g)];
+  assert.equal(companions.length,3);
+  assert.deepEqual(new Set(companions.map(m=>new URL(m[1]).searchParams.get('v'))),new Set(['2HGMUN2jDwQ','jRjZjpqAgEw','FyWSwDXX47A']));
+  assert.equal((section.match(/<img\b/g)||[]).length,companions.length);
+  for(const [,url,image] of companions)assert.equal(image,'https://i.ytimg.com/vi/'+new URL(url).searchParams.get('v')+'/hqdefault.jpg');
+  assert.ok(html.indexOf('id="original-facebook-gallery"')<html.indexOf('id="original-standouts-gallery"'));
   for(const r of records){
    assert.ok(r.archive_only===false&&r.political===false);
    assert.ok(section.includes('href="'+r.url+'"'),r.id);
