@@ -1,3 +1,4 @@
+import { installArchiveBridge } from './archive-bridge.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
 import {installMetaEdition} from './meta-edition.mjs';
 import {installRouteOriginalContext} from './route-original-context.mjs';
@@ -706,6 +707,8 @@ await fs.writeFile(
   }),
   'utf8',
 );
+
+await installArchiveBridge(output);
 
 const artifactFiles = await walk(output);
 const hashes = {};
