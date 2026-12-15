@@ -105,7 +105,7 @@ test('Every canonical editorial world has multiple original source-linked visual
       assert.equal(new Set(ids).size,ids.length);
       const preview=block.match(/<div class="route-scenes route-scenes-preview">([\s\S]*?)<\/div>/)?.[1];
       assert.ok(preview,prefix+route+' preview exists');
-      const limit=block.includes('data-layout="evidence"')?2:4;
+      const limit=block.includes('data-layout="evidence"')?2:['museum','igor-vepretski','starton','speaker','media','library','history','influence','research'].includes(route)?12:4;
       const previewIds=[...preview.matchAll(/data-route-media-id="([^"]+)"/g)].map(m=>m[1]);
       assert.deepEqual(previewIds,ids.slice(0,limit),prefix+route+' bounded first view');
       const more=block.match(/<details class="route-more">([\s\S]*?)<\/details>/);
