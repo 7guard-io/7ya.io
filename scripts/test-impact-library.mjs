@@ -481,3 +481,32 @@ test('bulk TikTok source index deduplicates, preserves reviewed rows and never a
 
 
 test('Facebook source-only recovery preserves exact reviewed URLs and existing rows without invented media or metrics',async()=>{const {mergeFacebookPublicIndex,facebookPublicSources}=await import('./impact-library-build.mjs');const {records}=await read('facebook-public-index-20261215.json');assert.equal(records.length,9);const old={platform:'Facebook',id:records[0].id,url:records[0].url,title:'existing',owner:true,metrics:{views:42}};const rows=mergeFacebookPublicIndex([old],[...records,records[1],{...records[1],id:'999999999'},{...records[2],sourceOnly:false}]);assert.equal(rows.length,9);assert.deepEqual(rows[0],old);for(const row of rows.slice(1)){assert.equal(row.sourceOnly,true);assert.equal(row.owner,true);assert.equal(row.media,undefined);assert.equal(row.metrics,undefined);assert.equal(row.indexedAt,'2026-12-15');assert.ok(records.some(r=>r.id===row.id&&r.url===row.url));}assert.equal(facebookPublicSources(rows,[]).length,9);assert.equal(mergeFacebookPublicIndex([],[{...records[0],url:'https://evil.example/reel/'+records[0].id+'/'}]).length,0);});
+
+
+test('approved Meta poster join is exact, hash checked, non-destructive and excludes source-only records',async()=>{
+ const {joinApprovedMetaPosters}=await import('./impact-library-build.mjs');
+ const {createHash}=await import('node:crypto');
+ const {tmpdir}=await import('node:os');
+ const {join}=await import('node:path');
+ const out=await fs.mkdtemp(join(tmpdir(),'7ya-meta-artwork-'));
+ try{
+  const dir=join(out,'assets','meta-original-20261211');
+  await fs.mkdir(dir,{recursive:true});
+  const bytes=Buffer.from('reviewed fixture');
+  await fs.writeFile(join(dir,'meta-vis-00001.webp'),bytes);
+  const url='https://www.instagram.com/reel/Fixture123/';
+  const entry={source:url,src:'/assets/meta-original-20261211/meta-vis-00001.webp',rights:'external-citation',representation:'original-publication-poster',sha256:createHash('sha256').update(bytes).digest('hex')};
+  const row={id:'Fixture123',platform:'Instagram',url,owner:true,metrics:{views:123},asOf:'2026-12-15',media:{embed:url+'embed/'}};
+  const [merged]=await joinApprovedMetaPosters([row],{records:[entry]},out);
+  assert.equal(merged.media.poster,entry.src);
+  assert.equal(merged.media.posterSource,url);
+  assert.equal(merged.media.posterRepresentation,'original-publication-poster');
+  assert.deepEqual(merged.metrics,row.metrics);
+  assert.equal(merged.media.embed,row.media.embed);
+  assert.deepEqual(await joinApprovedMetaPosters([merged],{records:[entry]},out),[merged]);
+  for(const excluded of [{...row,sourceOnly:true},{...row,private:true},{...row,archive_only:true},{...row,id:'wrong'},{...row,url:url.replace('/reel/','/p/')}])
+    assert.deepEqual(await joinApprovedMetaPosters([excluded],{records:[entry]},out),[excluded]);
+  for(const bad of [{...entry,rights:'private'},{...entry,sha256:'0'.repeat(64)},{...entry,representation:'video'},{...entry,src:'/assets/../private.webp'}])
+    assert.deepEqual(await joinApprovedMetaPosters([row],{records:[bad]},out),[row]);
+ }finally{await fs.rm(out,{recursive:true,force:true});}
+});
