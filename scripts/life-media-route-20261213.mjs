@@ -1463,6 +1463,9 @@ export async function installLifeMediaRoute(output) {
     'legacy-public-group-portrait':'now',
     'meta-vis-00168':'now',
     'meta-vis-00319':'music',
+    'meta-vis-00645':'music', // BIZZI original publication poster
+    'meta-vis-00650':'now', // MY STORY original publication poster
+    'meta-vis-00652':'music', // Original creative collaboration publication poster
     'meta-vis-00651':'now',
     'meta-vis-00657':'voice',
     'meta-vis-00659':'now'
