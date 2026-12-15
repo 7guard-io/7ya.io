@@ -87,7 +87,7 @@ export function renderGeminiCatalog(locale){
  const card=([kind,id,name,note,art])=>{
  const url=kind==='video'?'https://www.youtube.com/watch?v='+id:'https://open.spotify.com/'+kind+'/'+id;
  const img=kind==='video'?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':art?'https://image-cdn-fa.spotifycdn.com/image/'+art:null;
- return '<article data-gemini-media-id="'+id+'">'+(img?'<img src="'+img+'" width="320" height="'+(kind==='video'?240:320)+'" loading="lazy" decoding="async" alt="'+esc(name)+'" referrerpolicy="no-referrer">':'')+'<div><small dir="auto">'+esc(note)+(id==='H9tn761ou3Y'?' · '+external:'')+'</small><h3 dir="auto">'+esc(name)+'</h3><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+open+' ↗</a></div></article>';
+ return '<article data-gemini-media-id="'+id+'">'+(img?'<img src="'+img+'" width="320" height="'+(kind==='video'?240:320)+'" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">':'')+'<div><small dir="auto">'+esc(note)+(id==='H9tn761ou3Y'?' · '+external:'')+'</small><h3 dir="auto">'+esc(name)+'</h3><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+open+' ↗</a></div></article>';
  };
  return '<section id="gemini-music-catalog" class="gemini-music-catalog" aria-labelledby="gemini-catalog-title"><header><h2 id="gemini-catalog-title">'+title+'</h2><p>'+intro+'</p></header><h3>'+profiles+'</h3><div class="gemini-catalog-grid">'+rows.filter(r=>r[0]==='artist').map(card).join('')+'</div><h3>'+releases+'</h3><div class="gemini-catalog-grid">'+rows.filter(r=>r[0]!=='artist').map(card).join('')+'</div></section>';
 }
