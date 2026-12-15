@@ -323,7 +323,7 @@ test('Expanded contextual originals remain available in each selected world', as
  for(const [route,ids] of Object.entries(placements)) for(const locale of ['he','en','ru','ar']){
   const prefix=locale==='he'?'':locale+'/';
   const html=await fs.readFile('dist/'+prefix+route+'/index.html','utf8');
-  const block=html.match(/<section\\b[^>]*data-seven-route-editorial[^>]*>[\\s\\S]*?<\\/section>/)?.[0];
+  const block=html.match(/<section\b[^>]*data-seven-route-editorial[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(block,prefix+route);
   for(const id of ids) assert.equal(block.split('data-route-media-id="'+id+'"').length-1,1,prefix+route+' '+id);
  }
