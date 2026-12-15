@@ -567,6 +567,37 @@ html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important
   html[data-seven-cinema] section[data-matte-plate] :is(h1,h1 em,h1 strong,p,.eyebrow,.section-number,.lead,.hero-lead,.hero-note,.source-note,.influence-contract){color:CanvasText!important}
   html[data-seven-cinema] .seven-worlds a[aria-current=page]{outline:2px solid Highlight}
 }
+
+/* Media-first chapter wall: authentic covers, never cropped; keyboard and touch safe. */
+html[data-seven-cinema] .seven-worlds[data-worlds-visual]{
+  width:min(1240px,calc(100% - 32px));grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;padding:0;margin-block:clamp(24px,4vw,52px);
+}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:start;
+  gap:8px 10px;padding:0 0 14px;border-radius:12px;background:var(--life-paper);
+  border:1px solid var(--cine-rule);text-align:start;overflow:hidden;
+}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a:first-child{grid-column:span 2}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] img{
+  grid-column:1/-1;width:100%;height:clamp(140px,16vw,235px);aspect-ratio:auto;
+  object-fit:contain;object-position:center;border-radius:0;margin:0;background:var(--cine-bg);
+}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a small{padding-inline-start:14px;font-size:.78rem}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a span{font-size:clamp(.95rem,1.4vw,1.3rem);padding-inline-end:12px}
+html[data-seven-cinema] .seven-worlds[data-worlds-visual] a[aria-current=page]{background:var(--cine-bg);color:var(--cine-ink)!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] a{transition:transform .2s ease,border-color .2s ease}
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] a:hover{transform:translateY(-3px);border-color:var(--cine-gold)}
+}
+@media(max-width:760px){
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual]{width:calc(100% - 24px);grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] img{height:clamp(105px,28vw,180px)}
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] a:first-child img{height:clamp(170px,44vw,260px)}
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] a small{padding-inline-start:8px}
+  html[data-seven-cinema] .seven-worlds[data-worlds-visual] a span{padding-inline-end:8px;font-size:.95rem}
+}
+
 `;
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
 const worldRoutes=['','media','journey','influence','starton','research','library'];
@@ -629,7 +660,7 @@ for(const locale of ['he','en','ru','ar']){
       const cover=isHome&&availableWorldCovers[i]?'<img src="'+availableWorldCovers[i]+'" width="160" height="100" alt="" loading="lazy" decoding="async">':'';
       return '<a href="'+href+'"'+(route===active?' aria-current="page"':'')+'>'+cover+'<small dir="ltr">'+String(i+1).padStart(2,'0')+'</small><span>'+worldLabels[locale][i]+'</span></a>';
     }).join('')+'</nav>';
-    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=3">';
+    const styleTag='<link rel="stylesheet" href="/styles/7ya-cinematic-seven-worlds-20261215.css?v=4">';
     const attr=' data-seven-cinema="20261215" data-seven-world="'+(active||'home')+'"';
     const marked=original.replace(/<html\b/i,match=>match+attr).replace('</head>',styleTag+'\n</head>');
     const portalEnd=isHome?afterVisitorPortal(marked):-1;
@@ -651,17 +682,10 @@ const composeJs="(()=>{function reveal(){if(!location.hash)return;let id;try{id=
 await fs.writeFile(path.join(output,'styles','7ya-page-composition-20261215.css'),composeCss,'utf8');
 await fs.writeFile(path.join(output,'scripts','7ya-page-composition-20261215.js'),composeJs,'utf8');
 const composeLabels={he:'עוד סיפורים, מדיה ומקורות',en:'More stories, media and sources',ru:'Другие истории, медиа и источники',ar:'المزيد من القصص والوسائط والمصادر'};
+// Public media and original album sections stay directly visible. Only dense
+// technical record indexes are optional; their deep links still open disclosure.
 const composeSecondary={
- media:['meta-edition','original-media-gallery','recordings','propagation','social-impact','igor-youtube-archive','longform','youtube-live','impact-context-media'],
- influence:['generative-canon','digital-corkboard','social-impact-timeline','music-archive','public-channels','live-social-corpus','master-public-record','impact-context-media'],
- library:['library-data-shelves','impact-context-media'],
- journey:['snapshot','impact-context-media'],
- history:['history-public-network','impact-context-media'],
- 'igor-vepretski':['impact-context-media'],
- articles:['recordings','articles-public-writing','impact-context-media'],
- starton:['meta-edition','starton-field-notes','impact-context-media'],
- create:['impact-context-media'],
- contact:['impact-context-media']
+ influence:['master-public-record']
 };
 let composedPages=0,composedSections=0;
 for(const rel of await walk(output)){
