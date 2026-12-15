@@ -335,7 +335,7 @@ export async function installOriginalChapterIndex(out){
   assert.ok(!h.includes('data-seven-route-editorial'));
   const scenes=ids.map(id=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l];return '<figure data-route-media-id="'+escape(id)+'"><a href="'+escape(r.source)+'" rel="noopener noreferrer"><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(cap)+'" loading="lazy" decoding="async"><figcaption>'+escape(cap)+'<small dir="auto">'+escape(r.credit)+'</small><small>'+escape(sourceLabel)+'</small></figcaption></a></figure>';});
   const moreRouteLabel={he:'עוד תיעוד מקורי',en:'More original records',ru:'Другие оригинальные материалы',ar:'المزيد من التوثيق الأصلي'}[l];
-  const previewCount=layout==='evidence'?2:4;
+  const previewCount=layout==='evidence'?2:['museum','igor-vepretski','starton','speaker','media','library','history','influence','research'].includes(route)?12:4;
   const routePreview=scenes.slice(0,previewCount).join('');
   const routeMore=scenes.length>previewCount?'<details class="route-more"><summary>'+escape(moreRouteLabel)+' ('+(scenes.length-previewCount)+')</summary><div class="route-scenes route-scenes-expanded">'+scenes.slice(previewCount).join('')+'</div></details>':'';
   const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes route-scenes-preview">'+routePreview+'</div>'+routeMore+filmStrip(route,l,h)+'</section>';
