@@ -890,6 +890,7 @@ function renderStream(locale, streamRecords, promotedImages = new Set()) {
  * These are distinct publication objects, not additional unique life events.
  * No raw Meta export, family post, invented thumbnail or metric is imported. */
 const additionalPublicationLanes = {
+  "s2cFUpNkVkI":"service","2Z0dnj9eWa4":"starton","HtQtsRF0tmw":"starton","ZqxzyLiC87k":"music","sQE6QZvJh9E":"music",
   '2104798440468728':'now','2540787639682821':'now','2880007062346246':'now','1570058141427278':'now',
   'DZL8R4mIsNx':'music','DTCDBnmjCwg':'research','DXp34xCjA6D':'music','DbsmmH6MJD9':'music','DJP8IEvC4GT':'music',
   '1747103464':'music','1606899778':'music','1723819112':'music','eIH_vuc1cO0':'voice',
@@ -1468,7 +1469,8 @@ export async function installLifeMediaRoute(output) {
     'meta-vis-00652':'music', // Original creative collaboration publication poster
     'meta-vis-00651':'now',
     'meta-vis-00657':'voice',
-    'meta-vis-00659':'now'
+    'meta-vis-00659':'now',
+    'meta-cafe-20261215':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',
@@ -1482,7 +1484,7 @@ export async function installLifeMediaRoute(output) {
         !['owned','external-citation','cc0'].includes(record.rights) ||
         (!['photo','document'].includes(record.kind) && !(record.kind === 'video' &&
           record.representation === 'original-publication-poster' &&
-          /^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') &&
+          (/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') || (record.id==='meta-cafe-20261215' && record.src==="/assets/meta-original-20261215/cafe-reel-preview.jpg" && record.source==="https://www.instagram.com/reel/DfC5yqqAh_M/")) &&
           /^https:\/\/www\.(?:instagram|facebook)\.com\//.test(record.source || ''))) ||
         !/^\/assets\/[\w/-]+\.(?:webp|jpg|png)$/.test(record.src || '') ||
         !/^https:\/\/[^/]/.test(record.source || '') ||

@@ -304,6 +304,76 @@
       "checked_at": "2026-12-09",
       "featured": true,
       "evidence": "Existing public owner-upload archive and official YouTube oEmbed exact title, author, thumbnail URL and embed ID matched; visual thumbnail review and playback pending"
+    },
+    {
+      "id": "s2cFUpNkVkI",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=s2cFUpNkVkI",
+      "title": "חוויה חברתית בלתי נשכחת: סיפורו של חייל",
+      "account": "@igor.vepretski",
+      "kind": "interview",
+      "date": "2025-03-22",
+      "image": "https://i.ytimg.com/vi/s2cFUpNkVkI/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/s2cFUpNkVkI",
+      "reviewedAt": "2026-12-15",
+      "editorialTheme": "service",
+      "evidence": "Official YouTube oEmbed: exact owner channel and video ID; original thumbnail decoded and reviewed on 2026-12-15; full playback not verified; separate source clip, not a separate life event"
+    },
+    {
+      "id": "2Z0dnj9eWa4",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=2Z0dnj9eWa4",
+      "title": "הצלת נערים בסיכון: פוטנציאל עצום",
+      "account": "@igor.vepretski",
+      "kind": "interview",
+      "date": "2025-03-20",
+      "image": "https://i.ytimg.com/vi/2Z0dnj9eWa4/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/2Z0dnj9eWa4",
+      "reviewedAt": "2026-12-15",
+      "editorialTheme": "starton",
+      "evidence": "Official YouTube oEmbed: exact owner channel and video ID; original thumbnail decoded and reviewed on 2026-12-15; full playback not verified; separate source clip, not a separate life event"
+    },
+    {
+      "id": "HtQtsRF0tmw",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=HtQtsRF0tmw",
+      "title": "Технологический Центр в Хулоне: Помогаем Дети из Рисковых Районов",
+      "account": "@igor.vepretski",
+      "kind": "interview",
+      "date": "2024-09-27",
+      "image": "https://i.ytimg.com/vi/HtQtsRF0tmw/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/HtQtsRF0tmw",
+      "reviewedAt": "2026-12-15",
+      "editorialTheme": "starton",
+      "evidence": "Official YouTube oEmbed: exact owner channel and video ID; original thumbnail decoded and reviewed on 2026-12-15; full playback not verified; separate source clip, not a separate life event"
+    },
+    {
+      "id": "ZqxzyLiC87k",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ZqxzyLiC87k",
+      "title": "בוקר שגרתי שלי #אקסל #היפהופ #רוןנשר #ישראל #ראפישראלי",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "",
+      "image": "https://i.ytimg.com/vi/ZqxzyLiC87k/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/ZqxzyLiC87k",
+      "reviewedAt": "2026-12-15",
+      "editorialTheme": "music",
+      "evidence": "Official YouTube oEmbed: exact owner channel and video ID; original thumbnail decoded and reviewed on 2026-12-15; full playback not verified; separate source clip, not a separate life event"
+    },
+    {
+      "id": "sQE6QZvJh9E",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=sQE6QZvJh9E",
+      "title": "Joy-Stick 😂🕹️#albumreaction #funny #prank #memes #comedy 7ya🥷🏼 #funny #game #gaymer",
+      "account": "@igor.vepretski",
+      "kind": "video",
+      "date": "2025-02-26",
+      "image": "https://i.ytimg.com/vi/sQE6QZvJh9E/hqdefault.jpg",
+      "player": "https://www.youtube-nocookie.com/embed/sQE6QZvJh9E",
+      "reviewedAt": "2026-12-15",
+      "editorialTheme": "music",
+      "evidence": "Official YouTube oEmbed: exact owner channel and video ID; original thumbnail decoded and reviewed on 2026-12-15; full playback not verified; separate source clip, not a separate life event"
     }
   ]
 }

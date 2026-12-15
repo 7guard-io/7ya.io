@@ -1955,6 +1955,36 @@
       ],
       "impact": null,
       "sha256": "8ccf8cafc5e22751ed3d10b462f171050006f7e46dadb6133dd282189c18061e"
+    },
+    {
+      "id": "meta-cafe-20261215",
+      "src": "/assets/meta-original-20261215/cafe-reel-preview.jpg",
+      "srcset": null,
+      "poster": "/assets/meta-original-20261215/cafe-reel-preview.jpg",
+      "width": 480,
+      "height": 800,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2026-10-28",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "רגע בבית קפה — צילום מסך מתצוגת הפרסום המקורי",
+      "caption_en": "A café moment — screenshot of the original publication preview",
+      "caption_ru": "Момент в кафе — снимок экрана превью оригинальной публикации",
+      "caption_ar": "لحظة في المقهى — لقطة شاشة لمعاينة المنشور الأصلي",
+      "alt": "תצוגה מקורית של ריל בבית קפה",
+      "source": "https://www.instagram.com/reel/DfC5yqqAh_M/",
+      "rights": "external-citation",
+      "credit": "Instagram · public original embed preview screenshot · 2026-12-15 · full video not recovered",
+      "tags": [
+        "everyday"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "f73f4910b5f14edc700feccf5e43cb037ec69f8bcfed38e3fb5163c589c7c25d"
     }
   ]
 }

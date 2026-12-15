@@ -227,7 +227,14 @@ for(const e of mosaicEntries){
 
 // Fresh exact-object public media, not already-present distribution cards.
 for(const r of readRegistry('reviewed-public-media-expansion-20261208.json').records){
- const key=sourceKey(r.url);if(already.has(key)||!publicUrl(r.url))continue;
+ const key=sourceKey(r.url);if(!publicUrl(r.url))continue;
+ if(already.has(key)){
+  if(r.reviewedAt==='2026-12-15'&&r.platform==='YouTube'&&r.account==='@igor.vepretski'&&r.evidence?.includes('original thumbnail decoded and reviewed')){
+   const e=mosaicEntries.find(e=>sourceKey(e.url||'https://www.youtube.com/watch?v='+e.id)===key&&e.own);
+   if(e&&r.url==='https://www.youtube.com/watch?v='+r.id&&r.image==='https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg'&&r.player==='https://www.youtube-nocookie.com/embed/'+r.id){e.image=r.image;e.metaEmbed=r.player;e.source=r.platform+' '+r.account;e.freshMedia=true;}
+  }
+  continue;
+ }
  const before=mosaicEntries.length;
  appendPublicMoment({...r,owned:true,kind:r.kind==='music'?'music':r.kind==='post'?'owner_post':'owner_video'},'social');
  if(mosaicEntries.length===before)continue;

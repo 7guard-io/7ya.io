@@ -132,7 +132,7 @@ export function mergeRecoveredPublicMedia(rows,reviewed,ledger){
    if(target.hostname!=='www.facebook.com'||target.pathname!=='/plugins/video.php'||directPost(src.href)?.[1]!==p[1]||src.hostname!=='www.facebook.com')continue;
   }else if(target.href!==new URL(player.url).href)continue;
   const date=/^\d{4}-\d{2}-\d{2}$/.test(r.date??'')?r.date:null;
-  all.set(key,{...(old||{platform:p[0],id:p[1],url:p[2],title:String(r.title).slice(0,220),owner:true,date}),date:old?.date||date,recovery:'reviewed-media',reviewedAt:r.reviewedAt==='2026-12-14'?r.reviewedAt:'2026-12-08',media:{embed:player.url,...(player.image?{poster:player.image}:{})}});
+  all.set(key,{...(old||{platform:p[0],id:p[1],url:p[2],title:String(r.title).slice(0,220),owner:true,date}),date:old?.date||date,recovery:'reviewed-media',reviewedAt:['2026-12-14','2026-12-15'].includes(r.reviewedAt)?r.reviewedAt:'2026-12-08',media:{embed:player.url,...(player.image?{poster:player.image}:{})}});
  }
  for(const id of facebookHistoryIds){
   const r=ledger.find(x=>x.id===id&&x.archive_only===false&&x.source_class==='public-url'&&x.platform==='Facebook');
@@ -165,7 +165,7 @@ export function recoveredMediaPanel(rows,l,c,exclude=[]){
  const groups=['Facebook','Instagram','YouTube'].map(platform=>{
   const items=available.filter(r=>r.platform===platform).sort((a,b)=>Number(b.recovery==='reviewed-media')-Number(a.recovery==='reviewed-media')||(b.date||'').localeCompare(a.date||''));
   if(!items.length)return '';
-  const render=r=>card(r,l,c).replace('</article>',()=>'<p class="yi-meta">'+esc(r.recovery==='reviewed-media'?t[2].replace('08.12.2026',r.reviewedAt==='2026-12-14'?'14.12.2026':'08.12.2026').replace('2026-12-08',r.reviewedAt||'2026-12-08'):t[3])+'</p></article>');
+  const render=r=>card(r,l,c).replace('</article>',()=>'<p class="yi-meta">'+esc(r.recovery==='reviewed-media'?t[2].replace('08.12.2026',r.reviewedAt==='2026-12-15'?'15.12.2026':r.reviewedAt==='2026-12-14'?'14.12.2026':'08.12.2026').replace('2026-12-08',r.reviewedAt||'2026-12-08'):t[3])+'</p></article>');
   const lead=platform==='Facebook'?items.slice(0,6):items.slice(0,3);
   const rest=items.slice(lead.length);
   return '<section data-recovery-platform="'+platform+'"><h4>'+platform+' · '+esc(t[0])+'</h4><div class="yi-grid">'+lead.map(render).join('')+'</div>'+(rest.length?'<details><summary>'+esc(t[4])+' · '+fmt(rest.length,l)+'</summary><div class="yi-grid">'+rest.map(render).join('')+'</div></details>':'')+'</section>';

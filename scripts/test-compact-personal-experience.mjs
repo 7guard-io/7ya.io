@@ -82,7 +82,7 @@ test('first homepage mosaic has expanding source-backed cards, four added interv
   assert.match(html,/data-mosaic-filters hidden/);
   assert.match(html,/data-mosaic-count role="status" hidden/);
   const ids=[...html.matchAll(/data-seven-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"/g)].map(m=>m[1]);
-  assert.equal(ids.length,37);
+  assert.equal(ids.length,42);
   assert.equal(new Set(ids).size,ids.length);
   assert.ok(!ids.includes('hDcKJ46PBJ4'),'Known blocked embed must not be offered');
   assert.ok(html.includes('https://www.youtube.com/watch?v=hDcKJ46PBJ4'));
@@ -204,8 +204,8 @@ test('reviewed public covers match their exact source URLs and exclude placehold
   }
   const rejected=cards.find(c=>c.includes('7503449606756925440'));
   assert.ok(rejected&&!rejected.includes('<img '));
-  // Keep the existing 339 cards and assert the six newly projected LinkedIn publications.
-  assert.equal(cards.length,345);
+  // Preserve 345 prior cards; one additional source card and four enriched existing cards.
+  assert.equal(cards.length,346);
   const corpus=JSON.parse((await import('node:fs')).readFileSync('knowledge/social-corpus-20260918.json','utf8')).moments;
   for(const id of ['li-public-7155454127370600448','li-public-7197552505034010625','li-public-7077193146585014272','li-public-7145689710412156928','li-article-starton-20240518','li-article-education-20221208']){
    const record=corpus.find(r=>r.id===id);
@@ -232,10 +232,10 @@ test('native Meta embeds retain exact source links from both Instagram accounts'
  }
 });
 
-test('twenty-six additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
+test('thirty-one additional exact public source objects are visible in archive with native player and original thumbnail where supplied',async()=>{
  const {mixedLifeMosaic}=await import('./life-publications.mjs');
  const records=JSON.parse((await import('node:fs')).readFileSync(new URL('../knowledge/reviewed-public-media-expansion-20261208.json',import.meta.url),'utf8')).records;
- assert.equal(records.length,26);
+ assert.equal(records.length,31);
  for(const locale of ['he','en','ru','ar']){const html=mixedLifeMosaic(locale);for(const r of records){const card=[...html.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].find(x=>x[0].includes('href="'+r.url+'"'))?.[0];assert.ok(card,r.id);assert.ok(card.includes('data-seven-embed="'+r.player.replaceAll('&','&amp;')+'"'));if(r.image)assert.ok(card.includes(r.image));}}
 });
 
@@ -251,7 +251,7 @@ test('additional visual media from YouTube, Spotify and Apple Music plus exact T
 
 test('original media galleries are visible on media, music and StartOn routes, with source links and opt-in controls',async()=>{
  const {chapterGallery}=await import('./chapter-galleries-20261208.mjs');
- for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',121,82],['influence',6,6],['starton',4,4]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
+ for(const l of ['he','en','ru','ar'])for(const [route,count,images] of [['media',126,88],['influence',6,6],['starton',6,6]]){const html=chapterGallery(l,route);assert.equal((html.match(/class="seven-chapter-card"/g)||[]).length,count);assert.equal((html.match(/<img /g)||[]).length,images);assert.equal((html.match(/class="seven-source-only"/g)||[]).length,count-images);assert.ok(!html.includes('<iframe'));assert.ok(html.includes('id="original-'+route+'-gallery"'));}
 });
 
 
@@ -441,7 +441,7 @@ test('expanded gallery presents unique registry videos and native opt-in players
   const embeds=[...html.matchAll(/data-seven-embed="([^"]+)"/g)].map(m=>m[1]);
   for(const id of expected){const matches=embeds.filter(v=>v.endsWith('/'+id));assert.equal(matches.length,1,id);}
   assert.ok(!html.includes('<iframe'));
-  assert.ok(html.includes('class="seven-archive-count">121 · '));
+  assert.ok(html.includes('class="seven-archive-count">126 · '));
  }
 });
 
