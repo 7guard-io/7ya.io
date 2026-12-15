@@ -201,16 +201,16 @@ export async function installOriginalChapterIndex(out){
  };
  const portfolioRoutes={
   "journey":["R_zfXdJ5URU","ZbJOUaNPmD8","5SFPoRsI7U8","YM1hVWP-qgA","HtQtsRF0tmw","xyNS6o07uEo","NX5NHRfDNUQ","fxFAUrb1h0M"],
-  "starton":["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw","NX5NHRfDNUQ","vGLT5uKnll0","SOx8DUXFIEw"],
+  "starton":["R_zfXdJ5URU","ZbJOUaNPmD8","g9sibxfsjys","YM1hVWP-qgA","HtQtsRF0tmw","NX5NHRfDNUQ","vGLT5uKnll0","SOx8DUXFIEw","portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk"],
   "speaker":["R_zfXdJ5URU","HtQtsRF0tmw","NX5NHRfDNUQ","D8E876SaWpI","KFbjQv243x8"],
-  "media":["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA","DYGmSk2Pyms","jY4GcUNVOQg","D8E876SaWpI","KFbjQv243x8","aFGLZHqwAXw","tL8ofb9d2dY"],
+  "media":["R_zfXdJ5URU","5SFPoRsI7U8","2Dk1J4y-CXs","M25mWyG7TLg","YM1hVWP-qgA","DYGmSk2Pyms","jY4GcUNVOQg","D8E876SaWpI","KFbjQv243x8","aFGLZHqwAXw","tL8ofb9d2dY","portfolio-2Dk1J4y-CXs","portfolio-3XxoBtSL2pg","portfolio-R_zfXdJ5URU"],
   "influence":["5SFPoRsI7U8","2fTGH_s_btw","KFbjQv243x8","D8E876SaWpI","aFGLZHqwAXw"],
-  "create":["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys","DYGmSk2Pyms","jY4GcUNVOQg","aFGLZHqwAXw","tL8ofb9d2dY"],
-  "museum":["xyNS6o07uEo","NX5NHRfDNUQ","fxFAUrb1h0M","aFGLZHqwAXw"],
+  "create":["2Dk1J4y-CXs","2fTGH_s_btw","RNWrGvipAqY","M25mWyG7TLg","g9sibxfsjys","DYGmSk2Pyms","jY4GcUNVOQg","aFGLZHqwAXw","tL8ofb9d2dY","portfolio-2Dk1J4y-CXs","legacy-studio-behind-scenes","meta-vis-00652","music-excel"],
+  "museum":["xyNS6o07uEo","NX5NHRfDNUQ","fxFAUrb1h0M","aFGLZHqwAXw","portfolio-R_zfXdJ5URU","portfolio-s6aTBikwhKk","portfolio-3XxoBtSL2pg","portfolio-5SFPoRsI7U8","portfolio-2Dk1J4y-CXs"],
   "history":["xyNS6o07uEo","fxFAUrb1h0M"],
   "igor-vepretski":["NX5NHRfDNUQ","xyNS6o07uEo","fxFAUrb1h0M"],
   "library":["D8E876SaWpI","KFbjQv243x8","NX5NHRfDNUQ","aFGLZHqwAXw","tL8ofb9d2dY"],
-  "research":["D8E876SaWpI","NX5NHRfDNUQ"],
+  "research":["D8E876SaWpI","NX5NHRfDNUQ","yt-hkz2hKD3RnE","portfolio-3XxoBtSL2pg","yt-hisArYLNszw","legacy-lecture-presentation"],
   "articles":["KFbjQv243x8","NX5NHRfDNUQ"],
   "7ya":["fxFAUrb1h0M","tL8ofb9d2dY"],
   "talk":["D8E876SaWpI","KFbjQv243x8","NX5NHRfDNUQ"],
@@ -335,7 +335,7 @@ export async function installOriginalChapterIndex(out){
   assert.ok(!h.includes('data-seven-route-editorial'));
   const scenes=ids.map(id=>{const r=map.get(id);assert.ok(r,id);const cap=r['caption_'+l];return '<figure data-route-media-id="'+escape(id)+'"><a href="'+escape(r.source)+'" rel="noopener noreferrer"><img src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" alt="'+escape(cap)+'" loading="lazy" decoding="async"><figcaption>'+escape(cap)+'<small dir="auto">'+escape(r.credit)+'</small><small>'+escape(sourceLabel)+'</small></figcaption></a></figure>';});
   const moreRouteLabel={he:'עוד תיעוד מקורי',en:'More original records',ru:'Другие оригинальные материалы',ar:'المزيد من التوثيق الأصلي'}[l];
-  const previewCount=layout==='evidence'?2:['museum','igor-vepretski','starton','speaker','media','library','history','influence','research'].includes(route)?12:4;
+  const previewCount=layout==='evidence'?2:['museum','igor-vepretski','starton','speaker','media','library','history','influence','research'].includes(route)?12:route==='create'?8:4;
   const routePreview=scenes.slice(0,previewCount).join('');
   const routeMore=scenes.length>previewCount?'<details class="route-more"><summary>'+escape(moreRouteLabel)+' ('+(scenes.length-previewCount)+')</summary><div class="route-scenes route-scenes-expanded">'+scenes.slice(previewCount).join('')+'</div></details>':'';
   const section='<section class="seven-route-editorial" data-seven-route-editorial data-world="'+escape(route)+'" data-layout="'+layout+'" lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'" aria-labelledby="route-editorial-title"><h2 id="route-editorial-title">'+escape(routeTitles[route][locales.indexOf(l)])+'</h2><div class="route-scenes route-scenes-preview">'+routePreview+'</div>'+routeMore+filmStrip(route,l,h)+'</section>';
