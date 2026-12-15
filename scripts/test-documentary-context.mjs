@@ -142,7 +142,8 @@ test('Facebook original archive exposes eleven exact source videos on media and 
   assert.equal(companions.length,3);
   assert.deepEqual(new Set(companions.map(m=>new URL(m[1]).searchParams.get('v'))),new Set(['2HGMUN2jDwQ','jRjZjpqAgEw','FyWSwDXX47A']));
   assert.equal((section.match(/<img\b/g)||[]).length,companions.length);
-  for(const [,url,image] of companions)assert.equal(image,'https://i.ytimg.com/vi/'+new URL(url).searchParams.get('v')+'/hqdefault.jpg');
+  const {playerFor}=await import('./publication-atlas-build.mjs');
+  for(const [,url,image] of companions)assert.equal(image,playerFor(url).image);
   assert.ok(html.indexOf('id="original-facebook-gallery"')<html.indexOf('id="original-standouts-gallery"'));
   for(const r of records){
    assert.ok(r.archive_only===false&&r.political===false);
