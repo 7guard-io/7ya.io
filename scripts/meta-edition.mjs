@@ -73,6 +73,456 @@ const reachByUrl=new Map(Object.entries({
   "https://www.facebook.com/reel/631814719640642/": 0
 }));
 const reachObservation=url=>reachByUrl.has(url)?{reach:reachByUrl.get(url),as_of:'2026-12-14',source:'Metricool'}:null;
+// Dated read-only observations: exact URL and original publication date matched to the reviewed Instagram edition.
+// Existing editorial observations stay intact. No unreviewed URLs or provider captions are stored.
+const latestInstagram=Object.freeze({
+  "https://www.instagram.com/reel/Dg3YGaSgJmK/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 189,
+    "saves": 0,
+    "shares": 0,
+    "views": 258
+  },
+  "https://www.instagram.com/reel/Dg2Iab3AIhK/": {
+    "comments": 2,
+    "likes": 8,
+    "reach": 493,
+    "saves": 1,
+    "shares": 0,
+    "views": 846
+  },
+  "https://www.instagram.com/reel/Dgj3QvGgGRu/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 246,
+    "saves": 0,
+    "shares": 1,
+    "views": 299
+  },
+  "https://www.instagram.com/reel/DgcQIpvg5hd/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 258,
+    "saves": 0,
+    "shares": 0,
+    "views": 335
+  },
+  "https://www.instagram.com/reel/DgZcZ3TAUN7/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 295,
+    "saves": 0,
+    "shares": 0,
+    "views": 343
+  },
+  "https://www.instagram.com/reel/DgVQSeZgk0y/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 284,
+    "saves": 1,
+    "shares": 2,
+    "views": 369
+  },
+  "https://www.instagram.com/reel/DgM8czTgwm7/": {
+    "comments": 2,
+    "likes": 4,
+    "reach": 331,
+    "saves": 0,
+    "shares": 0,
+    "views": 443
+  },
+  "https://www.instagram.com/reel/DgKcsCFg28G/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 170,
+    "saves": 0,
+    "shares": 0,
+    "views": 263
+  },
+  "https://www.instagram.com/reel/DgJ5pbYg9F-/": {
+    "comments": 38,
+    "likes": 365,
+    "reach": 3210,
+    "saves": 9,
+    "shares": 38,
+    "views": 4096
+  },
+  "https://www.instagram.com/reel/DgJwndRg9Wj/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 284,
+    "saves": 0,
+    "shares": 0,
+    "views": 362
+  },
+  "https://www.instagram.com/reel/DgHns9Tgp9M/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 251,
+    "saves": 0,
+    "shares": 1,
+    "views": 328
+  },
+  "https://www.instagram.com/reel/DgCSkaOA4Mq/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 264,
+    "saves": 0,
+    "shares": 0,
+    "views": 325
+  },
+  "https://www.instagram.com/reel/DgCOKWcABvz/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 280,
+    "saves": 0,
+    "shares": 2,
+    "views": 358
+  },
+  "https://www.instagram.com/reel/DgAqYq3gBHX/": {
+    "comments": 2,
+    "likes": 5,
+    "reach": 331,
+    "saves": 0,
+    "shares": 1,
+    "views": 443
+  },
+  "https://www.instagram.com/reel/Df9PyhwgTAu/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 264,
+    "saves": 0,
+    "shares": 0,
+    "views": 290
+  },
+  "https://www.instagram.com/reel/Df9NTA9gJ9F/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 316,
+    "saves": 0,
+    "shares": 0,
+    "views": 372
+  },
+  "https://www.instagram.com/reel/Dfq3FNEgg5V/": {
+    "comments": 0,
+    "likes": 30,
+    "reach": 3510,
+    "saves": 4,
+    "shares": 11,
+    "views": 4990
+  },
+  "https://www.instagram.com/reel/DfnaL08gH60/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 542,
+    "saves": 0,
+    "shares": 1,
+    "views": 624
+  },
+  "https://www.instagram.com/reel/Dfm6CLBAAhN/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 676,
+    "saves": 0,
+    "shares": 2,
+    "views": 794
+  },
+  "https://www.instagram.com/reel/DfmpPK_AJCW/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 596,
+    "saves": 0,
+    "shares": 4,
+    "views": 690
+  },
+  "https://www.instagram.com/reel/Dfjayb-gjsw/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 450,
+    "saves": 1,
+    "shares": 0,
+    "views": 518
+  },
+  "https://www.instagram.com/reel/DfiZVbHgrEZ/": {
+    "comments": 2,
+    "likes": 3,
+    "reach": 409,
+    "saves": 0,
+    "shares": 1,
+    "views": 486
+  },
+  "https://www.instagram.com/reel/DfiJCV-A01K/": {
+    "comments": 2,
+    "likes": 5,
+    "reach": 381,
+    "saves": 0,
+    "shares": 4,
+    "views": 461
+  },
+  "https://www.instagram.com/reel/Dfh61AxAOD4/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 331,
+    "saves": 1,
+    "shares": 2,
+    "views": 375
+  },
+  "https://www.instagram.com/reel/DfhKXphga_e/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 381,
+    "saves": 0,
+    "shares": 0,
+    "views": 486
+  },
+  "https://www.instagram.com/reel/Dfg2NtaAkW1/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 387,
+    "saves": 0,
+    "shares": 0,
+    "views": 455
+  },
+  "https://www.instagram.com/reel/Dff2BdZALUe/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 365,
+    "saves": 0,
+    "shares": 0,
+    "views": 430
+  },
+  "https://www.instagram.com/reel/DfefVAdgRHW/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 354,
+    "saves": 0,
+    "shares": 2,
+    "views": 453
+  },
+  "https://www.instagram.com/reel/DfcuF9ZgRUp/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 393,
+    "saves": 0,
+    "shares": 1,
+    "views": 510
+  },
+  "https://www.instagram.com/reel/Dfb5TtkgbzU/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 471,
+    "saves": 1,
+    "shares": 0,
+    "views": 574
+  },
+  "https://www.instagram.com/reel/DfZ4JnBg_0Q/": {
+    "comments": 0,
+    "likes": 0,
+    "reach": 385,
+    "saves": 0,
+    "shares": 0,
+    "views": 468
+  },
+  "https://www.instagram.com/reel/DfZteNqAR1n/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 672,
+    "saves": 0,
+    "shares": 5,
+    "views": 816
+  },
+  "https://www.instagram.com/reel/DfXJfMjgm95/": {
+    "comments": 8,
+    "likes": 145,
+    "reach": 3975,
+    "saves": 11,
+    "shares": 186,
+    "views": 5875
+  },
+  "https://www.instagram.com/reel/DfViLx7g1pR/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 336,
+    "saves": 0,
+    "shares": 1,
+    "views": 436
+  },
+  "https://www.instagram.com/reel/DfVaLDrgnY-/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 433,
+    "saves": 0,
+    "shares": 2,
+    "views": 552
+  },
+  "https://www.instagram.com/reel/DfRj4lUg49h/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 483,
+    "saves": 0,
+    "shares": 0,
+    "views": 588
+  },
+  "https://www.instagram.com/reel/DfQMcHYAMH-/": {
+    "comments": 3,
+    "likes": 3,
+    "reach": 401,
+    "saves": 0,
+    "shares": 2,
+    "views": 562
+  },
+  "https://www.instagram.com/reel/DfO0CF6gvqj/": {
+    "comments": 0,
+    "likes": 1,
+    "reach": 367,
+    "saves": 0,
+    "shares": 0,
+    "views": 448
+  },
+  "https://www.instagram.com/reel/DfEpqUjgapt/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 365,
+    "saves": 0,
+    "shares": 2,
+    "views": 457
+  },
+  "https://www.instagram.com/reel/De83iAzAcj4/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 208,
+    "saves": 0,
+    "shares": 1,
+    "views": 307
+  },
+  "https://www.instagram.com/reel/De6-167AwKk/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 237,
+    "saves": 0,
+    "shares": 0,
+    "views": 313
+  },
+  "https://www.instagram.com/reel/De37_-gArjg/": {
+    "comments": 0,
+    "likes": 6,
+    "reach": 428,
+    "saves": 0,
+    "shares": 0,
+    "views": 539
+  },
+  "https://www.instagram.com/reel/De30RRWgssv/": {
+    "comments": 20,
+    "likes": 27,
+    "reach": 1345,
+    "saves": 2,
+    "shares": 15,
+    "views": 1863
+  },
+  "https://www.instagram.com/reel/De3hEU7gHXn/": {
+    "comments": 0,
+    "likes": 0,
+    "reach": 343,
+    "saves": 1,
+    "shares": 1,
+    "views": 431
+  },
+  "https://www.instagram.com/reel/DezUjM5gGs0/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 248,
+    "saves": 0,
+    "shares": 0,
+    "views": 313
+  },
+  "https://www.instagram.com/reel/DeyvxNvgOum/": {
+    "comments": 4,
+    "likes": 4,
+    "reach": 392,
+    "saves": 0,
+    "shares": 1,
+    "views": 519
+  },
+  "https://www.instagram.com/reel/DeqqNuYgLsQ/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 255,
+    "saves": 0,
+    "shares": 0,
+    "views": 321
+  },
+  "https://www.instagram.com/reel/Deox9OaAZLp/": {
+    "comments": 2,
+    "likes": 4,
+    "reach": 235,
+    "saves": 0,
+    "shares": 1,
+    "views": 346
+  },
+  "https://www.instagram.com/reel/DejCjyUg4RQ/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 308,
+    "saves": 0,
+    "shares": 0,
+    "views": 349
+  },
+  "https://www.instagram.com/reel/DegRL-TguQF/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 215,
+    "saves": 0,
+    "shares": 2,
+    "views": 267
+  },
+  "https://www.instagram.com/reel/DecAld4A56Q/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 256,
+    "saves": 0,
+    "shares": 0,
+    "views": 305
+  },
+  "https://www.instagram.com/reel/DebbwObg72d/": {
+    "comments": 0,
+    "likes": 4,
+    "reach": 279,
+    "saves": 0,
+    "shares": 1,
+    "views": 326
+  },
+  "https://www.instagram.com/p/Dgp75nOAEIm/": {
+    "comments": 47,
+    "likes": 23,
+    "reach": 408,
+    "saves": 0,
+    "shares": 1,
+    "views": 1220
+  },
+  "https://www.instagram.com/p/Dgf3j3dgFRp/": {
+    "comments": 0,
+    "likes": 3,
+    "reach": 115,
+    "saves": 0,
+    "shares": 1,
+    "views": 301
+  },
+  "https://www.instagram.com/p/DgDJT8jALdI/": {
+    "comments": 0,
+    "likes": 2,
+    "reach": 152,
+    "saves": 1,
+    "shares": 0,
+    "views": 412
+  }
+});
+export function latestMetaObservation(url,platform,owned){
+ const row=platform==='Instagram'&&owned===true&&Object.hasOwn(latestInstagram,url)?latestInstagram[url]:null;
+ if(!row)return null;
+ const {reach,...metrics}=row;
+ return {as_of:'2026-12-15',source:'Instagram via Metricool',metrics:{...metrics},reach};
+}
 const reachLabels={he:'חשבונות שהגיעו אליהם',en:'accounts reached',ru:'охваченных аккаунтов',ar:'حسابات تم الوصول إليها'};
 const languages=['he','en','ru','ar'];
 const topics=['initiative','civic','music','dance','day'];
@@ -127,9 +577,10 @@ export function canonicalMetaRecords(){
  for(const r of [...metaAtlasRecords(),...reviewedMetaSocialRecords()]){
   if(!isPubliclyExposable(r,'social')||seen.has(r.url))throw Error('Invalid or duplicate approved Meta record');
   seen.add(r.url);
+  const latest=latestMetaObservation(r.url,r.platform,r.owned);
   records.push({id:r.id,platform:r.platform,title:r.title,url:r.url,date:r.date,publisher:r.publisher,
    owned:r.owned===true,kind:r.kind,theme:r.theme,metrics:allowedMetrics(r.metrics),metric_as_of:r.metric_as_of,
-   metric_source:r.metric_source,archive_only:false,source_class:'public-url',...(reachObservation(r.url)?{reach_observation:reachObservation(r.url)}:{})});
+   metric_source:r.metric_source,archive_only:false,source_class:'public-url',...(latest?{latest_observation:latest}:{}),...(reachObservation(r.url)?{reach_observation:reachObservation(r.url)}:{})});
  }
  return records.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
 }
@@ -205,22 +656,23 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const isMedia=route==='media',ids=picks[route];
   function card(r,hero=false){
     const title=esc(r.titles[index]||r.title);
-    const {views,impressions,comments}=r.metrics;
+    const latest=latestMetaObservation(r.url,r.platform,r.owner);
+    const {views,impressions,comments}=latest?.metrics??r.metrics;
     const measure=views??impressions;
     const caption=measure>0?fmt.format(measure)+' '+t[views===undefined?8:7]:'';
-    const reach=reachObservation(r.url);
+    const reach=latest?{reach:latest.reach,as_of:latest.as_of}:reachObservation(r.url);
     const reachLine=reach?'<p class="me-reach">'+fmt.format(reach.reach)+' '+reachLabels[locale]+' · <time dir="ltr">'+reach.as_of+'</time></p>':'';
     const engagement=comments>0?' · '+fmt.format(comments)+' '+t[9]:'';
     const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
     return '<article data-social-item="'+r.id+'" data-me-platform="'+esc(r.platform)+'"'+(hero?'':' class="me-native-card"')+'>'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
-      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+reachLine+
+      '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+engagement+'</p>':'')+(latest?'<small>Metricool · <time dir="ltr">'+latest.as_of+'</time></small>':'')+reachLine+
       '<div class="me-actions"><button type="button" hidden data-yi-embed="'+esc(r.media.embed)+'" data-yi-close="'+t[3]+'" aria-expanded="false">'+t[2]+'</button>'+
       '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+t[4]+' ↗</a><div class="yi-player" hidden></div></div></div></article>';
   }
   const leads=ids.map(id=>card(items.find(r=>r.id===id),true)).join('')+(route==='starton'?['631814719640642','1328997451715653'].map(id=>card(items.find(r=>r.id===id))).join(''):'');
   const groups=isMedia?topics.map((topic,i)=>{
-    const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id));
+    const list=items.filter(r=>r.topic===topic&&!ids.includes(r.id)).sort((a,b)=>{const score=r=>latestMetaObservation(r.url,r.platform,r.owner)?.metrics.views??r.metrics.views??r.metrics.impressions??0;return score(b)-score(a)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
     if(!list.length)return '';
     const first=list.slice(0,3).map(r=>card(r)).join('');
     const rest=list.slice(3);
