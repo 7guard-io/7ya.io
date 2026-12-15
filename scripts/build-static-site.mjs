@@ -576,14 +576,13 @@ const visitorWorlds=['journey','media','media/#gemini-music-catalog','research',
 const worldCovers=[
   '/assets/service-archive-20261208/police-archive.webp',
   '/assets/recordings/AE5hDzLM5XU.webp',
-  'https://i.ytimg.com/vi/jRjZjpqAgEw/maxresdefault.jpg',
+  '/assets/recordings/jRjZjpqAgEw.webp',
   '/assets/research-original-20261210/supernoah-carousel-01-ark.jpg',
   '/assets/starton-original-20261211/starton-president-hall.webp',
   '/assets/legacy-public-events-20261211/legacy-holon-newspaper-cover.webp',
   '/assets/legacy-original-20261211/legacy-creative-collaboration.webp'
 ];
 const availableWorldCovers=await Promise.all(worldCovers.map(async src=>{
-  if(src==='https://i.ytimg.com/vi/jRjZjpqAgEw/maxresdefault.jpg')return src; // existing public BIZZI clip thumbnail
   try { const stat=await fs.stat(path.join(output,src.slice(1)));return stat.isFile()&&stat.size>0?src:null; }
   catch { return null; }
 }));
