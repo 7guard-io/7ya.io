@@ -1,6 +1,7 @@
 import {mergeMetaEdition} from './meta-edition.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {playerFor} from './publication-atlas-build.mjs';
 import {topLevelChildren} from './compact-personal-experience.mjs';
 import {refreshPublishedTikTok,snapshotDate} from './metricool-public-refresh-20261206.mjs';
@@ -408,6 +409,38 @@ export function mergeVisualRows(rows,meta,echoes){
  }
  return [...all.values()].map(withVisualMedia);
 }
+
+/** Reuse approved source artwork only for an existing exact public post.
+ * A poster is not a recovered video. Never widen visibility or change counters. */
+export async function joinApprovedMetaPosters(rows,catalog,out){
+ const index=new Map(),ambiguous=new Set();
+ const assetRoot=await fs.realpath(path.join(out,'assets')).catch(()=>null);
+ if(!assetRoot)return rows;
+ for(const item of catalog.records??[]){
+  if(!['owned','external-citation'].includes(item.rights)||item.representation!=='original-publication-poster'||item.archive_only||item.private)continue;
+  const p=directPost(item.source);
+  if(!p||!['Instagram','Facebook'].includes(p[0]))continue;
+  if(!/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(item.src??'')||!(/^[a-f0-9]{64}$/i.test(item.sha256??'')))continue;
+  const key=p[2];
+  if(ambiguous.has(key))continue;
+  const previous=index.get(key);
+  if(previous&&previous.src!==item.src){index.delete(key);ambiguous.add(key);continue;}
+  try{
+   const file=await fs.realpath(path.join(out,item.src.slice(1)));
+   if(!file.startsWith(assetRoot+path.sep))continue;
+   const hash=createHash('sha256').update(await fs.readFile(file)).digest('hex');
+   if(hash!==item.sha256.toLowerCase())continue;
+   index.set(key,item);
+  }catch{continue;}
+ }
+ return rows.map(row=>{
+  if(row.sourceOnly||row.private||row.archive_only||row.media?.poster) return row;
+  const p=directPost(row.url),item=p&&index.get(p[2]);
+  if(!item||row.platform!==p[0]||row.id!==p[1])return row;
+  return {...row,media:{...row.media,poster:item.src,posterRepresentation:'original-publication-poster',posterSource:item.source}};
+ });
+}
+
 export function viralSelection(rows){
  const output=new Map();
  const add=r=>{if(r?.media?.embed)output.set(r.platform+':'+r.id,r)};
@@ -757,7 +790,9 @@ export async function installImpactLibrary(out){
   const recovered=mergeRecoveredPublicMedia(mergeVisualRows(initialRows,meta,[...echoes,additionalExternalVideos(ledger)]),[...reviewed.records,...catalogRecovery.records],ledger);
   const bulk=JSON.parse(await fs.readFile(new URL('../knowledge/tiktok-public-index-20261214.json',import.meta.url),'utf8'));
   const facebook=JSON.parse(await fs.readFile(new URL('../knowledge/facebook-public-index-20261215.json',import.meta.url),'utf8'));
-  const rows=mergeFacebookPublicIndex(mergeTikTokPublicIndex(mergeMetaEdition(mergeReviewedMetaMedia(recovered)),bulk.records),facebook.records);
+  const mergedRows=mergeFacebookPublicIndex(mergeTikTokPublicIndex(mergeMetaEdition(mergeReviewedMetaMedia(recovered)),bulk.records),facebook.records);
+  const publicMedia=JSON.parse(await fs.readFile(new URL('../data/public-media.json',import.meta.url),'utf8'));
+  const rows=await joinApprovedMetaPosters(mergedRows,publicMedia,out);
   const editorial=[...echoes.flat().filter(r=>['DMG-099','DMG-016'].includes(r.id)),...cross[5].filter(r=>r.platform==='Spotify')].map(withVisualMedia);
   if(cross.slice(0,2).some(group=>group.length!==3)||cross.length!==mediaIds.length+2||cross.slice(2).some((group,i)=>group.length!==mediaIds[i].length)||new Set(cross.flat().map(r=>r.url)).size!==cross.flat().length)throw Error('Cross-media collection incomplete or duplicated');
   if(meta.length!==9)throw Error('Meta standout collection incomplete');
