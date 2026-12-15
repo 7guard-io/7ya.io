@@ -1,3 +1,4 @@
+import { getMomentIdentity, mirrorLabels } from './gemini-moment-reconciliation.mjs';
 // Publisher thumbnails correspond to the watch IDs below. Labels are editorial translations.
 const videos = [
   ['KFbjQv243x8','103FM','השיחה עם ברק סרי','On air with Barak Seri','В эфире с Бараком Сери','على الهواء مع باراك سيري'],
@@ -84,10 +85,15 @@ export function addRecordingsEdition(html, locale, route) {
   const [heading, columns, more, play, source] = labels[locale];
   const mediaPath = (locale === 'he' ? '' : '/' + locale) + '/media/#recordings';
   const cards = (route === 'media' ? videos : videos.slice(0,3)).map(row => {
-    const [id, credit] = row;
+    const [originalId, credit] = row;
+    const moment = getMomentIdentity(originalId);
+    const id = moment?.canonicalId || originalId;
     const title = escape(row[column]);
     const url = 'https://www.youtube.com/watch?v=' + id;
-    return `<article class="recording"><a class="recording-cover" data-recording="${id}" href="${url}" aria-label="${play} · ${title}"><img width="480" height="360" loading="lazy" src="/assets/recordings/${id}.webp" alt=""><span aria-hidden="true">▶</span></a><small dir="auto">${credit}</small><h3>${title}</h3><a class="recording-source" href="${url}">${source} ↗</a></article>`;
+    const poster = originalId === id ? '/assets/recordings/'+id+'.webp' : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    const timestamp = moment?.publishedAt ? `<time datetime="${moment.publishedAt}">${moment.publishedAt.slice(0,10)}</time>` : '';
+    const mirrors = moment?.mirrors?.length ? `<details class="recording-mirrors"><summary>${escape(mirrorLabels[locale])}</summary>${moment.mirrors.map(m=>`<a href="${escape(m.url)}" rel="noopener noreferrer">${escape(m.id || 'Podbean')} ↗</a>`).join(' · ')}</details>` : '';
+    return `<article class="recording"><a class="recording-cover" data-recording="${id}" href="${url}" aria-label="${play} · ${title}"><img width="480" height="360" loading="lazy" src="${poster}" alt=""><span aria-hidden="true">▶</span></a><small dir="auto">${credit}</small><h3>${title}</h3><a class="recording-source" href="${url}">${source} ↗</a>${timestamp}${mirrors}</article>`;
   }).join('\n');
   const links = writing.map(row => `<a href="${row[0]}"><small dir="auto">${row[1]}</small><strong>${escape(row[column])}</strong><span aria-hidden="true">↗</span></a>`).join('\n');
   const film = route === 'articles' ? '' : `<header><h2>${heading}</h2>${route === '' ? `<a href="${mediaPath}">${more} ↗</a>` : ''}</header><div class="recording-grid">${cards}</div>`;
