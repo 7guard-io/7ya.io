@@ -1,3 +1,4 @@
+import { installHomeDiscovery } from './home-discovery-20261216.mjs';
 import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
@@ -805,6 +806,7 @@ for(const locale of ['he','en','ru','ar']){
 console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full archive retained');
 
 await installMustWatch(output);
+await installHomeDiscovery(output);
 
 const deploymentMeta = {
   schema_version: 1,
