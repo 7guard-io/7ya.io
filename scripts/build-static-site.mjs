@@ -873,6 +873,8 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+const {installFacebookArchive}=await import('./facebook-archive-20261216.mjs');
+await installFacebookArchive(output,JSON.parse(await fs.readFile(path.join(root,'knowledge','master-public-record-20260918.json'),'utf8')).records);
 
 const artifactFiles = await walk(output);
 const hashes = {};
