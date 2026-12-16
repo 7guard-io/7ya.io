@@ -226,11 +226,29 @@ const narrativeContext={
     "يوثق مقال Hidabroot انتقال قصة شخصية إلى نقاش عام عن الحضور الأبوي؛ والتغطية الخارجية تختلف عن وصول الحساب الأصلي."
   ]
 };
+
+/* Documentary lead: the inspected original broadcast poster is kept intact, including
+   the station’s lower third. No invented video stills, transcript or timestamps. */
+const broadcastLeadRoutes=new Set(['','journey','media','starton']);
+const broadcastLeadCopy=[
+ ['22.05.2022 · העולם הבוקר','ההחלטה ששינתה מסלול','ראיון מלא · 05:57','תמונת הפרסום המקורית · חדשות 13','13.05.2022 · לפני השידור','בחזרה לשכונה — הכתבה המקומית','22.05.2022 · השידור','לראיון המלא באתר חדשות 13','לצפייה בעותק הווידאו'],
+ ['22 May 2022 · HaOlam HaBoker','The decision that changed course','Full interview · 05:57','Original publication thumbnail · Channel 13','13 May 2022 · Before the broadcast','Return to the neighborhood — local coverage','22 May 2022 · On air','Full interview on Channel 13','Watch the video copy'],
+ ['22.05.2022 · HaOlam HaBoker','Решение, изменившее путь','Полное интервью · 05:57','Оригинальная обложка публикации · Channel 13','13.05.2022 · До эфира','Возвращение в район — местная пресса','22.05.2022 · В эфире','Полное интервью на Channel 13','Смотреть копию видео'],
+ ['22.05.2022 · العالم هذا الصباح','القرار الذي غيّر المسار','المقابلة الكاملة · 05:57','صورة النشر الأصلية · القناة 13','13.05.2022 · قبل البث','العودة إلى الحي — التغطية المحلية','22.05.2022 · البث','المقابلة الكاملة على القناة 13','شاهد نسخة الفيديو']
+];
+const broadcastLeadCss='<style id="editorial-broadcast-lead-css">#editorial-source-feature .broadcast-lead{grid-column:1/-1;border:0;border-radius:12px;overflow:hidden;background:#f4eee4;color:#242018;padding:0;margin-block:4px 10px}#editorial-source-feature .broadcast-composition{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}#editorial-source-feature .broadcast-visual{min-width:0;background:#101216;margin:0;display:flex;flex-direction:column;justify-content:center}#editorial-source-feature .broadcast-visual img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;margin:0;border-radius:0}#editorial-source-feature .broadcast-visual figcaption{font-size:.75rem;padding:9px 14px;color:#e6e1da}#editorial-source-feature .broadcast-story{min-width:0;padding:clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#editorial-source-feature .broadcast-story small{color:#8a3516;letter-spacing:.03em;font-weight:700}#editorial-source-feature .broadcast-story h3{font-size:clamp(1.5rem,3.5vw,2.6rem);line-height:1.15;color:#242018;margin:12px 0}#editorial-source-feature .broadcast-story p{color:#3e3931;margin:0 0 14px;line-height:1.6}#editorial-source-feature .broadcast-story a,#editorial-source-feature .broadcast-chronology a{color:#71310d}#editorial-source-feature .broadcast-story .editorial-player{width:100%;margin:6px 0}#editorial-source-feature .broadcast-story .editorial-player button{background:#25211c;color:#fff}#editorial-source-feature .broadcast-chronology{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#e8dccb;padding:18px clamp(16px,3vw,30px);border-top:1px solid #c6b6a0}#editorial-source-feature .broadcast-chronology div{min-width:0;border-inline-start:3px solid #a64c23;padding-inline-start:12px}#editorial-source-feature .broadcast-chronology small{color:#67371f;font-weight:700}#editorial-source-feature .broadcast-chronology a{display:block;line-height:1.4}#editorial-source-feature .broadcast-story .editorial-player iframe{max-width:100%}@media(max-width:720px){#editorial-source-feature .broadcast-composition{grid-template-columns:1fr}#editorial-source-feature .broadcast-story{padding:20px}#editorial-source-feature .broadcast-chronology{grid-template-columns:1fr}}</style>';
+function broadcastLeadMarkup(m,locale){
+ const i=locales.indexOf(locale),b=broadcastLeadCopy[i],s=sources.tv;
+ return '<article class="broadcast-lead" data-editorial-source="tv"><div class="broadcast-composition"><figure class="broadcast-visual"><img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale])+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async"><figcaption>'+esc(b[3])+'</figcaption></figure><div class="broadcast-story"><small>'+esc(b[0])+'</small><h3>'+esc(b[1])+'</h3><p>'+esc(narrativeContext.tv[i])+'</p><small>'+esc(b[2])+'</small>'+contextualVideo(m,locale,s.titles[i])+'<a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(b[8])+'</a><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b[7])+'</a></div></div><div class="broadcast-chronology"><div><small>'+esc(b[4])+'</small><a href="'+esc(sources.holon.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b[5])+'</a></div><div><small>'+esc(b[6])+'</small><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b[7])+'</a></div></div></article>';
+}
+
 export function sourceMarkup(route,locale,records){
  const i=locales.indexOf(locale),l=labels[i],prefix=i===0?'':'/'+locale;
- const cards=placements[route].map(key=>{
+ const ordered=broadcastLeadRoutes.has(route)&&placements[route].includes("tv")?["tv",...placements[route].filter(key=>key!=="tv")]:placements[route];
+ const cards=ordered.map(key=>{
   const s=sources[key],m=s.media?records.find(r=>r.id===s.media):null;
   if(s.media&&(!m||!m.src.startsWith('/assets/')||!m.source.startsWith('https://')))throw Error('Missing canonical source media '+key);
+  if(key==='tv'&&broadcastLeadRoutes.has(route))return broadcastLeadMarkup(m,locale);
   const url=s.url||m.source,title=s.titles?.[i]||m['caption_'+locale];
   if(!title||!url.startsWith('https://'))throw Error('Invalid editorial source '+key);
   const image=m?'<img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale]||title)+'" loading="lazy" decoding="async" width="'+m.width+'" height="'+m.height+'">':'';
@@ -256,7 +274,7 @@ export async function installEditorialSourceFeatures(out){
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
   }
   const insert=sourceMarkup(route,locale,records);
-  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
+  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
   await writeFile(file,html,'utf8');installed++;
  }
  console.log('EDITORIAL_SOURCE_FEATURES: '+installed+' localized route features');
