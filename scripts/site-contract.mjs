@@ -21,6 +21,7 @@ export const canonicalRoutes = [
   'talk',
   'chat',
   'media',
+  'music',
   'library',
   'articles',
   'contact',
@@ -39,7 +40,6 @@ export const aliasRoutes = new Map([
   ['work', '/#work'],
   ['systems', '/7ya/'],
   ['public-service', '/journey/'],
-  ['music', '/influence/#music-archive'],
   ['academy', '/research/#academy'],
 ]);
 
