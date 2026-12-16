@@ -97,6 +97,9 @@ Never publish without explicit, item-specific authorization:
 
 Use aggregation, redaction and privacy-by-default. Public transparency is not unlimited exposure.
 
+### Owner media reuse — 2026-12-16
+The owner gives standing authorization to recover, reuse and contextually place his own public media across all localized routes (HE/EN/RU/AR). Do not require repeated owner approval merely because an already public, owner-controlled item is personal or appears in more than one relevant narrative. This does not establish public availability, third-party rights, the identity or consent of other people, or the accuracy of metrics. Apply the privacy boundary to the actual content; redact or exclude protected third-party information and never publish private exports or operational secrets. Missing counters and missing C2PA are not evidence of fabrication and must not be invented; mark unavailable fields explicitly. Unknown visual content remains pending until inspected. Reuse source-bound, already approved assets from the canonical media registry first; do not add unrelated illustrative media, duplicate records or create a second archive. Keep StartOn described as a social-technological initiative in development and expansion. Verify the visible experience before production promotion.
+
 ## 6a. Fast source retrieval (metadata first)
 
 Before searching from scratch, use `python scripts/public-record-lookup.py --stats`, then `--query`, `--platform`, `--url`, `--id`, `--dataset` or `--queue needs-reading`. It indexes the September master record, curated social corpus and December verified public media. Multiple observations may refer to the same post; never sum them as independent reach. The lookup does not download media, open original posts, or establish full-text review.
