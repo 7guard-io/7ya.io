@@ -67,7 +67,7 @@ export const contexts = {
   ['An archive entry you can actually open','Igor presents StartOn on video. Follow the story to other documented moments without treating self-published material as independent coverage.'],
   ['Запись, которую можно открыть','Игорь представляет StartOn на видео. По ссылке — другие документированные эпизоды; собственные публикации отделены от внешнего освещения.'],
   ['سجل يمكنك فتحه فعلاً','يقدّم إيغور StartOn في فيديو. يقودك المسار إلى محطات موثقة أخرى من دون الخلط بين النشر الذاتي والتغطية المستقلة.']]],
- '7ya':['music','influence/#music-archive',[
+ '7ya':['music','music/',[
   ['את #7YA רואים גם ביצירה עצמה','בקליפ BIZZI איגור מופיע לצד NAWAN. אפשר להתחיל מהקליפ ולהמשיך להוצאות המוזיקליות, במקום להסתפק בלוגו ובשם.'],
   ['See #7YA in the work itself','Igor appears with NAWAN in BIZZI. Start with the clip and continue to the releases, rather than stopping at the name and logo.'],
   ['Знакомьтесь с #7YA через саму работу','Игорь и NAWAN в клипе BIZZI. Начните с клипа и перейдите к музыкальным релизам, а не только к названию и логотипу.'],
