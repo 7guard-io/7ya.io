@@ -2086,6 +2086,102 @@
       ],
       "impact": null,
       "sha256": "a065760e5bd26706dc503c6d4b4119906c7447df3886cc12cfd6794b7963617c"
+    },
+    {
+      "id": "n12-fraud-0012",
+      "src": "/assets/recordings/n12-fraud-0012.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "הסיפור מגיע לחדשות — פריים מהשידור",
+      "caption_he": "הסיפור מגיע לחדשות",
+      "caption_en": "The story reaches the news",
+      "caption_ru": "История в новостях",
+      "caption_ar": "القصة تصل إلى الأخبار",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "N12 / First Edition · frame from archival broadcast copy 4_igor.mp4 · 00:12",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "31d1a5c7f58763764e21fdf0e571dad83d4275e5981abcc7abad9aa7621bd5eb"
+    },
+    {
+      "id": "n12-fraud-0125",
+      "src": "/assets/recordings/n12-fraud-0125.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "לעמוד לצד המשפחה — פריים מהשידור",
+      "caption_he": "לעמוד לצד המשפחה",
+      "caption_en": "Standing with family",
+      "caption_ru": "Поддержка семьи",
+      "caption_ar": "الوقوف إلى جانب العائلة",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "N12 / First Edition · frame from archival broadcast copy 4_igor.mp4 · 01:25",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b8c6a3bb104a6a10622498ccb8356edfbbcfa008f4b8e9dabb9cb78587e99c9c"
+    },
+    {
+      "id": "n12-fraud-0425",
+      "src": "/assets/recordings/n12-fraud-0425.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "גם תגובת הבנק — פריים מהשידור",
+      "caption_he": "גם תגובת הבנק",
+      "caption_en": "The bank's response",
+      "caption_ru": "Ответ банка",
+      "caption_ar": "رد البنك",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "N12 / First Edition · frame from archival broadcast copy 4_igor.mp4 · 04:25",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "5e56499ebd275e6ee6a524419e9eeb5fef79e9313784447fd0debe5186d608c7"
     }
   ]
 }
