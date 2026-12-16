@@ -326,7 +326,9 @@ export async function installEditorialSourceFeatures(out){
   if(!hero)throw Error('Editorial source placement: no opening '+file);
   const portal=route===''?children.find(c=>c.opening.includes('class="life-visitor-routes"')):null;
   if(route===''&&!portal)throw Error('Editorial source placement: missing visitor portal '+file);
-  const anchor=portal||hero;
+  const worlds=route===''?children.find(c=>c.opening.includes('class="seven-worlds"')):null;
+  if(route===''&&!worlds)throw Error('Editorial source placement: missing cinematic navigation '+file);
+  const anchor=worlds||portal||hero;
   for(const key of placements[route]){
    const id=sources[key].media;
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
