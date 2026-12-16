@@ -1,6 +1,7 @@
 // Editorial source features: real publication excerpts and canonical media only.
 import {readFile,writeFile,access} from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {topLevelChildren} from './compact-personal-experience.mjs';
 const locales=['he','en','ru','ar'];
 const labels=[
@@ -270,11 +271,28 @@ const fraudCopy=[
  ['N12 · Первый выпуск','Когда семейная история становится общественным вопросом','Три кадра архивного репортажа: жалоба, интервью и ответ банка.','Кадр эфира','Полный репортаж','Время по архивной копии; подписи не являются стенограммой. Точная дата эфира не подтверждена.'],
  ['أخبار 12 · النشرة الأولى','حين تصبح قصة عائلية قضية عامة','ثلاث لقطات من التقرير الأرشيفي: الشكوى والمقابلة ورد البنك.','لقطة من البث','التقرير الكامل','الأوقات حسب النسخة الأرشيفية؛ العناوين ليست تفريغاً. لم يتحقق تاريخ البث الدقيق بعد.']
 ];
+
+const c13FraudFrames=[{"slug":"0056","time":"00:56","titles":["הסיפור בשידור חי","The story on air","История в прямом эфире","القصة على الهواء"],"desc":["כותרת השידור מדווחת על הונאה בסך 4,000 ש״ח ועל הטיפול בתלונה.","The on-air headline reports a NIS 4,000 fraud and the handling of the complaint.","Заголовок эфира сообщает о мошенничестве на 4 000 шекелей и рассмотрении жалобы.","يفيد عنوان البث باحتيال بقيمة 4000 شيكل وبطريقة معالجة الشكوى."]},{"slug":"0249","time":"02:49","titles":["מקום לקולה של הנפגעת","Space for the affected person's voice","Голос пострадавшей","مساحة لصوت المتضررة"],"desc":["הראיון מציג את הנפגעת ואת בן משפחתה זה לצד זה.","The interview shows the affected woman alongside her relative.","В интервью пострадавшая и её родственник находятся рядом.","تظهر المتضررة في المقابلة إلى جانب قريبها."]},{"slug":"0510","time":"05:10","titles":["מהבית אל השיח הציבורי","From home to public discussion","Из дома в общественный диалог","من المنزل إلى النقاش العام"],"desc":["הסיקור התקשורתי מציג את המקרה האישי לציבור. הפריים אינו תמלול או ראיה עצמאית לתוצאת הטיפול.","The coverage brings the personal case into public discussion. This frame is neither a transcript nor independent evidence of its resolution.","Освещение выводит личную историю в общественный диалог. Кадр не является стенограммой или независимым подтверждением результата.","تنقل التغطية القضية الشخصية إلى النقاش العام. اللقطة ليست تفريغاً أو دليلاً مستقلاً على النتيجة."]}];
+const c13FraudCopy=[
+ ['09.02.2023 · חדשות 13 · העולם הבוקר','אותו מקרה, זווית תקשורתית נוספת','עוד שני רגעים מהראיון','לראיון המלא בערוץ 13','התאריך מופיע בשידור. הזמנים לפי ההקלטה הארכיונית; הכיתובים אינם תמלול.'],
+ ['9 Feb 2023 · Channel 13 · HaOlam HaBoker','The same case, another broadcast perspective','Two more moments from the interview','Full Channel 13 interview','The date appears on air. Offsets refer to the archived recording; captions are not a transcript.'],
+ ['09.02.2023 · Channel 13 · HaOlam HaBoker','Тот же случай, другой взгляд СМИ','Ещё два момента интервью','Полное интервью Channel 13','Дата видна в эфире. Время по архивной записи; подписи не являются стенограммой.'],
+ ['09.02.2023 · القناة 13 · العالم هذا الصباح','القضية نفسها من زاوية إعلامية أخرى','لحظتان إضافيتان من المقابلة','المقابلة الكاملة على القناة 13','يظهر التاريخ في البث. الأوقات حسب التسجيل الأرشيفي؛ العناوين ليست تفريغاً.']
+];
+function c13FraudCompanion(locale,records){
+ const i=locales.indexOf(locale),c=c13FraudCopy[i],m=records.find(r=>r.id==='channel13-interview');if(!m)throw Error('Missing canonical Channel 13 interview');
+ const entries=c13FraudFrames.map(f=>{const a=records.find(r=>r.id==='c13-20230209-'+f.slug);if(!a)throw Error('Missing Channel 13 frame '+f.slug);return {f,a};});
+ function picture({a,f}){return '<img src="'+esc(a.src)+'" alt="'+esc(a['caption_'+locale])+'" width="'+a.width+'" height="'+a.height+'" loading="lazy" decoding="async">';}
+ function caption({f}){return '<small><bdi>'+esc(f.time)+'</bdi></small><h4>'+esc(f.titles[i])+'</h4><p>'+esc(f.desc[i])+'</p>';}
+ return '<section class="c13-fraud-companion" aria-label="'+esc(c[0])+'"><div class="c13-feature"><figure>'+picture(entries[0])+'</figure><div class="c13-story"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3>'+caption(entries[0])+'<a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[3])+'</a></div></div><details><summary>'+esc(c[2])+'</summary><div class="c13-extra-frames">'+entries.slice(1).map(e=>'<figure>'+picture(e)+'<figcaption>'+caption(e)+'</figcaption></figure>').join('')+'</div><p class="c13-note">'+esc(c[4])+'</p></details></section>';
+}
+const c13FraudCss='<style id="c13-fraud-companion-css">#editorial-source-feature .c13-fraud-companion{margin:0 18px 18px;border:1px solid #c3d2e2;background:#f7fbff;border-radius:8px;overflow:hidden}#editorial-source-feature .c13-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}#editorial-source-feature .c13-fraud-companion figure{margin:0;min-width:0}#editorial-source-feature .c13-fraud-companion img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:0;margin:0}#editorial-source-feature .c13-story{padding:clamp(16px,3vw,30px);min-width:0}#editorial-source-feature .c13-story h3,#editorial-source-feature .c13-story h4,#editorial-source-feature .c13-extra-frames h4{color:#142d45;line-height:1.3;margin:8px 0}#editorial-source-feature .c13-story p,#editorial-source-feature .c13-extra-frames p,#editorial-source-feature .c13-note{color:#344c61;line-height:1.55;font-size:.95rem}#editorial-source-feature .c13-story small{color:#174b75}#editorial-source-feature .c13-story a{color:#174b75;font-weight:700;min-height:44px}#editorial-source-feature .c13-fraud-companion summary{padding:14px 18px;background:#dce9f5;color:#143b5c;cursor:pointer;font-weight:700;min-height:44px;box-sizing:border-box}#editorial-source-feature .c13-extra-frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}#editorial-source-feature .c13-extra-frames figcaption,#editorial-source-feature .c13-note{padding:10px 14px}#editorial-source-feature .c13-fraud-companion summary:focus-visible{outline:3px solid #174b75;outline-offset:-3px}@media(max-width:700px){#editorial-source-feature .c13-feature,#editorial-source-feature .c13-extra-frames{grid-template-columns:1fr}#editorial-source-feature .c13-fraud-companion{margin:0 10px 10px}}</style>';
+
 function fraudDocumentaryMarkup(route,locale,records){
  if(!fraudFrameRoutes.has(route))return '';
  const i=locales.indexOf(locale),c=fraudCopy[i],m=records.find(r=>r.id==='portfolio-3XxoBtSL2pg');if(!m)throw Error('Missing canonical N12 source');
  const panels=fraudFrames.map(f=>{const a=records.find(r=>r.id==='n12-fraud-'+f.slug);if(!a||!a.src.startsWith('/assets/recordings/'))throw Error('Missing N12 frame '+f.slug);return '<figure><img src="'+esc(a.src)+'" alt="'+esc(a['caption_'+locale])+'" width="'+a.width+'" height="'+a.height+'" loading="lazy" decoding="async"><figcaption><small><bdi>'+esc(f.time)+'</bdi> · '+esc(c[3])+'</small><h4>'+esc(f.titles[i])+'</h4><p>'+esc(f.desc[i])+'</p></figcaption></figure>';}).join('');
- return '<article class="recovered-documentary n12-documentary" data-editorial-source="n12-recovered"><header class="recovered-heading"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></header><div class="recovered-frames">'+panels+'</div><footer class="recovered-footer"><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+'</a><small>'+esc(c[5])+'</small></footer></article>';
+ return '<article class="recovered-documentary n12-documentary" data-editorial-source="n12-recovered"><header class="recovered-heading"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></header><div class="recovered-frames">'+panels+'</div><footer class="recovered-footer"><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+'</a><small>'+esc(c[5])+'</small></footer>'+c13FraudCompanion(locale,records)+'</article>';
 }
 const fraudCss='<style id="n12-documentary-css">#editorial-source-feature .n12-documentary{background:#e9f1fa;border-radius:12px}#editorial-source-feature .n12-documentary .recovered-heading small,#editorial-source-feature .n12-documentary .recovered-frames small{color:#174b75}#editorial-source-feature .n12-documentary .recovered-frames{background:#bfd0df;grid-template-columns:repeat(3,minmax(0,1fr))}#editorial-source-feature .n12-documentary .recovered-frames figure{background:#f7fbff}#editorial-source-feature .n12-documentary .recovered-footer a{background:#143b5c;color:#fff}@media(max-width:700px){#editorial-source-feature .n12-documentary .recovered-frames{grid-template-columns:1fr 1fr}#editorial-source-feature .n12-documentary .recovered-frames figure:first-child{grid-column:1/-1}}</style>';
 
@@ -295,7 +313,7 @@ export function sourceMarkup(route,locale,records){
 }
 export async function installEditorialSourceFeatures(out){
  const {records}=JSON.parse(await readFile('data/public-media.json','utf8'));
- for(const [prefix,frames] of [['c14-20220607-',recoveredFrames],['n12-fraud-',fraudFrames]])for(const f of frames){const m=records.find(r=>r.id===prefix+f.slug);if(!m)throw Error('Missing recovered frame');const bytes=await readFile(m.src.slice(1));await writeFile(path.join(out,m.src.slice(1)),bytes);}
+ for(const [prefix,frames] of [['c14-20220607-',recoveredFrames],['n12-fraud-',fraudFrames],['c13-20230209-',c13FraudFrames]])for(const f of frames){const m=records.find(r=>r.id===prefix+f.slug);if(!m)throw Error('Missing recovered frame');const bytes=await readFile(m.src.slice(1));if(createHash('sha256').update(bytes).digest('hex')!==m.sha256)throw Error('Recovered media hash mismatch: '+m.id);await writeFile(path.join(out,m.src.slice(1)),bytes);}
  await writeFile(path.join(out,'scripts','editorial-context-player.js'),playerRuntime,'utf8');
  let installed=0;
  for(const route of Object.keys(placements))for(const locale of locales){
@@ -311,7 +329,7 @@ export async function installEditorialSourceFeatures(out){
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
   }
   const insert=sourceMarkup(route,locale,records);
-  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+fraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
+  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+fraudCss+c13FraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
   await writeFile(file,html,'utf8');installed++;
  }
  console.log('EDITORIAL_SOURCE_FEATURES: '+installed+' localized route features');

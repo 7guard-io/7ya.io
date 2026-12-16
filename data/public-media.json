@@ -2182,6 +2182,102 @@
       ],
       "impact": null,
       "sha256": "5e56499ebd275e6ee6a524419e9eeb5fef79e9313784447fd0debe5186d608c7"
+    },
+    {
+      "id": "c13-20230209-0056",
+      "src": "/assets/recordings/c13-20230209-0056.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2023-02-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "הסיפור בשידור חי — פריים מהשידור",
+      "caption_he": "הסיפור בשידור חי",
+      "caption_en": "The story on air",
+      "caption_ru": "История в прямом эфире",
+      "caption_ar": "القصة على الهواء",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 · HaOlam HaBoker · archived broadcast TV-13_2023_02_09_07_40_39.mp4 · 00:56",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "9acc14ee80c19ee804373bb18e99a9bf056ec1e23ab843b7b6eb1932d8a2257c"
+    },
+    {
+      "id": "c13-20230209-0249",
+      "src": "/assets/recordings/c13-20230209-0249.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2023-02-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "מקום לקולה של הנפגעת — פריים מהשידור",
+      "caption_he": "מקום לקולה של הנפגעת",
+      "caption_en": "Space for the affected person's voice",
+      "caption_ru": "Голос пострадавшей",
+      "caption_ar": "مساحة لصوت المتضررة",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 · HaOlam HaBoker · archived broadcast TV-13_2023_02_09_07_40_39.mp4 · 02:49",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "fa04e8b4959be040f50ec3c148b9b2b74241155987cabbc29999fb0d198f23ac"
+    },
+    {
+      "id": "c13-20230209-0510",
+      "src": "/assets/recordings/c13-20230209-0510.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2023-02-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "מהבית אל השיח הציבורי — פריים מהשידור",
+      "caption_he": "מהבית אל השיח הציבורי",
+      "caption_en": "From home to public discussion",
+      "caption_ru": "Из дома в общественный диалог",
+      "caption_ar": "من المنزل إلى النقاش العام",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 · HaOlam HaBoker · archived broadcast TV-13_2023_02_09_07_40_39.mp4 · 05:10",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "370427c8c3a33291eb48d17137913c4689b540fe6d1791d3da131c328b3a7196"
     }
   ]
 }
