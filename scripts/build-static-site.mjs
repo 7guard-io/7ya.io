@@ -805,6 +805,8 @@ for(const locale of ['he','en','ru','ar']){
 console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full archive retained');
 
 await installMustWatch(output);
+const { installJourneyVisitorFirst } = await import('./journey-visitor-first-20261216.mjs');
+await installJourneyVisitorFirst(output);
 
 const deploymentMeta = {
   schema_version: 1,
