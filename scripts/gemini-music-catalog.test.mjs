@@ -13,6 +13,8 @@ for(const l of locales)test('reviewed Gemini media '+l,()=>{
  assert.doesNotMatch(h,/drive\.google|docs\.google|7bvyBbgoGXUSQNdZlhf13I|<iframe|<script/);
  assert.match(h,/7jbbLh0bQ6P7eSZ6v3JQ4Y/);
  assert.match(h,/H9tn761ou3Y/);
+ assert.equal((h.match(/class="gemini-related-video"/g)||[]).length,3);
+ for(const id of ['jRjZjpqAgEw','2HGMUN2jDwQ','R58T4DQu33w']) assert.ok(h.includes('class="gemini-related-video" href="https://www.youtube.com/watch?v='+id+'"'));
 });
 test('install on four locale routes; preserve existing content',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'7ya-gemini-test-'));

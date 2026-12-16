@@ -73,8 +73,8 @@
       "height": 360,
       "kind": "video",
       "representation": "original-publication-poster",
-      "date": null,
-      "date_type": null,
+      "date": "2022-09-22",
+      "date_type": "publication",
       "place_he": null,
       "place_en": null,
       "caption_he": "ראיון עם שלומי חסטר — מנער בסיכון ליזם חברתי",
@@ -94,7 +94,9 @@
         "starton"
       ],
       "impact": null,
-      "sha256": "b80309aa32ebfe2e0be3cb4949079ce3675442de4084c1cea6162f63ab37f307"
+      "sha256": "b80309aa32ebfe2e0be3cb4949079ce3675442de4084c1cea6162f63ab37f307",
+      "canonical_source": "https://www.youtube.com/watch?v=FyWSwDXX47A",
+      "canonical_moment_id": "M-06"
     },
     {
       "id": "police-voice",
@@ -795,8 +797,8 @@
       "height": 360,
       "kind": "video",
       "representation": "original-publication-poster",
-      "date": null,
-      "date_type": null,
+      "date": "2025-01-27",
+      "date_type": "publication",
       "place_he": null,
       "place_en": null,
       "caption_he": "Pimp My Vibe – פרק 2",

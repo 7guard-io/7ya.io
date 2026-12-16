@@ -408,7 +408,7 @@ export function humanOpening(hero,locale){
  .replace(/(<p class="mobile-home-intro">)/, '<p class="human-deck">'+esc(l[1])+'</p>$1')
  .replace(/(<\/div>)(\s*<figure class="portrait">)/,extra+'$1$2')
  .replace(/(<div class="hero-copy"(?:\s[^>]*?)?>)/,lifePremiere(locale)+'<details class="iv-deeper"><summary>'+esc(firstPerson[locale][6])+'</summary><div class="life-premiere-identity">$1')
- .replace('</figure>','</figure></div>'+recognitionPanel(locale)+montage+livingWorlds(locale)+'</details>');
+ .replace('</figure>','</figure></div></details>'+recognitionPanel(locale)+montage+livingWorlds(locale));
 }
 
 export function compactHomepage(html,locale){
