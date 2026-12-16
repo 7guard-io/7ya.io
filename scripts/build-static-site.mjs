@@ -806,6 +806,18 @@ console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full 
 
 await installMustWatch(output);
 
+// Homepage discovery: progressive disclosure, original media and deep links retained.
+await fs.copyFile(path.join(root,'styles','7ya-home-discovery-20261216.css'),path.join(output,'styles','7ya-home-discovery-20261216.css'));
+await fs.copyFile(path.join(root,'scripts','7ya-home-discovery-20261216.js'),path.join(output,'scripts','7ya-home-discovery-20261216.js'));
+for(const locale of ['he','en','ru','ar']){
+ const file=path.join(output,locale==='he'?'':locale,'index.html');
+ const html=await fs.readFile(file,'utf8');
+ if(!html.includes('class="iv-premiere"'))throw Error('Homepage discovery missing premiere: '+locale);
+ await fs.writeFile(file,html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-home-discovery-20261216.css?v=1">\n</head>').replace('</body>','<script src="/scripts/7ya-home-discovery-20261216.js?v=1" defer></script>\n</body>'),'utf8');
+}
+console.log('HOME_DISCOVERY: four locales, original archive retained');
+
+
 const deploymentMeta = {
   schema_version: 1,
   artifact: '7ya-static-site',
