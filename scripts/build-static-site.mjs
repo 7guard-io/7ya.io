@@ -873,6 +873,7 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+await (await import('./context-media-20261216.mjs')).installContextMedia(output,root);
 
 const artifactFiles = await walk(output);
 const hashes = {};
