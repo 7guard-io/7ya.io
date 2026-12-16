@@ -573,7 +573,7 @@ html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
 const worldRoutes=['','media','journey','influence','starton','research','library','create'];
 // Seven visitor worlds, separate from home and the archive index.
-const visitorWorlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
+const visitorWorlds=['journey','media','music','research','starton','influence','create'];
 // Only reuse local, already published images from the corresponding public archive.
 const worldCovers=[
   '/assets/service-archive-20261208/police-archive.webp',
