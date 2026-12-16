@@ -22,7 +22,7 @@ const sources={
  podcast:{media:'podcast',publisher:'Minds in Motion · YouTube',type:2},
  children:{media:'yt-hkz2hKD3RnE',publisher:'Igor Vepretski · YouTube',type:8},
  youth:{media:'portfolio-s6aTBikwhKk',publisher:'Channel 14 · YouTube',type:2},
- fraud2:{media:'portfolio-3XxoBtSL2pg',publisher:'YouTube',type:2},
+ fraud2:{media:'portfolio-3XxoBtSL2pg',publisher:'N12 · YouTube',type:2},
  community:{media:'portfolio-5SFPoRsI7U8',publisher:'YouTube',type:8},
  dream:{media:'yt-iTIibRHEEDo',publisher:'Igor Vepretski · YouTube',type:8},
  vibe:{media:'vibe',publisher:'Igor Vepretski · YouTube',type:6},
@@ -261,6 +261,23 @@ function recoveredDocumentaryMarkup(route,locale,records){
  return '<article class="recovered-documentary" data-editorial-source="c14-recovered"><header class="recovered-heading"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></header><div class="recovered-frames">'+panels+'</div><footer class="recovered-footer"><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+'</a><small>'+esc(c[5])+'</small></footer></article>';
 }
 
+
+const fraudFrameRoutes=new Set(['media','influence','evidence']);
+const fraudFrames=[{"slug":"0012","time":"00:12","titles":["הסיפור מגיע לחדשות","The story reaches the news","История в новостях","القصة تصل إلى الأخبار"],"desc":["פתיחת הכתבה מציגה את תלונת הלקוחה על הונאה בחשבונה.","The introduction presents a customer's complaint about account fraud.","В начале сюжета представлена жалоба клиентки на мошенничество со счётом.","تعرض مقدمة التقرير شكوى عميلة بشأن احتيال في حسابها."]},{"slug":"0125","time":"01:25","titles":["לעמוד לצד המשפחה","Standing with family","Поддержка семьи","الوقوف إلى جانب العائلة"],"desc":["הראיון המשותף מביא את המקרה האישי לשיח הציבורי.","The joint interview brings a personal case into public discussion.","Совместное интервью выносит личную историю в публичное обсуждение.","تنقل المقابلة المشتركة قضية شخصية إلى النقاش العام."]},{"slug":"0425","time":"04:25","titles":["גם תגובת הבנק","The bank's response","Ответ банка","رد البنك"],"desc":["לפי תגובת הבנק המוצגת בשידור, הכסף הוחזר. זוהי תגובת הבנק כפי שדווחה, לא אימות עצמאי.","The bank's response displayed on air states that the money was returned. This is the reported response, not independent verification.","В показанном в эфире ответе банк сообщил о возврате денег; это позиция банка, а не независимая проверка.","يفيد رد البنك المعروض في البث بإعادة الأموال؛ وهو رد منقول وليس تحققاً مستقلاً."]}];
+const fraudCopy=[
+ ['חדשות 12 · מהדורה ראשונה','כשסיפור משפחתי הופך לעניין ציבורי','שלושה פריימים מהקלטת הכתבה: התלונה, הראיון ותגובת הבנק.','פריים מהשידור','לכתבה המלאה','הזמנים לפי עותק הארכיון; הכיתובים אינם תמלול. מועד השידור המדויק טרם אומת.'],
+ ['N12 · First Edition','When a family story becomes a public concern','Three frames from the archived report: the complaint, the interview and the bank’s response.','Broadcast frame','Full report','Offsets refer to the archive copy; captions are not a transcript. Exact broadcast date not yet verified.'],
+ ['N12 · Первый выпуск','Когда семейная история становится общественным вопросом','Три кадра архивного репортажа: жалоба, интервью и ответ банка.','Кадр эфира','Полный репортаж','Время по архивной копии; подписи не являются стенограммой. Точная дата эфира не подтверждена.'],
+ ['أخبار 12 · النشرة الأولى','حين تصبح قصة عائلية قضية عامة','ثلاث لقطات من التقرير الأرشيفي: الشكوى والمقابلة ورد البنك.','لقطة من البث','التقرير الكامل','الأوقات حسب النسخة الأرشيفية؛ العناوين ليست تفريغاً. لم يتحقق تاريخ البث الدقيق بعد.']
+];
+function fraudDocumentaryMarkup(route,locale,records){
+ if(!fraudFrameRoutes.has(route))return '';
+ const i=locales.indexOf(locale),c=fraudCopy[i],m=records.find(r=>r.id==='portfolio-3XxoBtSL2pg');if(!m)throw Error('Missing canonical N12 source');
+ const panels=fraudFrames.map(f=>{const a=records.find(r=>r.id==='n12-fraud-'+f.slug);if(!a||!a.src.startsWith('/assets/recordings/'))throw Error('Missing N12 frame '+f.slug);return '<figure><img src="'+esc(a.src)+'" alt="'+esc(a['caption_'+locale])+'" width="'+a.width+'" height="'+a.height+'" loading="lazy" decoding="async"><figcaption><small><bdi>'+esc(f.time)+'</bdi> · '+esc(c[3])+'</small><h4>'+esc(f.titles[i])+'</h4><p>'+esc(f.desc[i])+'</p></figcaption></figure>';}).join('');
+ return '<article class="recovered-documentary n12-documentary" data-editorial-source="n12-recovered"><header class="recovered-heading"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></header><div class="recovered-frames">'+panels+'</div><footer class="recovered-footer"><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(c[4])+'</a><small>'+esc(c[5])+'</small></footer></article>';
+}
+const fraudCss='<style id="n12-documentary-css">#editorial-source-feature .n12-documentary{background:#e9f1fa;border-radius:12px}#editorial-source-feature .n12-documentary .recovered-heading small,#editorial-source-feature .n12-documentary .recovered-frames small{color:#174b75}#editorial-source-feature .n12-documentary .recovered-frames{background:#bfd0df;grid-template-columns:repeat(3,minmax(0,1fr))}#editorial-source-feature .n12-documentary .recovered-frames figure{background:#f7fbff}#editorial-source-feature .n12-documentary .recovered-footer a{background:#143b5c;color:#fff}@media(max-width:700px){#editorial-source-feature .n12-documentary .recovered-frames{grid-template-columns:1fr 1fr}#editorial-source-feature .n12-documentary .recovered-frames figure:first-child{grid-column:1/-1}}</style>';
+
 export function sourceMarkup(route,locale,records){
  const i=locales.indexOf(locale),l=labels[i],prefix=i===0?'':'/'+locale;
  const ordered=broadcastLeadRoutes.has(route)&&placements[route].includes("tv")?["tv",...placements[route].filter(key=>key!=="tv")]:placements[route];
@@ -274,11 +291,11 @@ export function sourceMarkup(route,locale,records){
   const quote=s.quote?'<small>'+esc(l[3])+'</small><blockquote lang="'+s.lang+'" dir="auto" cite="'+esc(url)+'">'+esc(s.quote)+'</blockquote>':'';
   return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+(narrativeContext[key]?'<p class="editorial-narrative">'+esc(narrativeContext[key][i])+'</p>':'')+contextualVideo(m,locale,title)+(key==='tv'?tvCompanions(locale,m):'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
  }).join('');
- return '<aside id="editorial-source-feature" data-layout="'+(['','journey','igor-vepretski','starton','research'].includes(route)?'lead':'grid')+'" aria-labelledby="editorial-source-title"><h2 id="editorial-source-title">'+esc(l[0])+'</h2><div class="source-spread">'+cards+recoveredDocumentaryMarkup(route,locale,records)+'</div><div class="source-index"><a href="'+prefix+'/articles/">'+esc(l[5])+' &#8599;</a></div></aside>';
+ return '<aside id="editorial-source-feature" data-layout="'+(['','journey','igor-vepretski','starton','research'].includes(route)?'lead':'grid')+'" aria-labelledby="editorial-source-title"><h2 id="editorial-source-title">'+esc(l[0])+'</h2><div class="source-spread">'+cards+recoveredDocumentaryMarkup(route,locale,records)+fraudDocumentaryMarkup(route,locale,records)+'</div><div class="source-index"><a href="'+prefix+'/articles/">'+esc(l[5])+' &#8599;</a></div></aside>';
 }
 export async function installEditorialSourceFeatures(out){
  const {records}=JSON.parse(await readFile('data/public-media.json','utf8'));
- for(const f of recoveredFrames){const m=records.find(r=>r.id==='c14-20220607-'+f.slug);if(!m)throw Error('Missing recovered frame');const bytes=await readFile(m.src.slice(1));await writeFile(path.join(out,m.src.slice(1)),bytes);}
+ for(const [prefix,frames] of [['c14-20220607-',recoveredFrames],['n12-fraud-',fraudFrames]])for(const f of frames){const m=records.find(r=>r.id===prefix+f.slug);if(!m)throw Error('Missing recovered frame');const bytes=await readFile(m.src.slice(1));await writeFile(path.join(out,m.src.slice(1)),bytes);}
  await writeFile(path.join(out,'scripts','editorial-context-player.js'),playerRuntime,'utf8');
  let installed=0;
  for(const route of Object.keys(placements))for(const locale of locales){
@@ -294,7 +311,7 @@ export async function installEditorialSourceFeatures(out){
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
   }
   const insert=sourceMarkup(route,locale,records);
-  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
+  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+fraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
   await writeFile(file,html,'utf8');installed++;
  }
  console.log('EDITORIAL_SOURCE_FEATURES: '+installed+' localized route features');
