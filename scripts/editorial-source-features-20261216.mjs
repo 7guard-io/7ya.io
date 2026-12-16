@@ -306,7 +306,7 @@ export function sourceMarkup(route,locale,records){
   const url=s.url||m.source,title=s.titles?.[i]||m['caption_'+locale];
   if(!title||!url.startsWith('https://'))throw Error('Invalid editorial source '+key);
   const image=m?'<img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale]||title)+'" loading="lazy" decoding="async" width="'+m.width+'" height="'+m.height+'">':'';
-  const quote=s.quote?'<small>'+esc(l[3])+'</small><blockquote lang="'+s.lang+'" dir="auto" cite="'+esc(url)+'">'+esc(s.quote)+'</blockquote>':'';
+  const quote=s.quote&&(key!=='father'||locale==='he')?'<small>'+esc(l[3])+'</small><blockquote lang="'+s.lang+'" dir="auto" cite="'+esc(url)+'">'+esc(s.quote)+'</blockquote>':'';
   return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+(narrativeContext[key]?'<p class="editorial-narrative">'+esc(narrativeContext[key][i])+'</p>':'')+contextualVideo(m,locale,title)+(key==='tv'?tvCompanions(locale,m):'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
  }).join('');
  return '<aside id="editorial-source-feature" data-layout="'+(['','journey','igor-vepretski','starton','research'].includes(route)?'lead':'grid')+'" aria-labelledby="editorial-source-title"><h2 id="editorial-source-title">'+esc(l[0])+'</h2><div class="source-spread">'+cards+recoveredDocumentaryMarkup(route,locale,records)+fraudDocumentaryMarkup(route,locale,records)+'</div><div class="source-index"><a href="'+prefix+'/articles/">'+esc(l[5])+' &#8599;</a></div></aside>';
@@ -319,6 +319,7 @@ export async function installEditorialSourceFeatures(out){
  for(const route of Object.keys(placements))for(const locale of locales){
   const file=path.join(out,locale==='he'?'':locale,route,'index.html');
   let html=await readFile(file,'utf8');
+  if(route==='starton'&&locale!=='he')html=html.replaceAll('לתמיכה ב־StartOn',{en:'Support StartOn',ru:'Поддержать StartOn',ar:'ادعم StartOn'}[locale]);
   const main=html.match(/(<main\b[^>]*>)([\s\S]*?)<\/main>/i);
   if(!main)throw Error('Editorial source placement: no main '+file);
   const children=topLevelChildren(main[2]);
