@@ -4,10 +4,10 @@ import path from 'node:path';
 import {topLevelChildren} from './compact-personal-experience.mjs';
 const locales=['he','en','ru','ar'];
 const labels=[
- ['מן המקורות','כתבה','ראיון מצולם','ציטוט במקור','למקור המלא','לכל הכתבות והראיונות'],
- ['From the sources','Press','Recorded interview','Original-language excerpt','Full source','All press and interviews'],
- ['Из первоисточников','Публикация','Видеоинтервью','Цитата на языке оригинала','Первоисточник','Все публикации и интервью'],
- ['من المصادر','مقال','مقابلة مصورة','اقتباس باللغة الأصلية','المصدر الكامل','جميع المقالات والمقابلات']
+ ['מן המקורות','כתבה','ראיון מצולם','ציטוט במקור','למקור המלא','לכל הכתבות והראיונות','יצירה מקורית'],
+ ['From the sources','Press','Recorded interview','Original-language excerpt','Full source','All press and interviews','Original work'],
+ ['Из первоисточников','Публикация','Видеоинтервью','Цитата на языке оригинала','Первоисточник','Все публикации и интервью','Оригинальная работа'],
+ ['من المصادر','مقال','مقابلة مصورة','اقتباس باللغة الأصلية','المصدر الكامل','جميع المقالات والمقابلات','عمل أصلي']
 ];
 const sources={
  holon:{publisher:'mynet Holon',date:'2022-05-13',url:'https://holon.mynet.co.il/local_news/article/hjxqegkiq',media:'legacy-holon-newspaper-cover',type:1,titles:['בחזרה לג׳סי כהן','Returning to Jesse Cohen','Возвращение в Джесси Коэн','العودة إلى جيسي كوهين'],quote:'אני לא האמנתי בעצמי אבל מישהו האמין בי',lang:'he'},
@@ -21,8 +21,8 @@ const sources={
  research:{media:'research-conversation',publisher:'Minds in Motion · YouTube',type:2},
  radio:{media:'radio',publisher:'103FM · YouTube',type:2},
  mindset:{media:'interview-nx',publisher:'YouTube',type:2},
- music:{media:'music-bizzi',publisher:'YouTube',type:2,titles:['BIZZI · עם NAWAN','BIZZI · with NAWAN','BIZZI · с NAWAN','BIZZI · مع NAWAN']},
- joy:{media:'yt-sJhjAUaNF20',publisher:'YouTube',type:2,titles:['Joy-Stick · יצירה מקורית','Joy-Stick · original work','Joy-Stick · оригинальная работа','Joy-Stick · عمل أصلي']}
+ music:{media:'music-bizzi',publisher:'YouTube',type:6,titles:['BIZZI · עם NAWAN','BIZZI · with NAWAN','BIZZI · с NAWAN','BIZZI · مع NAWAN']},
+ joy:{media:'yt-sJhjAUaNF20',publisher:'YouTube',type:6,titles:['Joy-Stick · יצירה מקורית','Joy-Stick · original work','Joy-Stick · оригинальная работа','Joy-Stick · عمل أصلي']}
 };
 // A different editorial pairing for each visitor-facing route, not a random quote wall.
 export const placements={
