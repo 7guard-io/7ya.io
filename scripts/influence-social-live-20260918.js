@@ -12,7 +12,16 @@ const copy={
 const c=copy||{media:'Original media',owned:'Owned',external:'External',record:'Record',undated:'Date unresolved',source:'Open source ↗',fallback:'The social corpus is unavailable right now.',original:'Original source record.'};
 const hasHebrew=value=>/[\u0590-\u05ff]/u.test(String(value||''));
 const locale=lang==='he'?'he-IL':lang==='ru'?'ru-RU':lang==='ar'?'ar':'en-US';
-let items=[],filter='all';
+let items=[],filter='all',limit=12,loaded=false;
+const pagingCopy={he:['עוד פרסומים','מוצגים','מתוך','פיד חברתי'],en:['Show more posts','Showing','of','Social feed'],ru:['Ещё публикации','Показано','из','Социальная лента'],ar:['عرض المزيد','عرض','من','المنشورات الاجتماعية']}[lang]||['Show more posts','Showing','of','Social feed'];
+const pager=document.createElement('div');pager.className='live-social-pager';
+pager.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:16px 0';
+const progress=document.createElement('span');progress.setAttribute('role','status');progress.setAttribute('aria-live','polite');
+const more=document.createElement('button');more.type='button';more.textContent=pagingCopy[0];more.setAttribute('aria-controls','liveSocialGrid');more.style.cssText='font:inherit;min-height:44px;padding:8px 18px;cursor:pointer;border:1px solid currentColor;border-radius:6px;color:inherit;background:transparent';
+pager.append(progress,more);grid.after(pager);pager.hidden=true;pager.style.display='none';
+const toolbar=buttons[0]?.parentElement;
+for(const network of ['TikTok','Spotify']){if(toolbar&&!buttons.some(b=>b.dataset.liveFilter===network)){const b=document.createElement('button');b.type='button';b.dataset.liveFilter=network;b.textContent=network;toolbar.append(b);buttons.push(b);}}
+const platforms=buttons.map(b=>b.dataset.liveFilter).filter(k=>!['all','owned','external','comments'].includes(k));
 function renderPlatforms(platforms){
  if(!platformList||!Array.isArray(platforms)||!platforms.length)return;
  const fragment=document.createDocumentFragment();
@@ -27,15 +36,18 @@ function renderPlatforms(platforms){
 }
 const metricLabels={views:'views',reach:'reach',likes:'likes',reactions:'reactions',comments:'comments',shares:'shares',saves:'saves',interactions:'interactions'};
 const metricText=(m={})=>Object.entries(metricLabels).filter(([k])=>m[k]!=null).map(([k,l])=>[l,m[k]]);
-function matches(i){
- const q=(search?.value||'').trim().toLowerCase();
- const hay=[i.title,i.summary,i.platform,i.theme,i.kind,...(i.audience_reactions||[])].join(' ').toLowerCase();
- if(q&&!hay.includes(q))return false;
- if(filter==='Facebook'||filter==='Instagram')return i.platform===filter;
- if(filter==='owned')return i.owned===true;
- if(filter==='external')return i.owned===false;
- if(filter==='comments')return (i.audience_reactions||[]).length>0||(i.metrics?.comments||0)>0;
- return true;
+function matchingSocialRecords(records,query,filter,platforms){
+ const q=String(query||'').trim().toLowerCase();
+ return records.filter(i=>{
+  if(!i||i.archive_only===true||i.political===true)return false;
+  const hay=[i.title,i.summary,i.platform,i.theme,i.kind,...(Array.isArray(i.audience_reactions)?i.audience_reactions:[])].join(' ').toLowerCase();
+  if(q&&!hay.includes(q))return false;
+  if(platforms.includes(filter))return i.platform===filter;
+  if(filter==='owned')return i.owned===true;
+  if(filter==='external')return i.owned===false;
+  if(filter==='comments')return (Array.isArray(i.audience_reactions)&&i.audience_reactions.length>0)||(i.metrics?.comments||0)>0;
+  return filter==='all';
+ });
 }
 function card(i){
  const a=document.createElement('a');a.className='live-social-item'+(i.featured?' featured':'')+(i.archive_only?' archive':'');a.href=i.url||'#';a.target='_blank';a.rel='noreferrer';
@@ -48,7 +60,22 @@ function card(i){
  const foot=document.createElement('div');foot.className='live-social-foot';const source=document.createElement('span');source.textContent=i.metric_source||i.kind||'source-linked';const open=document.createElement('b');open.textContent=c.source;foot.append(source,open);a.append(foot);
  return a;
 }
-function render(){grid.replaceChildren();const visible=items.filter(matches);visible.forEach(i=>grid.append(card(i)));if(count)count.textContent=visible.length.toLocaleString(locale);if(empty)empty.hidden=visible.length>0}
-buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.liveFilter;render()}));search?.addEventListener('input',render);
-fetch('/knowledge/social-corpus-20260918.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('feed');return r.json()}).then(d=>{renderPlatforms(d.platforms);items=Array.isArray(d.moments)?d.moments:[];render()}).catch(()=>{const fallbackCount=grid.children.length;if(count)count.textContent=fallbackCount?Number(fallbackCount).toLocaleString(locale):'—';if(empty){empty.hidden=fallbackCount>0;empty.textContent=c.fallback}});
+function render(append=false){
+ if(!loaded)return;
+ const visible=matchingSocialRecords(items,search?.value,filter,platforms);
+ const start=append?grid.children.length:0;
+ if(!append)grid.replaceChildren();
+ const page=visible.slice(start,limit);
+ const frag=document.createDocumentFragment();page.forEach(i=>frag.append(card(i)));const first=frag.firstElementChild;grid.append(frag);
+ if(count)count.textContent=visible.length.toLocaleString(locale);
+ if(empty)empty.hidden=visible.length>0;
+ progress.textContent=pagingCopy[1]+' '+Math.min(limit,visible.length).toLocaleString(locale)+' '+pagingCopy[2]+' '+visible.length.toLocaleString(locale);
+ pager.hidden=visible.length===0;pager.style.display=visible.length?'flex':'none';
+ more.hidden=limit>=visible.length;
+ if(append&&first)first.focus({preventScroll:false});
+}
+for(const b of buttons){b.setAttribute('aria-pressed',String(b.dataset.liveFilter===filter));b.addEventListener('click',()=>{if(!loaded)return;buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});filter=b.dataset.liveFilter;limit=12;render()})}
+search?.addEventListener('input',()=>{limit=12;render()});
+more.addEventListener('click',()=>{limit+=12;render(true)});
+fetch('/knowledge/social-corpus-20260918.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('feed');return r.json()}).then(d=>{renderPlatforms(d.platforms);items=Array.isArray(d.moments)?d.moments:[];loaded=true;render()}).catch(()=>{if(search)search.disabled=true;buttons.forEach(b=>b.disabled=true);const fallbackCount=grid.children.length;if(count)count.textContent=fallbackCount?Number(fallbackCount).toLocaleString(locale):'—';if(empty){empty.hidden=fallbackCount>0;empty.textContent=c.fallback}});
 })();
