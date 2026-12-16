@@ -683,7 +683,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
     const reach=latest?{reach:latest.reach,as_of:latest.as_of}:reachObservation(r.url);
     const reachLine=reach?'<p class="me-reach">'+fmt.format(reach.reach)+' '+reachLabels[locale]+' · <time dir="ltr">'+reach.as_of+'</time></p>':'';
     const engagement='<dl class="me-engagement" data-me-engagement style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:.6rem 0">'+responseKeys.flatMap((key,j)=>Number.isSafeInteger(metrics[key])&&metrics[key]>=0?['<div style="border:1px solid currentColor;border-radius:7px;padding:5px;min-width:0"><dt style="font-size:.8em">'+esc(engagementLabels[locale][j])+'</dt><dd style="margin:0;font-weight:700"><bdi>'+fmt.format(metrics[key])+'</bdi></dd></div>']:[]).join('')+'</dl>';
-    const cover=hero?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
+    const cover=Object.hasOwn(feature,r.id)?'<figure><img src="/assets/'+feature[r.id]+'" loading="lazy" alt="'+title+'" decoding="async" width="480" height="270"><figcaption>'+t[16]+'</figcaption></figure>':'';
     return '<article data-social-item="'+r.id+'" data-me-platform="'+esc(r.platform)+'"'+(hero?'':' class="me-native-card"')+'>'+cover+'<div class="me-copy">'+
       '<small><bdi dir="ltr">'+esc(r.publisher)+'</bdi> · <time dir="ltr">'+r.date+'</time></small>'+
       '<h4 dir="auto">'+title+'</h4>'+(caption?'<p>'+caption+'</p>':'')+engagement+'<small>'+esc(latest?.source??r.source)+' · <time dir="ltr">'+esc(latest?.as_of??r.asOf)+'</time></small>'+reachLine+
@@ -706,7 +706,7 @@ export function renderMetaEdition(locale,route,items=visitorMetaEdition()){
   const link=isMedia?'influence/#impact-browser':'media/#meta-edition';
   return '<section class="meta-edition" id="meta-edition" aria-labelledby="meta-edition-title">'+
     '<div class="me-top"><h2 id="meta-edition-title">'+t[route?1:0]+'</h2><a href="'+prefix+link+'">'+t[isMedia?10:5]+(isMedia?'':' ('+fmt.format(items.length)+')')+' ↗</a></div>'+
-    finder+'<div class="me-grid">'+leads+'</div>'+featuredResponses+groups+'<small>'+({he:'מהדורת בסיס: ',en:'Base edition: ',ru:'Базовый выпуск: ',ar:'الإصدار الأساسي: '})[locale]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool · <a href="/api/meta-public.json">Meta JSON ↗</a></small></section>';
+    finder+'<div class="me-grid">'+leads+'</div>'+featuredResponses+groups+'<small>'+({he:'מהדורת בסיס: ',en:'Base edition: ',ru:'Базовый выпуск: ',ar:'الإصدار الأساسي: '})[locale]+'<time dir="ltr">'+edition.asOf+'</time> · Metricool</small></section>';
 }
 
 // Insert into the final visible page after route composition, outside the folded archive.
