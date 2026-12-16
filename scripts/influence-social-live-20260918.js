@@ -78,4 +78,41 @@ for(const b of buttons){b.setAttribute('aria-pressed',String(b.dataset.liveFilte
 search?.addEventListener('input',()=>{limit=12;render()});
 more.addEventListener('click',()=>{limit+=12;render(true)});
 fetch('/knowledge/social-corpus-20260918.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('feed');return r.json()}).then(d=>{renderPlatforms(d.platforms);items=Array.isArray(d.moments)?d.moments:[];loaded=true;render()}).catch(()=>{if(search)search.disabled=true;buttons.forEach(b=>b.disabled=true);const fallbackCount=grid.children.length;if(count)count.textContent=fallbackCount?Number(fallbackCount).toLocaleString(locale):'—';if(empty){empty.hidden=fallbackCount>0;empty.textContent=c.fallback}});
+
+/* Keep the complete source archive reachable without making visitors scroll through every exhibit. */
+function installInfluenceCollections(){
+ const main=grid.closest('main');if(!main||main.dataset.influenceCollections)return;
+ const labels={he:['בחרו אוסף','פתחו את האוסף','סגירת האוסף'],en:['Explore the collections','Open collection','Close collection'],ru:['Выберите коллекцию','Открыть коллекцию','Закрыть коллекцию'],ar:['استكشف المجموعات','افتح المجموعة','أغلق المجموعة']}[lang]||['Explore the collections','Open collection','Close collection'];
+ const ids=['editorial-source-feature','original-facebook-gallery','impact-voices','original-standouts-gallery','original-influence-gallery','public-impact','publication-atlas','generative-canon','digital-corkboard','social-impact-timeline','music-archive','public-channels','archive'];
+ const sections=[...main.children].filter(e=>ids.includes(e.id)||e.matches('section.seven-route-editorial,section.impact-snapshots,section.influence-layers,section.proof'));
+ if(!sections.length)return;
+ main.dataset.influenceCollections='true';
+ const style=document.createElement('style');style.textContent='.iv-collection-panel{max-width:1120px;margin:12px auto;padding:0 12px;box-sizing:border-box}.iv-collection-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 16px;text-align:start;font:inherit;font-weight:700;cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px}.iv-collection-button:focus-visible{outline:3px solid #e9a65c;outline-offset:3px}.iv-collection-button[aria-expanded=true]{border-color:#e9a65c}.iv-collection-closed{display:none!important}.iv-collection-index{max-width:1120px;margin:16px auto;padding:16px;box-sizing:border-box;border:1px solid #777;border-radius:12px}.iv-collection-index h2{margin:0 0 12px;font-size:1.4rem}.iv-collection-index div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.iv-collection-index a{display:flex;align-items:center;min-height:44px;padding:8px;border:1px solid #777;border-radius:6px;text-decoration:none;color:inherit}.iv-collection-index a:focus-visible{outline:3px solid #e9a65c;outline-offset:3px}@media print{.iv-collection-closed{display:revert!important}.iv-collection-panel,.iv-collection-index{display:none!important}}';document.head.append(style);
+ const index=document.createElement('nav');index.className='iv-collection-index';index.setAttribute('aria-label',labels[0]);const heading=document.createElement('h2');heading.textContent=labels[0];const links=document.createElement('div');index.append(heading,links);
+ const hero=main.querySelector(':scope > .influence-hero');if(hero)hero.after(index);else main.prepend(index);
+ const controls=[];
+ function open(control,expanded){control.button.setAttribute('aria-expanded',String(expanded));control.target.classList.toggle('iv-collection-closed',!expanded);control.indicator.textContent=expanded?'−':'+';}
+ for(const [i,target] of sections.entries()){
+  if(!target.id)target.id='influence-collection-'+i;
+  const title=target.querySelector('h2,h3')?.textContent?.trim()||target.id;
+  const panel=document.createElement('div');panel.className='iv-collection-panel';
+  const button=document.createElement('button');button.type='button';button.className='iv-collection-button';button.setAttribute('aria-controls',target.id);button.setAttribute('aria-label',title);
+  const name=document.createElement('span');name.textContent=title;
+  const indicator=document.createElement('span');indicator.setAttribute('aria-hidden','true');button.append(name,indicator);panel.append(button);target.before(panel);
+  const control={target,button,indicator,panel};controls.push(control);open(control,false);
+  button.addEventListener('click',()=>open(control,button.getAttribute('aria-expanded')!=='true'));
+  const a=document.createElement('a');a.href='#'+target.id;a.textContent=title;links.append(a);
+ }
+ function revealHash(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+  if(!id)return;const target=document.getElementById(id);if(!target)return;
+  for(const control of controls)if(control.target===target||control.target.contains(target))open(control,true);
+ }
+ // An ordinary fragment link, including one into a nested archive, must open its containing collection.
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a)return;let id;try{id=decodeURIComponent(a.getAttribute('href').slice(1))}catch{return}const t=document.getElementById(id);if(t)for(const control of controls)if(control.target===t||control.target.contains(t))open(control,true);});
+ window.addEventListener('hashchange',()=>{revealHash();const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:'start'});});
+ revealHash();if(location.hash)requestAnimationFrame(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'})}catch{}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installInfluenceCollections,{once:true});else installInfluenceCollections();
+
 })();
