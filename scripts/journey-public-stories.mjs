@@ -117,7 +117,7 @@ export async function installJourneyPublicStories(output){
   const [own,press,external,shared,continueLabel,recordingLabel,musicLabel,pressLabel,pubLabel]=sourceLabels[i];
   const types=[own,press,external,shared];
   const prefix=lang==='he'?'':'/'+lang;
-  const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/influence/#music-archive',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
+  const links=[[prefix+'/media/#recordings',recordingLabel],[prefix+'/music/',musicLabel],[prefix+'/articles/#press-archive',pressLabel]].map(([url,title])=>`<a href="${url}">${esc(title)} <span aria-hidden="true">↗</span></a>`).join('');
   const [play,close]=playerLabels[i];
   const cards=edition.map(([id,url,img,w,h,source,date,action,t,d])=>{
     const title=esc(t[i]);
