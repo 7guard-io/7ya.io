@@ -1987,6 +1987,105 @@
       ],
       "impact": null,
       "sha256": "f73f4910b5f14edc700feccf5e43cb037ec69f8bcfed38e3fb5163c589c7c25d"
+    },
+    {
+      "id": "c14-20220607-0025",
+      "src": "/assets/recordings/c14-20220607-0025.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2022-06-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "באולפן — פריים מקורי מהשידור",
+      "caption_he": "באולפן · פריים מהשידור",
+      "caption_en": "In the studio · broadcast frame",
+      "caption_ru": "В студии · кадр эфира",
+      "caption_ar": "في الاستوديو · لقطة من البث",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 · Israel HaBoker · restored from archival broadcast copy; offset 00:25 in archival copy",
+      "tags": [
+        "jersey",
+        "starton",
+        "broadcast"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "8ab3d2c1f13514978b0df51a8405517ee7315948007a54b7a94a3d5ddbfac2c6"
+    },
+    {
+      "id": "c14-20220607-0330",
+      "src": "/assets/recordings/c14-20220607-0330.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2022-06-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "טכנולוגיה כמקום מפגש — פריים מקורי מהשידור",
+      "caption_he": "טכנולוגיה כמקום מפגש · פריים מהשידור",
+      "caption_en": "Technology as a meeting place · broadcast frame",
+      "caption_ru": "Технологии как место встречи · кадр эфира",
+      "caption_ar": "التكنولوجيا مساحة للقاء · لقطة من البث",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 · Israel HaBoker · restored from archival broadcast copy; offset 03:30 in archival copy",
+      "tags": [
+        "jersey",
+        "starton",
+        "broadcast"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "62811156db60a68de4fd37e7ab1cb07548fa8bda595cfb350e2a8fa313155731"
+    },
+    {
+      "id": "c14-20220607-0435",
+      "src": "/assets/recordings/c14-20220607-0435.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2022-06-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "עשייה אנושית — פריים מקורי מהשידור",
+      "caption_he": "עשייה אנושית · פריים מהשידור",
+      "caption_en": "Human action · broadcast frame",
+      "caption_ru": "Человеческое действие · кадр эфира",
+      "caption_ar": "العمل الإنساني · لقطة من البث",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 · Israel HaBoker · restored from archival broadcast copy; offset 04:35 in archival copy",
+      "tags": [
+        "jersey",
+        "starton",
+        "broadcast"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "a065760e5bd26706dc503c6d4b4119906c7447df3886cc12cfd6794b7963617c"
     }
   ]
 }
