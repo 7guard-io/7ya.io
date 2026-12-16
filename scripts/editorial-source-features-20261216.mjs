@@ -11,6 +11,8 @@ const labels=[
  ['من المصادر','مقال','مقابلة مصورة','اقتباس باللغة الأصلية','المصدر الكامل','جميع المقالات والمقابلات','عمل أصلي','مقال رأي شخصي','مقطع فيديو أصلي']
 ];
 const sources={
+ nrg:{"publisher":"NRG / מקור ראשון · רגב גולדמן","date":"2011-04-26","url":"https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html","type":1,"titles":["כנגד כל הסיכויים: סיפורו של הילד המוכה שהפך לחייל מצטיין","Against all odds: the story of an abused child who became an outstanding soldier","Вопреки всему: история ребёнка, пережившего насилие и ставшего отличившимся солдатом","رغم كل الصعاب: قصة طفل تعرّض للعنف وأصبح جندياً متميزاً"]},
+ maakav:{"publisher":"מעקב · דים אמור","date":"2023-07-25","url":"https://maakav.org.il/2023/07/25/איגור-ופרצקי-אבא-מושלם-כיצד-לגדל-גיבור/","type":1,"titles":["איגור ופרצקי, אבא מושלם! כיצד לגדל גיבור ואדם אשר יעזור לחלש?","Igor Vepretski: raising a child who helps the vulnerable","Игорь Вепрецкий: как воспитать человека, который помогает слабым","إيغور فيبريتسكي: كيف نربي إنساناً يساعد الضعفاء"]},
  president:{"media":"starton-president-meeting","publisher":"StartOn · original project archive","url":"https://www.izi.co.il/site/starton","type":8,"titles":["מרעיון להצגת המיזם בבית הנשיא","From an idea to a presentation at the President’s Residence","От идеи до презентации в резиденции президента","من فكرة إلى عرض المبادرة في مقر الرئيس"]},
  facebookStarton:{"media":"yt-cRdXv2txHwA","publisher":"Igor Vepretski · Facebook","date":"2026-12-14","url":"https://facebook.com/1154042590758814/posts/1154023744094032","type":8,"titles":["יזמות חברתית: מהסיפור לכלי מעשי","Social entrepreneurship: from story to practical tools","Социальное предпринимательство: от истории к практике","الريادة الاجتماعية: من القصة إلى الأدوات العملية"]},
  excel:{"media":"music-excel","publisher":"Ron Nesher × Ido Vepretski · YouTube","type":6,"titles":["מת על אקסל — שיתוף פעולה מוזיקלי","Met Al Excel — a musical collaboration","Met Al Excel — музыкальное сотрудничество","Met Al Excel — تعاون موسيقي"]},
@@ -44,51 +46,19 @@ const sources={
 };
 // A different editorial pairing for each visitor-facing route, not a random quote wall.
 export const placements={
-  "": [
-    "holonVision",
-    "tv",
-    "personal"
-  ],
-  "journey": [
-    "holon",
-    "tv",
-    "roots"
-  ],
-  "history": [
-    "roots",
-    "blog",
-    "holon"
-  ],
-  "igor-vepretski": [
-    "father",
-    "mindset",
-    "dream"
-  ],
-  "media": [
-    "tv",
-    "fraud",
-    "radio"
-  ],
-  "articles": [
-    "education",
-    "screens",
-    "optimist"
-  ],
-  "starton": [
-    "tv",
-    "president",
-    "facebookStarton"
-  ],
+  "": ["holonVision","tv","nrg","personal"],
+  "journey": ["nrg","holon","tv","roots"],
+  "history": ["nrg","holon","father","optimist","roots"],
+  "igor-vepretski": ["nrg","father","maakav","mindset","dream"],
+  "media": ["tv","nrg","holon","father","maakav","optimist","fraud","radio"],
+  "articles": ["nrg","holon","tv","father","maakav","optimist","education","screens","blog"],
+  "starton": ["tv","holon","nrg","president","facebookStarton"],
   "research": [
     "education",
     "research",
     "podcast"
   ],
-  "influence": [
-    "father",
-    "fraud2",
-    "community"
-  ],
+  "influence": ["father","maakav","fraud2","community"],
   "response-ai": [
     "education",
     "radio",
@@ -114,21 +84,13 @@ export const placements={
     "tempo",
     "music"
   ],
-  "evidence": [
-    "holon",
-    "tv",
-    "optimist"
-  ],
+  "evidence": ["nrg","holon","tv","father","maakav","optimist"],
   "library": [
     "screens",
     "education",
     "research"
   ],
-  "museum": [
-    "roots",
-    "president",
-    "excel"
-  ],
+  "museum": ["nrg","roots","president","excel"],
   "entity": [
     "holon",
     "tv",
@@ -169,9 +131,12 @@ function tvCompanions(locale,m){
  return '<div class="editorial-context"><small>'+esc(t[0])+'</small><p>'+esc(t[1])+'</p><blockquote lang="he" dir="rtl">גוייסו עד כה 4% מסך יעד הגיוס</blockquote><small>'+esc(t[2])+'</small><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(t[5])+'</a><a href="https://youtu.be/2EW_Rh7okEM" target="_blank" rel="noopener noreferrer">'+esc(t[3])+'</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq" target="_blank" rel="noopener noreferrer">'+esc(t[4])+'</a></div>';
 }
 const playerRuntime = `(()=>{for(const root of document.querySelectorAll('[data-editorial-video]')){const id=root.dataset.editorialVideo;if(!/^[\\w-]{11}$/.test(id))continue;const play=root.querySelector('[data-editorial-play]'),close=root.querySelector('[data-editorial-close]'),slot=root.querySelector('[data-editorial-slot]');if(!play||!close||!slot)continue;play.hidden=false;play.addEventListener('click',()=>{if(slot.firstChild)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';f.title=slot.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';slot.replaceChildren(f);slot.hidden=false;close.hidden=false;play.hidden=true;play.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',()=>{slot.replaceChildren();slot.hidden=true;close.hidden=true;play.hidden=false;play.setAttribute('aria-expanded','false');play.focus()})}})();`;
+const pressCss='<style id="editorial-press-css">#editorial-source-feature article[data-editorial-source=nrg]{background:#f4ecdc;color:#251e18;padding:clamp(16px,3vw,30px);border:1px solid #b9a58a;border-top:6px solid #9c452b;border-radius:4px;display:flex;flex-direction:column;justify-content:center}#editorial-source-feature article[data-editorial-source=nrg] h3{color:#251e18;font-size:clamp(1.35rem,3vw,2.25rem);line-height:1.15;margin-block:12px}#editorial-source-feature article[data-editorial-source=nrg] small,#editorial-source-feature article[data-editorial-source=nrg] a{color:#853c24}#editorial-source-feature article[data-editorial-source=nrg] .editorial-narrative{color:#42372e}#editorial-source-feature article[data-editorial-source=nrg] .press-year{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1;color:#853c24;letter-spacing:-.04em}#editorial-source-feature article[data-editorial-source=nrg] a:focus-visible{outline:3px solid #853c24;outline-offset:3px}@media(min-width:901px){#editorial-source-feature[data-layout=lead] article[data-editorial-source=nrg]{grid-column:span 2}}</style>';
 const playerCss='<style id="editorial-player-css">#editorial-source-feature .editorial-player button{min-height:44px;padding:8px 12px;background:#f3d4ac;color:#181818;border:0;border-radius:4px;cursor:pointer;font-weight:700}#editorial-source-feature [hidden]{display:none!important}.editorial-video-slot iframe{width:100%;aspect-ratio:16/9;border:0;margin-block:8px}.editorial-context{border-top:1px solid #51535b;padding-top:12px;margin-top:12px}.editorial-context a{display:block!important}.editorial-context p{line-height:1.55}</style>';
 
 const narrativeContext={
+ "nrg":["כתבת הפרופיל מ־2011 מתעדת בזמן אמת את המעבר מילדות קשה להצטיינות בשירות הצבאי. זהו עוגן עיתונאי מוקדם למסע החיים, שקדם בשנים לסיקור של StartOn. הכותרת והתקציר אותרו באינדקס; העמוד המקורי המלא אינו נגיש בבדיקה הנוכחית. התצלום המקורי טרם שוחזר.","The 2011 profile documented the transition from a difficult childhood to distinguished military service, years before coverage of StartOn. The headline and summary are indexed; the full original page was inaccessible during verification. The original photograph has not been recovered.","Публикация 2011 года описывает путь от трудного детства к отличиям на военной службе, задолго до освещения StartOn. Заголовок и аннотация доступны в поисковом индексе; полный оригинал при проверке недоступен. Исходное фото пока не восстановлено.","يوثق تقرير عام 2011 الانتقال من طفولة صعبة إلى التميز في الخدمة العسكرية، قبل تغطية StartOn بسنوات. العنوان والملخص متاحان في فهرس البحث؛ تعذر فتح الصفحة الأصلية كاملة أثناء التحقق. لم تُستعد الصورة الأصلية بعد."],
+ "maakav":["כתבה עצמאית בעקבות פרסום אישי על חינוך, אחריות הורית ועזרה לאחר. זו זווית נוספת לסיפור האבהות, ללא פרסום מחדש של פרטים מזהים של ילדים.","Independent coverage of a personal post about education, parental responsibility and helping others. A further perspective on fatherhood, without republishing identifying details of children.","Независимая публикация о воспитании, родительской ответственности и помощи другим. Ещё один взгляд на отцовство без повторной публикации личных данных детей.","تغطية مستقلة لمنشور شخصي عن التربية والمسؤولية الأبوية ومساعدة الآخرين. زاوية أخرى للأبوة دون إعادة نشر بيانات الأطفال الشخصية."],
   "tv": [
     "במאי 2022, הראיון הציג את המעבר מקריירה במשטרה להקמת מיזם נוער. הוא מתעד את ההחלטה ואת הכוונה, לא את השלמת הקמת המרכז.",
     "In May 2022, the interview documented the decision to leave policing and pursue a youth initiative, not a completed center.",
@@ -305,7 +270,7 @@ export function sourceMarkup(route,locale,records){
   if(key==='tv'&&broadcastLeadRoutes.has(route))return broadcastLeadMarkup(m,locale);
   const url=s.url||m.source,title=s.titles?.[i]||m['caption_'+locale];
   if(!title||!url.startsWith('https://'))throw Error('Invalid editorial source '+key);
-  const image=m?'<img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale]||title)+'" loading="lazy" decoding="async" width="'+m.width+'" height="'+m.height+'">':'';
+  const image=key==='nrg'?'<div class="press-year" aria-hidden="true">2011</div>':m?'<img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale]||title)+'" loading="lazy" decoding="async" width="'+m.width+'" height="'+m.height+'">':'';
   const quote=s.quote&&(key!=='father'||locale==='he')?'<small>'+esc(l[3])+'</small><blockquote lang="'+s.lang+'" dir="auto" cite="'+esc(url)+'">'+esc(s.quote)+'</blockquote>':'';
   return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+(narrativeContext[key]?'<p class="editorial-narrative">'+esc(narrativeContext[key][i])+'</p>':'')+contextualVideo(m,locale,title)+(key==='tv'?tvCompanions(locale,m):'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
  }).join('');
@@ -335,7 +300,7 @@ export async function installEditorialSourceFeatures(out){
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
   }
   const insert=sourceMarkup(route,locale,records);
-  html=html.replace(main[0],()=>main[1]+main[2].slice(0,anchor.end)+insert+main[2].slice(anchor.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+fraudCss+c13FraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
+  html=html.replace(main[0],()=>main[1]+main[2].slice(0,anchor.end)+insert+main[2].slice(anchor.end)+'</main>').replace('</head>',css+pressCss+playerCss+broadcastLeadCss+recoveredCss+fraudCss+c13FraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
   await writeFile(file,html,'utf8');installed++;
  }
  console.log('EDITORIAL_SOURCE_FEATURES: '+installed+' localized route features');
