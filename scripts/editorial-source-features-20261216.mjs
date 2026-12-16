@@ -10,6 +10,11 @@ const labels=[
  ['من المصادر','مقال','مقابلة مصورة','اقتباس باللغة الأصلية','المصدر الكامل','جميع المقالات والمقابلات','عمل أصلي','مقال رأي شخصي','مقطع فيديو أصلي']
 ];
 const sources={
+ president:{"media":"starton-president-meeting","publisher":"StartOn · original project archive","url":"https://www.izi.co.il/site/starton","type":8,"titles":["מרעיון להצגת המיזם בבית הנשיא","From an idea to a presentation at the President’s Residence","От идеи до презентации в резиденции президента","من فكرة إلى عرض المبادرة في مقر الرئيس"]},
+ facebookStarton:{"media":"yt-cRdXv2txHwA","publisher":"Igor Vepretski · Facebook","date":"2026-12-14","url":"https://facebook.com/1154042590758814/posts/1154023744094032","type":8,"titles":["יזמות חברתית: מהסיפור לכלי מעשי","Social entrepreneurship: from story to practical tools","Социальное предпринимательство: от истории к практике","الريادة الاجتماعية: من القصة إلى الأدوات العملية"]},
+ excel:{"media":"music-excel","publisher":"Ron Nesher × Ido Vepretski · YouTube","type":6,"titles":["מת על אקסל — שיתוף פעולה מוזיקלי","Met Al Excel — a musical collaboration","Met Al Excel — музыкальное сотрудничество","Met Al Excel — تعاون موسيقي"]},
+ blog:{"publisher":"Igor Vepretski · personal blog","date":"2023-01-16","url":"https://vepretski.blogspot.com/","type":7,"titles":["ההחלטה ששינתה את חיי","The decision that changed my life","Решение, изменившее мою жизнь","القرار الذي غيّر حياتي"]},
+ tempo:{"media":"meta-vis-00319","publisher":"Igor Vepretski · Facebook","type":8,"titles":["Tempo × NAWAN — מהארכיון המקורי","Tempo × NAWAN — from the original archive","Tempo × NAWAN — из оригинального архива","Tempo × NAWAN — من الأرشيف الأصلي"]},
  screens:{publisher:'Zman Israel · Igor Vepretski',date:'2022-11-10',url:'https://www.zman.co.il/350569/',type:7,titles:['״לבן שלי אין טיקטוק!״','My son does not have TikTok!','У моего сына нет TikTok!','ابني لا يستخدم تيك توك!'],quote:'עלינו להבין שיש לנו אחריות לדעת להשתמש בהן ולשלוט על המושגים',lang:'he'},
  education:{publisher:'Zman Israel · Igor Vepretski',date:'2022-11-27',url:'https://www.zman.co.il/352289/',type:7,titles:['כללי המשחק השתנו — חינוך בעידן המודרני','The rules have changed — modern education','Правила игры изменились — современное образование','تغيرت قواعد اللعبة — التعليم الحديث'],quote:'הרשתות החברתיות הן בעצם זירות קרב על תשומת ליבם של המשתמשים',lang:'he'},
  neighborhood:{media:'neighborhood',publisher:'Igor Vepretski · YouTube',type:2},
@@ -32,7 +37,7 @@ const sources={
  fraud:{media:'channel13-interview',publisher:'Channel 13 / YouTube',type:2},
  research:{media:'research-conversation',publisher:'Minds in Motion · YouTube',type:2},
  radio:{media:'radio',publisher:'103FM · YouTube',type:2},
- mindset:{media:'interview-nx',publisher:'YouTube',type:2},
+ mindset:{media:'interview-nx',publisher:'Mindset · Shlomi Haster',date:'2022-09-20',url:'https://podcasts.apple.com/us/podcast/%D7%9E%D7%A0%D7%A2%D7%A8-%D7%91%D7%A1%D7%99%D7%9B%D7%95%D7%9F-%D7%9C%D7%99%D7%96%D7%9D-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%A4%D7%A8%D7%A7-102/id1435535145?i=1000580009381',type:2},
  music:{media:'music-bizzi',publisher:'YouTube',type:6,titles:['BIZZI · עם NAWAN','BIZZI · with NAWAN','BIZZI · с NAWAN','BIZZI · مع NAWAN']},
  joy:{media:'yt-sJhjAUaNF20',publisher:'YouTube',type:6,titles:['Joy-Stick · יצירה מקורית','Joy-Stick · original work','Joy-Stick · оригинальная работа','Joy-Stick · عمل أصلي']}
 };
@@ -50,7 +55,7 @@ export const placements={
   ],
   "history": [
     "roots",
-    "personal",
+    "blog",
     "holon"
   ],
   "igor-vepretski": [
@@ -70,8 +75,8 @@ export const placements={
   ],
   "starton": [
     "tv",
-    "optimist",
-    "youth"
+    "president",
+    "facebookStarton"
   ],
   "research": [
     "education",
@@ -99,14 +104,14 @@ export const placements={
     "dream"
   ],
   "create": [
-    "vibe",
-    "music",
+    "facebookStarton",
+    "excel",
     "joy"
   ],
   "7ya": [
     "personal",
-    "music",
-    "vibe"
+    "tempo",
+    "music"
   ],
   "evidence": [
     "holon",
@@ -120,8 +125,8 @@ export const placements={
   ],
   "museum": [
     "roots",
-    "holon",
-    "music"
+    "president",
+    "excel"
   ],
   "entity": [
     "holon",
@@ -140,7 +145,7 @@ export const placements={
   ]
 };
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const css='<style id="editorial-source-feature-css">#editorial-source-feature{box-sizing:border-box;max-width:1120px;margin:clamp(18px,4vw,46px) auto;padding:clamp(14px,3vw,28px);background:#191c21;color:#f5f2eb;border:1px solid #51535b;border-radius:12px;clear:both}#editorial-source-feature h2{margin:0 0 16px;color:#f5f2eb;font-size:clamp(1.35rem,2.6vw,2rem)}#editorial-source-feature .source-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#editorial-source-feature article{min-width:0;border-top:2px solid #e9a66e;padding-top:12px}#editorial-source-feature img{display:block;width:100%;height:clamp(110px,22vw,220px);object-fit:contain;background:#101216;border-radius:6px;margin-block:8px}#editorial-source-feature h3{font-size:1.12rem;line-height:1.35;color:#fff;margin:8px 0}#editorial-source-feature small{display:block;color:#e9a66e;line-height:1.5}#editorial-source-feature blockquote{font-size:clamp(1.05rem,2.2vw,1.55rem);line-height:1.5;margin:12px 0;padding-inline-start:12px;border-inline-start:2px solid #e9a66e;color:#fff}#editorial-source-feature a{color:#ffce99;text-decoration:underline;display:inline-block;padding:8px 0;overflow-wrap:anywhere}#editorial-source-feature .source-index{margin-top:12px;border-top:1px solid #51535b;padding-top:10px}#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:1.3fr 1fr 1fr}#editorial-source-feature[data-layout=lead] article:first-child blockquote{font-size:clamp(1.3rem,2.8vw,2rem)}@media(max-width:900px){#editorial-source-feature .source-spread,#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#editorial-source-feature .source-spread,#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:1fr}#editorial-source-feature img{height:160px}}</style>';
+const css='<style id="editorial-source-feature-css">#editorial-source-feature{box-sizing:border-box;max-width:1120px;margin:clamp(18px,4vw,46px) auto;padding:clamp(14px,3vw,28px);background:#191c21;color:#f5f2eb;border:1px solid #51535b;border-radius:12px;clear:both}#editorial-source-feature h2{margin:0 0 16px;color:#f5f2eb;font-size:clamp(1.35rem,2.6vw,2rem)}#editorial-source-feature .source-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#editorial-source-feature article{min-width:0;border-top:2px solid #e9a66e;padding-top:12px}#editorial-source-feature img{display:block;width:100%;height:clamp(110px,22vw,220px);object-fit:contain;background:#101216;border-radius:6px;margin-block:8px}#editorial-source-feature h3{font-size:1.12rem;line-height:1.35;color:#fff;margin:8px 0}#editorial-source-feature small{display:block;color:#e9a66e;line-height:1.5}#editorial-source-feature blockquote{font-size:clamp(1.05rem,2.2vw,1.55rem);line-height:1.5;margin:12px 0;padding-inline-start:12px;border-inline-start:2px solid #e9a66e;color:#fff}#editorial-source-feature a{color:#ffce99;text-decoration:underline;display:inline-block;padding:8px 0;overflow-wrap:anywhere}#editorial-source-feature .editorial-narrative{font-size:.98rem;line-height:1.65;color:#ece8df;margin:10px 0 16px}#editorial-source-feature .source-index{margin-top:12px;border-top:1px solid #51535b;padding-top:10px}#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:1.3fr 1fr 1fr}#editorial-source-feature[data-layout=lead] article:first-child blockquote{font-size:clamp(1.3rem,2.8vw,2rem)}@media(max-width:900px){#editorial-source-feature .source-spread,#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#editorial-source-feature .source-spread,#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:1fr}#editorial-source-feature img{height:160px}}</style>';
 
 // Source-linked editorial enrichment. Only the owner's archived public-post excerpt
 // is quoted here; it is NOT a transcript of the broadcaster's recording.
@@ -165,6 +170,62 @@ function tvCompanions(locale,m){
 const playerRuntime = `(()=>{for(const root of document.querySelectorAll('[data-editorial-video]')){const id=root.dataset.editorialVideo;if(!/^[\\w-]{11}$/.test(id))continue;const play=root.querySelector('[data-editorial-play]'),close=root.querySelector('[data-editorial-close]'),slot=root.querySelector('[data-editorial-slot]');if(!play||!close||!slot)continue;play.hidden=false;play.addEventListener('click',()=>{if(slot.firstChild)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';f.title=slot.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';slot.replaceChildren(f);slot.hidden=false;close.hidden=false;play.hidden=true;play.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',()=>{slot.replaceChildren();slot.hidden=true;close.hidden=true;play.hidden=false;play.setAttribute('aria-expanded','false');play.focus()})}})();`;
 const playerCss='<style id="editorial-player-css">#editorial-source-feature .editorial-player button{min-height:44px;padding:8px 12px;background:#f3d4ac;color:#181818;border:0;border-radius:4px;cursor:pointer;font-weight:700}#editorial-source-feature [hidden]{display:none!important}.editorial-video-slot iframe{width:100%;aspect-ratio:16/9;border:0;margin-block:8px}.editorial-context{border-top:1px solid #51535b;padding-top:12px;margin-top:12px}.editorial-context a{display:block!important}.editorial-context p{line-height:1.55}</style>';
 
+const narrativeContext={
+  "tv": [
+    "במאי 2022, הראיון הציג את המעבר מקריירה במשטרה להקמת מיזם נוער. הוא מתעד את ההחלטה ואת הכוונה, לא את השלמת הקמת המרכז.",
+    "In May 2022, the interview documented the decision to leave policing and pursue a youth initiative, not a completed center.",
+    "В мае 2022 года интервью зафиксировало решение уйти из полиции и создать молодёжный проект, а не открытие центра.",
+    "في مايو 2022 وثقت المقابلة قرار مغادرة الشرطة والعمل على مبادرة للشباب، وليس اكتمال إنشاء المركز."
+  ],
+  "president": [
+    "בארכיון StartOn מתועדת הצגת המיזם בבית הנשיא. זהו שלב של חשיפה וקידום הרעיון, ולא אישור למימון או לפתיחת המרכז.",
+    "StartOn’s project archive records a presentation at the President’s Residence: a milestone in introducing the idea, not evidence of funding or an opened center.",
+    "Архив StartOn фиксирует презентацию проекта в резиденции президента: этап знакомства с идеей, а не подтверждение финансирования или открытия центра.",
+    "يوثق أرشيف StartOn عرض المبادرة في مقر الرئيس: محطة لتعريف الآخرين بالفكرة، وليست دليلاً على تمويل المركز أو افتتاحه."
+  ],
+  "facebookStarton": [
+    "בפוסט המקורי מ־14 בדצמבר 2026, סרטון מהארכיון חובר לתרגיל מעשי להגדרת בעיה חברתית, בחירת פעולה ובדיקת התוצאה. כך רעיון היסטורי הופך לכלי שימושי בהווה.",
+    "The original Facebook post of 14 December 2026 connects an archival video to an exercise in defining a social problem, choosing an action and evaluating the result.",
+    "В публикации Facebook от 14 декабря 2026 года архивное видео связано с упражнением: определить социальную проблему, выбрать действие и оценить результат.",
+    "يربط منشور فيسبوك الأصلي في 14 ديسمبر 2026 فيديو أرشيفياً بتمرين لتحديد مشكلة اجتماعية واختيار إجراء وتقييم نتيجته."
+  ],
+  "blog": [
+    "בטור האישי מינואר 2023, איגור מתאר כיצד פער בגישה לכלי גיימינג וטכנולוגיה הוביל אותו לחשוב על שייכות חברתית — ומה הביא אותו לבחור במסלול חדש.",
+    "In a January 2023 personal essay, Igor describes how unequal access to gaming and technology led him to think about social belonging and choose a new path.",
+    "В личном тексте января 2023 года Игорь рассказывает, как неравный доступ к игровым технологиям привёл его к размышлениям о принадлежности и новому пути.",
+    "في مقال شخصي في يناير 2023 يصف إيغور كيف دفعه تفاوت الوصول إلى الألعاب والتكنولوجيا للتفكير في الانتماء الاجتماعي واختيار مسار جديد."
+  ],
+  "mindset": [
+    "בתיאור הפרק המקורי מ־2022, שלומי חסטר מחבר בין ילדות, תחושת שייכות, השירות הצבאי והמיזם המשלב טכנולוגיה ומנטורינג. שיחת עומק במקום כותרת קצרה.",
+    "The original 2022 episode description links childhood, belonging, military service and a venture combining technology with mentoring: a long-form companion to the short news coverage.",
+    "В описании выпуска 2022 года детство, принадлежность, военная служба и проект с технологиями и наставничеством связаны в единую историю.",
+    "يربط وصف الحلقة الأصلية من عام 2022 بين الطفولة والانتماء والخدمة العسكرية ومبادرة تجمع التكنولوجيا والإرشاد."
+  ],
+  "excel": [
+    "שיתוף הפעולה עם רון נשר מתעד צד יצירתי עצמאי של הסיפור: מעבר בין זהות מקצועית לעשייה מוזיקלית.",
+    "The collaboration with Ron Nesher documents a distinct creative side of the story, alongside professional work.",
+    "Сотрудничество с Роном Нешером отражает самостоятельную творческую сторону истории наряду с профессиональной деятельностью.",
+    "يوثق التعاون مع رون نيشر جانباً إبداعياً مستقلاً من القصة إلى جانب العمل المهني."
+  ],
+  "tempo": [
+    "הפרסום המקורי בפייסבוק משמר חיבור בין יצירת מוזיקה לבין תרבות רשת. הקישור מוביל לפרסום עצמו, לא לשחזור של האירוע.",
+    "The original Facebook publication preserves a link between music creation and online culture. The link leads to the original post, not a reconstruction.",
+    "Оригинальная публикация Facebook сохраняет связь музыкального творчества с сетевой культурой; ссылка ведёт к исходной публикации.",
+    "يحفظ منشور فيسبوك الأصلي الصلة بين صناعة الموسيقى وثقافة الإنترنت، ويقود الرابط إلى المنشور الأصلي."
+  ],
+  "fraud2": [
+    "בתיאור הסרטון המקורי מוצג מקרה הונאה שפגע באישה מבוגרת, לצד ביקורת על הטיפול שקיבלה. זהו חיבור בין הגנה על אזרחים לבין שיח תקשורתי.",
+    "The original video description discusses fraud affecting an older woman and criticizes how the case was handled, linking citizen protection to public discussion.",
+    "Описание оригинального видео рассказывает о мошенничестве против пожилой женщины и критике обращения с её случаем.",
+    "يناقش وصف الفيديو الأصلي احتيالاً تعرضت له امرأة مسنة وينتقد طريقة معالجة القضية."
+  ],
+  "father": [
+    "הכתבה בהידברות מתעדת סיפור אישי שהפך לשיח ציבורי על נוכחות הורית. הפרסום החיצוני הוא מקור בפני עצמו, ולא מדד לחשיפה בחשבון המקורי.",
+    "The Hidabroot article documents a personal story that became a public discussion of parental presence; external coverage is distinct from original-account reach.",
+    "Статья Hidabroot отражает переход личной истории в публичное обсуждение родительского присутствия; внешняя публикация не равна охвату исходного аккаунта.",
+    "يوثق مقال Hidabroot انتقال قصة شخصية إلى نقاش عام عن الحضور الأبوي؛ والتغطية الخارجية تختلف عن وصول الحساب الأصلي."
+  ]
+};
 export function sourceMarkup(route,locale,records){
  const i=locales.indexOf(locale),l=labels[i],prefix=i===0?'':'/'+locale;
  const cards=placements[route].map(key=>{
@@ -174,7 +235,7 @@ export function sourceMarkup(route,locale,records){
   if(!title||!url.startsWith('https://'))throw Error('Invalid editorial source '+key);
   const image=m?'<img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale]||title)+'" loading="lazy" decoding="async" width="'+m.width+'" height="'+m.height+'">':'';
   const quote=s.quote?'<small>'+esc(l[3])+'</small><blockquote lang="'+s.lang+'" dir="auto" cite="'+esc(url)+'">'+esc(s.quote)+'</blockquote>':'';
-  return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+contextualVideo(m,locale,title)+(key==='tv'?tvCompanions(locale,m):'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
+  return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+(narrativeContext[key]?'<p class="editorial-narrative">'+esc(narrativeContext[key][i])+'</p>':'')+contextualVideo(m,locale,title)+(key==='tv'?tvCompanions(locale,m):'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
  }).join('');
  return '<aside id="editorial-source-feature" data-layout="'+(['','journey','igor-vepretski','starton','research'].includes(route)?'lead':'grid')+'" aria-labelledby="editorial-source-title"><h2 id="editorial-source-title">'+esc(l[0])+'</h2><div class="source-spread">'+cards+'</div><div class="source-index"><a href="'+prefix+'/articles/">'+esc(l[5])+' &#8599;</a></div></aside>';
 }
