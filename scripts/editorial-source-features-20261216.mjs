@@ -324,12 +324,15 @@ export async function installEditorialSourceFeatures(out){
   const children=topLevelChildren(main[2]);
   const hero=children.find(c=>/<h1\b/i.test(main[2].slice(c.start,c.end)))||children[0];
   if(!hero)throw Error('Editorial source placement: no opening '+file);
+  const portal=route===''?children.find(c=>c.opening.includes('class="life-visitor-routes"')):null;
+  if(route===''&&!portal)throw Error('Editorial source placement: missing visitor portal '+file);
+  const anchor=portal||hero;
   for(const key of placements[route]){
    const id=sources[key].media;
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
   }
   const insert=sourceMarkup(route,locale,records);
-  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+fraudCss+c13FraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
+  html=html.replace(main[0],()=>main[1]+main[2].slice(0,anchor.end)+insert+main[2].slice(anchor.end)+'</main>').replace('</head>',css+playerCss+broadcastLeadCss+recoveredCss+fraudCss+c13FraudCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
   await writeFile(file,html,'utf8');installed++;
  }
  console.log('EDITORIAL_SOURCE_FEATURES: '+installed+' localized route features');
