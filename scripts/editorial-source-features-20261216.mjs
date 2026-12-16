@@ -45,8 +45,8 @@ export const placements={
   ],
   "journey": [
     "holon",
-    "roots",
-    "neighborhood"
+    "tv",
+    "roots"
   ],
   "history": [
     "roots",
@@ -69,9 +69,9 @@ export const placements={
     "optimist"
   ],
   "starton": [
+    "tv",
     "optimist",
-    "youth",
-    "community"
+    "youth"
   ],
   "research": [
     "education",
@@ -141,6 +141,30 @@ export const placements={
 };
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const css='<style id="editorial-source-feature-css">#editorial-source-feature{box-sizing:border-box;max-width:1120px;margin:clamp(18px,4vw,46px) auto;padding:clamp(14px,3vw,28px);background:#191c21;color:#f5f2eb;border:1px solid #51535b;border-radius:12px;clear:both}#editorial-source-feature h2{margin:0 0 16px;color:#f5f2eb;font-size:clamp(1.35rem,2.6vw,2rem)}#editorial-source-feature .source-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#editorial-source-feature article{min-width:0;border-top:2px solid #e9a66e;padding-top:12px}#editorial-source-feature img{display:block;width:100%;height:clamp(110px,22vw,220px);object-fit:contain;background:#101216;border-radius:6px;margin-block:8px}#editorial-source-feature h3{font-size:1.12rem;line-height:1.35;color:#fff;margin:8px 0}#editorial-source-feature small{display:block;color:#e9a66e;line-height:1.5}#editorial-source-feature blockquote{font-size:clamp(1.05rem,2.2vw,1.55rem);line-height:1.5;margin:12px 0;padding-inline-start:12px;border-inline-start:2px solid #e9a66e;color:#fff}#editorial-source-feature a{color:#ffce99;text-decoration:underline;display:inline-block;padding:8px 0;overflow-wrap:anywhere}#editorial-source-feature .source-index{margin-top:12px;border-top:1px solid #51535b;padding-top:10px}#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:1.3fr 1fr 1fr}#editorial-source-feature[data-layout=lead] article:first-child blockquote{font-size:clamp(1.3rem,2.8vw,2rem)}@media(max-width:900px){#editorial-source-feature .source-spread,#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#editorial-source-feature .source-spread,#editorial-source-feature[data-layout=lead] .source-spread{grid-template-columns:1fr}#editorial-source-feature img{height:160px}}</style>';
+
+// Source-linked editorial enrichment. Only the owner's archived public-post excerpt
+// is quoted here; it is NOT a transcript of the broadcaster's recording.
+const tvContext=[
+ ['הקשר היסטורי · 24.05.2022','יומיים לאחר השידור, פורסם עדכון על גיוס ההמונים: 4% מהיעד באותו מועד.','עדכון גיוס המונים · ארכיון הפרסומים של איגור','סרטון ההסברה המקורי','כתבת mynet על החזרה לשכונה','לצפייה בעותק בערוץ שלי'],
+ ['Historical context · 24 May 2022','Two days after the broadcast, a crowdfunding update reported 4% of the target at that time.','Crowdfunding update · Igor’s post archive','Original explainer video','mynet coverage of the return to the neighborhood','Watch the copy on my channel'],
+ ['Исторический контекст · 24.05.2022','Через два дня после эфира в публикации о сборе средств сообщалось о достижении 4% цели.','Обновление сбора средств · архив публикаций Игоря','Оригинальное видео о проекте','Статья mynet о возвращении в район','Смотреть на моём канале'],
+ ['السياق التاريخي · 24.05.2022','بعد يومين من البث أفاد تحديث للتمويل الجماعي بتحقيق 4% من الهدف في ذلك الوقت.','تحديث التمويل الجماعي · أرشيف منشورات إيغور','الفيديو التعريفي الأصلي','تغطية mynet للعودة إلى الحي','شاهد النسخة على قناتي']
+];
+const playLabels=['נגן באתר (YouTube)','Play here (YouTube)','Смотреть здесь (YouTube)','شاهد هنا (YouTube)'];
+const closeLabels=['סגור נגן','Close player','Закрыть плеер','أغلق المشغل'];
+function contextualVideo(m,locale,title){
+ const match=m?.source?.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/);
+ if(!match)return '';
+ const i=locales.indexOf(locale);
+ return '<div class="editorial-player" data-editorial-video="'+match[1]+'"><button type="button" data-editorial-play hidden aria-expanded="false">'+esc(playLabels[i])+'</button><button type="button" data-editorial-close hidden>'+esc(closeLabels[i])+'</button><div class="editorial-video-slot" data-editorial-slot hidden data-title="'+esc(title)+'"></div></div>';
+}
+function tvCompanions(locale,m){
+ const t=tvContext[locales.indexOf(locale)];
+ return '<div class="editorial-context"><small>'+esc(t[0])+'</small><p>'+esc(t[1])+'</p><blockquote lang="he" dir="rtl">גוייסו עד כה 4% מסך יעד הגיוס</blockquote><small>'+esc(t[2])+'</small><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">'+esc(t[5])+'</a><a href="https://youtu.be/2EW_Rh7okEM" target="_blank" rel="noopener noreferrer">'+esc(t[3])+'</a><a href="https://holon.mynet.co.il/local_news/article/hjxqegkiq" target="_blank" rel="noopener noreferrer">'+esc(t[4])+'</a></div>';
+}
+const playerRuntime = `(()=>{for(const root of document.querySelectorAll('[data-editorial-video]')){const id=root.dataset.editorialVideo;if(!/^[\\w-]{11}$/.test(id))continue;const play=root.querySelector('[data-editorial-play]'),close=root.querySelector('[data-editorial-close]'),slot=root.querySelector('[data-editorial-slot]');if(!play||!close||!slot)continue;play.hidden=false;play.addEventListener('click',()=>{if(slot.firstChild)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';f.title=slot.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';slot.replaceChildren(f);slot.hidden=false;close.hidden=false;play.hidden=true;play.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',()=>{slot.replaceChildren();slot.hidden=true;close.hidden=true;play.hidden=false;play.setAttribute('aria-expanded','false');play.focus()})}})();`;
+const playerCss='<style id="editorial-player-css">#editorial-source-feature .editorial-player button{min-height:44px;padding:8px 12px;background:#f3d4ac;color:#181818;border:0;border-radius:4px;cursor:pointer;font-weight:700}#editorial-source-feature [hidden]{display:none!important}.editorial-video-slot iframe{width:100%;aspect-ratio:16/9;border:0;margin-block:8px}.editorial-context{border-top:1px solid #51535b;padding-top:12px;margin-top:12px}.editorial-context a{display:block!important}.editorial-context p{line-height:1.55}</style>';
+
 export function sourceMarkup(route,locale,records){
  const i=locales.indexOf(locale),l=labels[i],prefix=i===0?'':'/'+locale;
  const cards=placements[route].map(key=>{
@@ -150,12 +174,13 @@ export function sourceMarkup(route,locale,records){
   if(!title||!url.startsWith('https://'))throw Error('Invalid editorial source '+key);
   const image=m?'<img src="'+esc(m.src)+'" alt="'+esc(m['caption_'+locale]||title)+'" loading="lazy" decoding="async" width="'+m.width+'" height="'+m.height+'">':'';
   const quote=s.quote?'<small>'+esc(l[3])+'</small><blockquote lang="'+s.lang+'" dir="auto" cite="'+esc(url)+'">'+esc(s.quote)+'</blockquote>':'';
-  return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
+  return '<article data-editorial-source="'+key+'"><small>'+esc(l[s.type]+' · '+s.publisher+(s.date?' · '+s.date:''))+'</small>'+image+'<h3>'+esc(title)+'</h3>'+quote+contextualVideo(m,locale,title)+(key==='tv'?tvCompanions(locale,m):'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(l[4])+' &#8599;</a></article>';
  }).join('');
  return '<aside id="editorial-source-feature" data-layout="'+(['','journey','igor-vepretski','starton','research'].includes(route)?'lead':'grid')+'" aria-labelledby="editorial-source-title"><h2 id="editorial-source-title">'+esc(l[0])+'</h2><div class="source-spread">'+cards+'</div><div class="source-index"><a href="'+prefix+'/articles/">'+esc(l[5])+' &#8599;</a></div></aside>';
 }
 export async function installEditorialSourceFeatures(out){
  const {records}=JSON.parse(await readFile('data/public-media.json','utf8'));
+ await writeFile(path.join(out,'scripts','editorial-context-player.js'),playerRuntime,'utf8');
  let installed=0;
  for(const route of Object.keys(placements))for(const locale of locales){
   const file=path.join(out,locale==='he'?'':locale,route,'index.html');
@@ -170,7 +195,7 @@ export async function installEditorialSourceFeatures(out){
    if(id){const m=records.find(r=>r.id===id);if(!m)throw Error('Missing '+id);await access(path.join(out,m.src.slice(1)));}
   }
   const insert=sourceMarkup(route,locale,records);
-  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+'</head>');
+  html=html.replace(main[0],()=>main[1]+main[2].slice(0,hero.end)+insert+main[2].slice(hero.end)+'</main>').replace('</head>',css+playerCss+'</head>').replace('</body>','<script src="/scripts/editorial-context-player.js" defer></script></body>');
   await writeFile(file,html,'utf8');installed++;
  }
  console.log('EDITORIAL_SOURCE_FEATURES: '+installed+' localized route features');
