@@ -135,7 +135,7 @@ test('reviewed original recordings join their thematic lanes with opt-in players
 
 test('cinematic visual index preserves hero and visitor portal adjacency across all four languages', async () => {
   const routes=['','media','journey','influence','starton','research','library','create'];
-  const worlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
+  const worlds=['journey','media','music','research','starton','influence','create'];
   for (const locale of ['he','en','ru','ar']) {
     const prefix=locale==='he'?'':locale+'/';
     for(const route of routes){
@@ -163,3 +163,6 @@ test('cinematic visual index preserves hero and visitor portal adjacency across 
     }
   }
 });
+
+
+test('music is a distinct canonical four-locale destination with reviewed recordings', async()=>{for(const locale of ['he','en','ru','ar']){const prefix=locale==='he'?'':locale+'/';const html=await fs.readFile(path.join('dist',prefix,'music','index.html'),'utf8');assert.ok(html.includes('<link rel="canonical" href="https://7ya.io/'+prefix+'music/"'));assert.match(html,/class="mw-hero"/);assert.match(html,/id="music-archive"/);assert.match(html,/open\.spotify\.com\/artist\/7jbbLh0bQ6P7eSZ6v3JQ4Y/);assert.doesNotMatch(html,/http-equiv="refresh"|rQbAXagOZBU|B0CRMFDMPC/);}});
