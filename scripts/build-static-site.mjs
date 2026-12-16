@@ -1,3 +1,4 @@
+import { installEditorialSourceFeatures } from './editorial-source-features-20261216.mjs';
 import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
@@ -873,6 +874,7 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+await installEditorialSourceFeatures(output);
 
 const artifactFiles = await walk(output);
 const hashes = {};
