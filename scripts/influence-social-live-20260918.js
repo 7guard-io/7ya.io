@@ -103,15 +103,24 @@ function installInfluenceCollections(){
   button.addEventListener('click',()=>open(control,button.getAttribute('aria-expanded')!=='true'));
   const a=document.createElement('a');a.href='#'+target.id;a.textContent=title;links.append(a);
  }
- function revealHash(){
-  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
-  if(!id)return;const target=document.getElementById(id);if(!target)return;
+ function fragmentId(hash){try{return hash&&hash.startsWith('#')?decodeURIComponent(hash.slice(1)):''}catch{return ''}}
+ function revealTarget(hash){
+  const id=fragmentId(hash);if(!id)return null;
+  const target=document.getElementById(id);if(!target)return null;
   for(const control of controls)if(control.target===target||control.target.contains(target))open(control,true);
+  // Nested archive disclosures also need to be expanded before navigating to an exact source.
+  for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+  return target;
  }
- // An ordinary fragment link, including one into a nested archive, must open its containing collection.
- document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a)return;let id;try{id=decodeURIComponent(a.getAttribute('href').slice(1))}catch{return}const t=document.getElementById(id);if(t)for(const control of controls)if(control.target===t||control.target.contains(t))open(control,true);});
- window.addEventListener('hashchange',()=>{revealHash();const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:'start'});});
- revealHash();if(location.hash)requestAnimationFrame(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'})}catch{}});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]');if(!a)return;
+  let url;try{url=new URL(a.getAttribute('href'),location.href)}catch{return}
+  if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search||!url.hash)return;
+  const target=revealTarget(url.hash);
+  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+ });
+ window.addEventListener('hashchange',()=>{const target=revealTarget(location.hash);if(target)target.scrollIntoView({block:'start'});});
+ const initialTarget=revealTarget(location.hash);if(initialTarget)requestAnimationFrame(()=>initialTarget.scrollIntoView({block:'start'}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installInfluenceCollections,{once:true});else installInfluenceCollections();
 
