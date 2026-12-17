@@ -14,9 +14,19 @@ const extraCopy={
  ru:['Беседа Minds in Motion','Интервью о мошенничестве против пожилых','StartOn на видео','Выберите момент из архива','Выбор момента','Визуальный архив'],
  ar:['حوار Minds in Motion','مقابلة عن الاحتيال على المسنين','StartOn بالفيديو','اختر لحظة من الأرشيف','اختيار لحظة','الأرشيف المرئي']
 };
+const searchCopy={
+ he:['חיפוש בארכיון לפי משמעות','לדוגמה: תחילת הדרך בשכונה, ראיונות מ־2022','חיפוש','מחפש במקורות…','תוצאות דירוג NVIDIA לפי כותרות המקור','התאמות בקטלוג — דירוג AI לא זמין','לא נמצאה התאמה במקורות הזמינים. נסו נושא או שנה אחרים.','החיפוש אינו זמין כרגע.','למקור'],
+ en:['Discover by meaning','For example: early life, interviews in 2022','Search','Searching public sources…','NVIDIA-ranked results from source titles','Catalog matches — AI ranking unavailable','No match in the available sources. Try another topic or year.','Search is currently unavailable.','Original source'],
+ ru:['Поиск по смыслу','Например: детство, интервью 2022 года','Поиск','Поиск по открытым источникам…','Результаты NVIDIA по заголовкам источников','Совпадения каталога — ИИ-ранжирование недоступно','Совпадений нет. Попробуйте другую тему или год.','Поиск временно недоступен.','Первоисточник'],
+ ar:['اكتشاف حسب المعنى','مثلاً: الطفولة، مقابلات عام 2022','بحث','جارٍ البحث في المصادر العامة…','نتائج مرتبة بواسطة NVIDIA حسب عناوين المصادر','تطابق الفهرس — ترتيب الذكاء الاصطناعي غير متاح','لا توجد نتائج. جرّب موضوعاً أو سنة أخرى.','البحث غير متاح حالياً.','المصدر الأصلي']
+};
+function searchMarkup(locale){
+ const c=searchCopy[locale];
+ return '<form class="ald-search" aria-labelledby="ald-search-label"><label id="ald-search-label" for="ald-query">'+esc(c[0])+'</label><div><input id="ald-query" name="query" type="search" maxlength="160" required placeholder="'+esc(c[1])+'"><button type="submit">'+esc(c[2])+'</button></div><p role="status" data-search-status data-loading="'+esc(c[3])+'" data-nvidia="'+esc(c[4])+'" data-catalog="'+esc(c[5])+'" data-empty="'+esc(c[6])+'" data-error="'+esc(c[7])+'" data-source="'+esc(c[8])+'"></p><ul data-search-results></ul></form>';
+}
 export function markup(locale){
  const c=copy[locale],e=extraCopy[locale],rtl=['he','ar'].includes(locale),titles=[...c.slice(7,11),...e.slice(0,3)];
- return '<div id="archive-live-discovery" class="ald" lang="'+locale+'" dir="'+(rtl?'rtl':'ltr')+'" aria-labelledby="ald-heading"><header class="ald-head"><small>7YA / ORIGINAL ARCHIVE</small><h2 id="ald-heading">'+esc(e[5])+'</h2><p>'+esc(e[3])+'</p></header><div class="ald-body"><p data-ald-status role="status" data-loading="'+esc(c[12])+'" data-error="'+esc(c[13])+'"></p><div class="ald-card" aria-live="polite"></div><div class="ald-controls" aria-label="'+esc(e[4])+'">'+selection.map((s,i)=>'<button type="button" hidden data-id="'+s.id+'" data-image="'+s.asset+'" aria-pressed="false"><span class="ald-number">'+String(i+1).padStart(2,'0')+'</span><span class="ald-label">'+esc(titles[i])+'</span></button>').join('')+'</div>'+selection.map((s,i)=>'<template data-id="'+s.id+'"><article><img src="'+s.asset+'" alt="" width="640" height="360" decoding="async"><div><small>0'+(i+1)+' / 7YA</small><h3>'+esc(titles[i])+'</h3><a href="'+s.source+'" rel="noopener noreferrer">'+esc(c[11])+' ↗</a></div></article></template>').join('')+'<a class="ald-library" href="'+(locale==='he'?'/':'/'+locale+'/')+'library/">'+esc(c[14])+' ↗</a></div></div>';
+ return '<div id="archive-live-discovery" class="ald" lang="'+locale+'" dir="'+(rtl?'rtl':'ltr')+'" aria-labelledby="ald-heading"><header class="ald-head"><small>7YA / ORIGINAL ARCHIVE</small><h2 id="ald-heading">'+esc(e[5])+'</h2><p>'+esc(e[3])+'</p></header>'+searchMarkup(locale)+'<div class="ald-body"><p data-ald-status role="status" data-loading="'+esc(c[12])+'" data-error="'+esc(c[13])+'"></p><div class="ald-card" aria-live="polite"></div><div class="ald-controls" aria-label="'+esc(e[4])+'">'+selection.map((s,i)=>'<button type="button" hidden data-id="'+s.id+'" data-image="'+s.asset+'" aria-pressed="false"><span class="ald-number">'+String(i+1).padStart(2,'0')+'</span><span class="ald-label">'+esc(titles[i])+'</span></button>').join('')+'</div>'+selection.map((s,i)=>'<template data-id="'+s.id+'"><article><img src="'+s.asset+'" alt="" width="640" height="360" decoding="async"><div><small>0'+(i+1)+' / 7YA</small><h3>'+esc(titles[i])+'</h3><a href="'+s.source+'" rel="noopener noreferrer">'+esc(c[11])+' ↗</a></div></article></template>').join('')+'<a class="ald-library" href="'+(locale==='he'?'/':'/'+locale+'/')+'library/">'+esc(c[14])+' ↗</a></div></div>';
 }
 export function inject(html,locale){
  if(html.includes('id="archive-live-discovery"'))return html;
@@ -24,7 +34,7 @@ export function inject(html,locale){
  const pos=opening.index+opening[0].length;let depth=1,end=-1;
  for(const m of html.slice(pos).matchAll(/<\/?section\b[^>]*>/gi)){if(m[0].startsWith('</')){if(--depth===0){end=pos+m.index;break}}else depth++}
  if(end<0)throw Error('missing hero end '+locale);
- return (html.slice(0,end)+markup(locale)+html.slice(end)).replace('</head>','<link rel="stylesheet" href="/styles/archive-discovery-20261217.css?v=2">\n</head>').replace('</body>','<script src="/scripts/archive-discovery-20261217.js?v=2" defer></script>\n</body>');
+ return (html.slice(0,end)+markup(locale)+html.slice(end)).replace('</head>','<link rel="stylesheet" href="/styles/archive-discovery-20261217.css?v=3">\n</head>').replace('</body>','<script src="/scripts/archive-discovery-20261217.js?v=3" defer></script>\n</body>');
 }
 export async function installArchiveDiscovery(output){
  const root=process.cwd();

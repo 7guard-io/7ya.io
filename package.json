@@ -32,7 +32,7 @@
     "verify:artifact": "node scripts/verify-static-artifact.mjs",
     "ci:local": "npm run test:gemini-handoff && npm run test:meta-refresh && npm run check-all && npm run typecheck && npm test && npm run test:community && npm run test:media-integrity && npm run test:publication-atlas && npm run test:qa-426-home && npm run test:professional-dossier && npm run build:site && node --test scripts/test-life-visitor-routes-20261213.mjs scripts/test-story-films.mjs scripts/test-generative-canon-20261214.mjs && npm run check:locale-routes && npm run check:artifact && npm run verify:artifact",
     "release:gate": "npm run check-content-os && npm run test:public-registry && npm run build:cloudflare",
-    "test:chat": "node --test scripts/test-guide-continuity.mjs scripts/test-guide-source-links.mjs scripts/test-nvidia-archive-grounding.mjs",
+    "test:chat": "node --test scripts/test-guide-continuity.mjs scripts/test-guide-source-links.mjs scripts/test-nvidia-archive-grounding.mjs scripts/test-nvidia-semantic-discovery.mjs",
     "test": "npm run build:ts && node --test dist/packages/evidence-oracle/test/*.test.js dist/packages/intelligence/test/*.test.js dist/src/core/test/*.test.js",
     "test:intelligence": "npm run build:ts && node --test dist/packages/intelligence/test/*.test.js",
     "convert": "npx --yes docsify-to-pdf@0.0.5",
