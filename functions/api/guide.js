@@ -23,7 +23,7 @@ const safePath = value => /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(String(value || '')) 
 const localeOf = value => /^ru/i.test(String(value || '')) ? 'ru' : /^ar/i.test(String(value || '')) ? 'ar' : /^en/i.test(String(value || '')) ? 'en' : 'he';
 const modeOf = body => body.mode === 'creator' ? 'build' : 'guide';
 const providerKey = env => clean(env && (env.NVIDIA_NIM_API_KEY || env.NVIDIA_API_KEY), 1200);
-const providerModel = env => clean(env && env.NVIDIA_MODEL, 160) || 'nvidia/nemotron-3-super-120b-a12b';
+const providerModel = env => clean(env && env.NVIDIA_MODEL, 160) || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning';
 
 // Public, source-reviewed editorial seed; not a transcript archive or private memory.
 const PUBLIC_VOICE_CORE = [
@@ -217,7 +217,8 @@ async function callCloudflareNvidia(body, request, env) {
         messages: [{ role: 'system', content: providerInstructions(locale, creator, body) }, ...history],
         temperature: 0.2,
         top_p: 0.9,
-        max_tokens: creator ? 1600 : 850,
+        max_tokens: creator ? 3072 : 2048,
+        ...(model === 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning' ? { reasoning_budget: 256 } : {}),
         stream: false,
       }),
     });
