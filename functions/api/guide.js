@@ -101,7 +101,7 @@ async function retrievePublicArchive(body, request, env) {
         const publisher=clean(record.publisher,100);
         const relationship=clean(record.relationship,100);
         const score=words.filter(w=>(label+' '+publisher+' '+relationship).toLowerCase().includes(w)).length;
-        if (!score && (!platform || words.length)) return [];
+        if (!score && words.length) return [];
         if (!title && words.length) return [];
         return [{id:clean(record.id,100),label,href,kind:'public-media',platform:p,date,...(publisher?{publisher}:{}),...(relationship?{relationship}:{}),scope:'public catalog metadata; playback not verified',score:score*10+(title?1:0)}];
       });
