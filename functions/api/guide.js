@@ -73,7 +73,7 @@ const ARCHIVE_CATALOGS = [
 ];
 const archivePlatform = q => /facebook|פייסבוק|фейсбук|فيسبوك/i.test(q)?'Facebook': /instagram|אינסטגרם|инстаграм|إنستغرام/i.test(q)?'Instagram': /tiktok|טיקטוק|тикток|تيك توك/i.test(q)?'TikTok': /youtube|יוטיוב|ютуб|يوتيوب/i.test(q)?'YouTube':'';
 const archiveIntent = q => /archive|public (?:media|posts|videos)|interview|documentary|music|ארכיון|מוזיקה|פוסטים|ראיונ|כתבות|פרסומים|סרטונים|מדיה|архив|интервью|أرشيف|مقابلات/i.test(q) || Boolean(archivePlatform(q));
-const archiveWords = q => [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>! /^(?:facebook|instagram|tiktok|youtube|archive|public|media|posts|videos|reels|show|find|from|the|my|latest|recent|please|list|some|about|give|what|were|are|igor|vepretski|פייסבוק|אינסטגרם|טיקטוק|יוטיוב|ארכיון|מדיה|פרסומים|סרטונים|פוסטים|רילים|שלי|אחרונים|הכי|אילו|איזה|איזו|כמה|אפשר|בבקשה|מהם|מהן|איגור|תראה|תציג|תמצא|фейсбук|архив|посты|покажи|последние|мои|فيسبوك|أرشيف|منشورات|أحدث|اعرض)$/i.test(w)).slice(0,16);
+const archiveWords = q => [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>! /^(?:facebook|instagram|tiktok|youtube|archive|public|media|posts|videos|reels|show|find|from|the|my|latest|recent|please|list|some|about|give|what|were|are|igor|vepretski|פייסבוק|אינסטגרם|טיקטוק|יוטיוב|ארכיון|מדיה|פרסומים|סרטונים|פוסטים|הפוסטים|רילים|הרילים|שלי|אחרונים|האחרונים|בפייסבוק|מהפייסבוק|באינסטגרם|בטיקטוק|ביוטיוב|הסרטונים|הפרסומים|הכי|אילו|איזה|איזו|כמה|אפשר|בבקשה|מהם|מהן|איגור|תראה|תציג|תמצא|фейсбук|архив|посты|покажи|последние|мои|فيسبوك|أرشيف|منشورات|أحدث|اعرض)$/i.test(w)).slice(0,16);
 function safeArchiveUrl(value) {
   try {
     const u=new URL(value);
