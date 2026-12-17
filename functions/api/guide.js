@@ -68,11 +68,11 @@ const ARCHIVE_CATALOGS = [
 ];
 const archivePlatform = q => /facebook|פייסבוק|фейсбук|فيسبوك/i.test(q)?'Facebook': /instagram|אינסטגרם|инстаграм|إنستغرام/i.test(q)?'Instagram': /tiktok|טיקטוק|тикток|تيك توك/i.test(q)?'TikTok': /youtube|יוטיוב|ютуб|يوتيوب/i.test(q)?'YouTube':'';
 const archiveIntent = q => /archive|public (?:media|posts|videos)|interview|documentary|ארכיון|ראיונ|כתבות|פרסומים|סרטונים|מדיה|архив|интервью|أرشيف|مقابلات/i.test(q) || Boolean(archivePlatform(q));
-const archiveWords = q => [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>! /^(?:facebook|instagram|tiktok|youtube|archive|public|media|posts|videos|show|find|from|the|igor|vepretski|פייסבוק|אינסטגרם|טיקטוק|יוטיוב|ארכיון|מדיה|פרסומים|סרטונים|איגור|תראה|תציג|תמצא|фейсбук|архив|فيسبوك|أرشيف)$/i.test(w)).slice(0,16);
+const archiveWords = q => [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>! /^(?:facebook|instagram|tiktok|youtube|archive|public|media|posts|videos|reels|show|find|from|the|my|latest|recent|igor|vepretski|פייסבוק|אינסטגרם|טיקטוק|יוטיוב|ארכיון|מדיה|פרסומים|סרטונים|פוסטים|רילים|שלי|אחרונים|הכי|איגור|תראה|תציג|תמצא|фейсбук|архив|فيسبوك|أرشيف)$/i.test(w)).slice(0,16);
 function safeArchiveUrl(value) {
   try {
     const u=new URL(value);
-    return u.protocol==='https:' && !u.username && !u.password && /^(?:(?:www|m|web)\.)?(?:facebook\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be)$/i.test(u.hostname) ? u.href : '';
+    return u.protocol==='https:' && !u.username && !u.password && !u.port && /^(?:(?:www|m|web)\.)?(?:facebook\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be)$/i.test(u.hostname) ? u.href : '';
   } catch {return '';}
 }
 async function retrievePublicArchive(body, request, env) {
