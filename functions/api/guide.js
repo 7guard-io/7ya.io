@@ -65,10 +65,15 @@ const ARCHIVE_CATALOGS = [
   ['/knowledge/facebook-public-index-20261215.json','Facebook'],
   ['/knowledge/reviewed-public-catalog-recovery-20261214.json',''],
   ['/knowledge/verified-public-media-20261204.json',''],
+  ['/knowledge/reviewed-media-chapters-20261208.json',''],
+  ['/knowledge/social-corpus-20260918.json','','moments'],
+  ['/knowledge/master-public-record-20260918.json',''],
+  ['/knowledge/impact-public-posts-20261205.json',''],
+  ['/knowledge/tiktok-public-index-20261214.json','TikTok'],
 ];
 const archivePlatform = q => /facebook|פייסבוק|фейсбук|فيسبوك/i.test(q)?'Facebook': /instagram|אינסטגרם|инстаграм|إنستغرام/i.test(q)?'Instagram': /tiktok|טיקטוק|тикток|تيك توك/i.test(q)?'TikTok': /youtube|יוטיוב|ютуб|يوتيوب/i.test(q)?'YouTube':'';
-const archiveIntent = q => /archive|public (?:media|posts|videos)|interview|documentary|ארכיון|ראיונ|כתבות|פרסומים|סרטונים|מדיה|архив|интервью|أرشيف|مقابلات/i.test(q) || Boolean(archivePlatform(q));
-const archiveWords = q => [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>! /^(?:facebook|instagram|tiktok|youtube|archive|public|media|posts|videos|reels|show|find|from|the|my|latest|recent|igor|vepretski|פייסבוק|אינסטגרם|טיקטוק|יוטיוב|ארכיון|מדיה|פרסומים|סרטונים|פוסטים|רילים|שלי|אחרונים|הכי|איגור|תראה|תציג|תמצא|фейсбук|архив|فيسبوك|أرشيف)$/i.test(w)).slice(0,16);
+const archiveIntent = q => /archive|public (?:media|posts|videos)|interview|documentary|music|ארכיון|מוזיקה|פוסטים|ראיונ|כתבות|פרסומים|סרטונים|מדיה|архив|интервью|أرشيف|مقابلات/i.test(q) || Boolean(archivePlatform(q));
+const archiveWords = q => [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>! /^(?:facebook|instagram|tiktok|youtube|archive|public|media|posts|videos|reels|show|find|from|the|my|latest|recent|please|list|some|about|give|what|were|are|igor|vepretski|פייסבוק|אינסטגרם|טיקטוק|יוטיוב|ארכיון|מדיה|פרסומים|סרטונים|פוסטים|רילים|שלי|אחרונים|הכי|אילו|איזה|איזו|כמה|אפשר|בבקשה|מהם|מהן|איגור|תראה|תציג|תמצא|фейсбук|архив|посты|покажи|последние|мои|فيسبوك|أرشيف|منشورات|أحدث|اعرض)$/i.test(w)).slice(0,16);
 function safeArchiveUrl(value) {
   try {
     const u=new URL(value);
@@ -79,18 +84,22 @@ async function retrievePublicArchive(body, request, env) {
   const q=clean(body.message);
   if (!env?.ASSETS?.fetch || !archiveIntent(q) || /sales|agencies|מכירות|סוכנויות/i.test(q)) return [];
   const platform=archivePlatform(q), words=archiveWords(q);
-  const rows=await Promise.all(ARCHIVE_CATALOGS.map(async ([path,defaultPlatform])=>{
+  const rows=await Promise.all(ARCHIVE_CATALOGS.map(async ([path,defaultPlatform,field='records'])=>{
     try {
       const res=await env.ASSETS.fetch(new Request(new URL(path,request.url)));
       if (!res.ok) return [];
       const data=await res.json();
-      return (Array.isArray(data.records)?data.records:[]).slice(0,1500).flatMap(record=>{
+      return (Array.isArray(data[field])?data[field]:[]).slice(0,1500).flatMap(record=>{
         if (!record || record.archive_only || record.private || record.quarantined || record.political) return [];
-        const href=safeArchiveUrl(record.url), label=clean(record.title,140), p=clean(record.platform||defaultPlatform,30);
+        const href=safeArchiveUrl(record.url), p=clean(record.platform||defaultPlatform,30);
+        const date=/^\d{4}-\d{2}-\d{2}$/.test(record.date||'')?record.date:null;
+        const title=typeof record.title==='string'?clean(record.title,140):'';
+        const label=title || (p==='TikTok' && date ? 'TikTok · '+date : '');
         if (!href || !label || (platform && p.toLowerCase()!==platform.toLowerCase())) return [];
         const score=words.filter(w=>label.toLowerCase().includes(w)).length;
         if (!score && (!platform || words.length)) return [];
-        return [{id:clean(record.id,100),label,href,kind:'public-media',platform:p,date:/^\d{4}-\d{2}-\d{2}$/.test(record.date||'')?record.date:null,scope:'public catalog metadata; playback not verified',score}];
+        if (!title && words.length) return [];
+        return [{id:clean(record.id,100),label,href,kind:'public-media',platform:p,date,scope:'public catalog metadata; playback not verified',score:score*10+(title?1:0)}];
       });
     } catch {return [];}
   }));
