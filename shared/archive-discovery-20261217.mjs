@@ -10,7 +10,7 @@ export function approvedSelection(archive,media){
 }
 export async function readSelection(fetcher=fetch){
  const origin='https://api.7ya.io/api/v1/';
- const get=async p=>{const r=await fetcher(origin+p,{signal:AbortSignal.timeout(4500),redirect:'error',headers:{accept:'application/json'}});if(!r.ok)throw Error('archive_unavailable');const j=await r.json();if(!Array.isArray(j.data))throw Error('invalid_archive');return j;};
+ const get=async p=>{const r=await fetcher(origin+p,{signal:AbortSignal.timeout(4500),redirect:'manual',headers:{accept:'application/json'}});if(!r.ok)throw Error('archive_http_'+r.status);const j=await r.json();if(!Array.isArray(j.data))throw Error('invalid_archive');return j;};
  const [first,media]=await Promise.all([get('archive?limit=100&offset=0'),get('media?limit=100')]);
  const total=Math.min(600,Math.max(0,Number(first.pagination?.total)||0));
  const pages=await Promise.all(Array.from({length:Math.max(0,Math.ceil(total/100)-1)},(_,i)=>get('archive?limit=100&offset='+((i+1)*100))));
