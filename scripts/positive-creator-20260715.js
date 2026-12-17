@@ -67,7 +67,11 @@
     const approvedTools = new Set(['https://docs.google.com/','https://scholar.google.com/','https://www.capcut.com/','https://www.canva.com/','https://www.audacityteam.org/','https://metricool.com/','https://github.com/']);
     const approvedSources = new Set(['https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://www.zman.co.il/352289/','https://www.zman.co.il/350569/','https://theoptimist.news/the-door-is-digital-the-change-is-human/','https://www.hidabroot.org/article/1179015','https://www.youtube.com/watch?v=hDcKJ46PBJ4','https://www.youtube.com/watch?v=zx2JmfcHoL0','https://www.youtube.com/watch?v=xyNS6o07uEo','https://www.youtube.com/watch?v=jRjZjpqAgEw']);
     const toolCards = (Array.isArray(data.tools)?data.tools:[]).filter(item=>approvedTools.has(item?.href)).slice(0,3);
-    const sourceCards = (Array.isArray(data.related_sources)?data.related_sources:[]).filter(item=>approvedSources.has(item?.href)).slice(0,4);
+    const sourceCards = (Array.isArray(data.related_sources)?data.related_sources:[]).filter(item=>{
+      if(approvedSources.has(item?.href)) return true;
+      if(item?.kind!=='public-media') return false;
+      try {const u=new URL(item.href);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&/^(?:(?:www|m|web)\.)?(?:facebook\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be)$/i.test(u.hostname);}catch{return false;}
+    }).slice(0,4);
     const resources = (toolCards.length?'<section><b>כלים לביצוע</b>'+toolCards.map(item=>`<p><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)} ↗</a> · ${escapeHtml(item.instruction)}</p>`).join('')+'<small>כלים חיצוניים; בדקו עלות, פרטיות והרשאות.</small></section>':'')+
       (sourceCards.length?'<section><b>מקורות ציבוריים והשראה</b>'+sourceCards.map(item=>`<p><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)} ↗</a></p>`).join('')+'<small>קישור למקור אינו הוכחה שכל התוכן שנוצר מבוסס עליו.</small></section>':'');
     const seed = data?.content_seed && (data.content_seed.hook || data.content_seed.angle || outline)
