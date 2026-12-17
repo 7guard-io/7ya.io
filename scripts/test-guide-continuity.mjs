@@ -131,3 +131,21 @@ test('Growth OS next action is optional and validated without storing memories',
     assert.equal(data.memoryCandidate,undefined);
   }
 });
+
+
+const {onRequestGet: diagnosticGet}=await import('../functions/api/guide.js?nvidia-diagnostics');
+test('health retains sanitized NVIDIA failure when Workers AI succeeds',async()=>{
+  const original=globalThis.fetch;
+  try {
+    for(const status of [401,403,404,429,503]) {
+      globalThis.fetch=async()=>new Response(JSON.stringify({error:'private-provider-message'}),{status});
+      const response=await diagnosticGet({request:new Request('https://7ya.io/api/guide?probe=1',{headers:{'cf-connecting-ip':'diag-'+status}}),env:{NVIDIA_NIM_API_KEY:'test-secret',AI:{run:async()=>({response:{reply:'Verified fallback'}})}}});
+      const data=await response.json();
+      assert.equal(response.status,200);assert.equal(data.engine_path,'cloudflare-ai');assert.equal(data.nvidia_failure,'nvidia_http_'+status);assert.ok(Number.isFinite(data.nvidia_attempt_latency_ms));assert.doesNotMatch(JSON.stringify(data),/private-provider-message|test-secret/);
+    }
+  } finally {globalThis.fetch=original;}
+});
+test('NVIDIA failure remains visible when both providers fail',async()=>{
+  const original=globalThis.fetch;globalThis.fetch=async()=>new Response('{}',{status:429});
+  try {const response=await diagnosticGet({request:new Request('https://7ya.io/api/guide?probe=1',{headers:{'cf-connecting-ip':'diag-both'}}),env:{NVIDIA_NIM_API_KEY:'test-only',AI:{run:async()=>{throw Error('private-error')}}}});const data=await response.json();assert.equal(response.status,503);assert.equal(data.nvidia_failure,'nvidia_http_429');assert.equal(data.engine_detail,'workers_ai_unavailable');}finally{globalThis.fetch=original;}
+});
