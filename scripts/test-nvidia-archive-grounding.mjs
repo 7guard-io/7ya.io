@@ -61,3 +61,15 @@ test('date-only TikTok pointers never pretend to match an unknown subject',async
   const narrow=await onRequestPost({request:request({message:'TikTok astronomy',locale:'en'}),env});
   assert.equal((await narrow.json()).related_sources.filter(x=>x.kind==='public-media').length,0);
 });
+
+test('external Facebook distributor is discoverable by publisher, excluding nonpublic master entries',async()=>{
+  const publicRecord={id:'external',title:'A historical publication',publisher:'סטטוסים מצייצים',relationship:'external repost',platform:'Facebook',url:'https://www.facebook.com/lan2lan.sta2sim/posts/123',source_class:'public-url'};
+  let input;
+  const env={ASSETS:{fetch:async req=>Response.json({records:new URL(req.url).pathname.includes('master-public-record')?[publicRecord,{...publicRecord,id:'private',source_class:'owner-evidence',url:'https://www.facebook.com/123/posts/999'}]:[]})},AI:{run:async(_,value)=>{input=value;return {response:'Public source pointer.'};}}};
+  const res=await onRequestPost({request:request({message:'סטטוסים מצייצים',locale:'he'}),env});
+  const data=await res.json();
+  assert.equal(res.status,200);
+  assert.equal(data.related_sources.find(x=>x.id==='external').publisher,'סטטוסים מצייצים');
+  assert.equal(data.related_sources.find(x=>x.id==='external').relationship,'external repost');
+  assert.doesNotMatch(input.messages[0].content,/posts\/999/);
+});
