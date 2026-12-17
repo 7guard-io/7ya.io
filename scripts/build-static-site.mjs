@@ -877,6 +877,8 @@ await fs.writeFile(
 await installArchiveBridge(output);
 await installArchiveDiscovery(output);
 await installEditorialSourceFeatures(output);
+const {installFacebookArchive}=await import('./facebook-archive-20261216.mjs');
+await installFacebookArchive(output,JSON.parse(await fs.readFile(path.join(root,'knowledge','master-public-record-20260918.json'),'utf8')).records);
 // Music has a dedicated shell; attach the same contextual guide, not a second AI runtime.
 for(const locale of ['','en','ru','ar']){
  const file=path.join(output,locale,'music','index.html');
