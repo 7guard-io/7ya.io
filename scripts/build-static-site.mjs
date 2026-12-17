@@ -1,6 +1,7 @@
 import { installEditorialSourceFeatures } from './editorial-source-features-20261216.mjs';
 import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
+import { installArchiveDiscovery } from './archive-discovery-20261217.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
 import {installMetaEdition} from './meta-edition.mjs';
 import {installRouteOriginalContext} from './route-original-context.mjs';
@@ -874,6 +875,7 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+await installArchiveDiscovery(output);
 await installEditorialSourceFeatures(output);
 
 const artifactFiles = await walk(output);
