@@ -11,3 +11,13 @@ test('reads fixed public upstream and returns only approved ids',async()=>{const
 test('injects the compact discovery into the hero in all four locales, preserving original html',()=>{const src='<html><head></head><body><main><section class="hero"><h1>Original</h1><section><p>Nested</p></section></section><section id="existing">Content</section></main></body></html>';for(const l of ['he','en','ru','ar']){const h=inject(src,l);assert(h.includes('<h1>Original</h1>'));assert(h.includes('<section id="existing">Content</section>'));assert(h.indexOf('archive-live-discovery')>h.indexOf('Nested'));assert(h.indexOf('archive-live-discovery')<h.indexOf('id="existing"'));assert(h.includes('lang="'+l+'"'));assert.equal(inject(h,l),h)}});
 
 test('manual redirect never follows unapproved upstream',async()=>{await assert.rejects(readSelection(async(url,init)=>{assert.equal(init.redirect,'manual');return new Response('',{status:302,headers:{location:'https://example.com'}})}),/archive_http_302/)});
+
+test('localized meaning search is part of the existing media archive, not a duplicate experience',()=>{
+ const src='<html><head></head><body><section class="hero"><h1>Original</h1></section></body></html>';
+ for(const locale of ['he','en','ru','ar']){
+  const html=inject(src,locale);
+  assert.match(html,/class="ald-search"/);assert.match(html,/id="ald-query"[^>]+maxlength="160"/);
+  assert.match(html,/data-search-status/);assert.match(html,/data-search-results/);
+  assert.equal((html.match(/id="ald-query"/g)||[]).length,1);
+ }
+});
