@@ -49,6 +49,35 @@ const stories=[
   [106,'חדשות 13 · המעבר מהמשטרה לעשייה עם נוער, בשיתוף שלי בפייסבוק','Channel 13 · From policing to youth work, shared on my Facebook','13-й канал · От полиции к работе с подростками, репост на моей странице','القناة 13 · من الشرطة إلى العمل مع الشباب، كما شاركته على فيسبوك']
  ]
 ];
+
+const visualWorks=[
+ [81,'2HGMUN2jDwQ','jpg',['רון נשר · מת על אקסל','Ron Nesher · Met Al XL','Рон Нешер · Met Al XL','رون نيشر · Met Al XL']],
+ [22,'jRjZjpqAgEw','webp',['BIZZI · קליפ רשמי','BIZZI · Official video','BIZZI · Официальный клип','BIZZI · الفيديو الرسمي']],
+ [79,'5qxA4hgUhV8','jpg',['חינוך רוסי · הומור','Russian upbringing · Comedy','Русское воспитание · Юмор','التربية الروسية · فكاهة']],
+ [1,'k9haTADKG3M','jpg',['Joy stick · שיתוף פעולה','Joy stick · Creator feature','Joy stick · Участие в видео','Joy stick · مشاركة في فيديو']],
+ [26,'ASlpxqylMSg','jpg',['מנפצי תקרות הזכוכית · פרק 18','Breaking glass ceilings · Episode 18','Разрушая стеклянные потолки · Эпизод 18','تحطيم السقوف الزجاجية · الحلقة 18']],
+ [292,'qOt4MSs7aOg','jpg',['מנער בסיכון לקרימינולוג ויזם חברתי','From at-risk youth to criminologist and social entrepreneur','От подростка группы риска к криминологу и социальному предпринимателю','من شاب معرّض للخطر إلى عالم جريمة ورائد أعمال اجتماعي']],
+ [349,'ByBQX5K9z6U','jpg',['איך כוכב TikTok משנה את העולם?','How can a TikTok creator change the world?','Как автор TikTok меняет мир?','كيف يغيّر صانع محتوى على تيك توك العالم؟']]
+];
+const visualCopy=[
+ ['מוזיקה, הומור ושיחות','שבעה רגעים מתוך ארכיון הווידאו. כל תמונה מקדימה מובילה למקור המתאים.','לצפייה במקור','הערוץ שלי','פרסום חיצוני'],
+ ['Music, humor and conversations','Seven moments from the video archive. Each preview links to its own source.','Watch original','My channel','External publication'],
+ ['Музыка, юмор и беседы','Семь моментов из видеоархива. Каждая обложка ведёт к своему источнику.','Смотреть оригинал','Мой канал','Внешняя публикация'],
+ ['موسيقى وفكاهة وحوارات','سبع لحظات من أرشيف الفيديو. كل صورة مصغّرة تؤدي إلى مصدرها.','شاهد الأصل','قناتي','نشر خارجي']
+];
+function visualCollection(i,records){
+ const [heading,intro,watch,owned,external]=visualCopy[i];
+ const cards=visualWorks.map(([number,video,ext,titles])=>{
+  const id='DMG-'+String(number).padStart(3,'0');
+  const r=records.find(x=>x.id===id);
+  const url='https://www.youtube.com/watch?v='+video;
+  if(!r||r.archive_only||r.political||r.source_class!=='public-url'||r.url!==url||!/^owned |^external /.test(r.relationship))throw Error('Invalid visual source '+id);
+  const label=r.relationship.startsWith('owned ')?owned:external;
+  return '<a class="fb-visual-card" data-visual-source="'+id+'" href="'+url+'" rel="noopener noreferrer"><div class="fb-visual-image"><img src="/assets/recordings/'+video+'.'+ext+'" alt="" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></div><div class="fb-visual-copy"><small>'+esc(label)+' · YouTube</small><h4>'+esc(titles[i])+'</h4><small>'+esc(watch)+' ↗</small></div></a>';
+ }).join('');
+ return '<section class="fb-visual" aria-labelledby="fb-visual-title"><h3 id="fb-visual-title">'+esc(heading)+'</h3><p>'+esc(intro)+'</p><div class="fb-visual-grid">'+cards+'</div></section>';
+}
+
 const featureStyle=`
 .fb-feature{box-sizing:border-box;max-width:72rem;margin:1.5rem auto;padding:clamp(16px,3vw,36px);color:#fff6eb;background:#201b23;border-radius:20px;scroll-margin-top:90px}
 .fb-feature .fb-lead{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(16px,3vw,38px)}
@@ -62,7 +91,8 @@ const featureStyle=`
 .fb-feature .fb-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .fb-feature .fb-rows a{border-bottom:1px solid #584650}
 .fb-feature .fb-rows img{max-width:300px;margin-bottom:8px}
-@media(max-width:720px){.fb-feature .fb-lead,.fb-feature .fb-rows{grid-template-columns:1fr}}
+.fb-visual{margin-top:24px;border-top:1px solid #65565f;padding-top:20px}.fb-visual h3{color:inherit;font-size:clamp(22px,3vw,32px);margin:0}.fb-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.fb-feature .fb-visual-card{padding:0;background:#352935;border:1px solid #65565f;border-radius:12px;overflow:hidden;color:#fff6eb;text-decoration:none;display:flex;flex-direction:column;min-width:0}.fb-visual-image{position:relative;aspect-ratio:16/9;background:#17121b;overflow:hidden}.fb-feature .fb-visual-image img{width:100%;height:100%;object-fit:cover;border-radius:0}.fb-visual-image span{position:absolute;inset-inline-end:10px;bottom:10px;border-radius:50%;background:#201b23;color:#ffbf84;width:44px;height:44px;display:grid;place-items:center}.fb-visual-copy{padding:12px}.fb-visual-copy h4{color:inherit;font-size:1.06rem;line-height:1.4;margin:6px 0}.fb-visual-copy small:last-child{color:#ffbf84}
+@media(max-width:720px){.fb-feature .fb-lead,.fb-feature .fb-rows{grid-template-columns:1fr}.fb-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fb-visual-copy{padding:9px}.fb-visual-copy h4{font-size:.95rem}}
 `;
 function feature(i,records){
  const [heading,family,story,music,asOf,shares,poster]=editions[i];
@@ -82,10 +112,11 @@ function feature(i,records){
   return '<details><summary>'+(k?music:family)+'</summary>'+(k?'':'<p>'+story+'</p><blockquote lang="he" dir="rtl">״האינסטינקט זה לכעוס…״</blockquote>')+'<div class="fb-rows">'+links+'</div></details>';
  }).join('');
  const a=announcement;
- return '<aside id="facebook-stories" class="fb-feature" aria-labelledby="fb-stories-title"><div class="fb-lead"><a href="/assets/recordings/'+a.file+'"><img width="1440" height="810" loading="lazy" src="/assets/recordings/'+a.file+'" alt="'+poster+' · '+a.title[i]+'"></a><div><small>Facebook · <bdi>'+a.date+'</bdi> / '+heading+'</small><h2 id="fb-stories-title">'+a.title[i]+'</h2><p>'+a.note[i]+'</p></div></div>'+groups+'</aside>';
+ return '<aside id="facebook-stories" class="fb-feature" aria-labelledby="fb-stories-title"><div class="fb-lead"><a href="/assets/recordings/'+a.file+'"><img width="1440" height="810" loading="lazy" src="/assets/recordings/'+a.file+'" alt="'+poster+' · '+a.title[i]+'"></a><div><small>Facebook · <bdi>'+a.date+'</bdi> / '+heading+'</small><h2 id="fb-stories-title">'+a.title[i]+'</h2><p>'+a.note[i]+'</p></div></div>'+visualCollection(i,records)+groups+'</aside>';
 }
 
 export async function installFacebookArchive(out,records){
+ for(const [,video,ext] of visualWorks)await fs.access(path.join(out,'assets','recordings',video+'.'+ext));
  for(const a of assets){const bytes=await fs.readFile(path.join(out,'assets','recordings',a.file));if(createHash('sha256').update(bytes).digest('hex')!==a.sha)throw Error('Archive media hash mismatch: '+a.file);}
 
  for(const [i,l] of locales.entries()){
