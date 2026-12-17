@@ -42,3 +42,32 @@ test('build-only source evidence is excluded from recursive public copy',()=>{
   assert.equal(shouldCopyPublicSource(root,path.resolve(root,'assets/example.webp')),true);
   assert.equal(shouldCopyPublicSource(root,path.resolve(root,'knowledge/impact-public-posts-20261205.json')),true);
 });
+
+
+import {sourceIdentity,unifyPublicSources} from './unified-public-sources.mjs';
+test('unified sources reconcile native aliases without combining distributions or metric observations',()=>{
+  const a={url:'https://www.youtube.com/watch?v=fxFAUrb1h0M',title:'Same title',owned:true,metrics:{views:12},metric_as_of:'2026-01-01',metric_source:'provider'};
+  const b={...a,url:'https://youtu.be/fxFAUrb1h0M',metrics:{views:20},metric_as_of:'2026-02-01'};
+  const c={...a,url:'https://www.instagram.com/reel/ABC123/',owned:false};
+  const d={...a,url:'https://www.facebook.com/reel/123',owned:undefined,metrics:{views:1000},metric_as_of:''};
+  const out=unifyPublicSources({master:{records:[b,d]},social:{moments:[a,c]}});
+  assert.equal(out.counts.source_groups,3);
+  assert.equal(out.counts.observations,4);
+  const yt=out.records.find(r=>r.canonical_id==='yt:fxFAUrb1h0M');
+  assert.equal(yt.ownership,'owned');
+  assert.deepEqual(yt.metrics,{views:20});
+  assert.equal(yt.observations.length,2);
+  assert.equal(out.records.find(r=>r.ownership==='unknown').metrics,undefined);
+  assert.equal(sourceIdentity('https://www.instagram.com/p/ABC123/?igsh=abc'),sourceIdentity(c.url));
+  assert.equal(sourceIdentity('https://unreviewed.example/a'),'');
+});
+test('real unified projection counts reconcile and every group has an approved source',async()=>{
+  const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
+  const p=projectRegistries(await read('knowledge/master-public-record-20260918.json'),await read('knowledge/social-corpus-20260918.json'));
+  const u=unifyPublicSources(p);
+  assert.equal(u.counts.observations,p.master.records.length+p.social.moments.length);
+  assert.equal(u.counts.source_groups,u.records.length);
+  assert.equal(u.counts.owned+u.counts.external+u.counts.unknown,u.records.length);
+  assert.equal(new Set(u.records.map(r=>r.canonical_id)).size,u.records.length);
+  assert.ok(u.records.every(r=>sourceIdentity(r.url)===r.canonical_id));
+});
