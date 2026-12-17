@@ -83,3 +83,29 @@ test('general archive browsing returns a bounded selection without a platform or
     assert.equal((await res.json()).related_sources.find(x=>x.id==='general')?.href,item.url);
   }
 });
+
+
+test('broad Facebook browsing uses the actual catalog, without paying for or trusting a model refusal',async()=>{
+  const items=Array.from({length:6},(_,i)=>({id:'public-'+i,title:'Public clip '+i,date:'2026-12-12',url:'https://www.facebook.com/123/videos/'+(456+i)+'/'}));
+  let calls=0;
+  const original=globalThis.fetch;
+  globalThis.fetch=async()=>{calls++;throw Error('unexpected provider request');};
+  const env={NVIDIA_API_KEY:'test',ASSETS:{fetch:async req=>Response.json({records:new URL(req.url).pathname.includes('facebook-public-index')?items:[]})},AI:{run:async()=>{calls++;throw Error('unexpected fallback request');}}};
+  try {
+    for(const [message,locale,pattern] of [
+      ['תציג את הפוסטים האחרונים שלי בפייסבוק','he',/6 פריטים/],
+      ['Latest Facebook posts','en',/6 items/],
+      ['покажи последние посты фейсбук','ru',/6 материалов/],
+      ['اعرض أحدث منشورات فيسبوك','ar',/6 مواد/]
+    ]){
+      const response=await onRequestPost({request:request({message,locale}),env});
+      const data=await response.json();
+      assert.equal(response.status,200);
+      assert.equal(data.provider,'7ya-directory');
+      assert.match(data.answer,pattern);
+      assert.equal(data.related_sources.length,6);
+      assert.deepEqual(data.related_sources.map(x=>x.href),items.map(x=>x.url));
+    }
+    assert.equal(calls,0);
+  } finally {globalThis.fetch=original;}
+});
