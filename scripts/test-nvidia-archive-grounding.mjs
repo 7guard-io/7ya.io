@@ -44,3 +44,20 @@ test('unrelated visitor messages do not send archive material',async()=>{
   assert.equal(fetched,false);
   assert.doesNotMatch(input.messages[0].content,/FORGED/);
 });
+
+test('broad Hebrew Facebook request retrieves public projection moments, never political or private rows',async()=>{
+  const row={id:'1',title:'Original clip',platform:'Facebook',date:'2026-12-12',url:'https://www.facebook.com/1/videos/2/'};
+  const env={ASSETS:{fetch:async req=>Response.json(new URL(req.url).pathname.includes('social-corpus')?{moments:[row,{...row,id:'2',political:true,url:'https://www.facebook.com/1/videos/3/'},{...row,id:'3',url:'https://www.facebook.com:8443/1/videos/4/'}]}:{records:[]})},AI:{run:async()=>({response:'Public links.'})}};
+  const res=await onRequestPost({request:request({message:'תציג את הפוסטים האחרונים שלי בפייסבוק',locale:'he'}),env});
+  const data=await res.json();
+  assert.equal(res.status,200);
+  assert.deepEqual(data.related_sources.filter(x=>x.kind==='public-media').map(x=>x.href),[row.url]);
+});
+test('date-only TikTok pointers never pretend to match an unknown subject',async()=>{
+  const row={id:'x',date:'2026-12-12',url:'https://www.tiktok.com/@igor.vepretski/video/123'};
+  const env={ASSETS:{fetch:async req=>Response.json({records:new URL(req.url).pathname.includes('tiktok-public-index')?[row]:[]})},AI:{run:async()=>({response:'Catalog links.'})}};
+  const broad=await onRequestPost({request:request({message:'Latest TikTok videos',locale:'en'}),env});
+  assert.equal((await broad.json()).related_sources.find(x=>x.kind==='public-media')?.label,'TikTok · 2026-12-12');
+  const narrow=await onRequestPost({request:request({message:'TikTok astronomy',locale:'en'}),env});
+  assert.equal((await narrow.json()).related_sources.filter(x=>x.kind==='public-media').length,0);
+});
