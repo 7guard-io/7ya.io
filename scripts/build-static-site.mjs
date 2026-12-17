@@ -50,8 +50,8 @@ import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
-const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715">';
-const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715" defer></script>';
+const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715">';
+const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715" defer></script>';
 const manifestTag = '<link rel="manifest" href="/site.webmanifest" data-7ya-pwa="20260817">';
 const appleTouchIconTag = '<link rel="apple-touch-icon" sizes="180x180" href="/assets/7ya-app-icon-180.png" data-7ya-app-icon="20260817">';
 const appleWebAppTitleTag = '<meta name="apple-mobile-web-app-title" content="7YA" data-7ya-app-icon="20260817">';
@@ -256,8 +256,8 @@ function injectSharedAssets(html, relative) {
   }
 
   html = html
-    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12')
-    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12');
+    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1')
+    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1');
 
   const headTags = [];
   const bodyTags = [];
@@ -877,6 +877,16 @@ await fs.writeFile(
 await installArchiveBridge(output);
 await installArchiveDiscovery(output);
 await installEditorialSourceFeatures(output);
+// Music has a dedicated shell; attach the same contextual guide, not a second AI runtime.
+for(const locale of ['','en','ru','ar']){
+ const file=path.join(output,locale,'music','index.html');
+ let html=await fs.readFile(file,'utf8');
+ if(!html.includes('7ya-signal-key-20260715.js')){
+  html=html.replace('</head>',guideStyleTag+'\n</head>').replace('</body>',guideScriptTag+'\n</body>');
+  await fs.writeFile(file,html,'utf8');
+ }
+}
+
 
 const artifactFiles = await walk(output);
 const hashes = {};

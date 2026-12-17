@@ -1,4 +1,4 @@
-const CACHE_VERSION = '7ya-shell-20261214-reader-tools12';
+const CACHE_VERSION = '7ya-shell-20261217-world-ai1';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const OFFLINE_URL = '/';
