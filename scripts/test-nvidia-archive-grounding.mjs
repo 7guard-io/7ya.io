@@ -73,3 +73,13 @@ test('external Facebook distributor is discoverable by publisher, excluding nonp
   assert.equal(data.related_sources.find(x=>x.id==='external').relationship,'external repost');
   assert.doesNotMatch(input.messages[0].content,/posts\/999/);
 });
+
+test('general archive browsing returns a bounded selection without a platform or topic',async()=>{
+  const item={id:'general',title:'Original public moment',url:'https://www.facebook.com/123/videos/456/',date:'2026-12-12'};
+  const env={ASSETS:{fetch:async req=>Response.json({records:new URL(req.url).pathname.includes('facebook-public-index')?[item]:[]})},AI:{run:async()=>({response:'Explore the archive.'})}};
+  for(const [message,locale] of [['Show public media','en'],['תראה ארכיון','he']]){
+    const res=await onRequestPost({request:request({message,locale}),env});
+    assert.equal(res.status,200);
+    assert.equal((await res.json()).related_sources.find(x=>x.id==='general')?.href,item.url);
+  }
+});
