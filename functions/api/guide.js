@@ -143,7 +143,9 @@ function validatedRanking(raw, candidates) {
   return item.indices.map(i=>candidates[i-1]);
 }
 async function rankDiscovery(body, env, candidates) {
-  if(!providerKey(env)||env.NVIDIA_DISCOVERY_FREE_TIER!=='confirmed'||!candidates.length) return null;
+  if(!candidates.length) return {ranked:null,reason:'no_candidates'};
+  if(!providerKey(env)) return {ranked:null,reason:'provider_not_configured'};
+  if(env.NVIDIA_DISCOVERY_FREE_TIER!=='confirmed') return {ranked:null,reason:'cost_guard'};
   const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),13500);
   try {
     // Only brief, approved public metadata; no raw export, transcript, or user history.
@@ -156,19 +158,21 @@ async function rankDiscovery(body, env, candidates) {
         {role:'user',content:clean(body.message,160)}
       ],temperature:0,max_tokens:512,stream:false})
     });
-    if(!response.ok) return null;
+    if(!response.ok) return {ranked:null,reason:response.status===429?'provider_rate_limited':response.status===401||response.status===403?'provider_auth_failed':'provider_http_error'};
     const data=await response.json();
-    return validatedRanking(data?.choices?.[0]?.message?.content,candidates);
-  }catch{return null;}finally{clearTimeout(timeout);}
+    const ranked=validatedRanking(data?.choices?.[0]?.message?.content,candidates);
+    return {ranked,reason:ranked===null?'invalid_provider_output':null};
+  }catch{return {ranked:null,reason:controller.signal.aborted?'provider_timeout':'provider_unavailable'};}finally{clearTimeout(timeout);}
 }
 async function discoveryResult(body, request, env) {
   const candidates=await retrievePublicArchive(body,request,env,true);
-  const ranked=await rankDiscovery(body,env,candidates);
+  const {ranked,reason}=await rankDiscovery(body,env,candidates);
   const items=(ranked===null?candidates.filter(row=>row.discoveryScore>0).slice(0,6):ranked)
     .map(({discoveryScore,...row})=>row);
   return {provider:ranked===null?'7ya-directory':'nvidia',kind:'discovery',items,
     match_method:ranked===null?'catalog-match':'semantic-title-rank',
-    scope:'approved public catalog metadata only',discovery_revision:'2026-12-17.1',release:CHAT_RELEASE};
+    inference_status:ranked===null?'not_verified':'verified',fallback_reason:reason,
+    scope:'approved public catalog metadata only',discovery_revision:'2026-12-17.2',release:CHAT_RELEASE};
 }
 
 // Browsing already indexed public sources is a deterministic catalog operation.
@@ -712,6 +716,11 @@ export async function onRequestPost({ request, env }) {
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
+  if (url.searchParams.get('discovery') === '1') {
+    const configured=Boolean(providerKey(env));
+    const costConfirmed=env?.NVIDIA_DISCOVERY_FREE_TIER==='confirmed';
+    return json({release:CHAT_RELEASE,discovery_revision:'2026-12-17.2',provider_configured:configured,cost_guard_confirmed:costConfirmed,inference_status:'not_tested',ready_to_attempt:configured&&costConfirmed,secrets_exposed:false});
+  }
   if (url.searchParams.get('probe') !== '1') {
     return json({ release: CHAT_RELEASE, status: providerKey(env) || env?.AI?.run ? 'configured' : 'degraded', experience: 'speak-with-igor', runtime: 'cloudflare-pages', guide_fallback: 'none', creator_fallback: 'first-party-local', rate_limit_scope: 'runtime-isolate', secrets_exposed: false });
   }
