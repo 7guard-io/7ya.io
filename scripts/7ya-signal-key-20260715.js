@@ -251,17 +251,23 @@
   function addPublicSources(items) {
     if (!Array.isArray(items)) return;
     const row = element('div','ya-signal-links ya-signal-original-sources');
-    for (const item of items.slice(0,4)) {
+    let hasCatalog = false;
+    for (const item of items.slice(0,6)) {
       let url;
       try { url = new URL(item.href); } catch { continue; }
       if (url.protocol !== 'https:' || url.username || url.password || url.port || !(publicSourceHosts.has(url.hostname) || (item.kind==='public-media' && /^(?:(?:www|m|web)\.)?(?:facebook\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be)$/i.test(url.hostname)))) continue;
       const a = element('a','', (item.kind==='video'?'▶ ':'↗ ') + String(item.label || url.hostname).slice(0,120));
       a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer';
-      if(item.kind==='public-media') a.title='Public catalog metadata · playback not verified';
+      if(item.kind==='public-media') {
+        hasCatalog=true;
+        a.title={he:'מטא־נתונים ציבוריים; הצפייה לא אומתה',en:'Public catalog metadata; playback not verified',ru:'Публичные метаданные; воспроизведение не проверено',ar:'بيانات عامة؛ لم يتم التحقق من التشغيل'}[locale];
+        if(/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')) a.append(document.createTextNode(' · '+item.date));
+      }
       row.append(a);
     }
     if (row.childElementCount) {
       messages.append(element('div','ya-signal-source-label',extras.sources),row);
+      if(hasCatalog) messages.append(element('div','ya-signal-source-label',{he:'קישורים מהארכיון הציבורי; תוכן הסרטונים והפעלתם לא אומתו.',en:'Public archive links; recording content and playback are not verified.',ru:'Ссылки из публичного архива; содержание и воспроизведение не проверены.',ar:'روابط من الأرشيف العام؛ لم يتم التحقق من محتوى التسجيلات أو تشغيلها.'}[locale]));
     }
   }
   const reset = element('button','ya-signal-reset',extras.reset);
