@@ -254,9 +254,10 @@
     for (const item of items.slice(0,4)) {
       let url;
       try { url = new URL(item.href); } catch { continue; }
-      if (url.protocol !== 'https:' || url.username || url.password || url.port || !publicSourceHosts.has(url.hostname)) continue;
+      if (url.protocol !== 'https:' || url.username || url.password || url.port || !(publicSourceHosts.has(url.hostname) || (item.kind==='public-media' && /^(?:(?:www|m|web)\.)?(?:facebook\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be)$/i.test(url.hostname)))) continue;
       const a = element('a','', (item.kind==='video'?'▶ ':'↗ ') + String(item.label || url.hostname).slice(0,120));
       a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer';
+      if(item.kind==='public-media') a.title='Public catalog metadata · playback not verified';
       row.append(a);
     }
     if (row.childElementCount) {
