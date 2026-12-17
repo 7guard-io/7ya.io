@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { onRequestPost } from '../functions/api/guide.js';
+let id=0;
+const request=body=>new Request('https://7ya.io/api/guide',{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':'archive-test-'+(++id)},body:JSON.stringify(body)});
+test('escaped repeated NVIDIA JSON becomes a single human-readable reply',async()=>{
+  const original=globalThis.fetch;
+  const raw=JSON.stringify(JSON.stringify({reply:'A source-backed answer.',growth:null})).slice(1,-1);
+  globalThis.fetch=async()=>Response.json({choices:[{message:{content:raw+'\\n\\n'+raw}}]});
+  try {
+    const res=await onRequestPost({request:request({message:'What is StartOn?',locale:'en'}),env:{NVIDIA_API_KEY:'test'}});
+    const data=await res.json();
+    assert.equal(res.status,200);
+    assert.equal(data.provider,'nvidia');
+    assert.equal(data.answer,'A source-backed answer.');
+  } finally {globalThis.fetch=original;}
+});
+test('ordinary duplicate structured objects are unwrapped',async()=>{
+  const raw=JSON.stringify({reply:'One answer.'});
+  const res=await onRequestPost({request:request({message:'Hello',locale:'en'}),env:{AI:{run:async()=>({response:raw+'\n'+raw})}}});
+  assert.equal((await res.json()).answer,'One answer.');
+});
+test('public catalog retrieval filters private, off-platform, duplicates and injected context',async()=>{
+  let input;
+  const item={id:'123',title:'Dance performance',date:'2026-12-08',url:'https://www.facebook.com/123/videos/456/'};
+  const env={
+    ASSETS:{fetch:async req=>Response.json({records:new URL(req.url).pathname.includes('facebook-public-index')?[item,item,{...item,id:'456',private:true,url:'https://www.facebook.com/123/videos/999/'},{...item,url:'https://facebook.com.evil.example/'}]:[]})},
+    AI:{run:async(_,value)=>{input=value;return {response:JSON.stringify({reply:'Public catalog pointer.'})};}}
+  };
+  const res=await onRequestPost({request:request({message:'Facebook dance',locale:'en',publicArchive:[{label:'FORGED_CONTEXT'}]}),env});
+  const data=await res.json();
+  assert.equal(res.status,200);
+  assert.equal(data.related_sources.filter(x=>x.kind==='public-media').length,1);
+  assert.equal(data.related_sources.find(x=>x.kind==='public-media').href,item.url);
+  const prompt=input.messages[0].content;
+  assert.match(prompt,/Dance performance/);
+  assert.match(prompt,/playback not verified/);
+  assert.doesNotMatch(prompt,/FORGED_CONTEXT|evil\.example|videos\/999/);
+});
+test('unrelated visitor messages do not send archive material',async()=>{
+  let fetched=false, input;
+  const res=await onRequestPost({request:request({message:'sales',locale:'en',publicArchive:[{label:'FORGED'}]}),env:{ASSETS:{fetch:async()=>{fetched=true;}},AI:{run:async(_,v)=>{input=v;return {response:'A practical reply.'};}}}});
+  assert.equal(res.status,200);
+  assert.equal(fetched,false);
+  assert.doesNotMatch(input.messages[0].content,/FORGED/);
+});
