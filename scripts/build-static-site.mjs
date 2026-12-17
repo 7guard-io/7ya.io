@@ -1,5 +1,7 @@
+import { installEditorialSourceFeatures } from './editorial-source-features-20261216.mjs';
 import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
+import { installArchiveDiscovery } from './archive-discovery-20261217.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
 import {installMetaEdition} from './meta-edition.mjs';
 import {installRouteOriginalContext} from './route-original-context.mjs';
@@ -48,8 +50,8 @@ import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
-const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715">';
-const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715" defer></script>';
+const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715">';
+const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715" defer></script>';
 const manifestTag = '<link rel="manifest" href="/site.webmanifest" data-7ya-pwa="20260817">';
 const appleTouchIconTag = '<link rel="apple-touch-icon" sizes="180x180" href="/assets/7ya-app-icon-180.png" data-7ya-app-icon="20260817">';
 const appleWebAppTitleTag = '<meta name="apple-mobile-web-app-title" content="7YA" data-7ya-app-icon="20260817">';
@@ -77,7 +79,7 @@ const sitePersonalAnchorEligible = new Set([
 ]);
 const sitePersonalAnchorMarkup = `<aside class="seven-person-anchor" data-seven-person-anchor aria-label="איגור ופרצקי — האדם מאחורי האתר">
   <a class="seven-person-anchor-main" href="/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" alt="איגור ופרצקי" loading="eager" decoding="async"><span><small>IGOR VEPRETSKI · 7YA</small><strong>איגור ופרצקי</strong><em>החיים · העשייה · התוכן המקורי</em></span></a>
-  <nav aria-label="החשבונות המקוריים"><a href="https://www.instagram.com/igor.vepretski/" target="_blank" rel="noreferrer me">Instagram ↗</a><a href="https://www.instagram.com/vepretski.igor/" target="_blank" rel="noreferrer me">Instagram · archive ↗</a><a href="https://www.tiktok.com/@igor.vepretski" target="_blank" rel="noreferrer me">TikTok ↗</a><a href="https://www.youtube.com/@IgorVepretski" target="_blank" rel="noreferrer me">YouTube ↗</a><a href="https://www.facebook.com/vepretski7" target="_blank" rel="noreferrer me">Facebook ↗</a><a href="https://www.linkedin.com/in/vepretski/" target="_blank" rel="noreferrer me">LinkedIn ↗</a><a href="https://www.threads.net/@igor.vepretski" target="_blank" rel="noreferrer me">Threads ↗</a><a href="https://x.com/igorvepretski" target="_blank" rel="noreferrer me">X ↗</a><a href="https://t.me/vepretski" target="_blank" rel="noreferrer me">Telegram ↗</a><a href="/influence/#public-channels">כל הרשתות →</a></nav>
+  <nav aria-label="החשבונות המקוריים"><a href="https://www.instagram.com/igor.vepretski/" target="_blank" rel="noreferrer me">Instagram ↗</a><a href="https://www.instagram.com/vepretski.igor/" target="_blank" rel="noreferrer me">Instagram · archive ↗</a><a href="https://www.tiktok.com/@igor.vepretski" target="_blank" rel="noreferrer me">TikTok ↗</a><a href="https://www.youtube.com/@IgorVepretski" target="_blank" rel="noreferrer me">YouTube ↗</a><a href="https://www.facebook.com/vepretski7" target="_blank" rel="noreferrer me">Facebook ↗</a><a href="https://www.linkedin.com/in/vepretski/" target="_blank" rel="noreferrer me">LinkedIn ↗</a><a href="https://www.threads.net/@igor.vepretski" target="_blank" rel="noreferrer me">Threads ↗</a><a href="https://x.com/igorvepretski" target="_blank" rel="noreferrer me">X ↗</a><a href="https://t.me/vepretski" target="_blank" rel="noreferrer me">Telegram ↗</a><a href="https://open.spotify.com/artist/7jbbLh0bQ6P7eSZ6v3JQ4Y" target="_blank" rel="noreferrer me">Spotify ↗</a><a href="/influence/#public-channels">כל הרשתות →</a></nav>
 </aside>`;
 const siteImpactMarkup = `<section class="seven-proof-layer" data-seven-proof-layer aria-label="שכבת השפעה ציבורית">
   <div class="seven-proof-head">
@@ -254,8 +256,8 @@ function injectSharedAssets(html, relative) {
   }
 
   html = html
-    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12')
-    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12');
+    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1')
+    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1');
 
   const headTags = [];
   const bodyTags = [];
@@ -572,7 +574,7 @@ html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
 const worldRoutes=['','media','journey','influence','starton','research','library','create'];
 // Seven visitor worlds, separate from home and the archive index.
-const visitorWorlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
+const visitorWorlds=['journey','media','music','research','starton','influence','create'];
 // Only reuse local, already published images from the corresponding public archive.
 const worldCovers=[
   '/assets/service-archive-20261208/police-archive.webp',
@@ -873,6 +875,18 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+await installArchiveDiscovery(output);
+await installEditorialSourceFeatures(output);
+// Music has a dedicated shell; attach the same contextual guide, not a second AI runtime.
+for(const locale of ['','en','ru','ar']){
+ const file=path.join(output,locale,'music','index.html');
+ let html=await fs.readFile(file,'utf8');
+ if(!html.includes('7ya-signal-key-20260715.js')){
+  html=html.replace('</head>',guideStyleTag+'\n</head>').replace('</body>',guideScriptTag+'\n</body>');
+  await fs.writeFile(file,html,'utf8');
+ }
+}
+
 
 const artifactFiles = await walk(output);
 const hashes = {};

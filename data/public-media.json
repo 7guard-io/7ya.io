@@ -1987,6 +1987,297 @@
       ],
       "impact": null,
       "sha256": "f73f4910b5f14edc700feccf5e43cb037ec69f8bcfed38e3fb5163c589c7c25d"
+    },
+    {
+      "id": "c14-20220607-0025",
+      "src": "/assets/recordings/c14-20220607-0025.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2022-06-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "באולפן — פריים מקורי מהשידור",
+      "caption_he": "באולפן · פריים מהשידור",
+      "caption_en": "In the studio · broadcast frame",
+      "caption_ru": "В студии · кадр эфира",
+      "caption_ar": "في الاستوديو · لقطة من البث",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 · Israel HaBoker · restored from archival broadcast copy; offset 00:25 in archival copy",
+      "tags": [
+        "jersey",
+        "starton",
+        "broadcast"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "8ab3d2c1f13514978b0df51a8405517ee7315948007a54b7a94a3d5ddbfac2c6"
+    },
+    {
+      "id": "c14-20220607-0330",
+      "src": "/assets/recordings/c14-20220607-0330.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2022-06-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "טכנולוגיה כמקום מפגש — פריים מקורי מהשידור",
+      "caption_he": "טכנולוגיה כמקום מפגש · פריים מהשידור",
+      "caption_en": "Technology as a meeting place · broadcast frame",
+      "caption_ru": "Технологии как место встречи · кадр эфира",
+      "caption_ar": "التكنولوجيا مساحة للقاء · لقطة من البث",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 · Israel HaBoker · restored from archival broadcast copy; offset 03:30 in archival copy",
+      "tags": [
+        "jersey",
+        "starton",
+        "broadcast"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "62811156db60a68de4fd37e7ab1cb07548fa8bda595cfb350e2a8fa313155731"
+    },
+    {
+      "id": "c14-20220607-0435",
+      "src": "/assets/recordings/c14-20220607-0435.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2022-06-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "עשייה אנושית — פריים מקורי מהשידור",
+      "caption_he": "עשייה אנושית · פריים מהשידור",
+      "caption_en": "Human action · broadcast frame",
+      "caption_ru": "Человеческое действие · кадр эфира",
+      "caption_ar": "العمل الإنساني · لقطة من البث",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "rights": "external-citation",
+      "credit": "Channel 14 · Israel HaBoker · restored from archival broadcast copy; offset 04:35 in archival copy",
+      "tags": [
+        "jersey",
+        "starton",
+        "broadcast"
+      ],
+      "chapters": [
+        "jersey",
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "a065760e5bd26706dc503c6d4b4119906c7447df3886cc12cfd6794b7963617c"
+    },
+    {
+      "id": "n12-fraud-0012",
+      "src": "/assets/recordings/n12-fraud-0012.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "הסיפור מגיע לחדשות — פריים מהשידור",
+      "caption_he": "הסיפור מגיע לחדשות",
+      "caption_en": "The story reaches the news",
+      "caption_ru": "История в новостях",
+      "caption_ar": "القصة تصل إلى الأخبار",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "N12 / First Edition · frame from archival broadcast copy 4_igor.mp4 · 00:12",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "31d1a5c7f58763764e21fdf0e571dad83d4275e5981abcc7abad9aa7621bd5eb"
+    },
+    {
+      "id": "n12-fraud-0125",
+      "src": "/assets/recordings/n12-fraud-0125.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "לעמוד לצד המשפחה — פריים מהשידור",
+      "caption_he": "לעמוד לצד המשפחה",
+      "caption_en": "Standing with family",
+      "caption_ru": "Поддержка семьи",
+      "caption_ar": "الوقوف إلى جانب العائلة",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "N12 / First Edition · frame from archival broadcast copy 4_igor.mp4 · 01:25",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b8c6a3bb104a6a10622498ccb8356edfbbcfa008f4b8e9dabb9cb78587e99c9c"
+    },
+    {
+      "id": "n12-fraud-0425",
+      "src": "/assets/recordings/n12-fraud-0425.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": null,
+      "date_type": null,
+      "place_he": null,
+      "place_en": null,
+      "alt": "גם תגובת הבנק — פריים מהשידור",
+      "caption_he": "גם תגובת הבנק",
+      "caption_en": "The bank's response",
+      "caption_ru": "Ответ банка",
+      "caption_ar": "رد البنك",
+      "source": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "rights": "external-citation",
+      "credit": "N12 / First Edition · frame from archival broadcast copy 4_igor.mp4 · 04:25",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "5e56499ebd275e6ee6a524419e9eeb5fef79e9313784447fd0debe5186d608c7"
+    },
+    {
+      "id": "c13-20230209-0056",
+      "src": "/assets/recordings/c13-20230209-0056.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2023-02-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "הסיפור בשידור חי — פריים מהשידור",
+      "caption_he": "הסיפור בשידור חי",
+      "caption_en": "The story on air",
+      "caption_ru": "История в прямом эфире",
+      "caption_ar": "القصة على الهواء",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 · HaOlam HaBoker · archived broadcast TV-13_2023_02_09_07_40_39.mp4 · 00:56",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "9acc14ee80c19ee804373bb18e99a9bf056ec1e23ab843b7b6eb1932d8a2257c"
+    },
+    {
+      "id": "c13-20230209-0249",
+      "src": "/assets/recordings/c13-20230209-0249.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2023-02-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "מקום לקולה של הנפגעת — פריים מהשידור",
+      "caption_he": "מקום לקולה של הנפגעת",
+      "caption_en": "Space for the affected person's voice",
+      "caption_ru": "Голос пострадавшей",
+      "caption_ar": "مساحة لصوت المتضررة",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 · HaOlam HaBoker · archived broadcast TV-13_2023_02_09_07_40_39.mp4 · 02:49",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "fa04e8b4959be040f50ec3c148b9b2b74241155987cabbc29999fb0d198f23ac"
+    },
+    {
+      "id": "c13-20230209-0510",
+      "src": "/assets/recordings/c13-20230209-0510.webp",
+      "srcset": null,
+      "poster": null,
+      "width": 960,
+      "height": 540,
+      "kind": "photo",
+      "representation": "original-exhibit",
+      "date": "2023-02-09",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "alt": "מהבית אל השיח הציבורי — פריים מהשידור",
+      "caption_he": "מהבית אל השיח הציבורי",
+      "caption_en": "From home to public discussion",
+      "caption_ru": "Из дома в общественный диалог",
+      "caption_ar": "من المنزل إلى النقاش العام",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "rights": "external-citation",
+      "credit": "Channel 13 · HaOlam HaBoker · archived broadcast TV-13_2023_02_09_07_40_39.mp4 · 05:10",
+      "tags": [
+        "now",
+        "broadcast",
+        "public-awareness"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "370427c8c3a33291eb48d17137913c4689b540fe6d1791d3da131c328b3a7196"
     }
   ]
 }

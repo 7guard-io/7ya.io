@@ -23,7 +23,7 @@ const safePath = value => /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(String(value || '')) 
 const localeOf = value => /^ru/i.test(String(value || '')) ? 'ru' : /^ar/i.test(String(value || '')) ? 'ar' : /^en/i.test(String(value || '')) ? 'en' : 'he';
 const modeOf = body => body.mode === 'creator' ? 'build' : 'guide';
 const providerKey = env => clean(env && (env.NVIDIA_NIM_API_KEY || env.NVIDIA_API_KEY), 1200);
-const providerModel = env => clean(env && env.NVIDIA_MODEL, 160) || 'nvidia/nemotron-3-super-120b-a12b';
+const providerModel = env => clean(env && env.NVIDIA_MODEL, 160) || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning';
 
 // Public, source-reviewed editorial seed; not a transcript archive or private memory.
 const PUBLIC_VOICE_CORE = [
@@ -306,7 +306,8 @@ async function callCloudflareNvidia(body, request, env) {
         messages: [{ role: 'system', content: providerInstructions(locale, creator, body) }, ...history],
         temperature: 0.2,
         top_p: 0.9,
-        max_tokens: creator ? 1600 : 850,
+        max_tokens: creator ? 3072 : 2048,
+        ...(model === 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning' ? { reasoning_budget: 256 } : {}),
         stream: false,
       }),
     });
@@ -520,7 +521,9 @@ async function buildGuideResult(body, request, env) {
   const fallback = creator ? fallbackCreator(message, creatorMode, locale) : fallbackGuide(message, path, locale);
   const sourceLinks = conversationSourceLinks(body);
 
-  let directError = null;
+  let directError = providerKey(env) ? null : 'nvidia_not_configured';
+  let nvidiaLatencyMs = null;
+  const nvidiaStartedAt = Date.now();
   try {
     const direct = await callCloudflareNvidia(body, request, env);
     if (direct) {
@@ -539,6 +542,7 @@ async function buildGuideResult(body, request, env) {
       return { payload, status: 200, enginePath: 'nvidia', engineDetail: 'nvidia_ok', engineLatencyMs: direct.latencyMs };
     }
   } catch (error) {
+    nvidiaLatencyMs = Date.now() - nvidiaStartedAt;
     directError = engineErrorCode(error).replace(/^upstream_/, 'nvidia_');
     const messageCode = clean(error && error.message, 80).toLowerCase();
     if (/nvidia_http_\d{3}/.test(messageCode)) directError = messageCode.match(/nvidia_http_\d{3}/)[0];
@@ -553,14 +557,17 @@ async function buildGuideResult(body, request, env) {
         answer: data.reply, growth: data.growth || null, links: actionLinks(data, sourceLinks), mode: '7ya-guide',
         provider: 'cloudflare-ai', model: data.model, state: null,
       };
-      return { payload, status: 200, enginePath: 'cloudflare-ai', engineDetail: 'workers_ai_ok', engineLatencyMs: worker.latencyMs };
+      return { payload, status: 200, enginePath: 'cloudflare-ai', engineDetail: 'workers_ai_ok', engineLatencyMs: worker.latencyMs, nvidiaFailure: directError, nvidiaLatencyMs };
     }
-  } catch (error) { directError = ['workers_ai_timeout', 'workers_ai_empty', 'provider_empty_reply'].includes(error?.message) ? error.message : 'workers_ai_unavailable'; }
+  } catch (error) {
+    const workersError = ['workers_ai_timeout', 'workers_ai_empty', 'provider_empty_reply'].includes(error?.message) ? error.message : 'workers_ai_unavailable';
+    if (!creator) return { payload: {error:'chat_unavailable',retryable:true,provider:'none'}, status:503,enginePath:'unavailable',engineDetail:workersError,nvidiaFailure:directError,nvidiaLatencyMs };
+  }
 
   // Do not disguise a template as a successful conversational AI answer.
   if (!creator) return {
     payload: { error: 'chat_unavailable', retryable: true, provider: 'none' },
-    status: 503, enginePath: 'unavailable', engineDetail: directError || 'provider_not_configured',
+    status: 503, enginePath: 'unavailable', engineDetail: directError || 'provider_not_configured', nvidiaFailure: directError, nvidiaLatencyMs,
   };
 
   return {
@@ -652,6 +659,8 @@ export async function onRequestGet({ request, env }) {
     visitor_path_ready: visitorPathReady,
     engine_path: result.enginePath,
     engine_detail: result.engineDetail || null,
+    nvidia_failure: result.nvidiaFailure || null,
+    nvidia_attempt_latency_ms: Number.isFinite(result.nvidiaLatencyMs) ? result.nvidiaLatencyMs : null,
     runtime: 'cloudflare-pages',
     external_runtime_dependency: false,
     provider_env: {

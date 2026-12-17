@@ -11,7 +11,6 @@ const strings=[
 const videos=[
  ['jRjZjpqAgEw','BIZZI','NAWAN feat. Vepretski · Nawan1','jRjZjpqAgEw.webp',480,360],
  ['2HGMUN2jDwQ','Met Al Excel','Ron Nesher & Igor (Ido) Vepretski','2HGMUN2jDwQ.webp',480,360],
- ['rQbAXagOZBU','Perach BaMidbar','Igor (Ido) Vepretski · Zvika Brand','https://i.ytimg.com/vi/rQbAXagOZBU/hqdefault.jpg',480,360],
  ['aFGLZHqwAXw','СупаПорп','Igor Vepretski feat. NAWAN & Papipablo','aFGLZHqwAXw.jpg',320,180]
 ];
 // Documentary context recovered from the owner's Facebook export, not new release dates.
@@ -42,7 +41,6 @@ const archiveContext=(id,i)=>{
 };
 const singles=[
  ['חצופה','Igor Vepretski','B0D47SVPFK'],
- ['פרח במדבר','Igor Vepretski feat. Zvika Brand','B0CRMFDMPC'],
  ['מת על אקסל','Igor Vepretski feat. Ron Nesher','B0CRLZM22R'],
  ['אני עידו','Igor Vepretski','B0CRB6P847']
 ];
@@ -56,6 +54,27 @@ export async function installMusicArchive(out){
   const clips=videos.map(([id,name,credit,asset,width,height])=>`<article data-music-release data-seven-embed="https://www.youtube-nocookie.com/embed/${id}" data-seven-player-title="${esc(name)}"><img src="${asset.startsWith('https://')?asset:'/assets/recordings/'+asset}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"><h3 dir="auto">${esc(name)}</h3><p dir="auto">${esc(credit)}</p><a href="https://www.youtube.com/watch?v=${id}">${original} ↗</a><button type="button" data-seven-play data-seven-close="${close}" aria-expanded="false" hidden>${play}</button><div class="seven-media-slot" hidden></div>${archiveContext(id,i)}${id==="2HGMUN2jDwQ"?'<p><a href="https://clips2016-3.blogspot.com/2019/02/ido-vepretski.html?m=0" target="_blank" rel="noopener noreferrer">2019-02-23 · '+({he:"\u05e4\u05e8\u05e1\u05d5\u05dd \u05d7\u05d9\u05e6\u05d5\u05e0\u05d9",en:"External coverage",ru:"\u0412\u043d\u0435\u0448\u043d\u044f\u044f \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f",ar:"\u0646\u0634\u0631 \u062e\u0627\u0631\u062c\u064a"}[l])+'</a></p>':id==="aFGLZHqwAXw"?'<p><a href="https://www.youtube.com/watch?v=o8MgXeeLEpA" target="_blank" rel="noopener noreferrer">YouTube Topic · '+esc(official)+'</a></p>':""}</article>`).join('');
   const tracks=singles.map(([name,credit,id])=>`<article data-music-release><small>${official}</small><h3><span data-ya-original lang="he" dir="auto">${esc(name)}</span></h3><p dir="auto">${esc(credit)}</p><a href="https://music.amazon.com/albums/${id}">${listen} ↗</a></article>`).join('');
   const file=(route)=>path.join(out,l==='he'?'':l,route,'index.html');
+
+  // A dedicated music destination, generated from the same canonical archive (no parallel catalogue).
+  const worldCopy={
+   he:['מוזיקה ותרבות','מהאולפן אל הבמה','קליפים, סינגלים ושיתופי פעולה מתוך הארכיון המקורי.','ראשי','מדיה','השפעה','פרופילי אמן','עידו ופרצקי — שם במה היסטורי','לדלג לתוכן'],
+   en:['Music & Culture','From studio to stage','Original videos, singles and collaborations from the archive.','Home','Media','Public impact','Artist profiles','Ido Vepretski — historical stage name','Skip to content'],
+   ru:['Музыка и культура','От студии до сцены','Оригинальные клипы, синглы и совместные работы из архива.','Главная','Медиа','Общественный отклик','Профили артистов','Идо Вепрецкий — прежнее сценическое имя','К содержанию'],
+   ar:['الموسيقى والثقافة','من الاستوديو إلى المسرح','فيديوهات وأغانٍ وتعاونات أصلية من الأرشيف.','الرئيسية','الوسائط','التأثير العام','صفحات الفنان','إيدو فيبريتسكي — اسم فني سابق','انتقل إلى المحتوى']
+  }[l];
+  const [world,headline,sub,homeLabel,mediaLabel,impactLabel,artistLabel,legacyLabel,skip]=worldCopy;
+  const href=locale+'/music/';
+  const alternates=locales.map(k=>'<link rel="alternate" hreflang="'+k+'" href="https://7ya.io'+(k==='he'?'':'/'+k)+'/music/">').join('')+'<link rel="alternate" hreflang="x-default" href="https://7ya.io/music/">';
+  const langLinks=locales.map(k=>'<a href="'+(k==='he'?'':'/'+k)+'/music/" lang="'+k+'"'+(k===l?' aria-current="page"':'')+'>'+k.toUpperCase()+'</a>').join('');
+  const worldCss='*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#121016;color:#faf3e9;font:16px/1.6 system-ui,sans-serif}a{color:#f6ce92}a:focus-visible,button:focus-visible{outline:3px solid #f6ce92;outline-offset:4px}header.mw-nav,main,footer.mw-footer{max-width:1120px;margin:auto;padding:clamp(14px,3vw,32px)}.mw-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.mw-nav nav,.mw-links{display:flex;flex-wrap:wrap;gap:12px}.mw-nav a,.mw-links a{display:inline-flex;align-items:center;min-height:44px}.mw-nav [aria-current=page]{font-weight:700;text-decoration:underline}.mw-hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px);align-items:center;padding:clamp(18px,4vw,48px);background:linear-gradient(120deg,#352137,#17131e);border-radius:20px}.mw-hero img{width:100%;height:auto;object-fit:cover;aspect-ratio:4/3;border-radius:12px}.mw-hero h1{font-size:clamp(2.1rem,6vw,4.3rem);line-height:1.08;margin:.35em 0}.mw-kicker{color:#f6ce92;letter-spacing:.12em;font-weight:700}.mw-artist{padding:1.2rem;border:1px solid #68506c;border-radius:14px;margin-block:1.2rem;background:#211925}.mw-artist h2{margin:0}.music-archive{margin-inline:0;max-width:none;background:#211925;border-color:#68506c}.music-archive article{background:#2b2230;border-color:#68506c}.music-archive img{object-fit:contain;background:#121016}.mw-skip{position:absolute;inset-inline-start:8px;top:-100px}.mw-skip:focus{top:8px;background:#121016;padding:12px;z-index:2}@media(max-width:700px){.mw-hero{grid-template-columns:1fr}.mw-hero img{max-height:260px}.mw-nav{justify-content:flex-start}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}';
+  const pageTitle=world+' | Igor Vepretski · 7YA';
+  const cover='https://7ya.io/assets/recordings/jRjZjpqAgEw.webp';
+  const ogLocale={he:'he_IL',en:'en_US',ru:'ru_RU',ar:'ar_IL'}[l];
+  const metadata='<link rel="manifest" href="/site.webmanifest" data-7ya-pwa="20260817"><link rel="apple-touch-icon" sizes="180x180" href="/assets/7ya-app-icon-180.png"><meta name="apple-mobile-web-app-title" content="7YA"><link rel="stylesheet" href="/styles/personal-media-runtime-20260921.css?v=1" data-7ya-personal-media="20260921"><script src="/scripts/personal-media-runtime-20260921.js?v=2" defer></script><meta name="robots" content="index, follow, max-image-preview:large"><title>'+esc(pageTitle)+'</title><meta name="description" content="'+esc(sub)+'"><link rel="canonical" href="https://7ya.io'+href+'">'+alternates+'<meta property="og:type" content="website"><meta property="og:title" content="'+esc(pageTitle)+'"><meta property="og:description" content="'+esc(sub)+'"><meta property="og:url" content="https://7ya.io'+href+'"><meta property="og:locale" content="'+ogLocale+'"><meta property="og:image" content="'+cover+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(pageTitle)+'"><meta name="twitter:description" content="'+esc(sub)+'"><meta name="twitter:image" content="'+cover+'">';
+  const worldPage='<!doctype html><html lang="'+l+'" dir="'+(['he','ar'].includes(l)?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+metadata+'<style>'+css+worldCss+'</style><script src="/scripts/media-facades-20261204.js" defer></script></head><body><a class="mw-skip" href="#music-content">'+skip+'</a><header class="mw-nav"><a href="'+locale+'/"><strong>7YA / IGOR VEPRETSKI</strong></a><nav aria-label="'+world+'"><a href="'+locale+'/">'+homeLabel+'</a><a href="'+locale+'/media/">'+mediaLabel+'</a><a href="'+locale+'/influence/">'+impactLabel+'</a></nav><nav aria-label="Language">'+langLinks+'</nav></header><main id="music-content"><section class="mw-hero"><div><p class="mw-kicker">03 / '+world+'</p><h1>'+headline+'</h1><p>'+sub+'</p><div class="mw-links"><a href="#music-archive">'+open+' ↓</a><a href="https://open.spotify.com/artist/7jbbLh0bQ6P7eSZ6v3JQ4Y">Spotify ↗</a></div></div><img src="/assets/recordings/jRjZjpqAgEw.webp" width="480" height="360" alt="BIZZI · NAWAN feat. Vepretski"></section><section class="mw-artist"><h2>'+artistLabel+'</h2><div class="mw-links"><a href="https://open.spotify.com/artist/7jbbLh0bQ6P7eSZ6v3JQ4Y">Igor Vepretski · Spotify ↗</a><a href="https://open.spotify.com/artist/0fgRoQ6PoCHlVCIr8a5d6u">'+legacyLabel+' · Spotify ↗</a></div></section>'+lead+clips+tracks+'</div></section></main><footer class="mw-footer"><a href="'+locale+'/media/#gemini-music-catalog">'+mediaLabel+' ↗</a> · <a href="'+locale+'/">7YA.IO</a></footer></body></html>';
+  await fs.mkdir(path.dirname(file('music')),{recursive:true});
+  await fs.writeFile(file('music'),worldPage,'utf8');
+
   const influence=await fs.readFile(file('influence'),'utf8');
   const anchor=/<section class="platform-river section" id="public-channels"[^>]*>/;
   if(!anchor.test(influence))throw Error('Music archive cannot find '+l+' public channels');
@@ -64,6 +83,6 @@ export async function installMusicArchive(out){
   const go=await fs.readFile(file('go'),'utf8');
   const position=/<h3[^>]*\bid="profile-music"[^>]*>[\s\S]*?<\/h3>/;
   if(!position.test(go))throw Error('Music archive link cannot find '+l+' profile');
-  await fs.writeFile(file('go'),go.replace(position,m=>m+`<p><a href="${locale}/influence/#music-archive">${open} ↗</a></p>`));
+  await fs.writeFile(file('go'),go.replace(position,m=>m+`<p><a href="${locale}/music/">${open} ↗</a></p>`));
  }
 }

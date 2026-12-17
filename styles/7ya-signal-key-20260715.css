@@ -57,3 +57,5 @@
 .ya-signal-growth-action{margin:8px 0;line-height:1.5;font-size:14px;color:#19231f}
 .ya-signal-growth button{min-height:44px;color:#19231f;background:#fff;border:1px solid #879786;cursor:pointer}
 .ya-signal-growth button:focus-visible{outline:3px solid #49633e;outline-offset:2px}
+
+.ya-world-action{display:table!important;box-sizing:border-box;max-width:100%;min-height:44px;margin:8px 0 16px!important;padding:9px 14px!important;border:1px solid var(--world-accent,#a65b34)!important;border-inline-start:5px solid var(--world-accent,#a65b34)!important;border-radius:4px!important;background:#fffaf0!important;color:#222!important;font:650 .86rem/1.3 system-ui,sans-serif!important;text-align:start;cursor:pointer;justify-self:start;align-self:start}.ya-world-action:hover{background:#f3e9d6!important}.ya-world-action:focus-visible{outline:3px solid #dc7c35;outline-offset:3px}
