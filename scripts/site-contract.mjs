@@ -66,6 +66,7 @@ export const publicRootFiles = [
   'data/journey-chapters.json',
   'data/7ya-system-v1.json',
   'data/7ya-content-v1.snapshot.json',
+  'favicon.ico',
   'favicon.svg',
   'index.html',
   'llms.txt',
