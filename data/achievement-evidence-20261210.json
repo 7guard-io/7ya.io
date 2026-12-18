@@ -82,6 +82,15 @@
       "sha256": "b76a5a6b94271dd77d886957b60d16df7aebc90afb45a07652ae18aaba9f4edc",
       "sourceType": "Official grade report, course results page 2",
       "publicationNote": "Raster crop; identification and signature regions excluded."
+    },
+    {
+      "id": "huji-ba-diploma-2021",
+      "sourceDate": "2021-07-06",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/huji-ba-diploma-2021.webp",
+      "sha256": "187f5651a5c04316054bfb0135837fab9a949b4adec2c31e82d23d59d578735e",
+      "sourceType": "Official Hebrew University of Jerusalem B.A. Criminology & Multidisciplinary Humanities diploma and 91.03 degree eligibility certificate (ID number redacted)",
+      "publicationNote": "Public redacted WebP copy; Israeli national ID number masked."
     }
   ]
 }
