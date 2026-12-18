@@ -600,6 +600,306 @@
       "rights": "public-embed",
       "publisher": "Igor Vepretski",
       "published_at": "2025-02-26T12:17:10-08:00"
+    },
+    {
+      "id": "vS3DJ7jEHw0",
+      "topic": "starton",
+      "titles": {
+        "he": "פרויקט לשיקום ילדים במציאות רבודה",
+        "en": "AR rehabilitation project for children",
+        "ru": "Проект реабилитации детей с помощью AR",
+        "ar": "مشروع تأهيل الأطفال بالواقع المعزّز"
+      },
+      "poster_sha256": "deb8934a6f31c7ba69a7a057d1cd3e971909e9d6e2a6e9a341b7c59848931acc",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-23T00:00:00Z"
+    },
+    {
+      "id": "WArv9mnBmGE",
+      "topic": "starton",
+      "titles": {
+        "he": "הפרזנטור של נוער בסיכון",
+        "en": "Speaking up for at-risk youth",
+        "ru": "Голос молодёжи в группе риска",
+        "ar": "صوت للشباب المعرّضين للخطر"
+      },
+      "poster_sha256": "07d7665a8aacf6e04a292b8b24bba600ee8c0f3f4e03b2f79dd906861d7a9e38",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-02-21T00:00:00Z"
+    },
+    {
+      "id": "O_lrqaGKBRE",
+      "topic": "starton",
+      "titles": {
+        "he": "להפסיק להעמיד פנים בעזרה לנוער בסיכון",
+        "en": "Stop pretending to help at-risk youth",
+        "ru": "Хватит имитировать помощь подросткам",
+        "ar": "كفى تظاهراً بمساعدة الشباب المعرّضين للخطر"
+      },
+      "poster_sha256": "0a4eb7a849d5a190a57ceaf27c3bee98be4d2a2344abadc5a50a2f1257aec4cf",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-05T00:00:00Z"
+    },
+    {
+      "id": "YSh3vwmORIY",
+      "topic": "starton",
+      "titles": {
+        "he": "נקודת איסוף קהילתית בחולון",
+        "en": "Community collection drive in Holon",
+        "ru": "Общественный пункт сбора в Холоне",
+        "ar": "نقطة جمع مجتمعية في حولون"
+      },
+      "poster_sha256": "eac5f0f77a71f616ec1618d39c9ac29252c0d4b13f9717584242a795cfea244e",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-12T00:00:00Z"
+    },
+    {
+      "id": "zTK2CRXUGWg",
+      "topic": "roots",
+      "titles": {
+        "he": "סיוע ישראלי לפליטים מאוקראינה",
+        "en": "Israeli aid for Ukrainian refugees",
+        "ru": "Израильская помощь беженцам из Украины",
+        "ar": "مساعدات إسرائيلية للاجئين من أوكرانيا"
+      },
+      "poster_sha256": "c973545ab196a8a3ec0c2f879b6f970f089038da527e9410edbdc09957b09185",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-04-12T00:00:00Z"
+    },
+    {
+      "id": "D1P6I6_a6pA",
+      "topic": "roots",
+      "titles": {
+        "he": "משהו השתנה ב־DNA",
+        "en": "Something shifted in our DNA",
+        "ru": "Что-то изменилось в нашей ДНК",
+        "ar": "شيء ما تغيّر في هويتنا"
+      },
+      "poster_sha256": "ff519386f0cf64237e66d1ac3ab5f7c7a40a583ab1608c0b2efcb0d95a67ba9c",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-26T00:00:00Z"
+    },
+    {
+      "id": "hYS03vZck4k",
+      "topic": "roots",
+      "titles": {
+        "he": "אמונה אישית וערכים",
+        "en": "Personal faith and values",
+        "ru": "Личная вера и ценности",
+        "ar": "إيمان شخصي وقيم"
+      },
+      "poster_sha256": "768e2361d4d275e67f4b6f200faa001e60beb7b1464412eb6086a6ee571a6de4",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T00:00:00Z"
+    },
+    {
+      "id": "ukN2cHT9-gs",
+      "topic": "studio",
+      "titles": {
+        "he": "חצופה — הצצה מהאולפן",
+        "en": "Hatzufa — studio preview",
+        "ru": "«Хацуфа» — превью из студии",
+        "ar": "«حتسوفا» — لمحة من الاستوديو"
+      },
+      "poster_sha256": "38dca537531f737369cea8179d62fb0268a99b3dd7dac404dd6ab964d2aeb79b",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-17T00:00:00Z"
+    },
+    {
+      "id": "MoCZ9TlT1rA",
+      "topic": "studio",
+      "titles": {
+        "he": "BIZZI עם NAWAN — לפני היציאה",
+        "en": "BIZZI feat. NAWAN — pre-release teaser",
+        "ru": "BIZZI с NAWAN — тизер перед релизом",
+        "ar": "BIZZI مع NAWAN — لمحة قبل الإصدار"
+      },
+      "poster_sha256": "97a79db96a8aff5e57e9aea79dffaf0e9ca63d8171a40addd438f0eb9d9a3f30",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-08-09T00:00:00Z"
+    },
+    {
+      "id": "keopJ99JUgo",
+      "topic": "studio",
+      "titles": {
+        "he": "למי שתהה — לא נעלמתי",
+        "en": "For anyone wondering: I didn’t disappear",
+        "ru": "Для тех, кто спрашивал: я не исчез",
+        "ar": "لمن تساءل: لم أختفِ"
+      },
+      "poster_sha256": "ee34db4ec5ec13caf72c8c187b5e541d4267f5e5529d1ab87f7fd50b529d95ba",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-27T00:00:00Z"
+    },
+    {
+      "id": "q9EvpgaVaxA",
+      "topic": "learning",
+      "titles": {
+        "he": "דור הטיקטוק שמלמד איך פועלים",
+        "en": "The TikTok generation everyone underestimated",
+        "ru": "Поколение TikTok, которое недооценили",
+        "ar": "جيل تيك توك الذي استهان به الجميع"
+      },
+      "poster_sha256": "2da4e8509b121c908367edd9b242fafbfb05f5849eab927b3dd618fb29527efe",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-31T00:00:00Z"
+    },
+    {
+      "id": "bJBJWGTYXcM",
+      "topic": "learning",
+      "titles": {
+        "he": "סיקור תקשורתי והגזמה בשידור",
+        "en": "Media coverage and broadcast exaggeration",
+        "ru": "СМИ и преувеличения в эфире",
+        "ar": "التغطية الإعلامية والمبالغة في البث"
+      },
+      "poster_sha256": "1823cccabc272d796c473a927d7c87f4e9df11cd8d83a284dc8175083ce72661",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-04-12T00:00:00Z"
+    },
+    {
+      "id": "FxTOTHHenEo",
+      "topic": "humor",
+      "titles": {
+        "he": "דיווחים בזמן אמת — הומור תקשורתי",
+        "en": "Real-time reporting — media humor",
+        "ru": "Репортажи в реальном времени — юмор о медиа",
+        "ar": "تقارير بالوقت الحقيقي — فكاهة إعلامية"
+      },
+      "poster_sha256": "a672744e44b53a44184e862b057d4f7d207f4442055bfa5199fca7b4cde3aee9",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-04-12T00:00:00Z"
+    },
+    {
+      "id": "zlNvLZEhIzs",
+      "topic": "humor",
+      "titles": {
+        "he": "זה לא רציני — רגע של ספורט",
+        "en": "Not serious — sports reaction",
+        "ru": "Это несерьёзно — реакция болельщика",
+        "ar": "هذا ليس جدّياً — لحظة رياضية"
+      },
+      "poster_sha256": "ed0eb10e4625da41ebc0497474d38d68b694a33ed31f4c1bbe696a85f0785a78",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-26T00:00:00Z"
+    },
+    {
+      "id": "6dxMd7XZw_Y",
+      "topic": "humor",
+      "titles": {
+        "he": "חוק לחיים — רגע קצר של הומור",
+        "en": "A rule for life — short humor clip",
+        "ru": "Правило жизни — короткий юмор",
+        "ar": "قاعدة للحياة — مقطع فكاهي قصير"
+      },
+      "poster_sha256": "a27e18352b6f7cc7473ce4085a9c2e80c6070f853fd05377e84a5ca0216cb353",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2021-11-19T00:00:00Z"
+    },
+    {
+      "id": "5a6LnvE3aLw",
+      "topic": "learning",
+      "titles": {
+        "he": "תשמרו למועדפים — רגע קצר לזיכרון",
+        "en": "Save to favorites — a quick takeaway",
+        "ru": "Сохраните в избранное — короткий совет",
+        "ar": "احفظه في المفضلة — فكرة سريعة"
+      },
+      "poster_sha256": "2ddb3e9fedf266cac49349c6166eec7fff81b6766d7f047cadbb14525a7ca553",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-25T00:00:00Z"
+    },
+    {
+      "id": "gStYScyGQxo",
+      "topic": "humor",
+      "titles": {
+        "he": "מה יותר מאיים? — קטע קצר",
+        "en": "What is more intimidating? — short clip",
+        "ru": "Что пугает больше? — короткий ролик",
+        "ar": "ما الأكثر إخافة؟ — مقطع قصير"
+      },
+      "poster_sha256": "62b39828b4607ae36093c32b9b27f8a596f107f2a5871451282775fe40a2cfb5",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-01-22T00:00:00Z"
+    },
+    {
+      "id": "00eWM_kaYOE",
+      "topic": "humor",
+      "titles": {
+        "he": "ההבדל בין השניים — הומור קצר",
+        "en": "The difference between the two — short humor",
+        "ru": "Разница между ними — короткий юмор",
+        "ar": "الفرق بين الاثنين — فكاهة قصيرة"
+      },
+      "poster_sha256": "dd5a96c90dc5e1159c1e90a42a47a88b3357365402b3095308bf9a0f707e8178",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2021-11-24T00:00:00Z"
+    },
+    {
+      "id": "LsFfQGjD2xk",
+      "topic": "humor",
+      "titles": {
+        "he": "יש הבדל? — רגע של הומור",
+        "en": "Is there a difference? — quick humor",
+        "ru": "Есть разница? — короткий юмор",
+        "ar": "هل هناك فرق؟ — لحظة فكاهة"
+      },
+      "poster_sha256": "72798d09c3f4f463c54945271999c0992be989f3cd8086594dd36ec28dfd09de",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-17T00:00:00Z"
+    },
+    {
+      "id": "TqwdZ-oVi8o",
+      "topic": "humor",
+      "titles": {
+        "he": "ככה זה — הומור תרבותי",
+        "en": "That’s how it is — cultural humor",
+        "ru": "Вот так бывает — культурный юмор",
+        "ar": "هكذا هي الأمور — فكاهة ثقافية"
+      },
+      "poster_sha256": "5b192e6851c7dcb754b824eded76ef3ab4cd0919798fe56171463cdb24fc79dc",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-16T00:00:00Z"
     }
   ]
 }

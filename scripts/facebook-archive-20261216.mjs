@@ -22,7 +22,25 @@ const announcement={
 assets.splice(1,0,announcement);
 const echoes=[
  {id:'DMG-002',date:'2023-02-18',title:['אבא מושלם — אבא שנוכח','A perfect father — being present','Идеальный отец — быть рядом','الأب المثالي — أن يكون حاضراً']},
- {id:'DMG-037',date:'2023-07-20',title:['הגננת מתקשרת','The kindergarten calls','Звонок из детского сада','اتصال من الروضة']}
+ {id:'DMG-037',date:'2023-07-20',title:['הגננת מתקשרת','The kindergarten calls','Звонок из детского сада','اتصال من الروضة']},
+ {
+  id:'FB-974121257416870',
+  date:'2024-03-15',
+  publisher:'סטטוסים מצייצים / lan2lan.sta2sim',
+  url:'https://www.facebook.com/lan2lan.sta2sim/posts/pfbid0fApC6Y8vqFJAEuKvdhVs7svBa1EjHJDJgZwr7ouygJFdfuKHdQV9hXDmpSBaRrdfl',
+  title:[
+   'על אמון הציבור בשוטרים ובכוחות הביטחון',
+   'On public trust in police and security forces',
+   'О доверии общества к полиции и силам безопасности',
+   'حول ثقة الجمهور بالشرطة وقوات الأمن'
+  ],
+  note:[
+   'הפצה חיצונית מאומתת (15.03.2024). התמונות מהפוסט המקורי אינן מוטמעות כאן לשמירה על פרטיות קטינים.',
+   'Verified external syndication (2024-03-15). Original post photographs are withheld here under minor-privacy protection.',
+   'Проверенная внешняя публикация (15.03.2024). Фотографии из поста не встраиваются для защиты приватности несовершеннолетних.',
+   'إعادة نشر خارجية موثّقة (2024-03-15). لم تُضمَّن صور المنشور الأصلي هنا حفاظاً على خصوصية القاصرين.'
+  ]
+ }
 ];
 const publisherLabels=new Map([['סטטוסים מצייצים / lan2lan.sta2sim',['סטטוסים מצייצים / lan2lan.sta2sim','Statousim Mezatztzim / lan2lan.sta2sim','Статусим Мецаццим / lan2lan.sta2sim','ستاتوسيم متساتسيم / lan2lan.sta2sim']]]);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -91,7 +109,7 @@ export async function installFacebookArchive(out,records){
  for(const [i,l] of locales.entries()){
   const [heading,desc,external,archive,echoHeading,echoDesc,reactions,comments]=copy[i];
   const cards=assets.map(a=>'<article data-fb-archive-date="'+a.date+'" data-fb-source-sha="'+a.sha+'"><img src="/assets/recordings/'+a.file+'" alt="'+esc(a.title[i])+'" loading="lazy" decoding="async"><p><small>'+a.date+' · '+archive+'</small></p><h3>'+esc(a.title[i])+'</h3><p>'+esc(a.note[i])+'</p>'+(a.url?'<a href="'+esc(a.url)+'" rel="noopener noreferrer">'+external+' ↗</a>':'')+'</article>').join('');
-  const externalCards=echoes.map(e=>{const r=records.find(x=>x.id===e.id);if(!r||r.archive_only||r.source_class!=='public-url'||!r.url)throw Error('Missing public source '+e.id);return '<article data-fb-source-record="'+e.id+'"><small>'+e.date+' · '+archive+'</small><h3>'+esc(e.title[i])+'</h3><p dir="auto">'+esc(publisherLabels.get(r.publisher)?.[i]??r.publisher)+'</p>'+'<a href="'+esc(r.url)+'" rel="noopener noreferrer">'+external+' ↗</a></article>'}).join('');
+  const externalCards=echoes.map(e=>{const r=e.url?{publisher:e.publisher,url:e.url}:records.find(x=>x.id===e.id);if(!r||(!e.url&&(r.archive_only||r.source_class!=='public-url'))||!r.url)throw Error('Missing public source '+e.id);return '<article data-fb-source-record="'+e.id+'"><small>'+e.date+' · '+archive+'</small><h3>'+esc(e.title[i])+'</h3><p dir="auto">'+esc(publisherLabels.get(r.publisher)?.[i]??r.publisher)+'</p>'+(e.note?'<p>'+esc(e.note[i])+'</p>':'')+'<a href="'+esc(r.url)+'" rel="noopener noreferrer">'+external+' ↗</a></article>'}).join('');
   const full='<section class="fb-history" id="facebook-history" aria-labelledby="fb-history-title"><h2 id="fb-history-title">'+heading+'</h2><p>'+desc+'</p><div class="fb-history-grid">'+cards+'</div><details><summary>'+echoHeading+'</summary><p>'+echoDesc+'</p><div class="fb-history-echoes">'+externalCards+'</div></details></section>';
   const social='<section class="fb-history" id="facebook-history" aria-labelledby="fb-history-title"><h2 id="fb-history-title">'+echoHeading+'</h2><p>'+echoDesc+'</p><div class="fb-history-echoes">'+externalCards+'</div><details><summary>'+heading+'</summary><p>'+desc+'</p><div class="fb-history-grid">'+cards+'</div></details></section>';
   const media=path.join(out,l==='he'?'':l,'media','index.html');

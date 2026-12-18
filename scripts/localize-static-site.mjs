@@ -3539,6 +3539,19 @@ export async function localizeStaticSite(output){
     if(!page.includes('</main>')||page.includes('id="starton-field-notes"'))throw Error('Invalid StartOn editorial mount: '+locale);
     await fs.writeFile(file,page.replace('</main>',feature+'</main>'),'utf8');
   }
+  const articleNotes={
+    en:'Every article and publication on this page connects to original public sources, archive records, and direct evidence routes across 7YA.',
+    ru:'Каждая статья и публикация на этой странице связана с открытыми первоисточниками, архивными записями и разделами проверки 7YA.',
+    ar:'كل مقال ومنشور في هذه الصفحة مرتبط بالمصادر العامة الأصلية وسجل الأرشيف ومسارات التحقق في 7YA.'
+  };
+  const heArticleNote='כל מאמר ופרסום בעמוד זה מקושר למקורות הציבוריים, לתיעוד הארכיוני ולערוצי השיחה והראיות של 7YA.';
+  for(const [locale,localizedNote] of Object.entries(articleNotes)){
+    const articlesFile=path.join(output,locale,'articles','index.html');
+    const articlesPage=await fs.readFile(articlesFile,'utf8');
+    if(articlesPage.includes(heArticleNote)){
+      await fs.writeFile(articlesFile,articlesPage.replaceAll(heArticleNote,localizedNote),'utf8');
+    }
+  }
   await writeSitemap(output);
   console.log('LOCALE_PROJECTION: PASS (he/en/ru/ar · clean paths · hreflang · sitemap)');
 }
