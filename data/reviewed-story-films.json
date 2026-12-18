@@ -825,6 +825,81 @@
       "rights": "public-embed",
       "publisher": "Igor Vepretski",
       "published_at": "2021-11-19T00:00:00Z"
+    },
+    {
+      "id": "5a6LnvE3aLw",
+      "topic": "learning",
+      "titles": {
+        "he": "תשמרו למועדפים — רגע קצר לזיכרון",
+        "en": "Save to favorites — a quick takeaway",
+        "ru": "Сохраните в избранное — короткий совет",
+        "ar": "احفظه في المفضلة — فكرة سريعة"
+      },
+      "poster_sha256": "2ddb3e9fedf266cac49349c6166eec7fff81b6766d7f047cadbb14525a7ca553",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-25T00:00:00Z"
+    },
+    {
+      "id": "gStYScyGQxo",
+      "topic": "humor",
+      "titles": {
+        "he": "מה יותר מאיים? — קטע קצר",
+        "en": "What is more intimidating? — short clip",
+        "ru": "Что пугает больше? — короткий ролик",
+        "ar": "ما الأكثر إخافة؟ — مقطع قصير"
+      },
+      "poster_sha256": "62b39828b4607ae36093c32b9b27f8a596f107f2a5871451282775fe40a2cfb5",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-01-22T00:00:00Z"
+    },
+    {
+      "id": "00eWM_kaYOE",
+      "topic": "humor",
+      "titles": {
+        "he": "ההבדל בין השניים — הומור קצר",
+        "en": "The difference between the two — short humor",
+        "ru": "Разница между ними — короткий юмор",
+        "ar": "الفرق بين الاثنين — فكاهة قصيرة"
+      },
+      "poster_sha256": "dd5a96c90dc5e1159c1e90a42a47a88b3357365402b3095308bf9a0f707e8178",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2021-11-24T00:00:00Z"
+    },
+    {
+      "id": "LsFfQGjD2xk",
+      "topic": "humor",
+      "titles": {
+        "he": "יש הבדל? — רגע של הומור",
+        "en": "Is there a difference? — quick humor",
+        "ru": "Есть разница? — короткий юмор",
+        "ar": "هل هناك فرق؟ — لحظة فكاهة"
+      },
+      "poster_sha256": "72798d09c3f4f463c54945271999c0992be989f3cd8086594dd36ec28dfd09de",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-17T00:00:00Z"
+    },
+    {
+      "id": "TqwdZ-oVi8o",
+      "topic": "humor",
+      "titles": {
+        "he": "ככה זה — הומור תרבותי",
+        "en": "That’s how it is — cultural humor",
+        "ru": "Вот так бывает — культурный юмор",
+        "ar": "هكذا هي الأمور — فكاهة ثقافية"
+      },
+      "poster_sha256": "5b192e6851c7dcb754b824eded76ef3ab4cd0919798fe56171463cdb24fc79dc",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-16T00:00:00Z"
     }
   ]
 }
