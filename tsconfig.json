@@ -15,6 +15,7 @@
     "packages/evidence-oracle/test/**/*.ts",
     "packages/intelligence/src/**/*.ts",
     "packages/intelligence/test/**/*.ts",
+    "previews/from-sources-2011-2023/types.ts",
     "api/**/*.ts",
     "src/core/**/*.ts"
   ]
