@@ -60,11 +60,13 @@
 
 .ya-world-action{display:table!important;box-sizing:border-box;max-width:100%;min-height:44px;margin:8px 0 16px!important;padding:9px 14px!important;border:1px solid var(--world-accent,#a65b34)!important;border-inline-start:5px solid var(--world-accent,#a65b34)!important;border-radius:4px!important;background:#fffaf0!important;color:#222!important;font:650 .86rem/1.3 system-ui,sans-serif!important;text-align:start;cursor:pointer;justify-self:start;align-self:start}.ya-world-action:hover{background:#f3e9d6!important}.ya-world-action:focus-visible{outline:3px solid #dc7c35;outline-offset:3px}
 
-/* Prevent floating launcher from occluding left-aligned LTR hero CTAs on EN/RU desktop and keep launcher compact */
+/* Prevent floating launcher from occluding hero CTAs or H1 headings across RTL & LTR desktop pages */
 @media(min-width:621px){
-  .ya-signal-key[dir=ltr]{inset:auto max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto}
-  .ya-signal-key[dir=ltr] .ya-signal-panel{inset:auto 0 56px auto}
-  .ya-signal-key{bottom:max(12px,env(safe-area-inset-bottom))}
-  .ya-signal-launcher{padding:6px 12px 6px 6px;gap:8px}
-  .ya-signal-mark{width:34px;height:34px;font-size:20px}
+  .ya-signal-key,.ya-signal-key[dir=ltr]{inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto}
+  .ya-signal-key .ya-signal-panel,.ya-signal-key[dir=ltr] .ya-signal-panel{inset:auto 0 56px auto}
+  .ya-signal-launcher{padding:5px;gap:0;max-width:48px;overflow:hidden;transition:max-width .24s ease,padding .24s ease,gap .24s ease,transform .2s ease,border-color .2s ease}
+  .ya-signal-launcher-copy{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .24s ease,opacity .2s ease}
+  .ya-signal-launcher:hover,.ya-signal-launcher:focus-visible,.ya-signal-key.open .ya-signal-launcher{max-width:260px;padding:6px 14px 6px 6px;gap:8px}
+  .ya-signal-launcher:hover .ya-signal-launcher-copy,.ya-signal-launcher:focus-visible .ya-signal-launcher-copy,.ya-signal-key.open .ya-signal-launcher-copy{max-width:190px;opacity:1}
+  .ya-signal-mark{width:36px;height:36px;flex-shrink:0;font-size:21px}
 }

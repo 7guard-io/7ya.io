@@ -1526,7 +1526,17 @@ export async function installLifeMediaRoute(output) {
     'igor-evening-portrait-white-tee':'now',
     'igor-yellow-cap-portrait':'now',
     '7ya-official-catalog-concept':'now',
-    'tel-aviv-towers-night-skyline':'now'
+    'tel-aviv-towers-night-skyline':'now',
+    'chicago-downtown-balustrade-2011':'origin',
+    'us-years-candid-portrait':'origin',
+    'starton-3space-hub-vision-card':'starton',
+    'starton-microsoft-vr-youth-concept':'starton',
+    'starton-holon-foundational-record':'starton',
+    'idf-night-supply-support-field':'service',
+    'jerusalem-police-heritage-museum':'service',
+    'creator-visibility-95-days-milestone':'voice',
+    'creator-visibility-161-days-milestone':'voice',
+    'igor-stairs-monochrome-documentary':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',
