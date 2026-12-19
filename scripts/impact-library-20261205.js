@@ -17,7 +17,8 @@
     if(/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(value))return value;
     if(/^\/assets\/recordings\/[\w-]{11}\.(?:jpg|webp)$/.test(value))return value;
     if(/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(value))return value;
-    if(value==='https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg'||value==='https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg')return value;
+    if(/^\/assets\/legacy-original-20261211\/[\w-]+\.webp$/.test(value))return value;
+    if(value==='https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg')return value;
     return null;
   }
   function enablePlayers(scope){scope.querySelectorAll('[data-yi-embed]').forEach(b=>{if(embedURL(b.dataset.yiEmbed))b.hidden=false;});}

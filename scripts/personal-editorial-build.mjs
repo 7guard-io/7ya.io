@@ -143,7 +143,7 @@ const pressSources=[
  ['Hidabroot','','https://www.hidabroot.org/article/1179015',''],
  ['13TV','2022-05-22','https://prod.13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/?pid=44',''],
  ['mynet Holon','2022-05-13','https://holon.mynet.co.il/local_news/article/hjxqegkiq','https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg'],
- ['The Optimist News','2026-09-22','https://theoptimist.news/the-door-is-digital-the-change-is-human/','https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg']
+ ['The Optimist News','2026-09-22','https://theoptimist.news/the-door-is-digital-the-change-is-human/','/assets/legacy-original-20261211/igor-fullbody-portrait-20261219.webp']
 ];
 function pressMosaic(locale){
  const c=interviewCopy[locale];

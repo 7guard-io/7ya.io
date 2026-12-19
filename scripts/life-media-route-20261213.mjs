@@ -196,14 +196,16 @@ const archiveCopy = {
 
 const archiveMusicIds = new Set([
   'music-excel', 'music-bizzi', 'music-supa', 'vibe', 'yt-qj6HcVSw8_Q',
-  'yt-sJhjAUaNF20', 'meta-vis-00319', 'meta-vis-00645', 'legacy-creative-collaboration'
+  'yt-sJhjAUaNF20', 'meta-vis-00319', 'meta-vis-00645', 'legacy-creative-collaboration',
+  'music-ani-ido-2020', 'music-kipod-xl-2020'
 ]);
 const archiveVoiceIds = new Set([
   'podcast', 'radio', 'channel13-interview', 'research-conversation',
   'yt-iTIibRHEEDo', 'yt-nEowNMk5IDc', 'yt-3_op69h6fbE',
   'meta-vis-00168', 'meta-vis-00650', 'meta-vis-00651', 'meta-vis-00652',
   'meta-vis-00659', 'legacy-studio-behind-scenes',
-  'legacy-radio-studio-conversation', 'legacy-dfine-studio-conversation'
+  'legacy-radio-studio-conversation', 'legacy-dfine-studio-conversation',
+  'nitzotzot-tiktok-lecture'
 ]);
 
 function archiveChapterFor(record) {
@@ -1314,6 +1316,28 @@ const achievementScenes = [
     ]
   ],
   [
+    "yediot-holon-batyam-article-2022",
+    "yediot-holon-batyam-article-2022.webp",
+    "starton",
+    [
+      "כתבת העיתון המלאה · ידיעות חולון־בת ים (מאי 2022)",
+      "Full newspaper feature · Yediot Holon–Bat Yam (May 2022)",
+      "Полная печатная статья · «Едиот Холон — Бат-Ям» (май 2022)",
+      "المقال الصحفي الكامل · يديعوت حولون–بات يام (مايو 2022)"
+    ]
+  ],
+  [
+    "starton-holon-ev0008-cover",
+    "starton-holon-ev0008-cover.webp",
+    "starton",
+    [
+      "מסמך תכנון יסוד · StartOn חולון (EV-0008)",
+      "Foundational planning record · StartOn Holon (EV-0008)",
+      "Базовый проектный документ · StartOn Холон (EV-0008)",
+      "وثيقة التخطيط التأسيسي · StartOn حولون (EV-0008)"
+    ]
+  ],
+  [
     "achievement-20261210-1",
     "academic-results.png",
     "research",
@@ -1507,7 +1531,12 @@ export async function installLifeMediaRoute(output) {
     'studio-podcast-conversation-2024':'voice',
     'studio-headphones-portrait':'music',
     'studio-evening-smile':'now',
-    'igor-studio-blazer-portrait-20261001':'now'
+    'igor-studio-blazer-portrait-20261001':'now',
+    'igor-fullbody-portrait-20261219':'origin',
+    'starton-giveback-campaign-archive':'starton',
+    'ig-visibility-161-days-milestone':'voice',
+    'ig-visibility-95-days-creation':'voice',
+    'ig-audience-qa-gratitude':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',

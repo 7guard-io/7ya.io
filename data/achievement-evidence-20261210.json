@@ -100,6 +100,24 @@
       "sha256": "9a85bcaa3858387acd79bd617fc6b9c4a461424bfe137e3592a592593b1188e0",
       "sourceType": "Original Certificate of Appreciation awarded to Igor Vepretski by Israel Police Jaffa Station Youth Department (Nov 2022) for lecturing on youth at risk and social media; recovered from Instagram post Dd89AvxDCD2 Slide 20",
       "publicationNote": "Public EXIF-stripped WebP copy; no faces or personal ID numbers shown."
+    },
+    {
+      "id": "yediot-holon-batyam-article-2022",
+      "sourceDate": "2022-05",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/yediot-holon-batyam-article-2022.webp",
+      "sha256": "9deb1de2579b78d17402999526be60e2d3846398c71bdd036a91639b5c2feb46",
+      "sourceType": "Original print feature in Yediot Holon–Bat Yam (May 2022) documenting Igor Vepretski’s return to Jesse Cohen to establish the StartOn youth center",
+      "publicationNote": "Public EXIF-stripped WebP copy from owner press clipping archive."
+    },
+    {
+      "id": "starton-holon-ev0008-cover",
+      "sourceDate": "2022",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/starton-holon-ev0008-cover.webp",
+      "sha256": "975b964261eed8cf133f226a6890b7013e836b2c96a3959a896002159b6c892e",
+      "sourceType": "StartOn Holon foundational implementation and architectural planning record (EV-0008) from owner archive",
+      "publicationNote": "Public EXIF-stripped WebP copy documenting architectural planning stage; not a claim of completed facility outcomes."
     }
   ]
 }

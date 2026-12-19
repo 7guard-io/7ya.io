@@ -381,7 +381,7 @@ const visualCopy={
 };
 export function withVisualMedia(row){
  const p=playerFor(row.url);
- const pressPoster=row.url==='https://theoptimist.news/the-door-is-digital-the-change-is-human/'?'https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg':row.url==='https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00'?'https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg':row.url==='https://holon.mynet.co.il/local_news/article/hjxqegkiq'?'https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg':null;
+ const pressPoster=row.url==='https://theoptimist.news/the-door-is-digital-the-change-is-human/'?'/assets/legacy-original-20261211/igor-fullbody-portrait-20261219.webp':row.url==='https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00'?'https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg':row.url==='https://holon.mynet.co.il/local_news/article/hjxqegkiq'?'https://pic1.yitweb.co.il/cdn-cgi/image/f%3Dauto%2Cw%3D740%2Cq%3D75/picserver/mynet/crop_images/2022/05/11/r1F0NeKU9/r1F0NeKU9_0_0_640_360_0_large.jpg':null;
  return {...row,...(p?{media:{embed:p.url,...(p.image?{poster:p.image}:{})}}:pressPoster?{media:{poster:pressPoster}}:{})};
 }
 

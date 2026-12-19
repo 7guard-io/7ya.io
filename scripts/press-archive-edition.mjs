@@ -14,8 +14,8 @@ const illustrations = {
     ['שער העיתון','Newspaper cover','Обложка газеты','غلاف الصحيفة']],
   '2022-05-22': ['/assets/recordings/AE5hDzLM5XU.webp',
     ['מתוך הראיון בערוץ 13','Channel 13 interview','Интервью на 13-м канале','من مقابلة القناة ١٣']],
-  '2026-09-22': ['https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg',
-    ['מתוך הכתבה','From the feature','Иллюстрация из статьи','من المقال']]
+  '2026-09-22': ['/assets/legacy-original-20261211/igor-fullbody-portrait-20261219.webp',
+    ['דיוקן מארכיון האישי','Personal archive portrait','Портрет из личного архива','صورة من الأرشيف الشخصي']]
 };
 const media = [
  ['2020-09-19','Spotify · Igor Vepretski × Ron Nesher','https://open.spotify.com/track/6Lay9tA6tw7YeCAuighg9L',['מת על אקסל: הסינגל עם רון נשר','Met Al Excel: the single with Ron Nesher','Met Al Excel: сингл с Роном Нешером','Met Al Excel: أغنية مع رون نيشر']],

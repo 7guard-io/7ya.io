@@ -1200,6 +1200,486 @@
       "rights": "public-embed",
       "publisher": "Igor Vepretski",
       "published_at": "2022-02-02T00:00:00Z"
+    },
+    {
+      "id": "fLfi0lt5sWE",
+      "topic": "humor",
+      "titles": {
+        "he": "אבא בפורים — מערכון חג",
+        "en": "Dad on Purim — holiday sketch",
+        "ru": "Папа на Пурим — праздничный скетч",
+        "ar": "الأب في عيد البوريم — مشهد فكاهي"
+      },
+      "poster_sha256": "56a21f5c69d13f4a2a16843762e3d038989ae014953fb52a669d0efaa01456d7",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-03-24T02:36:48-07:00"
+    },
+    {
+      "id": "HT58AOArYm0",
+      "topic": "roots",
+      "titles": {
+        "he": "תרומה, ברכה וקהילה — #7YA",
+        "en": "Giving, blessing and community — #7YA",
+        "ru": "Вклад, благословение и община — #7YA",
+        "ar": "العطاء والبركة والمجتمع — #7YA"
+      },
+      "poster_sha256": "038e55e411e4da427bfceeb109ec9a1479d4357d2dcb1a58f9447159ef2634cf",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-11-04T09:11:16-08:00"
+    },
+    {
+      "id": "xlU40cnX10M",
+      "topic": "roots",
+      "titles": {
+        "he": "מסע חורף ושלג — תיעוד אישי",
+        "en": "Winter snow travel — personal archive clip",
+        "ru": "Зимняя поездка и снег — личный архив",
+        "ar": "رحلة شتوية في الثلج — توثيق شخصي"
+      },
+      "poster_sha256": "99f868c21e13de21f032bee140e1be1be78dc55a8f9c726737f3485bba03ac82",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-09-04T10:34:31-07:00"
+    },
+    {
+      "id": "Cyn29qxn2YU",
+      "topic": "humor",
+      "titles": {
+        "he": "אבא מגיע ויוצר בלגן — סרטון הומור",
+        "en": "When dad shows up and turns everything into a circus — comedy clip",
+        "ru": "Папаша приехал и устроил цирк — юмористический ролик",
+        "ar": "الأب يصل ويحوّل كل شيء إلى كوميديا — مقطع فكاهي"
+      },
+      "poster_sha256": "10f73c24c0324631463036fa07b94b68a28aa030abc362707041c39fd2380611",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-03-25T14:59:31-07:00"
+    },
+    {
+      "id": "tQhdss1z-gM",
+      "topic": "humor",
+      "titles": {
+        "he": "תודה והומור של ערב — רגע אישי",
+        "en": "Evening gratitude and light humor — personal clip",
+        "ru": "Вечерняя благодарность и лёгкий юмор — личный ролик",
+        "ar": "امتنان مسائي وفكاهة خفيفة — مقطع شخصي"
+      },
+      "poster_sha256": "0639714a3782ebb862010c4059494424ca9acc2ebaf3f8823789d7a62e2e7c0f",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-11-29T02:53:52-08:00"
+    },
+    {
+      "id": "mpbkDtqzSVM",
+      "topic": "humor",
+      "titles": {
+        "he": "רק אצלי זה קורה? — הומור יומיומי",
+        "en": "Does this only happen to me? — everyday humor",
+        "ru": "Только у меня так происходит? — бытовой юмор",
+        "ar": "هل يحدث هذا معي وحدي؟ — فكاهة يومية"
+      },
+      "poster_sha256": "b85e0ee4935293bfe1dcc14bec52a1c873fdcc69d2ff3f3d64b89b8a962f51d1",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-11-29T02:19:32-08:00"
+    },
+    {
+      "id": "KzmRNzXyG8g",
+      "topic": "humor",
+      "titles": {
+        "he": "שאלה פתוחה לקהל — רגע הומור",
+        "en": "An open question for the audience — comedy clip",
+        "ru": "Открытый вопрос зрителям — юмористический фрагмент",
+        "ar": "سؤال مفتوح للجمهور — مقطع فكاهي"
+      },
+      "poster_sha256": "babfd8ecadfc41c2fc1481b7f0cf9e6ade2c6ad7fc4f8fc60a0bea792b037767",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-11-28T19:33:50-08:00"
+    },
+    {
+      "id": "rOTD2v8Kviw",
+      "topic": "humor",
+      "titles": {
+        "he": "תגובה ספונטנית ברחוב — קומדיה קצרה",
+        "en": "Spontaneous outdoor reaction — short comedy",
+        "ru": "Спонтанная реакция на улице — короткая комедия",
+        "ar": "ردّ فعل عفوي في الشارع — كوميديا قصيرة"
+      },
+      "poster_sha256": "b0cd264eff30b5d8d0972fbdde73ff13c4ee3d9f5ccc5b4e6bab9843d6f1e962",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-20T10:10:31-08:00"
+    },
+    {
+      "id": "iW2sAD6gpjE",
+      "topic": "humor",
+      "titles": {
+        "he": "רגע קומי בשגרה — קליפ קצר",
+        "en": "Everyday comedic moment — short clip",
+        "ru": "Комедийный момент в буднях — короткий ролик",
+        "ar": "لحظة كوميدية يومية — مقطع قصير"
+      },
+      "poster_sha256": "6d1244eaf2a093364f9a4b52cfc286ed348d7d49ae93ba6f89680dbcb6f3447c",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-18T00:11:57-08:00"
+    },
+    {
+      "id": "IxgQPfJbYgs",
+      "topic": "humor",
+      "titles": {
+        "he": "״אתה חמוד״ — מערכון חברתי קצר",
+        "en": "“You’re sweet” — short social sketch",
+        "ru": "«Ты милый» — короткий социальный скетч",
+        "ar": "«أنت لطيف» — مشهد اجتماعي فكاهي قصير"
+      },
+      "poster_sha256": "64adf382aa86ebf05e9eb1d2dd6d81e17f0146b775a965f84efd04ab27964113",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-15T14:57:46-08:00"
+    },
+    {
+      "id": "nXfFOkrtTYk",
+      "topic": "humor",
+      "titles": {
+        "he": "איזה אבא יש לכם? — הומור משפחתי",
+        "en": "What kind of dad do you have? — cultural humor",
+        "ru": "Какой у вас папа? — культурный юмор",
+        "ar": "أي نوع من الآباء لديكم؟ — فكاهة ثقافية"
+      },
+      "poster_sha256": "0309a071d9996c2dbdd8d0292d9261365f5580cbbdac5d040f9683a68d815068",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-02T05:49:02-08:00"
+    },
+    {
+      "id": "Ofbhkrhsec8",
+      "topic": "humor",
+      "titles": {
+        "he": "הומור בין־תרבותי — רגע קומי",
+        "en": "Cross-cultural humor — short comedy clip",
+        "ru": "Межкультурный юмор — короткий скетч",
+        "ar": "فكاهة عابرة للثقافات — مقطع كوميدي قصير"
+      },
+      "poster_sha256": "b14407d2c5ce6eb693c05ac54f8143a1c1d316e4848e499527605bd73972850f",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-19T04:41:09-08:00"
+    },
+    {
+      "id": "sz0vbQe8u_M",
+      "topic": "humor",
+      "titles": {
+        "he": "תגובה קומית בפארק — הומור קצר",
+        "en": "Outdoor park comedy reaction — short clip",
+        "ru": "Комедийная реакция в парке — короткий ролик",
+        "ar": "ردّ فعل كوميدي في الحديقة — مقطع قصير"
+      },
+      "poster_sha256": "89cb09b5a76483b8f3a0eee6f3e9060b4b9c5ec28720221cae01a4791b1b7284",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-11T17:57:02-08:00"
+    },
+    {
+      "id": "3A9Zrn1mv7M",
+      "topic": "learning",
+      "titles": {
+        "he": "לדמיין 10 אחוז ולראות את התמונה — מחשבת אולפן",
+        "en": "Visualize 10% and see — studio reflection",
+        "ru": "Представь 10% и посмотри — студийная заметка",
+        "ar": "تخيّل 10% وانظر — تأمّل من الاستوديو"
+      },
+      "poster_sha256": "6a84820776495ceb7d0f09ab6f1618007d86bfe39c6dd4e1e58e94bab22adc2a",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-16T11:56:07-08:00"
+    },
+    {
+      "id": "iHiNNHYM5xY",
+      "topic": "learning",
+      "titles": {
+        "he": "השקעה, אחריות ומבט מפוכח — שיחת אולפן",
+        "en": "Investment and responsibility — studio commentary",
+        "ru": "Инвестиции и ответственность — студийный комментарий",
+        "ar": "الاستثمار والمسؤولية — تعليق من الاستوديو"
+      },
+      "poster_sha256": "58871325d6df390d5d0085f62fd22e3f6917962afce69d18a5df9e0043a0fdcf",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-16T01:27:22-08:00"
+    },
+    {
+      "id": "6bOMCAcYtT4",
+      "topic": "learning",
+      "titles": {
+        "he": "מערכות והשקעה בחברה — שיחת מיקרופון",
+        "en": "Systems and social investment — studio perspective",
+        "ru": "Системы и социальные инвестиции — студийный взгляд",
+        "ar": "الأنظمة والاستثمار المجتمعي — رؤية من الاستوديو"
+      },
+      "poster_sha256": "a5733df9e80bec9db151f6044d90c0cfc18a5cca92c0c8fd23c8f59e2d6b5bac",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-15T13:37:08-08:00"
+    },
+    {
+      "id": "7rpqReFpIQI",
+      "topic": "learning",
+      "titles": {
+        "he": "חוסן ואחדות — מונולוג אולפן",
+        "en": "Resilience and unity — studio monologue",
+        "ru": "Стойкость и единство — студийный монолог",
+        "ar": "المرونة والوحدة — حديث من الاستوديو"
+      },
+      "poster_sha256": "bf5ec668e08e1a3ba790946e3c7c34bd4adb65c001d5223ce02170b6b6ff30d5",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-05T01:49:47-07:00"
+    },
+    {
+      "id": "I6Oigoc40Jo",
+      "topic": "learning",
+      "titles": {
+        "he": "מבט יומי וכנות ציבורית — קול אישי",
+        "en": "Daily perspective and candor — personal voice",
+        "ru": "Ежедневный взгляд и прямота — личный голос",
+        "ar": "نظرة يومية وصراحة عامة — صوت شخصي"
+      },
+      "poster_sha256": "d0b5b79d3ca86d4eb11bf319a69f8e2a6f8e50116e9810142407aa1df901751f",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-11-01T06:26:42-07:00"
+    },
+    {
+      "id": "7FPL7gM4X7g",
+      "topic": "learning",
+      "titles": {
+        "he": "מנה יומית של אמת — הקלטת אולפן",
+        "en": "Daily portion of truth — studio recording",
+        "ru": "Ежедневная порция правды — студийная запись",
+        "ar": "جرعة يومية من الصراحة — تسجيل استوديو"
+      },
+      "poster_sha256": "52e979421f79e69f8172a3dfebf957e7e5047d13baf0dd122c893d5f2590f804",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-30T03:18:45-07:00"
+    },
+    {
+      "id": "L0exwIRJb_8",
+      "topic": "learning",
+      "titles": {
+        "he": "חשיבה ביקורתית וחוסן — שיחה למצלמה",
+        "en": "Critical perspective and resilience — direct commentary",
+        "ru": "Критический взгляд и стойкость — прямой комментарий",
+        "ar": "نظرة نقدية ومرونة — تعليق مباشر"
+      },
+      "poster_sha256": "8ed65f9feafac076f638eb48840d1d175fc7e5a2d7ca94e42271f4d68639eea8",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-29T02:51:19-07:00"
+    },
+    {
+      "id": "a_2Iq56Owgo",
+      "topic": "learning",
+      "titles": {
+        "he": "״דוליה פראבדי״ — הערת אולפן ברוסית",
+        "en": "“Portion of truth” — Russian-language studio note",
+        "ru": "«Доля правды» — студийный комментарий",
+        "ar": "«حصة من الحقيقة» — تعليق استوديو بالروسية"
+      },
+      "poster_sha256": "642e7e053c6e6b5102f7f2bb72aacd42846380cca1a94435d7111218f2dbb1b0",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-24T09:19:02-07:00"
+    },
+    {
+      "id": "U6IyUs2_AHk",
+      "topic": "studio",
+      "titles": {
+        "he": "רגע מהרשתות החברתיות — תיעוד מאחורי המסך",
+        "en": "A moment from social media — behind the screen",
+        "ru": "Момент из соцсетей — взгляд за экран",
+        "ar": "لحظة من وسائل التواصل — ما وراء الشاشة"
+      },
+      "poster_sha256": "48bed851fc5eb9bcb21238d4dee51e73af4de4642570aec3b0073824be046bb9",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-18T09:50:02-07:00"
+    },
+    {
+      "id": "bTnLnZxS1w0",
+      "topic": "roots",
+      "titles": {
+        "he": "הקדשה לחבר ולאח — רגע אישי",
+        "en": "A dedication to a brother and friend — personal moment",
+        "ru": "Посвящение брату и другу — личный момент",
+        "ar": "إهداء لأخ وصديق — لحظة شخصية"
+      },
+      "poster_sha256": "c54699975d804bcecf8764b5931f6d9d81e242033d591cd0d430a01db60f1126",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-06-01T13:03:02-07:00"
+    },
+    {
+      "id": "bzQv3ShALMA",
+      "topic": "humor",
+      "titles": {
+        "he": "״מכירים?״ — הומור תרבותי קצר",
+        "en": "“Do you recognize this?” — cultural humor clip",
+        "ru": "«Знакомо?» — короткий культурный юмор",
+        "ar": "«هل تعرفون هذا؟» — مقطع فكاهي ثقافي"
+      },
+      "poster_sha256": "3082aa0f1a11d144bf49a8dfc513865177a1ba9be08e3e8542703e1471d2f42f",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-31T15:09:42-07:00"
+    },
+    {
+      "id": "uTQFEtAHPSU",
+      "topic": "roots",
+      "titles": {
+        "he": "רב־לשוניות והומור בין אוקראינית, רוסית ועברית",
+        "en": "Multilingual humor across Ukrainian, Russian and Hebrew",
+        "ru": "Многоязычный юмор: украинский, русский и иврит",
+        "ar": "فكاهة متعددة اللغات بين الأوكرانية والروسية والعبرية"
+      },
+      "poster_sha256": "78be751a51bf1c674ece09983736f15df4bfcd2beadd6f1158c8f4726db1c734",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-31T14:39:52-07:00"
+    },
+    {
+      "id": "fhu0ug0Qu3g",
+      "topic": "humor",
+      "titles": {
+        "he": "״הבנת?״ — סצנה קומית בחוץ",
+        "en": "“Did you get it?” — outdoor comedy clip",
+        "ru": "«Понял?» — уличный комедийный ролик",
+        "ar": "«هل فهمت؟» — مشهد كوميدي خارجي"
+      },
+      "poster_sha256": "7cee0e94bff1dd1108e9cc2186bacdcd219809a206e63bdd4f0e0c966ad46579",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-28T11:18:38-07:00"
+    },
+    {
+      "id": "D3PiBGE--08",
+      "topic": "humor",
+      "titles": {
+        "he": "״חשבת שזה אתה?״ — מערכון בפארק",
+        "en": "“Thought it was you?” — park comedy sketch",
+        "ru": "«Думал, это ты?» — скетч в парке",
+        "ar": "«هل ظننت أنه أنت؟» — مشهد فكاهي في الحديقة"
+      },
+      "poster_sha256": "336ccf3b6a75982c07cda2beee397dab62aee7f3b6547046128429b654d1b382",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-27T05:13:30-07:00"
+    },
+    {
+      "id": "TcbwPTWqXfs",
+      "topic": "humor",
+      "titles": {
+        "he": "״הפחדת אותי!״ — רגע הפתעה קומי",
+        "en": "“You scared me!” — candid prank reaction",
+        "ru": "«Напугал меня!» — живая комедийная реакция",
+        "ar": "«أخفتني!» — ردّ فعل عفوي طريف"
+      },
+      "poster_sha256": "9b169ca4f785544d8ca2d88ad0d7e8210494ba4170b1b5ba06256d5d0b6816d4",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-26T04:47:02-07:00"
+    },
+    {
+      "id": "GvqF1YAK6Do",
+      "topic": "humor",
+      "titles": {
+        "he": "מחשבה הומוריסטית בדרך — קליפ קצר",
+        "en": "Candid comedic reflection on the road — short clip",
+        "ru": "Ироничное наблюдение в дороге — короткий ролик",
+        "ar": "ملاحظة فكاهية عفوية في الطريق — مقطع قصير"
+      },
+      "poster_sha256": "564c4b089b1fc613f3614f2dfbe2b7af5f9d66c9f233c67ee238a4e216fc7db0",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-23T08:28:33-07:00"
+    },
+    {
+      "id": "ZxmfslaIo5Y",
+      "topic": "studio",
+      "titles": {
+        "he": "תגובות הקהל ברשת — מאחורי הקלעים של יוצר",
+        "en": "Responding to online comments — behind the scenes of a creator",
+        "ru": "Ответы на комментарии в сети — закулисье автора",
+        "ar": "الرد على تعليقات الجمهور — خلف كواليس صانع المحتوى"
+      },
+      "poster_sha256": "e17e1f5c0393f11b76d0a4e192404d1b43fbc6a3c0fbb84ae6fcada572d3c6b3",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-22T16:42:05-07:00"
+    },
+    {
+      "id": "O6FGxCHSYTA",
+      "topic": "starton",
+      "titles": {
+        "he": "טאבלט מגיל 4 — מבט ביקורתי על מסכים וילדות",
+        "en": "A tablet from age four — reflecting on screens and childhood",
+        "ru": "Планшет с четырёх лет — взгляд на экраны и детство",
+        "ar": "جهاز لوحي منذ سن الرابعة — تأمّل حول الشاشات والطفولة"
+      },
+      "poster_sha256": "d839a831e6f362586866af65d763d22f56b54936120e343609abedc7ad03162d",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-14T11:37:11-07:00"
+    },
+    {
+      "id": "-xuns4yd2U8",
+      "topic": "studio",
+      "titles": {
+        "he": "מתיחה חריפה באולפן — מאחורי הקלעים עם המארחים",
+        "en": "Spicy studio prank — behind the scenes with hosts",
+        "ru": "Острый розыгрыш в студии — за кулисами с ведущими",
+        "ar": "مقلب طريف في الاستوديو — خلف الكواليس مع المقدمين"
+      },
+      "poster_sha256": "26377c56462fd6abe21b866b7fa2b2e3fb16fd5f4a9787b2d8fb827799ae7a90",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T22:27:53-08:00"
     }
   ]
 }
