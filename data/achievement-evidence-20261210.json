@@ -91,6 +91,15 @@
       "sha256": "187f5651a5c04316054bfb0135837fab9a949b4adec2c31e82d23d59d578735e",
       "sourceType": "Official Hebrew University of Jerusalem B.A. Criminology & Multidisciplinary Humanities diploma and 91.03 degree eligibility certificate (ID number redacted)",
       "publicationNote": "Public redacted WebP copy; Israeli national ID number masked."
+    },
+    {
+      "id": "jaffa-youth-lecture-certificate-2022",
+      "sourceDate": "2022-11",
+      "status": "DOCUMENTED",
+      "sourceLink": "/assets/achievement-evidence-20261210/jaffa-youth-lecture-certificate-2022.webp",
+      "sha256": "9a85bcaa3858387acd79bd617fc6b9c4a461424bfe137e3592a592593b1188e0",
+      "sourceType": "Original Certificate of Appreciation awarded to Igor Vepretski by Israel Police Jaffa Station Youth Department (Nov 2022) for lecturing on youth at risk and social media; recovered from Instagram post Dd89AvxDCD2 Slide 20",
+      "publicationNote": "Public EXIF-stripped WebP copy; no faces or personal ID numbers shown."
     }
   ]
 }

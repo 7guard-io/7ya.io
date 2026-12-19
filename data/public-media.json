@@ -2719,6 +2719,38 @@
       ],
       "impact": null,
       "sha256": "58edf88ed6b05241ccc565efe7f3b437e224f9ecc6c9502397bd16b8b7ba1cc8"
+    },
+    {
+      "id": "igor-studio-blazer-portrait-20261001",
+      "src": "/assets/legacy-original-20261211/igor-studio-blazer-portrait-20261001.webp",
+      "srcset": null,
+      "poster": "/assets/legacy-original-20261211/igor-studio-blazer-portrait-20261001.webp",
+      "width": 711,
+      "height": 474,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2026-10-01",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "דיוקן אולפן מחויך של איגור ופרצקי · אוקטובר 2026",
+      "caption_en": "Smiling studio portrait of Igor Vepretski · October 2026",
+      "caption_ru": "Студийный портрет Игоря Вепрецкого · октябрь 2026",
+      "caption_ar": "صورة استوديو مبتسمة لإيغور فيبريتسكي · أكتوبر 2026",
+      "alt": "דיוקן אולפן מחויך של איגור ופרצקי · אוקטובר 2026",
+      "source": "https://www.instagram.com/p/Dd89AvxDCD2/",
+      "rights": "owned",
+      "credit": "Instagram @vepretski.igor · original studio portrait (Slide 9)",
+      "tags": [
+        "portrait",
+        "now",
+        "instagram"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "cc85c7e1ab741886da2663efa03cec59d3e8dfcf0f192e682a1f870f9aec1500"
     }
   ]
 }

@@ -72,7 +72,7 @@ const copy = {
     workIntro: 'Три входа. Каждый ведёт к медиа и источнику, а не к новому слою объяснений.',
     work: [['/assets/personal-moments-20261204/SOx8DUXFIEw.webp', 'STARTON', 'Пространство возможностей для молодёжи', 'От личной истории к социальной работе.', '/ru/starton/'], ['/assets/personal-moments-20261204/jRjZjpqAgEw.webp', 'MUSIC', 'Голос, сцена и сотрудничество', 'Музыка — часть биографии.', '/ru/media/'], ['/assets/personal-hero-20260716/igor-executive.webp', 'RESEARCH / 7YA', 'Спросить, проверить, построить', 'Исследования, публичная память и инструменты действия.', '/ru/research/']],
     voicesTitle: 'Внешние источники, встретившие этот путь',
-    voices: [['Channel 13', 'Публичное интервью', 'https://www.youtube.com/watch?v=AE5hDzLM5XU'], ['mynet Holon', 'StartOn и возвращение в Джесси Коэн', 'https://holon.mynet.co.il/local_news/article/hjxqegkiq'], ['Длинный разговор', 'Внешний видеоисточник', 'https://www.youtube.com/watch?v=3h-oEuW8GJI']],
+    voices: [['Канал 13', 'Публичное интервью', 'https://www.youtube.com/watch?v=AE5hDzLM5XU'], ['mynet Holon', 'StartOn и возвращение в Джесси Коэн', 'https://holon.mynet.co.il/local_news/article/hjxqegkiq'], ['Длинный разговор', 'Внешний видеоисточник', 'https://www.youtube.com/watch?v=3h-oEuW8GJI']],
     actionsTitle: 'Куда дальше?',
     actions: [['Полная история', '/ru/journey/'], ['Медиа', '/ru/media/'], ['Присоединиться к StartOn', '/ru/starton/'], ['Поговорить с Игорем', '/ru/contact/']],
     archiveLabel: 'Открыть полный архив и доказательства',
@@ -98,6 +98,12 @@ const copy = {
 
 function block(locale, content) {
   const c = copy[locale];
+  const eyebrows = {
+    he: ['עשייה / עכשיו', 'מקורות / קול ציבורי'],
+    en: ['THE WORK / NOW', 'SOURCE / PUBLIC VOICE'],
+    ru: ['ДЕЛО / СЕЙЧАС', 'ИСТОЧНИКИ / ПУБЛИЧНЫЙ ГОЛОС'],
+    ar: ['العمل / الآن', 'المصادر / الصوت العام']
+  }[locale];
   const route = c.route.map((item) => '<a class="home-route-card" href="' + item[4] + '"><span>' + item[0] + '</span><div><strong>' + item[1] + '</strong><h3>' + item[2] + '</h3><p>' + item[3] + '</p></div><b>↗</b></a>').join('');
   const work = c.work.map((item) => '<a class="home-work-card" href="' + item[4] + '"><img src="' + item[0] + '" alt="' + item[2] + '" loading="lazy" decoding="async"><div><small>' + item[1] + '</small><h3>' + item[2] + '</h3><p>' + item[3] + '</p><b>↗</b></div></a>').join('');
   const voices = c.voices.map((item) => '<a href="' + item[2] + '" target="_blank" rel="noreferrer"><span>' + item[0] + '</span><strong>' + item[1] + '</strong><b>↗</b></a>').join('');
@@ -106,8 +112,8 @@ function block(locale, content) {
     '<div class="igor-home-reset-inner">' +
     '<header class="igor-home-reset-head"><p class="igor-home-reset-eyebrow">' + c.eyebrow + '</p><h2 id="igor-home-reset-title">' + c.title + '</h2><p>' + c.intro + '</p></header>' +
     '<div class="home-route-grid">' + route + '</div>' +
-    '<section class="home-work" aria-labelledby="home-work-title"><header><p class="igor-home-reset-eyebrow">THE WORK / NOW</p><h2 id="home-work-title">' + c.workTitle + '</h2><p>' + c.workIntro + '</p></header><div class="home-work-grid">' + work + '</div></section>' +
-    '<section class="home-voices" aria-labelledby="home-voices-title"><header><p class="igor-home-reset-eyebrow">SOURCE / PUBLIC VOICE</p><h2 id="home-voices-title">' + c.voicesTitle + '</h2></header><div class="home-voices-list">' + voices + '</div></section>' +
+    '<section class="home-work" aria-labelledby="home-work-title"><header><p class="igor-home-reset-eyebrow">' + eyebrows[0] + '</p><h2 id="home-work-title">' + c.workTitle + '</h2><p>' + c.workIntro + '</p></header><div class="home-work-grid">' + work + '</div></section>' +
+    '<section class="home-voices" aria-labelledby="home-voices-title"><header><p class="igor-home-reset-eyebrow">' + eyebrows[1] + '</p><h2 id="home-voices-title">' + c.voicesTitle + '</h2></header><div class="home-voices-list">' + voices + '</div></section>' +
     '<section class="home-actions" aria-labelledby="home-actions-title"><h2 id="home-actions-title">' + c.actionsTitle + '</h2><div>' + actions + '</div></section>' +
     '</div></section>';
 }
