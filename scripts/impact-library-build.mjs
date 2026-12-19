@@ -65,7 +65,7 @@ export function compileImpact(uploads,corpus){
     const metrics=asOf&&source?Object.fromEntries(keys.flatMap(k=>{let n=x.metrics?.[k]??(k==='reactions'?x.metrics?.likes_reactions:undefined);return Number.isSafeInteger(n)&&n>=0?[[k,n]]:[]})):{};
     const dated=Object.keys(metrics).length>0;
     // Do not expand the visibility of identifying details about children just because an older caption used a name.
-    const title=x.id==='facebook-mial-hohavim'||x.id==='facebook-mial-statusim-2023'?'תחילת השבוע הגננת מתקשרת':String(x.title).trim().slice(0,220);
+    const title=x.id==='facebook-preschool-story-hohavim'||x.id==='facebook-preschool-story-statusim-2023'?'תחילת השבוע הגננת מתקשרת':String(x.title).trim().slice(0,220);
     const reviewed=(/^li-public-\d{19}$/.test(x.id)||['press-optimist-20260922','podomatic-minds-20240122'].includes(x.id));
     const row={platform,id,url,title,owner:x.owned!==false,...(reviewed?{publisher:x.source_note,summary:x.summary}:{}),...(Number.isSafeInteger(x.durationSeconds)&&x.durationSeconds>0?{durationSeconds:x.durationSeconds}:{}),date:/^\d{4}(?:-\d{2}-\d{2})?$/.test(x.date??'')?x.date:null,...(dated?{asOf,source,metrics}:{})};
     const key=platform+':'+id;const before=posts.get(key);
@@ -233,8 +233,8 @@ export function voicesPanel(items,l){
 /* Shared editorial projection from the canonical impact archive and reviewed public comments.
    No cross-platform scores, inferred sentiment, or invented metrics. */
 const conversationOrder=[['Facebook','reactions','comments','views'],['Instagram','plays','likes','comments'],['TikTok','views','comments','shares'],['YouTube','views','comments','likes'],['LinkedIn','comments','reactions','impressions']];
-const facebookOpening=[['facebook-fatherhood-statusim','סטטוסים מצייצים'],['facebook-mial-hohavim','Hohavim'],['facebook-mial-newsonline','NewsOnlineIL']];
-const conversationQuotes={...metaVoices,'facebook-mial-newsonline':['אח יקר אבא מושלם','מקסים ומרגש','כל הכבוד על הגישה!!!!'],'instagram-road-remembers-20251227':['אגדה של בן אדם']};
+const facebookOpening=[['facebook-fatherhood-statusim','סטטוסים מצייצים'],['facebook-preschool-story-hohavim','Hohavim'],['facebook-preschool-story-newsonline','NewsOnlineIL']];
+const conversationQuotes={...metaVoices,'facebook-preschool-story-newsonline':['אח יקר אבא מושלם','מקסים ומרגש','כל הכבוד על הגישה!!!!'],'instagram-road-remembers-20251227':['אגדה של בן אדם']};
 const conversationCopy={
  he:['הפוסטים שהפכו לשיחה','Facebook ראשון. עוגנים מתועדים ומבחר לפי מדד בכל רשת. לא דירוג היסטורי ממצה; תגובות נבחרות אינן מדגם מייצג.','קולות אוהדים מהקהל','לא נבחרו ציטוטים לפרסום זה; אפשר לפתוח את השיחה במקור.','לכל השיחה והמדדים','אבהות, חינוך ושייכות','פרסומים בולטים לפי מדדי המקור'],
  en:['Posts that became conversations','Facebook first. Documented highlights and selected leaders by individual network metric. Not an exhaustive all-time ranking; selected comments are not representative.','Selected supportive voices','No excerpts selected for this post; open the original discussion.','Explore discussions and metrics','Fatherhood, education and belonging','Standout posts by source metric'],
