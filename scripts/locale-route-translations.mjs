@@ -113,7 +113,7 @@ const rows = [
   ['ניווט ראשי','Primary navigation','Основная навигация','التنقل الرئيسي'],
   ['איגור ופרצקי — 7YA','Igor Vepretski — 7YA','Игорь Вепрецкий — 7YA','إيغور فيبريتسكي — 7YA'],
   ['7YA — איגור ופרצקי','7YA — Igor Vepretski','7YA — Игорь Вепрецкий','7YA — إيغور فيبريتسكي'],
-  ['אבהות, מיאל, רוסי, BIZZI, StartOn…','fatherhood, Miel, Russian identity, BIZZI, StartOn…','отцовство, Миэль, русская идентичность, BIZZI, StartOn…','الأبوة، ميال، الهوية الروسية، BIZZI، StartOn…'],
+  ['אבהות, הגננת מתקשרת, רוסי, BIZZI, StartOn…','fatherhood, Miel, Russian identity, BIZZI, StartOn…','отцовство, история о детском саде, русская идентичность, BIZZI, StartOn…','الأبوة، قصة الروضة، الهوية الروسية، BIZZI، StartOn…'],
   ['סינון הקורפוס החברתי','Filter social corpus','Фильтр социального корпуса','تصفية المجموعة الاجتماعية'],
   ['סיפור החיים של איגור ופרצקי','Igor Vepretski life story','История жизни Игоря Вепрецкого','قصة حياة إيغور فيبريتسكي'],
   ['אבהות, דור 1.5, StartOn, חינוך, מוזיקה…','fatherhood, generation 1.5, StartOn, education, music…','отцовство, поколение 1.5, StartOn, образование, музыка…','الأبوة، جيل 1.5، StartOn، التعليم، الموسيقى…'],
