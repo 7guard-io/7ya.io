@@ -1303,6 +1303,17 @@ const achievementScenes = [
     ]
   ],
   [
+    "jaffa-youth-lecture-certificate-2022",
+    "jaffa-youth-lecture-certificate-2022.webp",
+    "starton",
+    [
+      "תעודת הערכה · מחלק נוער תחנת יפו (נובמבר 2022)",
+      "Certificate of Appreciation · Jaffa Police Youth Department (Nov 2022)",
+      "Благодарственная грамота · молодёжный отдел полиции Яффо (ноябрь 2022)",
+      "شهادة تقدير · قسم الشباب في شرطة يافا (نوفمبر 2022)"
+    ]
+  ],
+  [
     "achievement-20261210-1",
     "academic-results.png",
     "research",
@@ -1495,7 +1506,8 @@ export async function installLifeMediaRoute(output) {
     'igor-studio-headshot-20261218':'origin',
     'studio-podcast-conversation-2024':'voice',
     'studio-headphones-portrait':'music',
-    'studio-evening-smile':'now'
+    'studio-evening-smile':'now',
+    'igor-studio-blazer-portrait-20261001':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',

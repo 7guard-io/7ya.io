@@ -199,7 +199,7 @@ export function chapterGallery(locale,route,facebookTheme=null){
 
   const metricLabels={he:['צפיות','לייקים','תגובות','שיתופים','שמירות'],en:['views','likes','comments','shares','saves'],ru:['просмотры','лайки','комментарии','репосты','сохранения'],ar:['مشاهدات','إعجابات','تعليقات','مشاركات','حفظ']}[locale];
   const previewNote=r.previewLabel?'<small>'+esc({he:'צילום מסך מהפרסום המקורי · 15.12.2026',en:'Original publication preview screenshot · 2026-12-15',ru:'Снимок превью оригинальной публикации · 15.12.2026',ar:'لقطة شاشة لمعاينة المنشور الأصلي · 2026-12-15'}[locale])+'</small>':'';
-  const personalObservation=r.metricSource?'<p class="facebook-archive-observation"><small>'+esc(r.metricSource+' · '+r.asOf)+'</small><span>'+esc(['views','likes','comments','shares','saves'].map((key,j)=>new Intl.NumberFormat(locale).format(r.metric[key])+' '+metricLabels[j]).join(' · '))+'</span></p>':'';
+  const personalObservation=r.metricSource?'<p class="facebook-archive-observation"><small>'+esc(r.metricSource+' · '+r.asOf)+'</small><span>'+['views','likes','comments','shares','saves'].map((key,j)=>'<bdi>'+esc(new Intl.NumberFormat(locale).format(r.metric[key])+' '+metricLabels[j])+'</bdi>').join(' · ')+'</span></p>':'';
   const relation=fb?'<small>'+esc(fb[r.relation==='external'?3:2])+'</small>':'';
   const observation=fb&&Object.keys(r.metric||{}).length?'<p class="facebook-archive-observation"><small>'+esc(fb[4])+' · 2026-08-20</small><span dir="ltr">'+esc(Object.entries(r.metric).filter(([key,value])=>['views','likes_reactions','comments'].includes(key)&&Number.isFinite(value)).map(([key,value])=>new Intl.NumberFormat(locale).format(value)+' '+key.replace('_',' / ')).join(' · '))+'</span></p>':'';
 
