@@ -239,9 +239,9 @@ test('thirty-one additional exact public source objects are visible in archive w
  for(const locale of ['he','en','ru','ar']){const html=mixedLifeMosaic(locale);for(const r of records){const card=[...html.matchAll(/<article class="mixed-life-card[^>]*>[\s\S]*?<\/article>/g)].find(x=>x[0].includes('href="'+r.url+'"'))?.[0];assert.ok(card,r.id);assert.ok(card.includes('data-seven-embed="'+r.player.replaceAll('&','&amp;')+'"'));if(r.image)assert.ok(card.includes(r.image));}}
 });
 
-test('service archive shows genuine reviewed photo and original cropped certificate across four locales',async()=>{
+test('service archive shows genuine reviewed photos and original cropped certificate across four locales',async()=>{
  const {serviceArchive}=await import('./service-archive-20261208.mjs');
- for(const l of ['he','en','ru','ar']){const h=serviceArchive(l);assert.ok(h.includes('id="service-archive"'));assert.equal((h.match(/class="service-exhibit"/g)||[]).length,2);for(const x of ['police-archive.webp','officer-course-excerpt.webp','kS2CRiqRaXo','ART2/235/169.html','journey/'])assert.ok(h.includes(x));assert.ok(!h.includes('.pdf'));assert.ok(!h.includes('drive.google.com'));}
+ for(const l of ['he','en','ru','ar']){const h=serviceArchive(l);assert.ok(h.includes('id="service-archive"'));assert.equal((h.match(/class="service-exhibit"/g)||[]).length,6);for(const x of ['police-archive.webp','officer-course-excerpt.webp','police-course-distinction-2016.webp','police-patrol-helmet.webp','idf-dead-sea-overlook.webp','idf-palsar-briefing.webp','kS2CRiqRaXo','ART2/235/169.html','journey/'])assert.ok(h.includes(x));assert.ok(!h.includes('.pdf'));assert.ok(!h.includes('drive.google.com'));}
 });
 
 test('additional visual media from YouTube, Spotify and Apple Music plus exact TikTok players',async()=>{

@@ -1292,6 +1292,17 @@ export function placeVisibleLifeMediaRoute(html, routeMarkup, locale) {
 // Only explicitly listed, already-redacted public exhibits may be promoted.
 const achievementScenes = [
   [
+    "huji-ba-diploma-2021",
+    "huji-ba-diploma-2021.webp",
+    "research",
+    [
+      "תעודת בוגר האוניברסיטה העברית · קרימינולוגיה ומדעי הרוח (91.03)",
+      "Hebrew University B.A. diploma · Criminology & Humanities (91.03)",
+      "Диплом бакалавра Еврейского университета · криминология и гуманитарные науки (91.03)",
+      "شهادة بكالوريوس الجامعة العبرية · علم الإجرام والعلوم الإنسانية (91.03)"
+    ]
+  ],
+  [
     "achievement-20261210-1",
     "academic-results.png",
     "research",
@@ -1470,7 +1481,21 @@ export async function installLifeMediaRoute(output) {
     'meta-vis-00651':'now',
     'meta-vis-00657':'voice',
     'meta-vis-00659':'now',
-    'meta-cafe-20261215':'now'
+    'meta-cafe-20261215':'now',
+    'police-course-distinction-2016':'service',
+    'police-patrol-helmet':'service',
+    'police-field-duty':'service',
+    'idf-palsar-briefing':'service',
+    'idf-field-humvee':'service',
+    'idf-dead-sea-overlook':'service',
+    'idf-dead-sea-convoy':'service',
+    'idf-field-camouflage':'service',
+    'microsoft-for-startups-tel-aviv':'starton',
+    'nitzotzot-lod-thank-you':'starton',
+    'igor-studio-headshot-20261218':'origin',
+    'studio-podcast-conversation-2024':'voice',
+    'studio-headphones-portrait':'music',
+    'studio-evening-smile':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',

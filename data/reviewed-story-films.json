@@ -900,6 +900,306 @@
       "rights": "public-embed",
       "publisher": "Igor Vepretski",
       "published_at": "2024-01-16T00:00:00Z"
+    },
+    {
+      "id": "YexYWY61vIc",
+      "topic": "roots",
+      "titles": {
+        "he": "איבד את רגלו בפיגוע והפך לאלוף אירופה בסקי מים",
+        "en": "Lost his leg in an attack and became European water-ski champion",
+        "ru": "Потерял ногу в теракте и стал чемпионом Европы по водным лыжам",
+        "ar": "فقد ساقه في هجوم وأصبح بطل أوروبا في التزلج على الماء"
+      },
+      "poster_sha256": "61dab086357d9b1d44f05822659e62b16d65f1e06b95e4f049f74cdd41cd2a8d",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-10-18T00:00:00Z"
+    },
+    {
+      "id": "N0qU55fUDEU",
+      "topic": "learning",
+      "titles": {
+        "he": "שנאה ופילוג — לא לגיטימי",
+        "en": "Hatred and division are not legitimate",
+        "ru": "Ненависть и раскол недопустимы",
+        "ar": "الكراهية والانقسام غير مقبولين"
+      },
+      "poster_sha256": "9522a53d4a06f92cd5d697ce1b098a33c15d538afb3951a5992297e1fec210f0",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-29T00:00:00Z"
+    },
+    {
+      "id": "vy-uEOINDyQ",
+      "topic": "learning",
+      "titles": {
+        "he": "אמונה וחוסן — אל תחפשו רק היגיון",
+        "en": "Faith and resilience — looking beyond pure logic",
+        "ru": "Вера и стойкость — взгляд за пределы одной логики",
+        "ar": "الإيمان والمرونة — نظرة تتجاوز المنطق المجرد"
+      },
+      "poster_sha256": "a64db70a59c0aa8b1a694eabebb0c3046d3bb89f1fabfcd4799d636d4205c592",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-29T00:00:00Z"
+    },
+    {
+      "id": "QwztcjS2JuI",
+      "topic": "learning",
+      "titles": {
+        "he": "אל תוותרו אחד על השני — ללמוד להעריך",
+        "en": "Do not give up on each other — learning appreciation",
+        "ru": "Не отказывайтесь друг от друга — учиться ценить",
+        "ar": "لا تتخلوا عن بعضكم — تعلم التقدير"
+      },
+      "poster_sha256": "59cc4bcb5f2555662190d7f157ab3f29576183b9553393fd230715b365fcd4d5",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-04-18T00:00:00Z"
+    },
+    {
+      "id": "Dam3zMKZacI",
+      "topic": "roots",
+      "titles": {
+        "he": "תיעוד נסיעה — חדר עם בריכה פרטית",
+        "en": "Travel vlog — hotel room with a private indoor pool",
+        "ru": "Заметка из поездки — номер с приватным бассейном",
+        "ar": "توثيق سفر — غرفة فندق بمسبح خاص"
+      },
+      "poster_sha256": "eda9bddc40762edfbc59b5b41cdc2d5f80c1e6e415e684244a5cc9db8dfcb68b",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-21T00:00:00Z"
+    },
+    {
+      "id": "UbFjvNLL2Go",
+      "topic": "roots",
+      "titles": {
+        "he": "רשמים מהמלון — הצצה קצרה",
+        "en": "First impressions from the hotel — short clip",
+        "ru": "Первые впечатления от отеля — короткий ролик",
+        "ar": "انطباعات أولى من الفندق — مقطع قصير"
+      },
+      "poster_sha256": "c10ec218ebf9d86c85f7a758d082a56ab3b3ee04525a7e278c0df856a2e6e2e6",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-12-22T00:00:00Z"
+    },
+    {
+      "id": "OHp0meapudc",
+      "topic": "studio",
+      "titles": {
+        "he": "7YA — קצב ואווירה מוזיקלית",
+        "en": "7YA — trap rhythm and studio atmosphere",
+        "ru": "7YA — трэп-ритм и студийная атмосфера",
+        "ar": "7YA — إيقاع وأجواء موسيقية"
+      },
+      "poster_sha256": "3256bbdce4902c849fdb940dfa9becea3ca185f54f03ec1795fbc351d113aa06",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-08-31T00:00:00Z"
+    },
+    {
+      "id": "yIiFgv8M_-8",
+      "topic": "studio",
+      "titles": {
+        "he": "תגובה לאלבום והומור בדרך",
+        "en": "Album reaction and road humor",
+        "ru": "Реакция на альбом и дорожный юмор",
+        "ar": "رد فعل على ألبوم وفكاهة على الطريق"
+      },
+      "poster_sha256": "eac5b9b49ee486b48475d1ad8a692461b544471f539427ebb93426d0c67e2242",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-03-16T00:00:00Z"
+    },
+    {
+      "id": "pFWnXbxLsS4",
+      "topic": "studio",
+      "titles": {
+        "he": "מבט ל־2025 — עבודה, דרך ואנרגיה",
+        "en": "Looking into 2025 — energy and momentum",
+        "ru": "Взгляд на 2025 год — энергия и путь",
+        "ar": "نظرة إلى 2025 — طاقة ومسار"
+      },
+      "poster_sha256": "999ec2b23ceb78c21308e4c88492cd932d6625ceeb1a0f285758e82fe9ee1c7f",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-02-27T00:00:00Z"
+    },
+    {
+      "id": "gowNuGMc1PU",
+      "topic": "roots",
+      "titles": {
+        "he": "חברות מבת ים לכל החיים",
+        "en": "Lifelong Bat Yam friendship",
+        "ru": "Бат-ямская дружба навсегда",
+        "ar": "صداقة بات يام مدى الحياة"
+      },
+      "poster_sha256": "3c3d2229a3b5f6f815c7fa3ab8925f4b9d625a3df6da7fb3a25d75733d06160f",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2025-02-25T00:00:00Z"
+    },
+    {
+      "id": "gJizYUQHaCk",
+      "topic": "humor",
+      "titles": {
+        "he": "יש הבדל, לא? — קטע הומור",
+        "en": "There is a difference, right? — humor clip",
+        "ru": "Есть разница, правда? — юмористический ролик",
+        "ar": "هناك فرق، أليس كذلك؟ — مقطع فكاهي"
+      },
+      "poster_sha256": "eb1935da66b9ff3bd0edae7cb3e248c8741f4619efaf414d61568117ccbca225",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-07-01T00:00:00Z"
+    },
+    {
+      "id": "SX8OkxyM7dc",
+      "topic": "humor",
+      "titles": {
+        "he": "שתדעו להבדיל — קומדיה יומיומית",
+        "en": "So you can tell the difference — everyday comedy",
+        "ru": "Чтобы уметь отличать — повседневный юмор",
+        "ar": "حتى تعرفوا الفرق — كوميديا يومية"
+      },
+      "poster_sha256": "3fa877a5c583176ac48939fb5909d75ab504c3b8115b424e694c2d2d357fd113",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-03-24T00:00:00Z"
+    },
+    {
+      "id": "gSJNGmYmDhE",
+      "topic": "learning",
+      "titles": {
+        "he": "אל תריבו היום — מסר קצר",
+        "en": "Do not argue today — a short reminder",
+        "ru": "Не ссорьтесь сегодня — короткое напоминание",
+        "ar": "لا تتشاجروا اليوم — تذكير قصير"
+      },
+      "poster_sha256": "1c1844737d493882fdb0271d1a4bfe0c574042356b12b43378e89b21426f0bad",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-14T00:00:00Z"
+    },
+    {
+      "id": "RdCqwg-Hcdo",
+      "topic": "humor",
+      "titles": {
+        "he": "חשבת שזה אתה? — מערכון קצר",
+        "en": "Thought it was you? — short skit",
+        "ru": "Думал, это ты? — короткий скетч",
+        "ar": "ظننت أنه أنت؟ — مشهد قصير"
+      },
+      "poster_sha256": "ab500174441b61409a7adf6ec1aca1cd20b8a9768f9f4e6d4301d3e14c0ab9e3",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-02-14T00:00:00Z"
+    },
+    {
+      "id": "OJ9_nSAkIxs",
+      "topic": "humor",
+      "titles": {
+        "he": "תייגו לפחות חבר אחד — הומור תרבותי",
+        "en": "Tag at least one friend — cultural humor",
+        "ru": "Отметьте хотя бы одного друга — культурный юмор",
+        "ar": "اذكروا صديقاً واحداً على الأقل — فكاهة ثقافية"
+      },
+      "poster_sha256": "7d7d04fc9f228e7ec1da1ae967f7e7ad14cbff562be09a3df97aff27a7fe1e77",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-26T00:00:00Z"
+    },
+    {
+      "id": "rF_Bni4Kkg8",
+      "topic": "humor",
+      "titles": {
+        "he": "תפנית מפתיעה — הומור קצר",
+        "en": "Unexpected twist — short comedy",
+        "ru": "Неожиданный поворот — короткая комедия",
+        "ar": "مفاجأة غير متوقعة — كوميديا قصيرة"
+      },
+      "poster_sha256": "58cf078bfc074cebf24528f2cb24de572e4e6b388d5695792505e139d7f4b0b0",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-20T00:00:00Z"
+    },
+    {
+      "id": "xQBFuu5qE6E",
+      "topic": "humor",
+      "titles": {
+        "he": "אבא רוסי — קומדיה תרבותית ויראלית",
+        "en": "Russian dad — viral cultural comedy",
+        "ru": "Русский папа — вирусный культурный юмор",
+        "ar": "الأب الروسي — كوميديا ثقافية واسعة الانتشار"
+      },
+      "poster_sha256": "842ef72b4b08c8f46b880a20000801e43e88ece47a8423fd5b372658e2becd7e",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2024-01-16T00:00:00Z"
+    },
+    {
+      "id": "L76Crec-mIE",
+      "topic": "humor",
+      "titles": {
+        "he": "הורוסקופ — קטע הומור",
+        "en": "Horoscope — short comedy clip",
+        "ru": "Гороскоп — короткий юмористический ролик",
+        "ar": "الأبراج — مقطع كوميدي قصير"
+      },
+      "poster_sha256": "741844ffd27c49cb5824c8a30911126ae48fa6f424ce6849fcaef0ffc8eb9386",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-06-01T00:00:00Z"
+    },
+    {
+      "id": "dHczl9dlSCs",
+      "topic": "learning",
+      "titles": {
+        "he": "טיפ קצר לחיים",
+        "en": "A quick life tip",
+        "ru": "Короткий жизненный совет",
+        "ar": "نصيحة حياتية سريعة"
+      },
+      "poster_sha256": "733813e59cc421d789e47429284c9f5077937ca929a651b37c30802b9a26faec",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-31T00:00:00Z"
+    },
+    {
+      "id": "2AaV9tz9T5U",
+      "topic": "humor",
+      "titles": {
+        "he": "הפחד של כל גבר — מערכון הומור",
+        "en": "Every man’s fear — short humor skit",
+        "ru": "Страх каждого мужчины — короткий скетч",
+        "ar": "خوف كل رجل — مشهد فكاهي قصير"
+      },
+      "poster_sha256": "c70073a3d0002c521e251ec975b32e0d54d56678e195d8bb824ab84729952e59",
+      "reviewed_on": "2026-12-18",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T00:00:00Z"
     }
   ]
 }

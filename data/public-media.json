@@ -2278,6 +2278,447 @@
       ],
       "impact": null,
       "sha256": "370427c8c3a33291eb48d17137913c4689b540fe6d1791d3da131c328b3a7196"
+    },
+    {
+      "id": "police-course-distinction-2016",
+      "src": "/assets/service-archive-20261208/police-course-distinction-2016.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/police-course-distinction-2016.webp",
+      "width": 600,
+      "height": 800,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2016-11-03",
+      "date_type": "document",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "סיום קורס שיטור בסיסי בהצטיינות · משטרת ישראל (2016)",
+      "caption_en": "Graduating Basic Policing Course with distinction · Israel Police (2016)",
+      "caption_ru": "Окончание базового курса полиции Израиля с отличием (2016)",
+      "caption_ar": "التخرج بامتياز من دورة الشرطة الأساسية · شرطة إسرائيل (2016)",
+      "alt": "סיום קורס שיטור בסיסי בהצטיינות · משטרת ישראל (2016)",
+      "source": "https://7ya.io/assets/service-archive-20261208/police-course-distinction-2016.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "police",
+        "distinction"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "5cc7d0098a77681e93ae91320b85699b95e6f4ffe535ee412863af59a4220190"
+    },
+    {
+      "id": "police-patrol-helmet",
+      "src": "/assets/service-archive-20261208/police-patrol-helmet.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/police-patrol-helmet.webp",
+      "width": 640,
+      "height": 800,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "דיוקן שטח במדי משטרת ישראל וציוד מיגון",
+      "caption_en": "Field duty portrait in Israel Police uniform and protective helmet",
+      "caption_ru": "Полевой портрет на службе в полиции Израиля",
+      "caption_ar": "صورة ميدانية بزي شرطة إسرائيل وخوذة الحماية",
+      "alt": "דיוקן שטח במדי משטרת ישראל וציוד מיגון",
+      "source": "https://7ya.io/assets/service-archive-20261208/police-patrol-helmet.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "police"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "6dc976d0872b8ffe2230ef1aea34b0dd4e83e16af9476b95df3b06019fb84932"
+    },
+    {
+      "id": "police-field-duty",
+      "src": "/assets/service-archive-20261208/police-field-duty.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/police-field-duty.webp",
+      "width": 600,
+      "height": 800,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "משמרת שטח במשטרת ישראל",
+      "caption_en": "Active field duty shift in the Israel Police",
+      "caption_ru": "Полевая смена в полиции Израиля",
+      "caption_ar": "مناوبة ميدانية في شرطة إسرائيل",
+      "alt": "משמרת שטח במשטרת ישראל",
+      "source": "https://7ya.io/assets/service-archive-20261208/police-field-duty.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "police"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "6d8db41ef552319d8d10e6b7883819dd43f9f3529143e13e52abbc1c6d97d600"
+    },
+    {
+      "id": "idf-palsar-briefing",
+      "src": "/assets/service-archive-20261208/idf-palsar-briefing.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/idf-palsar-briefing.webp",
+      "width": 960,
+      "height": 960,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "פלס״ר שריון · תדריך שטח בשירות הקרבי בצה״ל",
+      "caption_en": "IDF Armored Reconnaissance (Palsar Shiryon) · reviewing field briefing notes",
+      "caption_ru": "Пальсар Ширьон ЦАХАЛ · изучение полевого инструктажа",
+      "caption_ar": "وحدة استطلاع المدرعات · مراجعة أوراق الإحاطة الميدانية",
+      "alt": "פלס״ר שריון · תדריך שטח בשירות הקרבי בצה״ל",
+      "source": "https://7ya.io/assets/service-archive-20261208/idf-palsar-briefing.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "idf",
+        "palsar"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "849af1ff952812bac7ac6fe689a2b871d4d36fb48d936f2662cd7fbccac519a6"
+    },
+    {
+      "id": "idf-field-humvee",
+      "src": "/assets/service-archive-20261208/idf-field-humvee.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/idf-field-humvee.webp",
+      "width": 540,
+      "height": 720,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שירות שטח קרבי בצה״ל לצד רכב סיור",
+      "caption_en": "IDF combat reconnaissance field service beside a patrol Humvee",
+      "caption_ru": "Полевая служба в разведке ЦАХАЛ у разведывательного Хаммера",
+      "caption_ar": "الخدمة الميدانية في وحدة الاستطلاع بجانب مركبة الدورية",
+      "alt": "שירות שטח קרבי בצה״ל לצד רכב סיור",
+      "source": "https://7ya.io/assets/service-archive-20261208/idf-field-humvee.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "idf",
+        "palsar"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "256015ed472384eb906081aae13fa1e7758bcb28067f41c6e9aceb329168adf4"
+    },
+    {
+      "id": "idf-dead-sea-overlook",
+      "src": "/assets/service-archive-20261208/idf-dead-sea-overlook.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/idf-dead-sea-overlook.webp",
+      "width": 720,
+      "height": 404,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "פלס״ר שריון · תצפית מעל מדבר יהודה וים המלח",
+      "caption_en": "IDF Armored Reconnaissance overlooking the Judean Desert and Dead Sea",
+      "caption_ru": "Служба в разведке ЦАХАЛ над Иудейской пустыней и Мёртвым морем",
+      "caption_ar": "الخدمة العسكرية فوق صحراء يهودا والبحر الميت",
+      "alt": "פלס״ר שריון · תצפית מעל מדבר יהודה וים המלח",
+      "source": "https://7ya.io/assets/service-archive-20261208/idf-dead-sea-overlook.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "idf",
+        "dead-sea"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "55097a0cc318533387813a999996102474e001a60572075dab430422355bebc7"
+    },
+    {
+      "id": "idf-dead-sea-convoy",
+      "src": "/assets/service-archive-20261208/idf-dead-sea-convoy.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/idf-dead-sea-convoy.webp",
+      "width": 720,
+      "height": 404,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיירת רכבי סיור של היחידה מעל ים המלח",
+      "caption_en": "Reconnaissance unit Humvee convoy overlooking the Dead Sea",
+      "caption_ru": "Колонна разведывательных машин подразделения над Мёртвым морем",
+      "caption_ar": "رتل مركبات وحدة الاستطلاع فوق البحر الميت",
+      "alt": "שיירת רכבי סיור של היחידה מעל ים המלח",
+      "source": "https://7ya.io/assets/service-archive-20261208/idf-dead-sea-convoy.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "idf",
+        "dead-sea"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "ce2a4798d8c451ea12e05b4f3936dd1a1e4a5169d67740de09ed89e9f47c45e9"
+    },
+    {
+      "id": "idf-field-camouflage",
+      "src": "/assets/service-archive-20261208/idf-field-camouflage.webp",
+      "srcset": null,
+      "poster": "/assets/service-archive-20261208/idf-field-camouflage.webp",
+      "width": 640,
+      "height": 800,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שירות שטח בצה״ל · דיוקן אימון בהסוואת פנים",
+      "caption_en": "IDF field training portrait with camouflage paint",
+      "caption_ru": "Полевые учения в ЦАХАЛ · портрет в камуфляжном гриме",
+      "caption_ar": "صورة تدريب ميداني في الجيش مع تمويه الوجه",
+      "alt": "שירות שטח בצה״ל · דיוקן אימון בהסוואת פנים",
+      "source": "https://7ya.io/assets/service-archive-20261208/idf-field-camouflage.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "service",
+        "idf"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "35def61719cb62eeab8aaeeffcd816d7aab1b84e7c2e6652a737ee7389f024df"
+    },
+    {
+      "id": "microsoft-for-startups-tel-aviv",
+      "src": "/assets/starton-original-20261211/microsoft-for-startups-tel-aviv.webp",
+      "srcset": null,
+      "poster": "/assets/starton-original-20261211/microsoft-for-startups-tel-aviv.webp",
+      "width": 787,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ביקור ב־Microsoft for Startups בתל אביב · קידום מיזם StartOn",
+      "caption_en": "At Microsoft for Startups Tel Aviv · advancing the StartOn initiative",
+      "caption_ru": "В Microsoft for Startups в Тель-Авиве · развитие инициативы StartOn",
+      "caption_ar": "في Microsoft for Startups بتل أبيب · تطوير مبادرة StartOn",
+      "alt": "ביקור ב־Microsoft for Startups בתל אביב · קידום מיזם StartOn",
+      "source": "https://7ya.io/assets/starton-original-20261211/microsoft-for-startups-tel-aviv.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "starton",
+        "technology"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "aff655a444afdc456a7b5208913aeba49b854acb24654b38f4d08c71d7d81a54"
+    },
+    {
+      "id": "nitzotzot-lod-thank-you",
+      "src": "/assets/starton-original-20261211/nitzotzot-lod-thank-you.webp",
+      "srcset": null,
+      "poster": "/assets/starton-original-20261211/nitzotzot-lod-thank-you.webp",
+      "width": 945,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מכתב תודה מתלמידי כיתה י״א בבית ספר הראל-לוד · תכנית ניצוצות",
+      "caption_en": "Appreciation letter from 11th grade students at Harel School, Lod · Nitzotzot mentoring program",
+      "caption_ru": "Благодарственное письмо от учеников 11 класса школы Харель в Лоде · программа «Ницоцот»",
+      "caption_ar": "رسالة شكر من طلاب الصف الحادي عشر في مدرسة هارئيل باللد · برنامج نيتسوتسوت",
+      "alt": "מכתב תודה מתלמידי כיתה י״א בבית ספר הראל-לוד · תכנית ניצוצות",
+      "source": "https://7ya.io/assets/starton-original-20261211/nitzotzot-lod-thank-you.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "starton",
+        "youth",
+        "education"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "0203b31251862cbae81b137e727f5918804d73d7ed6d88575322a520e54f87e2"
+    },
+    {
+      "id": "igor-studio-headshot-20261218",
+      "src": "/assets/legacy-original-20261211/igor-studio-headshot-20261218.webp",
+      "srcset": null,
+      "poster": "/assets/legacy-original-20261211/igor-studio-headshot-20261218.webp",
+      "width": 1063,
+      "height": 1200,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "דיוקן אולפן רשמי של איגור ופרצקי",
+      "caption_en": "Official studio portrait of Igor Vepretski",
+      "caption_ru": "Официальный студийный портрет Игоря Вепрецкого",
+      "caption_ar": "صورة استوديو رسمية لإيغور فيبريتسكي",
+      "alt": "דיוקן אולפן רשמי של איגור ופרצקי",
+      "source": "https://7ya.io/assets/legacy-original-20261211/igor-studio-headshot-20261218.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "portrait",
+        "origin"
+      ],
+      "chapters": [
+        "origin"
+      ],
+      "impact": null,
+      "sha256": "ec292af0d93e6458e84ed6449d46283945c1c057add0f9c6ef7582917685c2d0"
+    },
+    {
+      "id": "studio-podcast-conversation-2024",
+      "src": "/assets/legacy-original-20261211/studio-podcast-conversation-2024.webp",
+      "srcset": null,
+      "poster": "/assets/legacy-original-20261211/studio-podcast-conversation-2024.webp",
+      "width": 1400,
+      "height": 1050,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2024-04-17",
+      "date_type": "capture",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיחת אולפן ופודקאסט · אפריל 2024",
+      "caption_en": "In-studio podcast conversation · April 2024",
+      "caption_ru": "Студийный подкаст-разговор · апрель 2024",
+      "caption_ar": "حوار بودكاست في الاستوديو · أبريل 2024",
+      "alt": "שיחת אולפן ופודקאסט · אפריל 2024",
+      "source": "https://7ya.io/assets/legacy-original-20261211/studio-podcast-conversation-2024.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "voice",
+        "media",
+        "podcast"
+      ],
+      "chapters": [
+        "voice"
+      ],
+      "impact": null,
+      "sha256": "dca96999c726a2a1ff205dd71a9a6015e7de727480ae3b99f0df5ebc98fcbf2f"
+    },
+    {
+      "id": "studio-headphones-portrait",
+      "src": "/assets/legacy-original-20261211/studio-headphones-portrait.webp",
+      "srcset": null,
+      "poster": "/assets/legacy-original-20261211/studio-headphones-portrait.webp",
+      "width": 800,
+      "height": 600,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "האזנה ועבודה מוזיקלית באולפן הביתי",
+      "caption_en": "Listening and music production in the home studio",
+      "caption_ru": "Прослушивание и музыкальная работа в домашней студии",
+      "caption_ar": "الاستماع والعمل الموسيقي في الاستوديو المنزلي",
+      "alt": "האזנה ועבודה מוזיקלית באולפן הביתי",
+      "source": "https://7ya.io/assets/legacy-original-20261211/studio-headphones-portrait.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "music",
+        "studio"
+      ],
+      "chapters": [
+        "music"
+      ],
+      "impact": null,
+      "sha256": "bd7f39170e4b2d2cfd7f0ff1099fe1c086d05d791c8d0d2ea0daffbf48824bd1"
+    },
+    {
+      "id": "studio-evening-smile",
+      "src": "/assets/legacy-original-20261211/studio-evening-smile.webp",
+      "srcset": null,
+      "poster": "/assets/legacy-original-20261211/studio-evening-smile.webp",
+      "width": 600,
+      "height": 800,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "רגע אישי של ערב עם אוזניות — 7YA בעשייה יומיומית",
+      "caption_en": "Evening portrait with headphones — everyday life behind 7YA",
+      "caption_ru": "Вечерний портрет в наушниках — живые будни за проектом 7YA",
+      "caption_ar": "صورة مسائية مع السماعات — الحياة اليومية خلف 7YA",
+      "alt": "רגע אישי של ערב עם אוזניות — 7YA בעשייה יומיומית",
+      "source": "https://7ya.io/assets/legacy-original-20261211/studio-evening-smile.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "now",
+        "studio"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "58edf88ed6b05241ccc565efe7f3b437e224f9ecc6c9502397bd16b8b7ba1cc8"
     }
   ]
 }
