@@ -1507,7 +1507,26 @@ export async function installLifeMediaRoute(output) {
     'studio-podcast-conversation-2024':'voice',
     'studio-headphones-portrait':'music',
     'studio-evening-smile':'now',
-    'igor-studio-blazer-portrait-20261001':'now'
+    'igor-studio-blazer-portrait-20261001':'now',
+    'black-infinity-studio-daw':'music',
+    'studio-daw-arrangement-night':'music',
+    'studio-headphones-laugh-purple':'music',
+    'igor-studio-blue-glow-night':'music',
+    'service-coast-field-break':'service',
+    'igor-hebrew-nametag-portrait':'service',
+    'igor-dusk-profile-flag-sleeve':'service',
+    'holon-night-bus-stop':'origin',
+    'holon-park-lagoon-twilight':'origin',
+    'mediterranean-sunset-israel-coast':'origin',
+    'israel-coastal-trail-horizon':'origin',
+    'igor-twilight-field-silhouette':'origin',
+    'igor-candid-smile-commute':'voice',
+    'igor-concrete-stairs-night':'now',
+    'igor-thoughtful-dark-portrait':'now',
+    'igor-evening-portrait-white-tee':'now',
+    'igor-yellow-cap-portrait':'now',
+    '7ya-official-catalog-concept':'now',
+    'tel-aviv-towers-night-skyline':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',
