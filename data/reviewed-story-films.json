@@ -1740,6 +1740,96 @@
       "rights": "public-embed",
       "publisher": "Igor Vepretski",
       "published_at": "2023-05-14T00:00:00Z"
+    },
+    {
+      "id": "jxe6sJYrvUo",
+      "topic": "humor",
+      "titles": {
+        "he": "תיזהרו מזה בקיץ! — מערכון חוף קצר",
+        "en": "Watch out for this in summer! — short beach comedy sketch",
+        "ru": "Осторожнее с этим летом! — короткий пляжный скетч",
+        "ar": "احذروا من هذا في الصيف! — مشهد كوميدي قصير على الشاطئ"
+      },
+      "poster_sha256": "52095f256a975e21ea363b7a1991acfa87cc46dc8f95a6d6e03801822d5aff3b",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T00:00:00Z"
+    },
+    {
+      "id": "-xuns4yd2U8",
+      "topic": "humor",
+      "titles": {
+        "he": "מתיחה חריפה — שיתוף פעולה קומי",
+        "en": "Spicy prank — viral comedy collaboration",
+        "ru": "Острый пранк — вирусная комедийная коллаборация",
+        "ar": "مقلب حار — تعاون كوميدي واسع الانتشار"
+      },
+      "poster_sha256": "26377c56462fd6abe21b866b7fa2b2e3fb16fd5f4a9787b2d8fb827799ae7a90",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T00:00:00Z"
+    },
+    {
+      "id": "aFrIjvjK7Rs",
+      "topic": "humor",
+      "titles": {
+        "he": "אלו שאי אפשר לעשן אחריהם — מערכון חברתי",
+        "en": "The ones you cannot follow — short social comedy skit",
+        "ru": "Те, после которых невозможно — короткий скетч",
+        "ar": "مشهد كوميدي اجتماعي قصير"
+      },
+      "poster_sha256": "6be3692f687889a145973dbf072054956a738882a1eb919609e0e995146db426",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T00:00:00Z"
+    },
+    {
+      "id": "FpKirRP6uvI",
+      "topic": "humor",
+      "titles": {
+        "he": "ברכות בחתונה זה ככה — מערכון קומי",
+        "en": "Wedding speeches be like — classic short comedy sketch",
+        "ru": "Свадебные тосты выглядят так — классический комедийный скетч",
+        "ar": "هكذا تبدو كلمات التهنئة في الأعراس — مشهد كوميدي قصير"
+      },
+      "poster_sha256": "236bcc925feb9bc127dcd452cc7c32e4eda3ba02987ac089a7a62bdcf78602da",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T00:00:00Z"
+    },
+    {
+      "id": "BUgjesSiq_U",
+      "topic": "humor",
+      "titles": {
+        "he": "מלחמה על הצינור — קטע קומי משותף",
+        "en": "Battle over the hose — group comedy clip",
+        "ru": "Битва за шланг — совместный комедийный ролик",
+        "ar": "منافسة طريفة — مقطع كوميدي مشترك"
+      },
+      "poster_sha256": "1a40552fa2295d190feeea334cb63e52402cf2f4aca89c5b57403e46c7ee30b7",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2022-02-02T00:00:00Z"
+    },
+    {
+      "id": "L1NyVrnftwM",
+      "topic": "studio",
+      "titles": {
+        "he": "אווירת ערב ושקט — רגע אישי קצר",
+        "en": "Quiet evening atmosphere — brief personal clip",
+        "ru": "Тихая вечерняя атмосфера — короткий личный кадр",
+        "ar": "أجواء مسائية هادئة — لقطة شخصية قصيرة"
+      },
+      "poster_sha256": "693b8cb79fc0598c481cb5304fbb13e38df966ea44d9b078a325797233c7c86a",
+      "reviewed_on": "2026-12-19",
+      "rights": "public-embed",
+      "publisher": "Igor Vepretski",
+      "published_at": "2023-05-15T00:00:00Z"
     }
   ]
 }

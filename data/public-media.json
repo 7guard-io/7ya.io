@@ -3355,6 +3355,326 @@
       ],
       "impact": null,
       "sha256": "ee8b266678856b1a1401f514b118c13009c91d044576ee126519286a4a01f703"
+    },
+    {
+      "id": "chicago-downtown-balustrade-2011",
+      "src": "/assets/cycle2-archive-20261219/chicago-downtown-balustrade-2011.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/chicago-downtown-balustrade-2011.webp",
+      "width": 900,
+      "height": 1125,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2011",
+      "date_type": "year",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "שיקגו, תקופת השליחות והשנים בארצות הברית — תצלום אישי מהארכיון",
+      "caption_en": "Chicago during the U.S. years — original portrait from the personal archive",
+      "caption_ru": "Чикаго в годы пребывания в США — оригинальный кадр из личного архива",
+      "caption_ar": "شيكاغو خلال سنوات الولايات المتحدة — صورة أصلية من الأرشيف الشخصي",
+      "alt": "שיקגו, תקופת השליחות והשנים בארצות הברית — תצלום אישי מהארכיון",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/chicago-downtown-balustrade-2011.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · U.S. personal archive (2011)",
+      "tags": [
+        "origin",
+        "us",
+        "chicago"
+      ],
+      "chapters": [
+        "origin"
+      ],
+      "impact": null,
+      "sha256": "616db0bc070cba4ad609e920f210a47ac3ae01a99bbf24627994717203618f49"
+    },
+    {
+      "id": "us-years-candid-portrait",
+      "src": "/assets/cycle2-archive-20261219/us-years-candid-portrait.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/us-years-candid-portrait.webp",
+      "width": 1120,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "דיוקן ספונטני מתקופת השנים בארצות הברית — הארכיון האישי",
+      "caption_en": "Candid smiling portrait from the United States period — personal archive",
+      "caption_ru": "Искренний портрет периода жизни в США — личный архив",
+      "caption_ar": "صورة عفوية مبتسمة من فترة الولايات المتحدة — الأرشيف الشخصي",
+      "alt": "דיוקן ספונטני מתקופת השנים בארצות הברית — הארכיון האישי",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/us-years-candid-portrait.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · U.S. personal archive",
+      "tags": [
+        "origin",
+        "us",
+        "portrait"
+      ],
+      "chapters": [
+        "origin"
+      ],
+      "impact": null,
+      "sha256": "87049f8560dd28ea30e67cf473fc1bc62eff12007f3ec4c99298e0fe08b4a81f"
+    },
+    {
+      "id": "starton-3space-hub-vision-card",
+      "src": "/assets/cycle2-archive-20261219/starton-3space-hub-vision-card.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/starton-3space-hub-vision-card.webp",
+      "width": 709,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2022",
+      "date_type": "year",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "כרטיס חזון StartOn המקורי — מודל שלושת החללים האינטראקטיביים לנוער",
+      "caption_en": "Original StartOn vision card — the interactive three-space youth hub model",
+      "caption_ru": "Оригинальная карточка концепции StartOn — модель трёх интерактивных пространств для молодёжи",
+      "caption_ar": "بطاقة رؤية StartOn الأصلية — نموذج المساحات التفاعلية الثلاث للشباب",
+      "alt": "כרטיס חזון StartOn המקורי — מודל שלושת החללים האינטראקטיביים לנוער",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/starton-3space-hub-vision-card.webp",
+      "rights": "owned",
+      "credit": "StartOn · original archive (izi.co.il/site/starton)",
+      "tags": [
+        "starton",
+        "youth",
+        "vision"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "6c56b5ab21fa792949e03a396f43a61c386a8a45d3a3995983d28a06a6628203"
+    },
+    {
+      "id": "starton-microsoft-vr-youth-concept",
+      "src": "/assets/cycle2-archive-20261219/starton-microsoft-vr-youth-concept.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/starton-microsoft-vr-youth-concept.webp",
+      "width": 1125,
+      "height": 800,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2023",
+      "date_type": "year",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ויזואל ארכיון StartOn × Microsoft for Startups — מרחב טכנולוגיה ומציאות מדומה לנוער",
+      "caption_en": "StartOn × Microsoft for Startups archive visual — VR & interactive technology for youth",
+      "caption_ru": "Архивный визуал StartOn × Microsoft for Startups — VR и технологии для молодёжи",
+      "caption_ar": "تصميم أرشيفي لـ StartOn × Microsoft for Startups — تقنية الواقع الافتراضي للشباب",
+      "alt": "ויזואל ארכיון StartOn × Microsoft for Startups — מרחב טכנולוגיה ומציאות מדומה לנוער",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/starton-microsoft-vr-youth-concept.webp",
+      "rights": "owned",
+      "credit": "StartOn × Microsoft for Startups · original archive visual",
+      "tags": [
+        "starton",
+        "microsoft",
+        "vr"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "ceb782894318908269e28711e3ef8b8b656c8fa5a274e16875a6e2ce76f41391"
+    },
+    {
+      "id": "starton-holon-foundational-record",
+      "src": "/assets/cycle2-archive-20261219/starton-holon-foundational-record.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/starton-holon-foundational-record.webp",
+      "width": 1082,
+      "height": 1400,
+      "kind": "document",
+      "representation": "original-archive-photograph",
+      "date": "2022",
+      "date_type": "year",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "מסמך תכנון יסוד StartOn חולון (EV-0008) — תכנית החללים: אולפן פודקאסט, גיימינג, למידה וקהילה",
+      "caption_en": "StartOn Holon foundational implementation record (EV-0008) — podcast, gaming, training & social layout",
+      "caption_ru": "Базовый проектный документ StartOn Холон (EV-0008) — студия подкастов, гейминг, обучение и пространство",
+      "caption_ar": "سجل التخطيط التأسيسي لـ StartOn حولون (EV-0008) — استوديو بودكاست وألعاب وتدريب ومساحة مجتمعية",
+      "alt": "מסמך תכנון יסוד StartOn חולון (EV-0008) — תכנית החללים: אולפן פודקאסט, גיימינג, למידה וקהילה",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/starton-holon-foundational-record.webp",
+      "rights": "owned",
+      "credit": "StartOn · Public-safe foundational implementation record (EV-0008)",
+      "tags": [
+        "starton",
+        "holon",
+        "document"
+      ],
+      "chapters": [
+        "starton"
+      ],
+      "impact": null,
+      "sha256": "fd8a1b1cf7dee23a390754838b03504397e0377cf7886680f337232c53c3baab"
+    },
+    {
+      "id": "idf-night-supply-support-field",
+      "src": "/assets/cycle2-archive-20261219/idf-night-supply-support-field.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/idf-night-supply-support-field.webp",
+      "width": 843,
+      "height": 1124,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "חלוקת ציוד ומזון בשטח ללוחמים בשעות הערב — יוזמת סיוע אזרחית",
+      "caption_en": "Evening field delivery of supplies and meals to soldiers — grassroots civic support",
+      "caption_ru": "Вечерняя доставка помощи и питания военнослужащим на местах — волонтёрская инициатива",
+      "caption_ar": "توزيع إمدادات ووجبات ميدانية مساءً — مبادرة دعم مجتمعي مباشرة",
+      "alt": "חלוקת ציוד ומזון בשטח ללוחמים בשעות הערב — יוזמת סיוע אזרחית",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/idf-night-supply-support-field.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Facebook original archive",
+      "tags": [
+        "service",
+        "community",
+        "field"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "349600cfb2afbc9af45ed8176504a9b7c24b5620b544118413f7120a42794d40"
+    },
+    {
+      "id": "jerusalem-police-heritage-museum",
+      "src": "/assets/cycle2-archive-20261219/jerusalem-police-heritage-museum.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/jerusalem-police-heritage-museum.webp",
+      "width": 933,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2025-09-16",
+      "date_type": "capture",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "ביקור במוזיאון מורשת המשטרה בירושלים — תצוגה היסטורית מהארכיון",
+      "caption_en": "Visit to the Jerusalem Police Heritage Museum — historical archival display",
+      "caption_ru": "Визит в музей наследия полиции в Иерусалиме — историческая экспозиция",
+      "caption_ar": "زيارة متحف تراث الشرطة في القدس — عرض أرشيفي تاريخي",
+      "alt": "ביקור במוזיאון מורשת המשטרה בירושלים — תצוגה היסטורית מהארכיון",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/jerusalem-police-heritage-museum.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Jerusalem heritage tour archive (2025)",
+      "tags": [
+        "service",
+        "police",
+        "heritage"
+      ],
+      "chapters": [
+        "service"
+      ],
+      "impact": null,
+      "sha256": "467d5d5fa6f5f8675d472c65bda1afd04ba191cd1cf5c9e0973e9cbd32bc2d49"
+    },
+    {
+      "id": "creator-visibility-95-days-milestone",
+      "src": "/assets/cycle2-archive-20261219/creator-visibility-95-days-milestone.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/creator-visibility-95-days-milestone.webp",
+      "width": 589,
+      "height": 1045,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תיעוד רצף של 95 ימי יצירה וחשיפה עקבית ברשת",
+      "caption_en": "Platform milestone snapshot — 95 consecutive days of increased creator visibility",
+      "caption_ru": "Зафиксированный рубеж платформы — 95 дней подряд роста видимости публикаций",
+      "caption_ar": "توثيق إنجاز المنصة — 95 يوماً متتالياً من زيادة انتشار المحتوى",
+      "alt": "תיעוד רצף של 95 ימי יצירה וחשיפה עקבית ברשת",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/creator-visibility-95-days-milestone.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Instagram platform milestone archive",
+      "tags": [
+        "voice",
+        "influence",
+        "milestone"
+      ],
+      "chapters": [
+        "voice"
+      ],
+      "impact": null,
+      "sha256": "c732b35256c9e8da7cef8c930fd3cb374cec9cc7ce6fa6684a9ad64fe64c6a7f"
+    },
+    {
+      "id": "creator-visibility-161-days-milestone",
+      "src": "/assets/cycle2-archive-20261219/creator-visibility-161-days-milestone.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/creator-visibility-161-days-milestone.webp",
+      "width": 589,
+      "height": 1045,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תיעוד רצף של 161 ימי יצירה וחשיפה עקבית ברשת",
+      "caption_en": "Platform milestone snapshot — 161 consecutive days of increased creator visibility",
+      "caption_ru": "Зафиксированный рубеж платформы — 161 день подряд роста видимости публикаций",
+      "caption_ar": "توثيق إنجاز المنصة — 161 يوماً متتالياً من زيادة انتشار المحتوى",
+      "alt": "תיעוד רצף של 161 ימי יצירה וחשיפה עקבית ברשת",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/creator-visibility-161-days-milestone.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Instagram platform milestone archive",
+      "tags": [
+        "voice",
+        "influence",
+        "milestone"
+      ],
+      "chapters": [
+        "voice"
+      ],
+      "impact": null,
+      "sha256": "aaac0cd38e5e11411b82d9d8f4ad01bc2973e91c2ad97cbf1f7d935b2102dcf5"
+    },
+    {
+      "id": "igor-stairs-monochrome-documentary",
+      "src": "/assets/cycle2-archive-20261219/igor-stairs-monochrome-documentary.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/igor-stairs-monochrome-documentary.webp",
+      "width": 1121,
+      "height": 1400,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2025-05",
+      "date_type": "month",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "צילום תיעודי בשחור־לבן על גרם מדרגות ארכיטקטוני — סדרת 2025",
+      "caption_en": "Black-and-white architectural stairs documentary frame — 2025 series",
+      "caption_ru": "Чёрно-белый документальный кадр на архитектурной лестнице — серия 2025 года",
+      "caption_ar": "لقطة وثائقية بالأبيض والأسود على درج معماري — سلسلة 2025",
+      "alt": "צילום תיעודי בשחור־לבן על גרם מדרגות ארכיטקטוני — סדרת 2025",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/igor-stairs-monochrome-documentary.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Instagram archived documentary series",
+      "tags": [
+        "now",
+        "documentary",
+        "monochrome"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "3aa6460802326f3187733f04b0d77fbadb80f6935f8d19b7a0dcf13e2e8f4dc3"
     }
   ]
 }
