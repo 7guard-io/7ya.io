@@ -38,7 +38,7 @@ export async function installOriginalScreeningRoom(output){
   const prefix=l==='he'?'/':'/'+l+'/';
   const [jump,press,podcasts,search,selected,evidence,watch]=shortcuts[l];
   const shortcutsNav=(links,style='')=>`<nav data-content-shortcuts${style?' class="'+style+'"':''} aria-label="${esc(jump)}">${links.map(([href,label])=>`<a href="${href}">${esc(label)}</a>`).join('')}</nav>`;
-  const mediaPaths=shortcutsNav([['#recordings',recordings],[prefix+'articles/#press-archive',press],['#longform',podcasts],[prefix+'influence/#music-archive',music],[prefix+'journey/#journey-public-echo',journey]],'old-film-actions');
+  const mediaPaths=shortcutsNav([['#recordings',recordings],[prefix+'articles/#press-archive',press],['#longform',podcasts],[prefix+'music/',music],[prefix+'journey/#journey-public-echo',journey]],'old-film-actions');
   const cards=works.map(([id,date,duration,credit,t],n)=>{
    const name=esc(t[i]),player='https://www.youtube-nocookie.com/embed/'+id,url='https://www.youtube.com/watch?v='+id;
    const lead=n===0?' old-film-lead':'';

@@ -194,4 +194,32 @@ document.querySelectorAll('[data-life-publication-player]').forEach(button=>{
       show();dialog.showModal();close.focus();
     });
   }
+
+  /* Auto-expand collapsed album disclosure when navigated via #life-media-route or chapter anchors */
+  const revealAlbumTarget = (hash) => {
+    if (!hash || !/^#life-media(?:-route|-[a-z-]+)$/.test(hash)) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    let node = target;
+    while (node && node !== document.body) {
+      if (node.tagName === 'DETAILS' && !node.open) node.open = true;
+      if (node.hidden) {
+        const ctrl = node.id ? document.querySelector(`[aria-controls="${CSS.escape(node.id)}"][aria-expanded="false"]`) : null;
+        if (ctrl) ctrl.click();
+        else node.hidden = false;
+      }
+      node = node.parentElement;
+    }
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="#life-media"]');
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname === location.pathname && /^#life-media/.test(url.hash)) {
+      revealAlbumTarget(url.hash);
+    }
+  });
+  window.addEventListener('hashchange', () => revealAlbumTarget(location.hash));
+  if (/^#life-media/.test(location.hash)) revealAlbumTarget(location.hash);
 })();

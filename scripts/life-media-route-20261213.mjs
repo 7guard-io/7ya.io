@@ -1292,6 +1292,28 @@ export function placeVisibleLifeMediaRoute(html, routeMarkup, locale) {
 // Only explicitly listed, already-redacted public exhibits may be promoted.
 const achievementScenes = [
   [
+    "huji-ba-diploma-2021",
+    "huji-ba-diploma-2021.webp",
+    "research",
+    [
+      "תעודת בוגר האוניברסיטה העברית · קרימינולוגיה ומדעי הרוח (91.03)",
+      "Hebrew University B.A. diploma · Criminology & Humanities (91.03)",
+      "Диплом бакалавра Еврейского университета · криминология и гуманитарные науки (91.03)",
+      "شهادة بكالوريوس الجامعة العبرية · علم الإجرام والعلوم الإنسانية (91.03)"
+    ]
+  ],
+  [
+    "jaffa-youth-lecture-certificate-2022",
+    "jaffa-youth-lecture-certificate-2022.webp",
+    "starton",
+    [
+      "תעודת הערכה · מחלק נוער תחנת יפו (נובמבר 2022)",
+      "Certificate of Appreciation · Jaffa Police Youth Department (Nov 2022)",
+      "Благодарственная грамота · молодёжный отдел полиции Яффо (ноябрь 2022)",
+      "شهادة تقدير · قسم الشباب في شرطة يافا (نوفمبر 2022)"
+    ]
+  ],
+  [
     "achievement-20261210-1",
     "academic-results.png",
     "research",
@@ -1470,7 +1492,51 @@ export async function installLifeMediaRoute(output) {
     'meta-vis-00651':'now',
     'meta-vis-00657':'voice',
     'meta-vis-00659':'now',
-    'meta-cafe-20261215':'now'
+    'meta-cafe-20261215':'now',
+    'police-course-distinction-2016':'service',
+    'police-patrol-helmet':'service',
+    'police-field-duty':'service',
+    'idf-palsar-briefing':'service',
+    'idf-field-humvee':'service',
+    'idf-dead-sea-overlook':'service',
+    'idf-dead-sea-convoy':'service',
+    'idf-field-camouflage':'service',
+    'microsoft-for-startups-tel-aviv':'starton',
+    'nitzotzot-lod-thank-you':'starton',
+    'igor-studio-headshot-20261218':'origin',
+    'studio-podcast-conversation-2024':'voice',
+    'studio-headphones-portrait':'music',
+    'studio-evening-smile':'now',
+    'igor-studio-blazer-portrait-20261001':'now',
+    'black-infinity-studio-daw':'music',
+    'studio-daw-arrangement-night':'music',
+    'studio-headphones-laugh-purple':'music',
+    'igor-studio-blue-glow-night':'music',
+    'service-coast-field-break':'service',
+    'igor-hebrew-nametag-portrait':'service',
+    'igor-dusk-profile-flag-sleeve':'service',
+    'holon-night-bus-stop':'origin',
+    'holon-park-lagoon-twilight':'origin',
+    'mediterranean-sunset-israel-coast':'origin',
+    'israel-coastal-trail-horizon':'origin',
+    'igor-twilight-field-silhouette':'origin',
+    'igor-candid-smile-commute':'voice',
+    'igor-concrete-stairs-night':'now',
+    'igor-thoughtful-dark-portrait':'now',
+    'igor-evening-portrait-white-tee':'now',
+    'igor-yellow-cap-portrait':'now',
+    '7ya-official-catalog-concept':'now',
+    'tel-aviv-towers-night-skyline':'now',
+    'chicago-downtown-balustrade-2011':'origin',
+    'us-years-candid-portrait':'origin',
+    'starton-3space-hub-vision-card':'starton',
+    'starton-microsoft-vr-youth-concept':'starton',
+    'starton-holon-foundational-record':'starton',
+    'idf-night-supply-support-field':'service',
+    'jerusalem-police-heritage-museum':'service',
+    'creator-visibility-95-days-milestone':'voice',
+    'creator-visibility-161-days-milestone':'voice',
+    'igor-stairs-monochrome-documentary':'now'
   };
   const originalNote = {
     he:'מהארכיון המקורי · לפתיחת המקור',

@@ -106,7 +106,7 @@
   applyCopy();
 
   // A child-identifying external repost is intentionally withheld from the public projection.
-  const withheldRecordIds = new Set(['facebook-mial-newsonline']);
+  const withheldRecordIds = new Set(['facebook-preschool-story-newsonline']);
   const metricKeys = new Map([
     ['צפיות','views'],['views','views'],['חשיפה','reach'],['reach','reach'],
     ['לייקים','likes'],['likes','likes'],['תגובות־רגש','reactions'],['reactions','reactions'],

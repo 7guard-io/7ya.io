@@ -88,7 +88,7 @@
     .identity-card:hover,.partner-card:hover,.system-rail a:hover{transform:translateY(-7px);border-color:var(--future-accent)}
     .gallery-grid{grid-auto-rows:270px;gap:12px}
     .gallery-grid a::before{content:"";position:absolute;z-index:3;inset:12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;pointer-events:none}
-    .freshness-dock{position:fixed;z-index:130;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(5,7,11,.75);backdrop-filter:blur(18px);font-size:9px;letter-spacing:.11em;color:#d9dce5;direction:ltr}
+    .freshness-dock{position:fixed;z-index:130;left:18px;bottom:68px;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(5,7,11,.75);backdrop-filter:blur(18px);font-size:9px;letter-spacing:.11em;color:#d9dce5;direction:ltr}
     .freshness-dock b{color:var(--future-accent)}
     @keyframes futureSweep{0%,15%{transform:translateX(-100%)}50%,65%{transform:translateX(100%)}100%{transform:translateX(100%)}}
     @media(max-width:1100px){.personal-hero{grid-template-columns:1fr}.personal-hero>div:first-child{margin:0 0 -70px;z-index:7}.personal-portrait.future-hero{min-height:680px}.visual-control{top:90px}.future-status{top:90px}}

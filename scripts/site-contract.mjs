@@ -21,6 +21,7 @@ export const canonicalRoutes = [
   'talk',
   'chat',
   'media',
+  'music',
   'library',
   'articles',
   'contact',
@@ -39,7 +40,6 @@ export const aliasRoutes = new Map([
   ['work', '/#work'],
   ['systems', '/7ya/'],
   ['public-service', '/journey/'],
-  ['music', '/influence/#music-archive'],
   ['academy', '/research/#academy'],
 ]);
 
@@ -48,6 +48,7 @@ export const publicRouteDirectories = [
     ...canonicalRoutes.filter(Boolean),
     ...aliasRoutes.keys(),
     'legacy',
+    'worlds',
   ]),
 ].sort();
 
@@ -66,6 +67,7 @@ export const publicRootFiles = [
   'data/journey-chapters.json',
   'data/7ya-system-v1.json',
   'data/7ya-content-v1.snapshot.json',
+  'favicon.ico',
   'favicon.svg',
   'index.html',
   'llms.txt',

@@ -111,12 +111,9 @@
     return typeof value === 'string' && /^\/(?!\/)[a-z0-9/_#?-]*$/i.test(value) ? value : null;
   }
 
-  function routePrompts() {
-    const path = canonicalPath();
-    if (path.startsWith('/evidence')) return c.evidencePrompts;
-    if (path.startsWith('/starton')) return c.startonPrompts;
-    return c.prompts;
-  }
+  const WORLD_CONTEXT = [{"key":"life","routes":["journey","history","igor-vepretski"],"color":"#9b5d32","he":["גלו את סיפור החיים","איך נקודות המפנה בסיפור החיים של איגור קשורות זו לזו? הפנה אותי למקורות.","איזה ריאיון כדאי לראות כדי להבין את המסע?"],"en":["Explore the life story","How do the turning points in Igor’s life story connect? Point me to documented sources.","Which interview should I watch to understand the journey?"],"ru":["Исследуйте историю жизни","Как связаны поворотные моменты жизни Игоря? Укажите документальные источники.","Какое интервью поможет понять его путь?"],"ar":["استكشف قصة الحياة","كيف ترتبط محطات حياة إيغور؟ أرشدني إلى المصادر الموثقة.","أي مقابلة تساعدني على فهم مسيرته؟"]},{"key":"media","routes":["media","library","articles","museum"],"color":"#be4d24","he":["גלו מדיה לפי נושא","המלץ על ראיונות מקוריים מתוך הארכיון של איגור והסבר מה מתועד בהם.","מצא פרסום על StartOn והפנה למקור."],"en":["Discover original media","Recommend original interviews from Igor’s archive and explain what is documented.","Find a StartOn publication and link the source."],"ru":["Найдите оригинальные материалы","Посоветуйте оригинальные интервью Игоря и объясните, что документировано.","Найдите публикацию StartOn и ссылку на источник."],"ar":["اكتشف الوسائط الأصلية","اقترح مقابلات أصلية من أرشيف إيغور واشرح ما هو موثق.","ابحث عن منشور StartOn واربط المصدر."]},{"key":"music","routes":["music"],"color":"#7954a0","he":["גלו מוזיקה ויצירה","הפנה אותי למוזיקה מקורית של איגור, כולל BIZZI, ולמקור הרשמי.","עזור לי לגבש רעיון ליצירה מוזיקלית מקורית."],"en":["Explore music and culture","Point me to Igor’s original music, including BIZZI, and its official source.","Help me develop an original music concept."],"ru":["Музыка и культура","Покажите оригинальную музыку Игоря, включая BIZZI, и официальный источник.","Помогите придумать оригинальную музыкальную концепцию."],"ar":["استكشف الموسيقى والثقافة","أرشدني إلى موسيقى إيغور الأصلية، ومنها BIZZI، وإلى مصدرها الرسمي.","ساعدني في تطوير فكرة موسيقية أصلية."]},{"key":"research","routes":["research","evidence","verify","ledger"],"color":"#246c78","he":["חקרו את הראיות","הצג מקורות על חינוך בעידן האלגוריתמים והפרד בין עובדה לפרשנות.","עזור לי לבנות שאלת מחקר ומפת מקורות."],"en":["Investigate the evidence","Show sources on education in the algorithmic age; separate fact and interpretation.","Help me draft a research question and source map."],"ru":["Изучите доказательства","Покажите источники об образовании в эпоху алгоритмов, отделив факты от интерпретации.","Помогите составить исследовательский вопрос и карту источников."],"ar":["استكشف الأدلة","اعرض مصادر عن التعليم في عصر الخوارزميات وافصل الحقائق عن التفسير.","ساعدني في صياغة سؤال بحث وخريطة مصادر."]},{"key":"starton","routes":["starton"],"color":"#367856","he":["הכירו את StartOn","מה המטרה של StartOn ומה מתועד על הדרך שלו? הצג מקורות.","עזור לי לתכנן ניסוי קטן לטובת נוער."],"en":["Explore StartOn","What is StartOn’s mission and what is documented about its journey? Include sources.","Help me design a small experiment for youth."],"ru":["Узнайте о StartOn","Какова миссия StartOn и что документировано о его пути? Приведите источники.","Помогите разработать небольшой эксперимент для подростков."],"ar":["تعرّف على StartOn","ما رسالة StartOn وما الموثق عن مسيرته؟ أرفق المصادر.","ساعدني في تصميم تجربة صغيرة للشباب."]},{"key":"viral","routes":["influence","response-ai"],"color":"#a63d58","he":["הבינו את ההשפעה","איך בודקים אם פרסום ויראלי באמת השפיע? הפרד בין צפיות, מעורבות ותוצאה.","עזור לי לנסח תגובה ציבורית שמכבדת עובדות."],"en":["Understand public impact","How can we verify a viral post’s impact? Distinguish views, engagement and outcomes.","Help me draft a factual public response."],"ru":["Поймите общественный эффект","Как проверить эффект вирусной публикации? Различите просмотры, вовлечённость и результат.","Помогите написать публичный ответ на основе фактов."],"ar":["افهم الأثر العام","كيف نتحقق من أثر منشور واسع الانتشار؟ ميّز المشاهدات والتفاعل والنتائج.","ساعدني في صياغة رد عام يحترم الحقائق."]},{"key":"create","routes":["create"],"color":"#a05d13","he":["התחילו ליצור","בנה לי תבנית שימושית לסיפור דיגיטלי עם שבעה שקפים ומקורות.","עזור לי להפוך רעיון לתסריט קצר ומעשי."],"en":["Start creating","Draft a usable seven-slide digital story template with sources.","Help me turn an idea into a practical short script."],"ru":["Начните создавать","Составьте шаблон цифровой истории из семи слайдов с источниками.","Помогите превратить идею в короткий практический сценарий."],"ar":["ابدأ الإبداع","أنشئ قالب قصة رقمية من سبع شرائح مع المصادر.","ساعدني في تحويل فكرة إلى نص قصير عملي."]}];
+  const currentWorld = WORLD_CONTEXT.find(w => w.routes.includes(canonicalPath().split('/').filter(Boolean)[0]));
+  function routePrompts() { return currentWorld ? currentWorld[locale].slice(1) : c.prompts; }
 
   const root = element('section', 'ya-signal-key');
   root.dir = rtl ? 'rtl' : 'ltr';
@@ -254,16 +251,23 @@
   function addPublicSources(items) {
     if (!Array.isArray(items)) return;
     const row = element('div','ya-signal-links ya-signal-original-sources');
-    for (const item of items.slice(0,4)) {
+    let hasCatalog = false;
+    for (const item of items.slice(0,6)) {
       let url;
       try { url = new URL(item.href); } catch { continue; }
-      if (url.protocol !== 'https:' || url.username || url.password || url.port || !publicSourceHosts.has(url.hostname)) continue;
+      if (url.protocol !== 'https:' || url.username || url.password || url.port || !(publicSourceHosts.has(url.hostname) || (item.kind==='public-media' && /^(?:(?:www|m|web)\.)?(?:facebook\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be)$/i.test(url.hostname)))) continue;
       const a = element('a','', (item.kind==='video'?'▶ ':'↗ ') + String(item.label || url.hostname).slice(0,120));
       a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer';
+      if(item.kind==='public-media') {
+        hasCatalog=true;
+        a.title={he:'מטא־נתונים ציבוריים; הצפייה לא אומתה',en:'Public catalog metadata; playback not verified',ru:'Публичные метаданные; воспроизведение не проверено',ar:'بيانات عامة؛ لم يتم التحقق من التشغيل'}[locale];
+        if(/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')) a.append(document.createTextNode(' · '+item.date));
+      }
       row.append(a);
     }
     if (row.childElementCount) {
       messages.append(element('div','ya-signal-source-label',extras.sources),row);
+      if(hasCatalog) messages.append(element('div','ya-signal-source-label',{he:'קישורים מהארכיון הציבורי; תוכן הסרטונים והפעלתם לא אומתו.',en:'Public archive links; recording content and playback are not verified.',ru:'Ссылки из публичного архива; содержание и воспроизведение не проверены.',ar:'روابط من الأرشيف العام؛ لم يتم التحقق من محتوى التسجيلات أو تشغيلها.'}[locale]));
     }
   }
   const reset = element('button','ya-signal-reset',extras.reset);
@@ -425,6 +429,17 @@
     input.focus({preventScroll:true});
   });
 
+  if (currentWorld) {
+    const title = document.querySelector('main h1');
+    if (title && !document.querySelector('.ya-world-action')) {
+      const action = element('button','ya-world-action',currentWorld[locale][0]+' · AI');
+      action.type='button'; action.dataset.world=currentWorld.key;
+      action.style.setProperty('--world-accent',currentWorld.color);
+      action.setAttribute('aria-controls','ya-signal-panel');
+      action.addEventListener('click',()=>{setOpen(true);if(!busy){input.value=currentWorld[locale][1];resizeInput();input.focus({preventScroll:true});}});
+      title.insertAdjacentElement('afterend',action);
+    }
+  }
   updateQuickPrompts();
   if (/^\/chat\/?$/.test(canonicalPath())) setOpen(true);
   loadHomeUniverse();

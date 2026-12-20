@@ -1,5 +1,7 @@
+import { installEditorialSourceFeatures } from './editorial-source-features-20261216.mjs';
 import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
+import { installArchiveDiscovery } from './archive-discovery-20261217.mjs';
 import { installLocalizedCorkboard } from './corkboard-locales-20261214.mjs';
 import {installMetaEdition} from './meta-edition.mjs';
 import {installRouteOriginalContext} from './route-original-context.mjs';
@@ -48,8 +50,8 @@ import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 
 const root = process.cwd();
 const output = path.join(root, 'dist');
-const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715">';
-const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12" data-7ya-signal-key-assets="20260715" defer></script>';
+const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715">';
+const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715" defer></script>';
 const manifestTag = '<link rel="manifest" href="/site.webmanifest" data-7ya-pwa="20260817">';
 const appleTouchIconTag = '<link rel="apple-touch-icon" sizes="180x180" href="/assets/7ya-app-icon-180.png" data-7ya-app-icon="20260817">';
 const appleWebAppTitleTag = '<meta name="apple-mobile-web-app-title" content="7YA" data-7ya-app-icon="20260817">';
@@ -77,7 +79,7 @@ const sitePersonalAnchorEligible = new Set([
 ]);
 const sitePersonalAnchorMarkup = `<aside class="seven-person-anchor" data-seven-person-anchor aria-label="איגור ופרצקי — האדם מאחורי האתר">
   <a class="seven-person-anchor-main" href="/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" alt="איגור ופרצקי" loading="eager" decoding="async"><span><small>IGOR VEPRETSKI · 7YA</small><strong>איגור ופרצקי</strong><em>החיים · העשייה · התוכן המקורי</em></span></a>
-  <nav aria-label="החשבונות המקוריים"><a href="https://www.instagram.com/igor.vepretski/" target="_blank" rel="noreferrer me">Instagram ↗</a><a href="https://www.instagram.com/vepretski.igor/" target="_blank" rel="noreferrer me">Instagram · archive ↗</a><a href="https://www.tiktok.com/@igor.vepretski" target="_blank" rel="noreferrer me">TikTok ↗</a><a href="https://www.youtube.com/@IgorVepretski" target="_blank" rel="noreferrer me">YouTube ↗</a><a href="https://www.facebook.com/vepretski7" target="_blank" rel="noreferrer me">Facebook ↗</a><a href="https://www.linkedin.com/in/vepretski/" target="_blank" rel="noreferrer me">LinkedIn ↗</a><a href="https://www.threads.net/@igor.vepretski" target="_blank" rel="noreferrer me">Threads ↗</a><a href="https://x.com/igorvepretski" target="_blank" rel="noreferrer me">X ↗</a><a href="https://t.me/vepretski" target="_blank" rel="noreferrer me">Telegram ↗</a><a href="/influence/#public-channels">כל הרשתות →</a></nav>
+  <nav aria-label="החשבונות המקוריים"><a href="https://www.instagram.com/igor.vepretski/" target="_blank" rel="noreferrer me">Instagram ↗</a><a href="https://www.instagram.com/vepretski.igor/" target="_blank" rel="noreferrer me">Instagram · archive ↗</a><a href="https://www.tiktok.com/@igor.vepretski" target="_blank" rel="noreferrer me">TikTok ↗</a><a href="https://www.youtube.com/@IgorVepretski" target="_blank" rel="noreferrer me">YouTube ↗</a><a href="https://www.facebook.com/vepretski7" target="_blank" rel="noreferrer me">Facebook ↗</a><a href="https://www.linkedin.com/in/vepretski/" target="_blank" rel="noreferrer me">LinkedIn ↗</a><a href="https://www.threads.net/@igor.vepretski" target="_blank" rel="noreferrer me">Threads ↗</a><a href="https://x.com/igorvepretski" target="_blank" rel="noreferrer me">X ↗</a><a href="https://t.me/vepretski" target="_blank" rel="noreferrer me">Telegram ↗</a><a href="https://open.spotify.com/artist/7jbbLh0bQ6P7eSZ6v3JQ4Y" target="_blank" rel="noreferrer me">Spotify ↗</a><a href="/influence/#public-channels">כל הרשתות →</a></nav>
 </aside>`;
 const siteImpactMarkup = `<section class="seven-proof-layer" data-seven-proof-layer aria-label="שכבת השפעה ציבורית">
   <div class="seven-proof-head">
@@ -254,8 +256,8 @@ function injectSharedAssets(html, relative) {
   }
 
   html = html
-    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261214-reader-tools12')
-    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261214-reader-tools12');
+    .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1')
+    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1');
 
   const headTags = [];
   const bodyTags = [];
@@ -490,7 +492,7 @@ html[data-seven-cinema] .seven-worlds a {
   border:1px solid #d4d0c5; border-radius:3px; line-height:1.35; font-weight:650;
 }
 html[data-seven-cinema] .seven-worlds a small {color:#655342; font-size:11px; letter-spacing:.08em}
-html[data-seven-cinema] .seven-worlds a span {font-size:clamp(.72rem,1.1vw,.95rem);overflow-wrap:anywhere}
+html[data-seven-cinema] .seven-worlds a span {font-size:clamp(.72rem,1.1vw,.95rem);overflow-wrap:normal;word-break:normal}
 html[data-seven-cinema] .seven-worlds a[aria-current=page] {background:var(--cine-bg);color:var(--cine-ink)!important;border-color:var(--cine-bg)}
 html[data-seven-cinema] .seven-worlds a[aria-current=page] small {color:var(--cine-gold)}
 html[data-seven-cinema] .seven-worlds a:hover {border-color:var(--cine-gold)}
@@ -595,11 +597,11 @@ html[data-seven-cinema][dir="rtl"] :is(h1,h2,h3){letter-spacing:normal!important
 await fs.writeFile(path.join(output,'styles','7ya-cinematic-seven-worlds-20261215.css'),cinematicCss,'utf8');
 const worldRoutes=['','media','journey','influence','starton','research','library','create'];
 // Seven visitor worlds, separate from home and the archive index.
-const visitorWorlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
+const visitorWorlds=['journey','media','music','research','starton','influence','create'];
 // Only reuse local, already published images from the corresponding public archive.
 const worldCovers=[
   '/assets/service-archive-20261208/police-archive.webp',
-  '/assets/recordings/AE5hDzLM5XU.webp',
+  '/assets/legacy-original-20261211/legacy-radio-studio-conversation.webp',
   '/assets/recordings/jRjZjpqAgEw.webp',
   '/assets/research-original-20261210/supernoah-carousel-01-ark.jpg',
   '/assets/starton-original-20261211/starton-president-hall.webp',
@@ -634,7 +636,7 @@ function afterVisitorPortal(html){
 }
 const worldLabels={
   he:['אלבום החיים','עולם המדיה','מוזיקה ותרבות','מחקר וידע','StartOn','העולם הוויראלי','7YA Create'],
-  en:['Life Album','Media Universe','Music & Culture','Intelligence','StartOn','Viral Universe','7YA Create'],
+  en:['Life Album','Media Universe','Music & Culture','Research','StartOn','Viral Universe','7YA Create'],
   ru:['Альбом жизни','Мир медиа','Музыка и культура','Исследования и знания','StartOn','Вирусные публикации','7YA Create'],
   ar:['ألبوم الحياة','عالم الوسائط','الموسيقى والثقافة','البحث والمعرفة','StartOn','المحتوى واسع الانتشار','7YA Create']
 };
@@ -723,12 +725,12 @@ await (await import('./gemini-music-catalog.mjs')).installGeminiCatalog(output);
 // 7YA Life in Motion: localized editorial composition, using the existing canonical homepage.
 // Preserve the interview, every existing media card, source link, and archive.
 const lifeMotionCss = "html[data-ya-motion] body.home-page{background:#F2F2EE!important;color:#0B0B0B}\nhtml[data-ya-motion] body.home-page #home{background:#0B0B0B!important;color:#F2F2EE!important;border:0!important;border-radius:12px!important;overflow:hidden}\nhtml[data-ya-motion] body.home-page #home .iv-lead{background:#0B0B0B!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;gap:0!important}\nhtml[data-ya-motion] body.home-page #home .iv-intro{background:#0B0B0B!important;padding:clamp(22px,4vw,60px)!important;border:0!important;justify-content:center!important;gap:12px!important}\nhtml[data-ya-motion] body.home-page #home .iv-intro h1{font-family:system-ui,Arial,sans-serif!important;font-size:clamp(2rem,4.3vw,4.4rem)!important;color:#F2F2EE!important;line-height:1.06!important;margin:0!important}\nhtml[data-ya-motion] .motion-tagline{font:900 clamp(2.3rem,4.5vw,4.8rem)/1.02 system-ui,Arial,sans-serif!important;color:#FF5A1F!important;letter-spacing:-.035em!important;margin:0!important;text-wrap:balance}\nhtml[data-ya-motion] #home .iv-intro p:not(.motion-tagline){color:#dfdfe4!important;font-size:clamp(1rem,1.4vw,1.22rem)!important;line-height:1.65!important}\nhtml[data-ya-motion] #home .iv-byline{color:#FF5A1F!important}\nhtml[data-ya-motion] #home .iv-actions a{border-radius:100px!important;min-height:44px!important}\nhtml[data-ya-motion] #home .iv-actions a:first-child{background:#FF5A1F!important;border-color:#FF5A1F!important;color:#0B0B0B!important}\nhtml[data-ya-motion] #home .iv-feature{background:#242630!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;border-radius:0!important}\nhtml[data-ya-motion] #home .iv-feature img{object-fit:contain!important;aspect-ratio:4/3!important;width:100%!important;height:auto!important;position:static!important}\nhtml[data-ya-motion] #home .iv-feature>span{position:static!important;background:#242630!important;color:#F2F2EE!important;padding:16px!important}\nhtml[data-ya-motion] #home .motion-portrait{display:flex;align-items:center;gap:12px;color:#FF5A1F!important;font-size:.85rem;text-decoration:none;max-width:100%}\nhtml[data-ya-motion] #home .motion-portrait img{width:68px;height:68px;object-fit:contain;background:#242630;border-radius:8px}\nhtml[data-ya-motion] #home .iv-titles{padding:20px 22px 0!important;background:#0B0B0B!important}\nhtml[data-ya-motion] #home .iv-titles h2{color:#F2F2EE!important;font-family:system-ui,Arial,sans-serif!important}\nhtml[data-ya-motion] #home .iv-frames{padding:12px 22px 18px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;background:#0B0B0B!important}\nhtml[data-ya-motion] #home .iv-frames>a:first-child{grid-column:span 2;grid-row:span 2}\nhtml[data-ya-motion] #home .iv-frames>a{min-width:0!important;min-height:130px!important;border-radius:8px!important;background:#242630!important}\nhtml[data-ya-motion] #home .iv-frames>a img{object-fit:contain!important}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;background:#0B0B0B!important;padding:14px!important;border-radius:12px!important}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a{background:#252632!important;color:#fff!important;border:0!important;border-top:4px solid var(--motion-accent,#FF5A1F)!important;border-radius:8px!important;padding:10px!important}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(1){grid-column:span 2;--motion-accent:#efb05f}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(2){--motion-accent:#d7c99b}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(3){--motion-accent:#ed7d62}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(4){--motion-accent:#fd666e}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(5){--motion-accent:#58c9af}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(6){--motion-accent:#b6a1ff}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a:nth-child(7){--motion-accent:#7bb9ff}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] a :is(span,small){color:#fff!important}\nhtml[data-ya-motion] .seven-worlds[data-worlds-visual] img{background:#111218!important;object-fit:contain!important}\nhtml[data-ya-motion] :is(.press-archive-edition,.viral-front,.life-media-route){border-radius:12px!important}\n@media(max-width:760px){html[data-ya-motion] body.home-page #home .iv-lead{grid-template-columns:minmax(0,1fr)!important}html[data-ya-motion] #home .iv-intro{padding:22px!important}html[data-ya-motion] #home .iv-frames{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:10px!important}html[data-ya-motion] #home .iv-frames>a:first-child{grid-row:auto}html[data-ya-motion] .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}\n@media(prefers-reduced-motion:no-preference){html[data-ya-motion] .seven-worlds[data-worlds-visual] a,html[data-ya-motion] #home .iv-actions a{transition:filter .2s ease}html[data-ya-motion] .seven-worlds[data-worlds-visual] a:hover,html[data-ya-motion] #home .iv-actions a:hover{filter:brightness(1.12)}}\n/* Compact premiere: retain authentic media, make the contact sheet visible early. */\nhtml[data-ya-motion] body.home-page #home.hero .iv-lead{align-items:start!important}\nhtml[data-ya-motion] body.home-page #home .iv-intro{padding:clamp(16px,2.5vw,36px)!important;gap:8px!important}\nhtml[data-ya-motion] body.home-page #home .iv-intro h1{font-size:clamp(2rem,3.6vw,3.6rem)!important}\nhtml[data-ya-motion] #home .motion-tagline{font-size:clamp(1.25rem,2.4vw,2.45rem)!important;line-height:1.12!important}\nhtml[data-ya-motion] #home .iv-feature{min-height:0!important;aspect-ratio:auto!important;justify-content:flex-start!important}\nhtml[data-ya-motion] #home .iv-feature img{aspect-ratio:16/9!important;max-height:clamp(190px,30vw,405px)!important;object-fit:contain!important}\nhtml[data-ya-motion] #home .iv-feature>span{padding:10px 16px!important;min-height:0!important}\nhtml[data-ya-motion] #home .iv-feature b{width:42px;height:42px}\nhtml[data-ya-motion] #home .iv-titles{padding:12px 18px 0!important}\nhtml[data-ya-motion] #home .iv-frames{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:8px 18px 14px!important;gap:8px!important}\nhtml[data-ya-motion] #home .iv-frames>a:nth-child(n){grid-column:span 1!important;grid-row:auto!important;min-height:0!important;aspect-ratio:auto!important}\nhtml[data-ya-motion] #home .iv-frames>a img{aspect-ratio:16/10!important;object-fit:contain!important}\nhtml[data-ya-motion] #home .iv-frames>a>span{padding:7px 9px!important;min-height:0!important;font-size:clamp(.8rem,1.1vw,1rem)!important;line-height:1.25!important}\nhtml[data-ya-motion] #home .motion-portrait img{width:44px;height:44px}\n@media(max-width:850px){\n html[data-ya-motion] body.home-page #home .iv-intro{padding:14px!important;gap:6px!important}\n html[data-ya-motion] #home .iv-feature img{max-height:none!important}\n html[data-ya-motion] #home .iv-frames{grid-template-columns:repeat(6,minmax(0,1fr))!important;padding:7px!important}\n html[data-ya-motion] #home .iv-frames>a:nth-child(n){grid-column:span 2!important}\n html[data-ya-motion] #home .iv-frames>a:nth-child(-n+2){grid-column:span 3!important}\n html[data-ya-motion] #home .iv-frames>a>span{padding:6px!important}\n html[data-ya-motion] #home .motion-portrait img{width:36px;height:36px}\n}\n";
-await fs.writeFile(path.join(output,'styles','7ya-life-motion-20261215.css'),lifeMotionCss+'\n'+"/* Life in Motion: localized contrast and compact first-fold rhythm. */\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page .mobile-site-nav :is(.mobile-site-brand,.iv-films-link,summary){color:#F2F2EE!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page .mobile-site-nav .mobile-site-brand b{color:#F2F2EE!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-titles h2{color:#F2F2EE!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-titles>a{color:#F2F2EE!important}\n@media(max-width:480px){html[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-intro h1{font-size:clamp(1.8rem,7.5vw,2.25rem)!important;overflow-wrap:anywhere}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-intro p:not(.motion-tagline){font-size:1rem!important;line-height:1.5!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-titles h2{font-size:1rem!important;line-height:1.2!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-actions{gap:6px!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-actions a{font-size:.85rem!important;padding-inline:10px!important}\n}",'utf8');
+await fs.writeFile(path.join(output,'styles','7ya-life-motion-20261215.css'),lifeMotionCss+'\n'+"/* Life in Motion: localized contrast, verified credentials strip, and compact first-fold rhythm. */\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page .mobile-site-nav :is(.mobile-site-brand,.iv-films-link,summary){color:#F2F2EE!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page .mobile-site-nav .mobile-site-brand b{color:#F2F2EE!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-titles h2{color:#F2F2EE!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-titles>a{color:#F2F2EE!important}\nhtml[data-ya-motion] #home .motion-portrait{color:#FAF5EB!important;font-size:.9rem;font-weight:600;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);width:fit-content}\nhtml[data-ya-motion] #home .motion-portrait img{width:56px;height:56px;object-fit:cover;object-position:center top;border-radius:8px;border:1px solid rgba(255,255,255,.2)}\nhtml[data-ya-motion] #home .motion-portrait span{color:#FAF5EB!important}\nhtml[data-ya-motion] #home .motion-portrait:hover{border-color:#FF8C5A!important}\nhtml[data-ya-motion] #home .motion-credentials{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px;padding:0;list-style:none}\nhtml[data-ya-motion] #home .motion-credentials li{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#EFECE6;font:600 .78rem/1.3 system-ui,Arial,sans-serif}\nhtml[data-ya-motion] #home .motion-credentials a{color:#FFB580;text-decoration:none}\nhtml[data-ya-motion] #home .motion-credentials a:hover{text-decoration:underline}\nhtml[data-ya-motion] #home .iv-feature img{max-height:clamp(180px,26vw,345px)!important}\nhtml[data-ya-motion] .seven-worlds a span{overflow-wrap:normal!important;word-break:normal!important}\nhtml[data-ya-motion] footer{padding-bottom:84px!important}\n@media(max-width:480px){html[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-intro h1{font-size:clamp(1.8rem,7.5vw,2.25rem)!important;overflow-wrap:anywhere}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-intro p:not(.motion-tagline){font-size:1rem!important;line-height:1.5!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-titles h2{font-size:1rem!important;line-height:1.2!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-actions{gap:6px!important}\nhtml[data-ya-motion][data-seven-cinema][data-7ya-locale] body.home-page #home .iv-actions a{font-size:.85rem!important;padding-inline:10px!important}\nhtml[data-ya-motion] #home .motion-portrait img{width:44px;height:44px}\nhtml[data-ya-motion] #home .motion-credentials li{font-size:.72rem;padding:3px 8px}\n}",'utf8');
 const lifeMotionCopy = {
- he:['החיים שמעבר לכותרות.','דיוקן מקורי מהארכיון','דיוקן האולפן · עליי והמקורות'],
- en:['Life beyond the headlines.','Original archive portrait','Studio portrait · about me and sources'],
- ru:['Жизнь за пределами заголовков.','Оригинальный архивный портрет','Студийный портрет · обо мне и источниках'],
- ar:['الحياة وراء العناوين.','صورة شخصية أصلية من الأرشيف','صورة من الاستوديو · عني والمصادر']
+ he:['החיים שמעבר לכותרות.','דיוקן מקורי מהארכיון','דיוקן האולפן · עליי והמקורות',['האוניברסיטה העברית · ממוצע 91.03','יוצא משטרת ישראל','מנהל אגף ביטחון לשעבר בהרצליה','מייסד StartOn'],'למסמכים ↗'],
+ en:['Life beyond the headlines.','Original archive portrait','Studio portrait · about me and sources',['Hebrew Univ. · 91.03 GPA','Former Israel Police Officer','Former Herzliya Security Dept. Head','StartOn Founder'],'Records ↗'],
+ ru:['Жизнь за пределами заголовков.','Оригинальный архивный портрет','Студийный портрет · обо мне и источниках',['Еврейский ун-т · 91.03','Экс-офицер полиции Израиля','Экс-глава отдела безопасности Герцлии','Основатель StartOn'],'Документы ↗'],
+ ar:['الحياة وراء العناوين.','صورة شخصية أصلية من الأرشيف','صورة من الاستوديو · عني والمصادر',['الجامعة العبرية · 91.03','ضابط شرطة سابق','مدير أمن سابق في هرتسليا','مؤسّس StartOn'],'الوثائق ↗']
 };
 for (const [locale,copy] of Object.entries(lifeMotionCopy)) {
  const prefix=locale==='he'?'':'/'+locale;
@@ -736,8 +738,9 @@ for (const [locale,copy] of Object.entries(lifeMotionCopy)) {
  let html=await fs.readFile(file,'utf8');
  const intro=/<div class="iv-intro">[\s\S]*?<\/h1>/i;
  if(!intro.test(html)||!html.includes('</head>')){console.warn('LIFE_MOTION: existing localized homepage unavailable: '+locale);continue;}
- html=html.replace(intro,m=>m+'<p class="motion-tagline">'+copy[0]+'</p><a class="motion-portrait" href="'+prefix+'/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" width="68" height="68" alt="'+copy[1]+'" decoding="async"><span>'+copy[2]+'</span></a>');
- html=html.replace(/<html\b/i,'<html data-ya-motion="20261215"').replace('</head>','<link rel="stylesheet" href="/styles/7ya-life-motion-20261215.css?v=2">\n</head>');
+ const creds='<ul class="motion-credentials" aria-label="Verified credentials">'+copy[3].map(item=>'<li>'+item+'</li>').join('')+'<li><a href="'+prefix+'/evidence/#achievement-exhibit">'+copy[4]+'</a></li></ul>';
+ html=html.replace(intro,m=>m+'<p class="motion-tagline">'+copy[0]+'</p><a class="motion-portrait" href="'+prefix+'/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" width="56" height="56" alt="'+copy[1]+'" decoding="async"><span>'+copy[2]+'</span></a>'+creds);
+ html=html.replace(/<html\b/i,'<html data-ya-motion="20261215"').replace('</head>','<link rel="stylesheet" href="/styles/7ya-life-motion-20261215.css?v=3">\n</head>');
  await fs.writeFile(file,html,'utf8');
 }
 
@@ -828,6 +831,8 @@ for(const locale of ['he','en','ru','ar']){
 console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full archive retained');
 
 await installMustWatch(output);
+const { installJourneyVisitorFirst } = await import('./journey-visitor-first-20261216.mjs');
+await installJourneyVisitorFirst(output);
 
 // Homepage discovery: progressive disclosure, original media and deep links retained.
 await fs.copyFile(path.join(root,'styles','7ya-home-discovery-20261216.css'),path.join(output,'styles','7ya-home-discovery-20261216.css'));
@@ -896,6 +901,159 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+await installArchiveDiscovery(output);
+await installEditorialSourceFeatures(output);
+const {installFacebookArchive}=await import('./facebook-archive-20261216.mjs');
+await installFacebookArchive(output,JSON.parse(await fs.readFile(path.join(root,'knowledge','master-public-record-20260918.json'),'utf8')).records);
+// Music has a dedicated shell; attach the same contextual guide, not a second AI runtime.
+for(const locale of ['','en','ru','ar']){
+ const file=path.join(output,locale,'music','index.html');
+ let html=await fs.readFile(file,'utf8');
+ if(!html.includes('7ya-signal-key-20260715.js')){
+  html=html.replace('</head>',guideStyleTag+'\n</head>').replace('</body>',guideScriptTag+'\n</body>');
+  await fs.writeFile(file,html,'utf8');
+ }
+}
+
+
+
+// Visual-first: original public archive only; no new media copies or claims.
+const visualCovers=["chicago-downtown-balustrade-2011","studio-podcast-conversation-2024","studio-headphones-laugh-purple","legacy-lecture-presentation","starton-3space-hub-vision-card","creator-visibility-95-days-milestone","7ya-official-catalog-concept"];
+const visualWorlds={"journey":["us-years-candid-portrait","holon-park-lagoon-twilight","jerusalem-police-heritage-museum"],"media":["legacy-radio-studio-conversation","legacy-dfine-studio-conversation","studio-podcast-conversation-2024"],"music":["studio-headphones-laugh-purple","black-infinity-studio-daw","igor-studio-blue-glow-night"],"research":["legacy-lecture-presentation"],"starton":["starton-3space-hub-vision-card","legacy-starton-working-portrait","microsoft-for-startups-tel-aviv"],"influence":["creator-visibility-95-days-milestone","creator-visibility-161-days-milestone"],"create":["7ya-official-catalog-concept","studio-daw-arrangement-night","legacy-creative-collaboration"]};
+const visualTitles={"he":["תחנות בדרך","מאחורי המיקרופון","מתוך האולפן","ידע במפגש עם אנשים","מהחזון לעבודה","תיעוד נוכחות ציבורית","מתוך תהליך היצירה","מהארכיון האישי","פתיחת תמונת הארכיון"],"en":["Moments along the way","Behind the microphone","Inside the studio","Knowledge in conversation","From vision to work","Documented public visibility","Inside the creative process","From the personal archive","Open archive image"],"ru":["Моменты пути","За микрофоном","В студии","Знания в диалоге","От замысла к работе","Документированная публичная активность","В процессе творчества","Из личного архива","Открыть архивное фото"],"ar":["محطات على الطريق","خلف الميكروفون","من داخل الاستوديو","المعرفة في الحوار","من الرؤية إلى العمل","توثيق الحضور العام","من داخل عملية الإبداع","من الأرشيف الشخصي","فتح صورة الأرشيف"]};
+const visualCss="\n/* Visual-first presentation of the existing public archive. */\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:clamp(9px,1.5vw,20px)!important;width:min(1320px,calc(100% - 24px))!important;max-width:none!important;margin:clamp(16px,3vw,40px) auto!important;padding:0!important;border:0!important;background:transparent!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:nth-child(n){grid-column:span 3;display:flex!important;align-items:start!important;min-width:0;padding:0 0 14px!important;border:1px solid #57524e!important;border-radius:8px!important;background:#19191b!important;color:#f6f1e8!important;overflow:hidden}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:first-child{grid-column:span 6}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:nth-child(n) img{display:block;width:100%!important;height:auto!important;aspect-ratio:4/3!important;max-height:none!important;object-fit:contain!important;background:#101012!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:first-child img{aspect-ratio:16/9!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a small{color:#ebba79!important;padding:10px 12px 0!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a span{color:#f6f1e8!important;font-size:clamp(1rem,1.75vw,1.55rem)!important;line-height:1.25!important;padding:4px 12px!important;overflow-wrap:anywhere}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:focus-visible,.visual-editorial-frame a:focus-visible{outline:3px solid #d69c59!important;outline-offset:3px}\n.visual-editorial{--visual-accent:#e1b582;--visual-paper:#191817;--visual-ink:#fff4e4;box-sizing:border-box!important;width:min(1180px,calc(100% - 28px))!important;max-width:1180px!important;margin:clamp(20px,4vw,50px) auto!important;padding:clamp(16px,3.5vw,40px)!important;border:1px solid var(--visual-accent);border-radius:10px;background:var(--visual-paper)!important;color:var(--visual-ink)!important;min-width:0}\n.visual-editorial[data-visual-world=\"media\"]{--visual-accent:#ffb18d;--visual-paper:#181922}\n.visual-editorial[data-visual-world=\"music\"]{--visual-accent:#d2b1ff;--visual-paper:#21182c}\n.visual-editorial[data-visual-world=\"research\"]{--visual-accent:#a3d9e0;--visual-paper:#14282d}\n.visual-editorial[data-visual-world=\"starton\"]{--visual-accent:#b6dfbc;--visual-paper:#142c25}\n.visual-editorial[data-visual-world=\"influence\"]{--visual-accent:#ffb7d3;--visual-paper:#2f1925}\n.visual-editorial[data-visual-world=\"create\"]{--visual-accent:#c4b6ff;--visual-paper:#211d3b}\n.visual-editorial>header{margin:0 0 20px!important;padding:0!important;min-width:0}\n.visual-editorial>header p{margin:0 0 8px!important;color:var(--visual-accent)!important;font:650 .85rem/1.4 system-ui,sans-serif}\n.visual-editorial>header h2{margin:0!important;color:var(--visual-ink)!important;font:750 clamp(1.65rem,4vw,3.3rem)/1.14 system-ui,sans-serif!important;letter-spacing:normal!important}\n.visual-editorial-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);align-items:start;min-width:0}\n.visual-editorial-grid[data-frame-count=\"3\"]{grid-template-columns:repeat(3,minmax(0,1fr))}\n.visual-editorial-grid[data-frame-count=\"1\"]{grid-template-columns:minmax(0,1fr)}\n.visual-editorial-frame{margin:0!important;min-width:0;max-width:none!important;border-block-end:1px solid var(--visual-accent)}\n.visual-editorial-frame a{display:block;min-width:0;background:#101012;border-radius:5px;overflow:hidden}\n.visual-editorial-frame img{display:block!important;width:100%!important;height:auto!important;max-height:420px!important;aspect-ratio:4/3;object-fit:contain!important;filter:none!important}\n.visual-editorial-frame figcaption{padding:12px 2px 16px;color:var(--visual-ink)!important;font:500 clamp(.9rem,1.2vw,1.07rem)/1.5 system-ui,sans-serif;overflow-wrap:anywhere}\n@media(max-width:680px){html[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(2,minmax(0,1fr))!important}html[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:nth-child(n){grid-column:span 1}html[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:first-child{grid-column:1/-1}.visual-editorial-grid[data-frame-count=\"3\"]{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-editorial-grid[data-frame-count=\"3\"] .visual-editorial-frame:first-child{grid-column:1/-1}.visual-editorial{padding:14px!important}.visual-editorial-frame figcaption{font-size:.86rem}}\n@media(prefers-reduced-motion:reduce){.visual-editorial *,html[data-seven-world=\"home\"] .seven-worlds[data-worlds-visual] *{animation:none!important;transition:none!important}}\n";
+
+const visualRegistry=JSON.parse(await fs.readFile(path.join(root,'data','public-media.json'),'utf8')).records;
+const visualById=new Map(visualRegistry.map(row=>[row.id,row]));
+const visualPremiereId='igor-studio-blazer-portrait-20261001';
+const visualVerified=new Map();
+const visualEsc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+for(const id of new Set([visualPremiereId,...visualCovers,...Object.values(visualWorlds).flat()])){
+ const row=visualById.get(id);
+ if(!row||row.rights!=='owned'||row.kind!=='photo'||!['original-photo','original-archive-photograph'].includes(row.representation)||!/^[a-f0-9]{64}$/i.test(row.sha256||'')||!/^\/assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(row.src||'')||row.src.split('/').includes('..')||!Number.isInteger(row.width)||row.width<1||!Number.isInteger(row.height)||row.height<1||!['he','en','ru','ar'].every(l=>typeof row['caption_'+l]==='string'&&row['caption_'+l].trim()))throw Error('Visual editorial registry gate: '+id);
+ const bytes=await fs.readFile(path.join(output,row.src.slice(1)));
+ if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.sha256.toLowerCase())throw Error('Visual editorial hash mismatch: '+id);
+ visualVerified.set(id,row);
+}
+await fs.writeFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),visualCss+"\n/* Put an authentic portrait and the broadcast in the opening, before navigation. */\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:stretch;gap:10px;padding:clamp(10px,2vw,24px);background:#131316;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;max-width:none!important;width:100%!important;margin:0!important;border:1px solid #626068!important;border-radius:8px!important;overflow:hidden!important;text-decoration:none;background:#212126!important;color:#faf4ea!important}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a>img{display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important;max-height:none!important;background:#111114!important}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a>span{display:flex!important;flex:1;flex-direction:column;justify-content:center;gap:3px;position:static!important;min-width:0;padding:12px!important;background:#212126!important;color:#faf4ea!important;font-size:clamp(.85rem,1.25vw,1.15rem)!important;overflow-wrap:anywhere}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-portrait small{display:block;color:#e9bb8b!important;font-size:.78rem;font-weight:500;line-height:1.45}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a:focus-visible{outline:3px solid #ffad70!important;outline-offset:3px}\nhtml[data-ya-motion] body.home-page #home .iv-frames{margin-block-end:12px!important}\nhtml[data-ya-motion] body.home-page #home .visitor-action-nav.exhibit a:nth-child(n) img{object-fit:contain!important}\n@media(max-width:760px){html[data-ya-motion] body.home-page #home .visual-premiere-pair{padding:10px;gap:8px}html[data-ya-motion] body.home-page #home .visual-premiere-pair>a>span{padding:9px!important;font-size:.87rem!important}html[data-ya-motion] body.home-page #home .iv-intro{padding:16px!important;gap:8px!important}html[data-ya-motion] body.home-page #home .motion-tagline{font-size:clamp(1.65rem,7vw,2.6rem)!important}html[data-ya-motion] body.home-page #home .motion-credentials{gap:4px!important}}\n",'utf8');
+
+const visualDocIds=["huji-ba-diploma-2021","jaffa-youth-lecture-certificate-2022"];
+const visualFilmIds={"journey":"rmKd9fREL1c","media":"F6K9R8HwNxk","music":"MoCZ9TlT1rA","research":"P-Y1Tt6jarE","starton":"zEWmGuqr4zg","influence":"FpKirRP6uvI","create":"2aINrinQ1LI"};
+const visualCredentialLabels={"he":["לימודים ועשייה · תיעוד מקורי","תואר ראשון, האוניברסיטה העברית · 2021","תעודת הערכה על הרצאה, מחלק נוער יפו · 2022","לתיעוד ולמקורות","סרטון מקורי · לצפייה ביוטיוב","סרטון מקורי · להקרנה ולמקור בעמוד"],"en":["Education and action · original records","Bachelor's degree, Hebrew University · 2021","Jaffa Youth Department lecture appreciation · 2022","Records and sources","Original video · watch on YouTube","Original video · watch & source below"],"ru":["Образование и работа · оригинальные документы","Бакалавриат, Еврейский университет · 2021","Благодарность за лекцию, отдел по делам молодёжи Яффо · 2022","Документы и источники","Оригинальное видео · смотреть на YouTube","Оригинальное видео · плеер и источник ниже"],"ar":["التعليم والعمل · وثائق أصلية","البكالوريوس، الجامعة العبرية · 2021","شهادة تقدير لمحاضرة، قسم الشباب في يافا · 2022","الوثائق والمصادر","الفيديو الأصلي · المشاهدة على يوتيوب","الفيديو الأصلي · المشاهدة والمصدر بالأسفل"]};
+
+const visualDocs=JSON.parse(await fs.readFile(path.join(root,'data','achievement-evidence-20261210.json'),'utf8'));
+if(visualDocs.classification!=='PUBLIC_REDACTED_EXCERPTS')throw Error('Credential public excerpt gate');
+const visualCredentialRows=await Promise.all(visualDocIds.map(async id=>{
+ const row=visualDocs.records.find(r=>r.id===id);
+ if(!row||row.status!=='DOCUMENTED'||!/^\/assets\/achievement-evidence-20261210\/[a-z0-9-]+\.webp$/.test(row.sourceLink)||!/^[a-f0-9]{64}$/.test(row.sha256))throw Error('Credential source gate: '+id);
+ const bytes=await fs.readFile(path.join(output,row.sourceLink.slice(1)));
+ if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.sha256)throw Error('Credential hash mismatch: '+id);
+ return row;
+}));
+const visualFilmCatalog=JSON.parse(await fs.readFile(path.join(output,'knowledge','impact-archive-20261205.json'),'utf8'));
+const visualFilmSelection=JSON.parse(await fs.readFile(path.join(root,'data','reviewed-story-films.json'),'utf8'));
+const {reviewedFilms:validateVisualFilms}=await import('./story-films.mjs');
+const visualFilmRows=new Map(validateVisualFilms(visualFilmCatalog.records,visualFilmSelection.records).map(row=>[row.id,row]));
+for(const id of Object.values(visualFilmIds))if(!visualFilmRows.has(id))throw Error('Original film gate: '+id);
+await fs.appendFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),"\n/* Documentary credentials and film source cards: no autoplay, no new files. */\nhtml[data-ya-motion] body.home-page #home .visual-credentials{margin:12px clamp(10px,2vw,24px);padding:12px;border:1px solid #8d7759;border-radius:8px;background:#19191c;color:#f7f1e7;box-sizing:border-box;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-credentials h2{font:700 clamp(1rem,2vw,1.5rem)/1.35 system-ui,sans-serif!important;color:#f7f1e7!important;margin:0 0 10px!important}\n.visual-credentials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-credentials-grid a{display:flex;align-items:center;gap:12px;min-width:0;min-height:64px;padding:8px;background:#29282b;border-radius:6px;color:#fff!important;text-decoration:none;box-sizing:border-box}\n.visual-credentials-grid img{display:block;width:clamp(72px,12vw,132px)!important;height:clamp(78px,12vw,106px)!important;object-fit:contain!important;flex:none;background:#111114}\n.visual-credentials-grid strong{display:block;font:650 .95rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}\n.visual-credentials-grid small{display:block;margin-top:5px;color:#e9bb8b!important;font-size:.78rem;line-height:1.3}\n.visual-original-film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(12px,3vw,30px);align-items:center;background:#101012;color:#f7f1e7!important;border:1px solid var(--visual-accent);border-radius:8px;text-decoration:none;padding:10px;margin:20px 0 0;min-width:0}\n.visual-original-film img{display:block;width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:250px;object-fit:contain;background:#08080a}\n.visual-original-film>span{display:block;min-width:0;padding:8px;overflow-wrap:anywhere}\n.visual-original-film strong{display:block;color:#fff!important;font:700 clamp(1.05rem,2.6vw,1.8rem)/1.25 system-ui,sans-serif}\n.visual-original-film small{display:block;color:var(--visual-accent)!important;margin-block-start:8px;font:600 .85rem/1.4 system-ui,sans-serif}\n.visual-original-film:focus-visible,.visual-credentials-grid a:focus-visible{outline:3px solid #e9bb8b!important;outline-offset:3px}\n@media(max-width:600px){html[data-ya-motion] body.home-page #home .visual-credentials-grid a{flex-direction:column;align-items:stretch;gap:7px}.visual-credentials-grid img{width:100%!important;height:94px!important}.visual-credentials-grid strong{font-size:.82rem}.visual-original-film{grid-template-columns:1fr}.visual-original-film img{max-height:220px}}\n@media(max-width:480px){html[data-seven-cinema] .seven-worlds:not([data-worlds-visual]){grid-template-columns:repeat(3,minmax(0,1fr))}html[data-seven-cinema] .seven-worlds:not([data-worlds-visual]) a span{font-size:.76rem;line-height:1.25;overflow-wrap:break-word}}\n",'utf8');
+
+let visualPlacements=0;
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';
+ const t=visualTitles[locale];
+ for(const world of ['',...Object.keys(visualWorlds)]){
+  const file=path.join(output,prefix,world,'index.html');
+  let html=await fs.readFile(file,'utf8');
+  if(!world){
+   const nav=html.match(/<nav class="seven-worlds"[^>]*data-worlds-visual[^>]*>[\s\S]*?<\/nav>/);
+   if(!nav)throw Error('Visual editorial homepage index missing: '+locale);
+   let i=0;
+   const next=nav[0].replace(/<img\b[^>]*>/g,()=>{
+    const row=visualVerified.get(visualCovers[i++]);
+    if(!row)throw Error('Unexpected editorial cover count: '+locale);
+    return '<img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="" loading="lazy" decoding="async">';
+   });
+   if(i!==7)throw Error('Expected seven editorial covers: '+locale);
+   html=html.replace(nav[0],()=>next);visualPlacements+=i;
+   // The hero discovery exhibit is the visible world index. The secondary index
+   // can be grouped by the existing discovery runtime; update both consistently.
+   const exhibit=html.match(/<nav class="visitor-action-nav exhibit"[^>]*>[\s\S]*?<\/nav>/);
+   const frames=html.match(/<div class="iv-frames"[^>]*>[\s\S]*?<\/div>/);
+   const feature=html.match(/<a class="iv-feature"[^>]*>[\s\S]*?<\/a>/);
+   if(!exhibit||!frames||!feature)throw Error('Original first-fold anchors missing: '+locale);
+   let exhibitIndex=0;
+   const revisedExhibit=exhibit[0].replace(/<img\b[^>]*>/g,()=>{
+    const row=visualVerified.get(visualCovers[exhibitIndex++]);
+    if(!row)throw Error('Unexpected primary exhibit cover: '+locale);
+    return '<img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="" loading="lazy" decoding="async">';
+   });
+   if(exhibitIndex!==7)throw Error('Expected seven primary exhibit covers: '+locale);
+   html=html.replace(exhibit[0],'').replace(frames[0],()=>frames[0]+'\n'+revisedExhibit);
+   const portrait=visualVerified.get(visualPremiereId);
+   if(portrait.source!=='https://www.instagram.com/p/Dd89AvxDCD2/')throw Error('Portrait source changed');
+   const portraitLabels={he:['דיוקן מהארכיון','לפרסום המקורי באינסטגרם'],en:['Archive portrait','Original Instagram post'],ru:['Архивный портрет','Оригинальная публикация в Instagram'],ar:['صورة من الأرشيف','المنشور الأصلي على إنستغرام']}[locale];
+   const portraitCard='<a class="visual-premiere-portrait" data-visual-record="'+visualEsc(portrait.id)+'" href="'+visualEsc(portrait.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+visualEsc(portrait.src)+'" width="'+portrait.width+'" height="'+portrait.height+'" alt="'+visualEsc(portrait['caption_'+locale])+'" decoding="async" fetchpriority="high"><span><strong>'+visualEsc(portraitLabels[0])+'</strong><small>'+visualEsc(portraitLabels[1])+' ↗</small></span></a>';
+   html=html.replace(feature[0],()=>'<div class="visual-premiere-pair">'+portraitCard+feature[0]+'</div>');
+   visualPlacements+=exhibitIndex+1;
+   const credentialsCopy=visualCredentialLabels[locale];
+   const credentialCards=visualCredentialRows.map((row,index)=>'<a data-visual-credential="'+row.id+'" href="/'+prefix+'evidence/#achievement-exhibit"><img src="'+row.sourceLink+'" alt="'+visualEsc(credentialsCopy[index+1])+'" loading="lazy" decoding="async"><span><strong>'+visualEsc(credentialsCopy[index+1])+'</strong><small>'+visualEsc(credentialsCopy[3])+' ↗</small></span></a>').join('');
+   const credentialPanel='<aside class="visual-credentials" aria-labelledby="visual-credentials-title"><h2 id="visual-credentials-title">'+visualEsc(credentialsCopy[0])+'</h2><div class="visual-credentials-grid">'+credentialCards+'</div></aside>';
+   const credentialAnchor='<div class="iv-titles">';
+   if(html.split(credentialAnchor).length!==2)throw Error('Credential first fold anchor: '+locale);
+   html=html.replace(credentialAnchor,()=>credentialPanel+'\n'+credentialAnchor);visualPlacements+=visualCredentialRows.length;
+
+
+  }else{
+   const rows=visualWorlds[world].map(id=>visualVerified.get(id));
+   const cards=rows.map(row=>'<figure class="visual-editorial-frame" data-visual-record="'+visualEsc(row.id)+'"><a href="'+visualEsc(row.src)+'" aria-label="'+visualEsc(t[8]+': '+row['caption_'+locale])+'"><img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="'+visualEsc(row['caption_'+locale])+'" loading="lazy" decoding="async"></a><figcaption>'+visualEsc(row['caption_'+locale])+'</figcaption></figure>').join('');
+   const film=visualFilmRows.get(visualFilmIds[world]);
+   const inPageFilm=html.includes('id="film-'+film.id+'"');
+   const filmAttrs=inPageFilm?'href="#film-'+visualEsc(film.id)+'"':'href="'+visualEsc(film.url)+'" target="_blank" rel="noopener noreferrer"';
+   const filmCta=inPageFilm?visualCredentialLabels[locale][5]+' · <bdi dir="ltr">'+visualEsc(film.published.slice(0,10))+'</bdi> ↓':visualCredentialLabels[locale][4]+' · <bdi dir="ltr">'+visualEsc(film.published.slice(0,10))+'</bdi> ↗';
+   const filmCard='<a class="visual-original-film" data-visual-film="'+film.id+'" '+filmAttrs+'><img src="'+visualEsc(film.image)+'" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><strong>'+visualEsc(film.titles[locale])+'</strong><small>▶ '+filmCta+'</small></span></a>';
+   const panel='<aside class="visual-editorial" data-visual-world="'+world+'" aria-labelledby="visual-editorial-title"><header><p>'+visualEsc(t[7])+'</p><h2 id="visual-editorial-title">'+visualEsc(t[Object.keys(visualWorlds).indexOf(world)])+'</h2></header><div class="visual-editorial-grid" data-frame-count="'+rows.length+'">'+cards+'</div>'+filmCard+'</aside>';
+   const main=html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
+   if(!main||html.includes('id="visual-editorial-title"'))throw Error('Visual editorial route shell: '+locale+'/'+world);
+   const body=main[2],hero=topLevelChildren(body).find(x=>/^<(?:section|header|div|article)\b/i.test(x.opening));
+   if(!hero)throw Error('Visual editorial first section missing: '+locale+'/'+world);
+   const revised=body.slice(0,hero.end)+'\n'+panel+'\n'+body.slice(hero.end);
+   html=html.replace(main[0],()=>main[1]+revised+main[3]);visualPlacements+=rows.length+1;
+  }
+  if(!html.includes('</head>'))throw Error('Visual editorial head missing: '+locale+'/'+world);
+  html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visual-editorial-20261220.css?v=2">\n</head>');
+  await fs.writeFile(file,html,'utf8');
+ }
+}
+console.log('VISIBLE_EDITORIAL: '+visualVerified.size+' canonical owned assets + 2 public document excerpts + 7 reviewed video sources; '+visualPlacements+' localized placements. No new archive records.');
+
+const { installWorldsGate } = await import('./worlds-gate-20261220.mjs');
+await installWorldsGate(output);
+console.log('WORLDS_GATE: PASS (4 static locales: /worlds/, /en/worlds/, /ru/worlds/, /ar/worlds/)');
+
+// Media wall: link the approved subset into the existing media collection navigation.
+const wallLabels={he:['קיר המדיה מהערוץ','חזרה לעולם המדיה'],en:['Channel media wall','Back to the media universe'],ru:['Медиаархив канала','Назад в медиамир'],ar:['معرض وسائط القناة','العودة إلى عالم الوسائط']};
+const wallLedger=JSON.parse(await fs.readFile(path.join(root,'media','wall','ledger.json'),'utf8'));
+const wallCover=wallLedger.items.find(row=>row.video_id==='8G1xZJyXOME'&&row.publication_status==='APPROVED'&&row.privacy_review==='CLEAR_SELF_ONLY'&&row.rights_status==='OWNER_CHANNEL');
+if(!wallCover||crypto.createHash('sha256').update(await fs.readFile(path.join(output,wallCover.thumbnail_local.slice(1)))).digest('hex')!==wallCover.sha256_served)throw Error('Media wall cover gate');
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';const name=locale==='he'?'index.html':locale+'.html';
+ const wallHref='/media/wall/'+(locale==='he'?'':name);
+ const mediaFile=path.join(output,prefix,'media','index.html');
+ const wallFile=path.join(output,'media','wall',name);
+ let mediaHtml=await fs.readFile(mediaFile,'utf8');
+ const nav=mediaHtml.match(/<nav class="visitor-action-nav exhibit"[^>]*>[\s\S]*?<\/nav>/);
+ if(!nav||nav[0].includes('data-media-wall-entry'))throw Error('Media wall navigation contract: '+locale);
+ const search=nav[0].match(/<a href="[^"]*#masterPublicSearch"[^>]*>[\s\S]*?<\/a>/);
+ if(!search)throw Error('Media wall search anchor: '+locale);
+ const entry='<a data-media-wall-entry href="'+wallHref+'"><img src="'+wallCover.thumbnail_local+'" width="320" height="180" alt="" loading="lazy" decoding="async"><span>'+wallLabels[locale][0]+'</span></a>';
+ mediaHtml=mediaHtml.replace(nav[0],()=>nav[0].replace(search[0],()=>entry+search[0]));
+ await fs.writeFile(mediaFile,mediaHtml,'utf8');
+ let wallHtml=await fs.readFile(wallFile,'utf8');
+ if(!wallHtml.includes('<main id="main" class="wrap">'))throw Error('Media wall return link anchor: '+locale);
+ wallHtml=wallHtml.replace('<main id="main" class="wrap">','<main id="main" class="wrap"><p style="margin-bottom:1rem"><a href="/'+prefix+'media/">'+wallLabels[locale][1]+'</a></p>');
+ await fs.writeFile(wallFile,wallHtml,'utf8');
+}
+console.log('MEDIA_WALL_DISCOVERY: approved source-linked cover and return navigation in four locales');
 
 if (widgetProjection) {
   const {installProofDrawers} = await import('./install-proof-drawers.mjs');

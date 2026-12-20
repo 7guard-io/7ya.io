@@ -135,7 +135,7 @@ test('reviewed original recordings join their thematic lanes with opt-in players
 
 test('cinematic visual index preserves hero and visitor portal adjacency across all four languages', async () => {
   const routes=['','media','journey','influence','starton','research','library','create'];
-  const worlds=['journey','media','media/#gemini-music-catalog','research','starton','influence','create'];
+  const worlds=['journey','media','music','research','starton','influence','create'];
   for (const locale of ['he','en','ru','ar']) {
     const prefix=locale==='he'?'':locale+'/';
     for(const route of routes){
@@ -160,6 +160,29 @@ test('cinematic visual index preserves hero and visitor portal adjacency across 
         assert.doesNotMatch(nav,/<img\b/);
       }
       assert.match(html,/7ya-cinematic-seven-worlds-20261215\.css\?v=3/);
+    }
+  }
+});
+
+
+test('music is a distinct canonical four-locale destination with reviewed recordings', async()=>{for(const locale of ['he','en','ru','ar']){const prefix=locale==='he'?'':locale+'/';const html=await fs.readFile(path.join('dist',prefix,'music','index.html'),'utf8');assert.ok(html.includes('<link rel="canonical" href="https://7ya.io/'+prefix+'music/"'));assert.match(html,/class="mw-hero"/);assert.match(html,/id="music-archive"/);assert.match(html,/open\.spotify\.com\/artist\/7jbbLh0bQ6P7eSZ6v3JQ4Y/);assert.doesNotMatch(html,/http-equiv="refresh"|rQbAXagOZBU|B0CRMFDMPC/);}});
+
+test('historical press lead is visible and source-linked across the localized documentary routes', async()=>{
+  const routes=['','journey','history','igor-vepretski','media','articles','starton','evidence','museum'];
+  const articleKeys=['nrg','holon','tv','father','maakav','optimist','education','screens','blog'];
+  for(const locale of ['he','en','ru','ar']){
+    const prefix=locale==='he'?'':locale;
+    for(const route of routes){
+      const html=await fs.readFile(path.join('dist',prefix,route,'index.html'),'utf8');
+      const feature=html.match(/<aside id="editorial-source-feature"[\s\S]*?<\/aside>/)?.[0];
+      assert.ok(feature,locale+' '+route+' missing editorial feature');
+      const nrg=feature.match(/<article data-editorial-source="nrg">[\s\S]*?<\/article>/)?.[0];
+      assert.ok(nrg,locale+' '+route+' missing historical profile');
+      assert.match(nrg,/2011-04-26/);
+      assert.match(nrg,/https:\/\/www\.makorrishon\.co\.il\/nrg\/online\/54\/ART2\/235\/169\.html/);
+      assert.doesNotMatch(nrg,/<img\b|<blockquote\b/,'unrecovered photograph or unverified quotation');
+      if(locale==='he')assert.ok(nrg.includes('סיפורו של הילד המוכה שהפך לחייל מצטיין'));
+      if(route==='articles')for(const key of articleKeys)assert.ok(feature.includes('data-editorial-source="'+key+'"'),locale+' missing '+key);
     }
   }
 });
