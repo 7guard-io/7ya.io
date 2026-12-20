@@ -1,0 +1,48 @@
+<!-- Proof Drawer template. One instance per page; triggers carry data-proof-id. -->
+<dialog class="proof-drawer" id="proof-drawer" aria-labelledby="proof-drawer-title" aria-describedby="proof-drawer-summary">
+  <div class="proof-drawer__head">
+    <div>
+      <p class="proof-drawer__kicker" data-drawer-kicker>7YA · PROOF</p>
+      <h2 class="proof-drawer__title" id="proof-drawer-title" data-drawer-heading tabindex="-1">
+        <span data-drawer-title>ראיות</span>
+      </h2>
+    </div>
+    <button type="button" class="proof-drawer__close" data-drawer-close aria-label="סגור את חלון הראיות">
+      <span aria-hidden="true">✕</span>
+    </button>
+  </div>
+
+  <div class="proof-drawer__body">
+    <p id="proof-drawer-summary" data-drawer-summary></p>
+
+    <p><span class="proof-status proof-status--pending" data-drawer-status>ממתין</span></p>
+
+    <dl class="proof-grid">
+      <dt>יישות</dt><dd data-prov="prov_entity"></dd>
+      <dt>פעילות</dt><dd data-prov="prov_activity"></dd>
+      <dt>גורם</dt><dd data-prov="prov_agent"></dd>
+      <dt>מקור</dt><dd><a data-prov-link href="#" rel="noopener">—</a></dd>
+      <dt>תאריך צילום</dt><dd data-prov="capture_date"></dd>
+      <dt>תאריך אירוע</dt><dd data-prov="event_date"></dd>
+      <dt>דרגת אימות</dt><dd data-prov="verification_tier"></dd>
+      <dt>SHA-256</dt><dd><code data-prov="sha256"></code></dd>
+      <dt>C2PA</dt><dd><code data-prov="c2pa_manifest"></code></dd>
+    </dl>
+
+    <div class="proof-alert" data-drawer-alert hidden role="alert">
+      <span class="proof-alert__label">INTEGRITY ALERT</span>
+      <span data-drawer-alert-text></span>
+    </div>
+
+    <div class="proof-actions">
+      <button type="button" class="proof-btn proof-btn--primary" data-drawer-verify>
+        אמת גיבוב בדפדפן
+      </button>
+      <button type="button" class="proof-btn proof-btn--ghost" data-drawer-close>
+        סגור
+      </button>
+    </div>
+
+    <p class="proof-live" data-drawer-live role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</dialog>
