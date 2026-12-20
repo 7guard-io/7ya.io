@@ -5,7 +5,6 @@
 <title>Media archive · Igor Vepretski</title>
 <meta name="description" content="A documented archive of media from the public channel. Every item carries its own image, source, publication date and classification. This is an archi">
 <link rel="alternate" hreflang="he" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="ru" href="ru.html"><link rel="alternate" hreflang="ar" href="ar.html">
-<link rel="stylesheet" href="/styles/a11y-20261218.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#0e1210;color:#eef2ee;padding:2.2rem 1.25rem 3.5rem;line-height:1.6}
@@ -20,7 +19,8 @@ h1{font-size:2rem;letter-spacing:-.4px;margin-bottom:.5rem}
 .stats b{display:block;font-size:1.5rem}
 .stats span{font-size:.8rem;color:#8a978e}
 .empty{background:#151b17;border:1px dashed #33473a;border-radius:.9rem;padding:1.4rem;color:#b9c6bd;font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.skip-to-content{position:absolute;inset-inline-start:1rem;top:-8rem;padding:.6rem;background:#fff;color:#111;z-index:10}.skip-to-content:focus{top:1rem}a:focus-visible{outline:2px solid #7ef0a8;outline-offset:3px}.body dd{overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
 .card{background:#151b17;border:1px solid #232d26;border-radius:.9rem;overflow:hidden}
 .thumb{aspect-ratio:16/9;background:#000}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -31,14 +31,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;font-size:.74rem
 dt{color:#7f8c83} dd{color:#c3cec7}
 a{color:#a8e6c0}
 .ribbon{background:#3a1f12;border:1px solid #6b3a1c;color:#f0c39a;border-radius:.6rem;padding:.6rem .9rem;font-size:.85rem;margin-bottom:1.4rem}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}}
 </style>
 </head><body>
-<a class="skip-to-content" href="#main">skip</a>
-<main id="main" class="wrap"><nav class="langs" aria-label="Language"><a href="index.html" hreflang="he" lang="he">עברית</a><a href="en.html" hreflang="en" lang="en" aria-current="page">English</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a></nav><div class="kick">7YA · MEDIA ARCHIVE</div>
+<a class="skip-to-content" href="#main">Skip to content</a>
+<main id="main" class="wrap"><nav class="langs" aria-label="Languages"><a href="index.html" hreflang="he" lang="he">עברית</a><a href="en.html" hreflang="en" lang="en" aria-current="page">English</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a></nav><div class="kick">7YA · MEDIA ARCHIVE</div>
 <h1>Media archive</h1><p class="sub">A documented archive of media from the public channel. Every item carries its own image, source, publication date and classification. This is an archive, not a live stream.</p>
-<div class="stats"><div><b>3</b><span>Assets approved for publication</span></div><div><b>3</b><span>Assets under review</span></div></div><article class="card" data-video="8G1xZJyXOME" data-origin="LIVE_ACTION_FRAME" data-status="CHANNEL_ASSET_UNAUDITED" data-publication="APPROVED">
+<div class="stats"><div><b>3</b><span>Assets approved for publication</span></div><div><b>3</b><span>Assets under review</span></div></div><div class="grid"><article class="card" data-video="8G1xZJyXOME" data-origin="LIVE_ACTION_FRAME" data-status="CHANNEL_ASSET_UNAUDITED" data-publication="APPROVED">
 <div class="thumb"><img src="/assets/media-wall/8G1xZJyXOME.jpg" alt="#7ya🥷🏼 МатьИхМатикаа 🧘😮‍💨" loading="lazy" decoding="async" width="1280" height="720"></div>
 <div class="body"><h2>#7ya🥷🏼 МатьИхМатикаа 🧘😮‍💨</h2>
 <dl>
@@ -68,5 +68,5 @@ a{color:#a8e6c0}
 <dt>text layer</dt><dd>TEXT_OVERLAY</dd>
 <dt>verification</dt><dd>channel asset, unaudited</dd>
 <dt>source</dt><dd><a href="https://www.youtube.com/watch?v=48_J4aqD9jQ">48_J4aqD9jQ</a></dd>
-</dl></div></article></main>
+</dl></div></article></div></main>
 </body></html>
