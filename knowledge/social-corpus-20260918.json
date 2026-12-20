@@ -614,11 +614,11 @@
       ]
     },
     {
-      "id": "facebook-mial-hohavim",
+      "id": "facebook-preschool-story-hohavim",
       "platform": "Facebook",
       "date": null,
       "kind": "external_syndication",
-      "title": "תחילת השבוע הגננת מתקשרת — מיאל",
+      "title": "תחילת השבוע הגננת מתקשרת",
       "summary": "סיפור הורי שהמשיך להפצה אצל אוהבים / Hohavim ומפיצים נוספים.",
       "url": "https://www.facebook.com/Hohavim/photos/894091596665017/",
       "metrics": {
@@ -812,12 +812,12 @@
       "owned": false
     },
     {
-      "id": "facebook-mial-statusim-2023",
+      "id": "facebook-preschool-story-statusim-2023",
       "platform": "Facebook",
       "date": "2023",
       "kind": "external_repost",
-      "title": "תחילת השבוע הגננת מתקשרת — מיאל",
-      "summary": "המקור החיצוני בסטטוסים מצייצים לסיפור מיאל, לפני שכפולים נוספים ברשת.",
+      "title": "תחילת השבוע הגננת מתקשרת",
+      "summary": "המקור החיצוני בסטטוסים מצייצים לסיפור ההורות, לפני שכפולים נוספים ברשת.",
       "url": "https://www.facebook.com/lan2lan.sta2sim/posts/pfbid02FW4Q9ZWvN8K1Q6vpSy9ndnDiXPYgRbEs59JC2XANo2dSnhufQJbxRVWoXzdkcfa9l",
       "metric_source": "Verified indexed public node",
       "theme": "impact fatherhood",
@@ -979,13 +979,13 @@
       "owned": true
     },
     {
-      "id": "facebook-mial-newsonline",
+      "id": "facebook-preschool-story-newsonline",
       "platform": "Facebook",
       "date": null,
       "kind": "external_syndication",
-      "title": "מיאל — עותק NewsOnlineIL",
-      "summary": "עותק נוסף בסיפור מיאל שממחיש propagation בין עמודים והמשך דיון ציבורי.",
-      "url": "https://www.facebook.com/NewsOnlineIL/posts/%D7%AA%D7%97%D7%99%D7%9C%D7%AA-%D7%A9%D7%91%D7%95%D7%A2-%D7%94%D7%92%D7%A0%D7%A0%D7%AA-%D7%9E%D7%AA%D7%A7%D7%A9%D7%A8%D7%AA-%D7%90%D7%A0%D7%99-%D7%9E%D7%91%D7%A7%D7%A9%D7%AA-%D7%A9%D7%AA%D7%92%D7%99%D7%A2-%D7%9C%D7%A7%D7%97%D7%AA-%D7%90%D7%AA-%D7%9E%D7%99%D7%90%D7%9C-%D7%94%D7%95%D7%90-%D7%9E%D7%A8%D7%91%D7%99%D7%A5-%D7%9C%D7%9B%D7%95%D7%9C%D7%9D-%D7%95%D7%A4%D7%A9%D7%95%D7%98-%D7%9E%D7%A1%D7%A8%D7%91-/646422547522809/",
+      "title": "הגננת מתקשרת — עותק NewsOnlineIL",
+      "summary": "עותק נוסף בסיפור ההורות שהופץ בין עמודים והמשך דיון ציבורי.",
+      "url": "https://www.facebook.com/NewsOnlineIL/posts/646422547522809/",
       "metrics": {
         "comments": 161,
         "shares": 131
