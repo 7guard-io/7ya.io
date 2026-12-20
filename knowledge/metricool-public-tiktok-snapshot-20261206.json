@@ -1,0 +1,1306 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-06",
+  "source": "Metricool connected TikTok account; previously approved public IDs only",
+  "policy": "Dated post counters, not unique audience; no private data or raw captions.",
+  "records": [
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7712934825845427477",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 536,
+        "likes": 18,
+        "comments": 2,
+        "shares": 5
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7711613838319209749",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 371,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7710680765922643220",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 503,
+        "likes": 18,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7704679704673996053",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 91170,
+        "likes": 4475,
+        "comments": 191,
+        "shares": 1614
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7702026789748591892",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 997,
+        "likes": 11,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7701782471444024596",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1711,
+        "likes": 41,
+        "comments": 1,
+        "shares": 8
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7701344075357752597",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1323,
+        "likes": 16,
+        "comments": 3,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7700168727408446741",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 26911,
+        "likes": 603,
+        "comments": 170,
+        "shares": 104
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7700106827287022869",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 17639,
+        "likes": 346,
+        "comments": 168,
+        "shares": 31
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699890708437568788",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1072,
+        "likes": 17,
+        "comments": 2,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699822085950049556",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 2352,
+        "likes": 70,
+        "comments": 16,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699433405192080661",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699394131935644949",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1268,
+        "likes": 12,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7699135814269160724",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1192,
+        "likes": 10,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698735988335594772",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1230,
+        "likes": 15,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698721094726847765",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1293,
+        "likes": 37,
+        "comments": 8,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698669254337482004",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1015,
+        "likes": 14,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698381899739303189",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 766,
+        "likes": 6,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698374888335166740",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 932,
+        "likes": 15,
+        "comments": 0,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698295936035933460",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 644,
+        "likes": 6,
+        "comments": 1,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698267609883577621",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 587,
+        "likes": 4,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7698000665896946964",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 7274,
+        "likes": 410,
+        "comments": 70,
+        "shares": 19
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697937536995429638",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 639,
+        "likes": 9,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697724196037643541",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 555,
+        "likes": 6,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697639659031022868",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 707,
+        "likes": 13,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697619969307135252",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1809,
+        "likes": 8,
+        "comments": 0,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697550790751276308",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 694,
+        "likes": 11,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697512930916535573",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 704,
+        "likes": 13,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697297977181834513",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 888,
+        "likes": 11,
+        "comments": 1,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697195455079402772",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 331,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7697169063897746694",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 414,
+        "likes": 10,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696990562976550164",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1241,
+        "likes": 26,
+        "comments": 2,
+        "shares": 6
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696906457761189140",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 476,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696901039320042753",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 2187,
+        "likes": 67,
+        "comments": 5,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696800038189616405",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 352,
+        "likes": 3,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696613136115305780",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 464,
+        "likes": 7,
+        "comments": 0,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696447585745128724",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 312,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696408350501653781",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 260,
+        "likes": 3,
+        "comments": 4,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696389204883836161",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 425,
+        "likes": 12,
+        "comments": 0,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696194134977105173",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 428,
+        "likes": 8,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696094617737071892",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 558,
+        "likes": 10,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7696073235619745030",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 542,
+        "likes": 12,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695912672201608468",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 285,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695862495684087060",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 339,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695842225170713876",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 440,
+        "likes": 13,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695707846750604550",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 348,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695508346824150293",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 521,
+        "likes": 15,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695486363172441364",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 11831,
+        "likes": 848,
+        "comments": 137,
+        "shares": 42
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695470867605720341",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 297,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695320010985704710",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 339,
+        "likes": 8,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695136083071257876",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 268,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695097208877665557",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 309,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695047927219162388",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 292,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7695006690285980948",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 169,
+        "likes": 4,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694995052371791125",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 295,
+        "likes": 10,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694982855948078357",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 327,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694956417446333716",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 196,
+        "likes": 8,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694767319242902805",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 213,
+        "likes": 9,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694757068930272532",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 179,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694611516628159764",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 206,
+        "likes": 6,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694594884325395718",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 327,
+        "likes": 7,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694581156041231637",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 343,
+        "likes": 3,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694556348855405844",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 204,
+        "likes": 9,
+        "comments": 0,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694382116468952340",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 189,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694305802156248340",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 159,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694279813191830804",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 220,
+        "likes": 8,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694243318460468500",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 142,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694219802096766209",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 193,
+        "likes": 8,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694040852187876628",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 216,
+        "likes": 7,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7694014732545592596",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 186,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7693995964297645332",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 219,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7693810349316869397",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 229,
+        "likes": 14,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7693660418191084821",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 232,
+        "likes": 12,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7693643373680348436",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 255,
+        "likes": 11,
+        "comments": 0,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7693630651215645972",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 215,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7693527229720038676",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 217,
+        "likes": 11,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7692857758118432020",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 368,
+        "likes": 8,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7692823840795249940",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 445,
+        "likes": 25,
+        "comments": 1,
+        "shares": 4
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7689364527921581313",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 673,
+        "likes": 32,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7683551768625564946",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 782,
+        "likes": 16,
+        "comments": 1,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7659693499205340437",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 455,
+        "likes": 10,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7659488319222418708",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 474,
+        "likes": 8,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7659361546769829141",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 674,
+        "likes": 20,
+        "comments": 2,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7657146536790478101",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 537,
+        "likes": 19,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7656406477921357076",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 476,
+        "likes": 26,
+        "comments": 0,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7653793755757169941",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 850,
+        "likes": 23,
+        "comments": 4,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7650580162756513045",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 717,
+        "likes": 23,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7650534474920332565",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 726,
+        "likes": 21,
+        "comments": 6,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7650474369457720596",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 855,
+        "likes": 15,
+        "comments": 0,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7650470198306213141",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 735,
+        "likes": 30,
+        "comments": 0,
+        "shares": 4
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7649794298229148948",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 617,
+        "likes": 17,
+        "comments": 4,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7649404354545437973",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 607,
+        "likes": 12,
+        "comments": 0,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7639402524558101781",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 880,
+        "likes": 29,
+        "comments": 7,
+        "shares": 4
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7639282215087738133",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 740,
+        "likes": 20,
+        "comments": 5,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7638959410114546965",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1218,
+        "likes": 42,
+        "comments": 6,
+        "shares": 4
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7638931708779302164",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1061,
+        "likes": 19,
+        "comments": 1,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7638147361847397653",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 844,
+        "likes": 22,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7634559046632230165",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 548,
+        "likes": 21,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7634075155861343509",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 597,
+        "likes": 21,
+        "comments": 4,
+        "shares": 7
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7634068250157993237",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 426,
+        "likes": 14,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7633532135948700949",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1235,
+        "likes": 41,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7633393184558664980",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 21470,
+        "likes": 1455,
+        "comments": 89,
+        "shares": 30
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7633376290632125717",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 2765,
+        "likes": 53,
+        "comments": 7,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7631091912480427284",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 808,
+        "likes": 13,
+        "comments": 4,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7630592258869349653",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 41399,
+        "likes": 1305,
+        "comments": 30,
+        "shares": 173
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7629459311005142292",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1072,
+        "likes": 21,
+        "comments": 2,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7629376770701151508",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 950,
+        "likes": 11,
+        "comments": 1,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7628657480716848405",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 985,
+        "likes": 12,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7628611462260362516",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 734,
+        "likes": 9,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7628252627519819029",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 188,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7627572380952481044",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1145,
+        "likes": 19,
+        "comments": 6,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7627138200363945236",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 252,
+        "likes": 7,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7627122747738443029",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 924,
+        "likes": 32,
+        "comments": 6,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7626702379626417428",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1048,
+        "likes": 25,
+        "comments": 6,
+        "shares": 2
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7626665912090807572",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1102,
+        "likes": 22,
+        "comments": 2,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7626483975611010324",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 780,
+        "likes": 16,
+        "comments": 2,
+        "shares": 3
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7626430161449209109",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 1001,
+        "likes": 19,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7626430102909357333",
+      "metric_as_of": "2026-12-06",
+      "metric_source": "TikTok via Metricool",
+      "metrics": {
+        "views": 890,
+        "likes": 23,
+        "comments": 0,
+        "shares": 3
+      }
+    }
+  ]
+}

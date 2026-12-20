@@ -3,6 +3,8 @@
 # Route contract refresh: 2026-09-21 dedicated Speak with Igor pages.
 /api/health /api/health/index.html 200
 /api/feed /api/feed.json 301
+/he / 301
+/he/ / 301
 /feed /influence/ 301
 /feed/ /influence/ 301
 /speak-with-igor /chat/ 301
@@ -16,3 +18,56 @@
 
 /media /media/index.html 200
 /media/ /media/index.html 200
+
+# P0: recover missing public entry aliases in every locale.
+/impact /influence/ 301
+/impact/ /influence/ 301
+/ask /chat/ 301
+/ask/ /chat/ 301
+/lectures /speaker/ 301
+/lectures/ /speaker/ 301
+/profiles /links/ 301
+/profiles/ /links/ 301
+/en/impact /en/influence/ 301
+/en/impact/ /en/influence/ 301
+/en/ask /en/chat/ 301
+/en/ask/ /en/chat/ 301
+/en/lectures /en/speaker/ 301
+/en/lectures/ /en/speaker/ 301
+/en/profiles /en/links/ 301
+/en/profiles/ /en/links/ 301
+/ru/impact /ru/influence/ 301
+/ru/impact/ /ru/influence/ 301
+/ru/ask /ru/chat/ 301
+/ru/ask/ /ru/chat/ 301
+/ru/lectures /ru/speaker/ 301
+/ru/lectures/ /ru/speaker/ 301
+/ru/profiles /ru/links/ 301
+/ru/profiles/ /ru/links/ 301
+/ar/impact /ar/influence/ 301
+/ar/impact/ /ar/influence/ 301
+/ar/ask /ar/chat/ 301
+/ar/ask/ /ar/chat/ 301
+/ar/lectures /ar/speaker/ 301
+/ar/lectures/ /ar/speaker/ 301
+/ar/profiles /ar/links/ 301
+/ar/profiles/ /ar/links/ 301
+
+# 7ya.io Cloudflare Pages redirects — /worlds/ gate
+/worlds /worlds/index.html 200
+/worlds/ /worlds/index.html 200
+/en/worlds /en/worlds/index.html 200
+/en/worlds/ /en/worlds/index.html 200
+/ru/worlds /ru/worlds/index.html 200
+/ru/worlds/ /ru/worlds/index.html 200
+/ar/worlds /ar/worlds/index.html 200
+/ar/worlds/ /ar/worlds/index.html 200
+/worlds/he /worlds/ 301
+/worlds/he/ /worlds/ 301
+/worlds/en /en/worlds/ 301
+/worlds/en/ /en/worlds/ 301
+/worlds/ru /ru/worlds/ 301
+/worlds/ru/ /ru/worlds/ 301
+/worlds/ar /ar/worlds/ 301
+/worlds/ar/ /ar/worlds/ 301
+

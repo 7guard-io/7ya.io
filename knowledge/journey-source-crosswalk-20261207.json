@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-07",
+  "purpose": "Editorial cross-reference map derived from owner-supplied research and bounded source rechecks; not a replacement canonical ledger or proof of program outcomes.",
+  "chapters": [
+    {
+      "id": "origins",
+      "label_he": "שורשים ושייכות"
+    },
+    {
+      "id": "creative-voice",
+      "label_he": "קול ויצירה"
+    },
+    {
+      "id": "social-action",
+      "label_he": "מעשייה אישית לעשייה חברתית"
+    },
+    {
+      "id": "ideas",
+      "label_he": "רעיונות והתפתחות תפיסתית"
+    },
+    {
+      "id": "public-service",
+      "label_he": "שירות ואחריות ציבורית",
+      "status": "additional source mapping needed"
+    },
+    {
+      "id": "living-archive",
+      "label_he": "זיכרון דיגיטלי ו־7YA",
+      "status": "additional source mapping needed"
+    }
+  ],
+  "policy": "Keep existing archive IDs and date types. No private research, personal contact information, full third-party text or downloaded media. Thumbnail references do not prove rendering or playback. Public presentation requires existing release checks. Unverified identity matches omitted.",
+  "anchors": [
+    {
+      "id": "early-press-2011",
+      "chapter": "origins",
+      "date": "2011-04-26",
+      "date_status": "historical index only",
+      "existing_record": "DMG-100",
+      "url": "https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html",
+      "publisher": "NRG / Makor Rishon",
+      "type": "external journalism",
+      "status": "source recovery needed",
+      "note": "Original URL could not be opened during this check; do not present the article text as newly verified."
+    },
+    {
+      "id": "excel-video-2019",
+      "chapter": "creative-voice",
+      "date": "2019-02-20",
+      "date_type": "YouTube publication",
+      "url": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+      "publisher": "Igor Vepretski",
+      "type": "owner video",
+      "status": "exact ID metadata checked",
+      "thumbnail": "https://i.ytimg.com/vi/2HGMUN2jDwQ/maxresdefault.jpg",
+      "metrics": {
+        "views": 129731
+      },
+      "metric_as_of": "2026-12-07",
+      "metric_source": "vidIQ"
+    },
+    {
+      "id": "ido-video-2020",
+      "chapter": "creative-voice",
+      "date": "2020-07-30",
+      "date_type": "YouTube publication",
+      "existing_record": "DMG-082",
+      "url": "https://www.youtube.com/watch?v=R58T4DQu33w",
+      "publisher": "Igor Vepretski",
+      "type": "owner video",
+      "status": "exact ID metadata checked",
+      "thumbnail": "https://i.ytimg.com/vi/R58T4DQu33w/maxresdefault.jpg",
+      "metrics": {
+        "views": 9421
+      },
+      "metric_as_of": "2026-12-07",
+      "metric_source": "vidIQ"
+    },
+    {
+      "id": "ido-single-2020",
+      "chapter": "creative-voice",
+      "date": "2020-08-28",
+      "date_type": "catalog release",
+      "existing_record": "DMG-110",
+      "url": "https://music.apple.com/us/album/%D7%90%D7%A0%D7%99-%D7%A2%D7%99%D7%93%D7%95-single/1723819112",
+      "publisher": "Apple Music",
+      "type": "catalog",
+      "status": "public catalog checked",
+      "related": [
+        "ido-video-2020"
+      ]
+    },
+    {
+      "id": "excel-single-2020",
+      "chapter": "creative-voice",
+      "date": "2020-09-19",
+      "date_type": "catalog release",
+      "existing_record": "DMG-346",
+      "url": "https://music.apple.com/us/album/%D7%9E%D7%AA-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A1%D7%9C-feat-ron-nesher-single/1724569427",
+      "publisher": "Apple Music",
+      "type": "catalog",
+      "status": "public catalog checked",
+      "related": [
+        "excel-video-2019"
+      ],
+      "note": "Catalog release date is distinct from the earlier YouTube upload."
+    },
+    {
+      "id": "return-to-neighborhood-2022",
+      "chapter": "social-action",
+      "date": "2022-05-13",
+      "existing_record": "DMG-099",
+      "url": "https://holon.mynet.co.il/local_news/article/hjxqegkiq",
+      "publisher": "mynet Holon",
+      "type": "external journalism",
+      "status": "article read",
+      "note": "Reports the career transition and youth center initiative; biographical interview claims attributed to the subject.",
+      "media": {
+        "kind": "publisher photograph",
+        "credit": "Kobi Koanx (קובי קואנקס)",
+        "rights": "not established; source link only"
+      }
+    },
+    {
+      "id": "glass-ceiling-18",
+      "chapter": "social-action",
+      "date": "2022-09-06",
+      "existing_record": "DMG-026",
+      "url": "https://www.youtube.com/watch?v=ASlpxqylMSg",
+      "publisher": "Shahar Kaikov",
+      "type": "external interview",
+      "status": "exact ID metadata checked",
+      "related_observation_file": "youtube-interview-observations-20261207.json"
+    },
+    {
+      "id": "tiktok-essay-2022",
+      "chapter": "ideas",
+      "date": "2022-11-10",
+      "existing_record": "DMG-117",
+      "url": "https://www.zman.co.il/350569/",
+      "publisher": "Zman Israel",
+      "type": "author opinion",
+      "status": "article source checked",
+      "note": "Author's views, not independently established research findings."
+    },
+    {
+      "id": "education-essay-2022",
+      "chapter": "ideas",
+      "date": "2022-11-27",
+      "existing_record": "DMG-118",
+      "url": "https://www.zman.co.il/352289/",
+      "publisher": "Zman Israel",
+      "type": "author opinion",
+      "status": "article read",
+      "note": "Discusses attention, digital social norms and education.",
+      "related": [
+        "attention-video-source"
+      ]
+    },
+    {
+      "id": "attention-video-source",
+      "chapter": "ideas",
+      "date": null,
+      "url": "https://www.tiktok.com/@igor_vepretski/video/7128498401364282625",
+      "publisher": "TikTok handle as cited by author",
+      "type": "linked video candidate",
+      "status": "link located in 2022 article; not opened",
+      "note": "Do not infer availability, ownership of current account, or metrics from the link."
+    },
+    {
+      "id": "mindset-2024",
+      "chapter": "social-action",
+      "date": "2024-01-02",
+      "existing_record": "youtube-verified-zx2JmfcHoL0",
+      "url": "https://www.youtube.com/watch?v=zx2JmfcHoL0",
+      "publisher": "Igor Vepretski",
+      "type": "owner-channel interview upload",
+      "status": "exact ID metadata checked",
+      "related_observation_file": "youtube-interview-observations-20261207.json"
+    },
+    {
+      "id": "optimist-2026",
+      "chapter": "ideas",
+      "date": "2026-09-22",
+      "existing_record": "press-optimist-20260922",
+      "url": "https://theoptimist.news/the-door-is-digital-the-change-is-human/",
+      "publisher": "The Optimist News",
+      "type": "external published written interview",
+      "status": "article read",
+      "note": "Written exchange supported by source material, not a verified field evaluation of StartOn. Describes emphasis on continuity, belonging and mentorship."
+    }
+  ]
+}

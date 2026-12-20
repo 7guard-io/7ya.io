@@ -77,7 +77,7 @@
     },
     {
       "name": "Academia",
-      "url": "https://igorvepretski.academia.edu/",
+      "url": "https://independentresearcher.academia.edu/vepretski",
       "handle": "Igor Vepretski"
     },
     {
@@ -614,11 +614,11 @@
       ]
     },
     {
-      "id": "facebook-mial-hohavim",
+      "id": "facebook-preschool-story-hohavim",
       "platform": "Facebook",
       "date": null,
       "kind": "external_syndication",
-      "title": "תחילת השבוע הגננת מתקשרת — מיאל",
+      "title": "תחילת השבוע הגננת מתקשרת",
       "summary": "סיפור הורי שהמשיך להפצה אצל אוהבים / Hohavim ומפיצים נוספים.",
       "url": "https://www.facebook.com/Hohavim/photos/894091596665017/",
       "metrics": {
@@ -812,12 +812,12 @@
       "owned": false
     },
     {
-      "id": "facebook-mial-statusim-2023",
+      "id": "facebook-preschool-story-statusim-2023",
       "platform": "Facebook",
       "date": "2023",
       "kind": "external_repost",
-      "title": "תחילת השבוע הגננת מתקשרת — מיאל",
-      "summary": "המקור החיצוני בסטטוסים מצייצים לסיפור מיאל, לפני שכפולים נוספים ברשת.",
+      "title": "תחילת השבוע הגננת מתקשרת",
+      "summary": "המקור החיצוני בסטטוסים מצייצים לסיפור ההורות, לפני שכפולים נוספים ברשת.",
       "url": "https://www.facebook.com/lan2lan.sta2sim/posts/pfbid02FW4Q9ZWvN8K1Q6vpSy9ndnDiXPYgRbEs59JC2XANo2dSnhufQJbxRVWoXzdkcfa9l",
       "metric_source": "Verified indexed public node",
       "theme": "impact fatherhood",
@@ -979,13 +979,13 @@
       "owned": true
     },
     {
-      "id": "facebook-mial-newsonline",
+      "id": "facebook-preschool-story-newsonline",
       "platform": "Facebook",
       "date": null,
       "kind": "external_syndication",
-      "title": "מיאל — עותק NewsOnlineIL",
-      "summary": "עותק נוסף בסיפור מיאל שממחיש propagation בין עמודים והמשך דיון ציבורי.",
-      "url": "https://www.facebook.com/NewsOnlineIL/posts/%D7%AA%D7%97%D7%99%D7%9C%D7%AA-%D7%A9%D7%91%D7%95%D7%A2-%D7%94%D7%92%D7%A0%D7%A0%D7%AA-%D7%9E%D7%AA%D7%A7%D7%A9%D7%A8%D7%AA-%D7%90%D7%A0%D7%99-%D7%9E%D7%91%D7%A7%D7%A9%D7%AA-%D7%A9%D7%AA%D7%92%D7%99%D7%A2-%D7%9C%D7%A7%D7%97%D7%AA-%D7%90%D7%AA-%D7%9E%D7%99%D7%90%D7%9C-%D7%94%D7%95%D7%90-%D7%9E%D7%A8%D7%91%D7%99%D7%A5-%D7%9C%D7%9B%D7%95%D7%9C%D7%9D-%D7%95%D7%A4%D7%A9%D7%95%D7%98-%D7%9E%D7%A1%D7%A8%D7%91-/646422547522809/",
+      "title": "הגננת מתקשרת — עותק NewsOnlineIL",
+      "summary": "עותק נוסף בסיפור ההורות שהופץ בין עמודים והמשך דיון ציבורי.",
+      "url": "https://www.facebook.com/NewsOnlineIL/posts/646422547522809/",
       "metrics": {
         "comments": 161,
         "shares": 131
@@ -1077,6 +1077,471 @@
       "theme": "archive analytics",
       "owned": true,
       "archive_only": true
+    },
+    {
+      "id": "instagram-pinned-20251024",
+      "platform": "Instagram",
+      "date": "2025-10-24",
+      "kind": "owner_reel",
+      "title": "Instagram · 24.10.2025",
+      "summary": "",
+      "url": "https://www.instagram.com/reel/DQMkhhJjA_f/",
+      "owned": true,
+      "theme": "impact",
+      "metrics": {
+        "plays": 133300,
+        "likes": 5900,
+        "comments": 67
+      },
+      "metric_source": "Historical public reel index (vidIQ; rounded plays and likes), 7YA master social scan",
+      "metric_as_of": "2026-09-30"
+    },
+    {
+      "id": "instagram-pinned-20250104",
+      "platform": "Instagram",
+      "date": "2025-01-04",
+      "kind": "owner_reel",
+      "title": "Instagram · 04.01.2025",
+      "summary": "",
+      "url": "https://www.instagram.com/reel/DEao4K9CT5w/",
+      "owned": true,
+      "theme": "impact",
+      "metrics": {
+        "plays": 14600,
+        "likes": 123,
+        "comments": 52
+      },
+      "metric_source": "Historical public reel index (vidIQ; rounded plays), 7YA master social scan",
+      "metric_as_of": "2026-09-30"
+    },
+    {
+      "id": "li-public-7007644424650297344",
+      "platform": "LinkedIn",
+      "date": "2022-12-11",
+      "kind": "owner_post",
+      "title": "מועמדות לוועדת הבחירות באוניברסיטה",
+      "summary": "פוסט על המעבר ממצע טכני לדגש על חיבור בין אנשים, והקשר לעשייה החברתית.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7007644424650297344/",
+      "owned": true,
+      "theme": "knowledge",
+      "featured": false,
+      "metrics": {
+        "reactions": 72,
+        "comments": 51
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "li-public-6966619706682159104",
+      "platform": "LinkedIn",
+      "date": "2022-08-20",
+      "kind": "owner_post",
+      "title": "מה למדתי על LinkedIn בתוך שישה ימים",
+      "summary": "תיעוד עצמי של התאמת תוכן לקהל מקצועי ולגיוס קשרים עבור StartOn. נתוני החשיפה המופיעים בגוף הפוסט הם דיווח עצמי היסטורי, לא מדידת הפוסט.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:6966619706682159104/",
+      "owned": true,
+      "theme": "knowledge starton",
+      "featured": false,
+      "metrics": {
+        "reactions": 42,
+        "comments": 42
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "li-public-6970732655428423680",
+      "platform": "LinkedIn",
+      "date": "2022-08-31",
+      "kind": "owner_post",
+      "title": "פיצחתי את הקוד להגשמת חלומות במציאות",
+      "summary": "החלטה לעבור מקריירה קיימת ליזמות חברתית; דוגמה אישית כעיקרון מנחה.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:6970732655428423680/",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "metrics": {
+        "comments": 28
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "li-public-7101517264306208768",
+      "platform": "LinkedIn",
+      "date": "2023-08-27",
+      "kind": "owner_post",
+      "title": "גם לכם יש ימי הסתגלות?",
+      "summary": "דיון על עצמאות, ביטחון והדרגתיות בחינוך; תגובות השוו בין כניסה למסגרת לבין כניסה לעבודה.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7101517264306208768/",
+      "owned": true,
+      "theme": "knowledge",
+      "featured": false,
+      "metrics": {
+        "reactions": 88,
+        "comments": 30
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "li-public-7090233897199792128",
+      "platform": "LinkedIn",
+      "date": "2023-07-27",
+      "kind": "owner_post",
+      "title": "הומור על מעבר לפתח תקווה",
+      "summary": "פוסט הומוריסטי שהוביל לחילופי בדיחות ותגובות בקהילה המקצועית.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7090233897199792128/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "reactions": 122,
+        "comments": 47
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "li-public-6977884403410563072",
+      "platform": "LinkedIn",
+      "date": "2022-09-20",
+      "kind": "external_syndication",
+      "title": "פוסט היכרות של נתי זרצקי על איגור ו־StartOn",
+      "summary": "פרסום חיצוני המציג מפגש עם מייסד StartOn. התגובות הן לפרסום של נתי, לא לחשבון איגור.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:6977884403410563072/",
+      "owned": false,
+      "theme": "starton external",
+      "featured": false,
+      "metrics": {
+        "reactions": 192,
+        "comments": 126
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Natan Zaretsky"
+    },
+    {
+      "id": "li-public-7031536948498378752",
+      "platform": "LinkedIn",
+      "date": "2023-02-15",
+      "kind": "owner_post",
+      "title": "דיון על הגבול בין פוליטיקה לרשת מקצועית",
+      "summary": "שאלה היסטורית על תוכן פוליטי בלינקדאין; חלק מהתגובות טענו שכלכלה ועסקים קשורים למדיניות.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7031536948498378752/",
+      "owned": true,
+      "theme": "knowledge",
+      "featured": false,
+      "metrics": {
+        "reactions": 106,
+        "comments": 64
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "press-optimist-20260922",
+      "platform": "Press",
+      "date": "2026-09-22",
+      "kind": "external_syndication",
+      "title": "The Door Is Digital, The Change Is Human",
+      "summary": "Tanusha Narula interviewed Igor in writing about StartOn's shift from technology hubs toward sustained mentorship and belonging.",
+      "url": "https://theoptimist.news/the-door-is-digital-the-change-is-human/",
+      "image": "https://theoptimist.news/wp-content/uploads/2026/09/TON-4.jpg",
+      "owned": false,
+      "theme": "starton press",
+      "source_note": "The Optimist News · Tanusha Narula",
+      "featured": false
+    },
+    {
+      "id": "podomatic-minds-20240122",
+      "platform": "Podcast",
+      "date": "2024-01-22",
+      "kind": "external_syndication",
+      "title": "מוחות בתנועה — מנוער בסיכון למנהיגות מעוררת השראה בחינוך",
+      "summary": "פרק 18, שיחה על נוער בסיכון ומנהיגות בחינוך; משך 1:14:12 כפי שמוצג בדף המקור.",
+      "url": "https://www.podomatic.com/podcasts/learningc2023/episodes/2024-01-22T23_00_00-08_00",
+      "image": "https://assets.podomatic.net/ts/4a/3e/51/learningc2023/240x240_16748531.jpg",
+      "owned": false,
+      "theme": "starton podcast",
+      "source_note": "מוחות בתנועה · אדר ואדיר",
+      "featured": false
+    },
+    {
+      "id": "ig-public-DfoLs0SsWwL",
+      "platform": "Instagram",
+      "date": "2026-11-12",
+      "kind": "owner_post",
+      "title": "reading top English comments only",
+      "url": "https://www.instagram.com/reel/DfoLs0SsWwL/",
+      "owned": true,
+      "theme": "creator audience",
+      "featured": false,
+      "metrics": {
+        "plays": 4189,
+        "likes": 40,
+        "comments": 10
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DfdIe_gA3sR",
+      "platform": "Instagram",
+      "date": "2026-11-07",
+      "kind": "owner_post",
+      "title": "reading only English comments",
+      "url": "https://www.instagram.com/reel/DfdIe_gA3sR/",
+      "owned": true,
+      "theme": "creator audience",
+      "featured": false,
+      "metrics": {
+        "plays": 2306,
+        "likes": 10,
+        "comments": 9
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-Df6R0B_gAf8",
+      "platform": "Instagram",
+      "date": "2026-11-19",
+      "kind": "owner_post",
+      "title": "muzar",
+      "url": "https://www.instagram.com/reel/Df6R0B_gAf8/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 3073,
+        "likes": 42,
+        "comments": 2
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DfZteNqAR1n",
+      "platform": "Instagram",
+      "date": "2026-11-06",
+      "kind": "owner_post",
+      "title": "dance · trap",
+      "url": "https://www.instagram.com/reel/DfZteNqAR1n/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 2489,
+        "likes": 2,
+        "comments": 0
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DgHYVMmgbuz",
+      "platform": "Instagram",
+      "date": "2026-11-24",
+      "kind": "owner_post",
+      "title": "תייג חשבת זה אתה",
+      "url": "https://www.instagram.com/reel/DgHYVMmgbuz/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 16375,
+        "likes": 202,
+        "comments": 10
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "ig-public-DbqUcI1Mwj9",
+      "platform": "Instagram",
+      "date": "2026-08-05",
+      "kind": "owner_post",
+      "title": "idiNa",
+      "url": "https://www.instagram.com/reel/DbqUcI1Mwj9/",
+      "owned": true,
+      "theme": "creation",
+      "featured": false,
+      "metrics": {
+        "plays": 2234,
+        "likes": 4,
+        "comments": 2
+      },
+      "metric_source": "Instagram public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "li-public-7310318568649150464",
+      "platform": "LinkedIn",
+      "date": "2025-03-25",
+      "kind": "owner_post",
+      "title": "ה־Self הרזוננטי: השלכות של הדרה דיגיטלית",
+      "summary": "הצגת מסגרת תאורטית עצמאית על זהות מתבגרים ותוכן קצר. הפוסט מתאר הצעת מחקר, לא ממצאים שעברו ביקורת עמיתים.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7310318568649150464/",
+      "owned": true,
+      "theme": "knowledge",
+      "featured": false,
+      "metrics": {
+        "reactions": 9,
+        "comments": 2
+      },
+      "metric_source": "LinkedIn public post via Firecrawl",
+      "metric_as_of": "2026-12-06",
+      "source_note": "Igor Vepretski"
+    },
+    {
+      "id": "ig-public-C-Is_PmMEZB",
+      "platform": "Instagram",
+      "date": "2024-08-01",
+      "kind": "owner_post",
+      "title": "גובה והשפעתו על יחסים זוגיים",
+      "url": "https://www.instagram.com/reel/C-Is_PmMEZB/",
+      "owned": true,
+      "theme": "creation humor relationships",
+      "featured": true,
+      "metrics": {
+        "plays": 1200000,
+        "likes": 30700,
+        "comments": 1400
+      },
+      "metric_source": "vidIQ public Instagram reel listing · rounded counts (1.2M / 30.7K / 1.4K); playback not checked",
+      "metric_as_of": "2026-12-07",
+      "source_note": "@igor.vepretski"
+    },
+    {
+      "id": "li-public-7016706339124965377",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "עבודה קשה, התמדה ואנשים",
+      "summary": "פרסום על קורס שיווק דיגיטלי והזדמנות מקצועית עם Jolt בתחילת 2023.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7016706339124965377/",
+      "owned": true,
+      "theme": "knowledge career",
+      "featured": false,
+      "source_note": "Public LinkedIn post indexed by web search; not a live metric observation"
+    },
+    {
+      "id": "li-public-7296848193462394880",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "StartOn — קול לנוער",
+      "summary": "פרסום היסטורי על גיוס להקמת חדר פודקאסט לנוער בג׳סי כהן; אין כאן קביעה שהגיוס עדיין פעיל.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7296848193462394880/",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "source_note": "Public LinkedIn post indexed by web search"
+    },
+    {
+      "id": "li-public-7155454127370600448",
+      "platform": "LinkedIn",
+      "kind": "external_creator_appearance",
+      "title": "מוחות בתנועה — פרק 18: פרסום המארחים",
+      "summary": "פרסום של הפודקאסט על אירוח בנושא נוער בסיכון ו־StartOn.",
+      "url": "https://www.linkedin.com/posts/minds-in-motion-podcast-%D7%9E%D7%95%D7%97%D7%95%D7%AA-%D7%91%D7%AA%D7%A0%D7%95%D7%A2%D7%94-%D7%94%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98_%D7%97%D7%91%D7%A8%D7%99%D7%9D-%D7%99%D7%A7%D7%A8%D7%99%D7%9D-%D7%91%D7%A8%D7%95%D7%9B%D7%99%D7%9D-%D7%94%D7%91%D7%90%D7%99%D7%9D-%D7%9C%D7%A4%D7%A8%D7%A7-18-%D7%91%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98-activity-7155454127370600448-Iye1",
+      "owned": false,
+      "theme": "voice",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-public-7197552505034010625",
+      "platform": "LinkedIn",
+      "kind": "owner_video",
+      "title": "שלוש שנים בדרך ל־StartOn",
+      "summary": "סרטון ועדכון היסטורי על תהליך פיתוח מרכז נוער ובקשת שותפים טכנולוגיים.",
+      "url": "https://www.linkedin.com/posts/vepretski_%D7%90%D7%99-%D7%A9%D7%9D-%D7%9C%D7%A4%D7%A0%D7%99%D7%99-3-%D7%A9%D7%A0%D7%99%D7%9D-%D7%A2%D7%96%D7%91%D7%AA%D7%99-%D7%94%D7%9B%D7%95%D7%9C-%D7%95%D7%99%D7%A6%D7%90%D7%AA%D7%99-%D7%9C%D7%9E%D7%A1%D7%A2-activity-7197552505034010625-MmXU",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-public-7077193146585014272",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "מקריירה ביטחונית לשיווק דיגיטלי",
+      "summary": "פרסום אישי על בניית תשתית שיווק, יצירת תוכן והכשרה ב־Jolt; תגובות זמינות במקור.",
+      "url": "https://www.linkedin.com/posts/vepretski_digitalmarketing-contentmarketingstrategy-activity-7077193146585014272-FHoC",
+      "owned": true,
+      "theme": "now",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-public-7145689710412156928",
+      "platform": "LinkedIn",
+      "kind": "owner_post",
+      "title": "בקשת שותפות ל־StartOn",
+      "summary": "פנייה היסטורית לקהילה המקצועית לתמיכה במיזם.",
+      "url": "https://www.linkedin.com/posts/vepretski_%D7%91%D7%91%D7%A7%D7%A9%D7%94-%D7%AA%D7%A2%D7%96%D7%A8%D7%95-%D7%9C%D7%99-%D7%91%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98-%D7%94%D7%97%D7%A9%D7%95%D7%91-%D7%94%D7%96%D7%94-starton-activity-7145689710412156928-zR4W",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-newsletter-6995484076883234816",
+      "platform": "LinkedIn",
+      "kind": "public_surface",
+      "title": "טור דעה אחרת — ניוזלטר",
+      "summary": "עמוד הניוזלטר המקורי בלינקדאין.",
+      "url": "https://www.linkedin.com/newsletters/%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-%D7%98%D7%95%D7%A8-%D7%93%D7%A2%D7%94-%D7%90%D7%97%D7%A8%D7%AA-6995484076883234816",
+      "owned": true,
+      "theme": "research",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-article-starton-20240518",
+      "platform": "LinkedIn",
+      "date": "2024-05-18",
+      "kind": "owner_post",
+      "title": "StartOn — הדרך לשותפות טכנולוגית",
+      "summary": "מאמר אישי על התקדמות התכנון והצורך בשותפים, לא עדות להשלמת המרכז.",
+      "url": "https://www.linkedin.com/pulse/%D7%A0%D7%A9%D7%90%D7%A8-%D7%A8%D7%A7-%D7%93%D7%91%D7%A8-%D7%90%D7%97%D7%93-%D7%9C%D7%94%D7%92%D7%A9%D7%9E%D7%AA-%D7%94%D7%97%D7%9C%D7%95%D7%9D-%D7%96%D7%A7%D7%95%D7%A7%D7%99%D7%9D-%D7%9C%D7%97%D7%91%D7%A8%D7%AA-%D7%98%D7%9B%D7%A0%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94-%D7%9C%D7%9E%D7%AA%D7%9F-vepretski-mo1uf",
+      "owned": true,
+      "theme": "starton",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+    },
+    {
+      "id": "li-article-education-20221208",
+      "platform": "LinkedIn",
+      "date": "2022-12-08",
+      "kind": "owner_post",
+      "title": "כללי המשחק השתנו - חינוך בעידן המודרני",
+      "summary": "טור דעה על חינוך, נורמות חברתיות, תשומת לב ברשתות ותפקידם של מודלים לחיקוי לנוער.",
+      "url": "https://www.linkedin.com/pulse/%D7%9B%D7%9C%D7%9C%D7%99-%D7%94%D7%9E%D7%A9%D7%97%D7%A7-%D7%94%D7%A9%D7%AA%D7%A0%D7%95-%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%91%D7%A2%D7%99%D7%93%D7%9F-%D7%94%D7%9E%D7%95%D7%93%D7%A8%D7%A0%D7%99-%D7%90%D7%99%D7%92%D7%95%D7%A8-%D7%95%D7%A4%D7%A8%D7%A6%D7%A7%D7%99-igor-vepretski",
+      "owned": true,
+      "theme": "research",
+      "featured": false,
+      "archive_only": false,
+      "source_note": "LinkedIn author article inspected via public cached page on 2026-12-13; page identifies author and date. Cached counters: 38 reactions, 30 comments, snapshot date unknown; not live. No new visual asset verified. Separate publication surface for existing Zman Israel editorial DMG-118, not an independent work."
     }
   ],
   "source_notes": {
@@ -1086,6 +1551,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 54,
-  "total_record_count": 59
+  "public_projection_count": 82,
+  "total_record_count": 87
 }

@@ -1,0 +1,30 @@
+/* V3: one primitive palette; semantic mappings for the public home only.
+   Private Command is not enabled by this public stylesheet. */
+:root {
+  --7ya-obsidian: #0B1015;
+  --7ya-elevated: #121921;
+  --7ya-olive: #35443B;
+  --7ya-signal: #32C9C3;
+  --7ya-gold: #D3A461;
+  --7ya-human: #F1EEE6;
+  --7ya-muted: #B9B9AF;
+  --7ya-editorial-rust: #833D2A;
+  --7ya-editorial-rule: #D8CFC0;
+  --7ya-cinema-olive-ink: #97A88D;
+}
+[data-surface="cinema"] {
+  --ya-surface: var(--7ya-obsidian);
+  --ya-ink: var(--7ya-human);
+  --ya-accent-olive: var(--7ya-cinema-olive-ink);
+  --ya-accent-bronze: var(--7ya-gold);
+  --ya-focus: var(--7ya-signal);
+  color-scheme: dark;
+}
+[data-surface="editorial"],
+body.home-page :is(.ya-atlas,.recording-edition) {
+  --ya-surface: var(--7ya-human);
+  --ya-ink: var(--7ya-obsidian);
+  --ya-accent-olive: var(--7ya-olive);
+  --ya-accent-bronze: var(--7ya-editorial-rust);
+  --ya-focus: var(--7ya-editorial-rust);
+}

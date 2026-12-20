@@ -1,0 +1,35 @@
+#story .chapter-source {
+  display:grid;
+  grid-template-columns:minmax(0, 8.5rem) minmax(0, 1fr);
+  align-items:center;
+  gap:.75rem;
+  min-block-size:48px;
+  padding:.55rem .7rem;
+  border:1px solid currentColor;
+  border-radius:.5rem;
+  text-decoration:none;
+  line-height:1.4;
+  align-self:center;
+  color:inherit;
+  overflow-wrap:anywhere;
+}
+#story .chapter-source--text {grid-template-columns:minmax(0,1fr)}
+#story .chapter-source img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.3rem}
+#story .chapter-source small {display:block;margin-block-end:.2rem}
+#story .chapter-source strong {font-size:clamp(.86rem,2vw,1.02rem)}
+#story .chapter-source:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:760px) {
+  #story .chapter-source {grid-template-columns:minmax(0,6rem) minmax(0,1fr);grid-column:1/-1}
+  #story .chapter-source--text {grid-template-columns:minmax(0,1fr)}
+}
+/* Replace the old reserved-height image panels with compact rows. */
+#story .chapter {min-block-size:0;padding-block:clamp(1.5rem,4vw,3rem)}
+@media(min-width:761px) {
+  #story .chapter {grid-template-columns:3.75rem minmax(0,1fr) minmax(0,.7fr)}
+  #story .chapter .chapter-copy {grid-column:2;grid-row:1}
+  #story .chapter .chapter-source {grid-column:3;grid-row:1}
+  #story .chapter:nth-child(3) .chapter-copy {grid-column:2/-1}
+}
+@media(max-width:760px) {
+  #story .chapter .chapter-source {margin-block-start:.9rem}
+}

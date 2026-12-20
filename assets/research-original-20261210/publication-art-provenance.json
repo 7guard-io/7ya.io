@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "file": "strategic-sedation-release.jpg",
+      "archive_date": "2026-01-03",
+      "sha256": "0f4e3fe82b0f88d6e195fab178191f605ebd2366f23d3b427d332cd54697a127",
+      "git_blob": "3a336abf6778bc76d0bf5f811102798459817086",
+      "kind": "archived publication graphic; no documentary portrait"
+    },
+    {
+      "file": "strategic-sedation-manuscript.jpg",
+      "archive_date": "2026-01-03",
+      "sha256": "b462a91e75236843e66e59769b51357b30f4222f520e2f4e01237f134e2c2432",
+      "git_blob": "a1e581e2d11b08602bb4ce4c61159547f10a1fca",
+      "kind": "archived publication graphic; no documentary portrait"
+    },
+    {
+      "file": "resonant-self-cover.jpg",
+      "archive_date": "2025-03-26",
+      "sha256": "32ecdc788438023ebd9e8db37971b6e410645ed41ad9a281e52254f1c2722e0a",
+      "git_blob": "d0cca1cd523df922df2a047be5e38b60bda9b107",
+      "kind": "archived publication graphic; no documentary portrait"
+    }
+  ],
+  "notes": "From author post archives. Portrait-based graphics withheld pending original-photo verification; no family imagery."
+}

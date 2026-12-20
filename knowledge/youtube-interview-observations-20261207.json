@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-07",
+  "policy": "Append-only supplemental observations. Four already indexed publications, not four newly discovered videos. Preserve historical counters and original publisher attribution. No downloaded media or copied full captions. No playback or thumbnail rendering claim.",
+  "records": [
+    {
+      "id": "ASlpxqylMSg",
+      "existing_record": "DMG-026",
+      "title": "מנפצי תקרות הזכוכית פרק #18 - איגור ופרצקי (מוביל נוער בסיכון)",
+      "publisher": "Shahar Kaikov",
+      "channel_id": "UC_y7ZbnRP8QIH_F8T31H4eQ",
+      "published_at": "2022-09-06T14:58:57Z",
+      "owned": false,
+      "duration": "PT1H31M26S",
+      "metrics": {
+        "views": 564,
+        "likes": 10,
+        "comments": 3
+      },
+      "summary": "תיאור המפרסם: המסע האישי, התמודדות עם סביבה קשה ויוזמה טכנולוגית לנוער בסיכון.",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ASlpxqylMSg",
+      "thumbnail": "https://i.ytimg.com/vi/ASlpxqylMSg/maxresdefault.jpg",
+      "metric_as_of": "2026-12-07",
+      "metric_source": "vidIQ public YouTube video metadata by exact video ID",
+      "verification": {
+        "checked_at": "2026-12-07",
+        "method": "public video metadata returned by exact ID; title, publisher, description and original thumbnail reference returned",
+        "playback": "not tested",
+        "thumbnail_render": "not tested",
+        "full_video_inspected": false
+      },
+      "public_projection": "pending release and media verification"
+    },
+    {
+      "id": "fZklLCu7jKc",
+      "existing_record": "DMG-027",
+      "title": "פודקאסט מנפצי תקרות הזכוכית פרק #54 - תלמדו להפגין נכון (שחר קאיקוב | איגור ופרצקי)",
+      "publisher": "Shahar Kaikov",
+      "channel_id": "UC_y7ZbnRP8QIH_F8T31H4eQ",
+      "published_at": "2023-09-30T21:59:02Z",
+      "owned": false,
+      "duration": "PT1H9M6S",
+      "metrics": {
+        "views": 185,
+        "likes": 7,
+        "comments": 4
+      },
+      "summary": "תיאור המפרסם: יזמות חברתית, בירוקרטיה, מחאה וקידום נוער בסיכון.",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=fZklLCu7jKc",
+      "thumbnail": "https://i.ytimg.com/vi/fZklLCu7jKc/maxresdefault.jpg",
+      "metric_as_of": "2026-12-07",
+      "metric_source": "vidIQ public YouTube video metadata by exact video ID",
+      "verification": {
+        "checked_at": "2026-12-07",
+        "method": "public video metadata returned by exact ID; title, publisher, description and original thumbnail reference returned",
+        "playback": "not tested",
+        "thumbnail_render": "not tested",
+        "full_video_inspected": false
+      },
+      "public_projection": "pending release and media verification"
+    },
+    {
+      "id": "zx2JmfcHoL0",
+      "existing_record": "youtube-verified-zx2JmfcHoL0",
+      "title": "איגור ופרצקי ושלומי חסטר בפדקאסט ”מיינדסט”",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "channel_id": "UCyxk2AupRjm7KQ5EeWrV1Fw",
+      "published_at": "2024-01-02T10:55:01Z",
+      "owned": true,
+      "duration": "PT1H9M11S",
+      "metrics": {
+        "views": 31,
+        "likes": 1,
+        "comments": 0
+      },
+      "summary": "תיאור הפרסום: ילדות בג׳סי כהן, שינוי תפיסתי, שירות ויזמות חברתית. מצוין מקור Podbean.",
+      "related_source": "https://www.podbean.com/eau/pb-teere-153be44",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=zx2JmfcHoL0",
+      "thumbnail": "https://i.ytimg.com/vi/zx2JmfcHoL0/maxresdefault.jpg",
+      "metric_as_of": "2026-12-07",
+      "metric_source": "vidIQ public YouTube video metadata by exact video ID",
+      "verification": {
+        "checked_at": "2026-12-07",
+        "method": "public video metadata returned by exact ID; title, publisher, description and original thumbnail reference returned",
+        "playback": "not tested",
+        "thumbnail_render": "not tested",
+        "full_video_inspected": false
+      },
+      "public_projection": "pending release and media verification"
+    },
+    {
+      "id": "qOt4MSs7aOg",
+      "existing_record": "DMG-292",
+      "title": "איגור ופרצקי - מנער בסיכון לקרימינולוג ויזם חברתי 🚀@MindInMotion2023",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "channel_id": "UCyxk2AupRjm7KQ5EeWrV1Fw",
+      "published_at": "2024-01-01T22:28:31Z",
+      "owned": true,
+      "duration": "PT1H14M13S",
+      "metrics": {
+        "views": 77,
+        "likes": 1,
+        "comments": 0
+      },
+      "summary": "תיאור הפרסום: ילדות, השתלבות במערכות, שינוי תפיסתי ו-StartOn. ייתכן קשר תוכני לפרסום מיינדסט; לא נבדקה זהות ההקלטות.",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=qOt4MSs7aOg",
+      "thumbnail": "https://i.ytimg.com/vi/qOt4MSs7aOg/maxresdefault.jpg",
+      "metric_as_of": "2026-12-07",
+      "metric_source": "vidIQ public YouTube video metadata by exact video ID",
+      "verification": {
+        "checked_at": "2026-12-07",
+        "method": "public video metadata returned by exact ID; title, publisher, description and original thumbnail reference returned",
+        "playback": "not tested",
+        "thumbnail_render": "not tested",
+        "full_video_inspected": false
+      },
+      "public_projection": "pending release and media verification"
+    }
+  ]
+}

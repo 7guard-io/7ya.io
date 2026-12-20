@@ -1,0 +1,129 @@
+/* MagicPath editorial direction: scoped to existing homepage content, no data overrides. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] {
+  --m-paper:#f2efe8;--m-ink:#19231f;--m-olive:#577047;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:stretch!important;gap:0!important;padding:0!important;
+  min-height:0!important;background:var(--m-paper)!important;color:var(--m-ink)!important;
+  border:1px solid #d5d3ca!important;border-radius:0!important;overflow:hidden;
+}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy {grid-column:1!important;grid-row:1!important;order:0!important;align-self:center!important;padding:clamp(24px,5vw,76px)!important;max-width:none!important;min-width:0}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .eyebrow {color:#49633e!important;font:700 12px/1.5 Arial,sans-serif!important;letter-spacing:.08em}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] h1 {color:var(--m-ink)!important;font:900 clamp(42px,6.3vw,96px)/1.04 Arial,sans-serif!important;letter-spacing:-.045em!important;overflow-wrap:anywhere;margin:16px 0 20px!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .lead {color:#425047!important;font-size:clamp(16px,1.5vw,20px)!important;line-height:1.65!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .lead strong {color:var(--m-olive)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions {gap:8px!important;margin-top:22px!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions .btn {border:1px solid #829181!important;color:var(--m-ink)!important;background:transparent!important;min-height:44px!important;border-radius:3px!important;font-size:14px!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions .btn.primary {background:var(--m-ink)!important;color:#fff!important;border-color:var(--m-ink)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .source-note {color:#536256!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait {grid-column:2!important;grid-row:1!important;order:0!important;position:relative!important;max-width:none!important;align-self:stretch!important;width:100%!important;margin:0!important;overflow:hidden;aspect-ratio:auto!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img {width:100%!important;height:100%!important;min-height:450px!important;max-height:650px!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 35%!important;filter:none!important;border:0!important;display:block}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait figcaption {position:absolute!important;inset:auto 0 0!important;padding:32px 18px 14px!important;background:linear-gradient(transparent,rgba(0,0,0,.78))!important;color:white!important;display:flex!important;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait figcaption small {color:white!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-index,html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .scroll-cue {display:none!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] :focus-visible {outline:3px solid #577047;outline-offset:3px}
+body.home-page .personal-moments .mosaic-tools {display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0}
+body.home-page .mosaic-tools input {min-height:44px;padding:8px 14px;max-width:100%;width:min(100%,320px);font:inherit;color:#19231f;background:#f2efe8;border:1px solid #829181;border-radius:3px}
+body.home-page .mosaic-tools output {font-size:13px;color:inherit}
+body.home-page .personal-moments-grid .personal-moment[hidden] {display:none!important}
+body.home-page .personal-moments-grid.is-filtered .personal-moment {grid-column:auto!important;grid-row:auto!important}
+@media(max-width:760px) {
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] {grid-template-columns:minmax(0,1fr)!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy {grid-column:1!important;grid-row:2!important;padding:24px 20px!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait {grid-column:1!important;grid-row:1!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img {min-height:0!important;height:clamp(260px,48svh,440px)!important;max-height:none!important;object-position:center 35%!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] h1 {font-size:clamp(37px,10vw,66px)!important}
+}
+/* Preserve the editorial direction after the build injects its compact mobile layout. */
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy {display:flex!important;flex-direction:column;align-items:flex-start;text-align:start;justify-content:center}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .mobile-home-intro {color:#425047!important;grid-area:auto!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-bio {color:#425047!important;grid-area:auto!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-bio summary {color:#425047!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions {grid-area:auto!important;width:auto!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy h1 {grid-area:auto!important;color:#19231f!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait {justify-self:stretch!important}
+@media(max-width:760px){
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] {grid-template-rows:auto auto!important;align-items:stretch!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .eyebrow {display:block!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy .source-note {display:block!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait {grid-area:1/1!important;max-width:none!important}
+html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy {grid-area:2/1!important}
+}
+
+/* Continue the personal editorial language into the first, source-linked mosaic. */
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-search {margin:0 0 .8rem}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-search input {box-sizing:border-box;width:min(100%,36rem);min-height:48px;padding:.75rem 1rem;border:1px solid #9da992;border-radius:4px;background:#f2efe8;color:#19231f;font:inherit}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card {background:#f2efe8;border-color:#d5d3ca;color:#19231f;border-radius:4px}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-cover {color:#19231f!important}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-caption small {color:#49633e;font-weight:650}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-caption h3 {color:#19231f;font-family:Arial,sans-serif;line-height:1.35}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-actions a {color:#425047!important}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-actions button {background:#19231f;color:#fff}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-filters button[aria-pressed="true"] {background:#f2efe8;color:#19231f;border-color:#f2efe8}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card[hidden] {display:none!important}
+html[data-7ya-locale] body.home-page #mixed-life-mosaic .mixed-life-card:focus-within {outline:2px solid #9cba82;outline-offset:2px}
+
+/* Total Reality: preserve the face and expose the archive in the first mobile screen. */
+@media(max-width:760px){
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .portrait img{height:clamp(220px,35svh,310px)!important;object-position:center 35%!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .hero-copy{padding:20px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] h1{font-size:clamp(36px,9vw,48px)!important;margin:8px 0 10px!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .lead{font-size:16px!important;line-height:1.5!important}
+ html[data-7ya-locale] body.home-page #home.hero[data-first-fold-life] .actions{margin-top:12px!important}
+}
+body.home-page #mixed-life-mosaic .mixed-life-actions a{display:inline-flex;align-items:center;min-height:44px}
+body.home-page #mixed-life-mosaic :focus-visible{outline:3px solid #77995c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.home-page #mixed-life-mosaic *{animation:none!important;transition:none!important}}
+
+/* Light editorial surface: retain readable controls in light and dark contexts. */
+body.home-page #mixed-life-mosaic .mosaic-discovery a{background:#f2efe8!important;color:#19231f!important;border-color:#829181!important;min-height:44px}
+body.home-page #mixed-life-mosaic .mixed-life-search input::placeholder{color:#586359;opacity:1}
+body.home-page #mixed-life-mosaic .mixed-life-count{color:#536256;background:#f2efe8;padding:.25rem .5rem;border-radius:3px;width:fit-content}
+body.home-page #mixed-life-mosaic .mixed-life-filters button[aria-pressed=true]{outline:2px solid #577047;outline-offset:2px}
+body.home-page #mixed-life-mosaic .mosaic-load-more{display:block;margin:1.25rem auto;min-height:48px;padding:.7rem 1.8rem;background:#19231f;color:#fff;border:1px solid #829181;border-radius:4px;font:inherit;cursor:pointer}
+body.home-page #mixed-life-mosaic .mosaic-load-more[hidden]{display:none!important}
+
+/* Living Public Record — recovered editorial source-grid rhythm.
+   Keep the existing source links; photographs and captions are separate reading surfaces. */
+html[data-7ya-locale] body.home-page #personal-moments {background:#f2efe8!important;color:#19231f!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moments-head h2,
+html[data-7ya-locale] body.home-page #personal-moments .personal-moments-head h2 em {color:#19231f!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moments-head p,
+html[data-7ya-locale] body.home-page #personal-moments .personal-moments-foot,
+html[data-7ya-locale] body.home-page #personal-moments .personal-moments-foot a {color:#425047!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moments-grid {grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:clamp(10px,1.5vw,18px)!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(n) {
+  display:flex!important;flex-direction:column;grid-column:span 2!important;grid-row:auto!important;
+  aspect-ratio:auto!important;min-height:0!important;height:auto!important;align-self:stretch;
+  background:#fcfaf4!important;border:1px solid #b9b9ac;border-radius:4px;text-decoration:none;overflow:hidden!important;
+}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:first-child {grid-column:span 4!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(6),
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(7) {grid-column:span 3!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment::after {display:none!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment img {
+  position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/5;
+  object-fit:cover!important;object-position:center;flex-shrink:0;display:block!important;
+  background:#22231f;filter:none!important;transition:filter .2s ease;
+}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:first-child img {aspect-ratio:8/5}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(6) img,
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(7) img {aspect-ratio:4/3}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment span {position:static!important;inset:auto!important;display:grid!important;gap:6px;padding:clamp(10px,1.5vw,20px);background:#fcfaf4!important;color:#19231f!important}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment small {color:#49633e!important;font-size:12px;line-height:1.35}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment b {color:#19231f!important;font-size:clamp(15px,1.6vw,24px);line-height:1.3}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment:focus-visible {outline:3px solid #49633e;outline-offset:3px}
+html[data-7ya-locale] body.home-page #personal-moments .personal-moment[hidden] {display:none!important}
+html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-moment:nth-child(n) {grid-column:span 2!important}
+html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-moment img {aspect-ratio:4/5}
+@media(max-width:760px){
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moments-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(n) {grid-column:span 1!important}
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:first-child,
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(6) {grid-column:span 2!important}
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(n) img {aspect-ratio:4/5}
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:first-child img,
+ html[data-7ya-locale] body.home-page #personal-moments .personal-moment:nth-child(6) img {aspect-ratio:16/10}
+ html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-moment:nth-child(n) {grid-column:span 1!important}
+ html[data-7ya-locale] body.home-page #personal-moments .is-filtered .personal-moment img {aspect-ratio:4/5}
+}
+@media(prefers-reduced-motion:reduce){html[data-7ya-locale] body.home-page #personal-moments .personal-moment img {transition:none}}

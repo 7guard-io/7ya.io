@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "release": "IGOR_LIFE_JOURNEY_MEDIA_2026-12-03",
+  "repository": "7guard-io/7ya.io",
+  "branch": "main",
+  "source_commit": "8ebd737b6ff45cf2fb3a726df86afe8f1aa551f7",
+  "change": "Four-language chronological biography plus six embedded original YouTube videos: first-person story, police-service account, Channel 13 coverage, StartOn, BIZZI music video, and public advocacy footage.",
+  "verification": {
+    "qa_426_home": "PASS",
+    "media_integrity": "PASS",
+    "typecheck": "PASS",
+    "unit_tests": "PASS: 40",
+    "chat_source_tests": "PASS: 25",
+    "static_artifact": "PASS: 286 verified files",
+    "cloudflare_artifact": "PASS: 287 files, 4.80 MiB",
+    "canonical_route_verification": "PASS: 27 routes",
+    "visual_browser_acceptance": "NOT_CONFIRMED"
+  },
+  "deployment": {
+    "provider": "Cloudflare Pages",
+    "project": "7ya-io",
+    "state": "PENDING_PROVIDER_CONFIRMATION",
+    "expected_deploy_meta_source_commit": "8ebd737b6ff45cf2fb3a726df86afe8f1aa551f7"
+  }
+}

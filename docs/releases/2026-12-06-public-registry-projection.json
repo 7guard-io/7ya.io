@@ -1,0 +1,10 @@
+{
+  "release": "2026-12-06-public-registry-projection",
+  "base_commit": "43f3156e2a5c34c7f1bf963c4f523d2c1be4baf1",
+  "scope": "Build-only public registry projection; original source registries and media unchanged",
+  "behavior": "Do not copy raw master/social registries into dist. Emit approved display fields for eligible source-linked rows before downstream renderers run. Recompute public counts.",
+  "public_rows": {"master": 254, "social": 56},
+  "validation": ["release:gate PASS", "public projection injection and non-mutation tests PASS", "artifact registry equality to source-derived projection PASS", "291 text files scanned against 185 excluded identifiers: zero matches", "Chromium mobile influence pages in he/en/ru/ar: 60 initial archive cards, filtered registry fetches and zero pageerrors"],
+  "limits": "Not a privacy certification. Does not remove existing public Git history or caches, classify arbitrary new narrative text, or inspect binary/Worker contents. Hosted preview and production acceptance remain separate.",
+  "rollback": "Revert the projection commit; doing so restores raw registry publication and must not be promoted without reviewing that consequence. Prefer restoring the previous verified deployment while investigating."
+}

@@ -77,3 +77,16 @@
   .program-grid article{min-height:380px}
   .impact-lab p{min-height:auto}
 }
+
+/* High-contrast legibility on dark surfaces and safe clearance for floating widgets */
+.workspace,.chat-shell,.chat-log,.message,.composer{color:#f8f5ee}
+.message p,.igor-note p,.igor-note li,.privacy span,.journey-intro p{color:#ebe6dc}
+.composer label{color:#fffaf0}
+.composer textarea{color:#fffaf0;background:#0d0d0b;border-color:rgba(255,255,255,.26)}
+.composer textarea::placeholder{color:#b8b2a6;opacity:1}
+.mode-group button{color:#e2ddd3;border-color:rgba(255,255,255,.24)}
+.mode-group button.active{background:#f1eadc;color:#111}
+footer{padding-bottom:84px;color:#2c2924}
+footer b{color:#151513}
+footer span{color:#3f3b34}
+

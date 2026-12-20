@@ -1,0 +1,51 @@
+/* Preview plus a real source, even when a third-party player is unavailable. */
+.seven-media-facade{min-width:0;width:100%;border:1px solid #586351;border-radius:8px;background:#1d261b;color:#f4f1e8;padding:12px;text-align:start}
+.seven-media-facade [hidden]{display:none!important}
+.seven-media-summary{display:grid;gap:8px;align-items:center}
+.seven-media-has-poster .seven-media-summary{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.seven-media-summary img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.seven-media-text{min-width:0;display:grid;gap:5px;font:600 .93rem/1.35 system-ui;overflow-wrap:anywhere}
+.seven-media-text b{color:#bbed91;font-size:.79rem}
+.seven-media-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-block-start:8px}
+.seven-media-facade .seven-media-actions :is(a,button){color:#ecf9db;display:inline-flex;align-items:center;min-height:44px;margin:0;max-width:100%;font:650 .88rem/1.35 system-ui;text-align:start}
+.seven-media-facade .seven-media-actions a{text-decoration:underline;text-underline-offset:3px}
+.seven-media-facade .seven-media-actions button{background:#303e2a;border:1px solid #849477;border-radius:4px;padding:6px 10px;cursor:pointer}
+.seven-media-facade :focus-visible{outline:2px solid #bbed91;outline-offset:2px}
+.seven-media-slot{margin-block-start:8px}
+.seven-media-facade .seven-media-slot iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;border:0;margin:0;max-width:none}
+.seven-media-facade[data-seven-provider="Spotify"] .seven-media-slot iframe{height:232px!important;aspect-ratio:auto}
+body.home-page .journey-feature-player:has(>.seven-media-facade),body.home-page .journey-media-player:has(>.seven-media-facade){height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:none;border:0}
+.ya-atlas .ya-media.ya-vertical:not(:has(iframe,img)){aspect-ratio:auto;min-height:68px}
+.ya-atlas .ya-media.ya-vertical:not(:has(iframe,img)) button{background:#1d261b}
+
+/* Documentary players: give the real frame the full visual width, not a tiny thumbnail. */
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-facade {
+  padding:0; border-radius:4px; background:#171813; overflow:hidden;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-summary {
+  grid-template-columns:minmax(0,1fr); gap:0;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-summary img {
+  width:100%; aspect-ratio:16/9; object-fit:contain; background:#090a09; border-radius:0;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-text {
+  padding:12px 14px; gap:4px;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-actions {
+  padding:0 14px 12px; margin:0;
+}
+body.home-page :is(.journey-feature-player,.journey-media-player) .seven-media-slot {margin:0}
+@media(max-width:480px) {
+  .seven-media-has-poster .seven-media-summary {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Provider-aware geometry: preserve portrait reels instead of squeezing them into 16:9.
+   Only affects opt-in frames; original-source links and the provider allowlist stay intact. */
+.seven-media-slot iframe:is([src^="https://www.instagram.com/reel/"],[src^="https://www.tiktok.com/player/v1/"]){
+  display:block;width:100%!important;max-width:360px!important;height:auto!important;
+  aspect-ratio:9/16;margin-inline:auto!important;border:0;background:#101310
+}
+.seven-media-slot iframe[src^="https://www.instagram.com/p/"]{
+  display:block;width:100%!important;max-width:540px!important;height:clamp(360px,75vh,640px)!important;
+  aspect-ratio:auto;margin-inline:auto!important;border:0;background:#101310
+}

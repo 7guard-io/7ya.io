@@ -1,0 +1,88 @@
+/* 7YA · LIFE ALBUM CHAPTER INDEX · 2026-12-03 */
+body.home-page .life-album-index{
+  position:relative;margin:0;padding:clamp(26px,4vw,48px) 0 18px;
+  border-bottom:1px solid var(--album-line,rgba(241,240,233,.16));
+  color:var(--album-paper,#F1EEE6)
+}
+body.home-page .life-album-index-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+body.home-page .life-album-index-eyebrow{margin:0 0 10px;color:var(--album-acid,#D3A461);font-size:12px;font-weight:800;letter-spacing:.16em}
+body.home-page .life-album-index-heading h2{max-width:760px;margin:0;color:var(--album-paper,#F1EEE6);font-size:clamp(25px,3.2vw,42px);line-height:1.04;letter-spacing:-.045em}
+body.home-page .life-album-index-intro{max-width:660px;margin:10px 0 0;color:var(--album-muted,#B9B9AF);font-size:15px;line-height:1.7}
+body.home-page .life-album-index-current{flex:0 0 auto;display:grid;gap:5px;margin:0;color:var(--album-muted,#B9B9AF);text-align:end;font-size:11px;letter-spacing:.11em}
+body.home-page .life-album-index-current strong{color:var(--album-paper,#F1EEE6);font-size:13px;letter-spacing:.02em}
+body.home-page .life-album-chapters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin:26px 0 14px;padding:0;list-style:none;border-block:1px solid var(--album-line,rgba(241,240,233,.16))}
+body.home-page .life-album-chapters li{min-width:0;margin:0;padding:0}
+body.home-page .life-album-chapters a{position:relative;display:flex;min-height:72px;flex-direction:column;justify-content:center;gap:7px;padding:12px clamp(8px,1.2vw,16px);color:var(--album-muted,#B9B9AF);text-decoration:none;border-inline-start:1px solid var(--album-line,rgba(241,240,233,.16));transition:background-color .18s ease,color .18s ease}
+body.home-page .life-album-chapters li:first-child a{border-inline-start:0}
+body.home-page .life-album-chapter-number{color:var(--album-acid,#D3A461);font-size:11px;font-weight:800;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+body.home-page .life-album-chapter-name{color:inherit;font-size:clamp(12px,1vw,14px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+body.home-page .life-album-chapters a:hover,
+body.home-page .life-album-chapters a:focus-visible{color:var(--album-paper,#F1EEE6);background:rgba(211,164,97,.10);outline:none}
+body.home-page .life-album-chapters a:focus-visible{outline:2px solid var(--7ya-signal,#32C9C3);outline-offset:-3px;box-shadow:none}
+body.home-page .life-album-chapters a[aria-current="location"]{color:var(--album-paper,#F1EEE6);background:rgba(211,164,97,.15)}
+body.home-page .life-album-chapters a[aria-current="location"]::after{content:"";position:absolute;inset-inline:0;inset-block-end:-1px;height:2px;background:var(--album-acid,#D3A461)}
+body.home-page .life-album-progress{position:relative;height:2px;overflow:hidden;background:rgba(241,240,233,.14)}
+body.home-page .life-album-progress span{position:absolute;inset-block:0;inset-inline-start:0;width:12.5%;background:var(--album-acid,#D3A461);transition:width .24s ease}
+body.home-page main>section[id]{scroll-margin-top:26px}
+@media(max-width:980px){body.home-page .life-album-chapters{grid-template-columns:repeat(4,minmax(0,1fr))}body.home-page .life-album-chapters li:nth-child(5) a{border-inline-start:0}}
+@media(max-width:620px){
+  body.home-page .life-album-index{padding-block:26px 14px}
+  body.home-page .life-album-index-heading{align-items:flex-start;display:grid;gap:16px}
+  body.home-page .life-album-index-heading h2{font-size:clamp(25px,7vw,34px)}
+  body.home-page .life-album-index-current{text-align:start}
+  body.home-page .life-album-chapters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);grid-template-columns:none;gap:0;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline mandatory;scrollbar-width:thin}
+  body.home-page .life-album-chapters li{scroll-snap-align:start}
+  body.home-page .life-album-chapters li:nth-child(5) a{border-inline-start:1px solid var(--album-line,rgba(241,240,233,.16))}
+  body.home-page .life-album-chapters a{min-height:66px;padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){body.home-page .life-album-chapters a,body.home-page .life-album-progress span{transition:none}}
+
+/* Optional visitor journey, not another archive dashboard. */
+body.home-page main > .life-album-handoff {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:clamp(16px,3vw,36px); margin-block:clamp(18px,3vw,36px);
+  padding:clamp(18px,3vw,34px); border:1px solid #45433b;
+  border-inline-start:3px solid #c7a56a; border-radius:8px;
+  background:#1c1d1c; color:#f1eee6;
+}
+body.home-page .life-album-handoff h3 {
+  margin:0; color:#f1eee6; font-size:clamp(1.25rem,2.4vw,1.9rem);
+  line-height:1.2; letter-spacing:normal; font-family:inherit;
+}
+body.home-page .life-album-handoff p {margin:.5rem 0 0;color:#c7c4ba;line-height:1.6}
+body.home-page .life-album-handoff-actions {display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;max-width:100%}
+body.home-page .life-album-handoff-actions a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:10px 15px;border:1px solid #777367;border-radius:5px;
+  color:#f1eee6;text-decoration:none;font-weight:650;text-align:center;
+}
+body.home-page .life-album-handoff-actions a.life-album-handoff-primary {
+  background:#dfc18c;color:#171813;border-color:#dfc18c;
+}
+body.home-page .life-album-handoff-actions a:hover {text-decoration:underline}
+body.home-page .life-album-handoff-actions a:focus-visible {outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){
+  body.home-page main > .life-album-handoff {align-items:stretch;flex-direction:column}
+  body.home-page .life-album-handoff-actions {flex-shrink:1}
+  body.home-page .life-album-handoff-actions a {flex:1 1 140px;overflow-wrap:anywhere}
+}
+
+/* Recovered Living Public Record: optional era selection, existing chronology unchanged. */
+body.home-page #story .life-period-selector {
+  margin:clamp(16px,3vw,30px) 0; padding:clamp(16px,2.5vw,26px);
+  background:#22231f; border:1px solid #5a554a; border-radius:8px; color:#f1eee6;
+}
+body.home-page #story .life-period-selector h3 {margin:0 0 12px;color:#f1eee6;font-size:1.18rem;letter-spacing:normal}
+body.home-page #story .life-period-buttons {display:flex;flex-wrap:wrap;gap:8px}
+body.home-page #story .life-period-buttons button {
+  min-height:44px; padding:9px 16px; font:inherit; font-weight:650; cursor:pointer;
+  border:1px solid #9a9386; border-radius:5px; background:transparent; color:#f1eee6;
+}
+body.home-page #story .life-period-buttons button[aria-pressed="true"] {background:#dfc18c;color:#171813;border-color:#dfc18c}
+body.home-page #story .life-period-buttons button:focus-visible {outline:3px solid #fff;outline-offset:3px}
+body.home-page #story .life-period-status {margin:10px 0 0;font-size:.85rem;color:#c7c4ba}
+body.home-page #story .story-path > article.chapter[hidden] {display:none!important}
+body.home-page #story .source-shot:has(.life-chapter-source-poster) {position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:0;background:#1c1d1c}
+body.home-page #story .life-chapter-source-poster {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111}
+body.home-page #story .source-shot:has(.life-chapter-source-poster) > span {position:relative;inset:auto;padding:12px;display:block}
+@media(max-width:620px){body.home-page #story .life-period-buttons button {flex:1 1 42%;overflow-wrap:anywhere}}

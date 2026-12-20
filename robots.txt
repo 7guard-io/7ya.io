@@ -17,6 +17,23 @@ User-agent: facebookexternalhit
 Content-signal: search=yes, ai-input=yes, ai-train=no, use=reference
 Allow: /
 
+# Explicit discovery access; preserve the existing no-training policy.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: YandexBot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+Content-signal: search=yes, ai-input=yes, ai-train=no, use=reference
+Allow: /
+
+# Dedicated model-training crawlers are not authorized.
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
 User-agent: *
 Content-signal: search=yes, ai-input=yes, ai-train=no, use=reference
 Allow: /

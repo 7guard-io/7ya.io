@@ -75,20 +75,61 @@ for (const [route, target] of aliases) {
 const home = read('index.html');
 for (const required of [
   'איגור ופרצקי', 'IGOR VEPRETSKI',
-  '7ya-content-os-20260918-v16',
-  'אני איגור.', 'החיים לימדו אותי', 'לבנות דרך.',
-  'אישי לפני מערכתי', 'להכיר אותי מעבר לכותרת',
+  '7ya-igor-first-20261123-v1', '20261123-v2-igor-first',
+  "לצאת מהחושך, לאחד את השינוי", 'איגור ופרצקי',
+  'גדלתי בג׳סי כהן בחולון',
+  'הסיפור שלי', 'היכנסו לבנייה', 'לפתוח את המקורות',
+  '67 רשומות מדיה מאומתות', '2,753+ פרסומים מתועדים', '6 סיפורי עוגן',
+  'START HERE · האדם לפני המערכת', 'קודם להכיר אותי.', 'אחר כך לפתוח את העולם.',
+  '01 · PERSON', '02 · MISSION', '03 · CREATE', '04 · RECORD',
+  'StartOn', 'היצירה והקול שלי', '7YA · מקורות וראיות',
   'id="home"', 'id="story"', 'id="work"', 'id="topics"', 'id="media"',
-  'הסיפור שלי', 'העשייה שלי', 'דברו איתי',
-  'כל צילום ורגע באתר מובילים לפרסום או למקור',
-  'StartOn התחילה מחזרה למקום מוכר', 'לא קיר של לוגואים ולא מספרי ראווה',
+  'הסיפור', 'היכנסו לבנייה', 'יצירה', 'מקורות', 'דברו איתי',
+  'ב־2 באוקטובר 2022 הקמתי את StartOn',
   '7YA מארגנת את הזיכרון. איגור נשאר האדם.'
 ]) requireText(home, required, 'homepage');
 
+const requiredTransitionOrder = [
+  '03 / MEDIA &amp; ECHO',
+  '04 / STARTON',
+  '05 / CULTURE &amp; SOUND',
+  '06 / RESEARCH, SUPERNOAH &amp; AI'
+];
+function checkTransitionOrder(html, label) {
+  let previous = -1;
+  for (const transition of requiredTransitionOrder) {
+    const position = html.indexOf(transition);
+    if (position > previous) pass(label + ' transition order includes ' + transition);
+    else fail(label + ' transition order is incorrect at ' + transition);
+    previous = position;
+  }
+}
+checkTransitionOrder(home, 'HE homepage');
+const englishHome = read('en/index.html');
+checkTransitionOrder(englishHome, 'EN homepage');
+
+const homepageSchemaMatch = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!homepageSchemaMatch) {
+  fail('homepage is missing a closed JSON-LD block');
+} else {
+  try {
+    const homepageSchema = JSON.parse(homepageSchemaMatch[1]);
+    const graph = Array.isArray(homepageSchema['@graph']) ? homepageSchema['@graph'] : [];
+    graph.some(node => node['@id'] === 'https://7ya.io/#igor' && node['@type'] === 'Person')
+      ? pass('homepage identifies Igor as a Person entity')
+      : fail('homepage Person entity is missing');
+    graph.some(node => node['@id'] === 'https://starton.org.il/#organization' && node.founder?.['@id'] === 'https://7ya.io/#igor')
+      ? pass('StartOn founder relationship is linked to Igor')
+      : fail('StartOn founder relationship is missing');
+  } catch (error) {
+    fail(`homepage JSON-LD is invalid: ${error.message}`);
+  }
+}
+
 for (const technical of [
   'width=device-width, initial-scale=1, viewport-fit=cover',
-  '/assets/personal-hero-20260716/igor-hero.webp',
-  '/assets/personal-hero-20260716/igor-closeup.webp',
+  '/assets/igor-home-portrait-20260712.webp',
+  '/styles/public-voices-wall-20261127.css',
   '/styles/forever-runtime-20260913.css',
   '/styles/social-first-20260916.css',
   '/scripts/social-first-home-20260916.js'
@@ -150,10 +191,11 @@ excludeText(experienceGuide, 'localStorage', 'experience guide privacy contract'
 excludeText(experienceGuide, 'innerHTML', 'experience guide rendering contract');
 
 const signalKey = read('scripts/7ya-signal-key-20260715.js');
+// The companion now uses route-aware prompt sets instead of the retired creatorMode/clipboard API.
 for (const required of [
-  "creatorMode: 'create'", "creatorMode: 'momentum'", "creatorMode: 'impact'",
+  'function routePrompts()', 'c.evidencePrompts', 'c.startonPrompts',
   "fetch('/api/guide'", "window.addEventListener('7ya:creator-seed'",
-  'navigator.clipboard.writeText', 'אני המלווה החיובי של 7YA'
+  "setAttribute('aria-expanded'"
 ]) requireText(signalKey, required, 'Signal Key companion');
 excludeText(signalKey, 'localStorage', 'Signal Key privacy contract');
 excludeText(signalKey, 'innerHTML', 'Signal Key rendering contract');

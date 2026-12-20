@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-04",
+  "source": "Metricool connected TikTok account; only records already present in public social corpus",
+  "policy": "Independent snapshot, not unique audience. Prior snapshots preserved. No captions or other account data imported.",
+  "records": [
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7683551768625564946",
+      "metric_as_of": "2026-12-04",
+      "metric_source": "Metricool · TikTok video analytics (retrieved 2026-12-04; query period 2026-01-01–2026-12-04)",
+      "metrics": {
+        "views": 782,
+        "likes": 16,
+        "comments": 1,
+        "shares": 1
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7650534474920332565",
+      "metric_as_of": "2026-12-04",
+      "metric_source": "Metricool · TikTok video analytics (retrieved 2026-12-04; query period 2026-01-01–2026-12-04)",
+      "metrics": {
+        "views": 726,
+        "likes": 21,
+        "comments": 6,
+        "shares": 0
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7638959410114546965",
+      "metric_as_of": "2026-12-04",
+      "metric_source": "Metricool · TikTok video analytics (retrieved 2026-12-04; query period 2026-01-01–2026-12-04)",
+      "metrics": {
+        "views": 1218,
+        "likes": 42,
+        "comments": 6,
+        "shares": 4
+      }
+    },
+    {
+      "url": "https://www.tiktok.com/@igor.vepretski/video/7631091912480427284",
+      "metric_as_of": "2026-12-04",
+      "metric_source": "Metricool · TikTok video analytics (retrieved 2026-12-04; query period 2026-01-01–2026-12-04)",
+      "metrics": {
+        "views": 808,
+        "likes": 13,
+        "comments": 4,
+        "shares": 1
+      }
+    }
+  ]
+}

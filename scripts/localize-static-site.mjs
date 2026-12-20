@@ -1,3 +1,8 @@
+import { addPressArchive } from './press-archive-edition.mjs';
+import { addRecordingsEdition } from './recordings-edition.mjs';
+import { primaryNavigation } from './primary-navigation.mjs';
+import { readFileSync } from 'node:fs';
+const chatReleaseTranslations = JSON.parse(readFileSync(new URL('./chat-release-locale-copy.json', import.meta.url), 'utf8'));
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { aliasRoutes, canonicalRoutes, publicRouteDirectories } from './site-contract.mjs';
@@ -92,10 +97,164 @@ const localeCopy = {
   }
 };
 
-const metaDescriptions = {
-  en:'A source-linked public record of Igor Vepretski: life, StartOn, media, research, creation, public reactions and evidence.',
-  ru:'Публичная запись Игоря Вепрецкого с источниками: жизнь, StartOn, медиа, исследования, творчество, реакции аудитории и доказательства.',
-  ar:'سجل عام مرتبط بالمصادر لإيغور فيبريتسكي: الحياة وStartOn والإعلام والبحث والإبداع وتفاعل الجمهور والأدلة.'
+const routeDescriptions = {
+  '': {
+    he:'המסע הציבורי של איגור ופרצקי: StartOn, שירות ציבורי, יצירה, מחקר, מדיה ומקורות פתוחים לבדיקה.',
+    en:'Igor Vepretski’s living public record: StartOn, public service, original media, research and verifiable sources.',
+    ru:'Живая публичная история Игоря Вепрецкого: StartOn, служба, авторские материалы, исследования и проверяемые источники.',
+    ar:'السجل العام الحي لإيغور فيبريتسكي: StartOn والخدمة العامة والإعلام الأصلي والبحث والمصادر القابلة للتحقق.'
+  },
+  'igor-vepretski': {
+    he:'הסיפור הציבורי של איגור ופרצקי: שורשים, שירות, משטרה, אקדמיה, אבהות, StartOn ויצירה עם קישורים למקורות.',
+    en:'Igor Vepretski’s biography and public work, connecting service, research, fatherhood, StartOn and original media to sources.',
+    ru:'Биография и общественная работа Игоря Вепрецкого: служба, исследования, отцовство, StartOn и авторские материалы с источниками.',
+    ar:'السيرة والعمل العام لإيغور فيبريتسكي: الخدمة والبحث والأبوة وStartOn والمواد الأصلية مع روابط المصادر.'
+  },
+  go: {
+    he:'שער הקישורים של איגור ופרצקי: 7YA, StartOn, מדיה, מחקר, הרצאות וחשבונות ציבוריים נבחרים.',
+    en:'A central gateway to Igor Vepretski’s 7YA and StartOn work, public media, research, speaking and selected public profiles.',
+    ru:'Единая точка входа к 7YA и StartOn Игоря Вепрецкого, публичным материалам, исследованиям, выступлениям и профилям.',
+    ar:'بوابة موحدة إلى 7YA وStartOn وأعمال إيغور فيبريتسكي والإعلام العام والبحث والمحاضرات والحسابات العامة.'
+  },
+  museum: {
+    he:'המוזיאון הדיגיטלי של איגור ופרצקי: רגעים, מדיה מקורית, הקשר וציר חיים המחובר למקורות ציבוריים.',
+    en:'A digital museum of Igor Vepretski’s life and work, bringing original media, context and a source-linked timeline together.',
+    ru:'Цифровой музей жизни и работы Игоря Вепрецкого: оригинальные материалы, контекст и хронология со ссылками на источники.',
+    ar:'متحف رقمي لحياة إيغور فيبريتسكي وعمله، يجمع المواد الأصلية والسياق والتسلسل الزمني وروابط المصادر.'
+  },
+  entity: {
+    he:'רשומת הזהות הציבורית של איגור ופרצקי: פרטי זיהוי פומביים, קשרים וקישורים למקורות, עם הבחנה בין עובדה להערכה.',
+    en:'A public identity record for Igor Vepretski, connecting public profiles and references while distinguishing evidence from interpretation.',
+    ru:'Публичная запись об Игоре Вепрецком: профили и ссылки на источники с разделением подтверждённых фактов и интерпретаций.',
+    ar:'سجل الهوية العامة لإيغور فيبريتسكي، يربط الملفات العامة والمراجع مع التمييز بين الأدلة والتفسير.'
+  },
+  create: {
+    he:'מסלול יצירה חינמי ב־7YA להפיכת רעיון לתוכנית פעולה, עם כלים מעשיים, פרומפטים וצעד ראשון מוגדר.',
+    en:'A free 7YA creator path that turns an idea into an actionable plan, practical tools, prompts and a clear first step.',
+    ru:'Бесплатный маршрут 7YA для превращения идеи в план действий, практические инструменты, промпты и первый конкретный шаг.',
+    ar:'مسار إبداع مجاني من 7YA يحوّل الفكرة إلى خطة قابلة للتنفيذ وأدوات عملية وموجهات وخطوة أولى واضحة.'
+  },
+  history: {
+    he:'ציר הזמן של איגור ופרצקי: תחנות חיים ועשייה לפי שנים, עם מדיה וקישורים למקורות ציבוריים.',
+    en:'A dated timeline of Igor Vepretski’s life and work, with original media and links to public sources for context.',
+    ru:'Хронология жизни и работы Игоря Вепрецкого по датам, с оригинальными материалами и ссылками на публичные источники.',
+    ar:'خط زمني لحياة إيغور فيبريتسكي وعمله حسب التواريخ، مع مواد أصلية وروابط إلى مصادر عامة.'
+  },
+  journey: {
+    he:'מסע החיים של איגור ופרצקי — משורשים ושירות אל מחקר, StartOn, יצירה ו־7YA — עם הקשר ומקורות לכל תחנה.',
+    en:'Follow Igor Vepretski’s journey from early roots and service to research, StartOn, creation and 7YA, with context and sources.',
+    ru:'Путь Игоря Вепрецкого: от детства и службы к исследованиям, StartOn, творчеству и 7YA — с контекстом и источниками.',
+    ar:'رحلة إيغور فيبريتسكي من الجذور والخدمة إلى البحث وStartOn والإبداع و7YA، مع سياق ومصادر لكل محطة.'
+  },
+  starton: {
+    he:'StartOn היא עמותה רשומה שמטרותיה כוללות חינוך והכשרה טכנולוגית לבני נוער; העמוד מפריד בין רישום, מודל ותוצאות.',
+    en:'StartOn is a registered nonprofit whose formal purposes include technology education and training for youth; purpose and outcomes are distinguished.',
+    ru:'StartOn — зарегистрированная некоммерческая организация с целями технологического образования молодёжи; формальные цели отделены от результатов.',
+    ar:'StartOn جمعية مسجلة تشمل أهدافها الرسمية التعليم والتدريب التقني للشباب، مع فصل الأهداف المعلنة عن النتائج.'
+  },
+  radar: {
+    he:'7YA Radar מארגן הצהרות, החלטות, תקציבים וביצוע סביב מקורות ציבוריים, תוך הפרדה בין עובדה, ניתוח ושאלה פתוחה.',
+    en:'7YA Radar organizes public statements, decisions, budgets and delivery evidence, separating facts from analysis and open questions.',
+    ru:'7YA Radar систематизирует публичные заявления, решения, бюджеты и данные об исполнении, отделяя факты от анализа и открытых вопросов.',
+    ar:'ينظم 7YA Radar التصريحات والقرارات والميزانيات وأدلة التنفيذ، مع الفصل بين الحقائق والتحليل والأسئلة المفتوحة.'
+  },
+  influence: {
+    he:'השפעה דיגיטלית עם הקשר: מקורות, תאריכי מדידה וסטטוס אימות, בלי לאחד מדדים מפלטפורמות שונות באופן מטעה.',
+    en:'Explore Igor Vepretski’s digital footprint with source links, dated snapshots and verification labels, without misleading cross-platform totals.',
+    ru:'Цифровое присутствие Игоря Вепрецкого: источники, датированные снимки и статусы проверки без вводящих в заблуждение общих сумм.',
+    ar:'استكشف الحضور الرقمي لإيغور فيبريتسكي عبر المصادر واللقطات المؤرخة وحالات التحقق، دون جمع مضلل لمقاييس منصات مختلفة.'
+  },
+  research: {
+    he:'מחקר ומדיניות סביב נוער בסיכון, זהות דיגיטלית, ממשל ואלגוריתמים, עם מקורות, מגבלות והבחנה בין נתון לפרשנות.',
+    en:'Research and policy work on youth at risk, digital identity, governance and algorithms, with sources, limits and clear evidence labels.',
+    ru:'Исследования и политика по темам молодёжи в риске, цифровой идентичности, управления и алгоритмов — с источниками и ограничениями.',
+    ar:'بحث وسياسات حول الشباب المعرّضين للخطر والهوية الرقمية والحكم والخوارزميات، مع مصادر وحدود واضحة للأدلة.'
+  },
+  ai: {
+    he:'העבודה של 7YA בצומת אדם ובינה מלאכותית: שימוש אחראי, הקשר ציבורי ומקורות פתוחים במקום טענות לא מבוססות.',
+    en:'7YA’s work at the intersection of people and AI, emphasizing responsible use, public context and source-grounded claims.',
+    ru:'Работа 7YA на пересечении человека и ИИ: ответственное применение, общественный контекст и утверждения с опорой на источники.',
+    ar:'عمل 7YA عند تقاطع الإنسان والذكاء الاصطناعي، مع التركيز على الاستخدام المسؤول والسياق العام والادعاءات المسندة إلى مصادر.'
+  },
+  'response-ai': {
+    he:'שיחה בסיוע AI המבוססת על הארכיון הציבורי של 7YA, עם קישורים למקורות והבחנה בין עובדה, דיווח ופרשנות.',
+    en:'An AI-assisted guide to the 7YA public archive that returns source links and distinguishes facts, reported claims and interpretation.',
+    ru:'ИИ-помощник по публичному архиву 7YA со ссылками на источники и разграничением фактов, сообщений и интерпретаций.',
+    ar:'مساعد بالذكاء الاصطناعي للأرشيف العام لـ7YA، يعرض روابط المصادر ويميّز بين الحقائق والتقارير والتفسير.'
+  },
+  evidence: {
+    he:'מאגר הראיות של 7YA: כתבות, רישומים, ראיונות, מסמכים וקישורים, לצד סטטוס אימות ומגבלות של כל מקור.',
+    en:'The 7YA evidence ledger brings together coverage, public records, interviews and documents with verification status and source limitations.',
+    ru:'Реестр доказательств 7YA: публикации, публичные записи, интервью и документы со статусом проверки и ограничениями источников.',
+    ar:'يجمع سجل الأدلة في 7YA التغطيات والسجلات العامة والمقابلات والوثائق مع حالات التحقق وحدود المصادر.'
+  },
+  verify: {
+    he:'שער אימות לטענות וקישורים ציבוריים: מקור, תאריך, הקשר ומגבלות לפני שמציגים פריט כמאומת.',
+    en:'A verification workflow for public claims and links, recording sources, dates, context and limits before treating an item as verified.',
+    ru:'Процесс проверки публичных утверждений и ссылок: источники, даты, контекст и ограничения до присвоения статуса подтверждения.',
+    ar:'مسار للتحقق من الادعاءات والروابط العامة، يوثق المصادر والتواريخ والسياق والحدود قبل اعتبار العنصر مؤكداً.'
+  },
+  ledger: {
+    he:'יומן מקורות וטענות של 7YA עם קישורים, תאריכי איסוף וסטטוס, כדי להבחין בין חומר מאומת לחומר שדורש בדיקה.',
+    en:'A 7YA register of claims and sources with links, collection dates and status labels, separating verified records from items needing review.',
+    ru:'Реестр утверждений и источников 7YA со ссылками, датами сбора и статусами — от подтверждённых записей до требующих проверки.',
+    ar:'سجل 7YA للادعاءات والمصادر مع الروابط وتواريخ الجمع وحالات التحقق، لتمييز السجلات المؤكدة عما يحتاج إلى مراجعة.'
+  },
+  '7ya': {
+    he:'7YA הוא מרחב ציבורי שמחבר בין זהות, מדיה, מקורות ופעולה — עם האדם לפני המערכת וראיות לפני הגברה.',
+    en:'7YA connects public identity, media, sources and action in one living record, putting the person before the system and evidence before amplification.',
+    ru:'7YA объединяет публичную идентичность, медиа, источники и действия в одном архиве: человек важнее системы, доказательства важнее усиления.',
+    ar:'يجمع 7YA الهوية العامة والإعلام والمصادر والعمل في سجل حي، واضعاً الإنسان قبل النظام والأدلة قبل التضخيم.'
+  },
+  speaker: {
+    he:'פרופיל ההרצאות של איגור ופרצקי: ראיונות, פאנלים, פודקאסטים ושיחות על AI, מדיה, StartOn ואמון ציבורי.',
+    en:'Igor Vepretski’s speaking profile for interviews, panels and podcasts on AI, media, StartOn and public trust.',
+    ru:'Профиль выступлений Игоря Вепрецкого: интервью, панели и подкасты об ИИ, медиа, StartOn и общественном доверии.',
+    ar:'ملف إيغور فيبريتسكي للقاءات والحوارات والبودكاست حول الذكاء الاصطناعي والإعلام وStartOn والثقة العامة.'
+  },
+  talk: {
+    he:'עמוד לשיחה עם איגור ופרצקי על 7YA, StartOn, מחקר, יצירה ושיתופי פעולה — עם דרך ישירה לפנייה.',
+    en:'A direct entry point for conversations with Igor Vepretski about 7YA, StartOn, research, creation and collaboration.',
+    ru:'Прямая точка для разговора с Игорем Вепрецким о 7YA, StartOn, исследованиях, творчестве и сотрудничестве.',
+    ar:'مدخل مباشر للتواصل مع إيغور فيبريتسكي بشأن 7YA وStartOn والبحث والإبداع والتعاون.'
+  },
+  chat: {
+    he:'שיחה עם איגור דרך הארכיון הציבורי של 7YA: תשובות מסויגות, מקורות פתוחים והבחנה בין תיעוד לפרשנות.',
+    en:'Explore the 7YA public archive through a source-linked assistant that separates documented material from interpretation.',
+    ru:'Изучайте публичный архив 7YA через помощника со ссылками на источники и разграничением документов и интерпретаций.',
+    ar:'استكشف الأرشيف العام لـ7YA عبر مساعد يربط الإجابات بالمصادر ويميّز بين المواد الموثقة والتفسير.'
+  },
+  media: {
+    he:'מדיה ציבורית של איגור ופרצקי: תמונות, וידאו, ראיונות וחומרי עיתונות, עם הקשר וקישורים למקור.',
+    en:'Public media by and about Igor Vepretski, including photos, video, interviews and press material with source links and context.',
+    ru:'Публичные материалы об Игоре Вепрецком и его работы: фото, видео, интервью и материалы для прессы со ссылками на источник.',
+    ar:'مواد عامة عن إيغور فيبريتسكي وأعماله، تشمل الصور والفيديو والمقابلات والمواد الصحفية مع روابط المصادر والسياق.'
+  },
+  library: {
+    he:'הארכיון הציבורי של 7YA: מדיה, כתיבה, מחקר ומקורות, עם הבחנה בין חומר מתועד לפריטים שעדיין דורשים בדיקה.',
+    en:'The 7YA public library brings together media, writing, research and sources, distinguishing documented records from items that need review.',
+    ru:'Публичная библиотека 7YA объединяет медиа, тексты, исследования и источники, отделяя документированные материалы от требующих проверки.',
+    ar:'تجمع مكتبة 7YA العامة الإعلام والكتابة والبحث والمصادر، مع الفصل بين السجلات الموثقة والعناصر التي تحتاج إلى مراجعة.'
+  },
+  articles: {
+    he:'מאמרים ורשימות של 7YA ואיגור ופרצקי על טכנולוגיה, יצירה, זהות, מדיניות ואמון ציבורי.',
+    en:'Articles and essays by Igor Vepretski and 7YA on technology, creation, identity, policy and public trust.',
+    ru:'Статьи и заметки Игоря Вепрецкого и 7YA о технологиях, творчестве, идентичности, политике и общественном доверии.',
+    ar:'مقالات ونصوص لإيغور فيبريتسكي و7YA حول التكنولوجيا والإبداع والهوية والسياسات والثقة العامة.'
+  },
+  contact: {
+    he:'יצירת קשר עם איגור ופרצקי להרצאות, ראיונות, פניות לעיתונות, StartOn ושיתופי פעולה מקצועיים.',
+    en:'Contact Igor Vepretski about speaking, interviews, press enquiries, StartOn and professional collaboration.',
+    ru:'Свяжитесь с Игорем Вепрецким по вопросам выступлений, интервью, прессы, StartOn и профессионального сотрудничества.',
+    ar:'تواصل مع إيغور فيبريتسكي بشأن المحاضرات والمقابلات والصحافة وStartOn والتعاون المهني.'
+  }
+};
+
+const rootTitles = {
+  he:'איגור ופרצקי | מסע חיים, עשייה ומקורות · 7YA',
+  en:'Igor Vepretski | Life, StartOn and source-linked public record · 7YA',
+  ru:'Игорь Вепрецкий | жизнь, StartOn и открытые источники · 7YA',
+  ar:'إيغور فيبريتسكي | الحياة وStartOn والمصادر المفتوحة · 7YA'
 };
 
 const commonTranslations = {
@@ -157,7 +316,7 @@ const restorationTranslations = {
     ['אדם → עשייה → מערכת','Person → work → system'],
     ['האדם לפני המערכת · מקור לפני טענה','Person before system · source before claim'],
     ['אלבום החיים','Life album'],['מדיה מקורית','Original media'],['קישורי מקור','Source links'],['שפות','Languages'],
-    ['✓ פעיל','✓ Active'],['✓ מעל הסף','✓ Above gate'],['✓ מקורות מחוברים','✓ Sources connected'],['✓ נתיבים פעילים','✓ Routes active'],
+    ['✓ פעיל','✓ Active'],['✓ מעל הסף','✓ Above gate'],['✓ מקורות מחוברים','✓ Sources connected'],['✓ נתיבים פעילים','✓ Routes active'],['✓ פתוחים','✓ Open'],['פתוחים','Open'],['✓ זמינות','✓ Available'],['✓ ניווט','✓ Navigation ready'],
     ['האדם והמסלול','The person and the path'],['החיים, הקול והמקורות לפני המערכת.','Life, voice and sources before the system.'],
     ['העשייה בשטח','Work in the field'],['היישום הציבורי שמחובר למסמכים ולמדיה.','The public work, connected to documents and media.'],
     ['הזיכרון והראיות','Memory and evidence'],['המערכת מארגנת; היא לא מחליפה את האדם.','The system organizes; it does not replace the person.'],
@@ -175,7 +334,7 @@ const restorationTranslations = {
     ['אדם → עשייה → מערכת','Человек → работа → система'],
     ['האדם לפני המערכת · מקור לפני טענה','Человек прежде системы · источник прежде утверждения'],
     ['אלבום החיים','Альбом жизни'],['מדיה מקורית','Оригинальные материалы'],['קישורי מקור','Ссылки на источники'],['שפות','Языки'],
-    ['✓ פעיל','✓ Активно'],['✓ מעל הסף','✓ Выше порога'],['✓ מקורות מחוברים','✓ Источники подключены'],['✓ נתיבים פעילים','✓ Маршруты активны'],
+    ['✓ פעיל','✓ Активно'],['✓ מעל הסף','✓ Выше порога'],['✓ מקורות מחוברים','✓ Источники подключены'],['✓ נתיבים פעילים','✓ Маршруты активны'],['✓ פתוחים','✓ Открыто'],['פתוחים','Открыто'],['✓ זמינות','✓ Доступно'],['✓ ניווט','✓ Навигация готова'],
     ['האדם והמסלול','Человек и путь'],['החיים, הקול והמקורות לפני המערכת.','Жизнь, голос и источники — раньше системы.'],
     ['העשייה בשטח','Работа на практике'],['היישום הציבורי שמחובר למסמכים ולמדיה.','Публичная работа, связанная с документами и медиа.'],
     ['הזיכרון והראיות','Память и доказательства'],['המערכת מארגנת; היא לא מחליפה את האדם.','Система организует; она не заменяет человека.'],
@@ -193,7 +352,7 @@ const restorationTranslations = {
     ['אדם → עשייה → מערכת','إنسان → عمل → نظام'],
     ['האדם לפני המערכת · מקור לפני טענה','الإنسان قبل النظام · المصدر قبل الادعاء'],
     ['אלבום החיים','ألبوم الحياة'],['מדיה מקורית','مواد أصلية'],['קישורי מקור','روابط المصادر'],['שפות','اللغات'],
-    ['✓ פעיל','✓ نشط'],['✓ מעל הסף','✓ فوق الحد'],['✓ מקורות מחוברים','✓ المصادر متصلة'],['✓ נתיבים פעילים','✓ المسارات نشطة'],
+    ['✓ פעיל','✓ نشط'],['✓ מעל הסף','✓ فوق الحد'],['✓ מקורות מחוברים','✓ المصادر متصلة'],['✓ נתיבים פעילים','✓ المسارات نشطة'],['✓ פתוחים','✓ مفتوح'],['פתוחים','مفتوح'],['✓ זמינות','✓ متاح'],['✓ ניווט','✓ التنقل جاهز'],
     ['האדם והמסלול','الإنسان والمسار'],['החיים, הקול והמקורות לפני המערכת.','الحياة والصوت والمصادر قبل النظام.'],
     ['העשייה בשטח','العمل على الأرض'],['היישום הציבורי שמחובר למסמכים ולמדיה.','العمل العام مرتبط بالوثائق والمواد الإعلامية.'],
     ['הזיכרון והראיות','الذاكرة والأدلة'],['המערכת מארגנת; היא לא מחליפה את האדם.','النظام ينظم؛ ولا يستبدل الإنسان.'],
@@ -990,6 +1149,10 @@ const coreNarrativeTranslations = {
     ["שירות · אחריות ציבורית","Service · public responsibility"],
     ["שיחה ארוכה · וידאו ↗","Long-form conversation · video ↗"],
     ["05 / העשייה שלי","05 / What I build"],
+    ["01 / שליחות","01 / MISSION"],
+    ["02 / שאלות","02 / QUESTIONS"],
+    ["03 / יצירה","03 / CREATE"],
+    ["המסלול חוזר למקום שבו חלק ממנו התחיל.","The path returns to where part of it began."],
     ["שלושה דברים","Three things"],
     ["שאני בונה","I am building"],
     ["למשימה ולמקורות ↗","Mission and sources ↗"],
@@ -1079,7 +1242,15 @@ const coreNarrativeTranslations = {
     ["אבהות, זהות, שירות, הונאות, אהבה והחיים עצמם. כאן רואים את הפרסום, ההד והתגובות — לא רק קישור לפרופיל.","Fatherhood, identity, service, fraud, love and life itself. Here you see the publication, the response and the comments — not just a profile link."],
     ["אחד הרילים החזקים בקורפוס: צפייה עמוקה, הרבה תגובות והרבה שמירות.","One of the strongest Reels in the corpus: deep viewing, many comments and many saves."],
     ["פוסט אבהות שיצא מהחשבון והמשיך להפצה ציבורית.","A fatherhood post that left the account and continued into public distribution."],
-    ["FACEBOOK · מיאל","FACEBOOK · Miel"],
+    ["הורות / הפצה מחדש", "Parenting / reposts"],
+    ["״תחילת השבוע הגננת מתקשרת״", "A call from preschool"],
+    ["אותו רגע הורי עבר בין עמודים וקיבל שיחות שונות אצל קהלים שונים.", "The same parenting story was shared on several pages and sparked different conversations."],
+    ["הפצה חיצונית עם נתוני מעורבות מתועדים.", "Third-party repost with an archived engagement snapshot."],
+    ["כשהסיפור עובר עמוד", "When the story travels to another page"],
+    ["הגננת מתקשרת", "A call from preschool"],
+    ["מקור הפצה ↗", "Repost source ↗"],
+    ["2,259 reactions · 93 comments · 63 shares ↗", "2,259 reactions · 93 comments · 63 shares ↗"],
+    ["161 comments · 131 shares ↗", "161 comments · 131 shares ↗"],
     ["סיפור הורי שהמשיך לעמודי הפצה והביא שיחה גדולה מסביבו.","A parenting story that continued onto distribution pages and generated a larger conversation around it."],
     ["חוויה משפחתית שהפכה לשיח ציבורי על הונאות ועל האחריות של המערכת.","A family experience that became a public discussion about fraud and systemic responsibility."],
     ["סיפור זהות ישראלי־רוסי שחצה פלטפורמות ונשאר רלוונטי לאורך זמן.","An Israeli-Russian identity story that crossed platforms and remained relevant over time."],
@@ -1117,7 +1288,6 @@ const coreNarrativeTranslations = {
 ,
     ["מקור: ספריית המדיה המלאה → תצוגה ציבורית, 18.09.2026. רשומות כפולות נשמרות רק כשהן מייצגות הפצה/מראה נפרדת; קישורי Drive פרטיים אינם נחשפים.","Source: complete media library → public projection, 18.09.2026. Duplicate records are preserved only when they represent a separate distribution/mirror; private Drive links are not exposed."],
     ["#אבא_רוסי — תגובה הורית, הומור והקהל שמזהה את עצמו בתוך הסיטואציה.","#אבא_רוסי — a parental response, humor, and an audience that recognizes itself in the situation."],
-    ["מיאל — כשהסיפור עובר עמוד","Miel — when the story moves to another page"],
     ["עותק NewsOnlineIL עם שיחה ציבורית נוספת סביב אותו רגע הורי.","A NewsOnlineIL copy with another public conversation around the same parenting moment."],
     ["StartOn: תשתית של שייכות","StartOn: an infrastructure of belonging"]
 ,
@@ -1845,6 +2015,10 @@ const coreNarrativeTranslations = {
     ["שירות · אחריות ציבורית","Служба · общественная ответственность"],
     ["שיחה ארוכה · וידאו ↗","Длинный разговор · видео ↗"],
     ["05 / העשייה שלי","05 / Что я строю"],
+    ["01 / שליחות","01 / МИССИЯ"],
+    ["02 / שאלות","02 / ВОПРОСЫ"],
+    ["03 / יצירה","03 / ТВОРЧЕСТВО"],
+    ["המסלול חוזר למקום שבו חלק ממנו התחיל.","Путь возвращается туда, где его часть началась."],
     ["שלושה דברים","Три вещи"],
     ["שאני בונה","которые я строю"],
     ["למשימה ולמקורות ↗","Миссия и источники ↗"],
@@ -1934,7 +2108,15 @@ const coreNarrativeTranslations = {
     ["אבהות, זהות, שירות, הונאות, אהבה והחיים עצמם. כאן רואים את הפרסום, ההד והתגובות — לא רק קישור לפרופיל.","Отцовство, идентичность, служба, мошенничество, любовь и сама жизнь. Здесь видны публикация, отклик и комментарии, а не просто ссылка на профиль."],
     ["אחד הרילים החזקים בקורפוס: צפייה עמוקה, הרבה תגובות והרבה שמירות.","Один из самых сильных Reels в корпусе: глубокий просмотр, много комментариев и сохранений."],
     ["פוסט אבהות שיצא מהחשבון והמשיך להפצה ציבורית.","Пост об отцовстве, вышедший за пределы аккаунта и продолживший публичное распространение."],
-    ["FACEBOOK · מיאל","FACEBOOK · Миэль"],
+    ["הורות / הפצה מחדש", "Родительство / репосты"],
+    ["״תחילת השבוע הגננת מתקשרת״", "Звонок из детского сада"],
+    ["אותו רגע הורי עבר בין עמודים וקיבל שיחות שונות אצל קהלים שונים.", "Один и тот же рассказ о родительстве разошёлся по разным страницам и вызвал разные обсуждения."],
+    ["הפצה חיצונית עם נתוני מעורבות מתועדים.", "Сторонний репост с архивными показателями отклика."],
+    ["כשהסיפור עובר עמוד", "Когда история переходит на другую страницу"],
+    ["הגננת מתקשרת", "Звонок из детского сада"],
+    ["מקור הפצה ↗", "Источник репоста ↗"],
+    ["2,259 reactions · 93 comments · 63 shares ↗", "2 259 реакций · 93 комментария · 63 репоста ↗"],
+    ["161 comments · 131 shares ↗", "161 комментарий · 131 репост ↗"],
     ["סיפור הורי שהמשיך לעמודי הפצה והביא שיחה גדולה מסביבו.","Родительская история, продолжившаяся на страницах распространения и вызвавшая большой разговор."],
     ["חוויה משפחתית שהפכה לשיח ציבורי על הונאות ועל האחריות של המערכת.","Семейный опыт, превратившийся в публичный разговор о мошенничестве и ответственности системы."],
     ["סיפור זהות ישראלי־רוסי שחצה פלטפורמות ונשאר רלוונטי לאורך זמן.","История израильско-русской идентичности, прошедшая через платформы и сохранившая актуальность."],
@@ -1972,7 +2154,6 @@ const coreNarrativeTranslations = {
 ,
     ["מקור: ספריית המדיה המלאה → תצוגה ציבורית, 18.09.2026. רשומות כפולות נשמרות רק כשהן מייצגות הפצה/מראה נפרדת; קישורי Drive פרטיים אינם נחשפים.","Источник: полная медиатека → публичная проекция, 18.09.2026. Дубликаты сохраняются только когда они представляют отдельное распространение/зеркало; приватные ссылки Drive не публикуются."],
     ["#אבא_רוסי — תגובה הורית, הומור והקהל שמזהה את עצמו בתוך הסיטואציה.","#אבא_רוסי — родительская реакция, юмор и аудитория, узнающая себя в ситуации."],
-    ["מיאל — כשהסיפור עובר עמוד","Миэль — когда история переходит на другую страницу"],
     ["עותק NewsOnlineIL עם שיחה ציבורית נוספת סביב אותו רגע הורי.","Копия NewsOnlineIL с ещё одним публичным разговором вокруг того же родительского момента."],
     ["StartOn: תשתית של שייכות","StartOn: инфраструктура принадлежности"]
 ,
@@ -2700,6 +2881,10 @@ const coreNarrativeTranslations = {
     ["שירות · אחריות ציבורית","خدمة · مسؤولية عامة"],
     ["שיחה ארוכה · וידאו ↗","حوار مطوّل · فيديو ↗"],
     ["05 / העשייה שלי","05 / ما أبنيه"],
+    ["01 / שליחות","01 / الرسالة"],
+    ["02 / שאלות","02 / الأسئلة"],
+    ["03 / יצירה","03 / الإبداع"],
+    ["המסלול חוזר למקום שבו חלק ממנו התחיל.","يعود المسار إلى المكان الذي بدأ فيه جزء منه."],
     ["שלושה דברים","ثلاثة أشياء"],
     ["שאני בונה","أبنيها"],
     ["למשימה ולמקורות ↗","المهمة والمصادر ↗"],
@@ -2789,7 +2974,15 @@ const coreNarrativeTranslations = {
     ["אבהות, זהות, שירות, הונאות, אהבה והחיים עצמם. כאן רואים את הפרסום, ההד והתגובות — לא רק קישור לפרופיל.","الأبوة والهوية والخدمة والاحتيال والحب والحياة نفسها. هنا ترى المنشور والصدى والتعليقات — لا مجرد رابط للملف."],
     ["אחד הרילים החזקים בקורפוס: צפייה עמוקה, הרבה תגובות והרבה שמירות.","أحد أقوى الـ Reels في المجموعة: مشاهدة عميقة وكثير من التعليقات والحفظ."],
     ["פוסט אבהות שיצא מהחשבון והמשיך להפצה ציבורית.","منشور عن الأبوة خرج من الحساب وواصل الانتشار العام."],
-    ["FACEBOOK · מיאל","FACEBOOK · ميئيل"],
+    ["הורות / הפצה מחדש", "الأبوة / إعادة النشر"],
+    ["״תחילת השבוע הגננת מתקשרת״", "اتصال من الروضة"],
+    ["אותו רגע הורי עבר בין עמודים וקיבל שיחות שונות אצל קהלים שונים.", "انتشرت قصة الأبوة نفسها عبر صفحات مختلفة وأثارت نقاشات متباينة."],
+    ["הפצה חיצונית עם נתוני מעורבות מתועדים.", "إعادة نشر من طرف ثالث مع بيانات تفاعل مؤرشفة."],
+    ["כשהסיפור עובר עמוד", "عندما تنتقل القصة إلى صفحة أخرى"],
+    ["הגננת מתקשרת", "اتصال من الروضة"],
+    ["מקור הפצה ↗", "مصدر إعادة النشر ↗"],
+    ["2,259 reactions · 93 comments · 63 shares ↗", "٢٬٢٥٩ تفاعلاً · ٩٣ تعليقاً · ٦٣ مشاركة ↗"],
+    ["161 comments · 131 shares ↗", "١٦١ تعليقاً · ١٣١ مشاركة ↗"],
     ["סיפור הורי שהמשיך לעמודי הפצה והביא שיחה גדולה מסביבו.","قصة أبوية واصلت طريقها إلى صفحات توزيع وأثارت نقاشاً واسعاً حولها."],
     ["חוויה משפחתית שהפכה לשיח ציבורי על הונאות ועל האחריות של המערכת.","تجربة عائلية تحولت إلى نقاش عام حول الاحتيال ومسؤولية النظام."],
     ["סיפור זהות ישראלי־רוסי שחצה פלטפורמות ונשאר רלוונטי לאורך זמן.","قصة هوية إسرائيلية-روسية عبرت المنصات وبقيت ذات صلة مع مرور الوقت."],
@@ -2827,7 +3020,6 @@ const coreNarrativeTranslations = {
 ,
     ["מקור: ספריית המדיה המלאה → תצוגה ציבורית, 18.09.2026. רשומות כפולות נשמרות רק כשהן מייצגות הפצה/מראה נפרדת; קישורי Drive פרטיים אינם נחשפים.","المصدر: مكتبة الوسائط الكاملة → العرض العام، 18.09.2026. تُحفظ السجلات المكررة فقط عندما تمثل توزيعاً/مرآة منفصلة؛ ولا تُكشف روابط Drive الخاصة."],
     ["#אבא_רוסי — תגובה הורית, הומור והקהל שמזהה את עצמו בתוך הסיטואציה.","#אבא_רוסי — رد أبوي وفكاهة وجمهور يرى نفسه داخل الموقف."],
-    ["מיאל — כשהסיפור עובר עמוד","ميئيل — عندما تنتقل القصة إلى صفحة أخرى"],
     ["עותק NewsOnlineIL עם שיחה ציבורית נוספת סביב אותו רגע הורי.","نسخة NewsOnlineIL مع نقاش عام إضافي حول اللحظة الأبوية نفسها."],
     ["StartOn: תשתית של שייכות","StartOn: بنية للانتماء"]
 ,
@@ -2958,11 +3150,18 @@ function proofMarkup(locale) {
     '<p class="seven-proof-integrity">'+c.integrity+'</p></section>';
 }
 
-function routeMeta(locale, route) {
-  const name = routeNames[route]?.[locale] || routeNames[route]?.en || route || '7YA';
-  if (locale === 'he') return null;
-  const site=localeCopy[locale].site;
-  return {title:(route?name+' · ':'')+site,description:metaDescriptions[locale]};
+function routeMeta(locale, route='') {
+  const resolvedRoute = canonicalRoute(route);
+  const name = routeNames[resolvedRoute]?.[locale] || routeNames[resolvedRoute]?.en || resolvedRoute || '7YA';
+  const site = locale === 'he' ? '7YA' : (localeCopy[locale]?.site || '7YA');
+  const title = resolvedRoute ? name + ' · ' + site : rootTitles[locale];
+  const fallbackDescriptions = {
+    he: 'עמוד ' + name + ' ב־7YA מציג הקשר, חומר מקורי וקישורים למקורות ציבוריים שאפשר לבדוק.',
+    en: name + ' in Igor Vepretski’s public record, with context, original material and verifiable public sources.',
+    ru: 'Раздел «' + name + '» в публичном архиве Игоря Вепрецкого: контекст, материалы и проверяемые источники.',
+    ar: 'قسم ' + name + ' في السجل العام لإيغور فيبريتسكي، مع السياق والمواد وروابط المصادر القابلة للتحقق.'
+  };
+  return {title, description: routeDescriptions[resolvedRoute]?.[locale] || fallbackDescriptions[locale]};
 }
 
 function localizedInternalPath(value, locale) {
@@ -3030,6 +3229,26 @@ function replaceVisibleCopy(html, locale, route) {
   if(locale==='he')return html;
   const routeSpecific = routeTranslations[locale] || new Map();
   const translations=new Map([...commonTranslations[locale],...restorationTranslations[locale],...humanFirstTranslations[locale],...coreNarrativeTranslations[locale],...Object.entries(technicalTranslations[locale]),...routeSpecific]);
+  translations.set('כל הרשתות →', locale==='en'?'All social accounts →':locale==='ru'?'Все соцсети →':'جميع الحسابات →');
+  translations.set('IGOR VEPRETSKI · השפעה ציבורית · עם מקורות', locale==='en'?'IGOR VEPRETSKI · Public influence · with sources':locale==='ru'?'IGOR VEPRETSKI · Публичное влияние · с источниками':'IGOR VEPRETSKI · التأثير العام · مع المصادر');
+  for (const [source, variants] of Object.entries(chatReleaseTranslations)) translations.set(source, variants[locale]);
+  const launchTranslationMap = Object.fromEntries([["ארכיון חי · מקורות מאומתים בלבד · אפס תמונות סטוק",{"en":"LIVING ARCHIVE · VERIFIED SOURCES ONLY · ZERO STOCK PHOTOS","ru":"ЖИВОЙ АРХИВ · ТОЛЬКО ПРОВЕРЕННЫЕ ИСТОЧНИКИ · БЕЗ СТОКОВЫХ ФОТО","ar":"أرشيف حي · مصادر موثقة فقط · بلا صور مخزنة"}],["ניווט ראשי",{"en":"Primary navigation","ru":"Основная навигация","ar":"التنقل الرئيسي"}],["הקבלות",{"en":"Evidence","ru":"Доказательства","ar":"الأدلة"}],["מדיה ומוזיקה",{"en":"Media & Sound","ru":"Медиа и музыка","ar":"الإعلام والموسيقى"}],["מערכות AI ומחקר",{"en":"AI Systems & Research","ru":"Системы ИИ и исследования","ar":"أنظمة الذكاء الاصطناعي والبحث"}],["היכנסו לבנייה",{"en":"Step Into the Build","ru":"Присоединяйтесь к созданию","ar":"انضموا إلى البناء"}],["איגור ופרצקי · #7YA · NOT FASHION. FORCE.",{"en":"IGOR VEPRETSKI · #7YA · NOT FASHION. FORCE.","ru":"ИГОРЬ ВЕПРЕЦКИЙ · #7YA · НЕ МОДА. СИЛА.","ar":"إيغور فيبريتسكي · #7YA · ليست موضة. بل قوة."}],["החיים עצמם,",{"en":"Life itself,","ru":"Сама жизнь,","ar":"الحياة نفسها،"}],["עם המקורות.",{"en":"with the receipts.","ru":"с подтверждениями.","ar":"مع المصادر."}],["גדלתי בג׳סי כהן בחולון, פיקדתי בפלס״ר שריון, שירתתי בצוות הביטחון של הקונסוליה הישראלית במיאמי ובהמשך 7 שנים במשטרת ישראל (במודיעין ובבילוש) — 13 שנים במצטבר בתוך מערכות הביטחון והאכיפה. ראיתי מבפנים איך מערכות נשברות ואיך נוער נופל בין הכיסאות. היום אני לא מדבר על שינוי מרחוק — אני בונה אותו בשטח דרך StartOn, במחקר, במוזיקה ובמערכות #7YA. בלי פילטרים, בלי יח״צ מנופח. כל טענה כאן מגובה במקור.",{"en":"Raised in Jessy Cohen, Holon. Combat commander in Armored Recon (Palsar 401), security team member at the Israeli Consulate in Miami, and seven years in the Israel Police (intelligence and detective units)—13 cumulative years inside security and public-safety systems. I saw from the inside how systems break and how youth fall through the cracks. Today I don't talk about change from a distance—I build it on the ground through StartOn, research, music, and #7YA systems. No filters, no inflated PR. Every claim here links to a primary source.","ru":"Я вырос в Джесси Коэн в Холоне. Был боевым командиром в танковой разведке (Пальсар 401), служил в команде безопасности израильского консульства в Майами, а затем семь лет — в полиции Израиля (разведка и детективные подразделения): всего 13 лет в системах безопасности и общественного порядка. Я видел изнутри, как ломаются системы и как молодёжь проваливается между ними. Сегодня я не говорю об изменениях издалека — я создаю их на месте через StartOn, исследования, музыку и системы #7YA. Без фильтров и раздутого PR. Каждое утверждение здесь связано с первоисточником.","ar":"نشأتُ في جيسي كوهين في حولون. كنتُ قائداً مقاتلاً في استطلاع المدرعات (بالسار 401)، وعضواً في فريق أمن القنصلية الإسرائيلية في ميامي، ثم خدمتُ سبع سنوات في شرطة إسرائيل (الاستخبارات ووحدات التحري) — 13 عاماً بالمجمل داخل أنظمة الأمن والسلامة العامة. رأيتُ من الداخل كيف تتعطل الأنظمة وكيف يقع الشباب بين الثغرات. اليوم لا أتحدث عن التغيير من بعيد؛ بل أبنيه على الأرض عبر StartOn والبحث والموسيقى وأنظمة #7YA. بلا فلاتر وبلا علاقات عامة مضخمة. كل ادعاء هنا مرتبط بمصدر أولي."}],["הגבתם לי פעם? בואו נתקדם",{"en":"You Left a Comment. Now Step In.","ru":"Вы когда-то оставили комментарий. Теперь присоединяйтесь.","ar":"هل سبق أن تركتم تعليقاً؟ حان وقت المشاركة."}],["פתחו את יומן ההוכחות (Proof of Work)",{"en":"Inspect the Proof-of-Work Ledger","ru":"Откройте журнал подтверждённой работы (Proof of Work)","ar":"افتحوا سجل العمل المثبت (Proof of Work)"}],["כל טענה מחוברת למקור ראשוני. כל מדד נשאר צמוד לפלטפורמה ולתאריך שלו.",{"en":"Every claim here links to a primary source. Every metric stays tied to its platform and dated snapshot.","ru":"Каждое утверждение связано с первичным источником. Каждый показатель привязан к платформе и дате.","ar":"كل ادعاء هنا مرتبط بمصدر أولي. وكل مؤشر مرتبط بمنصته وتاريخه."}],["רשומות ומקורות מאומתים",{"en":"Verified records and sources","ru":"Проверенные записи и источники","ar":"سجلات ومصادر موثقة"}],["ערוץ 12 / 13 / 14 · בית הנשיא · Microsoft for Startups · mynet / מקור ראשון / זמן ישראל · 67 רשומות מדיה מאומתות · 2,753+ פרסומים מתועדים · 6 סיפורי עוגן",{"en":"Channels 12 / 13 / 14 · President’s Residence · Microsoft for Startups · Mynet / Makor Rishon / Zman Israel · 67 Verified Media Records · 2,753+ Indexed Publications · 6 Anchor Stories","ru":"Каналы 12 / 13 / 14 · Резиденция президента · Microsoft for Startups · Mynet / Makor Rishon / Zman Israel · 67 проверенных медиазаписей · 2 753+ публикаций · 6 ключевых историй","ar":"قنوات 12 / 13 / 14 · مقر الرئيس · Microsoft for Startups · Mynet / Makor Rishon / Zman Israel · 67 سجلاً إعلامياً موثقاً · أكثر من 2,753 منشوراً مفهرساً · 6 قصص محورية"}],["מספרי הפלטפורמות נשארים מופרדים לפי מקור ותאריך. צילומי מצב אינם מחוברים לסכום חשיפה ייחודי.",{"en":"Platform metrics stay separated by source and date. Snapshots are never added up as unique reach.","ru":"Показатели платформ разделены по источнику и дате. Снимки статистики не складываются в общий уникальный охват.","ar":"تبقى مؤشرات المنصات منفصلة بحسب المصدر والتاريخ. ولا تُجمع اللقطات الإحصائية في رقم واحد للوصول الفريد."}],["לכל מי שאי פעם עצר, הגיב לי בפיד והמשיך לגלול — זה בשבילכם.",{"en":"To everyone who ever stopped, left a comment on my feed, and kept scrolling — this is the callback.","ru":"Всем, кто когда-либо остановился, написал мне комментарий в ленте и продолжил листать, — это обращение к вам.","ar":"إلى كل من توقف يوماً وترك تعليقاً على صفحتي ثم واصل التمرير — هذه الرسالة لكم."}],["לאורך השנים — מתחת לכתבות בערוצים 12, 13 ו-14, בכתבות ב-mynet, במקור ראשון ובזמן ישראל, בפוסטים שהתפוצצו בפייסבוק ובלינקדאין על אבהות, על עוקץ קשישים ועל האמת שאף אחד לא מוכן להגיד בקול, בהרצאות, בפודקאסטים ומתחת לשירי ההיפ-הופ — אלפים מכם עצרו וכתבו משהו אמיתי. כתבתם: \"סוף סוף מישהו מדבר תכל׳ס.\" \"חייבים את זה בעיר שלנו.\" \"איך אפשר להצטרף ולעזור?\" והיו גם מי שהתווכחו, שאלו שאלות קשות ודרשו הוכחות. האלגוריתם קובר את הרגעים האלה תוך 48 שעות. אני לא. בניתי את 7ya.io כדי שהשיחות שלנו יפסיקו למות בתוך פידים שאף אחד מאיתנו לא שולט בהם. שמרתי את המקורות, תיעדתי את העבודה, וריכזתי את הכל במקום אחד שלא תלוי בחשיפה אורגנית. אם משהו שאמרתי, בניתי או הקלטתי גרם לכם פעם לכתוב תגובה — אל תישארו ביציע של התגובות. תבחרו גזרה ובואו נבנה את הפרק הבא ביחד.",{"en":"Over the years—under Channels 12, 13, and 14 broadcasts, Mynet, Makor Rishon, and Zman Israel articles, viral Facebook and LinkedIn threads on fatherhood, exposing elderly fraud, and saying out loud what institutions try to hide, in lectures, podcasts, and hip-hop releases—thousands of you stopped to write something real. You wrote: \"Finally someone speaking straight.\" \"We need this in our city.\" \"How do I get involved?\" And plenty of you pushed back, challenged the premise, and demanded proof. Algorithms bury those moments in 48 hours. I didn’t. I built 7ya.io so our conversations stop dying inside rented feeds. Every milestone, press record, and field project lives here with primary provenance—independent of reach throttling. If anything I ever said, built, or recorded made you stop and type a reply—stop watching from the comments section. Pick your lane and build the next chapter with me.","ru":"На протяжении лет — под сюжетами каналов 12, 13 и 14, статьями Mynet, Makor Rishon и Zman Israel, вирусными обсуждениями в Facebook и LinkedIn об отцовстве, мошенничестве против пожилых людей и правде, которую учреждения не хотят произносить вслух, на лекциях, в подкастах и под хип-хоп релизами — тысячи из вас останавливались и писали по-настоящему. Вы писали: «Наконец-то кто-то говорит прямо». «Нам нужно это в нашем городе». «Как присоединиться и помочь?» Были и те, кто спорил, задавал трудные вопросы и требовал доказательств. Алгоритмы хоронят эти моменты за 48 часов. Я — нет. Я создал 7ya.io, чтобы наши разговоры не исчезали в арендованных лентах. Каждый этап, публикация и полевой проект здесь связан с первичным источником — независимо от ограничений охвата. Если мои слова, работа или музыка когда-либо побудили вас ответить — хватит наблюдать со стороны комментариев. Выберите направление и создадим следующую главу вместе.","ar":"على مر السنين — تحت تقارير قنوات 12 و13 و14، ومقالات Mynet وMakor Rishon وZman Israel، والنقاشات واسعة الانتشار على Facebook وLinkedIn حول الأبوة والاحتيال على كبار السن وقول الحقيقة التي تتجنب المؤسسات إعلانها، وفي المحاضرات والبودكاست وإصدارات الهيب هوب — توقف الآلاف منكم وكتبوا شيئاً حقيقياً. كتبتم: «أخيراً شخص يتحدث بصراحة». «نحتاج هذا في مدينتنا». «كيف يمكنني الانضمام والمساعدة؟» وكان بينكم من اعترض وطرح أسئلة صعبة وطالب بالأدلة. الخوارزميات تدفن تلك اللحظات خلال 48 ساعة. أما أنا فلا. أنشأت 7ya.io حتى لا تموت محادثاتنا داخل صفحات لا نملكها. كل محطة وتغطية ومشروع ميداني هنا مرتبط بمصدره الأولي، بعيداً عن خفض الوصول. إن كان ما قلته أو بنيته أو سجلته قد دفعك يوماً للرد، فلا تبقَ متفرجاً في قسم التعليقات. اختر مسارك ولنَبْنِ الفصل التالي معاً."}],["בחרו את הגזרה שלכם ↓",{"en":"Pick your lane ↓","ru":"Выберите своё направление ↓","ar":"اختر مسارك ↓"}],["לצפייה בתגובות ובמקורות ↓",{"en":"Explore comments and source records ↗","ru":"Открыть комментарии и источники ↓","ar":"استعرض التعليقات والمصادر ↓"}],["לא סיפורי הצלחה. תיעוד שטח והתגובות שהפעילו אותו.",{"en":"Not a highlight reel. The raw record—and the reaction it triggered.","ru":"Не истории успеха. Полевые записи и отклики, которые запустили действие.","ar":"ليست قصص نجاح. بل سجل ميداني وردود الفعل التي حرّكته."}],["אי אפשר להוביל דור אם אתה לא חי את התרבות שלו.",{"en":"You cannot lead a generation whose language you refuse to speak.","ru":"Нельзя вести поколение, не живя его культурой.","ar":"لا يمكنك قيادة جيل ترفض أن تعيش ثقافته."}],["13 שנה תפסתי את התוצאה. עם StartOn אנחנו מחווטים מחדש את ההתחלה.",{"en":"For 13 years I worked the aftermath. With StartOn, we rewire the starting line.","ru":"Тринадцать лет я работал с последствиями. С StartOn мы перенастраиваем саму отправную точку.","ar":"على مدى 13 عاماً تعاملت مع النتائج. ومع StartOn نعيد توصيل نقطة البداية."}],["מאחורי המיקרופון יש מתודולוגיה, מחקר וקוד חי.",{"en":"Behind the mic sits formal research, theory, and live code.","ru":"За микрофоном стоят методология, исследования и работающий код.","ar":"خلف الميكروفون توجد منهجية وبحث وكود حي."}],["לא צריך עוד תגובה בפיד. צריך לבחור כיוון.",{"en":"Don’t leave another comment in the feed. Choose a direction.","ru":"Не нужен ещё один комментарий в ленте. Нужно выбрать направление.","ar":"لسنا بحاجة إلى تعليق آخر في الخلاصة. بل إلى اختيار مسار."}],["ערוץ הקשר הפעיל לכל ארבעת המסלולים: Telegram @vepretski ↗",{"en":"One active contact route for all four tracks: Telegram","ru":"Единый действующий канал связи для всех четырёх направлений: Telegram","ar":"قناة التواصل النشطة الوحيدة للمسارات الأربعة: Telegram"}],["רשויות, בתי ספר וארגונים",{"en":"Municipalities, Schools & Institutions","ru":"Муниципалитеты, школы и учреждения","ar":"البلديات والمدارس والمؤسسات"}],["בונים, מנטורים, יוצרים ושותפים",{"en":"Builders, Mentors, Creators & Backers","ru":"Создатели, наставники, авторы и партнёры","ar":"البناؤون والمرشدون والمبدعون والشركاء"}],["הקו הישיר / 7YA Talk",{"en":"The Sovereign Signal / 7YA Talk","ru":"Прямая линия / 7YA Talk","ar":"الخط المباشر / 7YA Talk"}],["ביקורת או שאלה קשה?",{"en":"Skeptics, Critics & Hard Questions","ru":"Критика или сложный вопрос?","ar":"انتقاد أو سؤال صعب؟"}],["נתיב קשר אחד, ברור ופעיל: https://t.me/vepretski",{"en":"One active route. No routing maze: https://t.me/vepretski","ru":"Один понятный и действующий канал связи: https://t.me/vepretski","ar":"مسار تواصل واحد واضح وفعّال: https://t.me/vepretski"}],["המאגר שומר את הדרך מ־2011 ועד היום.",{"en":"The archive preserves the path from 2011 to today.","ru":"Архив сохраняет путь с 2011 года до сегодня.","ar":"يحفظ الأرشيف المسار من عام 2011 حتى اليوم."}],["רשומות ציבוריות במאגר החיים · 170 מהן כבר מחוברות למדד מספרי",{"en":"Public records in the life archive · 170 already linked to numeric metrics","ru":"Публичные записи в архиве жизни · 170 уже связаны с числовыми показателями","ar":"سجلات عامة في أرشيف الحياة · 170 منها مرتبطة بالفعل بمؤشرات رقمية"}],["קולות מהתגובות",{"en":"Voices from the comments","ru":"Голоса из комментариев","ar":"أصوات من التعليقات"}],["✓ פתוחים",{"en":"✓ Open","ru":"✓ Открыто","ar":"✓ مفتوح"}],["✓ זמינות",{"en":"✓ Available","ru":"✓ Доступно","ar":"✓ متاح"}],["✓ ניווט",{"en":"✓ Navigation ready","ru":"✓ Навигация готова","ar":"✓ التنقل جاهز"}]]);
+  translations.set('איגור ופרצקי', locale==='en' ? 'Igor Vepretski' : locale==='ru' ? 'Игорь Вепрецкий' : 'إيغور فيبريتسكي');
+  translations.set('02 · בקול שלי', locale==='en' ? '02 · IN MY OWN VOICE' : locale==='ru' ? '02 · МОИМ ГОЛОСОМ' : '02 · بصوتي');
+  translations.set('הסיפור שלי בגוף ראשון.', locale==='en' ? 'My story, in the first person.' : locale==='ru' ? 'Моя история от первого лица.' : 'قصتي بلساني.');
+  translations.set('וידאו מקורי שבו אני מספר את הסיפור בקול שלי — עם קישור ישיר למקור.', locale==='en' ? 'An original video where I tell the story myself, with a direct link to the source.' : locale==='ru' ? 'Оригинальное видео, где я сам рассказываю свою историю, с прямой ссылкой на источник.' : 'فيديو أصلي أروي فيه قصتي بنفسي، مع رابط مباشر إلى المصدر.');
+  translations.set('לצפייה ב-YouTube ↗', locale==='en' ? 'Watch on YouTube ↗' : locale==='ru' ? 'Смотреть на YouTube ↗' : 'شاهدوا على YouTube ↗');
+  for (const [source, variants] of Object.entries(launchTranslationMap)) {
+    if (variants[locale]) translations.set(source, variants[locale]);
+  }
+
+  const archiveAudienceCopy = {
+    en:'The archive preserves the path from 2011 to today.',
+    ru:'Архив сохраняет путь с 2011 года до сегодня.',
+    ar:'يحفظ الأرشيف المسار من عام 2011 حتى اليوم.'
+  }[locale];
+  translations.set("המאגר שומר את הדרך מ־2011 ועד היום. כאן מקבלים טעימה מהרגעים שבהם אפשר לראות גם את מה שהקהל עשה עם התוכן — צפיות, תגובות, שיתופים והפצה מעבר לחשבון Owned.", "The archive preserves the path from 2011 to today. This section offers a glimpse of moments that show how audiences engaged with the content — views, comments, shares and distribution beyond an owned account.");
+  if (archiveAudienceCopy) translations.set('המאגר שומר את הדרך מ־2011 ועד היום.', archiveAudienceCopy);
   const protectedBlocks=[];
   let next=html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,block=>{
     const token='__7YA_LOCALE_PROTECTED_'+protectedBlocks.length+'__';
@@ -3048,10 +3267,34 @@ function replaceVisibleCopy(html, locale, route) {
     if(!translated || translated===core)return match;
     return name+'='+quote+translated+quote;
   });
+  if (locale !== 'he') {
+    next = next.replace(/<(div|nav|section)\b([^>]*class=["'][^"']*(?:launch-status|launch-nav|hero-copy|launch-proof-strip|commenter-call|launch-transition|action-router)[^"']*["'][^>]*)>/gi,
+      (match,tag,attrs)=>'<'+tag+attrs.replace(/\slang=["']he["']/,' lang="'+locale+'"').replace(/\sdir=["']rtl["']/,' dir="'+dirFor(locale)+'"')+'>');
+    const platformPrepositions = {
+      en:[['ב־YouTube','on YouTube'],['ב־Instagram','on Instagram']],
+      ru:[['ב־YouTube','на YouTube'],['ב־Instagram','в Instagram']],
+      ar:[['ב־YouTube','على YouTube'],['ב־Instagram','على Instagram']]
+    }[locale] || [];
+    for (const [source,target] of platformPrepositions) next=next.split(source).join(target);
+    if(locale==='en'){
+      const mixedScriptRepairs=[['לSources','Sources'],['וResearch','Research'],['Sourcesי','Sources'],['הSourcesית','public sources'],['הSourcesי','Sources'],['בExternal','External'],['והSourcesות','sources'],['הSources','Sources'],['Sourcesות','Sources'],['בSourcesות','Sources'],['וה־One','One'],['ה־One','One']];
+      for(const [source,target] of mixedScriptRepairs) next=next.split(source).join(target);
+    }
+  }
+
+  if (locale === 'en') {
+    const mixedScriptRepairs = [
+      ['Sourcesת','Sources'], ['בSources','Sources'], ['מSources','Sources'], ['לResearch','Research'], ['ה־Master','Master'], ['לLibrary','Library'], ['לEvidence','Evidence'], ['ב־SUPERNOAH','SUPERNOAH'],
+      ['מFeed','Feed'], ['ב־Academia','Academia'], ['הResearch','Research'],
+      ['וSources','Sources'], ['שSources','Sources'], ['וExternal','External'],
+      ['כExternal','External'], ['כשStory','Story'], ['וMusic','Music'],
+      ['ב־YouTube','on YouTube'], ['ב־Instagram','on Instagram']
+    ];
+    for (const [from,to] of mixedScriptRepairs) next = next.split(from).join(to);
+  }
   return next.replace(/__7YA_LOCALE_PROTECTED_(\d+)__/g,(_match,index)=>protectedBlocks[Number(index)]||'');
 }
 function localizeJsonLd(html,locale,route,meta){
-  if(locale==='he')return html;
   const pageCanonical=canonicalHref(locale,route);
   const pageTypes=new Set(['WebPage','ProfilePage','ContactPage','CollectionPage','AboutPage','ItemPage']);
   return html.replace(/<script\b([^>]*type=["']application\/ld\+json["'][^>]*)>([\s\S]*?)<\/script>/gi,(match,attrs,body)=>{
@@ -3082,28 +3325,123 @@ function localizeJsonLd(html,locale,route,meta){
     }catch{return match}
   });
 }
-function setMetadata(html, locale, route) {
-  const resolvedRoute=canonicalRoute(route);
-  const canonical=canonicalHref(locale,route);
-  let next=html.replace(/<html\b[^>]*>/i,'<html lang="'+locale+'" dir="'+dirFor(locale)+'" data-7ya-locale="'+locale+'">');
-  next=next.replace(/<link\b[^>]*rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi,'');
-  if(locale!=='he'){
-    const meta=routeMeta(locale,route);
-    next=next.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(meta.title)+'</title>');
-    next=next.replace(/<meta\s+name=["']description["'][^>]*>/i,'<meta name="description" content="'+esc(meta.description)+'">');
-    next=next.replace(/<meta\s+property=["']og:title["'][^>]*>/i,'<meta property="og:title" content="'+esc(meta.title)+'">');
-    next=next.replace(/<meta\s+property=["']og:description["'][^>]*>/i,'<meta property="og:description" content="'+esc(meta.description)+'">');
-    next=next.replace(/<meta\s+name=["']twitter:title["'][^>]*>/i,'<meta name="twitter:title" content="'+esc(meta.title)+'">');
-    next=next.replace(/<meta\s+name=["']twitter:description["'][^>]*>/i,'<meta name="twitter:description" content="'+esc(meta.description)+'">');
-    next=next.replace(/<meta\s+property=["']og:url["'][^>]*>/i,'<meta property="og:url" content="'+canonical+'">');
-    next=next.replace(/<meta\s+property=["']og:locale["'][^>]*>/i,'<meta property="og:locale" content="'+(locale==='ru'?'ru_RU':locale==='ar'?'ar_IL':'en_US')+'">');
+function decodeHtml(value) {
+  return String(value)
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>');
+}
+
+function attributeValue(tag, name) {
+  const attributes = [...tag.matchAll(/([^\s=<>/]+)\s*=\s*(["'])(.*?)\2/gi)];
+  const found = attributes.find(match => match[1].toLowerCase() === name.toLowerCase());
+  return found?.[3] ?? null;
+}
+
+function readTitle(html) {
+  const match = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  return decodeHtml(match?.[1] || '').trim();
+}
+
+function readMetaValue(html, key, attribute = 'name') {
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
+  const tag = tags.find(item => (attributeValue(item, attribute) || '').toLowerCase() === key.toLowerCase());
+  return decodeHtml(attributeValue(tag || '', 'content') || '').trim();
+}
+
+function upsertMetaValue(html, key, value, attribute = 'name') {
+  const tagValue = '<meta ' + attribute + '="' + key + '" content="' + esc(value) + '">';
+  let found = false;
+  html = html.replace(/<meta\b[^>]*>/gi, tag => {
+    if ((attributeValue(tag, attribute) || '').toLowerCase() !== key.toLowerCase()) return tag;
+    if (found) return '';
+    found = true;
+    return tagValue;
+  });
+  if (!found) html = html.replace(/<\/head>/i, '  ' + tagValue + '\n</head>');
+  return html;
+}
+
+function upsertTitle(html, value) {
+  const tag = '<title>' + esc(value) + '</title>';
+  if (/<title\b[^>]*>[\s\S]*?<\/title>/i.test(html)) {
+    return html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, tag);
   }
-  if(/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(next))next=next.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/i,'<link rel="canonical" href="'+canonical+'">');
-  else next=next.replace('</head>','  <link rel="canonical" href="'+canonical+'">\n</head>');
-  const alternates=allLocales.map(lang=>'  <link rel="alternate" hreflang="'+lang+'" href="'+canonicalHref(lang,route)+'">').join('\n')+'\n  <link rel="alternate" hreflang="x-default" href="'+canonicalHref('he',route)+'">';
-  next=next.replace('</head>',alternates+'\n</head>');
-  const localizedMeta=locale==='he'?null:routeMeta(locale,resolvedRoute);
-  return localizeJsonLd(next,locale,resolvedRoute,localizedMeta);
+  return html.replace(/<\/head>/i, '  ' + tag + '\n</head>');
+}
+
+function normalizeImageUrl(value, route) {
+  const fallback = 'https://7ya.io/assets/igor-home-og-20260712.jpg';
+  if (!value || /^data:/i.test(value)) return fallback;
+  try {
+    const normalizedRoute = String(route || '').replace(/^\/+|\/+$/g, '');
+    const base = 'https://7ya.io/' + (normalizedRoute ? normalizedRoute + '/' : '');
+    const url = new URL(value, base);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return fallback;
+    if (url.hostname === '7ya.io') {
+      if (!url.pathname.startsWith('/assets/')) return fallback;
+      url.protocol = 'https:';
+    }
+    return url.href;
+  } catch {
+    return fallback;
+  }
+}
+
+function setMetadata(html, locale, route) {
+  const resolvedRoute = canonicalRoute(route);
+  const canonical = canonicalHref(locale, route);
+  let next = html.replace(/<html\b[^>]*>/i, '<html lang="' + locale + '" dir="' + dirFor(locale) + '" data-7ya-locale="' + locale + '">');
+  const suggested = routeMeta(locale, resolvedRoute);
+  const sourceTitle = readTitle(next);
+  const sourceDescription = readMetaValue(next, 'description');
+  const title = locale === 'he' && sourceTitle.length >= 8 && sourceTitle.length <= 180 ? sourceTitle : suggested.title;
+  const description = locale === 'he' && sourceDescription.length >= 35 && sourceDescription.length <= 260 ? sourceDescription : suggested.description;
+  const currentOgTitle = readMetaValue(next, 'og:title', 'property');
+  const currentOgDescription = readMetaValue(next, 'og:description', 'property');
+  const currentTwitterTitle = readMetaValue(next, 'twitter:title');
+  const currentTwitterDescription = readMetaValue(next, 'twitter:description');
+  const ogTitle = locale === 'he' ? (currentOgTitle || title) : title;
+  const ogDescription = locale === 'he' ? (currentOgDescription || description) : description;
+  const twitterTitle = locale === 'he' ? (currentTwitterTitle || ogTitle) : title;
+  const twitterDescription = locale === 'he' ? (currentTwitterDescription || ogDescription) : description;
+  const ogImage = normalizeImageUrl(readMetaValue(next, 'og:image', 'property'), resolvedRoute);
+  const twitterImage = normalizeImageUrl(readMetaValue(next, 'twitter:image') || ogImage, resolvedRoute);
+  const localeName = {
+    he: 'איגור ופרצקי · 7YA',
+    en: 'Igor Vepretski · 7YA',
+    ru: 'Игорь Вепрецкий · 7YA',
+    ar: 'إيغور فيبريتسكي · 7YA'
+  }[locale] || '7YA';
+  const localeCode = {he:'he_IL', en:'en_US', ru:'ru_RU', ar:'ar_IL'}[locale] || 'en_US';
+
+  next = upsertTitle(next, title);
+  next = upsertMetaValue(next, 'description', description);
+  next = upsertMetaValue(next, 'og:title', ogTitle, 'property');
+  next = upsertMetaValue(next, 'og:description', ogDescription, 'property');
+  next = upsertMetaValue(next, 'og:url', canonical, 'property');
+  next = upsertMetaValue(next, 'og:locale', localeCode, 'property');
+  next = upsertMetaValue(next, 'og:site_name', localeName, 'property');
+  next = upsertMetaValue(next, 'og:type', readMetaValue(next, 'og:type', 'property') || 'profile', 'property');
+  next = upsertMetaValue(next, 'og:image', ogImage, 'property');
+  next = upsertMetaValue(next, 'og:image:alt', locale === 'he' ? (readMetaValue(next, 'og:image:alt', 'property') || title) : title, 'property');
+  next = upsertMetaValue(next, 'twitter:card', 'summary_large_image');
+  next = upsertMetaValue(next, 'twitter:title', twitterTitle);
+  next = upsertMetaValue(next, 'twitter:description', twitterDescription);
+  next = upsertMetaValue(next, 'twitter:image', twitterImage);
+  next = upsertMetaValue(next, 'twitter:image:alt', locale === 'he' ? (readMetaValue(next, 'twitter:image:alt') || title) : title);
+
+  next = next.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, '');
+  next = next.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang\s*=)[^>]*>\s*/gi, '');
+  const alternates = allLocales.map(lang =>
+    '<link rel="alternate" hreflang="' + lang + '" href="' + canonicalHref(lang, route) + '">'
+  ).join('\n  ') + '\n  <link rel="alternate" hreflang="x-default" href="' + canonicalHref('he', route) + '">';
+  const linkBlock = '<link rel="canonical" href="' + canonical + '">\n  ' + alternates;
+  next = next.replace(/<\/head>/i, '  ' + linkBlock + '\n</head>');
+  return localizeJsonLd(next, locale, resolvedRoute, {title, description});
 }
 
 function addShellAssets(html) {
@@ -3113,6 +3451,8 @@ function addShellAssets(html) {
   if(!next.includes('premium-polish-20260921.css'))headAssets.push('<link rel="stylesheet" href="/styles/premium-polish-20260921.css?v=1">');
   if(!next.includes('locale-runtime-20260919.js'))headAssets.push('<script src="/scripts/locale-runtime-20260919.js?v=2" defer></script>');
   if(headAssets.length)next=next.replace('</head>','  '+headAssets.join('\n  ')+'\n</head>');
+  next=next.replace(/(\/scripts\/locale-runtime-20260919\.js)(?:\?[^\"'\s>]*)?/g,'$1?v=3');
+  next=next.replace(/(\/styles\/(?:locale-shell-20260919|premium-polish-20260921)\.css)(?:\?[^"'\s>]*)?/g,'$1?v=20261009-nav2');
   return next;
 }
 
@@ -3121,6 +3461,27 @@ function contextMarkup(locale, route) {
   const resolvedRoute=canonicalRoute(route);
   const c=localeCopy[locale], name=routeNames[resolvedRoute]?.[locale]||routeNames[''][locale];
   return '<aside class="locale-context" data-locale-context><strong>'+esc(name)+'</strong><p>'+c.context+'</p><small>'+c.sourceNote+'</small></aside>';
+}
+
+// Aliases remain useful when the automatic redirect is blocked or scripts are off.
+function normalizeAliasFallback(html, locale, route) {
+  const target=aliasRoutes.get(route);
+  if(!target)return html;
+  const path=localizedInternalPath(target,locale);
+  const name=routeNames[canonicalRoute(route)]?.[locale]||routeNames[''][locale];
+  const [title,description,link]={
+    he:['העמוד עבר','אפשר להמשיך ישירות לעמוד העדכני.','לעמוד'],
+    en:['This page has moved','You can continue directly to the current page.','Go to'],
+    ru:['Страница перемещена','Перейдите напрямую к актуальной странице.','Перейти:'],
+    ar:['انتقلت هذه الصفحة','يمكنك الانتقال مباشرة إلى الصفحة الحالية.','اذهب إلى']
+  }[locale];
+  const fallback='<main data-alias-fallback><h1>'+title+'</h1><p>'+description+'</p><p><a href="'+esc(path)+'">'+link+' '+esc(name)+'</a></p></main>';
+  const redirect='<script>const redirect=new URL('+JSON.stringify(path)+',location.origin);redirect.search=location.search;if(location.hash)redirect.hash=location.hash;location.replace(redirect.href)</script>';
+  const main=/<main\b[^>]*>[\s\S]*?<\/main>/i;
+  const meta=/<meta\b[^>]*http-equiv=["']refresh["'][^>]*>/i;
+  const script=/<script>\s*location\.replace\([^<]*<\/script>/i;
+  if(!main.test(html)||!meta.test(html)||!script.test(html))throw new Error('Alias fallback markup missing: '+locale+'/'+route);
+  return html.replace(main,()=>fallback).replace(meta,()=>'<meta http-equiv="refresh" content="0;url='+esc(path)+'">').replace(script,()=>redirect);
 }
 
 function applyLocale(html, locale, route) {
@@ -3132,18 +3493,33 @@ function applyLocale(html, locale, route) {
   next=rewriteSameHostReferences(next,locale,route);
   next=stampBuildDate(next,locale);
   next=replaceVisibleCopy(next,locale,route);
-  const nav=languageNav(locale,route);
-  if(/<nav class=["']seven-human-nav["'][\s\S]*?<\/nav>/i.test(next))next=next.replace(/<nav class=["']seven-human-nav["'][\s\S]*?<\/nav>/i,nav);
-  else next=next.replace(/<body\b[^>]*>/i,match=>match+'\n'+nav);
-  if(locale!=='he'){
-    const proof=proofMarkup(locale);
-    if(/<section class=["']seven-proof-layer["'][\s\S]*?<\/section>/i.test(next))next=next.replace(/<section class=["']seven-proof-layer["'][\s\S]*?<\/section>/i,proof);
-    const context=contextMarkup(locale,route);
-    next=next.replace(nav,nav+'\n'+context);
+  const hasDedicatedLaunchNav=/<nav class=["']launch-nav["']/i.test(next);
+  const nav=primaryNavigation(locale,route);
+  if(!hasDedicatedLaunchNav){
+    if(/<nav class=["']seven-human-nav["'][\s\S]*?<\/nav>/i.test(next))next=next.replace(/<nav class=["']seven-human-nav["'][\s\S]*?<\/nav>/i,nav);
+    else next=next.replace(/<body\b[^>]*>/i,match=>match+'\n'+nav);
+    if(locale!=='he'){
+      const proof=proofMarkup(locale);
+      if(/<section class=["']seven-proof-layer["'][\s\S]*?<\/section>/i.test(next))next=next.replace(/<section class=["']seven-proof-layer["'][\s\S]*?<\/section>/i,proof);
+      const context=contextMarkup(locale,route);
+      next=next.replace(nav,nav+'\n'+context);
+    }
   }
+  if (hasDedicatedLaunchNav) {
+    next = next.replace(/(<span\b[^>]*data-seven-languages[^>]*>)([\s\S]*?)(<\/span>)/i,
+      (_match, open, links, close) => open + links.replace(/<a\b([^>]*\blang=(["'])(he|en|ru|ar)\2[^>]*)>/gi,
+        (_anchor, attributes, quote, anchorLocale) => {
+          const cleaned = attributes
+            .replace(/\saria-current=(["'])page\1/gi,'')
+            .replace(/\shref=(["'])[^"']*\1/i, ' href="' + ({he:'/',en:'/en/',ru:'/ru/',ar:'/ar/'}[anchorLocale.toLowerCase()]) + '"');
+          return '<a' + cleaned + (anchorLocale.toLowerCase() === locale ? ' aria-current="page"' : '') + '>';
+        }) + close);
+  }
+  const skip=next.match(/<a\b[^>]*class=["'][^"']*\bskip\b[^"']*["'][^>]*>[\s\S]*?<\/a>/i);
+  if(skip){next=next.replace(skip[0],'');next=next.replace(nav,skip[0]+'\n'+nav);}
   next=setMetadata(next,locale,route);
   next=addShellAssets(next);
-  return next;
+  return normalizeAliasFallback(addPressArchive(addRecordingsEdition(next, locale, route), locale, route),locale,route);
 }
 
 async function exists(file){try{await fs.access(file);return true}catch{return false}}
@@ -3157,6 +3533,7 @@ async function writeSitemap(output){
       urls.push('  <url><loc>https://7ya.io'+routePath(locale,route)+'</loc><lastmod>'+buildDateIso+'</lastmod>'+alternates+xdefault+'</url>');
     }
   }
+  urls.push('  <url><loc>https://7ya.io/articles/starton-institutional-catch22.html</loc><lastmod>2026-12-10</lastmod></url>');
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.join('\n')+'\n</urlset>\n';
   await fs.writeFile(path.join(output,'sitemap.xml'),xml,'utf8');
 }
@@ -3171,7 +3548,41 @@ export async function localizeStaticSite(output){
     for(const locale of generatedLocaleRoots){
       const target=path.join(output,locale,route?route+'/index.html':'index.html');
       await fs.mkdir(path.dirname(target),{recursive:true});
-      await fs.writeFile(target,applyLocale(base,locale,route),'utf8');
+      const authoredEnglishHome=locale==='en'&&route===''?path.resolve(output,'..','en','index.html'):null;
+      const localeBase=authoredEnglishHome&&await exists(authoredEnglishHome)
+        ? await fs.readFile(authoredEnglishHome,'utf8')
+        : base;
+      await fs.writeFile(target,applyLocale(localeBase,locale,route),'utf8');
+    }
+  }
+  // A Hebrew editorial is a single canonical asset, not four fabricated translations.
+  const editorialPath='/articles/starton-institutional-catch22.html';
+  const editorialLabels={
+    he:['מלכוד 22 של היזמות החברתית','מאמר עומק בעברית · StartOn · ריאיון, מקורות ותרשימים','לקריאה'],
+    en:['The institutional Catch-22 of social entrepreneurship','Hebrew edition · StartOn · interview, sources and diagrams','Read in Hebrew'],
+    ru:['Институциональная ловушка социальной инициативы','На иврите · StartOn · интервью, источники и схемы','Читать на иврите'],
+    ar:['المأزق المؤسسي لريادة الأعمال الاجتماعية','باللغة العبرية · StartOn · مقابلة ومصادر ورسوم توضيحية','اقرأ بالعبرية']
+  };
+  for(const locale of allLocales){
+    const base=locale==='he'?'':locale;
+    const file=path.join(output,base,'starton','index.html');
+    const page=await fs.readFile(file,'utf8');
+    const [title,desc,cta]=editorialLabels[locale];
+    const feature='<section class="section light" id="starton-field-notes" aria-labelledby="starton-field-title"><header class="section-head"><p class="eyebrow">7YA / FIELD NOTES</p><h2 id="starton-field-title">'+esc(title)+'</h2><p>'+esc(desc)+'</p></header><div class="sources"><a class="source wide media" href="'+editorialPath+'" hreflang="he"><img src="/assets/recordings/ASlpxqylMSg.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><h3>'+esc(title)+'</h3><b>'+esc(cta)+' ↗</b></a></div></section>';
+    if(!page.includes('</main>')||page.includes('id="starton-field-notes"'))throw Error('Invalid StartOn editorial mount: '+locale);
+    await fs.writeFile(file,page.replace('</main>',feature+'</main>'),'utf8');
+  }
+  const articleNotes={
+    en:'Every article and publication on this page connects to original public sources, archive records, and direct evidence routes across 7YA.',
+    ru:'Каждая статья и публикация на этой странице связана с открытыми первоисточниками, архивными записями и разделами проверки 7YA.',
+    ar:'كل مقال ومنشور في هذه الصفحة مرتبط بالمصادر العامة الأصلية وسجل الأرشيف ومسارات التحقق في 7YA.'
+  };
+  const heArticleNote='כל מאמר ופרסום בעמוד זה מקושר למקורות הציבוריים, לתיעוד הארכיוני ולערוצי השיחה והראיות של 7YA.';
+  for(const [locale,localizedNote] of Object.entries(articleNotes)){
+    const articlesFile=path.join(output,locale,'articles','index.html');
+    const articlesPage=await fs.readFile(articlesFile,'utf8');
+    if(articlesPage.includes(heArticleNote)){
+      await fs.writeFile(articlesFile,articlesPage.replaceAll(heArticleNote,localizedNote),'utf8');
     }
   }
   await writeSitemap(output);

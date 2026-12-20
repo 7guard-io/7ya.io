@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "chapters": [
+    {
+      "id": "immigration",
+      "years": "1990–2008",
+      "accent": "#d9bb85",
+      "label_he": "שורשים ושייכות",
+      "label_en": "Roots and belonging",
+      "label_ru": "Корни и принадлежность",
+      "label_ar": "الجذور والانتماء",
+      "narrative": {
+        "he": "נולדתי בחרקוב ועליתי לישראל כילד. בשכונת ג׳סי כהן בחולון למדתי מה המשמעות של שייכות ושל הזדמנות. המפגש עם מתנדבי על״ם פתח בפניי אפשרות לדמיין מסלול אחר. עליתי לישראל בשנת 1993, בגיל שלוש, והדרך עברה בבת ים לפני שהגעתי לחולון.",
+        "en": "I was born in Kharkiv and came to Israel as a child. In Holon's Jesse Cohen neighborhood I learned what belonging and opportunity mean. Meeting ELEM volunteers helped me imagine a different path. I arrived in Israel in 1993 at the age of three, living in Bat Yam before Holon.",
+        "ru": "Я родился в Харькове и приехал в Израиль ребёнком. В районе Джесси Коэн в Холоне я понял, что значат принадлежность и возможность. Встреча с волонтёрами ЭЛЕМ помогла представить другой путь. Я приехал в Израиль в 1993 году, в три года, и жил в Бат-Яме до переезда в Холон.",
+        "ar": "ولدت في خاركيف وهاجرت إلى إسرائيل طفلاً. في حي جيسي كوهين في حولون تعلمت معنى الانتماء والفرصة. ساعدني لقاء متطوعي إليم على تصور مسار آخر. وصلت إلى إسرائيل عام 1993 في سن الثالثة وعشت في بات يام قبل الانتقال إلى حولون."
+      },
+      "transition": {
+        "he": "האפשרות הזאת הפכה לבחירה בשירות הצבאי.",
+        "en": "That possibility became a choice to serve.",
+        "ru": "Эта возможность стала выбором служить.",
+        "ar": "تحولت تلك الإمكانية إلى قرار بالخدمة العسكرية."
+      },
+      "items": [
+        "roots",
+        "neighborhood",
+        "interview-nx",
+        "return-interview",
+        "yt-hisArYLNszw",
+        "legacy-community-event",
+        "legacy-holon-newspaper-cover"
+      ],
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=xyNS6o07uEo",
+          "label": {
+            "he": "עדות אישית על הילדות",
+            "en": "First-person account of childhood",
+            "ru": "Личный рассказ о детстве",
+            "ar": "شهادة شخصية عن الطفولة"
+          }
+        },
+        {
+          "url": "https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html",
+          "label": {
+            "he": "כתבת פרופיל · 2011",
+            "en": "Profile · 2011",
+            "ru": "Статья · 2011",
+            "ar": "تقرير · 2011"
+          }
+        },
+        {
+          "url": "https://holon.mynet.co.il/local_news/article/hjxqegkiq",
+          "label": {
+            "he": "מבט לאחור · 2022",
+            "en": "Looking back · 2022",
+            "ru": "Взгляд назад · 2022",
+            "ar": "نظرة إلى الماضي · 2022"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=D8E876SaWpI&t=430s",
+          "label": {
+            "he": "מוחות בתנועה — עדות על הילדות (07:10)",
+            "en": "Minds in Motion — childhood testimony (07:10)",
+            "ru": "Minds in Motion — рассказ о детстве (07:10)",
+            "ar": "Minds in Motion — شهادة عن الطفولة (07:10)"
+          }
+        }
+      ],
+      "aliases": [
+        "jersey"
+      ]
+    },
+    {
+      "id": "service",
+      "years": "2008–2011",
+      "accent": "#b2c48b",
+      "label_he": "מלוחם למפקד",
+      "label_en": "From soldier to leader",
+      "label_ru": "От бойца к командиру",
+      "label_ar": "من جندي إلى قائد",
+      "narrative": {
+        "he": "בחרתי בשירות קרבי. שם למדתי להפוך אנרגיה ואחריות אישית ליכולת להוביל צוות. השירות היה עבורי נקודת מפנה, לא רק תקופה בקורות החיים.",
+        "en": "I chose combat service. There I learned to turn personal energy and responsibility into the ability to lead a team. Service was a turning point, not just a line on a résumé.",
+        "ru": "Я выбрал боевую службу. Там я научился превращать энергию и ответственность в способность руководить командой. Служба стала переломным моментом, а не строкой в резюме.",
+        "ar": "اخترت الخدمة القتالية. تعلمت هناك تحويل الطاقة والمسؤولية الشخصية إلى قدرة على قيادة فريق. كانت الخدمة نقطة تحول لا مجرد بند في السيرة الذاتية."
+      },
+      "transition": {
+        "he": "אחרי השחרור יצאתי להכיר עולם אחר.",
+        "en": "After discharge I set out to discover another world.",
+        "ru": "После демобилизации я отправился открывать другой мир.",
+        "ar": "بعد انتهاء الخدمة انطلقت لاكتشاف عالم آخر."
+      },
+      "items": [],
+      "sources": [
+        {
+          "url": "https://www.makorrishon.co.il/nrg/online/54/ART2/235/169.html",
+          "label": {
+            "he": "כתבת תקופת השירות · 2011",
+            "en": "Service-era profile · 2011",
+            "ru": "Статья периода службы · 2011",
+            "ar": "تقرير فترة الخدمة · 2011"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=D8E876SaWpI",
+          "label": {
+            "he": "עדות אישית בראיון מאוחר",
+            "en": "Later first-person interview",
+            "ru": "Позднее личное интервью",
+            "ar": "مقابلة شخصية لاحقة"
+          }
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "miami",
+      "years": "2011–2015",
+      "accent": "#88c3e6",
+      "label_he": "לגלות עולם — ארצות הברית",
+      "label_en": "Discovering the world — United States",
+      "label_ru": "Открывая мир — США",
+      "label_ar": "اكتشاف العالم — الولايات المتحدة",
+      "narrative": {
+        "he": "אחרי השחרור יצאתי לארצות הברית. תקופת שיקגו ומיאמי פתחה בפניי דרכי חיים חדשות. המרחק מישראל חידד את שאלת הזהות והבית. בקיץ 2011 הדרכתי במחנה קיץ באזור שיקגו. בספטמבר 2012 עברתי למיאמי, שבה חייתי כשלוש שנים.",
+        "en": "After discharge I went to the United States. My years around Chicago and Miami opened up new ways of living. Distance from Israel sharpened my sense of identity and home. In summer 2011 I worked as a camp counselor near Chicago. In September 2012 I moved to Miami, where I lived for about three years.",
+        "ru": "После демобилизации я уехал в США. Годы в районе Чикаго и в Майами открыли новые стороны жизни. Вдали от Израиля я острее понял, что для меня значат идентичность и дом. Летом 2011 года я работал вожатым в лагере недалеко от Чикаго. В сентябре 2012 года переехал в Майами, где прожил около трёх лет.",
+        "ar": "بعد انتهاء الخدمة سافرت إلى الولايات المتحدة. فتحت سنوات شيكاغو وميامي أمامي أنماط حياة جديدة. وزاد البعد عن إسرائيل وضوح معنى الهوية والوطن. في صيف 2011 عملت مرشداً في مخيم قرب شيكاغو. وفي سبتمبر 2012 انتقلت إلى ميامي حيث عشت نحو ثلاث سنوات."
+      },
+      "transition": {
+        "he": "החזרה לישראל הובילה לשירות ציבורי וללימודים.",
+        "en": "Returning to Israel led to public service and academic study.",
+        "ru": "Возвращение в Израиль привело к государственной службе и учёбе.",
+        "ar": "قادتني العودة إلى إسرائيل إلى الخدمة العامة والدراسة."
+      },
+      "items": [],
+      "sources": [
+        {
+          "url": "https://holon.mynet.co.il/local_news/article/hjxqegkiq",
+          "label": {
+            "he": "כתבת פרופיל על הדרך חזרה · 2022",
+            "en": "Profile of the return · 2022",
+            "ru": "Статья о возвращении · 2022",
+            "ar": "تقرير عن العودة · 2022"
+          }
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "police",
+      "years": "2015–2021",
+      "accent": "#a8bddb",
+      "label_he": "אחריות ושינוי",
+      "label_en": "Responsibility and change",
+      "label_ru": "Ответственность и перемены",
+      "label_ar": "المسؤولية والتغيير",
+      "narrative": {
+        "he": "שירתי במשטרת ישראל ולמדתי קרימינולוגיה באוניברסיטה העברית. העבודה והלימודים חידדו עבורי את ההבדל בין תגובה למשבר לבין מניעה. רציתי לבנות אפשרות שמגיעה לאנשים מוקדם יותר.",
+        "en": "I served in the Israel Police and studied criminology at the Hebrew University. Work and study sharpened the distinction between responding to a crisis and preventing one. I wanted to build something that reaches people earlier.",
+        "ru": "Я служил в полиции Израиля и изучал криминологию в Еврейском университете. Работа и учёба помогли понять разницу между реакцией на кризис и его предотвращением. Я хотел создать возможность помочь людям раньше.",
+        "ar": "خدمت في شرطة إسرائيل ودرست علم الجريمة في الجامعة العبرية. أوضحت لي العمل والدراسة الفرق بين الاستجابة للأزمة والوقاية منها. أردت بناء وسيلة تصل إلى الناس في وقت أبكر."
+      },
+      "transition": {
+        "he": "במקביל נפתח בפניי ערוץ ביטוי נוסף: תרבות ויצירה.",
+        "en": "Alongside this, another channel of expression opened: culture and creation.",
+        "ru": "Параллельно появился другой способ выражения — культура и творчество.",
+        "ar": "وبالتوازي انفتح أمامي مجال آخر للتعبير: الثقافة والإبداع."
+      },
+      "items": [
+        "legacy-service-portrait",
+        "police-photo",
+        "police-cert",
+        "police-voice",
+        "channel13-interview"
+      ],
+      "sources": [
+        {
+          "url": "https://prod.13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/?pid=44",
+          "label": {
+            "he": "חדשות 13 · 22.05.2022",
+            "en": "Channel 13 · 22 May 2022",
+            "ru": "13-й канал · 22.05.2022",
+            "ar": "القناة 13 · 22.05.2022"
+          }
+        },
+        {
+          "url": "/assets/achievement-evidence-20261210/academic-results.png",
+          "label": {
+            "he": "קטע גיליון ציונים ציבורי מושחר · 2021",
+            "en": "Redacted public transcript excerpt · 2021",
+            "ru": "Обезличенный фрагмент ведомости · 2021",
+            "ar": "مقتطف منشور من كشف الدرجات بعد حجب البيانات · 2021"
+          }
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "music",
+      "years": "2016–2026",
+      "accent": "#ddb0e5",
+      "label_he": "למצוא את הקול שלי",
+      "label_en": "Finding my voice",
+      "label_ru": "Обрести свой голос",
+      "label_ar": "العثور على صوتي",
+      "narrative": {
+        "he": "במקביל לשירות ולאחריו יצרתי מוזיקה, הומור ותוכן דיגיטלי. היפ־הופ נתן לי שפה לביטוי אישי ודרך להתחבר לאנשים. היצירה היא חלק מהמסלול שלי, לא הפסקה ממנו.",
+        "en": "During and after my service I made music, comedy and digital content. Hip-hop gave me a language for personal expression and a way to connect. Creation is part of my journey, not a detour.",
+        "ru": "Во время службы и после неё я создавал музыку, юмористический и цифровой контент. Хип-хоп дал мне язык самовыражения и общения. Творчество — часть моего пути, а не отступление от него.",
+        "ar": "خلال الخدمة وبعدها صنعت الموسيقى والفكاهة والمحتوى الرقمي. منحني الهيب هوب لغة للتعبير الشخصي والتواصل. الإبداع جزء من مسيرتي لا خروج عنها."
+      },
+      "transition": {
+        "he": "החיבור בין תרבות לטכנולוגיה הוביל לרעיון של מרחב קהילתי.",
+        "en": "The connection between culture and technology led to the idea of a community space.",
+        "ru": "Связь культуры и технологий привела к идее общественного пространства.",
+        "ar": "قاد الجمع بين الثقافة والتكنولوجيا إلى فكرة فضاء مجتمعي."
+      },
+      "items": [
+        "legacy-studio-behind-scenes",
+        "legacy-creative-collaboration",
+        "meta-vis-00319",
+        "meta-vis-00645",
+        "meta-vis-00652",
+        "meta-vis-00659",
+        "music-excel",
+        "music-bizzi",
+        "music-supa",
+        "vibe"
+      ],
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+          "label": {
+            "he": "מת על אקסל · 2019",
+            "en": "Met Al Excel · 2019",
+            "ru": "Met Al Excel · 2019",
+            "ar": "Met Al Excel · 2019"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jRjZjpqAgEw",
+          "label": {
+            "he": "BIZZI · 2025",
+            "en": "BIZZI · 2025",
+            "ru": "BIZZI · 2025",
+            "ar": "BIZZI · 2025"
+          }
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "starton",
+      "years": "2022–2026",
+      "accent": "#8ad8c1",
+      "label_he": "StartOn — לחזור כדי לשנות",
+      "label_en": "StartOn — returning to make a difference",
+      "label_ru": "StartOn — вернуться, чтобы изменить",
+      "label_ar": "StartOn — العودة من أجل التغيير",
+      "narrative": {
+        "he": "מתוך החיבור בין הילדות לשירות נולד StartOn. אני בונה ומרחיב מיזם חברתי־טכנולוגי שמחבר יצירה, גיימינג וטכנולוגיה עם ליווי אנושי ותחושת שייכות. הטכנולוגיה היא הדלת, לא התחליף לאדם.",
+        "en": "StartOn grew out of the connection between childhood and service. I am building and expanding a social-technology initiative that connects creation, gaming and technology with human mentorship and belonging. Technology is the door, not a substitute for people.",
+        "ru": "StartOn вырос из связи между детством и службой. Я развиваю социально-технологическую инициативу, объединяющую творчество, игры и технологии с наставничеством и чувством принадлежности. Технология — дверь, а не замена человеку.",
+        "ar": "نشأ StartOn من الصلة بين طفولتي والخدمة. أبني وأوسع مبادرة اجتماعية تقنية تجمع الإبداع والألعاب والتكنولوجيا مع الإرشاد الإنساني والانتماء. التكنولوجيا باب وليست بديلاً للإنسان."
+      },
+      "transition": {
+        "he": "העשייה הזאת מתחברת למסגרת הרחבה של 7YA.",
+        "en": "This work connects to the wider 7YA framework.",
+        "ru": "Эта работа входит в более широкую систему 7YA.",
+        "ar": "يتصل هذا العمل بالإطار الأوسع لـ7YA."
+      },
+      "items": [
+        "legacy-starton-working-portrait",
+        "meta-vis-00657",
+        "starton-president-hall",
+        "starton-president-meeting",
+        "starton-team-garden",
+        "starton-founders-portrait",
+        "starton-explainer-cover",
+        "starton-tv-cover-1",
+        "starton-tv-cover-2",
+        "starton-tv-cover-3",
+        "starton",
+        "neighborhood",
+        "interview-nx",
+        "starton-video",
+        "yt-hkz2hKD3RnE",
+        "yt-cRdXv2txHwA",
+        "yt-s8aZjA0Kc2o",
+        "yt-hMe1S0F_9EA",
+        "yt-3u9j0U6ugf0",
+        "legacy-starton-discussion"
+      ],
+      "sources": [
+        {
+          "url": "https://starton.org.il/",
+          "label": {
+            "he": "אתר המיזם",
+            "en": "Initiative website",
+            "ru": "Сайт инициативы",
+            "ar": "موقع المبادرة"
+          }
+        },
+        {
+          "url": "https://holon.mynet.co.il/local_news/article/hjxqegkiq",
+          "label": {
+            "he": "סיקור מקומי · 2022",
+            "en": "Local coverage · 2022",
+            "ru": "Местная пресса · 2022",
+            "ar": "تغطية محلية · 2022"
+          }
+        },
+        {
+          "url": "https://prod.13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/?pid=44",
+          "label": {
+            "he": "ראיון טלוויזיוני · 2022",
+            "en": "TV interview · 2022",
+            "ru": "Телеинтервью · 2022",
+            "ar": "مقابلة تلفزيونية · 2022"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=O3v309CA4ao",
+          "label": {
+            "he": "ערוץ 14 — ראיון אולפן, 7.6.2022",
+            "en": "Channel 14 studio interview, 7 June 2022",
+            "ru": "Интервью на 14-м канале, 7 июня 2022",
+            "ar": "مقابلة القناة 14، 7 يونيو 2022"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SOpAglwkJ8I",
+          "label": {
+            "he": "ערוץ 13 — פותחים יום, שידור 27.6.2022",
+            "en": "Channel 13 morning show, broadcast 27 June 2022",
+            "ru": "Утреннее шоу 13-го канала, эфир 27 июня 2022",
+            "ar": "برنامج صباحي على القناة 13، بث 27 يونيو 2022"
+          }
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "now",
+      "years": "2025–2026",
+      "accent": "#ffae73",
+      "label_he": "7YA — לבנות את העתיד",
+      "label_en": "7YA — building the future",
+      "label_ru": "7YA — строить будущее",
+      "label_ar": "7YA — بناء المستقبل",
+      "narrative": {
+        "he": "היום אני מחבר מדיה, מנהיגות, מחקר ויצירה במסגרת 7YA. אני מפתח את SUPERNOAH ואת האתר כמרחב ציבורי שאפשר לחקור ולבדוק. זהו פרק פתוח, לא סיכום הקריירה.",
+        "en": "Today I connect media, leadership, research and creation through 7YA. I am developing SUPERNOAH and the website as a public space people can explore and scrutinize. This chapter is open, not a career summary.",
+        "ru": "Сегодня я объединяю медиа, лидерство, исследование и творчество в 7YA. Я развиваю SUPERNOAH и сайт как открытое пространство, которое можно изучать и проверять. Эта глава продолжается, а не подводит итог карьеры.",
+        "ar": "اليوم أجمع الإعلام والقيادة والبحث والإبداع ضمن 7YA. أطور SUPERNOAH والموقع كمساحة عامة يمكن استكشافها والتحقق منها. هذا فصل مفتوح لا خلاصة لمسيرة مهنية."
+      },
+      "transition": {
+        "he": "הסיפור ממשיך דרך מחקר, יצירה ושותפויות.",
+        "en": "The story continues through research, creation and partnerships.",
+        "ru": "История продолжается через исследования, творчество и сотрудничество.",
+        "ar": "تستمر القصة عبر البحث والإبداع والشراكات."
+      },
+      "items": [
+        "legacy-lecture-presentation",
+        "legacy-radio-studio-conversation",
+        "legacy-dfine-studio-conversation",
+        "meta-vis-00168",
+        "meta-vis-00650",
+        "meta-vis-00651",
+        "podcast",
+        "radio",
+        "studio-portrait",
+        "yt-iTIibRHEEDo",
+        "yt-qj6HcVSw8_Q",
+        "yt-sJhjAUaNF20",
+        "yt-nEowNMk5IDc",
+        "yt-3_op69h6fbE",
+        "legacy-group-meeting",
+        "legacy-public-reception",
+        "legacy-public-meeting",
+        "legacy-public-group-portrait"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zman.co.il/writer/20815/",
+          "label": {
+            "he": "טורי דעה ומאמרים",
+            "en": "Opinion and articles",
+            "ru": "Мнения и статьи",
+            "ar": "مقالات وآراء"
+          }
+        },
+        {
+          "url": "/research/",
+          "label": {
+            "he": "מחקר ו־SUPERNOAH",
+            "en": "Research and SUPERNOAH",
+            "ru": "Исследования и SUPERNOAH",
+            "ar": "البحث وSUPERNOAH"
+          }
+        }
+      ],
+      "aliases": []
+    }
+  ]
+}

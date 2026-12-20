@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reconcile} from './metricool-meta-intake.mjs';
+const r={id:'123_456',url:'https://facebook.com/789/posts/456',providerDate:'20261214090000',format:'photo',metrics:{reach:24,impressions:33,comments:0}};
+const batch={schemaVersion:1,source:'Metricool read-only Facebook analytics',accountId:'123',observedDate:'2026-12-14',records:[r]};
+const approval={id:r.id,url:r.url,accountId:'123',publicVerified:true,privacyReviewed:true,owned:true};
+test('unknown IDs stay private',()=>{const out=reconcile(batch);assert.equal(out.pending,1);assert.deepEqual(out.records,[])});
+test('exact reviewed identity only',()=>{for(const a of [{...approval,accountId:'124'},{...approval,privacyReviewed:false},{...approval,url:r.url+'/'},{...approval,owned:false}])assert.equal(reconcile(batch,[a]).eligible,0);assert.equal(reconcile(batch,[approval]).eligible,1)});
+test('missing counters remain null, explicit zero remains zero',()=>{const {metrics}=reconcile(batch,[approval]).records[0];assert.equal(metrics.comments,0);assert.equal(metrics.videoViews,null);assert.equal(metrics.reach,24)});
+test('duplicates, invalid URLs and negative metrics fail closed',()=>{for(const records of [[r,r],[{...r,url:'https://facebook.com.evil.example/789/posts/456'}],[{...r,url:'https://facebook.com/789/posts/457'}],[{...r,metrics:{reach:-1}}]])assert.throws(()=>reconcile({...batch,records},[approval]))});
+test('empty provider batch is incomplete coverage, not zero historical content',()=>{const out=reconcile({...batch,records:[]});assert.equal(out.coverageComplete,false);assert.equal(out.eligible,0)});
+test('reel views remain separate from reach',()=>{const reel={id:'678',url:'https://www.facebook.com/reel/678/',providerDate:'20260619090000',format:'reel',metrics:{videoViews:134,reach:0,likes:1}};const out=reconcile({...batch,records:[reel]},[{...approval,id:reel.id,url:reel.url}]);assert.deepEqual(out.records[0].metrics,{likes:1,videoViews:134,reach:0})});

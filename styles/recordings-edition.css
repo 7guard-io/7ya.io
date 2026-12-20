@@ -1,0 +1,132 @@
+.recording-edition{padding:clamp(28px,5vw,68px) clamp(16px,4vw,52px);background:#171a17;color:#f4f1e8;text-align:start}
+.recording-edition header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.recording-edition h2{font:600 clamp(1.65rem,4vw,3.4rem)/1.12 system-ui;margin:0 0 1.2rem;color:inherit}
+.recording-edition a{color:inherit}
+.recording-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin:0 0 2.8rem}
+.recording-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#080908;border:0}
+.recording-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.recording-cover span{position:absolute;inset-inline-start:12px;bottom:12px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#111c;color:white}
+.recording-edition small{display:block;color:#c4c7b9;font:600 .77rem/1.5 system-ui;margin-block:.7rem .25rem}
+.recording h3{font:600 clamp(1.15rem,2vw,1.8rem)/1.25 system-ui;color:inherit;margin:0 0 .4rem}
+.recording-source,.recording-edition header a{font:500 .93rem/1.6 system-ui;text-underline-offset:.2em}
+.recording-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.recording-links a{position:relative;display:block;padding:10px 0 16px;padding-inline-end:30px;border-top:1px solid #777e6c;text-decoration:none}
+.recording-links strong{font:600 1.15rem/1.4 system-ui}
+.recording-links span{position:absolute;inset-inline-end:2px;top:50%}
+.recording-edition a:focus-visible{outline:3px solid #abed79;outline-offset:3px}
+@media(max-width:700px){.recording-grid,.recording-links{grid-template-columns:1fr}.recording-grid{gap:1.6rem}}
+
+/* A film strip, not a second navigation layer. Only the homepage leads with a feature. */
+#recordings { scroll-margin-block-start: 6rem; }
+.recording-edition--home .recording-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: "feature second" "feature third";
+  align-items: start;
+  gap: clamp(18px, 2.8vw, 40px);
+}
+.recording-edition--home .recording:first-child { grid-area: feature; }
+.recording-edition--home .recording:nth-child(2) { grid-area: second; }
+.recording-edition--home .recording:nth-child(3) { grid-area: third; }
+.recording-edition--home .recording:first-child h3 { font-size: clamp(1.45rem, 3vw, 2.8rem); }
+.recording-edition--home .recording-cover span {
+  width: 44px;
+  height: 44px;
+  background: #151913;
+  color: #b4ed86;
+}
+@media (max-width: 700px) {
+  .recording-edition--home .recording-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "feature" "second" "third";
+  }
+}
+
+/* Mobile-first home: use the existing desktop navigation and a native,
+   keyboard-operable compact menu for narrow touch layouts. */
+.mobile-site-nav,.mobile-home-intro{display:none}
+@media(max-width:820px){
+ body.home-page .launch-header{position:relative;z-index:20;top:auto;inset-inline:auto;width:100%;backdrop-filter:none;background:#10120f}
+ body.home-page .launch-header .launch-status,body.home-page .launch-header .launch-nav{display:none}
+ body.home-page .mobile-site-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));color:#f3efe7}
+ .mobile-site-nav a{color:inherit}
+ .mobile-site-brand{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;text-decoration:none;font:800 .85rem/1.1 system-ui;letter-spacing:.035em}
+ .mobile-site-brand b{color:#b4ed86}
+ .mobile-site-nav summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;gap:9px;border:1px solid #585e51;border-radius:5px;cursor:pointer;list-style:none;font-weight:650}
+ .mobile-site-nav summary::-webkit-details-marker{display:none}
+ .mobile-site-nav summary::after{content:"+";font-size:1.15em;color:#b4ed86}
+ .mobile-site-nav details[open] summary::after{content:"−"}
+ .mobile-site-links{position:absolute;z-index:1;inset-inline:10px;top:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;padding:10px 12px;background:#171a15;border:1px solid #585e51;border-radius:8px;box-shadow:0 14px 38px #000a}
+ .mobile-site-links a{min-height:44px;display:flex;align-items:center;border-block-end:1px solid #3d4239;text-decoration:none}
+ .mobile-nav-languages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;gap:6px;margin-block-start:8px}
+ .mobile-nav-languages a{justify-content:center;border:1px solid #585e51;border-radius:4px;font:650 .82rem/1 system-ui}
+ .mobile-nav-languages a[aria-current]{background:#b4ed86;color:#121411;border-color:#b4ed86}
+ .mobile-site-nav :focus-visible{outline:2px solid #b4ed86;outline-offset:2px}
+ /* Match the life album’s full-width panels to the actual page gutter. */
+ body.home-page main{padding-inline:clamp(16px,3vw,48px);min-width:0}
+ body.home-page #home.hero[data-first-fold-life]{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:center;align-content:start;min-height:0!important;height:auto!important;margin-block:12px 0!important;padding:clamp(12px,3.5vw,24px)!important;gap:10px 14px!important}
+ body.home-page #home.hero[data-first-fold-life] .hero-copy{display:contents}
+ body.home-page #home.hero[data-first-fold-life] .hero-copy h1{grid-area:1/1;align-self:center;min-width:0;margin:0!important;font-size:clamp(1.85rem,7.3vw,3.3rem)!important;line-height:1.06!important;letter-spacing:-.035em!important;overflow-wrap:normal}
+ body.home-page #home.hero[data-first-fold-life] .hero-copy :is(.eyebrow,.lead,.source-note),body.home-page #home.hero[data-first-fold-life]>:is(blockquote,.hero-index,.scroll-cue){display:none!important}
+ body.home-page #home.hero[data-first-fold-life] .portrait{grid-area:1/2!important;width:100%;max-width:235px;margin:0;justify-self:start!important}
+ body.home-page #home.hero[data-first-fold-life] .portrait img{display:block;width:100%;aspect-ratio:5/4;object-position:50% 29%!important;max-height:190px;height:auto!important;border-radius:4px}
+ body.home-page #home.hero[data-first-fold-life] .portrait figcaption{display:none!important}
+ body.home-page #home.hero[data-first-fold-life] .mobile-home-intro{display:block;grid-area:2/1/3/-1;max-width:58ch;margin:2px 0;color:#dbd9cf;font-size:clamp(.95rem,3.8vw,1.06rem);line-height:1.48}
+ body.home-page #home.hero[data-first-fold-life] .actions{grid-area:3/1/4/-1;display:flex;flex-wrap:wrap;gap:8px;width:100%;margin:4px 0 0}
+ body.home-page #home.hero[data-first-fold-life] .actions .btn{display:inline-flex;flex:1 1 132px;min-height:46px;width:auto;align-items:center;justify-content:center;gap:5px;padding:8px 9px;text-align:center;font-size:.88rem;line-height:1.25;white-space:normal}
+ body.home-page #recordings.recording-edition--home{margin-block:14px 20px;padding:14px 12px 18px;scroll-margin-block-start:10px}
+ body.home-page #recordings.recording-edition--home header{gap:2px 12px;margin-block-end:10px}
+ body.home-page #recordings.recording-edition--home h2{margin-block:0 6px;font-size:clamp(1.35rem,5.4vw,2rem)}
+ body.home-page #recordings.recording-edition--home .recording-grid{gap:14px;margin-block-end:22px}
+ body.home-page #recordings.recording-edition--home .recording-links a{min-height:44px}
+ body.home-page #publication-atlas{width:100%;padding:14px 12px;margin-block:18px;scroll-margin-block-start:10px}
+ body.home-page #publication-atlas :is(.ya-card,.ya-controls,.ya-controls input,.ya-controls select){min-width:0;max-width:100%;overflow-wrap:anywhere}
+ body.home-page #publication-atlas :is(.ya-controls input,.ya-controls select,.ya-card a,.ya-more,.ya-platforms button){min-height:44px}
+ body.home-page #publication-atlas .ya-card a{display:inline-flex;align-items:center}
+}
+@media(max-width:620px){
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child){
+  display:grid;grid-template-columns:minmax(102px,37%) minmax(0,1fr);column-gap:12px;align-items:start
+ }
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child) .recording-cover{grid-column:1;grid-row:1/4;align-self:center}
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child) :is(small,h3,.recording-source){grid-column:2;margin-block:0}
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child) h3{font-size:clamp(1rem,4vw,1.28rem)}
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child) .recording-cover:has(iframe),
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child) iframe.recording-cover{grid-column:1/-1;grid-row:1}
+ body.home-page #recordings.recording-edition--home .recording:not(:first-child):has(iframe) :is(small,h3,.recording-source){grid-column:1/-1}
+}
+@media(max-width:620px){
+ body.home-page .ya-signal-key:not(.open){bottom:max(10px,env(safe-area-inset-bottom))}
+ body.home-page .ya-signal-key:not(.open) .ya-signal-launcher{min-width:48px;min-height:48px;padding:4px;justify-content:center}
+ body.home-page .ya-signal-key:not(.open) .ya-signal-launcher-copy{display:none}
+}
+
+/* Keep deep-linked story destinations below the fixed mobile header. */
+#watch-my-story, #life-chapters { scroll-margin-block-start: 5rem; }
+
+.recording-close{justify-self:start;min-height:44px;padding:.4rem .7rem;border:1px solid currentColor;border-radius:.35rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+body.home-page #recordings .recording-close{grid-column:1/-1}
+
+/* Portrait-led documentary opening. The existing film and chapter destinations remain intact. */
+body.home-page #home.hero[data-first-fold-life] .mobile-home-intro{display:block;color:#e6dfce;max-width:46ch;line-height:1.5;margin:.45rem 0}
+body.home-page #home.hero[data-first-fold-life] .portrait img{filter:none!important}
+body.home-page #home.hero[data-first-fold-life] .hero-bio{margin-block:.7rem .3rem;min-width:0;font-size:.88rem;color:#d1cbbb}
+body.home-page #home.hero[data-first-fold-life] .hero-bio summary{cursor:pointer;display:list-item;padding:.45rem 0;min-height:44px;color:#d6e9b0}
+body.home-page #home.hero[data-first-fold-life] .hero-bio .lead{display:block!important;margin:.35rem 0;font-size:1rem!important;line-height:1.65!important;max-width:63ch!important;overflow-wrap:anywhere}
+body.home-page #home.hero[data-first-fold-life] .hero-bio:not([open]) .lead{display:none!important}
+body.home-page #home.hero[data-first-fold-life] summary:focus-visible{outline:2px solid #e7d09d;outline-offset:3px}
+@media(min-width:761px){
+ body.home-page #home.hero[data-first-fold-life] .mobile-home-intro{font-size:clamp(1.05rem,1.7vw,1.35rem)}
+ body.home-page #home.hero[data-first-fold-life] .actions{margin-top:1.2rem}
+}
+@media(max-width:760px){
+ body.home-page #home.hero[data-first-fold-life]{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;gap:8px!important;padding:clamp(11px,3vw,20px)!important}
+ body.home-page #home.hero[data-first-fold-life] .portrait{grid-area:1/1!important;max-width:none!important;width:100%!important;justify-self:stretch!important}
+ body.home-page #home.hero[data-first-fold-life] .portrait img{display:block;width:100%!important;aspect-ratio:auto!important;height:clamp(156px,30svh,248px)!important;max-height:none!important;object-fit:cover!important;object-position:50% 30%!important;border-radius:0}
+ body.home-page #home.hero[data-first-fold-life] .portrait figcaption{display:block!important;padding:.25rem 0 0!important;font-size:.7rem;line-height:1.2}
+ body.home-page #home.hero[data-first-fold-life] .hero-copy{display:contents}
+ body.home-page #home.hero[data-first-fold-life] .hero-copy h1{grid-area:2/1!important;margin-block:2px 0!important;font-size:clamp(1.9rem,8.5vw,3.7rem)!important;line-height:1!important;letter-spacing:-.025em!important;text-wrap:balance}
+ body.home-page #home.hero[data-first-fold-life] .mobile-home-intro{grid-area:3/1!important;margin:0;font-size:clamp(.91rem,3.6vw,1.1rem);line-height:1.4}
+ body.home-page #home.hero[data-first-fold-life] .actions{grid-area:4/1!important;margin:1px 0 0!important}
+ body.home-page #home.hero[data-first-fold-life] .hero-bio{grid-area:5/1;margin:0}
+}
+body.home-page #home.hero[data-first-fold-life] .portrait figcaption{color:#c9c2b4!important;letter-spacing:.02em!important;text-shadow:none!important}

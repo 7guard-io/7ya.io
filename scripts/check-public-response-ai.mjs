@@ -67,7 +67,7 @@ for (const required of [
   'CONSTRUCTIVE_EXTERNAL_FRAMING',
   'HUMAN_REVIEW_REQUIRED',
   'buildSummary',
-  'אין נתונים — אין טענת השפעה',
+  'לא מסיקים עמדה כשאין ראיות.',
 ]) requireText(script, required, 'response AI script');
 excludeText(script, 'localStorage', 'response AI script');
 excludeText(script, 'sessionStorage', 'response AI script');

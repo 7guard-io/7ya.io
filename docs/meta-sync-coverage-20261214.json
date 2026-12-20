@@ -1,0 +1,54 @@
+{
+  "observedDate": "2026-12-14",
+  "source": "Metricool read-only analytics",
+  "queryFrom": "2015-01-01",
+  "queryTo": "2026-12-14",
+  "scope": "Reviewed Meta edition exact native ID, format, permalink and publication date",
+  "completeHistory": false,
+  "rows": [
+    {
+      "network": "Instagram",
+      "format": "feed posts",
+      "returned": 20,
+      "matchedReviewedEdition": 3,
+      "earliestReturned": "2026-10-16",
+      "latestReturned": "2026-12-12"
+    },
+    {
+      "network": "Instagram",
+      "format": "reels",
+      "returned": 76,
+      "matchedReviewedEdition": 33,
+      "earliestReturned": "2026-10-13",
+      "latestReturned": "2026-12-12"
+    },
+    {
+      "network": "Facebook",
+      "format": "feed posts",
+      "returned": 2,
+      "matchedReviewedEdition": 2,
+      "earliestReturned": "2026-12-11",
+      "latestReturned": "2026-12-14"
+    },
+    {
+      "network": "Facebook",
+      "format": "reels",
+      "returned": 11,
+      "matchedReviewedEdition": 3,
+      "earliestReturned": "2022-08-12",
+      "latestReturned": "2026-06-20"
+    }
+  ],
+  "totals": {
+    "returned": 109,
+    "matchedReviewedEdition": 41,
+    "notInReviewedEdition": 68,
+    "changedMetricsAmongMatched": 0
+  },
+  "limitations": [
+    "Instagram result begins October 2026 despite query beginning 2015; no full-history claim.",
+    "Facebook post permalink owner is the separately reviewed StartOn page, not proof of personal profile history; do not infer ownership from brand settings or reel IDs.",
+    "Stories, additional Meta accounts, and older public personal Facebook posts are not covered by this receipt.",
+    "Unmatched includes potentially already documented records outside this edition; it is not a count of new public posts. No new IDs or captions are published by this receipt."
+  ]
+}

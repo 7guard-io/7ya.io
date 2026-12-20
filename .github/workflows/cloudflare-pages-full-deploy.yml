@@ -1,11 +1,21 @@
 name: Cloudflare Pages Full Site Bootstrap
+# Recovery 2026-12-14: owner-approved PR 714; retry governed deployment after main and public receipt diverged.
+# Recovery 2026-12-11: owner explicitly authorized governed production deployment of P0 archive privacy fix PR #656 (f92abff6); verify both public origins.
+# Recovery 2026-12-10: deploy approved HYBRID PR #618; public release db4c34a44d95 is behind main. Preserve all existing gates.
+# Recovery: 2026-12-08 owner-approved 297-moment release; trigger production verification.
 
-# Production deploys are handled directly by the Cloudflare GitHub App from main.
-# This workflow remains an explicit break-glass/manual deployment path only.
-# Manual break-glass path only. Normal production deploys are handled by the
-# Cloudflare GitHub App from main; do not create synthetic force-deploy commits.
+# Production deploys are normally handled directly by the Cloudflare GitHub App from main.
+# Recovery trigger refreshed 2026-11-23: merge this workflow change to main to execute one governed production deployment and verify the exact source commit.
+# Recovery requested 2026-12-04 after the public build marker remained behind main.
+# Recovery requested 2026-12-05: deploy approved four-language homepage update from PR #515.
+# This workflow intentionally runs when this workflow file itself changes on main.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/cloudflare-pages-full-deploy.yml'
 
 permissions:
   contents: read
@@ -29,10 +39,10 @@ jobs:
       - name: Check out approved main revision
         uses: actions/checkout@v4
 
-      - name: Use Node.js 22
-        uses: actions/setup-node@v4
+      - name: Set up Node.js from repository version
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
           cache: npm
 
       - name: Install locked dependencies
@@ -40,6 +50,9 @@ jobs:
 
       - name: Build and verify governed static artifact
         run: npm run build:cloudflare
+
+      - name: Check multi-turn chat regression
+        run: npm run test:chat
 
       - name: Require Cloudflare credential
         shell: bash
@@ -57,7 +70,12 @@ jobs:
           ready=0
           for attempt in $(seq 1 60); do
             if curl -fsSL --connect-timeout 10 --max-time 30               -H 'Cache-Control: no-cache, no-store'               "https://7ya-io.pages.dev/artifact-manifest.json?sha=${GITHUB_SHA}&attempt=${attempt}"               -o live-artifact-manifest.json; then
-              if grep -Fq '"artifact": "7ya-static-site"' live-artifact-manifest.json; then
+              if grep -Fq '"artifact": "7ya-static-site"' live-artifact-manifest.json &&
+                curl -fsSL --connect-timeout 10 --max-time 30 \
+                  -H 'Cache-Control: no-cache, no-store' \
+                  "https://7ya-io.pages.dev/deploy-meta.json?sha=${GITHUB_SHA}&attempt=${attempt}" \
+                  -o live-deploy-meta.json &&
+                node --input-type=module -e "import fs from 'node:fs'; const m=JSON.parse(fs.readFileSync('live-deploy-meta.json')); if(m.source_commit!==process.env.GITHUB_SHA) process.exit(1);"; then
                 ready=1
                 break
               fi
@@ -66,6 +84,9 @@ jobs:
           done
           test "$ready" -eq 1
           node scripts/verify-routes.mjs https://7ya-io.pages.dev
+          curl -fsSL --max-time 60 -H 'Cache-Control: no-cache, no-store' \
+            "https://7ya-io.pages.dev/api/guide?probe=1&sha=${GITHUB_SHA}" -o live-chat-probe.json
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('live-chat-probe.json')); if(p.release!=='7ya-chat-20261208-v9'||!p.visitor_path_ready||!['nvidia','cloudflare-ai'].includes(p.engine_path)) throw new Error('Live AI conversation acceptance failed');"
 
       - name: Write bootstrap receipt
         if: always()
@@ -90,6 +111,8 @@ jobs:
             cloudflare-pages-result.txt
             cloudflare-pages-bootstrap-receipt.txt
             live-artifact-manifest.json
+            live-deploy-meta.json
+            live-chat-probe.json
             dist/artifact-manifest.json
           if-no-files-found: warn
           retention-days: 30

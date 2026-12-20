@@ -1,0 +1,320 @@
+{
+  "scanned": {
+    "reviewed_media": 30,
+    "impact_records": 457,
+    "master_records": 434,
+    "response_signals": 11
+  },
+  "routes": [
+    "index.html",
+    "igor-vepretski\\index.html",
+    "journey\\index.html",
+    "museum\\index.html",
+    "history\\index.html",
+    "entity\\index.html",
+    "go\\index.html",
+    "starton\\index.html",
+    "radar\\index.html",
+    "influence\\index.html",
+    "media\\index.html",
+    "library\\index.html",
+    "research\\index.html",
+    "articles\\index.html",
+    "evidence\\index.html",
+    "verify\\index.html",
+    "ledger\\index.html",
+    "speaker\\index.html",
+    "talk\\index.html",
+    "response-ai\\index.html",
+    "7ya\\index.html",
+    "create\\index.html",
+    "ai\\index.html",
+    "contact\\index.html",
+    "en\\index.html",
+    "en\\igor-vepretski\\index.html",
+    "en\\journey\\index.html",
+    "en\\museum\\index.html",
+    "en\\history\\index.html",
+    "en\\entity\\index.html",
+    "en\\go\\index.html",
+    "en\\starton\\index.html",
+    "en\\radar\\index.html",
+    "en\\influence\\index.html",
+    "en\\media\\index.html",
+    "en\\library\\index.html",
+    "en\\research\\index.html",
+    "en\\articles\\index.html",
+    "en\\evidence\\index.html",
+    "en\\verify\\index.html",
+    "en\\ledger\\index.html",
+    "en\\speaker\\index.html",
+    "en\\talk\\index.html",
+    "en\\response-ai\\index.html",
+    "en\\7ya\\index.html",
+    "en\\create\\index.html",
+    "en\\contact\\index.html",
+    "ru\\index.html",
+    "ru\\igor-vepretski\\index.html",
+    "ru\\journey\\index.html",
+    "ru\\museum\\index.html",
+    "ru\\history\\index.html",
+    "ru\\entity\\index.html",
+    "ru\\go\\index.html",
+    "ru\\starton\\index.html",
+    "ru\\radar\\index.html",
+    "ru\\influence\\index.html",
+    "ru\\media\\index.html",
+    "ru\\library\\index.html",
+    "ru\\research\\index.html",
+    "ru\\articles\\index.html",
+    "ru\\evidence\\index.html",
+    "ru\\verify\\index.html",
+    "ru\\ledger\\index.html",
+    "ru\\speaker\\index.html",
+    "ru\\talk\\index.html",
+    "ru\\response-ai\\index.html",
+    "ru\\7ya\\index.html",
+    "ru\\create\\index.html",
+    "ru\\contact\\index.html",
+    "ar\\index.html",
+    "ar\\igor-vepretski\\index.html",
+    "ar\\journey\\index.html",
+    "ar\\museum\\index.html",
+    "ar\\history\\index.html",
+    "ar\\entity\\index.html",
+    "ar\\go\\index.html",
+    "ar\\starton\\index.html",
+    "ar\\radar\\index.html",
+    "ar\\influence\\index.html",
+    "ar\\media\\index.html",
+    "ar\\library\\index.html",
+    "ar\\research\\index.html",
+    "ar\\articles\\index.html",
+    "ar\\evidence\\index.html",
+    "ar\\verify\\index.html",
+    "ar\\ledger\\index.html",
+    "ar\\speaker\\index.html",
+    "ar\\talk\\index.html",
+    "ar\\response-ai\\index.html",
+    "ar\\7ya\\index.html",
+    "ar\\create\\index.html",
+    "ar\\contact\\index.html"
+  ],
+  "selected": [
+    {
+      "id": "academic",
+      "source": "/evidence/#achievement-exhibit",
+      "observation": null
+    },
+    {
+      "id": "channel13-interview",
+      "source": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "observation": null
+    },
+    {
+      "id": "first-person-recording",
+      "source": "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+      "observation": {
+        "platform": "YouTube",
+        "id": "fxFAUrb1h0M",
+        "title": "#7ya🥷 | Igor 🇺🇦 Vepretski Story 🐦‍🔥🇮🇱| what’s your story 🧿",
+        "url": "https://www.youtube.com/watch?v=fxFAUrb1h0M",
+        "date": "2026-04-21",
+        "asOf": "2026-12-05",
+        "source": "YouTube public counters",
+        "metrics": {
+          "views": 112,
+          "likes": 0,
+          "comments": 1
+        }
+      }
+    },
+    {
+      "id": "interview-nx",
+      "source": "https://www.youtube.com/watch?v=NX5NHRfDNUQ",
+      "observation": null
+    },
+    {
+      "id": "jolt",
+      "source": "/evidence/#achievement-exhibit",
+      "observation": null
+    },
+    {
+      "id": "joy-external",
+      "source": "https://www.youtube.com/watch?v=k9haTADKG3M",
+      "observation": {
+        "url": "https://www.youtube.com/watch?v=k9haTADKG3M",
+        "asOf": "2026-08-19",
+        "metrics": {
+          "views": 5132272,
+          "likes_reactions": 82575,
+          "comments": 717
+        },
+        "source": "Dated public archive capture",
+        "platform": "YouTube",
+        "approx": false
+      }
+    },
+    {
+      "id": "municipal",
+      "source": "/evidence/#achievement-exhibit",
+      "observation": null
+    },
+    {
+      "id": "music-bizzi",
+      "source": "https://www.youtube.com/watch?v=jRjZjpqAgEw",
+      "observation": {
+        "url": "https://www.youtube.com/watch?v=jRjZjpqAgEw",
+        "asOf": "2026-08-19",
+        "metrics": {
+          "views": 19952,
+          "likes_reactions": 399
+        },
+        "source": "Dated public archive capture",
+        "platform": "YouTube",
+        "approx": false
+      }
+    },
+    {
+      "id": "music-excel",
+      "source": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+      "observation": {
+        "platform": "YouTube",
+        "id": "2HGMUN2jDwQ",
+        "title": "רון נשר & Igor Vepretski ||  מת על אקסל (Prod. by Galdi)",
+        "url": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+        "date": "2019-02-20",
+        "asOf": "2026-12-05",
+        "source": "YouTube public counters",
+        "metrics": {
+          "views": 129728,
+          "likes": 3002,
+          "comments": 465
+        }
+      }
+    },
+    {
+      "id": "neighborhood",
+      "source": "https://www.youtube.com/watch?v=hDcKJ46PBJ4",
+      "observation": null
+    },
+    {
+      "id": "podcast",
+      "source": "https://www.youtube.com/watch?v=D8E876SaWpI",
+      "observation": null
+    },
+    {
+      "id": "police-cert",
+      "source": "https://7ya.io/assets/service-archive-20261208/officer-course-excerpt.webp",
+      "observation": null
+    },
+    {
+      "id": "police-photo",
+      "source": "https://7ya.io/assets/service-archive-20261208/police-archive.webp",
+      "observation": null
+    },
+    {
+      "id": "pose",
+      "source": "https://www.youtube.com/watch?v=0O3tpLwJg4Y",
+      "observation": {
+        "platform": "YouTube",
+        "id": "0O3tpLwJg4Y",
+        "title": "הפוזה לא משתלמת 😂💸 #ויראלי",
+        "url": "https://www.youtube.com/watch?v=0O3tpLwJg4Y",
+        "metrics": {
+          "views": 24624
+        },
+        "asOf": "2026-12-07",
+        "source": "YouTube public uploads via vidIQ"
+      }
+    },
+    {
+      "id": "radio",
+      "source": "https://www.youtube.com/watch?v=KFbjQv243x8",
+      "observation": null
+    },
+    {
+      "id": "research-art",
+      "source": "/research/",
+      "observation": null
+    },
+    {
+      "id": "research-conversation",
+      "source": "https://www.youtube.com/watch?v=qOt4MSs7aOg",
+      "observation": null
+    },
+    {
+      "id": "return-interview",
+      "source": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "observation": {
+        "url": "https://www.youtube.com/watch?v=O3v309CA4ao",
+        "asOf": "2026-08-19",
+        "metrics": {
+          "views": 1550
+        },
+        "source": "Dated public archive capture",
+        "platform": "YouTube",
+        "approx": false
+      }
+    },
+    {
+      "id": "roots",
+      "source": "https://www.youtube.com/watch?v=xyNS6o07uEo",
+      "observation": null
+    },
+    {
+      "id": "russian-comedy",
+      "source": "https://www.youtube.com/watch?v=5qxA4hgUhV8",
+      "observation": {
+        "platform": "YouTube",
+        "id": "5qxA4hgUhV8",
+        "title": "חינוך רוסי - קורע מצחוק!!! #צחוקים",
+        "url": "https://www.youtube.com/watch?v=5qxA4hgUhV8",
+        "date": "2020-08-06",
+        "asOf": "2026-12-05",
+        "source": "YouTube public counters",
+        "metrics": {
+          "views": 9010,
+          "likes": 0,
+          "comments": 34
+        }
+      }
+    },
+    {
+      "id": "starton-video",
+      "source": "https://www.youtube.com/watch?v=SOx8DUXFIEw",
+      "observation": null
+    },
+    {
+      "id": "studio-portrait",
+      "source": "https://commons.wikimedia.org/w/index.php?title=File:Igor_vepretski-_Israeli_entrepreneur_and_founder_of_Starton_nonprofit_organisation.png&oldid=912124419",
+      "observation": null
+    },
+    {
+      "id": "us",
+      "source": "/journey/",
+      "observation": null
+    },
+    {
+      "id": "vibe",
+      "source": "https://www.youtube.com/watch?v=tL8ofb9d2dY",
+      "observation": null
+    },
+    {
+      "id": "yt-hkz2hKD3RnE",
+      "source": "https://www.youtube.com/watch?v=hkz2hKD3RnE",
+      "observation": null
+    },
+    {
+      "id": "yt-s8aZjA0Kc2o",
+      "source": "https://www.youtube.com/watch?v=s8aZjA0Kc2o",
+      "observation": null
+    }
+  ],
+  "excluded": [
+    "private and unreviewed media",
+    "political ranking from master archive",
+    "chat and control/audit utility surfaces"
+  ],
+  "note": "Not a claim of complete archive coverage. Context is the primary criterion; dated per-post counts are supporting evidence."
+}

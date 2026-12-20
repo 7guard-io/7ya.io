@@ -228,3 +228,6 @@
 @media (prefers-reduced-motion: reduce) {
   .control-toast { transition: none; }
 }
+
+/* Keep daily composition status dock clear of the bottom-left control trigger */
+.freshness-dock{bottom:66px!important;z-index:80!important}

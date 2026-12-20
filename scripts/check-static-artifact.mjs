@@ -1,3 +1,4 @@
+import { withoutAtlasOriginals } from './publication-atlas-build.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -92,11 +93,25 @@ const allowedTopLevel = new Set([
   'scripts',
   'artifact-manifest.json',
   'deploy-meta.json',
+  'llms-full.txt',
+  'feed.xml',
+  'feeds',
 ]);
 
 for (const entry of await fs.readdir(output)) {
   if (!allowedTopLevel.has(entry)) fail(`unexpected top-level artifact entry ${entry}`);
 }
+
+// Keep /feeds limited to explicitly generated RSS editions.
+const expectedGlobalFeeds=['films.xml','life.xml','music.xml','research.xml','starton.xml'];
+try {
+ const actual=(await fs.readdir(path.join(output,'feeds'),{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name));
+ if(actual.length!==expectedGlobalFeeds.length||actual.some((e,i)=>!e.isFile()||e.name!==expectedGlobalFeeds[i]))fail('global feed directory contains unexpected entries');
+ for(const name of expectedGlobalFeeds){
+  const xml=await fs.readFile(path.join(output,'feeds',name),'utf8');
+  if(!xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')||!xml.includes('<rss version="2.0"')||!xml.includes('href="https://7ya.io/feeds/'+name+'"')||!xml.includes('<item>'))fail('invalid global RSS edition '+name);
+ }
+}catch(e){fail('global feed directory missing or unreadable: '+e.message);}
 
 const deploymentMeta = JSON.parse(await fs.readFile(path.join(output, 'deploy-meta.json'), 'utf8'));
 if (deploymentMeta.schema_version !== 1 || deploymentMeta.artifact !== '7ya-static-site') fail('deployment metadata artifact mismatch');
@@ -247,7 +262,7 @@ for (const locale of generatedLocaleRoots) {
     if (!manifest.files?.[relative]) continue;
     const html = await fs.readFile(path.join(output, relative), 'utf8');
     for (const phrase of phrases) {
-      if (html.includes(phrase)) fail(`${relative} leaked untranslated 7YA editorial copy: ${phrase}`);
+      if (withoutAtlasOriginals(html).includes(phrase)) fail(`${relative} leaked untranslated 7YA editorial copy: ${phrase}`);
     }
   }
 }
@@ -262,9 +277,59 @@ const visitorFacingForbiddenLabels = [
 const visibleTextOf = html => html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 for (const relative of artifactFiles.filter(file => file.endsWith('.html') && !file.startsWith('api/'))) {
   const html = await fs.readFile(path.join(output, relative), 'utf8');
-  const visible = visibleTextOf(html);
+  const visible = visibleTextOf(withoutAtlasOriginals(html));
   for (const label of visitorFacingForbiddenLabels) if (visible.includes(label)) fail(`${relative} still exposes technical visitor label ${label}`);
   if (/dir=["']ltr["'][^>]*>[^<]*[\u0590-\u05ff]/iu.test(html)) fail(`${relative} keeps dir=ltr on Hebrew visitor text`);
+}
+
+
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';
+ const home=await fs.readFile(path.join(output,prefix+'index.html'),'utf8');
+ const album=home.match(/<nav\b[^>]*data-life-album-index[^>]*>[\s\S]*?<\/nav>/i)?.[0]||'';
+ if(!album.includes('lang="'+locale+'"'))fail(prefix+'chapter navigation language mismatch');
+ if((album.match(/class="life-album-chapter-name"/g)||[]).length!==8)fail(prefix+'missing chapter labels');
+ if(locale!=='he'&&/[\u0590-\u05ff]/u.test(album))fail(prefix+'Hebrew text leaked into chapter navigation');
+ for(const target of ['home','personal-moments','audience-pulse','story','work','originals','media','now']){
+  if(!album.includes('href="#'+target+'"')||!home.includes('id="'+target+'"'))fail(prefix+'broken album target '+target);
+ }
+ const chat=await fs.readFile(path.join(output,prefix+'chat/index.html'),'utf8');
+ for(const marker of ['data-open-digital-guide','/scripts/chat-entry-repair-20261205.js','href="/'+prefix+'contact/"','href="/'+prefix+'evidence/"']){
+  if(!chat.includes(marker))fail(prefix+'missing chat recovery path '+marker);
+ }
+}
+
+
+/* Verify the final post-processed research pages, not just the research generator. */
+const researchCatalog = JSON.parse(await fs.readFile(path.join(output,'knowledge/research-library-20261204.json'),'utf8'));
+if(researchCatalog.works.length<6||researchCatalog.programs.length<3||researchCatalog.vna_codebook.length!==12) fail('research archive coverage regressed');
+const researchArt = researchCatalog.works.flatMap(work=>work.original_artwork);
+if(researchArt.length<9) fail('research original artwork coverage regressed');
+for(const url of researchCatalog.provenance_urls){
+ const record=JSON.parse(await fs.readFile(path.join(output,url.slice(1)),'utf8'));
+ for(const row of record.assets){
+  const relative=row.path||path.posix.join(path.posix.dirname(url.slice(1)),row.file);
+  const bytes=await fs.readFile(path.join(output,relative));
+  if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.sha256) fail('research original hash mismatch: '+relative);
+  if(!researchArt.some(art=>art.url==='/'+relative)) fail('research original missing from public catalog: '+relative);
+ }
+}
+for(const locale of ['he','en','ru','ar']){
+ const relative=(locale==='he'?'':locale+'/')+'research/index.html';
+ const page=await fs.readFile(path.join(output,relative),'utf8');
+ if(!page.includes('data-research-cinema="20261210"'))fail(relative+' missing personal cinematic opening');
+ if((page.match(/<article\b[^>]*data-story-chapter/g)||[]).length!==researchCatalog.works.length)fail(relative+' chapter count mismatch');
+ if((page.match(/<figure data-research-carousel-slide>/g)||[]).length!==6)fail(relative+' missing original SUPERNOAH visual sequence');
+ for(const work of researchCatalog.works){
+  if(!page.includes('id="work-'+work.key+'"'))fail(relative+' missing work '+work.key);
+  for(const context of work.public_context)if(!page.includes(context.url))fail(relative+' missing related publication '+context.url);
+  for(const art of work.original_artwork){
+   if(!page.includes('src="'+art.url+'"'))fail(relative+' artwork is not rendered '+art.url);
+   if(!manifest.files[art.url.slice(1)])fail(relative+' artwork missing from release manifest '+art.url);
+  }
+ }
+ for(const program of researchCatalog.programs)if(!page.includes('id="program-'+program.key+'"'))fail(relative+' missing program '+program.key);
+ if(!page.includes('id="academy"'))fail(relative+' missing Academy route anchor');
 }
 
 const cname = (await fs.readFile(path.join(output, 'CNAME'), 'utf8')).trim();

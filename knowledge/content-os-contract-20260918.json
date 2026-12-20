@@ -355,5 +355,10 @@
     "articles/index.html",
     "contact/index.html",
     "legacy/index.html"
-  ]
+  ],
+  "public_artifact_policy": {
+    "registries": "public-display-v1",
+    "coverage_minimums": "Source-only: preserve complete source coverage without requiring restricted records in the public artifact.",
+    "validation": "Artifact registries must exactly equal the eligible row and display-field projection of the unchanged source registries."
+  }
 }

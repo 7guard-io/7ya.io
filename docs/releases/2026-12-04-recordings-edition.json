@@ -1,0 +1,10 @@
+{
+  "release": "2026-12-04-recordings-edition",
+  "base_commit": "94eba9180bca1cb0da6cb47eca44d2638ae3eb9f",
+  "surfaces": ["home", "media", "articles"],
+  "locales": ["he", "en", "ru", "ar"],
+  "sources": "Eight watch IDs checked against YouTube oEmbed titles and channel names. WebP derivatives of the matching hqdefault.jpg thumbnails. Zman Israel columns checked against the author index. Social posts from the existing public corpus.",
+  "validation": ["ci:local", "release:gate", "12 generated pages checked", "Hebrew homepage preview, Chromium at 390px and 1280px; three thumbnails decoded; first play link activated the matching iframe"],
+  "production_at_validation": "Base commit observed at canonical deploy-meta.json before promotion",
+  "rollback": "Revert the recordings edition merge or restore the preceding Cloudflare deployment."
+}

@@ -1,0 +1,1050 @@
+{
+  "asOf": "2026-12-14",
+  "source": "Metricool",
+  "items": [
+    {
+      "id": "1154023744094032",
+      "type": "photo",
+      "topic": "initiative",
+      "date": "2026-12-14",
+      "titles": [
+        "מה עושים עם רעיון חברתי ברבע שעה?",
+        "What can you do with a social project idea in 15 minutes?",
+        "Что можно сделать с идеей социального проекта за 15 минут?",
+        "ماذا تفعل بفكرة لمبادرة اجتماعية في 15 دقيقة؟"
+      ],
+      "metrics": {
+        "impressions": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "id": "Dg2Iab3AIhK",
+      "type": "igReel",
+      "topic": "day",
+      "date": "2026-12-12",
+      "titles": [
+        "רגע משותף — שבו בבקשה",
+        "A shared moment — take a seat",
+        "Совместный момент — присаживайтесь",
+        "لحظة مشتركة — تفضلوا بالجلوس"
+      ],
+      "metrics": {
+        "views": 811,
+        "likes": 8,
+        "comments": 2,
+        "shares": 0,
+        "saves": 1
+      }
+    },
+    {
+      "id": "Dg3YGaSgJmK",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-12-12",
+      "titles": [
+        "ריקוד בחוץ אחרי החשכה",
+        "Dancing outdoors after dark",
+        "Танец под открытым небом после заката",
+        "رقص في الهواء الطلق بعد الغروب"
+      ],
+      "metrics": {
+        "views": 250,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "1150659071097166",
+      "type": "photo",
+      "topic": "music",
+      "date": "2026-12-11",
+      "titles": [
+        "״אני עידו״ חוזר לארכיון",
+        "Back to the single “I Am Ido”",
+        "Снова о сингле «Я Идо»",
+        "عودة إلى أغنية «أنا عيدو»"
+      ],
+      "metrics": {
+        "impressions": 33,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "id": "Dgp75nOAEIm",
+      "type": "album",
+      "topic": "civic",
+      "date": "2026-12-07",
+      "titles": [
+        "120 כיסאות ושאלה על מנהיגות",
+        "120 seats and a question of leadership",
+        "120 мест и вопрос о лидерстве",
+        "١٢٠ مقعدًا وسؤال عن القيادة"
+      ],
+      "metrics": {
+        "views": 1213,
+        "likes": 23,
+        "comments": 47,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dgj3QvGgGRu",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-12-05",
+      "titles": [
+        "CHROME"
+      ],
+      "metrics": {
+        "views": 298,
+        "likes": 1,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dgf3j3dgFRp",
+      "type": "album",
+      "topic": "civic",
+      "date": "2026-12-03",
+      "titles": [
+        "מי ראוי להנהיג בעידן האלגוריתמים?",
+        "Who should lead in the age of algorithms?",
+        "Кто достоин вести за собой в эпоху алгоритмов?",
+        "من يستحق القيادة في عصر الخوارزميات؟"
+      ],
+      "metrics": {
+        "views": 295,
+        "likes": 3,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgcQIpvg5hd",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-12-02",
+      "titles": [
+        "YoungBoy · Everybody Go Stupid"
+      ],
+      "metrics": {
+        "views": 334,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgZcZ3TAUN7",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-12-01",
+      "titles": [
+        "על הגג באור יום",
+        "A rooftop in daylight",
+        "Днём на крыше",
+        "على السطح نهارًا"
+      ],
+      "metrics": {
+        "views": 342,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgVQSeZgk0y",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-29",
+      "titles": [
+        "2fine"
+      ],
+      "metrics": {
+        "views": 368,
+        "likes": 3,
+        "comments": 0,
+        "shares": 2,
+        "saves": 1
+      }
+    },
+    {
+      "id": "DgM8czTgwm7",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-26",
+      "titles": [
+        "קצב בפארק",
+        "A rhythm in the park",
+        "Ритм парка",
+        "إيقاع في الحديقة"
+      ],
+      "metrics": {
+        "views": 441,
+        "likes": 4,
+        "comments": 2,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgKcsCFg28G",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-25",
+      "titles": [
+        "Shoreline Mafia · Musty"
+      ],
+      "metrics": {
+        "views": 263,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgJwndRg9Wj",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-25",
+      "titles": [
+        "ARCHIVED · Pipe Down"
+      ],
+      "metrics": {
+        "views": 362,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgHns9Tgp9M",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-24",
+      "titles": [
+        "Lifestyle"
+      ],
+      "metrics": {
+        "views": 327,
+        "likes": 1,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgDJT8jALdI",
+      "type": "album",
+      "topic": "music",
+      "date": "2026-11-22",
+      "titles": [
+        "טעימה מהשיר עם NAWAN",
+        "A first listen with NAWAN",
+        "Фрагмент песни с NAWAN",
+        "مقطع من الأغنية مع NAWAN"
+      ],
+      "metrics": {
+        "views": 412,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1
+      }
+    },
+    {
+      "id": "DgCOKWcABvz",
+      "type": "igReel",
+      "topic": "music",
+      "date": "2026-11-22",
+      "titles": [
+        "מול הנוף לצלילי קטע עם NAWAN",
+        "With NAWAN on the soundtrack above the city",
+        "Над городом под трек с NAWAN",
+        "فوق المدينة على أنغام مقطع مع NAWAN"
+      ],
+      "metrics": {
+        "views": 358,
+        "likes": 3,
+        "comments": 0,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgCSkaOA4Mq",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-22",
+      "titles": [
+        "ריל תנועה עם מוזיקה רוסית",
+        "Dance reel with Russian music",
+        "Танцевальный ролик под русскую музыку",
+        "مقطع رقص مع موسيقى روسية"
+      ],
+      "metrics": {
+        "views": 325,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DgAqYq3gBHX",
+      "type": "igReel",
+      "topic": "music",
+      "date": "2026-11-21",
+      "titles": [
+        "מהאולפן לצלילי Anonymous עם NAWAN",
+        "In the studio with Anonymous by NAWAN and Vepretski",
+        "Anonymous с NAWAN в студии",
+        "من الاستوديو مع NAWAN وأغنية Anonymous"
+      ],
+      "metrics": {
+        "views": 443,
+        "likes": 5,
+        "comments": 2,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Df9NTA9gJ9F",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-20",
+      "titles": [
+        "מי שרוקד מכתיב את הקצב",
+        "The dancer sets the pace",
+        "Танцор задаёт ритм",
+        "الراقص يحدّد الإيقاع"
+      ],
+      "metrics": {
+        "views": 372,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Df9PyhwgTAu",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-20",
+      "titles": [
+        "ריל עם Highway",
+        "Reel to Highway",
+        "Ролик под Highway",
+        "مقطع على Highway"
+      ],
+      "metrics": {
+        "views": 290,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dfm6CLBAAhN",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-11",
+      "titles": [
+        "מה פתוח בתל אביב הלילה?",
+        "What’s open in Tel Aviv tonight?",
+        "Что открыто сегодня ночью в Тель-Авиве?",
+        "ما الأماكن المفتوحة الليلة في تل أبيب؟"
+      ],
+      "metrics": {
+        "views": 794,
+        "likes": 2,
+        "comments": 0,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfnaL08gH60",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-11",
+      "titles": [
+        "October של Zino על הגג",
+        "Zino’s October on the rooftop",
+        "October от Zino на крыше",
+        "على السطح مع October لـ Zino"
+      ],
+      "metrics": {
+        "views": 624,
+        "likes": 3,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfmpPK_AJCW",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-11",
+      "titles": [
+        "ריל עם Yaad",
+        "Reel to Yaad",
+        "Ролик под Yaad",
+        "مقطع على Yaad"
+      ],
+      "metrics": {
+        "views": 690,
+        "likes": 2,
+        "comments": 0,
+        "shares": 4,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dfjayb-gjsw",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-10",
+      "titles": [
+        "bridges × sicko mode × lollipop"
+      ],
+      "metrics": {
+        "views": 518,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1
+      }
+    },
+    {
+      "id": "DfhKXphga_e",
+      "type": "igReel",
+      "topic": "civic",
+      "date": "2026-11-09",
+      "titles": [
+        "שורת מחץ על משכורת של מתורגמן",
+        "A punchline about an interpreter’s pay",
+        "Шутка о зарплате переводчика",
+        "نكتة عن راتب المترجم"
+      ],
+      "metrics": {
+        "views": 486,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfiJCV-A01K",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-09",
+      "titles": [
+        "The Rag To Cali"
+      ],
+      "metrics": {
+        "views": 461,
+        "likes": 5,
+        "comments": 2,
+        "shares": 4,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dfh61AxAOD4",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-09",
+      "titles": [
+        "Compton AV · Pop Out"
+      ],
+      "metrics": {
+        "views": 375,
+        "likes": 3,
+        "comments": 0,
+        "shares": 2,
+        "saves": 1
+      }
+    },
+    {
+      "id": "Dfg2NtaAkW1",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-09",
+      "titles": [
+        "Lil Mosey · Top Gone"
+      ],
+      "metrics": {
+        "views": 455,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfiZVbHgrEZ",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-09",
+      "titles": [
+        "ריקוד לילי עם She Lit",
+        "Night dance to She Lit",
+        "Ночной танец под She Lit",
+        "رقص ليلي على She Lit"
+      ],
+      "metrics": {
+        "views": 486,
+        "likes": 3,
+        "comments": 2,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfefVAdgRHW",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-08",
+      "titles": [
+        "Mona"
+      ],
+      "metrics": {
+        "views": 453,
+        "likes": 3,
+        "comments": 0,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dff2BdZALUe",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-08",
+      "titles": [
+        "ריקוד עם 1942 Flows",
+        "Dance to 1942 Flows",
+        "Танец под 1942 Flows",
+        "رقص على 1942 Flows"
+      ],
+      "metrics": {
+        "views": 430,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Dfb5TtkgbzU",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-07",
+      "titles": [
+        "Roc The Mic (Remix)"
+      ],
+      "metrics": {
+        "views": 574,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1
+      }
+    },
+    {
+      "id": "DfcuF9ZgRUp",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-07",
+      "titles": [
+        "ריל מוזיקה בלילה",
+        "Nighttime music reel",
+        "Музыкальный ролик ночью",
+        "مقطع موسيقي ليلي"
+      ],
+      "metrics": {
+        "views": 510,
+        "likes": 2,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfZ4JnBg_0Q",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-06",
+      "titles": [
+        "Miele"
+      ],
+      "metrics": {
+        "views": 468,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfZteNqAR1n",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-06",
+      "titles": [
+        "ריל תנועה עם Worship",
+        "Dance reel to Worship",
+        "Танцевальный ролик под Worship",
+        "مقطع رقص على Worship"
+      ],
+      "metrics": {
+        "views": 816,
+        "likes": 2,
+        "comments": 0,
+        "shares": 5,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfViLx7g1pR",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-04",
+      "titles": [
+        "Yo Gotti · Down in the DM"
+      ],
+      "metrics": {
+        "views": 436,
+        "likes": 1,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfVaLDrgnY-",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-04",
+      "titles": [
+        "BLOCK STAR"
+      ],
+      "metrics": {
+        "views": 549,
+        "likes": 1,
+        "comments": 0,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfRj4lUg49h",
+      "type": "igReel",
+      "topic": "civic",
+      "date": "2026-11-03",
+      "titles": [
+        "ביקורת פוליטית בצעדי ריקוד",
+        "Political criticism in dance steps",
+        "Политическая критика в танце",
+        "نقد سياسي بخطوات راقصة"
+      ],
+      "metrics": {
+        "views": 588,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfO0CF6gvqj",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-11-02",
+      "titles": [
+        "ריקוד עם STREET",
+        "Dance to STREET",
+        "Танец под STREET",
+        "رقص على STREET"
+      ],
+      "metrics": {
+        "views": 448,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfQMcHYAMH-",
+      "type": "igReel",
+      "topic": "day",
+      "date": "2026-11-02",
+      "titles": [
+        "קטע דיבור ברכב",
+        "Spoken clip in a vehicle",
+        "Разговорный ролик в автомобиле",
+        "مقطع حديث في السيارة"
+      ],
+      "metrics": {
+        "views": 562,
+        "likes": 3,
+        "comments": 3,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DfEpqUjgapt",
+      "type": "igReel",
+      "topic": "initiative",
+      "date": "2026-10-29",
+      "titles": [
+        "קטע מהטלוויזיה עם StartOn",
+        "A TV clip with StartOn",
+        "Фрагмент эфира со StartOn",
+        "مقطع تلفزيوني مع StartOn"
+      ],
+      "metrics": {
+        "views": 457,
+        "likes": 2,
+        "comments": 0,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "De83iAzAcj4",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-26",
+      "titles": [
+        "ריקוד בחוץ",
+        "Outdoor dance reel",
+        "Танец на улице",
+        "رقص في الهواء الطلق"
+      ],
+      "metrics": {
+        "views": 307,
+        "likes": 2,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "De6-167AwKk",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-25",
+      "titles": [
+        "ריל עם Stay Put",
+        "Reel to Stay Put",
+        "Ролик под Stay Put",
+        "مقطع على Stay Put"
+      ],
+      "metrics": {
+        "views": 313,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "De37_-gArjg",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-24",
+      "titles": [
+        "Tunnel Vision (Sped Up)"
+      ],
+      "metrics": {
+        "views": 539,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "De30RRWgssv",
+      "type": "igReel",
+      "topic": "civic",
+      "date": "2026-10-24",
+      "titles": [
+        "קטע דיבור על אידיאולוגיה",
+        "Spoken clip on ideology",
+        "Высказывание об идеологии",
+        "مقطع حديث عن الأيديولوجيا"
+      ],
+      "metrics": {
+        "views": 1863,
+        "likes": 27,
+        "comments": 20,
+        "shares": 15,
+        "saves": 2
+      }
+    },
+    {
+      "id": "De3hEU7gHXn",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-24",
+      "titles": [
+        "ריל עם BLACK POOL",
+        "Reel to BLACK POOL",
+        "Ролик под BLACK POOL",
+        "مقطع على BLACK POOL"
+      ],
+      "metrics": {
+        "views": 431,
+        "likes": 0,
+        "comments": 0,
+        "shares": 1,
+        "saves": 1
+      }
+    },
+    {
+      "id": "DeyvxNvgOum",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-22",
+      "titles": [
+        "Day 2 Beat 2"
+      ],
+      "metrics": {
+        "views": 519,
+        "likes": 4,
+        "comments": 4,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DezUjM5gGs0",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-22",
+      "titles": [
+        "ריל עם Servin",
+        "Reel to Servin",
+        "Ролик под Servin",
+        "مقطع على Servin"
+      ],
+      "metrics": {
+        "views": 313,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DeqqNuYgLsQ",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-19",
+      "titles": [
+        "ריל עם OOOUUU",
+        "Reel to OOOUUU",
+        "Ролик под OOOUUU",
+        "مقطع على OOOUUU"
+      ],
+      "metrics": {
+        "views": 321,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "Deox9OaAZLp",
+      "type": "igReel",
+      "topic": "civic",
+      "date": "2026-10-18",
+      "titles": [
+        "שלושים שנה של הבטחות",
+        "Thirty years of promises",
+        "Тридцать лет обещаний",
+        "ثلاثون عامًا من الوعود"
+      ],
+      "metrics": {
+        "views": 346,
+        "likes": 4,
+        "comments": 2,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DejCjyUg4RQ",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-16",
+      "titles": [
+        "AMARNI · LIAR LIAR"
+      ],
+      "metrics": {
+        "views": 349,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DegRL-TguQF",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-15",
+      "titles": [
+        "On My Own"
+      ],
+      "metrics": {
+        "views": 267,
+        "likes": 3,
+        "comments": 0,
+        "shares": 2,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DebbwObg72d",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-13",
+      "titles": [
+        "Voyage Voyage"
+      ],
+      "metrics": {
+        "views": 326,
+        "likes": 4,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0
+      }
+    },
+    {
+      "id": "DecAld4A56Q",
+      "type": "igReel",
+      "topic": "dance",
+      "date": "2026-10-13",
+      "titles": [
+        "ריקוד עם Turn Me On",
+        "Dance to Turn Me On",
+        "Танец под Turn Me On",
+        "رقص على Turn Me On"
+      ],
+      "metrics": {
+        "views": 305,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    {
+      "id": "2267511497357671",
+      "type": "fbReel",
+      "topic": "music",
+      "date": "2026-06-19",
+      "titles": [
+        "להוציא גם שירים בעברית?",
+        "Should I release songs in Hebrew too?",
+        "Выпускать песни и на иврите?",
+        "هل أُصدر أغاني بالعبرية أيضًا؟"
+      ],
+      "metrics": {
+        "views": 134,
+        "likes": 1
+      }
+    },
+    {
+      "id": "3646539715498583",
+      "type": "fbReel",
+      "topic": "day",
+      "date": "2026-06-08",
+      "titles": [
+        "רגע של בוקר",
+        "A morning moment",
+        "Утренний момент",
+        "لحظة صباحية"
+      ],
+      "metrics": {
+        "views": 160,
+        "likes": 0
+      }
+    },
+    {
+      "id": "569729015472071",
+      "type": "fbReel",
+      "topic": "civic",
+      "date": "2025-04-02",
+      "titles": [
+        "האם ישראל צריכה הנהגה חדשה?",
+        "Does Israel need new leadership?",
+        "Нужно ли Израилю новое руководство?",
+        "هل تحتاج إسرائيل إلى قيادة جديدة؟"
+      ],
+      "metrics": {
+        "views": 97,
+        "likes": 1
+      }
+    },
+    {
+      "id": "1328997451715653",
+      "type": "fbReel",
+      "topic": "civic",
+      "date": "2025-03-20",
+      "titles": [
+        "דיון על מנהיגות בישראל",
+        "Discussion on leadership in Israel",
+        "Дискуссия о лидерстве в Израиле",
+        "نقاش حول القيادة في إسرائيل"
+      ],
+      "metrics": {
+        "views": 54,
+        "likes": 0
+      }
+    },
+    {
+      "id": "631814719640642",
+      "type": "fbReel",
+      "topic": "initiative",
+      "date": "2025-03-20",
+      "titles": [
+        "נוער, מסכים והפער הדיגיטלי",
+        "Youth, screens and the digital divide",
+        "Молодёжь, экраны и цифровое неравенство",
+        "الشباب والشاشات والفجوة الرقمية"
+      ],
+      "metrics": {
+        "views": 45,
+        "likes": 0
+      }
+    }
+  ]
+}
