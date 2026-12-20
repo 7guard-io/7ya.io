@@ -221,9 +221,10 @@ export function renderWorldsGateHtml(locale = 'he') {
     `        </a>`
   )).join('\n');
 
-  const footerLinks = data.footerLinks.map(([label, href]) => (
-    `        <a href="${esc(href)}">${esc(label)}</a>`
-  )).join('\n');
+  const footerLinks = data.footerLinks.map(([label, href]) => {
+    const text = label.startsWith('/') ? `<bdi dir="ltr">${esc(label)}</bdi>` : esc(label);
+    return `        <a href="${esc(href)}">${text}</a>`;
+  }).join('\n');
 
   return `<!doctype html>
 <html lang="${lang}" dir="${data.dir}" data-7ya-worlds-gate="20261220">
