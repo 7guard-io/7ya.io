@@ -1,0 +1,20 @@
+/* 7YA design tokens — Obsidian Black / Archival Off-White / Hazard Orange
+   Contrast values are asserted in tests/contrast.test.mjs, not assumed. */
+:root {
+  --7ya-obsidian: #0e1210;
+  --7ya-obsidian-raised: #151b17;
+  --7ya-obsidian-line: #2a342d;
+  /* Component boundary: must clear 3:1 against obsidian (WCAG 1.4.11). */
+  --7ya-obsidian-edge: #5a645e;
+  --7ya-archival: #f2efe6;
+  --7ya-archival-muted: #b9c0b6;
+  --7ya-hazard: #ff5a1f;
+  --7ya-hazard-ink: #0b0c0b;
+  --7ya-verified: #7ef0a8;
+
+  --7ya-font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --7ya-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --7ya-radius: 0.75rem;
+  --7ya-focus-width: 3px;
+  --7ya-tap: 44px;
+}
