@@ -48,6 +48,7 @@ export const publicRouteDirectories = [
     ...canonicalRoutes.filter(Boolean),
     ...aliasRoutes.keys(),
     'legacy',
+    'worlds',
   ]),
 ].sort();
 

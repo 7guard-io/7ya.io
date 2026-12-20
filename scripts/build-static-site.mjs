@@ -911,6 +911,27 @@ for(const id of new Set([visualPremiereId,...visualCovers,...Object.values(visua
  visualVerified.set(id,row);
 }
 await fs.writeFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),visualCss+"\n/* Put an authentic portrait and the broadcast in the opening, before navigation. */\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:stretch;gap:10px;padding:clamp(10px,2vw,24px);background:#131316;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;max-width:none!important;width:100%!important;margin:0!important;border:1px solid #626068!important;border-radius:8px!important;overflow:hidden!important;text-decoration:none;background:#212126!important;color:#faf4ea!important}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a>img{display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important;max-height:none!important;background:#111114!important}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a>span{display:flex!important;flex:1;flex-direction:column;justify-content:center;gap:3px;position:static!important;min-width:0;padding:12px!important;background:#212126!important;color:#faf4ea!important;font-size:clamp(.85rem,1.25vw,1.15rem)!important;overflow-wrap:anywhere}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-portrait small{display:block;color:#e9bb8b!important;font-size:.78rem;font-weight:500;line-height:1.45}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a:focus-visible{outline:3px solid #ffad70!important;outline-offset:3px}\nhtml[data-ya-motion] body.home-page #home .iv-frames{margin-block-end:12px!important}\nhtml[data-ya-motion] body.home-page #home .visitor-action-nav.exhibit a:nth-child(n) img{object-fit:contain!important}\n@media(max-width:760px){html[data-ya-motion] body.home-page #home .visual-premiere-pair{padding:10px;gap:8px}html[data-ya-motion] body.home-page #home .visual-premiere-pair>a>span{padding:9px!important;font-size:.87rem!important}html[data-ya-motion] body.home-page #home .iv-intro{padding:16px!important;gap:8px!important}html[data-ya-motion] body.home-page #home .motion-tagline{font-size:clamp(1.65rem,7vw,2.6rem)!important}html[data-ya-motion] body.home-page #home .motion-credentials{gap:4px!important}}\n",'utf8');
+
+const visualDocIds=["huji-ba-diploma-2021","jaffa-youth-lecture-certificate-2022"];
+const visualFilmIds={"journey":"rmKd9fREL1c","media":"F6K9R8HwNxk","music":"MoCZ9TlT1rA","research":"P-Y1Tt6jarE","starton":"zEWmGuqr4zg","influence":"FpKirRP6uvI","create":"2aINrinQ1LI"};
+const visualCredentialLabels={"he":["לימודים ועשייה · תיעוד מקורי","תואר ראשון, האוניברסיטה העברית · 2021","תעודת הערכה על הרצאה, מחלק נוער יפו · 2022","לתיעוד ולמקורות","סרטון מקורי · לצפייה ביוטיוב","סרטון מקורי · להקרנה ולמקור בעמוד"],"en":["Education and action · original records","Bachelor's degree, Hebrew University · 2021","Jaffa Youth Department lecture appreciation · 2022","Records and sources","Original video · watch on YouTube","Original video · watch & source below"],"ru":["Образование и работа · оригинальные документы","Бакалавриат, Еврейский университет · 2021","Благодарность за лекцию, отдел по делам молодёжи Яффо · 2022","Документы и источники","Оригинальное видео · смотреть на YouTube","Оригинальное видео · плеер и источник ниже"],"ar":["التعليم والعمل · وثائق أصلية","البكالوريوس، الجامعة العبرية · 2021","شهادة تقدير لمحاضرة، قسم الشباب في يافا · 2022","الوثائق والمصادر","الفيديو الأصلي · المشاهدة على يوتيوب","الفيديو الأصلي · المشاهدة والمصدر بالأسفل"]};
+
+const visualDocs=JSON.parse(await fs.readFile(path.join(root,'data','achievement-evidence-20261210.json'),'utf8'));
+if(visualDocs.classification!=='PUBLIC_REDACTED_EXCERPTS')throw Error('Credential public excerpt gate');
+const visualCredentialRows=await Promise.all(visualDocIds.map(async id=>{
+ const row=visualDocs.records.find(r=>r.id===id);
+ if(!row||row.status!=='DOCUMENTED'||!/^\/assets\/achievement-evidence-20261210\/[a-z0-9-]+\.webp$/.test(row.sourceLink)||!/^[a-f0-9]{64}$/.test(row.sha256))throw Error('Credential source gate: '+id);
+ const bytes=await fs.readFile(path.join(output,row.sourceLink.slice(1)));
+ if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.sha256)throw Error('Credential hash mismatch: '+id);
+ return row;
+}));
+const visualFilmCatalog=JSON.parse(await fs.readFile(path.join(output,'knowledge','impact-archive-20261205.json'),'utf8'));
+const visualFilmSelection=JSON.parse(await fs.readFile(path.join(root,'data','reviewed-story-films.json'),'utf8'));
+const {reviewedFilms:validateVisualFilms}=await import('./story-films.mjs');
+const visualFilmRows=new Map(validateVisualFilms(visualFilmCatalog.records,visualFilmSelection.records).map(row=>[row.id,row]));
+for(const id of Object.values(visualFilmIds))if(!visualFilmRows.has(id))throw Error('Original film gate: '+id);
+await fs.appendFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),"\n/* Documentary credentials and film source cards: no autoplay, no new files. */\nhtml[data-ya-motion] body.home-page #home .visual-credentials{margin:12px clamp(10px,2vw,24px);padding:12px;border:1px solid #8d7759;border-radius:8px;background:#19191c;color:#f7f1e7;box-sizing:border-box;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-credentials h2{font:700 clamp(1rem,2vw,1.5rem)/1.35 system-ui,sans-serif!important;color:#f7f1e7!important;margin:0 0 10px!important}\n.visual-credentials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-credentials-grid a{display:flex;align-items:center;gap:12px;min-width:0;min-height:64px;padding:8px;background:#29282b;border-radius:6px;color:#fff!important;text-decoration:none;box-sizing:border-box}\n.visual-credentials-grid img{display:block;width:clamp(72px,12vw,132px)!important;height:clamp(78px,12vw,106px)!important;object-fit:contain!important;flex:none;background:#111114}\n.visual-credentials-grid strong{display:block;font:650 .95rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}\n.visual-credentials-grid small{display:block;margin-top:5px;color:#e9bb8b!important;font-size:.78rem;line-height:1.3}\n.visual-original-film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(12px,3vw,30px);align-items:center;background:#101012;color:#f7f1e7!important;border:1px solid var(--visual-accent);border-radius:8px;text-decoration:none;padding:10px;margin:20px 0 0;min-width:0}\n.visual-original-film img{display:block;width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:250px;object-fit:contain;background:#08080a}\n.visual-original-film>span{display:block;min-width:0;padding:8px;overflow-wrap:anywhere}\n.visual-original-film strong{display:block;color:#fff!important;font:700 clamp(1.05rem,2.6vw,1.8rem)/1.25 system-ui,sans-serif}\n.visual-original-film small{display:block;color:var(--visual-accent)!important;margin-block-start:8px;font:600 .85rem/1.4 system-ui,sans-serif}\n.visual-original-film:focus-visible,.visual-credentials-grid a:focus-visible{outline:3px solid #e9bb8b!important;outline-offset:3px}\n@media(max-width:600px){html[data-ya-motion] body.home-page #home .visual-credentials-grid a{flex-direction:column;align-items:stretch;gap:7px}.visual-credentials-grid img{width:100%!important;height:94px!important}.visual-credentials-grid strong{font-size:.82rem}.visual-original-film{grid-template-columns:1fr}.visual-original-film img{max-height:220px}}\n",'utf8');
+
 let visualPlacements=0;
 for(const locale of ['he','en','ru','ar']){
  const prefix=locale==='he'?'':locale+'/';
@@ -949,24 +970,40 @@ for(const locale of ['he','en','ru','ar']){
    const portraitCard='<a class="visual-premiere-portrait" data-visual-record="'+visualEsc(portrait.id)+'" href="'+visualEsc(portrait.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+visualEsc(portrait.src)+'" width="'+portrait.width+'" height="'+portrait.height+'" alt="'+visualEsc(portrait['caption_'+locale])+'" decoding="async" fetchpriority="high"><span><strong>'+visualEsc(portraitLabels[0])+'</strong><small>'+visualEsc(portraitLabels[1])+' ↗</small></span></a>';
    html=html.replace(feature[0],()=>'<div class="visual-premiere-pair">'+portraitCard+feature[0]+'</div>');
    visualPlacements+=exhibitIndex+1;
+   const credentialsCopy=visualCredentialLabels[locale];
+   const credentialCards=visualCredentialRows.map((row,index)=>'<a data-visual-credential="'+row.id+'" href="/'+prefix+'evidence/#achievement-exhibit"><img src="'+row.sourceLink+'" alt="'+visualEsc(credentialsCopy[index+1])+'" loading="lazy" decoding="async"><span><strong>'+visualEsc(credentialsCopy[index+1])+'</strong><small>'+visualEsc(credentialsCopy[3])+' ↗</small></span></a>').join('');
+   const credentialPanel='<aside class="visual-credentials" aria-labelledby="visual-credentials-title"><h2 id="visual-credentials-title">'+visualEsc(credentialsCopy[0])+'</h2><div class="visual-credentials-grid">'+credentialCards+'</div></aside>';
+   const credentialAnchor='<div class="iv-titles">';
+   if(html.split(credentialAnchor).length!==2)throw Error('Credential first fold anchor: '+locale);
+   html=html.replace(credentialAnchor,()=>credentialPanel+'\n'+credentialAnchor);visualPlacements+=visualCredentialRows.length;
+
 
   }else{
    const rows=visualWorlds[world].map(id=>visualVerified.get(id));
    const cards=rows.map(row=>'<figure class="visual-editorial-frame" data-visual-record="'+visualEsc(row.id)+'"><a href="'+visualEsc(row.src)+'" aria-label="'+visualEsc(t[8]+': '+row['caption_'+locale])+'"><img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="'+visualEsc(row['caption_'+locale])+'" loading="lazy" decoding="async"></a><figcaption>'+visualEsc(row['caption_'+locale])+'</figcaption></figure>').join('');
-   const panel='<aside class="visual-editorial" data-visual-world="'+world+'" aria-labelledby="visual-editorial-title"><header><p>'+visualEsc(t[7])+'</p><h2 id="visual-editorial-title">'+visualEsc(t[Object.keys(visualWorlds).indexOf(world)])+'</h2></header><div class="visual-editorial-grid" data-frame-count="'+rows.length+'">'+cards+'</div></aside>';
+   const film=visualFilmRows.get(visualFilmIds[world]);
+   const inPageFilm=html.includes('id="film-'+film.id+'"');
+   const filmAttrs=inPageFilm?'href="#film-'+visualEsc(film.id)+'"':'href="'+visualEsc(film.url)+'" target="_blank" rel="noopener noreferrer"';
+   const filmCta=inPageFilm?visualCredentialLabels[locale][5]+' · <bdi dir="ltr">'+visualEsc(film.published.slice(0,10))+'</bdi> ↓':visualCredentialLabels[locale][4]+' · <bdi dir="ltr">'+visualEsc(film.published.slice(0,10))+'</bdi> ↗';
+   const filmCard='<a class="visual-original-film" data-visual-film="'+film.id+'" '+filmAttrs+'><img src="'+visualEsc(film.image)+'" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><strong>'+visualEsc(film.titles[locale])+'</strong><small>▶ '+filmCta+'</small></span></a>';
+   const panel='<aside class="visual-editorial" data-visual-world="'+world+'" aria-labelledby="visual-editorial-title"><header><p>'+visualEsc(t[7])+'</p><h2 id="visual-editorial-title">'+visualEsc(t[Object.keys(visualWorlds).indexOf(world)])+'</h2></header><div class="visual-editorial-grid" data-frame-count="'+rows.length+'">'+cards+'</div>'+filmCard+'</aside>';
    const main=html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
    if(!main||html.includes('id="visual-editorial-title"'))throw Error('Visual editorial route shell: '+locale+'/'+world);
    const body=main[2],hero=topLevelChildren(body).find(x=>/^<(?:section|header|div|article)\b/i.test(x.opening));
    if(!hero)throw Error('Visual editorial first section missing: '+locale+'/'+world);
    const revised=body.slice(0,hero.end)+'\n'+panel+'\n'+body.slice(hero.end);
-   html=html.replace(main[0],()=>main[1]+revised+main[3]);visualPlacements+=rows.length;
+   html=html.replace(main[0],()=>main[1]+revised+main[3]);visualPlacements+=rows.length+1;
   }
   if(!html.includes('</head>'))throw Error('Visual editorial head missing: '+locale+'/'+world);
   html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visual-editorial-20261220.css?v=1">\n</head>');
   await fs.writeFile(file,html,'utf8');
  }
 }
-console.log('VISIBLE_EDITORIAL: '+visualVerified.size+' canonical owned assets; '+visualPlacements+' localized placements. No new archive records.');
+console.log('VISIBLE_EDITORIAL: '+visualVerified.size+' canonical owned assets + 2 public document excerpts + 7 reviewed video sources; '+visualPlacements+' localized placements. No new archive records.');
+
+const { installWorldsGate } = await import('./worlds-gate-20261220.mjs');
+await installWorldsGate(output);
+console.log('WORLDS_GATE: PASS (4 static locales: /worlds/, /en/worlds/, /ru/worlds/, /ar/worlds/)');
 
 const artifactFiles = await walk(output);
 const hashes = {};
