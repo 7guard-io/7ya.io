@@ -80,6 +80,7 @@ h1{font-size:2rem;letter-spacing:-.4px;margin-bottom:.5rem}
 .stats b{display:block;font-size:1.5rem}
 .stats span{font-size:.8rem;color:#8a978e}
 .empty{background:#151b17;border:1px dashed #33473a;border-radius:.9rem;padding:1.4rem;color:#b9c6bd;font-size:.95rem}
+.skip-to-content{position:absolute;inset-inline-start:1rem;top:-8rem;padding:.6rem;background:#fff;color:#111;z-index:10}.skip-to-content:focus{top:1rem}a:focus-visible{outline:2px solid #7ef0a8;outline-offset:3px}.body dd{overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
 .card{background:#151b17;border:1px solid #232d26;border-radius:.9rem;overflow:hidden}
 .thumb{aspect-ratio:16/9;background:#000}
@@ -123,7 +124,7 @@ def langbar(current, prefix=""):
         href = f"{prefix}index.html" if code == "he" else f"{prefix}{code}.html"
         cur = ' aria-current="page"' if code == current else ""
         out.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{cur}>{name}</a>')
-    return '<nav class="langs" aria-label="Language">' + "".join(out) + "</nav>"
+    return '<nav class="langs" aria-label="' + I18N[current]["langs"] + '">' + "".join(out) + "</nav>"
 
 
 def page(lang, body_html, noindex=False, prefix=""):
@@ -140,7 +141,6 @@ def page(lang, body_html, noindex=False, prefix=""):
 <title>{L['title']}</title>
 <meta name="description" content="{L['sub'][:150]}">
 {meta}{alts}
-<link rel="stylesheet" href="/styles/a11y-20261218.css">
 <style>{CSS}</style>
 </head><body>
 <a class="skip-to-content" href="#main">skip</a>
@@ -158,12 +158,12 @@ def build():
         body = langbar(lang, "") + f"""<div class="kick">7YA · MEDIA ARCHIVE</div>
 <h1>{L['h1']}</h1><p class="sub">{L['sub']}</p>
 <div class="stats"><div><b>{len(approved)}</b><span>{L['approved']}</span></div><div><b>{len(review)}</b><span>{L['review']}</span></div></div>"""
-        body += ("".join(card(i, lang) for i in approved) if approved
+        body += ('<div class="grid">' + "".join(card(i, lang) for i in approved) + '</div>' if approved
                  else f'<p class="empty">{L["empty"]}</p>')
         name = "index.html" if lang == "he" else f"{lang}.html"
         (OUT / name).write_text(page(lang, body), encoding="utf-8")
         written.append(name)
-    # review gallery: noindex, not linked from public pages
+    # Review pages are generated only for local review; the canonical Node build excludes them.
     for lang in I18N:
         L = I18N[lang]
         body = langbar(lang, "") + f"""<div class="kick">7YA · REVIEW</div>

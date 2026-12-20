@@ -808,6 +808,8 @@ for(const locale of ['he','en','ru','ar']){
 console.log('MEDIA_COLLECTION_MODE: six curated collections, four locales, full archive retained');
 
 await installMustWatch(output);
+const { installJourneyVisitorFirst } = await import('./journey-visitor-first-20261216.mjs');
+await installJourneyVisitorFirst(output);
 
 // Homepage discovery: progressive disclosure, original media and deep links retained.
 await fs.copyFile(path.join(root,'styles','7ya-home-discovery-20261216.css'),path.join(output,'styles','7ya-home-discovery-20261216.css'));
@@ -1004,6 +1006,31 @@ console.log('VISIBLE_EDITORIAL: '+visualVerified.size+' canonical owned assets +
 const { installWorldsGate } = await import('./worlds-gate-20261220.mjs');
 await installWorldsGate(output);
 console.log('WORLDS_GATE: PASS (4 static locales: /worlds/, /en/worlds/, /ru/worlds/, /ar/worlds/)');
+
+// Media wall: link the approved subset into the existing media collection navigation.
+const wallLabels={he:['קיר המדיה מהערוץ','חזרה לעולם המדיה'],en:['Channel media wall','Back to the media universe'],ru:['Медиаархив канала','Назад в медиамир'],ar:['معرض وسائط القناة','العودة إلى عالم الوسائط']};
+const wallLedger=JSON.parse(await fs.readFile(path.join(root,'media','wall','ledger.json'),'utf8'));
+const wallCover=wallLedger.items.find(row=>row.video_id==='8G1xZJyXOME'&&row.publication_status==='APPROVED'&&row.privacy_review==='CLEAR_SELF_ONLY'&&row.rights_status==='OWNER_CHANNEL');
+if(!wallCover||crypto.createHash('sha256').update(await fs.readFile(path.join(output,wallCover.thumbnail_local.slice(1)))).digest('hex')!==wallCover.sha256_served)throw Error('Media wall cover gate');
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';const name=locale==='he'?'index.html':locale+'.html';
+ const wallHref='/media/wall/'+(locale==='he'?'':name);
+ const mediaFile=path.join(output,prefix,'media','index.html');
+ const wallFile=path.join(output,'media','wall',name);
+ let mediaHtml=await fs.readFile(mediaFile,'utf8');
+ const nav=mediaHtml.match(/<nav class="visitor-action-nav exhibit"[^>]*>[\s\S]*?<\/nav>/);
+ if(!nav||nav[0].includes('data-media-wall-entry'))throw Error('Media wall navigation contract: '+locale);
+ const search=nav[0].match(/<a href="[^"]*#masterPublicSearch"[^>]*>[\s\S]*?<\/a>/);
+ if(!search)throw Error('Media wall search anchor: '+locale);
+ const entry='<a data-media-wall-entry href="'+wallHref+'"><img src="'+wallCover.thumbnail_local+'" width="320" height="180" alt="" loading="lazy" decoding="async"><span>'+wallLabels[locale][0]+'</span></a>';
+ mediaHtml=mediaHtml.replace(nav[0],()=>nav[0].replace(search[0],()=>entry+search[0]));
+ await fs.writeFile(mediaFile,mediaHtml,'utf8');
+ let wallHtml=await fs.readFile(wallFile,'utf8');
+ if(!wallHtml.includes('<main id="main" class="wrap">'))throw Error('Media wall return link anchor: '+locale);
+ wallHtml=wallHtml.replace('<main id="main" class="wrap">','<main id="main" class="wrap"><p style="margin-bottom:1rem"><a href="/'+prefix+'media/">'+wallLabels[locale][1]+'</a></p>');
+ await fs.writeFile(wallFile,wallHtml,'utf8');
+}
+console.log('MEDIA_WALL_DISCOVERY: approved source-linked cover and return navigation in four locales');
 
 const artifactFiles = await walk(output);
 const hashes = {};
