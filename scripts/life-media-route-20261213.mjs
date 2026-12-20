@@ -304,7 +304,7 @@ const scenes = [
   },
   {
     chapter: 'music',
-    image: 'https://i.ytimg.com/vi/2HGMUN2jDwQ/hqdefault.jpg',
+    image: '/assets/recordings/2HGMUN2jDwQ.webp',
     href: 'https://www.youtube.com/watch?v=2HGMUN2jDwQ',
     source: 'PUBLIC VIDEO · 129.7K VIEWS',
     metric: '129,731 views · 07.12.2026',
@@ -1493,6 +1493,10 @@ export async function installLifeMediaRoute(output) {
     'meta-vis-00657':'voice',
     'meta-vis-00659':'now',
     'meta-cafe-20261215':'now',
+    'podcast':'voice',
+    'radio':'voice',
+    'yt-qj6HcVSw8_Q':'music',
+    'yt-sJhjAUaNF20':'music',
     'police-course-distinction-2016':'service',
     'police-patrol-helmet':'service',
     'police-field-duty':'service',
@@ -1544,14 +1548,25 @@ export async function installLifeMediaRoute(output) {
     ru:'Из оригинального архива · открыть источник',
     ar:'من الأرشيف الأصلي · افتح المصدر'
   };
+  // Exact existing public publisher previews, not an open-ended YouTube allowlist.
+  const reviewedRecordingPosters = new Map([
+    ['podcast', ['/assets/recordings/D8E876SaWpI.webp', 'https://www.youtube.com/watch?v=D8E876SaWpI']],
+    ['radio', ['/assets/recordings/KFbjQv243x8.webp', 'https://www.youtube.com/watch?v=KFbjQv243x8']],
+    ['yt-qj6HcVSw8_Q', ['/assets/recordings/qj6HcVSw8_Q-reviewed.jpg', 'https://www.youtube.com/watch?v=qj6HcVSw8_Q']],
+    ['yt-sJhjAUaNF20', ['/assets/recordings/sJhjAUaNF20-reviewed.jpg', 'https://www.youtube.com/watch?v=sJhjAUaNF20']],
+  ]);
+  const isReviewedRecordingPoster = record => {
+    const expected = reviewedRecordingPosters.get(record.id);
+    return !!expected && record.rights === 'external-citation' && record.src === expected[0] && record.source === expected[1];
+  };
   const promotedHashes = new Set();
   for (const record of manifest.records || []) {
     if (!record || !Object.hasOwn(visibleOriginals,record.id) ||
         !['owned','external-citation','cc0'].includes(record.rights) ||
         (!['photo','document'].includes(record.kind) && !(record.kind === 'video' &&
           record.representation === 'original-publication-poster' &&
-          (/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') || (record.id==='meta-cafe-20261215' && record.src==="/assets/meta-original-20261215/cafe-reel-preview.jpg" && record.source==="https://www.instagram.com/reel/DfC5yqqAh_M/")) &&
-          /^https:\/\/www\.(?:instagram|facebook)\.com\//.test(record.source || ''))) ||
+          (isReviewedRecordingPoster(record) || ((/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') || (record.id==='meta-cafe-20261215' && record.src==="/assets/meta-original-20261215/cafe-reel-preview.jpg" && record.source==="https://www.instagram.com/reel/DfC5yqqAh_M/")) &&
+          /^https:\/\/www\.(?:instagram|facebook)\.com\//.test(record.source || ''))))) ||
         !/^\/assets\/[\w/-]+\.(?:webp|jpg|png)$/.test(record.src || '') ||
         !/^https:\/\/[^/]/.test(record.source || '') ||
         !/^[a-f0-9]{64}$/.test(record.sha256 || '') ||
