@@ -1060,6 +1060,8 @@ if (widgetProjection) {
   await installProofDrawers(output,widgetProjection);
 }
 
+await (await import('./install-archive-source-widget.mjs')).installArchiveSourceWidget(output);
+
 const artifactFiles = await walk(output);
 const hashes = {};
 for (const file of artifactFiles) {
