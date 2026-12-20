@@ -17,8 +17,15 @@ test('documentary media is outside the collapsed archive in all four languages',
     const item = {id:'fixture-public',src:'/assets/public.webp',rights:'owned',kind:'photo',caption_en:'Public fixture',sha256:'fixture-hash'};
     const approved = {id:'police-photo',src:'/assets/police.webp',rights:'owned',kind:'photo',source:'https://7ya.io/assets/police.webp',credit:'Personal archive',caption_he:'תצלום משטרה',caption_en:'Police photo',caption_ru:'Фото полиции',caption_ar:'صورة الشرطة',sha256:createHash('sha256').update('approved fixture').digest('hex')};
     const restoredMeta=[['meta-vis-00645','music','https://www.instagram.com/reel/DN05ObZWJzm/'],['meta-vis-00650','now','https://www.instagram.com/p/DXYGb3ZDC5v/'],['meta-vis-00652','music','https://www.instagram.com/reel/DcJpfNAMmm0/']].map(([id,lane,source])=>({id,lane,source,src:'/assets/meta-original-20261211/'+id+'.webp',bytes:'approved original '+id}));
+    const restoredRecordings=[
+      ['podcast','voice','D8E876SaWpI','D8E876SaWpI.webp'],
+      ['radio','voice','KFbjQv243x8','KFbjQv243x8.webp'],
+      ['yt-qj6HcVSw8_Q','music','qj6HcVSw8_Q','qj6HcVSw8_Q-reviewed.jpg'],
+      ['yt-sJhjAUaNF20','music','sJhjAUaNF20','sJhjAUaNF20-reviewed.jpg']
+    ].map(([id,lane,video,file])=>({id,lane,source:'https://www.youtube.com/watch?v='+video,src:'/assets/recordings/'+file,bytes:'reviewed recording fixture '+id}));
+    const restoredPosters=[...restoredMeta,...restoredRecordings];
     await fs.writeFile(path.join(root,'data/public-media.json'),JSON.stringify({records:[
-      ...restoredMeta.map(r=>({...approved,id:r.id,src:r.src,source:r.source,rights:'external-citation',kind:'video',representation:'original-publication-poster',sha256:createHash('sha256').update(r.bytes).digest('hex')})),
+      ...restoredPosters.map(r=>({...approved,id:r.id,src:r.src,source:r.source,rights:'external-citation',kind:'video',representation:'original-publication-poster',sha256:createHash('sha256').update(r.bytes).digest('hex')})),
       approved,
       {...approved,id:'meta-vis-00657',src:'/assets/meta-original-20261211/meta-vis-00657.webp',kind:'video',representation:'original-publication-poster',source:'https://www.instagram.com/reel/Cy9Fhw7Md7o/',sha256:createHash('sha256').update('social poster fixture').digest('hex')},
       {...approved,id:'starton-tv-cover-1',src:'/assets/tv-cover.webp',kind:'document',source:'https://starton.org.il/example-cover.png',sha256:createHash('sha256').update('original cover fixture').digest('hex')},
@@ -50,7 +57,7 @@ test('documentary media is outside the collapsed archive in all four languages',
     await fs.writeFile(path.join(output,'assets/police.webp'),'approved fixture');
     await fs.mkdir(path.join(output,'assets/meta-original-20261211'),{recursive:true});
     await fs.writeFile(path.join(output,'assets/meta-original-20261211/meta-vis-00657.webp'),'social poster fixture');
-    for(const r of restoredMeta)await fs.writeFile(path.join(output,r.src.slice(1)),r.bytes);
+    for(const r of restoredPosters)await fs.writeFile(path.join(output,r.src.slice(1)),r.bytes);
     await fs.writeFile(path.join(output,'assets/tv-cover.webp'),'original cover fixture');
     await fs.writeFile(path.join(output,'assets/public-reception.webp'),'public reception fixture');
     await fs.writeFile(path.join(output,'assets/tampered.webp'),'modified fixture');
@@ -108,7 +115,7 @@ test('documentary media is outside the collapsed archive in all four languages',
       assert.equal((html.match(/src="\/assets\/police\.webp"/g)||[]).length,1);
       assert.ok(!service.includes('/assets/tampered.webp'));
       assert.ok(!html.includes('/assets/withheld.webp'));
-      for(const r of restoredMeta){
+      for(const r of restoredPosters){
         const chapter=html.split('id="life-media-'+r.lane+'"')[1]?.split('</section>')[0];
         assert.ok(chapter?.includes('src="'+r.src+'"')&&chapter.includes('href="'+r.source+'"'),locale+' restored '+r.id);
         assert.equal(html.split('src="'+r.src+'"').length-1,1,locale+' no duplicate '+r.id);
