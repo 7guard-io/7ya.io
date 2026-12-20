@@ -20,7 +20,7 @@ _MASTER_PATH = HERE / "ledger.master.json"
 MASTER = json.loads((_MASTER_PATH if _MASTER_PATH.exists() else HERE / "ledger.json").read_text(encoding="utf-8"))
 LEDGER = dict(MASTER)
 LEDGER["items"] = [i for i in MASTER["items"] if i.get("publication_status") == "APPROVED"]
-LEDGER["withheld_count"] = len(MASTER["items"]) - len(LEDGER["items"])
+LEDGER["withheld_count"] = (len(MASTER["items"]) - len(LEDGER["items"]) if _MASTER_PATH.exists() else MASTER.get("withheld_count", 0) + len(MASTER["items"]) - len(LEDGER["items"]))
 LEDGER.pop("approval", None)
 OUT = HERE
 
@@ -88,7 +88,8 @@ h1{font-size:2rem;letter-spacing:-.4px;margin-bottom:.5rem}
 .stats b{display:block;font-size:1.5rem}
 .stats span{font-size:.8rem;color:#8a978e}
 .empty{background:#151b17;border:1px dashed #33473a;border-radius:.9rem;padding:1.4rem;color:#b9c6bd;font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.skip-to-content{position:absolute;inset-inline-start:1rem;top:-8rem;padding:.6rem;background:#fff;color:#111;z-index:10}.skip-to-content:focus{top:1rem}a:focus-visible{outline:2px solid #7ef0a8;outline-offset:3px}.body dd{overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
 .card{background:#151b17;border:1px solid #232d26;border-radius:.9rem;overflow:hidden}
 .thumb{aspect-ratio:16/9;background:#000}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -99,7 +100,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;font-size:.74rem
 dt{color:#7f8c83} dd{color:#c3cec7}
 a{color:#a8e6c0}
 .ribbon{background:#3a1f12;border:1px solid #6b3a1c;color:#f0c39a;border-radius:.6rem;padding:.6rem .9rem;font-size:.85rem;margin-bottom:1.4rem}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}}
 """
 
@@ -131,7 +132,7 @@ def langbar(current, prefix=""):
         href = f"{prefix}index.html" if code == "he" else f"{prefix}{code}.html"
         cur = ' aria-current="page"' if code == current else ""
         out.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{cur}>{name}</a>')
-    return '<nav class="langs" aria-label="Language">' + "".join(out) + "</nav>"
+    return '<nav class="langs" aria-label="' + I18N[current]["langs"] + '">' + "".join(out) + "</nav>"
 
 
 def page(lang, body_html, noindex=False, prefix=""):
@@ -148,10 +149,9 @@ def page(lang, body_html, noindex=False, prefix=""):
 <title>{L['title']}</title>
 <meta name="description" content="{L['sub'][:150]}">
 {meta}{alts}
-<link rel="stylesheet" href="/styles/a11y-20261218.css">
 <style>{CSS}</style>
 </head><body>
-<a class="skip-to-content" href="#main">skip</a>
+<a class="skip-to-content" href="#main">{ {"he":"דילוג לתוכן","en":"Skip to content","ru":"Перейти к содержанию","ar":"انتقل إلى المحتوى"}[lang] }</a>
 <main id="main" class="wrap">{body_html}</main>
 </body></html>"""
 
@@ -165,8 +165,8 @@ def build():
         L = I18N[lang]
         body = langbar(lang, "") + f"""<div class="kick">7YA · MEDIA ARCHIVE</div>
 <h1>{L['h1']}</h1><p class="sub">{L['sub']}</p>
-<div class="stats"><div><b>{len(approved)}</b><span>{L['approved']}</span></div><div><b>{len(review)}</b><span>{L['review']}</span></div></div>"""
-        body += ("".join(card(i, lang) for i in approved) if approved
+<div class="stats"><div><b>{len(approved)}</b><span>{L['approved']}</span></div><div><b>{LEDGER['withheld_count']}</b><span>{L['review']}</span></div></div>"""
+        body += ('<div class="grid">' + "".join(card(i, lang) for i in approved) + '</div>' if approved
                  else f'<p class="empty">{L["empty"]}</p>')
         name = "index.html" if lang == "he" else f"{lang}.html"
         (OUT / name).write_text(page(lang, body), encoding="utf-8")
