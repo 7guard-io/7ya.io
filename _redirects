@@ -52,3 +52,22 @@
 /ar/lectures/ /ar/speaker/ 301
 /ar/profiles /ar/links/ 301
 /ar/profiles/ /ar/links/ 301
+
+# 7ya.io Cloudflare Pages redirects — /worlds/ gate
+/worlds /worlds/index.html 200
+/worlds/ /worlds/index.html 200
+/en/worlds /en/worlds/index.html 200
+/en/worlds/ /en/worlds/index.html 200
+/ru/worlds /ru/worlds/index.html 200
+/ru/worlds/ /ru/worlds/index.html 200
+/ar/worlds /ar/worlds/index.html 200
+/ar/worlds/ /ar/worlds/index.html 200
+/worlds/he /worlds/ 301
+/worlds/he/ /worlds/ 301
+/worlds/en /en/worlds/ 301
+/worlds/en/ /en/worlds/ 301
+/worlds/ru /ru/worlds/ 301
+/worlds/ru/ /ru/worlds/ 301
+/worlds/ar /ar/worlds/ 301
+/worlds/ar/ /ar/worlds/ 301
+

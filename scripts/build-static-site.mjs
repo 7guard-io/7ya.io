@@ -998,6 +998,10 @@ for(const locale of ['he','en','ru','ar']){
 }
 console.log('VISIBLE_EDITORIAL: '+visualVerified.size+' canonical owned assets + 2 public document excerpts + 7 reviewed video sources; '+visualPlacements+' localized placements. No new archive records.');
 
+const { installWorldsGate } = await import('./worlds-gate-20261220.mjs');
+await installWorldsGate(output);
+console.log('WORLDS_GATE: PASS (4 static locales: /worlds/, /en/worlds/, /ru/worlds/, /ar/worlds/)');
+
 const artifactFiles = await walk(output);
 const hashes = {};
 for (const file of artifactFiles) {
