@@ -46,90 +46,6 @@
    "approved_at": "2026-12-20T14:35+02:00"
   },
   {
-   "video_id": "CePpWZoxpw4",
-   "title": "#7YA🥷 | Igor Vepretski | Born  07.07.1990 🧿",
-   "source_url": "https://www.youtube.com/watch?v=CePpWZoxpw4",
-   "thumbnail_local": "/assets/media-wall/CePpWZoxpw4.jpg",
-   "thumbnail_variant": "maxresdefault",
-   "native_size": "1280x720",
-   "native_aspect": 1.778,
-   "fit": "cover",
-   "sha256_served": "408d991b48a9587a910c94e3483c3942c89fa4d6144fa466d5439202f5bf8884",
-   "sha256_revalidated_at": "2026-12-20T14:40+02:00",
-   "origin_type": "LIVE_ACTION_FRAME",
-   "overlay_density": "TEXT_OVERLAY",
-   "verification_status": "CHANNEL_ASSET_UNAUDITED",
-   "publication_status": "REVIEW",
-   "privacy_review": "REVIEW_CROWD",
-   "privacy_note": "קהל ברקע מול מבנה 7YA; ייתכנו אנשים מזוהים",
-   "rights_status": "OWNER_CHANNEL",
-   "rights_note": "פריים מהערוץ, אך יש לבדוק זכויות על רקע ההופעה",
-   "owner_attestation": "PENDING",
-   "capture_date": null,
-   "c2pa_manifest": "PENDING",
-   "channel_owner_check": "CHANNEL_LEDGER_ONLY: ingested from @Igor.vepretski channel ledger; no cryptographic owner proof",
-   "published_at": "2026-04-21T04:10:34+00:00",
-   "views": 27,
-   "views_measured_at": "2026-09-19",
-   "type": "video"
-  },
-  {
-   "video_id": "fxFAUrb1h0M",
-   "title": "#7ya🥷 | Igor 🇺🇦 Vepretski Story 🐦‍🔥🇮🇱| what’s your story 🧿",
-   "source_url": "https://www.youtube.com/watch?v=fxFAUrb1h0M",
-   "thumbnail_local": "/assets/media-wall/fxFAUrb1h0M.jpg",
-   "thumbnail_variant": "maxresdefault",
-   "native_size": "1280x720",
-   "native_aspect": 1.778,
-   "fit": "cover",
-   "sha256_served": "ab4d0f468df4bb2ad8485f7f718a328a013e285a030d02fea743ee609a312a82",
-   "sha256_revalidated_at": "2026-12-20T14:40+02:00",
-   "origin_type": "LIVE_ACTION_FRAME",
-   "overlay_density": "HEAVY_TEXT_OR_UI",
-   "verification_status": "CHANNEL_ASSET_UNAUDITED",
-   "publication_status": "REVIEW",
-   "privacy_review": "REVIEW_CROWD",
-   "privacy_note": "רקע הופעה עם קהל; ייתכנו אנשים מזוהים",
-   "rights_status": "OWNER_CHANNEL",
-   "rights_note": "פריים מהערוץ; הרקע עלול לכלול נכסי צד שלישי",
-   "owner_attestation": "PENDING",
-   "capture_date": null,
-   "c2pa_manifest": "PENDING",
-   "channel_owner_check": "CHANNEL_LEDGER_ONLY: ingested from @Igor.vepretski channel ledger; no cryptographic owner proof",
-   "published_at": "2026-04-21T03:06:05+00:00",
-   "views": 99,
-   "views_measured_at": "2026-09-19",
-   "type": "video"
-  },
-  {
-   "video_id": "dhIiamSyKZk",
-   "title": "#7yA🥷 @Igor.vepretski @nawan1379",
-   "source_url": "https://www.youtube.com/shorts/dhIiamSyKZk",
-   "thumbnail_local": "/assets/media-wall/dhIiamSyKZk.jpg",
-   "thumbnail_variant": "maxresdefault",
-   "native_size": "842x720",
-   "native_aspect": 1.169,
-   "fit": "contain",
-   "sha256_served": "d97e9042c81182e42b9542a984ed5932424dd7c5400db106969b7b01f86d474d",
-   "sha256_revalidated_at": "2026-12-20T14:40+02:00",
-   "origin_type": "SLIDE_OR_SCREEN",
-   "overlay_density": "HEAVY_TEXT_OR_UI",
-   "verification_status": "VERIFY_BEFORE_PUBLISHING",
-   "publication_status": "REVIEW",
-   "privacy_review": "REVIEW_SCREEN",
-   "privacy_note": "הקלטת מסך של נגן וידאו; הפנים בפינה אינן בהכרח של הבעלים",
-   "rights_status": "LIKELY_THIRD_PARTY",
-   "rights_note": "הקלטת מסך של תוכן חיצוני, כולל מוזיקה; דורש בדיקת זכויות",
-   "owner_attestation": "PENDING",
-   "capture_date": null,
-   "c2pa_manifest": "PENDING",
-   "channel_owner_check": "CHANNEL_LEDGER_ONLY: ingested from @Igor.vepretski channel ledger; no cryptographic owner proof",
-   "published_at": "2026-06-06T09:51:27+00:00",
-   "views": 16,
-   "views_measured_at": "2026-09-19",
-   "type": "short"
-  },
-  {
    "video_id": "0FkaYVFAJMc",
    "title": "Igor Vepretski | #7yA🥷",
    "source_url": "https://www.youtube.com/watch?v=0FkaYVFAJMc",
@@ -188,24 +104,5 @@
    "approved_at": "2026-12-20T14:35+02:00"
   }
  ],
- "approval": {
-  "approved_by": "Igor",
-  "message": "מאשר פריסה",
-  "at": "2026-12-20T14:28+02:00",
-  "approved": [
-   "0FkaYVFAJMc",
-   "48_J4aqD9jQ",
-   "8G1xZJyXOME"
-  ],
-  "held": [
-   "CePpWZoxpw4",
-   "fxFAurb1h0M",
-   "dhIiamSyKZk"
-  ],
-  "hold_reasons": {
-   "CePpWZoxpw4": "קהל ברקע, ייתכנו אנשים מזוהים",
-   "fxFAurb1h0M": "קהל ברקע ועלול לכלול נכסי צד שלישי",
-   "dhIiamSyKZk": "הקלטת מסך של תוכן חיצוני כולל מוזיקה"
-  }
- }
+ "withheld_count": 3
 }
