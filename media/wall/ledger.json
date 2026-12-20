@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-12-20T14:40+02:00",
- "stage": "REVIEW_ONLY",
+ "stage": "APPROVED_SUBSET",
  "source": "YouTube channel ledger @Igor.vepretski",
  "gate": "publication_status APPROVED required for public build; enforced in build.py",
  "revalidated": {
@@ -30,19 +30,20 @@
    "origin_type": "LIVE_ACTION_FRAME",
    "overlay_density": "CLEAN",
    "verification_status": "CHANNEL_ASSET_UNAUDITED",
-   "publication_status": "REVIEW",
+   "publication_status": "APPROVED",
    "privacy_review": "CLEAR_SELF_ONLY",
    "privacy_note": "יוצר הערוץ מדבר למצלמה, אין צד שלישי מזוהה",
    "rights_status": "OWNER_CHANNEL",
    "rights_note": "פריים מתוך סרטון של הערוץ",
-   "owner_attestation": "PENDING",
+   "owner_attestation": "OWNER_APPROVED_2026-12-20",
    "capture_date": null,
    "c2pa_manifest": "PENDING",
    "channel_owner_check": "CHANNEL_LEDGER_ONLY: ingested from @Igor.vepretski channel ledger; no cryptographic owner proof",
    "published_at": "2026-05-02T20:05:53+00:00",
    "views": 1241,
    "views_measured_at": "2026-09-19",
-   "type": "short"
+   "type": "short",
+   "approved_at": "2026-12-20T14:35+02:00"
   },
   {
    "video_id": "CePpWZoxpw4",
@@ -142,19 +143,20 @@
    "origin_type": "ANIMATION_OR_RENDER",
    "overlay_density": "CLEAN",
    "verification_status": "VERIFY_BEFORE_PUBLISHING",
-   "publication_status": "REVIEW",
+   "publication_status": "APPROVED",
    "privacy_review": "CLEAR_NO_PERSON",
    "privacy_note": "צללית בלבד, אין פנים מזוהות",
    "rights_status": "OWNER_CHANNEL",
    "rights_note": "אנימציה מתוך הסרטון; מקור היצירה טרם אומת",
-   "owner_attestation": "PENDING",
+   "owner_attestation": "OWNER_APPROVED_2026-12-20",
    "capture_date": null,
    "c2pa_manifest": "PENDING",
    "channel_owner_check": "CHANNEL_LEDGER_ONLY: ingested from @Igor.vepretski channel ledger; no cryptographic owner proof",
    "published_at": "2026-04-23T18:37:23+00:00",
    "views": 16,
    "views_measured_at": "2026-09-19",
-   "type": "video"
+   "type": "video",
+   "approved_at": "2026-12-20T14:35+02:00"
   },
   {
    "video_id": "48_J4aqD9jQ",
@@ -170,19 +172,40 @@
    "origin_type": "INFOGRAPHIC_DIAGRAM",
    "overlay_density": "TEXT_OVERLAY",
    "verification_status": "CHANNEL_ASSET_UNAUDITED",
-   "publication_status": "REVIEW",
+   "publication_status": "APPROVED",
    "privacy_review": "CLEAR_NO_PERSON",
    "privacy_note": "תרשים בלבד, אין דמות אדם",
    "rights_status": "OWNER_CHANNEL",
    "rights_note": "תרשים מקורי; מקור הרכיבים טרם אומת",
-   "owner_attestation": "PENDING",
+   "owner_attestation": "OWNER_APPROVED_2026-12-20",
    "capture_date": null,
    "c2pa_manifest": "PENDING",
    "channel_owner_check": "CHANNEL_LEDGER_ONLY: ingested from @Igor.vepretski channel ledger; no cryptographic owner proof",
    "published_at": "2026-04-23T18:06:43+00:00",
    "views": 7,
    "views_measured_at": "2026-09-19",
-   "type": "video"
+   "type": "video",
+   "approved_at": "2026-12-20T14:35+02:00"
   }
- ]
+ ],
+ "approval": {
+  "approved_by": "Igor",
+  "message": "מאשר פריסה",
+  "at": "2026-12-20T14:28+02:00",
+  "approved": [
+   "0FkaYVFAJMc",
+   "48_J4aqD9jQ",
+   "8G1xZJyXOME"
+  ],
+  "held": [
+   "CePpWZoxpw4",
+   "fxFAurb1h0M",
+   "dhIiamSyKZk"
+  ],
+  "hold_reasons": {
+   "CePpWZoxpw4": "קהל ברקע, ייתכנו אנשים מזוהים",
+   "fxFAurb1h0M": "קהל ברקע ועלול לכלול נכסי צד שלישי",
+   "dhIiamSyKZk": "הקלטת מסך של תוכן חיצוני כולל מוזיקה"
+  }
+ }
 }
