@@ -891,6 +891,61 @@ for(const locale of ['','en','ru','ar']){
 }
 
 
+
+// Visual-first: original public archive only; no new media copies or claims.
+const visualCovers=["chicago-downtown-balustrade-2011","studio-podcast-conversation-2024","studio-headphones-laugh-purple","legacy-lecture-presentation","starton-3space-hub-vision-card","creator-visibility-95-days-milestone","7ya-official-catalog-concept"];
+const visualWorlds={"journey":["us-years-candid-portrait","holon-park-lagoon-twilight","jerusalem-police-heritage-museum"],"media":["legacy-radio-studio-conversation","legacy-dfine-studio-conversation","studio-podcast-conversation-2024"],"music":["studio-headphones-laugh-purple","black-infinity-studio-daw","igor-studio-blue-glow-night"],"research":["legacy-lecture-presentation"],"starton":["starton-3space-hub-vision-card","legacy-starton-working-portrait","microsoft-for-startups-tel-aviv"],"influence":["creator-visibility-95-days-milestone","creator-visibility-161-days-milestone"],"create":["7ya-official-catalog-concept","studio-daw-arrangement-night","legacy-creative-collaboration"]};
+const visualTitles={"he":["תחנות בדרך","מאחורי המיקרופון","מתוך האולפן","ידע במפגש עם אנשים","מהחזון לעבודה","תיעוד נוכחות ציבורית","מתוך תהליך היצירה","מהארכיון האישי","פתיחת תמונת הארכיון"],"en":["Moments along the way","Behind the microphone","Inside the studio","Knowledge in conversation","From vision to work","Documented public visibility","Inside the creative process","From the personal archive","Open archive image"],"ru":["Моменты пути","За микрофоном","В студии","Знания в диалоге","От замысла к работе","Документированная публичная активность","В процессе творчества","Из личного архива","Открыть архивное фото"],"ar":["محطات على الطريق","خلف الميكروفون","من داخل الاستوديو","المعرفة في الحوار","من الرؤية إلى العمل","توثيق الحضور العام","من داخل عملية الإبداع","من الأرشيف الشخصي","فتح صورة الأرشيف"]};
+const visualCss="\n/* Visual-first presentation of the existing public archive. */\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:clamp(9px,1.5vw,20px)!important;width:min(1320px,calc(100% - 24px))!important;max-width:none!important;margin:clamp(16px,3vw,40px) auto!important;padding:0!important;border:0!important;background:transparent!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:nth-child(n){grid-column:span 3;display:flex!important;align-items:start!important;min-width:0;padding:0 0 14px!important;border:1px solid #57524e!important;border-radius:8px!important;background:#19191b!important;color:#f6f1e8!important;overflow:hidden}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:first-child{grid-column:span 6}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:nth-child(n) img{display:block;width:100%!important;height:auto!important;aspect-ratio:4/3!important;max-height:none!important;object-fit:contain!important;background:#101012!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:first-child img{aspect-ratio:16/9!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a small{color:#ebba79!important;padding:10px 12px 0!important}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a span{color:#f6f1e8!important;font-size:clamp(1rem,1.75vw,1.55rem)!important;line-height:1.25!important;padding:4px 12px!important;overflow-wrap:anywhere}\nhtml[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:focus-visible,.visual-editorial-frame a:focus-visible{outline:3px solid #d69c59!important;outline-offset:3px}\n.visual-editorial{--visual-accent:#e1b582;--visual-paper:#191817;--visual-ink:#fff4e4;box-sizing:border-box!important;width:min(1180px,calc(100% - 28px))!important;max-width:1180px!important;margin:clamp(20px,4vw,50px) auto!important;padding:clamp(16px,3.5vw,40px)!important;border:1px solid var(--visual-accent);border-radius:10px;background:var(--visual-paper)!important;color:var(--visual-ink)!important;min-width:0}\n.visual-editorial[data-visual-world=\"media\"]{--visual-accent:#ffb18d;--visual-paper:#181922}\n.visual-editorial[data-visual-world=\"music\"]{--visual-accent:#d2b1ff;--visual-paper:#21182c}\n.visual-editorial[data-visual-world=\"research\"]{--visual-accent:#a3d9e0;--visual-paper:#14282d}\n.visual-editorial[data-visual-world=\"starton\"]{--visual-accent:#b6dfbc;--visual-paper:#142c25}\n.visual-editorial[data-visual-world=\"influence\"]{--visual-accent:#ffb7d3;--visual-paper:#2f1925}\n.visual-editorial[data-visual-world=\"create\"]{--visual-accent:#c4b6ff;--visual-paper:#211d3b}\n.visual-editorial>header{margin:0 0 20px!important;padding:0!important;min-width:0}\n.visual-editorial>header p{margin:0 0 8px!important;color:var(--visual-accent)!important;font:650 .85rem/1.4 system-ui,sans-serif}\n.visual-editorial>header h2{margin:0!important;color:var(--visual-ink)!important;font:750 clamp(1.65rem,4vw,3.3rem)/1.14 system-ui,sans-serif!important;letter-spacing:normal!important}\n.visual-editorial-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);align-items:start;min-width:0}\n.visual-editorial-grid[data-frame-count=\"3\"]{grid-template-columns:repeat(3,minmax(0,1fr))}\n.visual-editorial-grid[data-frame-count=\"1\"]{grid-template-columns:minmax(0,1fr)}\n.visual-editorial-frame{margin:0!important;min-width:0;max-width:none!important;border-block-end:1px solid var(--visual-accent)}\n.visual-editorial-frame a{display:block;min-width:0;background:#101012;border-radius:5px;overflow:hidden}\n.visual-editorial-frame img{display:block!important;width:100%!important;height:auto!important;max-height:420px!important;aspect-ratio:4/3;object-fit:contain!important;filter:none!important}\n.visual-editorial-frame figcaption{padding:12px 2px 16px;color:var(--visual-ink)!important;font:500 clamp(.9rem,1.2vw,1.07rem)/1.5 system-ui,sans-serif;overflow-wrap:anywhere}\n@media(max-width:680px){html[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual]{grid-template-columns:repeat(2,minmax(0,1fr))!important}html[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:nth-child(n){grid-column:span 1}html[data-seven-world=\"home\"] body.home-page .seven-worlds[data-worlds-visual] a:first-child{grid-column:1/-1}.visual-editorial-grid[data-frame-count=\"3\"]{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-editorial-grid[data-frame-count=\"3\"] .visual-editorial-frame:first-child{grid-column:1/-1}.visual-editorial{padding:14px!important}.visual-editorial-frame figcaption{font-size:.86rem}}\n@media(prefers-reduced-motion:reduce){.visual-editorial *,html[data-seven-world=\"home\"] .seven-worlds[data-worlds-visual] *{animation:none!important;transition:none!important}}\n";
+
+const visualRegistry=JSON.parse(await fs.readFile(path.join(root,'data','public-media.json'),'utf8')).records;
+const visualById=new Map(visualRegistry.map(row=>[row.id,row]));
+const visualVerified=new Map();
+const visualEsc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+for(const id of new Set([...visualCovers,...Object.values(visualWorlds).flat()])){
+ const row=visualById.get(id);
+ if(!row||row.rights!=='owned'||row.kind!=='photo'||!['original-photo','original-archive-photograph'].includes(row.representation)||!/^[a-f0-9]{64}$/i.test(row.sha256||'')||!/^\/assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(row.src||'')||row.src.split('/').includes('..')||!Number.isInteger(row.width)||row.width<1||!Number.isInteger(row.height)||row.height<1||!['he','en','ru','ar'].every(l=>typeof row['caption_'+l]==='string'&&row['caption_'+l].trim()))throw Error('Visual editorial registry gate: '+id);
+ const bytes=await fs.readFile(path.join(output,row.src.slice(1)));
+ if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.sha256.toLowerCase())throw Error('Visual editorial hash mismatch: '+id);
+ visualVerified.set(id,row);
+}
+await fs.writeFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),visualCss,'utf8');
+let visualPlacements=0;
+for(const locale of ['he','en','ru','ar']){
+ const prefix=locale==='he'?'':locale+'/';
+ const t=visualTitles[locale];
+ for(const world of ['',...Object.keys(visualWorlds)]){
+  const file=path.join(output,prefix,world,'index.html');
+  let html=await fs.readFile(file,'utf8');
+  if(!world){
+   const nav=html.match(/<nav class="seven-worlds"[^>]*data-worlds-visual[^>]*>[\s\S]*?<\/nav>/);
+   if(!nav)throw Error('Visual editorial homepage index missing: '+locale);
+   let i=0;
+   const next=nav[0].replace(/<img\b[^>]*>/g,()=>{
+    const row=visualVerified.get(visualCovers[i++]);
+    if(!row)throw Error('Unexpected editorial cover count: '+locale);
+    return '<img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="" loading="lazy" decoding="async">';
+   });
+   if(i!==7)throw Error('Expected seven editorial covers: '+locale);
+   html=html.replace(nav[0],()=>next);visualPlacements+=i;
+  }else{
+   const rows=visualWorlds[world].map(id=>visualVerified.get(id));
+   const cards=rows.map(row=>'<figure class="visual-editorial-frame" data-visual-record="'+visualEsc(row.id)+'"><a href="'+visualEsc(row.src)+'" aria-label="'+visualEsc(t[8]+': '+row['caption_'+locale])+'"><img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="'+visualEsc(row['caption_'+locale])+'" loading="lazy" decoding="async"></a><figcaption>'+visualEsc(row['caption_'+locale])+'</figcaption></figure>').join('');
+   const panel='<aside class="visual-editorial" data-visual-world="'+world+'" aria-labelledby="visual-editorial-title"><header><p>'+visualEsc(t[7])+'</p><h2 id="visual-editorial-title">'+visualEsc(t[Object.keys(visualWorlds).indexOf(world)])+'</h2></header><div class="visual-editorial-grid" data-frame-count="'+rows.length+'">'+cards+'</div></aside>';
+   const main=html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
+   if(!main||html.includes('id="visual-editorial-title"'))throw Error('Visual editorial route shell: '+locale+'/'+world);
+   const body=main[2],hero=topLevelChildren(body).find(x=>/^<(?:section|header|div|article)\b/i.test(x.opening));
+   if(!hero)throw Error('Visual editorial first section missing: '+locale+'/'+world);
+   const revised=body.slice(0,hero.end)+'\n'+panel+'\n'+body.slice(hero.end);
+   html=html.replace(main[0],()=>main[1]+revised+main[3]);visualPlacements+=rows.length;
+  }
+  if(!html.includes('</head>'))throw Error('Visual editorial head missing: '+locale+'/'+world);
+  html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visual-editorial-20261220.css?v=1">\n</head>');
+  await fs.writeFile(file,html,'utf8');
+ }
+}
+console.log('VISIBLE_EDITORIAL: '+visualVerified.size+' canonical owned assets; '+visualPlacements+' localized placements. No new archive records.');
+
 const artifactFiles = await walk(output);
 const hashes = {};
 for (const file of artifactFiles) {
