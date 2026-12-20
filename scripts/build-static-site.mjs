@@ -900,16 +900,17 @@ const visualCss="\n/* Visual-first presentation of the existing public archive. 
 
 const visualRegistry=JSON.parse(await fs.readFile(path.join(root,'data','public-media.json'),'utf8')).records;
 const visualById=new Map(visualRegistry.map(row=>[row.id,row]));
+const visualPremiereId='igor-studio-blazer-portrait-20261001';
 const visualVerified=new Map();
 const visualEsc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-for(const id of new Set([...visualCovers,...Object.values(visualWorlds).flat()])){
+for(const id of new Set([visualPremiereId,...visualCovers,...Object.values(visualWorlds).flat()])){
  const row=visualById.get(id);
  if(!row||row.rights!=='owned'||row.kind!=='photo'||!['original-photo','original-archive-photograph'].includes(row.representation)||!/^[a-f0-9]{64}$/i.test(row.sha256||'')||!/^\/assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(row.src||'')||row.src.split('/').includes('..')||!Number.isInteger(row.width)||row.width<1||!Number.isInteger(row.height)||row.height<1||!['he','en','ru','ar'].every(l=>typeof row['caption_'+l]==='string'&&row['caption_'+l].trim()))throw Error('Visual editorial registry gate: '+id);
  const bytes=await fs.readFile(path.join(output,row.src.slice(1)));
  if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.sha256.toLowerCase())throw Error('Visual editorial hash mismatch: '+id);
  visualVerified.set(id,row);
 }
-await fs.writeFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),visualCss,'utf8');
+await fs.writeFile(path.join(output,'styles','7ya-visual-editorial-20261220.css'),visualCss+"\n/* Put an authentic portrait and the broadcast in the opening, before navigation. */\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:stretch;gap:10px;padding:clamp(10px,2vw,24px);background:#131316;min-width:0}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;max-width:none!important;width:100%!important;margin:0!important;border:1px solid #626068!important;border-radius:8px!important;overflow:hidden!important;text-decoration:none;background:#212126!important;color:#faf4ea!important}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a>img{display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important;max-height:none!important;background:#111114!important}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a>span{display:flex!important;flex:1;flex-direction:column;justify-content:center;gap:3px;position:static!important;min-width:0;padding:12px!important;background:#212126!important;color:#faf4ea!important;font-size:clamp(.85rem,1.25vw,1.15rem)!important;overflow-wrap:anywhere}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-portrait small{display:block;color:#e9bb8b!important;font-size:.78rem;font-weight:500;line-height:1.45}\nhtml[data-ya-motion] body.home-page #home .visual-premiere-pair>a:focus-visible{outline:3px solid #ffad70!important;outline-offset:3px}\nhtml[data-ya-motion] body.home-page #home .iv-frames{margin-block-end:12px!important}\nhtml[data-ya-motion] body.home-page #home .visitor-action-nav.exhibit a:nth-child(n) img{object-fit:contain!important}\n@media(max-width:760px){html[data-ya-motion] body.home-page #home .visual-premiere-pair{padding:10px;gap:8px}html[data-ya-motion] body.home-page #home .visual-premiere-pair>a>span{padding:9px!important;font-size:.87rem!important}html[data-ya-motion] body.home-page #home .iv-intro{padding:16px!important;gap:8px!important}html[data-ya-motion] body.home-page #home .motion-tagline{font-size:clamp(1.65rem,7vw,2.6rem)!important}html[data-ya-motion] body.home-page #home .motion-credentials{gap:4px!important}}\n",'utf8');
 let visualPlacements=0;
 for(const locale of ['he','en','ru','ar']){
  const prefix=locale==='he'?'':locale+'/';
@@ -928,6 +929,27 @@ for(const locale of ['he','en','ru','ar']){
    });
    if(i!==7)throw Error('Expected seven editorial covers: '+locale);
    html=html.replace(nav[0],()=>next);visualPlacements+=i;
+   // The hero discovery exhibit is the visible world index. The secondary index
+   // can be grouped by the existing discovery runtime; update both consistently.
+   const exhibit=html.match(/<nav class="visitor-action-nav exhibit"[^>]*>[\s\S]*?<\/nav>/);
+   const frames=html.match(/<div class="iv-frames"[^>]*>[\s\S]*?<\/div>/);
+   const feature=html.match(/<a class="iv-feature"[^>]*>[\s\S]*?<\/a>/);
+   if(!exhibit||!frames||!feature)throw Error('Original first-fold anchors missing: '+locale);
+   let exhibitIndex=0;
+   const revisedExhibit=exhibit[0].replace(/<img\b[^>]*>/g,()=>{
+    const row=visualVerified.get(visualCovers[exhibitIndex++]);
+    if(!row)throw Error('Unexpected primary exhibit cover: '+locale);
+    return '<img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="" loading="lazy" decoding="async">';
+   });
+   if(exhibitIndex!==7)throw Error('Expected seven primary exhibit covers: '+locale);
+   html=html.replace(exhibit[0],'').replace(frames[0],()=>frames[0]+'\n'+revisedExhibit);
+   const portrait=visualVerified.get(visualPremiereId);
+   if(portrait.source!=='https://www.instagram.com/p/Dd89AvxDCD2/')throw Error('Portrait source changed');
+   const portraitLabels={he:['דיוקן מהארכיון','לפרסום המקורי באינסטגרם'],en:['Archive portrait','Original Instagram post'],ru:['Архивный портрет','Оригинальная публикация в Instagram'],ar:['صورة من الأرشيف','المنشور الأصلي على إنستغرام']}[locale];
+   const portraitCard='<a class="visual-premiere-portrait" data-visual-record="'+visualEsc(portrait.id)+'" href="'+visualEsc(portrait.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+visualEsc(portrait.src)+'" width="'+portrait.width+'" height="'+portrait.height+'" alt="'+visualEsc(portrait['caption_'+locale])+'" decoding="async" fetchpriority="high"><span><strong>'+visualEsc(portraitLabels[0])+'</strong><small>'+visualEsc(portraitLabels[1])+' ↗</small></span></a>';
+   html=html.replace(feature[0],()=>'<div class="visual-premiere-pair">'+portraitCard+feature[0]+'</div>');
+   visualPlacements+=exhibitIndex+1;
+
   }else{
    const rows=visualWorlds[world].map(id=>visualVerified.get(id));
    const cards=rows.map(row=>'<figure class="visual-editorial-frame" data-visual-record="'+visualEsc(row.id)+'"><a href="'+visualEsc(row.src)+'" aria-label="'+visualEsc(t[8]+': '+row['caption_'+locale])+'"><img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="'+visualEsc(row['caption_'+locale])+'" loading="lazy" decoding="async"></a><figcaption>'+visualEsc(row['caption_'+locale])+'</figcaption></figure>').join('');
