@@ -100,7 +100,7 @@ function card(row,l,c,visual=false){
   const player=visual?playerFor(row.url):null;
   const relation=row.owned?c.owned:row.affiliated?'StartOn':row.external?c.external:c.unknown;
   const sourceLabel=!player&&row.platform==='Facebook'?({he:'פתיחה בפייסבוק ↗',en:'Open on Facebook ↗',ru:'Открыть в Facebook ↗',ar:'افتح على فيسبوك ↗'})[l]:c.source;
-  const title=row.id==='facebook-mial-hohavim'?'תחילת השבוע הגננת מתקשרת':(row.title||row.id);
+  const title=row.id==='facebook-preschool-story-hohavim'?'תחילת השבוע הגננת מתקשרת':(row.title||row.id);
   const loadPost=({he:'הצגת הפוסט באתר',en:'Show post here',ru:'Открыть публикацию здесь',ar:'اعرض المنشور هنا'})[l];
   const playLabel=player?.social?loadPost+' · '+row.platform:c.play;
   const media=player?'<div class="ya-media'+(player.social?' ya-social-on-demand':player.audio?' ya-audio':!player.image?' ya-vertical':'')+'">'+(player.image?'<img src="'+esc(player.image)+'" alt="'+esc(c.play)+'" loading="lazy" decoding="async">':'')+'<button type="button" data-ya-play="'+esc(player.url)+'" data-ya-label="'+esc(playLabel)+'"><span>'+(player.social?'↗ ':'▶ ')+esc(playLabel)+'</span></button></div>':'';
@@ -132,7 +132,7 @@ export function buildAtlas(social,master,l='he',snapshots=[],additional=[],appro
     .map(r=>s.find(item=>item.id===r.id)).filter(r=>r&&playerFor(r.url)).slice(0,3);
   // One editorial sequence: life, public reaction, music and documented publications.
   // Mix original and externally distributed sources without treating platform counters as a ranking.
-  const selected=['instagram-pinned-20251024','facebook-fatherhood-statusim','instagram-russian-identity-statusim','facebook-mial-hohavim','instagram-grandmother-scam-statusim','facebook-owned-video-715032976227492','instagram-fatherhood-statusim-20230220','instagram-pinned-20250104','instagram-abba-rusi-20251114','facebook-hazinor-legacy-hit'];
+  const selected=['instagram-pinned-20251024','facebook-fatherhood-statusim','instagram-russian-identity-statusim','facebook-preschool-story-hohavim','instagram-grandmother-scam-statusim','facebook-owned-video-715032976227492','instagram-fatherhood-statusim-20230220','instagram-pinned-20250104','instagram-abba-rusi-20251114','facebook-hazinor-legacy-hit'];
   const moments=selected.map(id=>s.find(r=>r.id===id)).filter(Boolean);
   const candidates=[...feature.slice(0,1),...moments.slice(0,2),...feature.slice(1,2),...moments.slice(2,4),...impact.slice(0,1),...moments.slice(4,6),...feature.slice(2,3),...moments.slice(6),...impact.slice(1),...feature.slice(3)];
   const seen=new Set();
