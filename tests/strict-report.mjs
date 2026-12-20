@@ -1,0 +1,11 @@
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+const schema = JSON.parse(readFileSync("schemas/7ya-widget-manifest.schema.json","utf8"));
+const msgs = [];
+const logger = { log: (...a) => msgs.push(a.join(" ")), error: (...a) => msgs.push(a.join(" ")), warn: (...a) => msgs.push(a.join(" ")) };
+const ajv = new Ajv2020({ allErrors: true, strict: "log", logger });
+addFormats(ajv);
+ajv.compile(schema);
+console.log("strict complaints:", msgs.length);
+for (const m of msgs) console.log(" -", m.replace(/^strict mode: /,""));
