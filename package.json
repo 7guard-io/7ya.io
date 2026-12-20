@@ -58,7 +58,7 @@
     "test:publication-atlas": "node --test scripts/test-publication-atlas.mjs",
     "test:media-integrity": "node scripts/test-media-integrity.mjs",
     "verify:embeds": "node scripts/verify-embeds.mjs",
-    "test:public-registry": "node --test scripts/test-public-registry-output.mjs",
+    "test:public-registry": "node --test scripts/test-public-registry-output.mjs scripts/test-media-wall-public-gate.mjs",
     "test:community": "node --test scripts/test-telegram-community-audit.mjs scripts/test-telegram-community-webhook.mjs",
     "test:professional-dossier": "node --test scripts/test-professional-dossier-20261213.mjs",
     "test:meta-refresh": "node --test scripts/test-metricool-meta-intake.mjs scripts/test-metricool-meta-refresh.mjs",

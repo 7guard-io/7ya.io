@@ -1,4 +1,6 @@
 import fs from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import {isPubliclyExposable, allowedMetrics} from './public-projection-policy.mjs';
 
@@ -12,6 +14,32 @@ export function shouldCopyPublicSource(root,source){
   const absolute=path.resolve(source);
   // Only visually reviewed, owner-cleared derivatives may enter the public US archive.
   const relative=path.relative(root,absolute).split(path.sep).join('/');
+  // Media wall review pages, source ledger and build script must never be served.
+  if (relative === 'media/wall' || relative === 'assets/media-wall') return true;
+  if (relative.startsWith('media/wall/') || relative.startsWith('assets/media-wall/')) {
+    const ledger = JSON.parse(readFileSync(path.join(root,'media/wall/ledger.json'),'utf8'));
+    const approved = ledger.items.filter(item => item.publication_status === 'APPROVED' &&
+      ['CLEAR_SELF_ONLY','CLEAR_NO_PERSON'].includes(item.privacy_review) && item.rights_status === 'OWNER_CHANNEL');
+    const approvedPaths = new Map(approved.map(item => [`assets/media-wall/${item.video_id}.jpg`,item]));
+    if (relative.startsWith('assets/media-wall/')) {
+      const item = approvedPaths.get(relative);
+      if (!item || item.thumbnail_local !== '/' + relative) return false;
+      const sha = createHash('sha256').update(readFileSync(absolute)).digest('hex');
+      if (sha !== item.sha256_served) throw new Error('Media wall integrity mismatch: ' + relative);
+      return true;
+    }
+    if (!/^media\/wall\/(?:index|en|ru|ar)\.html$/.test(relative)) return false;
+    const page = readFileSync(absolute,'utf8');
+    const images = [...page.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+    const cards = [...page.matchAll(/data-video="([^"]+)"/g)].map(match => match[1]);
+    if (images.length !== approved.length || cards.length !== approved.length ||
+        new Set(images).size !== approved.length || new Set(cards).size !== approved.length ||
+        approved.some(item => !images.includes(item.thumbnail_local) || !cards.includes(item.video_id)) ||
+        ledger.items.filter(item => !approved.includes(item)).some(item => page.includes(item.video_id))) {
+      throw new Error('Media wall page does not match approved ledger: ' + relative);
+    }
+    return true;
+  }
   if(relative.startsWith('assets/us-archive-20261209/') && !/^assets\/us-archive-20261209\/(?:times-square-(480|761)|welcome-(480|960|1200)|beach-(480|960|1194)|mural-900|boardwalk-960)\.webp$/.test(relative)) return false;
   return ![...publicRegistryPaths,...buildOnlyEvidencePaths].some(file=>path.resolve(root,file)===absolute);
 }
