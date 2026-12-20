@@ -1,6 +1,6 @@
 {
-  "schema_version": 11,
-  "updated_at": "2026-10-09T17:38:34.880774+00:00",
+  "schema_version": 12,
+  "updated_at": "2026-12-20T08:12:15Z",
   "owner": "Igor Vepretski",
   "public_domain": "https://7ya.io/",
   "canonical_repository": {
@@ -41,15 +41,17 @@
     "project": "7ya-io",
     "source_repository": "7guard-io/7ya.io",
     "source_ref": "main",
-    "status": "READY_ON_PAGES_DOMAIN",
+    "status": "READY_ON_PAGES_AND_CANONICAL_DOMAIN",
     "pages_domain": "https://7ya-io.pages.dev/",
     "canonical_domain": "https://7ya.io/",
-    "canonical_probe": "DNS_NXDOMAIN_REGISTRAR_RECOVERY_REQUIRED",
-    "release": "7ya-chat-20261007-v4",
+    "canonical_probe": "HTTP 200 on / and /deploy-meta.json matching exact main commit 5da4a6399126f17c3a5c8b5c726f9b9c6fc16940 on 2026-12-20",
+    "release": "2026-12-20-worlds-gate-and-visible-credentials-pr817",
+    "production_receipt": "docs/releases/2026-12-20-worlds-gate-and-visible-credentials-pr817.json",
+    "deployment_id": "5c19c44b-881a-4e00-a302-48ea4c8f8d47",
     "build_command": "npm run build:cloudflare",
     "output_directory": "dist",
     "runtime_dependency_on_appdeploy": false,
-    "rollback": "previous Cloudflare Pages deployment or Git commit",
+    "rollback": "Cloudflare Pages deployment a4a7dba4-be9d-4552-a68e-fa90a0606dfb or Git commit 638b771dbcf09aca36072a762c202b5c99b1480c",
     "chat": {
       "status": "READY_ON_PAGES_DOMAIN",
       "engine": "cloudflare-ai",
@@ -58,8 +60,8 @@
       "source_commit": "5955ad63021c3f51e965670fbb7e7de366c63a04",
       "live_ui_verification": "PASS: submitted a Hebrew question and received a response on the Pages origin on 2026-10-09"
     },
-    "source_commit_observed": "700fa11918cff8941f91ef04786917e95989b440",
-    "desired_source_commit": "d4b170d9fb971c6df5c237a8a0907b268beb49a6",
+    "source_commit_observed": "5da4a6399126f17c3a5c8b5c726f9b9c6fc16940",
+    "desired_source_commit": "5da4a6399126f17c3a5c8b5c726f9b9c6fc16940",
     "publication_blocker": null,
     "deployment_path": "Cloudflare Pages Git integration; GitHub Actions bootstrap is separately blocked"
   },
@@ -74,18 +76,18 @@
   },
   "runtime_health": {
     "pages_domain_http": 200,
+    "canonical_domain_http": 200,
     "pages_health_provider": "cloudflare-pages",
     "pages_artifact_manifest_present": true,
-    "canonical_probe": "Google Public DNS returns NXDOMAIN for apex NS/A and www A; Pages origin resolves and renders",
+    "canonical_probe": "https://7ya.io/ and https://7ya.io/deploy-meta.json returned HTTP 200 on 2026-12-20 with source_commit 5da4a6399126f17c3a5c8b5c726f9b9c6fc16940",
     "ask_igor_path": "Cloudflare Pages Function -> optional NVIDIA NIM -> deterministic first-party fallback",
     "external_runtime_dependency_on_appdeploy": false
   },
   "domain_state": {
-    "7ya.io": "NXDOMAIN; registrar recovery required",
-    "www.7ya.io": "NXDOMAIN",
-    "pages_domain": "LIVE: personal-home release, four language routes, health ok and chat response verified",
+    "7ya.io": "LIVE: HTTP 200 on / and /deploy-meta.json matching 5da4a6399126f17c3a5c8b5c726f9b9c6fc16940 (2026-12-20)",
+    "pages_domain": "LIVE: HTTP 200 on /deploy-meta.json, /api/health, /worlds/ (he/en/ru/ar) and /worlds/en redirect (2026-12-20)",
     "dns_changed_in_this_change": false,
-    "recovery_required": "Registrar must restore registration/delegation before the canonical domain can serve the existing Pages deployment"
+    "recovery_required": null
   },
   "scheduler_reconciliation": {
     "source_active_jobs": [
@@ -107,15 +109,14 @@
     "rule": "Disabled historical scheduler records are advisory history, not current release blockers."
   },
   "release_scope": {
-    "name": "CLOUDFLARE_PERSONAL_HOME_20261009",
-    "state": "PUBLISHED_PAGES_CANONICAL_DOMAIN_BLOCKED",
+    "name": "CLOUDFLARE_WORLDS_GATE_AND_VISIBLE_CREDENTIALS_20261220",
+    "state": "PUBLISHED_AND_VERIFIED_ON_PAGES_AND_CANONICAL_DOMAIN",
     "scope": [
-      "visible single desktop/mobile navigation",
-      "separate readable biography and uncropped portrait",
-      "chronological story before personal media",
-      "remove repetitive metrics and system UI from home presentation",
-      "update stale provider instructions",
-      "verify exact deployed source commit"
+      "four-language static /worlds/ gate (he/en/ru/ar) with no-JS navigation and SEO metadata",
+      "Cloudflare Pages _redirects rules for /worlds/ and /worlds/{he,en,ru,ar}",
+      "visible redacted degree and lecture records near homepage opening",
+      "featured original film entrances across all seven worlds without duplicate external URLs",
+      "control-plane state and immutable release receipt updated to verified 2026-12-20 live state"
     ],
     "content_deleted": false,
     "routes_deleted": false,
