@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "7ya-manifest-20261220-empty-template",
+  "generated_at": "2026-12-20T15:20:00Z",
+  "release_gate": {
+    "auto_deploy_allowed": false,
+    "target_branch": "preview/widgets-v1",
+    "go_nogo_status": "NO-GO",
+    "blocking_gates": [
+      "P4",
+      "P11"
+    ]
+  },
+  "widgets": []
+}

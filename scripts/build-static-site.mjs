@@ -304,11 +304,34 @@ async function enhancePublicHtml() {
 await fs.rm(output, { recursive: true, force: true });
 await fs.mkdir(output, { recursive: true });
 
+// Opt-in local/preview pilot only. Missing input cannot create a public widget bundle.
+const widgetMaster = process.env['7YA_WIDGETS_MASTER'];
+const widgetPrivateRoot = process.env['7YA_WIDGETS_PRIVATE_ROOT'];
+if (Boolean(widgetMaster) !== Boolean(widgetPrivateRoot)) throw Error('Both widget input variables are required');
+let widgetProjection = null;
+if (widgetMaster && widgetPrivateRoot) {
+  const branch = process.env.CF_PAGES_BRANCH || (await import('node:child_process')).execFileSync('git',['branch','--show-current'],{cwd:root,encoding:'utf8'}).trim();
+  if (!branch.startsWith('preview/')) throw Error('Widget pilot is preview-only');
+  const privateRoot = await fs.realpath(widgetPrivateRoot);
+  const repoRoot = await fs.realpath(root);
+  const relation = path.relative(repoRoot,privateRoot);
+  const reverse = path.relative(privateRoot,repoRoot);
+  const outside = rel => rel === '..' || rel.startsWith('..'+path.sep) || path.isAbsolute(rel);
+  if (!outside(relation) || !outside(reverse)) throw Error('Private root must be disjoint from repository');
+  const {compilePublicWidgets} = await import('./compile-public-widgets.ts');
+  widgetProjection = await compilePublicWidgets(widgetMaster,privateRoot,branch);
+}
+
+
 for (const file of publicRootFiles) await copyFile(file);
 for (const directory of [...publicDataDirectories, ...publicRouteDirectories]) await copyDirectory(directory);
 for (const file of publicStyleFiles) await copyFile(`styles/${file}`);
 for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
 await installPublicRegistries(output);
+if (widgetProjection) {
+  const {writePublicWidgets} = await import('./compile-public-widgets.ts');
+  await writePublicWidgets(output,widgetProjection);
+}
 await enhancePublicHtml();
 await localizeStaticSite(output);
 for (const locale of ['he','en','ru','ar']) {
@@ -873,6 +896,11 @@ await fs.writeFile(
 );
 
 await installArchiveBridge(output);
+
+if (widgetProjection) {
+  const {installProofDrawers} = await import('./install-proof-drawers.mjs');
+  await installProofDrawers(output,widgetProjection);
+}
 
 const artifactFiles = await walk(output);
 const hashes = {};

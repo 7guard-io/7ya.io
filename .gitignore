@@ -172,3 +172,7 @@ node_modules/
 /data/intelligence/manifests/
 /data/intelligence/indexes/
 /data/intelligence/private/
+
+# Private operator widget registry and evidence; never commit.
+/data/manifests/*
+!/data/manifests/widgets.example.json

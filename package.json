@@ -27,7 +27,7 @@
     "check:deploy-script": "bash -n scripts/deploy-personal-static.sh",
     "check-all": "npm run check-content-os && npm run check-text-integrity && npm run check:zones && npm run check-site && npm run check-links && npm run check-creator && npm run check-entity && npm run check-response && npm run check-guide && npm run check-infostory && npm run check-home-universe && npm run check-control && npm run check-collector && npm run check-release-pin && npm run check-workflows && npm run check-meta-ingestion && npm run check:deploy-script",
     "verify:routes": "node scripts/verify-routes.mjs",
-    "build:site": "node scripts/build-static-site.mjs && node scripts/inject-ga4.mjs dist && node scripts/refresh-artifact-manifest.mjs",
+    "build:site": "node --experimental-strip-types scripts/build-static-site.mjs && node scripts/inject-ga4.mjs dist && node scripts/refresh-artifact-manifest.mjs",
     "check:artifact": "node scripts/check-static-artifact.mjs && node scripts/check-content-os.mjs --artifact && node scripts/check-ga4-artifact.mjs",
     "verify:artifact": "node scripts/verify-static-artifact.mjs",
     "ci:local": "npm run test:gemini-handoff && npm run test:meta-refresh && npm run check-all && npm run typecheck && npm test && npm run test:community && npm run test:media-integrity && npm run test:publication-atlas && npm run test:qa-426-home && npm run test:professional-dossier && npm run build:site && node --test scripts/test-life-visitor-routes-20261213.mjs scripts/test-story-films.mjs scripts/test-generative-canon-20261214.mjs && npm run check:locale-routes && npm run check:artifact && npm run verify:artifact",
@@ -62,7 +62,8 @@
     "test:community": "node --test scripts/test-telegram-community-audit.mjs scripts/test-telegram-community-webhook.mjs",
     "test:professional-dossier": "node --test scripts/test-professional-dossier-20261213.mjs",
     "test:meta-refresh": "node --test scripts/test-metricool-meta-intake.mjs scripts/test-metricool-meta-refresh.mjs",
-    "test:gemini-handoff": "node --test scripts/gemini-music-catalog.test.mjs scripts/gemini-moment-reconciliation.test.mjs"
+    "test:gemini-handoff": "node --test scripts/gemini-music-catalog.test.mjs scripts/gemini-moment-reconciliation.test.mjs",
+    "test:widget-governance": "node --experimental-strip-types --test scripts/test-widget-governance.mjs"
   },
   "repository": {
     "type": "git",
@@ -82,14 +83,17 @@
   "homepage": "https://7ya.io",
   "devDependencies": {
     "@types/node": "^25.3.3",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "canonicalize": "2.1.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {
     "@azure-rest/ai-inference": "^1.0.0-beta.2",
     "@azure/core-auth": "^1.10.1",
-    "openai": "^6.44.0",
     "bcryptjs": "^2.4.3",
     "jsonwebtoken": "^9.0.2",
+    "openai": "^6.44.0",
     "pg": "^8.13.1",
     "zod": "^3.24.1"
   },
