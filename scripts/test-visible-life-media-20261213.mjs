@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { installLifeMediaRoute, collectAchievementScenes } from './life-media-route-20261213.mjs';
+import { installLifeMediaRoute, collectAchievementScenes, selectRecognitionSource, splitRecognitionPublications, renderAdditionalPublications } from './life-media-route-20261213.mjs';
 
 test('documentary media is outside the collapsed archive in all four languages', async () => {
   const cwd = process.cwd();
@@ -254,5 +254,28 @@ test('promoted chapter films retain exact sources, dated metrics and deduplicate
     assert.equal((html.match(/data-life-publication="/g)||[]).length,5);
     assert.equal((html.match(/data-life-publication-player=/g)||[]).length,5);
     assert.doesNotMatch(html,/<iframe\b/);
+  }
+});
+
+
+test('recognition highlights retain exact sources without duplicating or embedding unreviewed family footage',()=>{
+  const row={id:'DMG-080',url:'https://www.youtube.com/shorts/xQBFuu5qE6E',platform:'YouTube Shorts',source_class:'public-url',archive_only:false,political:false,relationship:'owned Short created from Igor’s source',title:'אבא רוסי'};
+  const [source]=selectRecognitionSource([row],new Set());
+  assert.equal(source.href,row.url);
+  assert.equal(source.image,'');
+  assert.equal(source.player,'');
+  assert.equal(selectRecognitionSource([row],new Set(['https://www.youtube.com/watch?v=xQBFuu5qE6E'])).length,0);
+  assert.equal(selectRecognitionSource([{...row,archive_only:true}],new Set()).length,0);
+  assert.equal(selectRecognitionSource([{...row,political:true}],new Set()).length,0);
+  assert.equal(selectRecognitionSource([{...row,url:'https://example.com/xQBFuu5qE6E'}],new Set()).length,0);
+  const semion={id:'DZxDp1UAO0k',chapter:'impact'},other={id:'other',chapter:'music'},caucasus={id:'tiktok-public-7704679704673996053',chapter:'impact'};
+  const {featured,remaining}=splitRecognitionPublications([other,caucasus,semion,source]);
+  assert.deepEqual(featured.map(x=>x.id),[source.id,semion.id,caucasus.id]);
+  assert.deepEqual(remaining,[other]);
+  for(const locale of ['he','en','ru','ar']){
+    const html=renderAdditionalPublications(locale,[source],'Recognition');
+    assert.match(html,/data-life-publication="DMG-080"/);
+    assert.match(html,/https:\/\/www\.youtube\.com\/shorts\/xQBFuu5qE6E/);
+    assert.doesNotMatch(html,/<img|<iframe|data-life-publication-player|<time/);
   }
 });
