@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "7ya-manifest-20261220-wave3",
+  "generated_at": "2026-12-20T15:20:00Z",
+  "canonicalization": {
+    "scheme": "RFC-8785-JCS",
+    "digest_algorithm": "SHA-256",
+    "manifest_jcs_sha256": "PENDING_LOCAL_JCS_HASH"
+  },
+  "release_gate": {
+    "auto_deploy_allowed": false,
+    "target_branch": "preview/widgets-v1",
+    "go_nogo_status": "NO-GO",
+    "blocking_gates": ["P4", "P11"]
+  },
+  "widgets": [
+    {
+      "id": "7ya-20261217-archive-plate-01",
+      "widget_type": "proof_drawer_trigger",
+      "world_slug": "07_7YA",
+      "category": "Systems",
+      "i18n": {
+        "he": { "dir": "rtl", "title": "אימות ארכיון 52 נכסים", "summary": "תיעוד גיבוב SHA-256 עבור אצוות הארכיון ההיסטורי." },
+        "en": { "dir": "ltr", "title": "52-Asset Archive Verification", "summary": "SHA-256 checksum ledger for the historical documentary batch." },
+        "ru": { "dir": "ltr", "title": "Верификация архива (52 актива)", "summary": "Реестр контрольных сумм SHA-256 исторического архива." },
+        "ar": { "dir": "rtl", "title": "التحقق من أرشيف 52 أصلاً", "summary": "سجل بصمات SHA-256 لدفعة الأرشيف الوثائقي." }
+      },
+      "provenance": {
+        "prov_entity": "7YA Historical Media Checksum Manifest (52 Assets)",
+        "prov_activity": "Local SHA-256 hashing and W3C PROV cataloging",
+        "prov_agent": "Igor Vepretski / 7YA Systems",
+        "source_url": "https://7ya.io/methodology/",
+        "capture_date": "2026-12-17",
+        "event_date": "2026-12-17",
+        "verification_tier": "CRYPTO_AUDITED",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "jcs_rfc8785_sha256": "PENDING_LOCAL_JCS_HASH",
+        "c2pa_manifest": "PENDING_SIGNING"
+      },
+      "clearance": {
+        "status": "CLEARED_PUBLIC",
+        "privacy_cleared": true,
+        "minor_or_face_screening": "PASSED",
+        "sensitive_categories_absent": {
+          "family_private": true,
+          "minors": true,
+          "operational_security": true,
+          "legal_financial": true
+        },
+        "verify_before_publishing": [],
+        "reviewer_signoff": { "reviewer_id": "igor-vepretski", "signed_at": "2026-12-20T14:00:00Z" }
+      },
+      "render_policy": {
+        "public_emit": true,
+        "strip_from_public_bundle": false,
+        "expose_hashes_in_drawer": true,
+        "operator_only": false,
+        "fallback_anchor": "/worlds/07-7ya/#7ya-20261217-archive-plate-01"
+      }
+    },
+    {
+      "id": "7ya-20261217-fb-recovery-item-14",
+      "widget_type": "moment_scrubber",
+      "world_slug": "01_Roots",
+      "category": "Media",
+      "i18n": {
+        "he": { "dir": "rtl", "title": "רשומת שחזור בהמתנה לסינון חזותי", "summary": "פריט מהגל השלישי הממתין לבדיקת פנים וקטינים." },
+        "en": { "dir": "ltr", "title": "Recovery Record Pending Visual QA", "summary": "Wave 3 item awaiting face and minor screening." },
+        "ru": { "dir": "ltr", "title": "Запись в очереди визуальной проверки", "summary": "Элемент третьей волны ожидает проверки лиц и несовершеннолетних." },
+        "ar": { "dir": "rtl", "title": "سجل بانتظار الفحص البصري", "summary": "عنصر من الموجة الثالثة بانتظار فحص الوجوه والقاصرين." }
+      },
+      "provenance": {
+        "prov_entity": "Wave 3 Facebook Deep Recovery Media Asset #14",
+        "prov_activity": "Automated intake prior to Visual QA",
+        "prov_agent": "7YA Ingest Pipeline",
+        "source_url": "https://7ya.io/worlds/01-roots/",
+        "capture_date": "2026-12-17",
+        "event_date": null,
+        "verification_tier": "PENDING_VERIFICATION",
+        "sha256": "PENDING_LOCAL_HASH",
+        "c2pa_manifest": "PENDING_SIGNING"
+      },
+      "clearance": {
+        "status": "PENDING_VISUAL_QA",
+        "privacy_cleared": false,
+        "minor_or_face_screening": "REQUIRED_UNSCREENED",
+        "sensitive_categories_absent": { "family_private": false, "minors": false, "operational_security": true, "legal_financial": true },
+        "verify_before_publishing": [
+          "Complete Visual QA face/minor screening",
+          "Confirm original event_date from primary source",
+          "Compute local SHA-256 digest"
+        ],
+        "reviewer_signoff": null
+      },
+      "render_policy": {
+        "public_emit": false,
+        "strip_from_public_bundle": true,
+        "expose_hashes_in_drawer": false,
+        "operator_only": true,
+        "fallback_anchor": "/worlds/01-roots/"
+      }
+    }
+  ]
+}

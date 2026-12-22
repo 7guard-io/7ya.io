@@ -1,0 +1,167 @@
+@import "./tokens.css";
+
+/* Proof Drawer — native <dialog>, WCAG 2.2 AA, RTL/LTR safe. */
+.proof-drawer {
+  border: 1px solid var(--7ya-obsidian-edge);
+  border-radius: var(--7ya-radius);
+  background: var(--7ya-obsidian-raised);
+  color: var(--7ya-archival);
+  font-family: var(--7ya-font-sans);
+  line-height: 1.6;
+  padding: 0;
+  width: min(92vw, 42rem);
+  max-height: 86vh;
+  overflow: auto;
+  inset-inline: 0;
+  margin-inline: auto;
+  margin-block: 8vh auto;
+}
+.proof-drawer::backdrop { background: rgba(11, 12, 11, 0.72); }
+
+.proof-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem 0.75rem;
+  border-block-end: 1px solid var(--7ya-obsidian-line);
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--7ya-obsidian-raised);
+}
+.proof-drawer__kicker {
+  font-family: var(--7ya-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--7ya-hazard);
+  text-transform: uppercase;
+  margin-block-end: 0.35rem;
+}
+.proof-drawer__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--7ya-archival);
+}
+.proof-drawer__title:focus { outline: none; }
+.proof-drawer__title:focus-visible {
+  outline: var(--7ya-focus-width) solid var(--7ya-hazard);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.proof-drawer__close {
+  flex: 0 0 auto;
+  min-inline-size: var(--7ya-tap);
+  min-block-size: var(--7ya-tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--7ya-archival);
+  border: 1px solid var(--7ya-obsidian-edge);
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.proof-drawer__close:hover { border-color: var(--7ya-hazard); }
+
+.proof-drawer__body { padding: 1rem 1.25rem 1.35rem; }
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  font-size: 0.85rem;
+  margin-block: 0.9rem 1.1rem;
+}
+.proof-grid dt { color: var(--7ya-archival-muted); }
+.proof-grid dd { color: var(--7ya-archival); overflow-wrap: anywhere; }
+.proof-grid code {
+  font-family: var(--7ya-font-mono);
+  font-size: 0.78rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  background: #10140f;
+  border: 1px solid var(--7ya-obsidian-line);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.proof-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  border: 1px solid;
+}
+.proof-status--verified { color: var(--7ya-verified); border-color: #2f5138; background: #18251c; }
+.proof-status--pending { color: var(--7ya-archival-muted); border-color: var(--7ya-obsidian-line); background: #10140f; }
+
+/* Integrity alert: Hazard Orange is the only colour allowed to shout. */
+.proof-alert {
+  border: 1px solid var(--7ya-hazard);
+  background: #241309;
+  border-radius: 0.5rem;
+  padding: 0.8rem 0.95rem;
+  margin-block: 1rem 0;
+  font-size: 0.86rem;
+  color: var(--7ya-archival);
+}
+.proof-alert__label {
+  display: block;
+  font-family: var(--7ya-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--7ya-hazard);
+  text-transform: uppercase;
+  margin-block-end: 0.3rem;
+}
+
+.proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: 1.15rem;
+}
+.proof-btn {
+  min-block-size: var(--7ya-tap);
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+/* Off-white on Hazard Orange measures 2.6:1 and fails AA. Obsidian ink on
+   Hazard Orange measures 5.5:1 and passes. This is asserted in the contrast test. */
+.proof-btn--primary { background: var(--7ya-hazard); color: var(--7ya-hazard-ink); }
+.proof-btn--ghost {
+  background: transparent;
+  color: var(--7ya-archival);
+  border-color: var(--7ya-obsidian-line);
+}
+
+.proof-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .proof-drawer[open] { animation: proof-in 140ms ease-out; }
+  @keyframes proof-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+}
+@media (forced-colors: active) {
+  .proof-drawer, .proof-drawer__close, .proof-btn { border: 1px solid CanvasText; }
+}

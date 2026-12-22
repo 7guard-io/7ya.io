@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://7ya.io/schemas/v1/widget-manifest.schema.json",
+  "title": "7YA.IO Widget, Proof Drawer & Privacy Clearance Manifest",
+  "description": "Deterministic static-build manifest governing modular widgets, W3C PROV / C2PA evidence bindings, and fail-closed privacy clearance gates for 7guard-io/7ya.io.",
+  "type": "object",
+  "required": ["schema_version", "manifest_id", "generated_at", "release_gate", "widgets"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "manifest_id": { "type": "string", "pattern": "^7ya-manifest-[0-9]{8}-[a-z0-9-]+$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "canonicalization": {
+      "type": "object",
+      "required": ["scheme", "digest_algorithm", "manifest_jcs_sha256"],
+      "properties": {
+        "scheme": { "const": "RFC-8785-JCS" },
+        "digest_algorithm": { "const": "SHA-256" },
+        "manifest_jcs_sha256": { "type": "string", "pattern": "^([a-f0-9]{64}|PENDING_LOCAL_JCS_HASH)$" }
+      },
+      "additionalProperties": false
+    },
+    "release_gate": {
+      "type": "object",
+      "required": ["auto_deploy_allowed", "target_branch", "go_nogo_status", "blocking_gates"],
+      "properties": {
+        "auto_deploy_allowed": { "const": false },
+        "target_branch": { "type": "string", "pattern": "^(preview/[a-z0-9._/-]+|main)$" },
+        "go_nogo_status": { "type": "string", "enum": ["GO", "NO-GO"] },
+        "blocking_gates": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^P([0-9]|1[0-4])$" },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "widgets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/widgetNode" } }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "localeBlock": {
+      "type": "object",
+      "required": ["dir", "title", "summary"],
+      "properties": {
+        "dir": { "type": "string", "enum": ["rtl", "ltr"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 420 },
+        "aria_label": { "type": "string", "maxLength": 160 },
+        "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "i18nQuad": {
+      "type": "object",
+      "required": ["he", "en", "ru", "ar"],
+      "properties": {
+        "he": { "allOf": [ { "$ref": "#/$defs/localeBlock" }, { "properties": { "dir": { "const": "rtl" } } } ] },
+        "en": { "allOf": [ { "$ref": "#/$defs/localeBlock" }, { "properties": { "dir": { "const": "ltr" } } } ] },
+        "ru": { "allOf": [ { "$ref": "#/$defs/localeBlock" }, { "properties": { "dir": { "const": "ltr" } } } ] },
+        "ar": { "allOf": [ { "$ref": "#/$defs/localeBlock" }, { "properties": { "dir": { "const": "rtl" } } } ] }
+      },
+      "additionalProperties": false
+    },
+    "provenanceRecord": {
+      "type": "object",
+      "description": "Aligned with W3C PROV-DM (Entity, Activity, Agent), SHA-256 hard bindings, and C2PA manifests.",
+      "required": ["prov_entity", "prov_activity", "prov_agent", "source_url", "capture_date", "verification_tier", "sha256", "c2pa_manifest"],
+      "properties": {
+        "prov_entity": { "type": "string", "minLength": 3 },
+        "prov_activity": { "type": "string", "minLength": 3 },
+        "prov_agent": { "type": "string", "minLength": 2 },
+        "source_url": { "type": "string", "format": "uri" },
+        "capture_date": { "type": "string", "format": "date" },
+        "event_date": { "type": ["string", "null"], "format": "date", "description": "Explicitly separated from capture_date to prevent archival anachronism." },
+        "verification_tier": { "type": "string", "enum": ["CRYPTO_AUDITED", "PRIMARY_SOURCE_VERIFIED", "SELF_REPORTED_DECLARED", "PENDING_VERIFICATION"] },
+        "sha256": { "type": "string", "pattern": "^([a-f0-9]{64}|PENDING_LOCAL_HASH)$" },
+        "jcs_rfc8785_sha256": { "type": "string", "pattern": "^([a-f0-9]{64}|PENDING_LOCAL_JCS_HASH)$" },
+        "c2pa_manifest": { "type": "string", "pattern": "^(urn:uuid:[0-9a-f-]{36}|https://.*|PENDING_SIGNING|NOT_APPLICABLE)$" }
+      },
+      "additionalProperties": false
+    },
+    "clearanceGate": {
+      "type": "object",
+      "required": ["status", "privacy_cleared", "minor_or_face_screening", "sensitive_categories_absent", "verify_before_publishing"],
+      "properties": {
+        "status": { "type": "string", "enum": ["CLEARED_PUBLIC", "PENDING_VISUAL_QA", "PENDING_VERIFICATION", "HOLD", "REDACT", "QUARANTINE"] },
+        "privacy_cleared": { "type": "boolean" },
+        "minor_or_face_screening": { "type": "string", "enum": ["PASSED", "REQUIRED_UNSCREENED", "REDACTED_BLURRED", "BLOCKED_MINOR"] },
+        "sensitive_categories_absent": {
+          "type": "object",
+          "description": "Hard Privacy Gate: all booleans must be true for CLEARED_PUBLIC emission.",
+          "required": ["family_private", "minors", "operational_security", "legal_financial"],
+          "properties": {
+            "family_private": { "type": "boolean" },
+            "minors": { "type": "boolean" },
+            "operational_security": { "type": "boolean" },
+            "legal_financial": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "verify_before_publishing": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "reviewer_signoff": {
+          "type": ["object", "null"],
+          "required": ["reviewer_id", "signed_at"],
+          "properties": {
+            "reviewer_id": { "type": "string" },
+            "signed_at": { "type": "string", "format": "date-time" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "renderPolicy": {
+      "type": "object",
+      "required": ["public_emit", "strip_from_public_bundle", "expose_hashes_in_drawer", "fallback_anchor"],
+      "properties": {
+        "public_emit": { "type": "boolean" },
+        "strip_from_public_bundle": { "type": "boolean" },
+        "expose_hashes_in_drawer": { "type": "boolean" },
+        "operator_only": { "type": "boolean", "default": false },
+        "fallback_anchor": { "type": "string", "pattern": "^/[a-z0-9/_#-]*$" }
+      },
+      "additionalProperties": false
+    },
+    "widgetNode": {
+      "type": "object",
+      "required": ["id", "widget_type", "world_slug", "category", "i18n", "provenance", "clearance", "render_policy"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^7ya-[0-9]{8}-[a-z0-9-]+$" },
+        "widget_type": { "type": "string", "enum": ["world_compass", "moment_scrubber", "proof_drawer_trigger", "signal_reach_pulse", "starton_action_dock", "command_handoff_queue"] },
+        "world_slug": { "type": "string", "enum": ["01_Roots", "02_Security", "03_Music", "04_Viral_Media", "05_Research", "06_StartOn", "07_7YA"] },
+        "category": { "type": "string", "enum": ["Media", "Press", "Research", "Music", "Venture", "Systems"] },
+        "i18n": { "$ref": "#/$defs/i18nQuad" },
+        "provenance": { "$ref": "#/$defs/provenanceRecord" },
+        "clearance": { "$ref": "#/$defs/clearanceGate" },
+        "render_policy": { "$ref": "#/$defs/renderPolicy" },
+        "entity_boundary": {
+          "type": "object",
+          "properties": {
+            "owner_entity": { "type": "string", "enum": ["IGOR_VEPRETSKI_PERSONAL", "STARTON_NGO_580752814", "7YA_SYSTEMS"] },
+            "lifecycle_framing": { "type": "string", "enum": ["ARCHIVAL_RECORD", "IN_DEVELOPMENT_AND_EXPANSION", "INTERNAL_OPS"] }
+          },
+          "additionalProperties": false
+        },
+        "payload": { "type": "object", "description": "Widget-specific structured parameters." }
+      },
+      "allOf": [
+        {
+          "description": "INVARIANT 1 (Fail-Closed Privacy Gate)",
+          "if": { "properties": { "render_policy": { "properties": { "public_emit": { "const": true } }, "required": ["public_emit"] } } },
+          "then": {
+            "properties": {
+              "clearance": {
+                "properties": {
+                  "status": { "const": "CLEARED_PUBLIC" },
+                  "privacy_cleared": { "const": true },
+                  "minor_or_face_screening": { "enum": ["PASSED", "REDACTED_BLURRED"] },
+                  "sensitive_categories_absent": {
+                    "properties": {
+                      "family_private": { "const": true },
+                      "minors": { "const": true },
+                      "operational_security": { "const": true },
+                      "legal_financial": { "const": true }
+                    }
+                  },
+                  "verify_before_publishing": { "maxItems": 0 }
+                }
+              },
+              "provenance": { "properties": { "sha256": { "pattern": "^[a-f0-9]{64}$" } } },
+              "render_policy": { "properties": { "strip_from_public_bundle": { "const": false } } }
+            }
+          }
+        },
+        {
+          "description": "INVARIANT 2 (Operator Isolation)",
+          "if": { "properties": { "widget_type": { "const": "command_handoff_queue" } } },
+          "then": {
+            "properties": {
+              "render_policy": {
+                "properties": {
+                  "public_emit": { "const": false },
+                  "strip_from_public_bundle": { "const": true },
+                  "operator_only": { "const": true }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "INVARIANT 3 (StartOn NGO Entity Isolation)",
+          "if": { "properties": { "widget_type": { "const": "starton_action_dock" } } },
+          "then": {
+            "required": ["entity_boundary"],
+            "properties": {
+              "entity_boundary": {
+                "required": ["owner_entity", "lifecycle_framing"],
+                "properties": {
+                  "owner_entity": { "const": "STARTON_NGO_580752814" },
+                  "lifecycle_framing": { "const": "IN_DEVELOPMENT_AND_EXPANSION" }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}
