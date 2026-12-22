@@ -304,7 +304,7 @@ const scenes = [
   },
   {
     chapter: 'music',
-    image: 'https://i.ytimg.com/vi/2HGMUN2jDwQ/hqdefault.jpg',
+    image: '/assets/recordings/2HGMUN2jDwQ.webp',
     href: 'https://www.youtube.com/watch?v=2HGMUN2jDwQ',
     source: 'PUBLIC VIDEO · 129.7K VIEWS',
     metric: '129,731 views · 07.12.2026',
@@ -1056,11 +1056,33 @@ function publicationOriginalTitle(value) {
  const lang=/[\u0590-\u05ff]/u.test(title)?'he':/[\u0400-\u04ff]/u.test(title)?'ru':/[\u0600-\u06ff]/u.test(title)?'ar':'en';
  return '<span data-ya-original lang="'+lang+'" dir="auto">'+escapeHtml(title)+'</span>';
 }
-export function renderAdditionalPublications(locale, items) {
+// Owner-requested recognition highlights. Preserve original source titles and
+// never use an unrelated picture or load family footage on the visitor's behalf.
+const recognitionIds = ['DMG-080','DZxDp1UAO0k','tiktok-public-7704679704673996053'];
+export function selectRecognitionSource(rows, usedUrls) {
+  const url='https://www.youtube.com/shorts/xQBFuu5qE6E';
+  const seen=new Set([...usedUrls].map(chapterVideoId).filter(Boolean));
+  if(seen.has('xQBFuu5qE6E'))return [];
+  const row=rows.find(r=>r.id==='DMG-080'&&r.url===url&&r.platform==='YouTube Shorts'&&r.source_class==='public-url'&&r.archive_only===false&&r.political===false&&/^owned Short\b/i.test(r.relationship||'')&&typeof r.title==='string'&&r.title.startsWith('אבא רוסי'));
+  // Date is approximate in the ledger; do not turn it into a precise publication date.
+  return row?[{id:row.id,chapter:'impact',title:row.title,platform:'YouTube Shorts',href:url,image:'',player:'',external:false}]:[];
+}
+const recognitionCopy={
+  he:'רגעים שאולי אתם זוכרים',
+  en:'Moments you might remember',
+  ru:'Моменты, которые вы могли запомнить',
+  ar:'لحظات قد تتذكرونها'
+};
+export function splitRecognitionPublications(items){
+  const featured=recognitionIds.map(id=>items.find(item=>item.id===id&&item.chapter==='impact')).filter(Boolean);
+  const selected=new Set(featured.map(item=>item.id));
+  return {featured,remaining:items.filter(item=>!selected.has(item.id))};
+}
+export function renderAdditionalPublications(locale, items, heading=publicationMetaCopy[locale][0]) {
   if(!items.length)return '';
   const c=publicationCopy[locale];
   const meta=publicationMetaCopy[locale];
-  return '<div class="life-publications"><h4>'+escapeHtml(meta[0])+'</h4><div class="life-publications-grid" role="group" tabindex="0" aria-label="'+escapeHtml(meta[0])+'">'+items.map(item=>
+  return '<div class="life-publications"><h4>'+escapeHtml(heading)+'</h4><div class="life-publications-grid" role="group" tabindex="0" aria-label="'+escapeHtml(heading)+'">'+items.map(item=>
     '<article class="life-publication" data-life-publication="'+escapeHtml(item.id)+'">'+
       (item.image?'<a href="'+escapeHtml(item.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(c[3])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>':'')+
       '<div class="life-publication-copy"><small>'+escapeHtml(item.platform+(typeof item.external==='boolean'?' · '+meta[item.external?2:1]:''))+'</small><h5 dir="auto">'+publicationOriginalTitle(item.title)+'</h5>'+(item.published?'<time datetime="'+escapeHtml(item.published)+'">'+escapeHtml(item.published)+'</time>':'')+
@@ -1228,6 +1250,7 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
   const chapters = albumChapters[locale];
   const chapterMoments=selectChapterMoments(archiveRecords,streamRecords,archiveChapterFor).filter(item=>!lifeThreadImages.has(item.image));
   const chapterNav = renderLifeThreads(locale,c.chapters,streamCopy[locale].nav,archiveCopy[locale].nav);
+  const recognition=splitRecognitionPublications(additionalPublications);
 
   const renderLane = (key, chapter, position) => {
     const meta = c.chapters[key];
@@ -1245,7 +1268,8 @@ function block(locale, archiveRecords, streamRecords, routeScenes, additionalPub
     }).join('');
     return '<section class="life-media-lane" id="life-media-' + key + '" aria-labelledby="life-media-' + key + '-title">' +
       '<header class="life-media-lane-head"><span>' + number + '</span><div><p>' + escapeHtml(label) + '</p><h3 id="life-media-' + key + '-title">' + escapeHtml(meta[1]) + '</h3><small>' + escapeHtml(meta[2]) + '</small></div><b>' + routeScenes.filter((scene) => scene.chapter === key).length + ' ' + (locale === 'he' ? 'סצנות' : locale === 'ru' ? 'сцены' : locale === 'ar' ? 'مشاهد' : 'scenes') + '</b></header>' +
-      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + renderChapterMoments(locale,key,chapterMoments,localizePath) + relatedLifeThreads(locale,key,c.chapters) + continueFrom(locale,key) + renderAdditionalPublications(locale, additionalPublications.filter(item=>item.chapter===key)) + '</section>';
+      (key==='impact'?renderAdditionalPublications(locale,recognition.featured,recognitionCopy[locale]):'') +
+      '<div class="life-media-grid" role="group" tabindex="0" aria-labelledby="life-media-' + key + '-title">' + cards + '</div>' + renderChapterMoments(locale,key,chapterMoments,localizePath) + relatedLifeThreads(locale,key,c.chapters) + continueFrom(locale,key) + renderAdditionalPublications(locale, recognition.remaining.filter(item=>item.chapter===key)) + '</section>';
   };
   const lanes = sections.map((keys, chapter) =>
     '<div data-life-chapter="' + (chapter + 1) + '">' +
@@ -1493,6 +1517,10 @@ export async function installLifeMediaRoute(output) {
     'meta-vis-00657':'voice',
     'meta-vis-00659':'now',
     'meta-cafe-20261215':'now',
+    'podcast':'voice',
+    'radio':'voice',
+    'yt-qj6HcVSw8_Q':'music',
+    'yt-sJhjAUaNF20':'music',
     'police-course-distinction-2016':'service',
     'police-patrol-helmet':'service',
     'police-field-duty':'service',
@@ -1544,14 +1572,25 @@ export async function installLifeMediaRoute(output) {
     ru:'Из оригинального архива · открыть источник',
     ar:'من الأرشيف الأصلي · افتح المصدر'
   };
+  // Exact existing public publisher previews, not an open-ended YouTube allowlist.
+  const reviewedRecordingPosters = new Map([
+    ['podcast', ['/assets/recordings/D8E876SaWpI.webp', 'https://www.youtube.com/watch?v=D8E876SaWpI']],
+    ['radio', ['/assets/recordings/KFbjQv243x8.webp', 'https://www.youtube.com/watch?v=KFbjQv243x8']],
+    ['yt-qj6HcVSw8_Q', ['/assets/recordings/qj6HcVSw8_Q-reviewed.jpg', 'https://www.youtube.com/watch?v=qj6HcVSw8_Q']],
+    ['yt-sJhjAUaNF20', ['/assets/recordings/sJhjAUaNF20-reviewed.jpg', 'https://www.youtube.com/watch?v=sJhjAUaNF20']],
+  ]);
+  const isReviewedRecordingPoster = record => {
+    const expected = reviewedRecordingPosters.get(record.id);
+    return !!expected && record.rights === 'external-citation' && record.src === expected[0] && record.source === expected[1];
+  };
   const promotedHashes = new Set();
   for (const record of manifest.records || []) {
     if (!record || !Object.hasOwn(visibleOriginals,record.id) ||
         !['owned','external-citation','cc0'].includes(record.rights) ||
         (!['photo','document'].includes(record.kind) && !(record.kind === 'video' &&
           record.representation === 'original-publication-poster' &&
-          (/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') || (record.id==='meta-cafe-20261215' && record.src==="/assets/meta-original-20261215/cafe-reel-preview.jpg" && record.source==="https://www.instagram.com/reel/DfC5yqqAh_M/")) &&
-          /^https:\/\/www\.(?:instagram|facebook)\.com\//.test(record.source || ''))) ||
+          (isReviewedRecordingPoster(record) || ((/^\/assets\/meta-original-20261211\/meta-vis-\d+\.webp$/.test(record.src || '') || (record.id==='meta-cafe-20261215' && record.src==="/assets/meta-original-20261215/cafe-reel-preview.jpg" && record.source==="https://www.instagram.com/reel/DfC5yqqAh_M/")) &&
+          /^https:\/\/www\.(?:instagram|facebook)\.com\//.test(record.source || ''))))) ||
         !/^\/assets\/[\w/-]+\.(?:webp|jpg|png)$/.test(record.src || '') ||
         !/^https:\/\/[^/]/.test(record.source || '') ||
         !/^[a-f0-9]{64}$/.test(record.sha256 || '') ||
@@ -1688,6 +1727,7 @@ export async function installLifeMediaRoute(output) {
   const socialCorpus=JSON.parse(await fs.readFile(path.join(process.cwd(),'knowledge','social-corpus-20260918.json'),'utf8')).moments;
   additionalPublications.push(...selectEditorialMoments(socialCorpus,distributionLedger,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   additionalPublications.push(...selectRecoveredRecordings(impact,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
+  additionalPublications.push(...selectRecognitionSource(distributionLedger,new Set([...sceneSources,...archiveRecords.map(r=>r.source),...streamRecords.map(r=>r.href),...additionalPublications.map(r=>r.href)])));
   console.log('LIFE_MEDIA_PUBLICATIONS: '+additionalPublications.length+' additional source-linked publications');
   await fs.copyFile(sourceStyle, targetStyle);
   await fs.mkdir(path.dirname(targetScript), { recursive: true });

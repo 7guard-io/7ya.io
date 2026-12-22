@@ -64,7 +64,16 @@
   #seven .story-num{display:flex;flex-wrap:wrap;gap:.35rem .75rem}
   #seven .story-source{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal}
   @media(max-width:920px){#seven .story-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:590px){#seven .story-track{grid-template-columns:minmax(0,1fr)}}
+  /* Documentary cards: the linked source is the image, never a repeated background portrait. */
+  #seven .story-track>.story-card{display:flex;flex-direction:column;background-image:none!important;background-color:#181b18;overflow:hidden;align-self:stretch}
+  #seven .story-card>.mf-original{display:flex;flex-direction:column;min-width:0;color:#f3e6d4;background:#101310;text-decoration:none}
+  #seven .story-card>.mf-original>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:center;background:#101310;border-radius:0!important}
+  #seven .story-card>.mf-original>span{display:flex;align-items:center;min-height:44px;padding:.65rem .85rem;color:#f3e6d4;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere;border-bottom:1px solid #ffffff20}
+  #seven .story-card>.mf-original:focus-visible{outline:3px solid #f0d4a5;outline-offset:-4px}
+  #seven .story-card>.story-copy{flex:1;min-width:0;color:#f8f1e7}
+  #seven .story-card>.story-copy h3{color:#fff5e9}
+  #seven .story-card>.story-copy p{color:#ded6ca}
+  @media(max-width:590px){#seven .story-track{grid-template-columns:minmax(0,1fr);gap:1.1rem;padding-inline:.75rem}#seven .story-card>.mf-original>img{aspect-ratio:4/3}}
   </style>
   <link rel="stylesheet" href="/styles/achievement-exhibit-20261210.css">
 </head>
@@ -142,7 +151,7 @@
           </div>
         </article>
 
-        <article class="story-card"><a class="mf-original" href="https://www.youtube.com/watch?v=EsaD-lVsKHc"><img src="https://i.ytimg.com/vi/EsaD-lVsKHc/hqdefault.jpg" alt="שיחה ברוסית על ילדות של עולים" loading="lazy" decoding="async"><span>שיחה ברוסית על ילדות של עולים ↗</span></a>
+        <article class="story-card"><a class="mf-original" href="https://www.youtube.com/watch?v=EsaD-lVsKHc"><img src="/assets/recordings/EsaD-lVsKHc.jpg" alt="שיחה ברוסית על ילדות של עולים" loading="lazy" decoding="async"><span>שיחה ברוסית על ילדות של עולים ↗</span></a>
           <div class="story-copy">
             <div class="story-num"><span>02 / 07</span><span>SYSTEM BLIND SPOT</span></div>
             <h3>אני מכיר את המחיר של מערכת שלא רואה בזמן.</h3>
@@ -161,7 +170,7 @@
           </div>
         </article>
 
-        <article class="story-card"><a class="mf-original" href="https://www.youtube.com/watch?v=AE5hDzLM5XU"><img src="https://i.ytimg.com/vi/AE5hDzLM5XU/hqdefault.jpg" alt="ראיון חדשות 13" loading="lazy" decoding="async"><span>ראיון חדשות 13 ↗</span></a>
+        <article class="story-card"><a class="mf-original" href="https://www.youtube.com/watch?v=AE5hDzLM5XU"><img src="/assets/recordings/AE5hDzLM5XU.webp" alt="ראיון חדשות 13" loading="lazy" decoding="async"><span>ראיון חדשות 13 ↗</span></a>
           <div class="story-copy">
             <div class="story-num"><span>04 / 07</span><span>INFLUENCE</span></div>
             <h3>המספר אינו הסיפור. ההשפעה היא מה שנשאר.</h3>

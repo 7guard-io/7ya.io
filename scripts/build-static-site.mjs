@@ -290,7 +290,7 @@ function injectSharedAssets(html, relative) {
     const humanNav=/<nav\b[^>]*data-seven-human-nav[^>]*>[\s\S]*?<\/nav>/i;
     enhanced=humanNav.test(enhanced)?enhanced.replace(humanNav,match=>`${match}\n${sitePersonalAnchorMarkup}`):enhanced.replace(/<body\b[^>]*>/i,match=>`${match}\n${sitePersonalAnchorMarkup}`);
   }
-  return relative === 'ai/index.html' ? enhanced : humanizePublicHtml(enhanced);
+  return enhanced;
 }
 
 async function enhancePublicHtml() {
@@ -300,6 +300,24 @@ async function enhancePublicHtml() {
     const html = await fs.readFile(target, 'utf8');
     const enhanced = injectSharedAssets(html, relative);
     if (enhanced !== html) await fs.writeFile(target, enhanced, 'utf8');
+  }
+}
+
+async function humanizeHebrewHtml() {
+  const files = (await walk(output)).filter(file =>
+    file.endsWith('.html') &&
+    file !== 'ai/index.html' &&
+    file !== '404.html' &&
+    !file.startsWith('api/') &&
+    !/^(?:en|ru|ar)\//.test(file)
+  );
+  for (const relative of files) {
+    const target = path.join(output, relative);
+    const html = await fs.readFile(target, 'utf8');
+    const declaredLanguage = html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (declaredLanguage && !/^he(?:-|$)/i.test(declaredLanguage)) continue;
+    const humanized = humanizePublicHtml(html);
+    if (humanized !== html) await fs.writeFile(target, humanized, 'utf8');
   }
 }
 
@@ -313,6 +331,7 @@ for (const file of publicScriptFiles) await copyFile(`scripts/${file}`);
 await installPublicRegistries(output);
 await enhancePublicHtml();
 await localizeStaticSite(output);
+await humanizeHebrewHtml();
 for (const locale of ['he','en','ru','ar']) {
   for (const route of ['','media']) {
     const file=path.join(output,locale==='he'?'':locale,route,'index.html');
