@@ -142,6 +142,7 @@ export const publicStyleFiles = [
   'locale-shell-20260919.css',
   'living-archive-explorer-20261128.css',
   'premium-polish-20260921.css',
+  '7ya-sitewide-visual-polish-20261223.css',
 ];
 
 export const publicScriptFiles = [

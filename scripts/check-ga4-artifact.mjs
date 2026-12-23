@@ -26,6 +26,7 @@ for (const relative of htmlFiles) {
   if (!html.includes(GA4_MARKER)) failures.push(relative + ' missing ' + GA4_MARKER);
   if (ids.length !== 1) failures.push(relative + ' must contain exactly one Google tag loader; found ' + ids.length);
   if (ids.some((id) => id !== GA4_MEASUREMENT_ID)) failures.push(relative + ' contains unexpected Google tag ID: ' + ids.join(', '));
+  if (!html.includes("gtag('config', '" + GA4_MEASUREMENT_ID + "')")) failures.push(relative + ' missing gtag config call for ' + GA4_MEASUREMENT_ID);
 }
 if (failures.length) {
   failures.forEach((message) => console.error('FAIL ' + message));
