@@ -1,0 +1,428 @@
+/* 7YA.IO Site-Wide Visual & Layout Polish · 2026-12-23
+ * Unifies navigation chrome across all pages, removes duplicate legacy headers
+ * and floating debug overlays, harmonizes dark editorial surfaces, and keeps
+ * primary hero H1s and social feeds clearly visible above the fold on desktop & mobile.
+ */
+
+/* 1. Never stack legacy duplicate headers beneath the unified top nav */
+body:has(> .seven-human-nav) > header.site-header,
+body:has(> .seven-human-nav) > header.topbar,
+body:has(> .seven-human-nav) > header.top {
+  display: none !important;
+}
+
+/* 2. Remove internal floating debug dock ("DAILY COMPOSITION · EVIDENCE STABLE") */
+.freshness-dock,
+.future-status {
+  display: none !important;
+}
+
+/* 3. Cohesive dark homepage background without cream border gaps */
+body.home-page {
+  background: #0a0b0b !important;
+}
+
+/* 4. Sleek, single-row unified primary navigation */
+nav.seven-human-nav[data-seven-human-nav] {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 95 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 52px !important;
+  padding: 8px clamp(12px, 3vw, 40px) !important;
+  background: rgba(12, 14, 14, 0.96) !important;
+  color: #f4f1ea !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-sizing: border-box !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > a {
+  color: #eae6dc !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 7px 11px !important;
+  min-height: 36px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > a:hover,
+nav.seven-human-nav[data-seven-human-nav] > a:focus-visible {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > a[aria-current="page"]:not(.seven-human-nav-cta) {
+  background: rgba(228, 201, 155, 0.16) !important;
+  color: #e4c99b !important;
+  text-decoration: none !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > a.seven-human-nav-cta {
+  background: #e4c99b !important;
+  color: #111312 !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > a.seven-human-nav-cta:hover {
+  background: #f2dab0 !important;
+  color: #0b0c0b !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > .seven-language-switch {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 2px !important;
+  gap: 2px !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > .seven-language-switch a {
+  color: #d7d3c8 !important;
+  min-width: 36px !important;
+  min-height: 32px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+}
+
+nav.seven-human-nav[data-seven-human-nav] > .seven-language-switch a[aria-current="true"],
+nav.seven-human-nav[data-seven-human-nav] > .seven-language-switch a[aria-current="page"] {
+  background: #e4c99b !important;
+  color: #111312 !important;
+}
+
+/* 5. Compact dark-editorial social & identity strip (replaces jarring 90px cream band) */
+aside.seven-person-anchor[data-seven-person-anchor] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 7px clamp(12px, 3vw, 40px) !important;
+  background: #141716 !important;
+  color: #ece8df !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+aside.seven-person-anchor .seven-person-anchor-main {
+  gap: 10px !important;
+  flex: 0 0 auto !important;
+}
+
+aside.seven-person-anchor .seven-person-anchor-main img {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  max-height: 38px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  background: #222625 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  border: 1px solid rgba(228, 201, 155, 0.45) !important;
+}
+
+aside.seven-person-anchor .seven-person-anchor-main small {
+  color: #e4c99b !important;
+  font-size: 9px !important;
+  letter-spacing: 0.08em !important;
+}
+
+aside.seven-person-anchor .seven-person-anchor-main strong {
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #f7f4ec !important;
+}
+
+aside.seven-person-anchor .seven-person-anchor-main em {
+  display: none !important;
+}
+
+aside.seven-person-anchor > nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  padding: 2px 0 !important;
+}
+
+aside.seven-person-anchor > nav::-webkit-scrollbar {
+  display: none;
+}
+
+aside.seven-person-anchor > nav a {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 30px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #e2dfd6 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+aside.seven-person-anchor > nav a:hover,
+aside.seven-person-anchor > nav a:focus-visible {
+  background: #e4c99b !important;
+  color: #111312 !important;
+  border-color: #e4c99b !important;
+}
+
+/* 6. Compact single-row world ribbon on inner pages (replaces 3-row white card wall on mobile) */
+nav.seven-worlds:not([data-worlds-visual]) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 8px clamp(12px, 3vw, 40px) !important;
+  background: #101212 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-sizing: border-box !important;
+}
+
+nav.seven-worlds:not([data-worlds-visual])::-webkit-scrollbar {
+  display: none;
+}
+
+nav.seven-worlds:not([data-worlds-visual]) > a {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 34px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #dedad0 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+nav.seven-worlds:not([data-worlds-visual]) > a small {
+  color: #e4c99b !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+nav.seven-worlds:not([data-worlds-visual]) > a span {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+nav.seven-worlds:not([data-worlds-visual]) > a[aria-current="page"] {
+  background: #e4c99b !important;
+  border-color: #e4c99b !important;
+  color: #111312 !important;
+}
+
+nav.seven-worlds:not([data-worlds-visual]) > a[aria-current="page"] small {
+  color: #111312 !important;
+}
+
+/* 7. Mobile top-bar polish: single compact scrollable nav row instead of 3 tall stacked rows */
+@media (max-width: 760px) {
+  html body > nav.seven-human-nav[data-seven-human-nav],
+  nav.seven-human-nav[data-seven-human-nav] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding: 6px 10px !important;
+    gap: 4px !important;
+  }
+
+  html body > nav.seven-human-nav[data-seven-human-nav]::-webkit-scrollbar {
+    display: none;
+  }
+
+  html body > nav.seven-human-nav[data-seven-human-nav] > a,
+  nav.seven-human-nav[data-seven-human-nav] > a {
+    flex: 0 0 auto !important;
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  html body > nav.seven-human-nav[data-seven-human-nav] > .seven-language-switch,
+  nav.seven-human-nav[data-seven-human-nav] > .seven-language-switch {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    margin-inline-start: 6px !important;
+  }
+
+  aside.seven-person-anchor[data-seven-person-anchor] {
+    padding: 5px 10px !important;
+    gap: 8px !important;
+  }
+
+  aside.seven-person-anchor .seven-person-anchor-main img {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    max-height: 32px !important;
+  }
+
+  nav.seven-worlds:not([data-worlds-visual]) {
+    padding: 6px 10px !important;
+    gap: 6px !important;
+  }
+
+  /* Keep floating control pill out of the way on phones */
+  .control-trigger {
+    display: none !important;
+  }
+
+  /* Keep Ask Igor floating button tidy and never covering bottom card labels */
+  .signal-key-trigger {
+    width: 44px !important;
+    height: 44px !important;
+    bottom: 12px !important;
+    inset-inline-end: 12px !important;
+  }
+}
+
+/* 8. Harmonize legacy neon-green (#8cff00) accents on editorial pages */
+body:not(.home-page) .eyebrow {
+  color: #e4c99b !important;
+}
+
+body:not(.home-page) .hero .button.primary,
+body:not(.home-page) .hero .btn.primary {
+  background: #e4c99b !important;
+  color: #111312 !important;
+  border-color: #e4c99b !important;
+}
+
+/* 9. Polish visible Facebook & Instagram (#meta-edition) and Viral Front on dark homepage */
+body.home-page #meta-edition.meta-edition {
+  background: #14171a !important;
+  color: #f4f1ea !important;
+  border: 1px solid rgba(228, 201, 155, 0.25) !important;
+  border-radius: 14px !important;
+  width: min(1180px, calc(100% - 28px)) !important;
+  margin: 24px auto !important;
+  padding: clamp(16px, 3vw, 28px) !important;
+  box-sizing: border-box !important;
+}
+
+body.home-page #meta-edition.meta-edition h2,
+body.home-page #meta-edition.meta-edition h3,
+body.home-page #meta-edition.meta-edition h4 {
+  color: #f7f4ec !important;
+}
+
+body.home-page #meta-edition.meta-edition a {
+  color: #e4c99b !important;
+}
+
+body.home-page #meta-edition.meta-edition article {
+  background: #1c2025 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  color: #f4f1ea !important;
+}
+
+body.home-page #meta-edition.meta-edition small,
+body.home-page #meta-edition.meta-edition p {
+  color: #cfd5dd !important;
+}
+
+/* 10. Prevent mid-date wrapping ("2022-" / "09-20") across all cards & locales */
+time,
+bdi[dir="ltr"],
+.im-metrics span {
+  white-space: nowrap;
+}
+
+.im-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+/* 11. Balance /evidence/ 2-column gallery so no giant empty black half-column appears */
+.seven-route-editorial[data-world="evidence"] .route-scenes figure:first-child {
+  grid-column: auto !important;
+}
+
+/* 12. Fix contrast on localized homepage #work cards (EN/RU/AR/HE) */
+body.home-page #work,
+body.home-page section.work {
+  background: #121415 !important;
+  color: #f4f1ea !important;
+}
+
+body.home-page #work h2,
+body.home-page #work h3,
+body.home-page section.work h2,
+body.home-page section.work h3 {
+  color: #f7f4ec !important;
+}
+
+body.home-page #work article,
+body.home-page section.work article,
+body.home-page #work .work-card,
+body.home-page #work .card {
+  background: #1b1e22 !important;
+  color: #e8e4da !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body.home-page #work p,
+body.home-page section.work p {
+  color: #d6d2c7 !important;
+}
+
+body.home-page #work a,
+body.home-page section.work a {
+  color: #e4c99b !important;
+}
+
+/* 13. Ensure floating pills never overlap footer copy & give mobile /contact/ hero breathing room */
+footer,
+.footer {
+  padding-bottom: max(78px, env(safe-area-inset-bottom)) !important;
+}
+
+@media (max-width: 760px) {
+  section[data-matte-plate="contact"] .hero-copy {
+    padding-inline: 16px !important;
+  }
+
+  body.home-page #home .visual-premiere-pair > a > span {
+    padding-bottom: 18px !important;
+  }
+}
+

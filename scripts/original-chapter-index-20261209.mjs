@@ -361,6 +361,20 @@ export async function installOriginalChapterIndex(out){
     // Do not put a film wall ahead of a form, dashboard or conversation entry.
     const close=h.lastIndexOf('</main>');assert.ok(close>boundary,route+' main close');
     boundary=close;
+  }else{
+    // Place the route editorial gallery after the first hero/header section containing <h1>
+    // so the page title and primary context always stay above the fold.
+    const mainEnd=h.lastIndexOf('</main>');
+    const mainInner=h.slice(boundary,mainEnd>boundary?mainEnd:h.length);
+    const h1Idx=mainInner.search(/<h1\b/i);
+    if(h1Idx>=0){
+      const afterH1=mainInner.slice(h1Idx);
+      const closeBlock=afterH1.search(/<\/(?:section|header)>/i);
+      if(closeBlock>=0){
+        const tagLen=afterH1.slice(closeBlock).match(/^<\/(?:section|header)>/i)[0].length;
+        boundary=boundary+h1Idx+closeBlock+tagLen;
+      }
+    }
   }
   h=(h.slice(0,boundary)+section+h.slice(boundary)).replace('</head>',routeCss+worldCss+filmCss+matteArchiveCss+"<style data-seven-progressive-discovery>.seven-route-editorial .route-more{margin-block:1rem;border-block-start:1px solid var(--world-accent,#f1cb81)}.seven-route-editorial .route-more summary{min-height:48px;padding:.8rem .65rem;cursor:pointer;color:var(--world-accent,#f1cb81);font-weight:700;line-height:1.5}.seven-route-editorial .route-more summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}.seven-route-editorial .route-more[open] summary{margin-block-end:1rem}@media(max-width:700px){.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes figure{grid-column:auto!important;grid-row:auto!important}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes-preview figure:first-child{grid-column:1/-1!important}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes img{aspect-ratio:4/3!important;object-fit:contain!important;max-height:180px}.seven-route-editorial[data-world]:not([data-layout=evidence]) .route-scenes-preview figure:first-child img{max-height:280px}.seven-route-editorial .route-scenes figcaption{font-size:.88rem;line-height:1.35}.seven-route-editorial .route-scenes figure>a{padding-block-end:.25rem}}</style>"+'</head>');
   await fs.writeFile(file,ensureFilmRuntime(h),'utf8');
