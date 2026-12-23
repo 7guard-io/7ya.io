@@ -7,7 +7,7 @@ const profiles=[
  'https://www.instagram.com/igor.vepretski/',
  'https://www.instagram.com/vepretski.igor/',
  'https://www.tiktok.com/@igor.vepretski',
- 'https://www.youtube.com/@IgorVepretski',
+ 'https://www.youtube.com/@Igor.vepretski',
  'https://www.facebook.com/vepretski7',
  'https://www.linkedin.com/in/vepretski/',
  'https://www.threads.net/@igor.vepretski',
