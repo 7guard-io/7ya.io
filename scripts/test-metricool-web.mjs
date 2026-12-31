@@ -11,6 +11,7 @@ test('one localized snippet per eligible page, idempotent, correct public identi
     assert.equal(once.split(METRICOOL_MARKER).length, 2);
     assert.equal(once.split(TRACKER_URL).length, 2);
     assert.ok(once.includes(METRICOOL_HASH));
+    assert.ok(once.includes('padding:12px 16px 96px'), 'reserve space for fixed Ask Igor control');
     assert.ok(once.includes('id="seven-metricool-consent" lang="' + lang + '"'));
     assert.equal(injectMetricoolPage(file, once), once);
     assert.throws(() => injectMetricoolPage(file, once + snippetFor(page(lang))));

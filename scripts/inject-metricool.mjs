@@ -85,9 +85,9 @@ export function snippetFor(html) {
   const direction = lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr';
   return [
     METRICOOL_MARKER,
-    '<aside id="seven-metricool-consent" lang="' + lang + '" dir="' + direction + '" aria-label="' + title + '" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:#161b19;color:#f4f0e7;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere">',
+    '<aside id="seven-metricool-consent" lang="' + lang + '" dir="' + direction + '" aria-label="' + title + '" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px 96px;background:#161b19;color:#f4f0e7;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere">',
     '<span>' + message + '</span> <a href="https://help.metricool.com/use-of-cookies-in-metricool-v5dg7" rel="noreferrer noopener" target="_blank" style="color:#f4f0e7;text-decoration:underline">Metricool</a>',
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">',
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">',
     '<button type="button" data-allow aria-pressed="false" style="min-height:44px;padding:8px 12px;border:1px solid #c5b79b;border-radius:4px;background:#222a26;color:#f4f0e7;cursor:pointer">' + allow + '</button>',
     '<button type="button" data-decline aria-pressed="false" style="min-height:44px;padding:8px 12px;border:1px solid #c5b79b;border-radius:4px;background:#222a26;color:#f4f0e7;cursor:pointer">' + decline + '</button>',
     '</div></aside>',
