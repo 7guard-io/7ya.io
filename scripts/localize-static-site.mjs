@@ -3168,6 +3168,9 @@ function localizedInternalPath(value, locale) {
   let url; try{url=new URL(value,'https://7ya.io/')}catch{return value}
   if(url.hostname!=='7ya.io')return value;
   const pathname=url.pathname;
+  // Government 77 is a single Hebrew editorial with embedded international summaries.
+  // Do not rewrite its canonical URL to non-existent /en|ru|ar/research/77/ pages.
+  if (/^\/(?:(?:en|ru|ar)\/)?research\/77\/?$/.test(pathname)) return '/research/77/'+url.search+url.hash;
   const assetLike=/\.[a-z0-9]{1,8}$/i.test(pathname)||/^\/(assets|styles|scripts|api|data|knowledge)\//.test(pathname)||['/favicon.svg','/site.webmanifest','/sw.js','/service-worker.js','/robots.txt','/sitemap.xml'].includes(pathname);
   if(assetLike)return pathname+url.search+url.hash;
   const parts=pathname.split('/').filter(Boolean);
@@ -3493,6 +3496,15 @@ function applyLocale(html, locale, route) {
   next=rewriteSameHostReferences(next,locale,route);
   next=stampBuildDate(next,locale);
   next=replaceVisibleCopy(next,locale,route);
+  if(route==='research'&&locale!=='he'){
+    const journalCopy={
+      en:['Government 77','Independent policy journal in Hebrew with international summaries. A thought experiment.','Read the edition'],
+      ru:['Правительство 77','Независимый журнал о политике на иврите с международными резюме. Мысленный эксперимент.','Читать выпуск'],
+      ar:['حكومة 77','مجلة مستقلة للسياسات بالعبرية مع ملخصات دولية. تجربة فكرية.','اقرأ العدد']
+    }[locale];
+    if(journalCopy) next=next.replace(/<a\b[^>]*href=["']\/research\/77\/["'][^>]*>[\s\S]*?<\/a>/i,
+      '<a class="seven-route-depth-card text" href="/research/77/" hreflang="he"><small>7YA · POLICY JOURNAL</small><h3>'+esc(journalCopy[0])+'</h3><p>'+esc(journalCopy[1])+'</p><b>'+esc(journalCopy[2])+' ↗</b></a>');
+  }
   const hasDedicatedLaunchNav=/<nav class=["']launch-nav["']/i.test(next);
   const nav=primaryNavigation(locale,route);
   if(!hasDedicatedLaunchNav){
