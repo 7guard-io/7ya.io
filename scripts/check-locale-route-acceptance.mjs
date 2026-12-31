@@ -31,6 +31,20 @@ async function htmlFiles(directory) {
 }
 
 const failures=[];
+// Government 77 canonical editorial: Hebrew edition, translated discovery cards.
+const journalFile=path.join(dist,'research','77','index.html');
+try {
+  const edition=await fs.readFile(journalFile,'utf8');
+  if(!edition.includes('https://7ya.io/research/77/')) failures.push('Government 77: canonical URL missing');
+  if(!edition.includes('7544350100689596416')) failures.push('Government 77: verified LinkedIn issue link missing');
+} catch {
+  failures.push('Government 77: canonical edition missing from public artifact');
+}
+for(const locale of locales){
+  const page=await fs.readFile(path.join(dist,locale,'research','index.html'),'utf8');
+  if(!page.includes('href="/research/77/"')) failures.push(locale+'/research: missing canonical Government 77 link');
+  if(/href=["']\/(?:en|ru|ar)\/research\/77\/?["']/i.test(page)) failures.push(locale+'/research: link to non-existent localized Government 77 edition');
+}
 for(const locale of locales){
   const html=await fs.readFile(path.join(dist,locale,'index.html'),'utf8');
   for(const untranslated of ['רגעים אישיים · REAL מדיה','7YA · ORIGINAL / מחובר למקור מדיה','גיבורי העל של התקופה']) {
