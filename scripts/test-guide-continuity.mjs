@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
 import { onRequestPost, onRequestGet } from '../functions/api/guide.js';
 const messages = [
   { role: 'user', content: 'את העסק שלי לסוכנויות' },
@@ -151,3 +153,89 @@ test('NVIDIA failure remains visible when both providers fail',async()=>{
 });
 
 test('NVIDIA defaults to current hosted Omni model with bounded inference', async()=>{const original=globalThis.fetch;let sent;globalThis.fetch=async(url,init)=>{sent=JSON.parse(init.body);return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({reply:'A useful first step.'})}}]}),{status:200,headers:{'content-type':'application/json'}})};try{const response=await diagnosticGet({request:new Request('https://7ya.io/api/guide?probe=1',{headers:{'cf-connecting-ip':'diag-omni-model'}}),env:{NVIDIA_NIM_API_KEY:'test-only'}});const data=await response.json();assert.equal(data.engine_path,'nvidia');assert.equal(sent.model,'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning');assert.equal(sent.reasoning_budget,256);assert.equal(sent.max_tokens,2048);assert.equal(sent.stream,false);}finally{globalThis.fetch=original;}});
+
+/* Browser interaction contract, executed without provider calls or storage. */
+function makeWidgetHarness(locale, replies) {
+  class Node {
+    constructor(tag) {
+      this.tagName=tag; this.children=[]; this.dataset={}; this.attributes={};
+      this.listeners={}; this.style={setProperty(){}}; this.classList={toggle(){},add(){}};
+      this.value=''; this.textContent=''; this.hidden=false; this.scrollHeight=44;
+    }
+    append(...nodes){ for(const n of nodes){n.parent=this;this.children.push(n);} }
+    prepend(n){n.parent=this;this.children.unshift(n);}
+    replaceChildren(...nodes){this.children=[];this.append(...nodes);}
+    remove(){if(this.parent)this.parent.children=this.parent.children.filter(n=>n!==this);}
+    setAttribute(k,v){this.attributes[k]=String(v);}
+    getAttribute(k){return this.attributes[k];}
+    addEventListener(k,fn){(this.listeners[k]??=[]).push(fn);}
+    emit(k,event={}){for(const fn of this.listeners[k]||[])fn({preventDefault(){},...event});}
+    closest(){return this;}
+    focus(){}
+    get childElementCount(){return this.children.length;}
+  }
+  const body=new Node('body');
+  const page=new Node('window');
+  page.matchMedia=()=>({matches:true});
+  page.innerHeight=800;
+  const doc={body,documentElement:{lang:locale},createElement:t=>new Node(t),
+    createTextNode:t=>Object.assign(new Node('#text'),{textContent:t}),querySelector:()=>null,
+    addEventListener(){}};
+  const requests=[];
+  const fakeFetch=async (_url,options)=>{
+    requests.push(JSON.parse(options.body));
+    const data=await replies.shift();
+    return {status:data.status??200,ok:(data.status??200)<400,
+      headers:{get:()=> 'application/json'},json:async()=>data};
+  };
+  const sandbox={window:page,document:doc,location:{pathname:'/chat/'},navigator:{},
+    console:{warn(){}},AbortController,URL,fetch:fakeFetch,setTimeout:()=>0,clearTimeout(){}};
+  new Script(widgetSource).runInNewContext(sandbox);
+  function find(predicate,node=body){if(predicate(node))return node;for(const child of node.children){const found=find(predicate,child);if(found)return found;}}
+  const byClass=name=>find(n=>String(n.className||'').split(' ').includes(name));
+  return {page,requests,find,byClass,input:find(n=>n.id==='ya-signal-input'),form:byClass('ya-signal-form'),quick:byClass('ya-signal-quick')};
+}
+const widgetSource = readFileSync(new URL('./7ya-signal-key-20260715.js', import.meta.url),'utf8');
+const flushWidget = () => new Promise(resolve=>setImmediate(resolve));
+for (const locale of ['he','en','ru','ar']) {
+  test('widget '+locale+': starter is editable, does not send or overwrite a draft',()=>{
+    const w=makeWidgetHarness(locale,[]);
+    const button=w.quick.children[0];
+    w.quick.emit('click',{target:button});
+    assert.equal(w.input.value,button.dataset.prompt);
+    assert.equal(w.requests.length,0);
+    w.input.value='my unsent draft';
+    w.quick.emit('click',{target:w.quick.children[1]});
+    w.page.emit('7ya:creator-seed',{detail:{prompt:'external seed'}});
+    assert.equal(w.input.value,'my unsent draft');
+    assert.equal(w.requests.length,0);
+  });
+}
+test('widget: a failed turn is editable and excluded from the next request',async()=>{
+  const w=makeWidgetHarness('en',[{status:503},{answer:'A source-grounded answer',provider:'cloudflare-ai'}]);
+  w.input.value='failed question';w.form.emit('submit');await flushWidget();
+  assert.equal(w.input.value,'failed question');
+  w.input.value='revised question';w.form.emit('submit');await flushWidget();
+  assert.equal(w.requests.length,2);
+  assert.equal(w.requests[1].messages.length,1);
+  assert.equal(w.requests[1].messages[0].content,'revised question');
+  assert.equal(w.byClass('ya-signal-messages').children.filter(n=>n.textContent==='failed question').length,0);
+  const followup=w.byClass('ya-signal-growth').children[1].children[0];
+  followup.emit('click');
+  assert.ok(w.input.value.includes('sources'));
+  assert.equal(w.requests.length,2);
+  w.byClass('ya-signal-reset').emit('click');
+  assert.equal(w.input.value,'');
+  assert.equal(w.byClass('ya-signal-growth'),undefined);
+});
+test('widget: a seed arriving during an active request cannot overwrite the failed draft',async()=>{
+  let finish;
+  const pending=new Promise(resolve=>{finish=resolve;});
+  const w=makeWidgetHarness('en',[pending]);
+  w.input.value='original message';w.form.emit('submit');
+  w.page.emit('7ya:creator-seed',{detail:{prompt:'unexpected seed'}});
+  assert.equal(w.input.value,'');
+  finish({status:503});await flushWidget();
+  assert.equal(w.input.value,'original message');
+  assert.equal(w.requests.length,1);
+});
