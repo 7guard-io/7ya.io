@@ -13,6 +13,8 @@
   const conversation = [];
   let busy = false;
   let companionState = null;
+  let failedTurn = null;
+  let latestFollowups = null;
 
   const COPY = {
     he: {
@@ -184,6 +186,33 @@
   const privacy = element('span', '', c.disclosure);
   footer.append(provider, privacy);
 
+  const interactionCopy = {
+    he: { hint:'אפשר לערוך הצעה לפני השליחה.', draft:'יש לכם טיוטה שלא נשלחה. שלחו או ערכו אותה לפני בחירת הצעה.', busy:'מתקבלת תשובה; הטיוטה לא שונתה.', next:'להמשיך מכאן', prompts:['הצג את המקורות והפרד עובדות מפרשנות.', 'סכם את השיחה עד כאן.', 'הצע צעד מעשי אחד שאוכל לבצע.'] },
+    en: { hint:'Edit the suggestion before sending.', draft:'You have an unsent draft. Send or edit it before choosing a suggestion.', busy:'A response is pending; your draft was not changed.', next:'Continue from here', prompts:['Show the sources and distinguish facts from interpretation.', 'Summarize our conversation so far.', 'Suggest one practical step I can take.'] },
+    ru: { hint:'Отредактируйте подсказку перед отправкой.', draft:'У вас есть неотправленный черновик. Отправьте или измените его перед выбором подсказки.', busy:'Ожидается ответ; черновик не изменён.', next:'Продолжить отсюда', prompts:['Покажи источники и отдели факты от интерпретации.', 'Подведи итог нашей беседы.', 'Предложи один практический шаг.'] },
+    ar: { hint:'يمكنك تعديل الاقتراح قبل إرساله.', draft:'لديك مسودة غير مرسلة. أرسلها أو عدّلها قبل اختيار اقتراح.', busy:'الرد قيد الانتظار؛ لم تتغير مسودتك.', next:'تابع من هنا', prompts:['اعرض المصادر وافصل الحقائق عن التفسير.', 'لخّص محادثتنا حتى الآن.', 'اقترح خطوة عملية واحدة يمكنني تنفيذها.'] }
+  }[locale];
+  const interactionStatus = element('span', 'ya-signal-keyboard-hint');
+  interactionStatus.setAttribute('role', 'status');
+  form.append(interactionStatus);
+  function stagePrompt(value) {
+    const prompt = String(value || '').trim().slice(0, input.maxLength);
+    if (!prompt) return;
+    if (busy) {
+      interactionStatus.textContent = interactionCopy.busy;
+      return;
+    }
+    if (input.value.trim() && input.value !== prompt) {
+      interactionStatus.textContent = interactionCopy.draft;
+      input.focus({preventScroll:true});
+      return;
+    }
+    input.value = prompt;
+    interactionStatus.textContent = interactionCopy.hint;
+    resizeInput();
+    input.focus({preventScroll:true});
+  }
+
   panel.append(header, messages, quick, form, footer);
   root.append(panel, launcher);
   (document.querySelector('[data-iv-reader-tools]') || document.body).append(root);
@@ -241,9 +270,7 @@
     const review = element('button','ya-signal-copy',growthCopy.review);
     review.type='button';
     review.addEventListener('click',()=>{
-      if(busy) return;
-      input.value = growthCopy.prefix+action;
-      resizeInput(); input.focus();
+      stagePrompt(growthCopy.prefix+action);
     });
     buttons.append(review); row.append(buttons); messages.append(row);
   }
@@ -275,6 +302,7 @@
   reset.addEventListener('click',()=>{
     if(busy) return;
     conversation.length=0; companionState=null; input.value='';
+    failedTurn=null; latestFollowups=null; interactionStatus.textContent='';
     resizeInput(); quick.hidden = false;
     messages.replaceChildren(element('div','ya-signal-message bot',c.hello));
     updateQuickPrompts(); input.focus();
@@ -289,6 +317,22 @@
       button.dataset.prompt = prompt;
       quick.append(button);
     });
+  }
+
+  function addFollowups() {
+    latestFollowups?.remove();
+    const section = element('div', 'ya-signal-growth');
+    section.append(element('div', 'ya-signal-source-label', interactionCopy.next));
+    const row = element('div', 'ya-signal-links');
+    for (const prompt of interactionCopy.prompts) {
+      const button = element('button', 'ya-signal-copy', prompt);
+      button.type = 'button';
+      button.addEventListener('click', () => stagePrompt(prompt));
+      row.append(button);
+    }
+    section.append(row);
+    messages.append(section);
+    latestFollowups = section;
   }
 
   async function requestCompanion(payload) {
@@ -313,6 +357,14 @@
     const message = String(text || '').trim();
     if (busy || !message) return;
     busy = true;
+    interactionStatus.textContent = '';
+    // A failed turn never becomes context for a different question.
+    if (failedTurn) {
+      failedTurn.user.remove();
+      failedTurn.error.remove();
+      if (conversation[conversation.length - 1] === failedTurn.entry) conversation.pop();
+      failedTurn = null;
+    }
     reset.disabled = true;
     input.disabled = true;
     submit.disabled = true;
@@ -320,11 +372,9 @@
     input.value = '';
     resizeInput();
     messages.setAttribute('aria-busy', 'true');
-    const last = conversation[conversation.length - 1];
-    if (!last || last.role !== 'user' || last.content !== message) {
-      addMessage(message, 'user');
-      conversation.push({ role: 'user', content: message });
-    }
+    const userMessage = addMessage(message, 'user');
+    const entry = { role: 'user', content: message };
+    conversation.push(entry);
     let succeeded = false;
     const waiting = addMessage(c.waiting, 'waiting');
 
@@ -351,6 +401,7 @@
       addLinks(actionLinks);
       addPublicSources(data.related_sources);
       addGrowthMove(data.growth);
+      addFollowups();
       if (navigator.clipboard?.writeText) {
         const copyRow=element('div','ya-signal-links');
         const copyButton=element('button','ya-signal-copy',extras.copy);
@@ -367,6 +418,7 @@
     } catch (error) {
       waiting.textContent = error.message === 'rate_limited' ? c.rateLimited : c.fallback;
       waiting.classList.add('error');
+      failedTurn = { user: userMessage, error: waiting, entry };
       messages.scrollTop = messages.scrollHeight;
       console.warn('Speak with Igor continuity fallback', error && error.message ? error.message : error);
     } finally {
@@ -415,7 +467,7 @@
   });
   quick.addEventListener('click', event => {
     const button = event.target.closest('button[data-prompt]');
-    if (button) ask(button.dataset.prompt || '');
+    if (button) stagePrompt(button.dataset.prompt || '');
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -424,9 +476,7 @@
   window.addEventListener('7ya:creator-seed', event => {
     const seed = String((event.detail && event.detail.prompt) || '').trim();
     setOpen(true);
-    input.value = seed;
-    resizeInput();
-    input.focus({preventScroll:true});
+    stagePrompt(seed);
   });
 
   if (currentWorld) {
@@ -436,7 +486,7 @@
       action.type='button'; action.dataset.world=currentWorld.key;
       action.style.setProperty('--world-accent',currentWorld.color);
       action.setAttribute('aria-controls','ya-signal-panel');
-      action.addEventListener('click',()=>{setOpen(true);if(!busy){input.value=currentWorld[locale][1];resizeInput();input.focus({preventScroll:true});}});
+      action.addEventListener('click',()=>{setOpen(true);stagePrompt(currentWorld[locale][1]);});
       title.insertAdjacentElement('afterend',action);
     }
   }
