@@ -70,12 +70,13 @@
     return searchText.get(card);
   };
   let previous = null;
-  function render(append = false) {
+  function render(append = false, reportSearch = false) {
     const query = normalize(search.value).trim();
     const selectedTopic=topic?.value||'',selectedYear=year?.value||'';
     const matches = cards().filter(c => (!platform.value || c.dataset.platform === platform.value) && (!query || indexedText(c).includes(query)) &&
       (!selectedTopic||(selectedTopic==='unclassified'?!c.dataset.yaTopics:(c.dataset.yaTopics||'').split(' ').includes(selectedTopic))) &&
       (!selectedYear||(selectedYear==='unknown'?!c.dataset.yaYear:c.dataset.yaYear===selectedYear)));
+    if(reportSearch)globalThis.sevenyaUX?.searchOutcome("publication_atlas",Boolean(query),matches.length>0);
     // Loading more must not recreate existing cards or stop active playback.
     const sameFilter = previous && previous.collection === collection &&
       previous.platform === platform.value && previous.query === query && previous.topic===selectedTopic && previous.year===selectedYear;
@@ -125,7 +126,7 @@
       }
       if(!(known||instagram||facebook)||u.protocol!=='https:'||u.username||u.password||u.port)return;
       const media=button.closest('.ya-media'); if(!media)return;
-      const iframe=document.createElement('iframe'); iframe.src=u.href; iframe.title=button.dataset.yaLabel || button.textContent;
+      const iframe=document.createElement('iframe'); iframe.src=globalThis.sevenyaUX?.preparePlayer(u.href)||u.href; iframe.title=button.dataset.yaLabel || button.textContent;
       iframe.allow='encrypted-media; picture-in-picture; fullscreen'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
       openMedia.set(media,{nodes:[...media.childNodes],className:media.className});
       media.classList.add('ya-viewer-open');
@@ -137,7 +138,7 @@
       const originalLink=media.closest('.ya-card')?.querySelector('.ya-card-body > a');
       bar.append(provider);
       if(originalLink){const fallback=originalLink.cloneNode(true);fallback.className='ya-viewer-source';fallback.target='_blank';fallback.rel='noopener noreferrer';bar.append(fallback);}
-      bar.append(close);media.replaceChildren(bar,iframe);close.focus({preventScroll:true});return;
+      bar.append(close);media.replaceChildren(bar,iframe);globalThis.sevenyaUX?.playerOpened(iframe,iframe.src);close.focus({preventScroll:true});return;
     }
     if(button.dataset.yaTopicJump && topic){
       collection='all';limit=12;search.value='';platform.value='';topic.value=button.dataset.yaTopicJump;if(year)year.value='';
@@ -149,7 +150,7 @@
     if (button.dataset.yaFilter) {search.value='';platform.value=button.dataset.yaFilter;ensureCatalog().then(ok=>{if(ok){setPlatform(platform.value,'ledger');status.scrollIntoView({block:'nearest'});}});}
     if (button===more) {limit+=12;render(true);}
   });
-  search.addEventListener('input',()=>{limit=12;ensureCatalog().then(ok=>{if(ok)render();});});
+  search.addEventListener('input',()=>{limit=12;ensureCatalog().then(ok=>{if(ok)render(false,true);});});
   platform.addEventListener('change',()=>ensureCatalog().then(ok=>{if(ok)setPlatform(platform.value);}));
   for(const filter of [topic,year].filter(Boolean))filter.addEventListener('change',()=>{limit=12;ensureCatalog().then(ok=>{if(ok)render();});});
   controls.hidden=false;options();if(cardsByScope.size)render();else status.textContent=loadCopy[0];
