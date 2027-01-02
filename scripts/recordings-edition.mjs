@@ -14,14 +14,43 @@ const writing = [
   ['https://www.zman.co.il/352289/','זמן ישראל · 27.11.2022','כללי המשחק השתנו – חינוך בעידן המודרני','Education when the rules of the game change','Образование, когда правила игры меняются','التعليم حين تتغيّر قواعد اللعبة'],
   ['https://www.zman.co.il/350569/','זמן ישראל · 10.11.2022','״לבן שלי אין טיקטוק!״','“My son doesn’t have TikTok!”','«У моего сына нет TikTok!»','«ابني لا يستخدم تيك توك!»'],
   ['https://www.linkedin.com/feed/update/urn:li:ugcPost:7478082728211574784','LinkedIn · 01.07.2026','מה בונה שותפות','What makes a partnership','Из чего складывается партнёрство','ما الذي يصنع الشراكة'],
-  ['https://www.tiktok.com/@igor.vepretski/video/7650534474920332565','TikTok · 12.06.2026','ילדים שנופלים בין הכיסאות','Children who slip through the cracks','Дети, которых система упускает','أطفال يغفل عنهم النظام']
+  ['https://www.tiktok.com/@igor.vepretski/video/7650534474920332565','TikTok · 12.06.2026','ילדים שנופלים בין הכיסאות','Children who slip through the cracks','Дети, которых система упускает','أطفال يغفل عنهم النظام'],
+  ["https://holon.mynet.co.il/local_news/article/hjxqegkiq","mynet Holon · 13.05.2022","החזרה לשכונה","Returning to the neighborhood","Возвращение в район","العودة إلى الحي"],
+  ["https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/","Reshet 13 · 22.05.2022 · 05:57","מהמשטרה לעשייה חברתית","From policing to social action","От полиции к социальной инициативе","من الشرطة إلى العمل الاجتماعي"]
 ];
+// Original editorial summaries of public source texts; not interview transcripts or current outcome claims.
+const sourceNotes = {
+  "https://www.zman.co.il/352289/": {
+    "he": "בטור דעה משנת 2022, ופרצקי מתאר את הרשתות כמרחב שבו צעירים לומדים נורמות ומחפשים מודלים לחיקוי. הוא מציע שאנשי חינוך ויזמים חברתיים יתחרו על תשומת הלב באמצעות תוכן מושך, במקום להסתפק בביקורת על הדור הצעיר.",
+    "en": "In this 2022 opinion column, Vepretski describes social platforms as places where young people learn norms and look for role models. He argues that educators and social entrepreneurs should compete for attention through compelling content rather than merely criticize the younger generation.",
+    "ru": "В авторской колонке 2022 года Вепрецкий описывает социальные платформы как среду, где молодёжь усваивает нормы и ищет примеры для подражания. Он предлагает педагогам и социальным предпринимателям бороться за внимание с помощью интересного контента, а не ограничиваться критикой молодого поколения.",
+    "ar": "في مقال رأي عام 2022، يصف فيبريتسكي المنصات الاجتماعية بأنها فضاءات يتعلم فيها الشباب المعايير ويبحثون عن القدوة. ويدعو المربين ورواد الأعمال الاجتماعيين إلى جذب الانتباه بمحتوى مشوق بدلاً من الاكتفاء بانتقاد الجيل الشاب."
+  },
+  "https://www.zman.co.il/350569/": {
+    "he": "הטור מציע לבחון גם את המחיר החברתי של הדרה מהמרחב הדיגיטלי. לצד הכרה בסיכוני השימוש ברשת, ופרצקי מדגיש הדרכה הורית ושימוש מודע. זוהי עמדה ושאלת מחקר מוצעת, לא הוכחה קלינית לנזק של הימנעות מטיקטוק.",
+    "en": "The column asks readers to consider the social cost of exclusion from digital spaces. While acknowledging risks, Vepretski emphasizes parental guidance and informed use. This is an opinion and proposed research question, not clinical evidence that avoiding TikTok causes harm.",
+    "ru": "Колонка предлагает учитывать социальную цену исключения из цифровой среды. Признавая риски, Вепрецкий подчёркивает роль родителей и осознанного использования. Это авторская позиция и исследовательский вопрос, а не клиническое доказательство вреда отказа от TikTok.",
+    "ar": "يدعو المقال إلى النظر في الكلفة الاجتماعية للإقصاء من الفضاء الرقمي. ومع الإقرار بالمخاطر، يؤكد فيبريتسكي أهمية توجيه الوالدين والاستخدام الواعي. هذا رأي وسؤال بحثي مقترح، وليس دليلاً سريرياً على ضرر الامتناع عن تيك توك."
+  },
+  "https://holon.mynet.co.il/local_news/article/hjxqegkiq": {
+    "he": "בפרופיל של חופית כהן אולאי מתוארת נקודת המפנה בין שנות השירות לבין היוזמה החברתית. ופרצקי מספר על הקשר עם מתנדבי עלם בצעירותו ועל הרצון להציע לנוער בג׳סי כהן מרחב טכנולוגי שמתאים לעולמו. הכתבה מתעדת את החזון וגיוס המשאבים באותה עת, לא הוכחה להשלמת המרכז.",
+    "en": "Hofit Cohen Olai’s profile documents the transition from public service to social entrepreneurship. Vepretski recalls the role of ELEM volunteers in his youth and his ambition to offer young people in Jesse Cohen a technology-centered space. The article records the vision and fundraising at the time, not proof that the center was completed.",
+    "ru": "В материале Хофит Коэн Олай описан переход от государственной службы к социальной инициативе. Вепрецкий вспоминает волонтёров ELEM и стремление создать технологическое пространство для молодёжи района Джесси Коэн. Статья фиксирует замысел и сбор средств на тот момент, а не подтверждает завершение центра.",
+    "ar": "يوثق تقرير حوفيت كوهين أولاي الانتقال من الخدمة العامة إلى المبادرة الاجتماعية. يستعيد فيبريتسكي دور متطوعي ELEM في شبابه وطموحه لإنشاء مساحة تقنية لشباب حي جيسي كوهين. يوثق المقال الرؤية وجمع التمويل آنذاك ولا يثبت اكتمال المركز."
+  },
+  "https://13tv.co.il/item/news/haolam-haboker/season-01/clips/u0uoy-903061791/": {
+    "he": "כתבת הטלוויזיה מציגה את ההחלטה לעזוב את העבודה במשטרה כדי לקדם מרכז לנוער בסיכון. אפשר לצפות בשידור המקורי ולהשוות את הצגת המיזם ב־2022 לטורי הדעה שפורסמו בהמשך אותה שנה.",
+    "en": "This television segment presents the decision to leave policing to pursue a center for at-risk youth. Watch the original broadcast alongside the opinion columns published later that year.",
+    "ru": "Телесюжет рассказывает о решении уйти из полиции ради создания центра для подростков группы риска. Оригинальную передачу можно сопоставить с авторскими колонками, опубликованными позднее в том же году.",
+    "ar": "يعرض التقرير التلفزيوني قرار ترك العمل في الشرطة سعياً لإنشاء مركز للشباب المعرضين للخطر. يمكن مشاهدة البث الأصلي ومقارنته بمقالات الرأي المنشورة لاحقاً في العام نفسه."
+  }
+};
 const languages = ['he','en','ru','ar'];
 const labels = {
-  he:['מהאולפן ומהשטח','טורים ופוסטים של איגור','לכל ההקלטות','ניגון','לסרטון ב־YouTube'],
-  en:['From the studio and the field','Columns and posts by Igor','Browse all recordings','Play','Watch on YouTube'],
-  ru:['В студии и за её пределами','Колонки и посты Игоря','Все записи','Воспроизвести','Открыть на YouTube'],
-  ar:['من الاستوديو والميدان','مقالات إيغور ومنشوراته','جميع التسجيلات','تشغيل','المشاهدة على YouTube']
+  he:['מהאולפן ומהשטח','טורים, רעיונות וסיקור מקורי','לכל ההקלטות','ניגון','לסרטון ב־YouTube'],
+  en:['From the studio and the field','Columns, ideas and original coverage','Browse all recordings','Play','Watch on YouTube'],
+  ru:['В студии и за её пределами','Колонки, идеи и оригинальные публикации','Все записи','Воспроизвести','Открыть на YouTube'],
+  ar:['من الاستوديو والميدان','مقالات وأفكار وتغطية أصلية','جميع التسجيلات','تشغيل','المشاهدة على YouTube']
 };
 const homeActions = {
   he: ['לצפייה בסיפור שלי', 'לפרקי החיים'],
@@ -95,7 +124,7 @@ export function addRecordingsEdition(html, locale, route) {
     const mirrors = moment?.mirrors?.length ? `<details class="recording-mirrors"><summary>${escape(mirrorLabels[locale])}</summary>${moment.mirrors.map(m=>`<a href="${escape(m.url)}" rel="noopener noreferrer">${escape(m.id || 'Podbean')} ↗</a>`).join(' · ')}</details>` : '';
     return `<article class="recording"><a class="recording-cover" data-recording="${id}" href="${url}" aria-label="${play} · ${title}"><img width="480" height="360" loading="lazy" src="${poster}" alt=""><span aria-hidden="true">▶</span></a><small dir="auto">${credit}</small><h3>${title}</h3><a class="recording-source" href="${url}">${source} ↗</a>${timestamp}${mirrors}</article>`;
   }).join('\n');
-  const links = writing.map(row => `<a href="${row[0]}"><small dir="auto">${row[1]}</small><strong>${escape(row[column])}</strong><span aria-hidden="true">↗</span></a>`).join('\n');
+  const links = writing.map(row => `<a href="${row[0]}"><small dir="auto">${row[1]}</small><strong>${escape(row[column])}</strong>${sourceNotes[row[0]] ? `<p style="margin:.45rem 0 0;line-height:1.55;font-size:.95rem">${escape(sourceNotes[row[0]][locale])}</p>` : ''}<span aria-hidden="true">↗</span></a>`).join('\n');
   const film = route === 'articles' ? '' : `<header><h2>${heading}</h2>${route === '' ? `<a href="${mediaPath}">${more} ↗</a>` : ''}</header><div class="recording-grid">${cards}</div>`;
   const section = `<section class="recording-edition${route === '' ? ' recording-edition--home' : ''}" id="recordings">${film}<h2>${columns}</h2><div class="recording-links">${links}</div></section>`;
   if (route === '') {
