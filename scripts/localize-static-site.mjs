@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { aliasRoutes, canonicalRoutes, publicRouteDirectories } from './site-contract.mjs';
 import { routeTranslations } from './locale-route-translations.mjs';
+import {editorialDepthTranslations} from './editorial-depth-locales-20270102.mjs';
 
 export const generatedLocaleRoots = ['en','ru','ar'];
 const allLocales = ['he', ...generatedLocaleRoots];
@@ -3252,6 +3253,7 @@ function replaceVisibleCopy(html, locale, route) {
   }[locale];
   translations.set("המאגר שומר את הדרך מ־2011 ועד היום. כאן מקבלים טעימה מהרגעים שבהם אפשר לראות גם את מה שהקהל עשה עם התוכן — צפיות, תגובות, שיתופים והפצה מעבר לחשבון Owned.", "The archive preserves the path from 2011 to today. This section offers a glimpse of moments that show how audiences engaged with the content — views, comments, shares and distribution beyond an owned account.");
   if (archiveAudienceCopy) translations.set('המאגר שומר את הדרך מ־2011 ועד היום.', archiveAudienceCopy);
+  for(const [source,target] of editorialDepthTranslations(route,locale)) translations.set(source,target);
   const protectedBlocks=[];
   let next=html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,block=>{
     const token='__7YA_LOCALE_PROTECTED_'+protectedBlocks.length+'__';
