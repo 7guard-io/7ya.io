@@ -1096,6 +1096,9 @@ const { installJoltMoment } = await import('./jolt-moment-20270102.mjs');
 await installJoltMoment(output);
 console.log('SITEWIDE_VISUAL_POLISH: PASS (' + visualPolishCount + ' HTML pages unified)');
 
+const { installSourceLifeDossier } = await import('./source-life-dossier-20270102.mjs');
+await installSourceLifeDossier(output);
+
 const artifactFiles = await walk(output);
 const hashes = {};
 for (const file of artifactFiles) {
