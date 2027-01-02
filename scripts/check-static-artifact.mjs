@@ -128,9 +128,44 @@ if (artifactFiles.length !== manifestedFiles.size || artifactFiles.some(file => 
   fail('artifact files do not exactly match the immutable manifest');
 }
 
+// Hashes alone cannot detect a corrupted image that was committed that way.
+function imageStructureError(relative,bytes) {
+  const ext=path.extname(relative).toLowerCase();
+  if(ext==='.png'){
+    if(bytes.length<33||!bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')))return 'invalid PNG header';
+    let offset=8,sawHeader=false,sawData=false;
+    while(offset+12<=bytes.length){
+      const size=bytes.readUInt32BE(offset),type=bytes.toString('ascii',offset+4,offset+8),end=offset+12+size;
+      if(end>bytes.length)return 'truncated PNG chunk';
+      if(!sawHeader){if(type!=='IHDR'||size!==13)return 'missing PNG IHDR';sawHeader=true;}
+      if(type==='IDAT')sawData=true;
+      if(type==='IEND')return size===0&&sawData&&end===bytes.length?null:'invalid PNG end';
+      offset=end;
+    }
+    return 'missing PNG IEND';
+  }
+  if(ext==='.webp'){
+    if(bytes.length<20||bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')return 'invalid WebP header';
+    const declared=bytes.readUInt32LE(4)+8;
+    if(declared>bytes.length||declared<20)return 'truncated WebP container';
+    let offset=12;
+    while(offset+8<=declared){
+      const size=bytes.readUInt32LE(offset+4);offset+=8+size+(size%2);
+      if(offset>declared)return 'truncated WebP chunk';
+    }
+    return offset===declared?null:'incomplete WebP container';
+  }
+  if(ext==='.jpg'||ext==='.jpeg'){
+    if(bytes.length<4||bytes[0]!==0xff||bytes[1]!==0xd8||bytes.lastIndexOf(Buffer.from([0xff,0xd9]))<2)return 'incomplete JPEG container';
+  }
+  return null;
+}
+let imageContainers=0;
+
 for (const [relative, expectedHash] of manifestEntries) {
   const body = await fs.readFile(path.join(output, relative));
   const actualHash = crypto.createHash('sha256').update(body).digest('hex');
+  if(/\.(png|webp|jpe?g)$/i.test(relative)){imageContainers++;const problem=imageStructureError(relative,body);if(problem)fail(relative+': '+problem);}
   if (actualHash !== expectedHash) fail(`hash mismatch for ${relative}`);
 
   if (relative.endsWith('.html') || relative.endsWith('.css') || relative === 'site.webmanifest') {
@@ -142,6 +177,8 @@ for (const [relative, expectedHash] of manifestEntries) {
     }
   }
 }
+
+console.log('IMAGE_CONTAINER_STRUCTURE: '+imageContainers+' raster files checked (not full pixel decoding)');
 
 const brandAssets = [
   'assets/7ya-app-icon-180.png',

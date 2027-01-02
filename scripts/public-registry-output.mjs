@@ -14,6 +14,8 @@ export function shouldCopyPublicSource(root,source){
   const absolute=path.resolve(source);
   // Only visually reviewed, owner-cleared derivatives may enter the public US archive.
   const relative=path.relative(root,absolute).split(path.sep).join('/');
+  // Retain the damaged historical byte stream in Git, not in the public image projection.
+  if(relative==='assets/igor-hero-storm-20260715.webp')return false;
   // Media wall review pages, source ledger and build script must never be served.
   if (relative === 'media/wall' || relative === 'assets/media-wall') return true;
   if (relative.startsWith('media/wall/') || relative.startsWith('assets/media-wall/')) {

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source_context": "Owner post caption names Eco-Lake Petah Tikva, published 2025-10-21 per owner export; original post permalink unavailable. No capture date, metrics, photographer identity, or independently verified location asserted. Existing Instagram photo effects retained. Images are metadata-stripped web derivatives; original archive remains untouched.",
+  "assets": [
+    {
+      "id": "longboard-wood-detail",
+      "original_sha256": "efdb4e7accabc14287d780b12b8c351cedeab4125d12bef96cffb5ad5c8210fe",
+      "display_sha256": "6e925cb0966be1922812a2026f8a9e8c443a8cf3e056d94327098435e36703d7",
+      "display_dimensions": [
+        920,
+        1042
+      ],
+      "source": "owner Instagram posts export",
+      "publication_date": "2025-10-21",
+      "capture_date": null,
+      "public_permalink_verified": false,
+      "display_crop_for_privacy": false,
+      "claim_status": "documentation of publication only"
+    },
+    {
+      "id": "longboard-city-evening",
+      "original_sha256": "624cbb2184fc430670f21c04c6fa36c5c101296c30da990d270eb1daa71854c9",
+      "display_sha256": "b1d8341f99388d3186054f036f93d06c285f523dca255eb50b033be39bca6b6a",
+      "display_dimensions": [
+        600,
+        1080
+      ],
+      "source": "owner Instagram posts export",
+      "publication_date": "2025-10-21",
+      "capture_date": null,
+      "public_permalink_verified": false,
+      "display_crop_for_privacy": true,
+      "claim_status": "documentation of publication only"
+    },
+    {
+      "id": "longboard-street-perspective",
+      "original_sha256": "3a5e6eaf80825000eec4080b902eabfc41f9bcb5e5b356536c0ecb6ea7cad6f6",
+      "display_sha256": "bad42088bff97e39005665871f891a5fb7dd6e60c4683743c3688c72e5061334",
+      "display_dimensions": [
+        920,
+        1042
+      ],
+      "source": "owner Instagram posts export",
+      "publication_date": "2025-10-21",
+      "capture_date": null,
+      "public_permalink_verified": false,
+      "display_crop_for_privacy": false,
+      "claim_status": "documentation of publication only"
+    }
+  ]
+}

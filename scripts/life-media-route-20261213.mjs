@@ -624,12 +624,6 @@ const additionalThematicScenes = [
 const streamItem = (chapter, image, href, source, text) => ({ chapter, image, href, source, text });
 
 const streamScenes = [
-  streamItem('origin', '/assets/igor-hero-storm-20260715.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
-    he: ['האדם בפריים פתוח', 'דיוקן אישי שמכניס אותנו למסע לפני ההקשר.'],
-    en: ['The person in an open frame', 'A personal portrait that enters the journey before the context.'],
-    ru: ['Человек в открытом кадре', 'Личный портрет, который вводит в путь до контекста.'],
-    ar: ['الإنسان في إطار مفتوح', 'صورة شخصية تفتح الطريق قبل السياق.']
-  }),
   streamItem('service', '/assets/personal-hero-20260716/igor-public-service.webp', '/talk/', '7YA ORIGINAL · PUBLIC SERVICE', {
     he: ['נוכחות בשירות הציבורי', 'עוד שכבה של עבודה, אחריות וקול שנבנה בשטח.'],
     en: ['Presence in public service', 'Another layer of work, responsibility and a voice built in the field.'],
@@ -731,18 +725,6 @@ const streamScenes = [
     en: ['America · a city in motion', 'A frame that adds scale to the personal journey.'],
     ru: ['Америка · город в движении', 'Кадр, который добавляет масштаба личному пути.'],
     ar: ['أمريكا · مدينة متحركة', 'إطار يضيف مقياساً إلى الرحلة الشخصية.']
-  }),
-  streamItem('now', '/assets/igor-hero-storm-20260715.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
-    he: ['החיים גם במזג אוויר קשה', 'דיוקן נוסף של האדם שממשיך לבנות בתוך המציאות.'],
-    en: ['Life in difficult weather too', 'Another portrait of the person who keeps building inside reality.'],
-    ru: ['Жизнь и в трудную погоду', 'Ещё один портрет человека, который продолжает строить внутри реальности.'],
-    ar: ['الحياة في الطقس الصعب أيضاً', 'صورة أخرى للإنسان الذي يواصل البناء داخل الواقع.']
-  }),
-  streamItem('now', '/assets/igor-hero-storm-20260716.webp', '/igor-vepretski/', '7YA ORIGINAL · PERSONAL PORTRAIT', {
-    he: ['הפרק שנכתב עכשיו', 'האלבום נשאר חי גם אחרי שהעמוד נטען.'],
-    en: ['The chapter being written now', 'The album stays alive after the page has loaded.'],
-    ru: ['Глава, которая пишется сейчас', 'Альбом остаётся живым после загрузки страницы.'],
-    ar: ['الفصل الذي يُكتب الآن', 'يبقى الألبوم حياً بعد تحميل الصفحة.']
   }),
   streamItem('voice', '/assets/recordings/v7158BaZkiQ.webp', 'https://www.youtube.com/watch?v=v7158BaZkiQ', 'PUBLIC VIDEO · SOURCE-LINKED', {
     he: ['פריים מתוך שיחה ציבורית', 'פותחים את המקור כדי לשמוע את ההקשר המלא.'],
