@@ -1092,6 +1092,8 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
 }
 const { installVisitorDepth } = await import('./visitor-depth-20270102.mjs');
 await installVisitorDepth(output);
+const { installJoltMoment } = await import('./jolt-moment-20270102.mjs');
+await installJoltMoment(output);
 console.log('SITEWIDE_VISUAL_POLISH: PASS (' + visualPolishCount + ' HTML pages unified)');
 
 const artifactFiles = await walk(output);

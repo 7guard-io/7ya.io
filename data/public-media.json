@@ -3675,6 +3675,38 @@
       ],
       "impact": null,
       "sha256": "3aa6460802326f3187733f04b0d77fbadb80f6935f8d19b7a0dcf13e2e8f4dc3"
+    },
+    {
+      "id": "jolt-office-2023",
+      "src": "/assets/cycle2-archive-20261219/jolt-office-2023.webp",
+      "srcset": null,
+      "poster": "/assets/cycle2-archive-20261219/jolt-office-2023.webp",
+      "width": 960,
+      "height": 1280,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": null,
+      "date_type": "undated",
+      "place_he": "משרדי Jolt",
+      "place_en": "Jolt offices",
+      "caption_he": "איגור במשרדי Jolt, עם תיעוד ההכשרה בשיווק דיגיטלי",
+      "caption_en": "Igor at the Jolt offices with a digital marketing course display",
+      "caption_ru": "Игорь в офисе Jolt с документом о курсе цифрового маркетинга",
+      "caption_ar": "إيغور في مكاتب Jolt مع لوحة توثّق دورة التسويق الرقمي",
+      "alt": "איגור במשרדי Jolt, עם תיעוד ההכשרה בשיווק דיגיטלי",
+      "source": "https://7ya.io/assets/cycle2-archive-20261219/jolt-office-2023.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · Personal archive",
+      "tags": [
+        "jolt",
+        "digital-marketing",
+        "professional-development"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "674058020745bc8df957dfd9240d50546384e4fb16016bae8097c552b45d4270"
     }
   ]
 }
