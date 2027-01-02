@@ -204,8 +204,11 @@ test('reviewed public covers match their exact source URLs and exclude placehold
   }
   const rejected=cards.find(c=>c.includes('7503449606756925440'));
   assert.ok(rejected&&!rejected.includes('<img '));
-  // Preserve 345 prior cards; one additional source card and four enriched existing cards.
-  assert.equal(cards.length,346);
+  // Preserve all 346 prior cards and add exactly one verified graduation source.
+  assert.equal(cards.length,347);
+  const graduation=cards.filter(card=>card.includes("https://www.linkedin.com/feed/update/urn:li:activity:7095095389808148480/"));
+  assert.equal(graduation.length,1);
+  assert.ok(!graduation[0].includes("<img "),"Do not fabricate a graduation poster");
   const corpus=JSON.parse((await import('node:fs')).readFileSync('knowledge/social-corpus-20260918.json','utf8')).moments;
   for(const id of ['li-public-7155454127370600448','li-public-7197552505034010625','li-public-7077193146585014272','li-public-7145689710412156928','li-article-starton-20240518','li-article-education-20221208']){
    const record=corpus.find(r=>r.id===id);

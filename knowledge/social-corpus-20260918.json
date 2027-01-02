@@ -1436,7 +1436,17 @@
       "owned": true,
       "theme": "knowledge career",
       "featured": false,
-      "source_note": "Public LinkedIn post indexed by web search; not a live metric observation"
+      "source_note": "Igor Vepretski · original LinkedIn post; short anonymous comment excerpts",
+      "metrics": {
+        "comments": 62
+      },
+      "metric_source": "Public LinkedIn indexed page · inspected 2027-01-02 (crawl reported today; not live analytics)",
+      "metric_as_of": "2027-01-02",
+      "audience_reactions": [
+        "מצפה בקוצר רוח לתחילת הקורס",
+        "מתרגשים להתחיל לעבוד איתך",
+        "שיהיה לנו בהצלחה"
+      ]
     },
     {
       "id": "li-public-7296848193462394880",
@@ -1487,7 +1497,35 @@
       "theme": "now",
       "featured": false,
       "archive_only": false,
-      "source_note": "Public LinkedIn page inspected 2026-12-13 via search index; cached content, no current counters or verified media file."
+      "source_note": "Igor Vepretski · public LinkedIn indexed page inspected 2027-01-02; older cached content, no current counters or verified player",
+      "audience_reactions": [
+        "שמחים לראות שאתה נהנה מהקריירה החדשה שלך",
+        "אתה תמיד נותן ערך!"
+      ]
+    },
+    {
+      "id": "li-public-7095095389808148480",
+      "platform": "LinkedIn",
+      "date": "2023",
+      "kind": "owner_post",
+      "title": "סיום הכשרת Jolt ופרויקט הגמר של StartOn",
+      "summary": "פרסום סיום קורס השיווק הדיגיטלי והצגת פרויקט הגמר: אסטרטגיית שיווק ל־StartOn.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7095095389808148480/",
+      "owned": true,
+      "theme": "knowledge career starton",
+      "featured": false,
+      "archive_only": false,
+      "metrics": {
+        "comments": 19
+      },
+      "metric_source": "Public LinkedIn indexed page · inspected 2027-01-02 (crawl reported two days earlier; not live analytics)",
+      "metric_as_of": "2027-01-02",
+      "source_note": "Igor Vepretski · original LinkedIn post; anonymous public comment excerpts",
+      "audience_reactions": [
+        "אחלה קרוסלה שמרתי",
+        "אתה מקיים את החוכמה הגדולה של היישום שלאחר הלמידה",
+        "אלוף! כל הכבוד"
+      ]
     },
     {
       "id": "li-public-7145689710412156928",
@@ -1551,6 +1589,6 @@
   },
   "audience_voice_policy": "Public comments only; short excerpts; names omitted in the public projection; mixed response is preserved when visible.",
   "default_projection": "Non-archive public-life records; archive_only records remain available through the public-archive filter.",
-  "public_projection_count": 82,
-  "total_record_count": 87
+  "public_projection_count": 83,
+  "total_record_count": 88
 }

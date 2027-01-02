@@ -454,7 +454,10 @@ test('discussion archive includes every eligible dated positive comment count on
  for(const l of ['he','en','ru','ar']){
   const html=discussionArchivePanel(rows,p.social.moments,l,Array(28).fill('source'));
   assert.ok(html.includes('id="discussion-archive"'));
-  assert.equal((html.match(/<article>/g)||[]).length,actual.length);
+  const separatelyShown=new Set(['7016706339124965377','7077193146585014272','7095095389808148480']);
+  const remaining=actual.filter(r=>r.platform!=='LinkedIn'||!separatelyShown.has(r.id));
+  assert.equal((html.match(/<article>/g)||[]).length,remaining.length);
+  for(const id of separatelyShown)assert.ok(!html.includes('urn:li:activity:'+id+'/'),'Do not duplicate the career conversation');
   assert.doesNotMatch(html,/<iframe/);
  }
 });
@@ -509,4 +512,22 @@ test('approved Meta poster join is exact, hash checked, non-destructive and excl
   for(const bad of [{...entry,rights:'private'},{...entry,sha256:'0'.repeat(64)},{...entry,representation:'video'},{...entry,src:'/assets/../private.webp'}])
     assert.deepEqual(await joinApprovedMetaPosters([row],{records:[bad]},out),[row]);
  }finally{await fs.rm(out,{recursive:true,force:true});}
+});
+
+test('professional conversation preserves three canonical original discussions and honest dated counts in four locales',async()=>{
+ const {careerConversationPanel}=await import('./impact-library-build.mjs');
+ const {projectRegistries}=await import('./public-registry-output.mjs');
+ const source=projectRegistries(await read('master-public-record-20260918.json'),corpus).social.moments;
+ const ids=['7016706339124965377','7077193146585014272','7095095389808148480'];
+ for(const l of ['he','en','ru','ar']){
+  const h=careerConversationPanel(source,l);
+  assert.equal((h.match(/data-career-conversation=/g)||[]).length,3);
+  assert.equal((h.match(/<blockquote lang="he" dir="rtl">/g)||[]).length,8);
+  assert.equal((h.match(/<time datetime="2027-01-02">/g)||[]).length,2);
+  for(const id of ids)assert.equal(h.split('https://www.linkedin.com/feed/update/urn:li:activity:'+id+'/').length-1,1);
+  assert.doesNotMatch(h,/Sharon Melzer|Lior Bash|Racheli Shtraicher|@gmail|drive\.google/i);
+  const stale=h.match(/data-career-conversation="7077193146585014272"[\s\S]*?<\/article>/)[0];
+  assert.doesNotMatch(stale,/<time datetime=|<strong>22<\/strong>/);
+ }
+ assert.throws(()=>careerConversationPanel(source.filter(r=>r.id!=='li-public-7095095389808148480'),'he'),/source identity/);
 });
