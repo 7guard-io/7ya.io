@@ -66,15 +66,17 @@ export function albumTools(locale) {
   return { ...t, search, controls, dialog };
 }
 
-export const albumPhotos = ['holon-night-bus-stop', 'black-infinity-studio-daw', 'mediterranean-sunset-israel-coast'];
+export const albumPhotos = ['holon-night-bus-stop', 'black-infinity-studio-daw', 'mediterranean-sunset-israel-coast',
+  'longboard-city-evening', 'holon-park-lagoon-twilight', 'igor-dusk-profile-flag-sleeve', 'tel-aviv-towers-night-skyline', 'israel-coastal-trail-horizon', 'igor-evening-portrait-white-tee'];
 
 export function photoFrames(locale, verified, escape) {
   const [source, date, ...titles] = {
-    he: ['פתיחת המקור', 'תאריך פרסום', 'בדרך לחולון', 'לילה באולפן', 'לחוף הים התיכון'],
-    en: ['Open original', 'Published', 'On the way to Holon', 'A night in the studio', 'The Mediterranean coast'],
-    ru: ['Открыть оригинал', 'Дата публикации', 'По дороге в Холон', 'Ночь в студии', 'Средиземноморье'],
-    ar: ['فتح الأصل', 'تاريخ النشر', 'في الطريق إلى حولون', 'ليلة في الاستوديو', 'ساحل البحر المتوسط']
+    he: ['פתיחת המקור', 'תאריך פרסום', 'בדרך לחולון', 'לילה באולפן', 'לחוף הים התיכון', 'לונגבורד בעיר', 'האגם בפארק', 'דמדומים', 'תל אביב בלילה', 'בדרך אל הים', 'דיוקן ערב'],
+    en: ['Open original', 'Published', 'On the way to Holon', 'A night in the studio', 'The Mediterranean coast', 'City longboard', 'The park lake', 'At dusk', 'Tel Aviv at night', 'Path to the sea', 'Evening portrait'],
+    ru: ['Открыть оригинал', 'Дата публикации', 'По дороге в Холон', 'Ночь в студии', 'Средиземноморье', 'Лонгборд в городе', 'Озеро в парке', 'В сумерках', 'Ночной Тель-Авив', 'Тропа к морю', 'Вечерний портрет'],
+    ar: ['فتح الأصل', 'تاريخ النشر', 'في الطريق إلى حولون', 'ليلة في الاستوديو', 'ساحل البحر المتوسط', 'لوح التزلج في المدينة', 'بحيرة الحديقة', 'وقت الغسق', 'تل أبيب ليلاً', 'درب إلى البحر', 'صورة مسائية']
   }[locale];
+  if (titles.length !== albumPhotos.length || new Set(albumPhotos).size !== albumPhotos.length) throw Error("Album label or identity mismatch: " + locale);
   return albumPhotos.map((id, index) => {
     const row = verified.get(id);
     if (row.date_type !== 'publication' || !row.date || row.source !== 'https://7ya.io' + row.src || !row['caption_' + locale]) {

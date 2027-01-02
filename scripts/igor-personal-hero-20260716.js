@@ -47,8 +47,8 @@
           "platform": "tiktok"
       },
       {
-          "label": "YouTube · @IgorVepretski",
-          "href": "https://www.youtube.com/@IgorVepretski",
+          "label": "YouTube · @Igor.vepretski",
+          "href": "https://www.youtube.com/@Igor.vepretski",
           "platform": "youtube"
       },
       {

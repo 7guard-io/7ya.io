@@ -100,16 +100,16 @@ const localeCopy = {
 
 const routeDescriptions = {
   '': {
-    he:'המסע הציבורי של איגור ופרצקי: StartOn, שירות ציבורי, יצירה, מחקר, מדיה ומקורות פתוחים לבדיקה.',
-    en:'Igor Vepretski’s living public record: StartOn, public service, original media, research and verifiable sources.',
-    ru:'Живая публичная история Игоря Вепрецкого: StartOn, служба, авторские материалы, исследования и проверяемые источники.',
-    ar:'السجل العام الحي لإيغور فيبريتسكي: StartOn والخدمة العامة والإعلام الأصلي والبحث والمصادر القابلة للتحقق.'
+    he:'מג׳סי כהן בחולון להקמת StartOn. איגור ופרצקי מספר על הדרך מהשירות הציבורי ליזמות חברתית דרך ראיונות, מוזיקה ותצלומים מהארכיון האישי.',
+    en:'Igor Vepretski grew up in Jesse Cohen, Holon, and returned to build StartOn. Explore his public work, music and research through original photos and interviews.',
+    ru:'Игорь Вепрецкий вырос в районе Джесси-Коэн в Холоне и вернулся туда, чтобы создать StartOn. Интервью, музыка, исследования и фотографии из личного архива.',
+    ar:'نشأ إيغور فيبريتسكي في حي جيسي كوهين في حولون وعاد إليه لتأسيس StartOn. اكتشف أعماله الاجتماعية وأبحاثه وموسيقاه من خلال مقابلات وصور من أرشيفه الشخصي.'
   },
   'igor-vepretski': {
-    he:'הסיפור הציבורי של איגור ופרצקי: שורשים, שירות, משטרה, אקדמיה, אבהות, StartOn ויצירה עם קישורים למקורות.',
-    en:'Igor Vepretski’s biography and public work, connecting service, research, fatherhood, StartOn and original media to sources.',
-    ru:'Биография и общественная работа Игоря Вепрецкого: служба, исследования, отцовство, StartOn и авторские материалы с источниками.',
-    ar:'السيرة والعمل العام لإيغور فيبريتسكي: الخدمة والبحث والأبوة وStartOn والمواد الأصلية مع روابط المصادر.'
+    he:'איגור ופרצקי מספר על הילדות בחולון, השירות, לימודי הקרימינולוגיה והחזרה לשכונה עם StartOn. צפו בתצלומים, בראיונות ובמסמכים לאורך הדרך.',
+    en:'Follow Igor Vepretski from his childhood in Holon through public service and criminology studies to StartOn, with photographs, interviews and records.',
+    ru:'История Игоря Вепрецкого в фотографиях, интервью и документах. Детство в Холоне, служба, изучение криминологии и возвращение в родной район с проектом StartOn.',
+    ar:'تتبّع مسيرة إيغور فيبريتسكي من طفولته في حولون إلى الخدمة العامة ودراسة علم الجريمة ثم تأسيس StartOn، عبر صور ومقابلات ووثائق من أرشيفه.'
   },
   go: {
     he:'שער הקישורים של איגור ופרצקי: 7YA, StartOn, מדיה, מחקר, הרצאות וחשבונות ציבוריים נבחרים.',
@@ -252,10 +252,10 @@ const routeDescriptions = {
 };
 
 const rootTitles = {
-  he:'איגור ופרצקי | מסע חיים, עשייה ומקורות · 7YA',
-  en:'Igor Vepretski | Life, StartOn and source-linked public record · 7YA',
-  ru:'Игорь Вепрецкий | жизнь, StartOn и открытые источники · 7YA',
-  ar:'إيغور فيبريتسكي | الحياة وStartOn والمصادر المفتوحة · 7YA'
+  he:'איגור ופרצקי | StartOn, יצירה ועשייה ציבורית · 7YA',
+  en:'Igor Vepretski | StartOn, music and public life · 7YA',
+  ru:'Игорь Вепрецкий | StartOn, музыка и общественная работа · 7YA',
+  ar:'إيغور فيبريتسكي | StartOn والموسيقى والعمل العام · 7YA'
 };
 
 const commonTranslations = {
