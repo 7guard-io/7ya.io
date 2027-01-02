@@ -1,3 +1,4 @@
+import {albumTools, icon} from './home-album.mjs';
 import {viralFrontStyle,inlinePlayer} from './viral-front-20261213.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -360,31 +361,38 @@ const firstPerson = {
   ar: ['نشأت في حي جيسي كوهين في حولون. بعد سنوات الخدمة عدت إلى الحي لتأسيس StartOn، مكان يتيح للشباب أن يبدعوا باستخدام التكنولوجيا.', 'قصتي', 'عملي', 'تواصل معي', 'لماذا عدت إلى الحي', 'مقابلة القناة 13', 'المزيد من الصور والمنشورات', 'تعرّف إليّ', 'شاهد المقابلة']
 };
 export function lifePremiere(locale) {
+  const tools = albumTools(locale);
   const labels = premiereCopy[locale], t = firstPerson[locale];
   const prefix = locale==='he' ? '/' : '/' + locale + '/';
-  const [image, video] = premiereRows[1];
+  const [, video] = premiereRows[1];
   const frames = [0,2,3,4,5].map(index => {
     const [src, href, kind] = premiereRows[index];
     const caption = index === 0 ? t[5] : labels[index+2];
-    return `<a class="iv-frame" data-premiere-kind="${kind}" href="${esc(href)}"${href.startsWith('#')?'':' target="_blank" rel="noopener noreferrer"'}>
-      <img src="${src}" alt="" decoding="async" loading="lazy"><span>${esc(caption)} <b aria-hidden="true">${kind==='video'?'▶︎':'↗︎'}</b></span>
+    return `<a class="album-frame-link" data-premiere-kind="${kind}" href="${esc(href)}"${href.startsWith('#')?'':' target="_blank" rel="noopener noreferrer"'}>
+      <img src="${src}" alt="" decoding="async" loading="lazy"><span>${esc(caption)} <b aria-hidden="true">${icon(kind==='video'?'play':'arrow')}</b></span>
     </a>`;
   }).join('');
   return `<div class="iv-premiere" data-life-premiere>
-    <div class="iv-lead">
-      <div class="iv-intro">
-        <span class="iv-byline" dir="ltr"><i></i> IGOR VEPRETSKI &nbsp; / &nbsp; 7YA</span>
+    <div class="album-cover">
+      <div class="album-copy">
+        <span class="album-kicker">${tools.line}</span>
         <h1 id="home-title">${esc(humanCopy[locale][0])}</h1>
-        <p>${esc(t[0])}</p>
-        <div class="iv-actions"><a href="#watch-my-story"><b aria-hidden="true">▶︎</b> ${esc(t[1])}</a><a href="${prefix}starton/">${esc(t[2])}</a><a href="${prefix}contact/">${esc(t[3])} ↗︎</a></div>
+        <p class="album-story">${esc(t[0])}</p>
+        <div class="iv-actions">
+          <a href="#watch-my-story">${icon('play')}${esc(t[1])}</a>
+          <a href="${prefix}starton/">${icon('layers')}${esc(t[2])}</a>
+          <a href="${prefix}contact/">${icon('mail')}${esc(t[3])}</a>
+        </div>
       </div>
-      <a class="iv-feature" data-premiere-kind="video" href="${video}" target="_blank" rel="noopener noreferrer">
-        <img src="${image}" alt="" width="480" height="360" fetchpriority="high" decoding="async">
-        <span><b aria-hidden="true">▶︎</b><span>${esc(t[4])}<small>${esc(labels[3])} · ${esc(t[8])} ↗︎</small></span></span>
-      </a>
+      <div class="album-photo">
+        <a class="album-profile" href="${prefix}igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" width="1600" height="1600" alt="${esc(humanCopy[locale][0])}" fetchpriority="high"></a>
+        <a class="album-interview" data-premiere-kind="video" href="${video}" target="_blank" rel="noopener noreferrer">
+          <b>${icon('play')}</b><span>${esc(t[4])}<small>${esc(labels[3])} · ${esc(t[8])}</small></span>
+        </a>
+      </div>
     </div>
-    <div class="iv-titles"><h2>${esc(labels[0])}</h2><a href="#life-media-route">${esc(labels[1])} ↓</a></div>
-    <div class="iv-frames" role="group" aria-label="${esc(labels[0])}">${frames}</div>
+    <div class="album-heading"><h2>${esc(labels[0])}</h2><a href="#life-media-route">${esc(labels[1])} ${icon('arrow')}</a>${tools.controls}</div>
+    <div class="album-strip" id="album-strip" role="group" aria-label="${esc(labels[0])}">${frames}</div>
   </div>`;
 }
 export function humanOpening(hero,locale){

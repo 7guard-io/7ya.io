@@ -1,3 +1,4 @@
+import {albumTools, albumPhotos, photoFrames} from './home-album.mjs';
 import { installEditorialSourceFeatures } from './editorial-source-features-20261216.mjs';
 import { installMustWatch } from './must-watch-20261216.mjs';
 import { installArchiveBridge } from './archive-bridge.mjs';
@@ -51,7 +52,7 @@ import { installLifeMediaRoute } from './life-media-route-20261213.mjs';
 const root = process.cwd();
 const output = path.join(root, 'dist');
 const guideStyleTag = '<link rel="stylesheet" href="/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715">';
-const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1" data-7ya-signal-key-assets="20260715" defer></script>';
+const guideScriptTag = '<script src="/scripts/7ya-signal-key-20260715.js?v=20270102-album" data-7ya-signal-key-assets="20260715" defer></script>';
 const manifestTag = '<link rel="manifest" href="/site.webmanifest" data-7ya-pwa="20260817">';
 const appleTouchIconTag = '<link rel="apple-touch-icon" sizes="180x180" href="/assets/7ya-app-icon-180.png" data-7ya-app-icon="20260817">';
 const appleWebAppTitleTag = '<meta name="apple-mobile-web-app-title" content="7YA" data-7ya-app-icon="20260817">';
@@ -257,7 +258,7 @@ function injectSharedAssets(html, relative) {
 
   html = html
     .replace(/\/styles\/7ya-signal-key-20260715\.css(?:\?[^"'\\s>]*)?/g, '/styles/7ya-signal-key-20260715.css?v=20261217-world-ai1')
-    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20261217-world-ai1');
+    .replace(/\/scripts\/7ya-signal-key-20260715\.js(?:\?[^"'\\s>]*)?/g, '/scripts/7ya-signal-key-20260715.js?v=20270102-album');
 
   const headTags = [];
   const bodyTags = [];
@@ -732,10 +733,15 @@ for (const [locale,copy] of Object.entries(lifeMotionCopy)) {
  const prefix=locale==='he'?'':'/'+locale;
  const file=path.join(output,locale==='he'?'':locale,'index.html');
  let html=await fs.readFile(file,'utf8');
- const intro=/<div class="iv-intro">[\s\S]*?<\/h1>/i;
+ const intro=/<div class="album-copy">[\s\S]*?<\/h1>/i;
  if(!intro.test(html)||!html.includes('</head>')){console.warn('LIFE_MOTION: existing localized homepage unavailable: '+locale);continue;}
- const creds='<ul class="motion-credentials" aria-label="Verified credentials">'+copy[3].map(item=>'<li>'+item+'</li>').join('')+'<li><a href="'+prefix+'/evidence/#achievement-exhibit">'+copy[4]+'</a></li></ul>';
- html=html.replace(intro,m=>m+'<p class="motion-tagline">'+copy[0]+'</p><a class="motion-portrait" href="'+prefix+'/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" width="56" height="56" alt="'+copy[1]+'" decoding="async"><span>'+copy[2]+'</span></a>'+creds);
+ const tools=albumTools(locale);
+ const creds='<ul class="album-records" aria-label="'+tools.records+'">'+copy[3].map(item=>'<li>'+item+'</li>').join('')+'<li><a href="'+prefix+'/evidence/#achievement-exhibit">'+copy[4].replace(' ↗','')+'</a></li></ul>';
+ html=html.replace(intro,m=>m+'<p class="album-tagline">'+copy[0]+'</p>')
+   .replace(/<a class="album-profile"/,m=>m+' aria-label="'+copy[2]+'"')
+   .replace(/(<div class="album-strip"[^>]*>[\s\S]*?<\/div>)/,m=>m+creds)
+   .replace(/<a class="iv-films-link"/g,m=>tools.search+m)
+   .replace('</body>',tools.dialog+'\n</body>');
  html=html.replace(/<html\b/i,'<html data-ya-motion="20261215"').replace('</head>','<link rel="stylesheet" href="/styles/7ya-life-motion-20261215.css?v=3">\n</head>');
  await fs.writeFile(file,html,'utf8');
 }
@@ -801,7 +807,7 @@ for(const locale of ['he','en','ru','ar']){
   function pathModuleForExhibit(src){return path.join(output,src.slice(1))}
   const exhibit=coverChecks.length>0&&coverChecks.every(Boolean);
   const nav='<nav class="visitor-action-nav'+(exhibit?' exhibit':'')+'" aria-label="'+c.heading+'"><strong>'+c.heading+'</strong><div>'+links.map(([href,label],i)=>'<a href="'+href+'">'+(exhibit&&coverChecks[i]?'<img src="'+coverChecks[i]+'" width="320" height="200" alt="" loading="lazy" decoding="async"><span>'+label+'</span>':label)+'</a>').join('')+'</div></nav>';
-  if(!route){const anchor='<div class="iv-titles">';if(!html.includes(anchor))throw Error('Visitor home action anchor missing: '+locale);html=html.replace(anchor,nav+anchor)}
+  if(!route){const anchor='<div class="album-heading">';if(!html.includes(anchor))throw Error('Visitor home action anchor missing: '+locale);html=html.replace(anchor,nav+anchor)}
   else{const intro=/(<main\b[^>]*>\s*<section data-iv-intro\b[\s\S]*?<\/h1>)/i;if(!intro.test(html))throw Error('Visitor intro missing: '+locale+'/'+route);html=html.replace(intro,m=>m+nav)}
   html=html.replace('</head>','<link rel="stylesheet" href="/styles/7ya-visitor-discovery-20261215.css?v=2">\n</head>').replace('</body>','<script src="/scripts/7ya-visitor-discovery-20261215.js?v=2" defer></script>\n</body>');
   await fs.writeFile(file,html,'utf8');
@@ -924,7 +930,7 @@ const visualById=new Map(visualRegistry.map(row=>[row.id,row]));
 const visualPremiereId='igor-studio-blazer-portrait-20261001';
 const visualVerified=new Map();
 const visualEsc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-for(const id of new Set([visualPremiereId,...visualCovers,...Object.values(visualWorlds).flat()])){
+for(const id of new Set([visualPremiereId,...albumPhotos,...visualCovers,...Object.values(visualWorlds).flat()])){
  const row=visualById.get(id);
  if(!row||row.rights!=='owned'||row.kind!=='photo'||!['original-photo','original-archive-photograph'].includes(row.representation)||!/^[a-f0-9]{64}$/i.test(row.sha256||'')||!/^\/assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(row.src||'')||row.src.split('/').includes('..')||!Number.isInteger(row.width)||row.width<1||!Number.isInteger(row.height)||row.height<1||!['he','en','ru','ar'].every(l=>typeof row['caption_'+l]==='string'&&row['caption_'+l].trim()))throw Error('Visual editorial registry gate: '+id);
  const bytes=await fs.readFile(path.join(output,row.src.slice(1)));
@@ -974,8 +980,8 @@ for(const locale of ['he','en','ru','ar']){
    // The hero discovery exhibit is the visible world index. The secondary index
    // can be grouped by the existing discovery runtime; update both consistently.
    const exhibit=html.match(/<nav class="visitor-action-nav exhibit"[^>]*>[\s\S]*?<\/nav>/);
-   const frames=html.match(/<div class="iv-frames"[^>]*>[\s\S]*?<\/div>/);
-   const feature=html.match(/<a class="iv-feature"[^>]*>[\s\S]*?<\/a>/);
+   const frames=html.match(/<div class="album-strip"[^>]*>[\s\S]*?<\/div>/);
+   const feature=html.match(/<a class="album-interview"[^>]*>[\s\S]*?<\/a>/);
    if(!exhibit||!frames||!feature)throw Error('Original first-fold anchors missing: '+locale);
    let exhibitIndex=0;
    const revisedExhibit=exhibit[0].replace(/<img\b[^>]*>/g,()=>{
@@ -984,17 +990,18 @@ for(const locale of ['he','en','ru','ar']){
     return '<img src="'+visualEsc(row.src)+'" width="'+row.width+'" height="'+row.height+'" alt="" loading="lazy" decoding="async">';
    });
    if(exhibitIndex!==7)throw Error('Expected seven primary exhibit covers: '+locale);
-   html=html.replace(exhibit[0],'').replace(frames[0],()=>frames[0]+'\n'+revisedExhibit);
+   html=html.replace(exhibit[0],'').replace(/<ul class="album-records"[^>]*>[\s\S]*?<\/ul>/,m=>m+'\n'+revisedExhibit);
    const portrait=visualVerified.get(visualPremiereId);
    if(portrait.source!=='https://www.instagram.com/p/Dd89AvxDCD2/')throw Error('Portrait source changed');
    const portraitLabels={he:['דיוקן מהארכיון','לפרסום המקורי באינסטגרם'],en:['Archive portrait','Original Instagram post'],ru:['Архивный портрет','Оригинальная публикация в Instagram'],ar:['صورة من الأرشيف','المنشور الأصلي على إنستغرام']}[locale];
-   const portraitCard='<a class="visual-premiere-portrait" data-visual-record="'+visualEsc(portrait.id)+'" href="'+visualEsc(portrait.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+visualEsc(portrait.src)+'" width="'+portrait.width+'" height="'+portrait.height+'" alt="'+visualEsc(portrait['caption_'+locale])+'" decoding="async" fetchpriority="high"><span><strong>'+visualEsc(portraitLabels[0])+'</strong><small>'+visualEsc(portraitLabels[1])+' ↗</small></span></a>';
-   html=html.replace(feature[0],()=>'<div class="visual-premiere-pair">'+portraitCard+feature[0]+'</div>');
-   visualPlacements+=exhibitIndex+1;
+   const portraitCard='<a class="album-frame-link" data-visual-record="'+visualEsc(portrait.id)+'" href="'+visualEsc(portrait.source)+'" target="_blank" rel="noopener noreferrer"><img src="'+visualEsc(portrait.src)+'" width="'+portrait.width+'" height="'+portrait.height+'" alt="'+visualEsc(portrait['caption_'+locale])+'" decoding="async" loading="lazy"><span><strong>'+visualEsc(portraitLabels[0])+'</strong><small>'+visualEsc(portraitLabels[1])+' ↗</small></span></a>';
+   const photos=photoFrames(locale, visualVerified, visualEsc).join('');
+   html=html.replace(frames[0],()=>frames[0].replace('</div>',photos+portraitCard+'</div>'));
+   visualPlacements+=exhibitIndex+1+albumPhotos.length;
    const credentialsCopy=visualCredentialLabels[locale];
    const credentialCards=visualCredentialRows.map((row,index)=>'<a data-visual-credential="'+row.id+'" href="/'+prefix+'evidence/#achievement-exhibit"><img src="'+row.sourceLink+'" alt="'+visualEsc(credentialsCopy[index+1])+'" loading="lazy" decoding="async"><span><strong>'+visualEsc(credentialsCopy[index+1])+'</strong><small>'+visualEsc(credentialsCopy[3])+' ↗</small></span></a>').join('');
    const credentialPanel='<aside class="visual-credentials" aria-labelledby="visual-credentials-title"><h2 id="visual-credentials-title">'+visualEsc(credentialsCopy[0])+'</h2><div class="visual-credentials-grid">'+credentialCards+'</div></aside>';
-   const credentialAnchor='<div class="iv-titles">';
+   const credentialAnchor='<ul class="album-records"';
    if(html.split(credentialAnchor).length!==2)throw Error('Credential first fold anchor: '+locale);
    html=html.replace(credentialAnchor,()=>credentialPanel+'\n'+credentialAnchor);visualPlacements+=visualCredentialRows.length;
 
@@ -1064,6 +1071,24 @@ for (const file of await walk(output)) {
   if (html.includes('data-7ya-visual-polish="20261223"') || !html.includes('</head>')) continue;
   await fs.writeFile(fullPath, html.replace('</head>', visualPolishTag + '\n</head>'), 'utf8');
   visualPolishCount += 1;
+}
+await copyFile('styles/home-album.css');
+await copyFile('scripts/home-album.js');
+for (const locale of ['', 'en', 'ru', 'ar']) {
+  const file = path.join(output, locale, 'index.html');
+  const html = await fs.readFile(file, 'utf8');
+  // Put the work overview before long publication feeds, even without JS.
+  const ordered = html.replace(/(<main\b[^>]*>)([\s\S]*?)<\/main>/, (_, start, body) => {
+    const sections = topLevelChildren(body);
+    const portal = sections.find(x => x.opening.includes('class="seven-worlds"'));
+    const work = sections.find(x => x.opening.includes('id="work"'));
+    if (!portal || !work || work.start < portal.end) throw Error('Unexpected home/work order: '+locale);
+    return start + body.slice(0,portal.end) + body.slice(work.start,work.end)
+      + body.slice(portal.end,work.start) + body.slice(work.end) + '</main>';
+  });
+  await fs.writeFile(file, ordered
+    .replace('</head>', '<link rel="stylesheet" href="/styles/home-album.css?v=1">\n</head>')
+    .replace('</body>', '<script src="/scripts/home-album.js?v=1" defer></script>\n</body>'));
 }
 console.log('SITEWIDE_VISUAL_POLISH: PASS (' + visualPolishCount + ' HTML pages unified)');
 
