@@ -358,3 +358,27 @@ test('thematic Facebook originals appear in their own worlds, and all gallery pl
  const influence=await fs.readFile('dist/'+prefix+'influence/index.html','utf8');const music= influence.match(/<section id="music-archive"[\s\S]*?<\/section>/)?.[0];assert.ok(music?.includes('href="#facebook-theme-music"'));
  const media=await fs.readFile('dist/'+prefix+'media/index.html','utf8');const section=media.match(/<section id="original-facebook-gallery"[\s\S]*?<\/section>/)[0];for(const m of section.matchAll(/data-seven-embed="([^"]+)"/g)){const p=new URL(m[1].replaceAll('&amp;','&'));assert.ok(allowed.has(p.searchParams.get('href')),p.href);}assert.ok(media.includes('https://www.instagram.com/reel/DfC5yqqAh_M/embed/'));assert.ok(media.includes('Instagram via Metricool · 2026-12-15'));}
 });
+
+test('localized editorial depth does not fall back to Hebrew or alter original-source quotations',async()=>{
+ const {editorialDepthTranslations}=await import('./editorial-depth-locales-20270102.mjs');
+ const checks={
+  research:['מי מחליט?','מחקר טוב לא צריך להיראות סגור.','הוא צריך להיות פתוח לבדיקה.','איפה הם פורסמו.'],
+  starton:['חוזר לשכונה עם רעיון.','הגבול הוא חלק מהמודל.','שלב יישום מוצע:'],
+  speaker:['הרצאות מוכנות להזמנה.','ביו קצר למפיקים.','לפני הבמה היו'],
+  journey:['אדם אחד. שלוש תשתיות.','לא “כל האינטרנט”. אינדקס חי שניתן לבקר.']
+ };
+ for(const locale of ['en','ru','ar'])for(const [route,keys] of Object.entries(checks)){
+  const html=await fs.readFile(`dist/${locale}/${route}/index.html`,'utf8');
+  const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
+  assert.ok(main,`${locale}/${route} main`);
+  const visible=main.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const translations=new Map(editorialDepthTranslations(route,locale));
+  for(const key of keys){
+   assert.ok(translations.has(key),key);
+   assert.ok(!visible.includes('>'+key+'<'),`${locale}/${route}: untranslated ${key}`);
+   assert.ok(visible.includes(translations.get(key)),`${locale}/${route}: missing authored translation ${key}`);
+  }
+  if(route==='research')assert.ok(visible.includes('הרשתות החברתיות הן בעצם זירות קרב על תשומת ליבם של המשתמשים'));
+  if(route==='journey')assert.ok(visible.includes('איגור אתה אלוף. תמשיך ככה וששום דבר לא יעצור אותך.'));
+ }
+});
