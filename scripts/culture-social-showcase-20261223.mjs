@@ -910,7 +910,8 @@ const SHOWCASE_JS = `(()=>{
     let activeFilter='all';
     let query='';
     let sortMode='top';
-    let pageLimit=36;
+    const batchSize=route ? 36 : 12;
+    let pageLimit=batchSize;
 
     const makeCard=it=>{
       const art=document.createElement('article');
@@ -1038,7 +1039,7 @@ const SHOWCASE_JS = `(()=>{
 
     buttons.forEach(b=>b.addEventListener('click',async()=>{
       activeFilter=b.getAttribute('data-csh-filter');
-      pageLimit=36;
+      pageLimit=batchSize;
       for(const x of buttons)x.setAttribute('aria-pressed',String(x===b));
       await ensureLoaded();
       renderCatalog();
@@ -1050,7 +1051,7 @@ const SHOWCASE_JS = `(()=>{
         clearTimeout(timer);
         timer=setTimeout(async()=>{
           query=searchInput.value;
-          pageLimit=36;
+          pageLimit=batchSize;
           await ensureLoaded();
           renderCatalog(true);
         },160);
@@ -1060,7 +1061,7 @@ const SHOWCASE_JS = `(()=>{
     if(sortSelect){
       sortSelect.addEventListener('change',async()=>{
         sortMode=sortSelect.value;
-        pageLimit=36;
+        pageLimit=batchSize;
         await ensureLoaded();
         renderCatalog();
       });
@@ -1069,7 +1070,7 @@ const SHOWCASE_JS = `(()=>{
     if(moreBtn){
       moreBtn.addEventListener('click',async()=>{
         await ensureLoaded();
-        pageLimit+=36;
+        pageLimit+=batchSize;
         renderCatalog();
       });
     }
@@ -1113,7 +1114,7 @@ function renderHub(locale, route, catalogCounts) {
   const fmt = new Intl.NumberFormat(locale);
   const subset = route === 'music'
     ? FLAGSHIP_ITEMS.filter(item => item.category === 'music' || item.platform === 'youtube')
-    : FLAGSHIP_ITEMS;
+    : route ? FLAGSHIP_ITEMS : FLAGSHIP_ITEMS.slice(0, 12);
 
   const cards = subset.map(item => {
     const title = item.titles[idx] || item.titles[0];
@@ -1192,7 +1193,7 @@ export async function installCultureSocialShowcase(output) {
   await fs.writeFile(path.join(output, 'scripts', '7ya-culture-social-showcase-20261223.js'), SHOWCASE_JS, 'utf8');
 
   const cssTag = '<link rel="stylesheet" href="/styles/7ya-culture-social-showcase-20261223.css?v=2" data-7ya-culture-showcase="20261223">';
-  const jsTag = '<script src="/scripts/7ya-culture-social-showcase-20261223.js?v=2" data-7ya-culture-showcase="20261223" defer></script>';
+  const jsTag = '<script src="/scripts/7ya-culture-social-showcase-20261223.js?v=3" data-7ya-culture-showcase="20261223" defer></script>';
 
   const targets = ['', 'influence', 'media', 'music'];
   let mounted = 0;
@@ -1228,5 +1229,5 @@ export async function installCultureSocialShowcase(output) {
       mounted += 1;
     }
   }
-  console.log(`CULTURE_SOCIAL_SHOWCASE: PASS (${catalog.items.length} total verified public items in catalog; ${FLAGSHIP_ITEMS.length} SSR cards mounted across ${mounted} localized routes; counts=${JSON.stringify(catalog.counts)})`);
+  console.log(`CULTURE_SOCIAL_SHOWCASE: PASS (${catalog.items.length} total verified public items in catalog; 12 homepage and up to ${FLAGSHIP_ITEMS.length} collection SSR cards across ${mounted} localized routes; counts=${JSON.stringify(catalog.counts)})`);
 }

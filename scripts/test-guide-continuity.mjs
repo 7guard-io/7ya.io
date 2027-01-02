@@ -200,6 +200,9 @@ const flushWidget = () => new Promise(resolve=>setImmediate(resolve));
 for (const locale of ['he','en','ru','ar']) {
   test('widget '+locale+': starter is editable, does not send or overwrite a draft',()=>{
     const w=makeWidgetHarness(locale,[]);
+    assert.equal(w.quick.children.length, 4);
+    assert.ok(w.quick.children.some(button => button.dataset.prompt.includes('StartOn')));
+    assert.ok(w.quick.children.some(button => button.dataset.prompt.includes('BIZZI')));
     const button=w.quick.children[0];
     w.quick.emit('click',{target:button});
     assert.equal(w.input.value,button.dataset.prompt);
