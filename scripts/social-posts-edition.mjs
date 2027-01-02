@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {refreshPublicSocialMetric} from './metricool-public-refresh-20261206.mjs';
 
 // Public-source picks, not a popularity ranking. Quotes must match the existing
@@ -48,6 +49,53 @@ const host = {
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isOwner = item => item.owned === true || /^(own|owner|owned)(\b|_)/i.test(String(item.relationship || item.ownership || ''));
 
+// Exact public Instagram embed was checked for both accounts. The 102.8K
+// value is rounded by the external service, while the likes count was seen
+// directly on the Instagram embed. No follower identities or unverified shares.
+const freshPosts=[
+ {id:'igor-audience-reply-20261007',code:'DeL--xJsIom',date:'2026-10-07',views:'102.8K',likes:2110,comments:88,quote:'Hhhhhh'},
+ {id:'igor-life-story-20270102',code:'Dhr1sqVo2NR',date:'2027-01-02',plays:101,likes:2}
+];
+const freshCopy={
+ he:['מהשיחה אל הסיפור שלי','שני פרסומים מקוריים משני חשבונותיי, עם תמונות המקור.','תגובה קצרה לשיחה עם הקהל','הפרסום החדש על הדרך שבניתי','צפיות בקירוב','הפעלות','לייקים','תגובות','תמונה מקורית חתוכה לשמירת פרטיות','תצוגת הפרסום המקורי, ללא השוליים','לצפייה בפרסום המקורי','דוגמה אנונימית מתגובות המקור','תצפית 02.01.2027: Instagram (לייקים) ו־vidIQ (צפיות והתגובות). לא אנשים ייחודיים ולא מדגם מייצג.'],
+ en:['From a conversation to my story','Two original posts shared by my two accounts, with the actual source previews.','Replying to an audience comment','A new post about the path I built','approx. views','plays','likes','comments','Original preview cropped for privacy','Original publication preview, black margins cropped','View original publication','Anonymous example from source comments','Snapshot 2027-01-02: Instagram (likes) and vidIQ (views, plays, comments). Not unique people or a representative sample.'],
+ ru:['От разговора к моей истории','Две оригинальные публикации из моих двух аккаунтов, с исходными превью.','Ответ на комментарий зрителя','Новая публикация о моём пути','просмотров, приблизительно','воспроизведений','лайков','комментариев','Исходное превью обрезано для конфиденциальности','Исходное превью без чёрных полей','Открыть оригинальную публикацию','Анонимный пример комментария','Снимок 02.01.2027: Instagram (лайки) и vidIQ (просмотры, комментарии). Не уникальная аудитория и не репрезентативная выборка.'],
+ ar:['من الحوار إلى قصتي','منشوران أصليان من حسابيّ، مع معاينتي المصدر.','ردّ على تعليق أحد المشاهدين','منشور جديد عن المسار الذي بنيته','مشاهدة تقريباً','مرة تشغيل','إعجاب','تعليق','معاينة أصلية مقتصة لحماية الخصوصية','معاينة المنشور الأصلي بعد قص الهوامش السوداء','شاهد المنشور الأصلي','مثال مجهول من تعليقات المصدر','رصد 02.01.2027: Instagram (الإعجابات) وvidIQ (المشاهدات والتعليقات). ليست أعداد أشخاص فريدين أو عينة تمثيلية.']
+};
+async function sourceStories(output){
+ const media=JSON.parse(await fs.readFile(path.join(process.cwd(),'data','public-media.json'),'utf8')).records;
+ const cards=[];
+ for(const item of freshPosts){
+  const r=media.find(x=>x.id===item.id);
+  if(!r||r.source!=='https://www.instagram.com/reel/'+item.code+'/'||r.rights!=='external-citation'||r.representation!=='original-publication-poster')throw Error('Unreviewed Instagram source '+item.id);
+  const b=await fs.readFile(path.join(output,r.src.slice(1)));if(createHash('sha256').update(b).digest('hex')!==r.sha256)throw Error('Instagram source preview hash '+item.id);
+  cards.push({...item,record:r});
+ }
+ const stylesheet='/styles/7ya-fresh-source-stories-20270102.css';
+ await fs.writeFile(path.join(output,stylesheet.slice(1)),'.fresh-source-stories{margin:24px 0 30px;padding:clamp(12px,2vw,24px);border:1px solid #a99a87;border-radius:12px;background:#f3efe6;color:#1a1917}.fresh-source-stories h3,.fresh-source-stories h4,.fresh-source-stories p{color:#1a1917!important;margin:0 0 10px}.fresh-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fresh-source-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #b9ac96;border-radius:10px;overflow:hidden}.fresh-source-image{display:block;width:100%;aspect-ratio:4/3;background:#e6dfd1;object-fit:contain}.fresh-source-body{padding:14px}.fresh-source-body h4{font-size:1.2rem;line-height:1.3}.fresh-source-body a{display:inline-flex;min-height:44px;align-items:center;color:#633014!important;font-weight:700}.fresh-source-metrics{display:flex;flex-wrap:wrap;gap:5px 13px;margin:10px 0}.fresh-source-metrics bdi{font-weight:800;font-size:1.2rem}.fresh-source-card small{color:#544d43!important;display:block;overflow-wrap:anywhere}.fresh-source-card blockquote{border-inline-start:2px solid #ad7446;padding-inline-start:10px;margin:10px 0}.fresh-source-figure{margin:0}.fresh-source-figure figcaption{padding:6px 10px;font-size:.76rem;color:#544d43;overflow-wrap:anywhere}@media(max-width:620px){.fresh-source-grid{grid-template-columns:minmax(0,1fr)}}','utf8');
+ const render=(locale,i)=>{
+  const c=freshCopy[locale],fmt=new Intl.NumberFormat(locale);
+  return '<div class="fresh-source-stories" id="latest-original-posts" aria-labelledby="latest-original-posts-title"><h3 id="latest-original-posts-title">'+escape(c[0])+'</h3><p>'+escape(c[1])+'</p><div class="fresh-source-grid">'+cards.map((x,n)=>{
+   const r=x.record,metrics=[x.views?['≈102,800',c[4]]:null,Number.isInteger(x.plays)?[fmt.format(x.plays),c[5]]:null,[fmt.format(x.likes),c[6]],Number.isInteger(x.comments)?[fmt.format(x.comments),c[7]]:null].filter(Boolean);
+   return '<article class="fresh-source-card" data-original-ig="'+escape(x.code)+'"><figure class="fresh-source-figure"><a href="'+escape(r.source)+'" target="_blank" rel="noopener noreferrer"><img class="fresh-source-image" src="'+escape(r.src)+'" width="'+r.width+'" height="'+r.height+'" loading="lazy" decoding="async" alt="'+escape(r['caption_'+locale])+'"></a><figcaption>'+escape(c[n===0?8:9])+'</figcaption></figure><div class="fresh-source-body"><small>Instagram · @vepretski.igor · @igor.vepretski · <time datetime="'+x.date+'">'+x.date+'</time></small><h4>'+escape(r['caption_'+locale])+'</h4><div class="fresh-source-metrics">'+metrics.map(([v,label])=>'<span><bdi dir="ltr">'+escape(v)+'</bdi> '+escape(label)+'</span>').join('')+'</div>'+(x.quote?'<small>'+escape(c[11])+'</small><blockquote lang="en" dir="ltr">'+escape(x.quote)+'</blockquote>':'')+'<a href="'+escape(r.source)+'" target="_blank" rel="noopener noreferrer">'+escape(c[10])+' ↗</a></div></article>';
+  }).join('')+'</div><p style="font-size:.84rem;margin-top:12px">'+escape(c[12])+'</p></div>';
+ };
+ for(const [i,l] of locales.entries())for(const route of ['','influence']){
+  const f=path.join(output,l==='he'?'':l,route,'index.html');let html=await fs.readFile(f,'utf8');const block=render(l,i);
+  if(route==='influence'){
+    const target=/(<section id="public-impact"[^>]*><header>[\s\S]*?<\/header>)/;
+    if(!target.test(html))throw Error('Missing impact editorial '+l);
+    html=html.replace(target,(_,head)=>head+block);
+  }else{
+    const target=/(<div class="social-post-edition" id="public-post-edition" data-social-post-edition><h2>[^<]*<\/h2><p>[\s\S]*?<\/p>)/;
+    if(!target.test(html))throw Error('Missing social opening '+l);
+    html=html.replace(target,(_,head)=>head+block);
+  }
+  html=html.replace('</head>','<link rel="stylesheet" href="'+stylesheet+'"></head>');
+  await fs.writeFile(f,html,'utf8');
+ }
+}
+
 export async function addSocialPostsEdition(output) {
   const read = async name => JSON.parse(await fs.readFile(path.join(output,'knowledge',name),'utf8'));
   const [social, media, ledger] = await Promise.all([
@@ -90,5 +138,6 @@ export async function addSocialPostsEdition(output) {
       .replace(/(href="\/styles\/public-voices-wall-20261127\.css\?v=)3"/g,(_all,prefix)=>prefix+'4"');
     await fs.writeFile(filename,next,'utf8');
   }
+  await sourceStories(output);
   console.log('SOCIAL_POST_EDITION: '+items.length+' public posts across '+new Set(picks.map(pick => pick.platform)).size+' platforms, four localized homepages');
 }

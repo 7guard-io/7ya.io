@@ -3803,6 +3803,70 @@
       ],
       "impact": null,
       "sha256": "bad42088bff97e39005665871f891a5fb7dd6e60c4683743c3688c72e5061334"
+    },
+    {
+      "id": "igor-audience-reply-20261007",
+      "src": "/assets/instagram-archive-20270102/igor-reply-to-audience-DeL--xJsIom.webp",
+      "srcset": null,
+      "poster": "/assets/instagram-archive-20270102/igor-reply-to-audience-DeL--xJsIom.webp",
+      "width": 800,
+      "height": 716,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2026-10-07",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תגובה שלי לתגובת צופה",
+      "caption_en": "My response to a viewer comment",
+      "caption_ru": "Мой ответ на комментарий зрителя",
+      "caption_ar": "ردّي على تعليق أحد المشاهدين",
+      "alt": "תגובה שלי לתגובת צופה",
+      "source": "https://www.instagram.com/reel/DeL--xJsIom/",
+      "rights": "external-citation",
+      "credit": "Original Instagram publication preview; cropped to remove commenter identity. Public embed matched @vepretski.igor and @igor.vepretski, 2027-01-02.",
+      "tags": [
+        "now",
+        "instagram",
+        "culture"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "45b07bd6d59c06dc59604aebf1813686c2878549d8deff68a3d7772ff06ef4a0"
+    },
+    {
+      "id": "igor-life-story-20270102",
+      "src": "/assets/instagram-archive-20270102/igor-life-publication-Dhr1sqVo2NR.webp",
+      "srcset": null,
+      "poster": "/assets/instagram-archive-20270102/igor-life-publication-Dhr1sqVo2NR.webp",
+      "width": 700,
+      "height": 370,
+      "kind": "video",
+      "representation": "original-publication-poster",
+      "date": "2027-01-02",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "לא נולדתי למסלול מסודר. בניתי אחד.",
+      "caption_en": "I wasn’t born into an orderly path. I built one.",
+      "caption_ru": "Я не родился на готовом пути. Я построил его сам.",
+      "caption_ar": "لم أولد في مسار مرسوم. بل بنيته بنفسي.",
+      "alt": "לא נולדתי למסלול מסודר. בניתי אחד.",
+      "source": "https://www.instagram.com/reel/Dhr1sqVo2NR/",
+      "rights": "external-citation",
+      "credit": "Original Instagram publication preview; cropped black margins, not independently verified footage location. Public embed matched both profiles 2027-01-02.",
+      "tags": [
+        "now",
+        "instagram",
+        "culture"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "ab7c2304d4776c9c4f98cf9d94588a7833cba13967c8772008708d65b7578d21"
     }
   ]
 }
