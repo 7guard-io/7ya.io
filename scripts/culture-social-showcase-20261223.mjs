@@ -22,7 +22,7 @@ const COPY = {
     linkedin: 'לינקדאין',
     press: 'תקשורת ופודקאסטים',
     culture: 'תרבות והומור',
-    owned: 'פוסט שלי',
+    owned: 'פוסט שלי', unknownOwner: 'פרסום במקור',
     external: 'הפצה חיצונית',
     openSource: 'לצפייה במקור',
     views: 'צפיות',
@@ -59,7 +59,7 @@ const COPY = {
     linkedin: 'LinkedIn',
     press: 'Press & Podcasts',
     culture: 'Culture & Humor',
-    owned: 'My post',
+    owned: 'My post', unknownOwner: 'Source publication',
     external: 'External share',
     openSource: 'Open original',
     views: 'views',
@@ -96,7 +96,7 @@ const COPY = {
     linkedin: 'LinkedIn',
     press: 'Пресса и подкасты',
     culture: 'Культура и юмор',
-    owned: 'Моя публикация',
+    owned: 'Моя публикация', unknownOwner: 'Публикация источника',
     external: 'Внешний репост',
     openSource: 'Открыть источник',
     views: 'просмотров',
@@ -133,7 +133,7 @@ const COPY = {
     linkedin: 'لينكدإن',
     press: 'صحافة وبودكاست',
     culture: 'ثقافة وفكاهة',
-    owned: 'منشوري',
+    owned: 'منشوري', unknownOwner: 'منشور المصدر',
     external: 'نشر خارجي',
     openSource: 'فتح المصدر',
     views: 'مشاهدة',
@@ -623,6 +623,39 @@ async function buildFullPublicCatalog(root) {
   }
   const surfaced=new Set([...byUrl.values()].filter(x=>x.image_kind==='source-poster').map(x=>exactId(x.url)));
   if(surfaced.size!==posters.size)throw Error('Reviewed source posters not matched: '+surfaced.size+'/'+posters.size);
+  // Reuse previously published, source-matched canonical archive images. Identity
+  // and publication permission are separate: never promote an archive-only source.
+  const canonical=await read('data/public-media.json');
+  const projection=await read('data/social-source-projections-20270102.json');
+  const sourceIdentity=url=>{ const yt=exactId(url); if(yt)return 'youtube:'+yt;
+    try{const u=new URL(url);if(['instagram.com','www.instagram.com'].includes(u.hostname)){
+      const id=u.pathname.match(/^\/(?:p|reel)\/([A-Za-z0-9_-]+)\/?$/)?.[1];if(id)return 'instagram:'+id;
+    }}catch{} return '';
+  };
+  const deny=new Set([...master.records,...social.moments].filter(r=>r.archive_only===true||r.political===true||!publicUrl(r.url)).map(r=>sourceIdentity(r.url)).filter(Boolean));
+  const usedImages=new Set([...byUrl.values()].filter(x=>x.image_kind==='source-poster').map(x=>x.image));
+  const usedIdentities=new Set([...byUrl.values()].filter(x=>x.image_kind==='source-poster').map(x=>sourceIdentity(x.url)));
+  for(const p of projection.items){
+    const r=canonical.records.find(x=>x.id===p.asset_id);
+    const identity=sourceIdentity(p.url),titles=LOCALES.map(l=>r?.['caption_'+l]);
+    if(!r||r.source!==p.url||!publicUrl(p.url)||!identity||!identity.startsWith(p.platform+':')||
+      deny.has(identity)||usedIdentities.has(identity)||usedImages.has(r.src)||
+      !['original-publication-poster','original-archive-photograph'].includes(r.representation)||
+      !['owned','external-citation'].includes(r.rights)||!/^\/assets\/[\w/-]+\.(?:webp|jpg|png)$/.test(r.src)||
+      titles.some(t=>typeof t!=='string'||!t.trim())||!['youtube','instagram'].includes(p.platform)||
+      ![true,false,null].includes(p.owned)||!/^\d{4}-\d{2}-\d{2}$/.test(p.checked_at)||!p.publisher)throw Error('Invalid canonical source projection '+p.asset_id);
+    const b=await fs.readFile(path.join(root,r.src.slice(1)));
+    if(createHash('sha256').update(b).digest('hex')!==r.sha256)throw Error('Canonical source hash '+r.id);
+    const matches=[...byUrl.entries()].filter(([,x])=>sourceIdentity(x.url)===identity);
+    const prior=matches.sort((a,b)=>(b[1].asOf||'').localeCompare(a[1].asOf||''))[0]?.[1];
+    const latest=p.platform==='youtube'?impact.records.filter(x=>x.platform==='YouTube'&&x.id===exactId(p.url)&&/^\d{4}-\d{2}-\d{2}$/.test(x.asOf||'')).sort((a,b)=>b.asOf.localeCompare(a.asOf))[0]:null;
+    for(const [key] of matches)byUrl.delete(key);
+    byUrl.set(p.url.toLowerCase(),{...prior,url:p.url,platform:prior?.platform==='press'?'press':p.platform,category:p.category,owned:p.owned,
+      title:titles[0],titles,image:r.src,image_kind:'source-poster',image_source:p.url,source_asset_id:r.id,source_rights:r.rights,
+      publisher:p.publisher,source:(latest?.source||prior?.source||p.publisher).replace('ערוץ 14','Channel 14'),metrics:allowedMetrics(latest?.metrics||prior?.metrics||{}),asOf:latest?.asOf||prior?.asOf||p.checked_at,
+      date:latest?.date||prior?.date||(r.date_type==='publication'?r.date:'')||'',featured:!!prior?.featured});
+    usedImages.add(r.src);usedIdentities.add(identity);
+  }
   const items = [...byUrl.values()].sort((a, b) =>
     Number(b.featured) - Number(a.featured)
     || engagementScore(b) - engagementScore(a)
@@ -646,7 +679,7 @@ async function buildFullPublicCatalog(root) {
 }
 
 const SHOWCASE_CSS = `
-.csh-image-provenance{position:absolute;inset-inline:5px;bottom:5px;background:rgba(12,14,16,.9);padding:5px 7px;color:#fff!important;font:600 .72rem/1.3 system-ui;text-align:start;border-radius:4px;z-index:2;overflow-wrap:anywhere}
+[data-image-kind="source-poster"] .csh-thumb{background:#20252c;aspect-ratio:4/3}[data-image-kind="source-poster"] .csh-thumb img{object-fit:contain;object-position:center}.csh-image-provenance{position:absolute;inset-inline:5px;bottom:5px;background:rgba(12,14,16,.9);padding:5px 7px;color:#fff!important;font:600 .72rem/1.3 system-ui;text-align:start;border-radius:4px;z-index:2;overflow-wrap:anywhere}
 
 /* 7YA Full Culture & Multi-Platform Social Media Hub · 2026-12-23 */
 .culture-social-hub {
@@ -951,6 +984,7 @@ const SHOWCASE_JS = `(()=>{
       art.setAttribute('data-platform',it.platform);
       art.setAttribute('data-category',it.category||'culture');
       art.setAttribute('data-url',it.url);
+      art.setAttribute('data-image-kind',it.image_kind||'context');
 
       const thumb=document.createElement('a');
       thumb.className='csh-thumb';
@@ -972,7 +1006,7 @@ const SHOWCASE_JS = `(()=>{
       p1.textContent=PLAT_NAMES[it.platform]||it.platform;
       const p2=document.createElement('span');
       p2.className='csh-pill'+(it.owned?'':' csh-pill--ext');
-      p2.textContent=it.owned?(labels.owned||'My post'):(labels.external||'External');
+      p2.textContent=it.owned===null?(labels.unknownOwner||'Source publication'):it.owned?(labels.owned||'My post'):(labels.external||'External');
       badges.append(p1,p2);
       thumb.append(badges);
 
@@ -1005,10 +1039,10 @@ const SHOWCASE_JS = `(()=>{
       meta.className='csh-meta';
       const srcBdi=document.createElement('bdi');
       srcBdi.dir='ltr';
-      srcBdi.textContent=it.source||it.platform;
+      srcBdi.textContent=[it.publisher,it.source||it.platform].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
       const tm=document.createElement('time');
       tm.dir='ltr';
-      tm.textContent=it.date||it.asOf||'';
+      tm.textContent=it.asOf||'';
       meta.append(srcBdi,' · ',tm);
       body.append(meta);
 
@@ -1141,7 +1175,8 @@ const PLATFORM_NAMES = {
 
 function renderHub(locale, route, catalog) {
   const catalogCounts=catalog.counts;
-  const reviewed=catalog.items.filter(it=>it.image_kind==='source-poster');
+  const eligible=it=>route!=='music'||it.category==='music'||it.platform==='music'||it.platform==='youtube';
+  const reviewed=catalog.items.filter(it=>it.image_kind==='source-poster'&&eligible(it));
   const reviewedByUrl=new Map(reviewed.map(it=>[it.url.replace(/\/$/,''),it]));
   const idx = LOCALES.indexOf(locale);
   const t = COPY[locale];
@@ -1151,9 +1186,14 @@ function renderHub(locale, route, catalog) {
     ? FLAGSHIP_ITEMS.filter(item => item.category === 'music' || item.platform === 'youtube')
     : route ? FLAGSHIP_ITEMS : FLAGSHIP_ITEMS.slice(0, 12);
 
-  const flagged=subset.map(x=>({...x,...(reviewedByUrl.get(x.url.replace(/\/$/,''))||{}),titles:x.titles}));
+  const flagged=subset.map(x=>{const exact=reviewedByUrl.get(x.url.replace(/\/$/,''));return exact?{...x,...exact}:x;});
   const existing=new Set(flagged.map(x=>x.url.replace(/\/$/,'')));
-  const extra=reviewed.filter(x=>!existing.has(x.url.replace(/\/$/,''))).slice(0,route?24:6);
+  const candidates=reviewed.filter(x=>!existing.has(x.url.replace(/\/$/,'')));
+  // Surface different creative worlds first, not twenty near-identical high-counter cards.
+  const showFirst=route==='music'?['music-bizzi','music-excel','meta-vis-00645','meta-vis-00652','music-supa','yt-qj6HcVSw8_Q']:
+    ['igor-studio-blazer-portrait-20261001','meta-vis-00652','music-bizzi','portfolio-R_zfXdJ5URU','meta-vis-00657','yt-cRdXv2txHwA','meta-vis-00651','meta-vis-00659','meta-vis-00650','meta-vis-00645'];
+  const picks=showFirst.map(id=>candidates.find(x=>x.source_asset_id===id)).filter(Boolean);
+  const extra=[...picks,...candidates.filter(x=>!picks.includes(x))].slice(0,route?24:6);
   const priority=[...flagged.slice(0,4),...extra,...flagged.slice(4).filter(x=>x.image_kind==='source-poster'),...flagged.slice(4).filter(x=>x.image_kind!=='source-poster')];
   const displayed=route?priority:priority.slice(0,12);
   const cards = displayed.map(item => {
@@ -1164,8 +1204,8 @@ function renderHub(locale, route, catalog) {
         mParts.push(`<span class="csh-metric"><strong><bdi dir="ltr">${esc(fmt.format(item.metrics[key]))}</bdi></strong> ${esc(t[key])}</span>`);
       }
     }
-    const ownerTag = item.owned ? t.owned : t.external;
-    return `<article class="csh-card" data-csh-card="1" data-platform="${item.platform}" data-category="${item.category}" data-url="${esc(item.url)}">`
+    const ownerTag = item.owned===null ? t.unknownOwner : item.owned ? t.owned : t.external;
+    return `<article class="csh-card" data-csh-card="1" data-platform="${item.platform}" data-category="${item.category}" data-image-kind="${esc(item.image_kind||'context')}" data-url="${esc(item.url)}">`
       + `<a class="csh-thumb" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">`
       + `<img src="${esc(item.image)}" alt="${esc(item.image_kind==='source-poster'?title:t.contextPreview)}" width="480" height="300" loading="lazy" decoding="async">`
       + `<span class="csh-image-provenance">${esc(item.image_kind==='source-poster'?t.sourcePreview:t.contextPreview)}</span>`
@@ -1173,13 +1213,11 @@ function renderHub(locale, route, catalog) {
       + `<span class="csh-pill${item.owned ? '' : ' csh-pill--ext'}">${esc(ownerTag)}</span></span></a>`
       + `<div class="csh-body"><h3 dir="auto">${esc(title)}</h3>`
       + (mParts.length ? `<div class="csh-metrics">${mParts.join('')}</div>` : '')
-      + `<div class="csh-meta"><bdi dir="ltr">${esc(item.source)}</bdi> · <time dir="ltr">${esc(item.asOf)}</time></div>`
+      + `<div class="csh-meta"><bdi dir="ltr">${esc([item.publisher,item.source].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))}</bdi> · <time dir="ltr">${esc(item.asOf)}</time></div>`
       + `<a class="csh-cta" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(t.openSource)}</span><span aria-hidden="true">↗</span></a></div></article>`;
   }).join('\n');
 
-  const totalCount = route === 'music'
-    ? (catalogCounts.music || 0) + (catalogCounts.youtube || 0)
-    : catalogCounts.all;
+  const totalCount = catalog.items.filter(eligible).length;
 
   const filters = route === 'music'
     ? [
@@ -1201,7 +1239,7 @@ function renderHub(locale, route, catalog) {
   filters.splice(1,0,['source-poster',t.sourceOnly+' ('+fmt.format(reviewed.length)+')']);
   const labelsPayload = esc(JSON.stringify({
     sourcePreview:t.sourcePreview,contextPreview:t.contextPreview,localeIndex:idx,
-    owned: t.owned, external: t.external, openSource: t.openSource,
+    owned: t.owned, unknownOwner:t.unknownOwner, external: t.external, openSource: t.openSource,
     views: t.views, likes: t.likes, reactions: t.reactions, comments: t.comments,
     shares: t.shares, reach: t.reach, impressions: t.impressions,
     liveBadge: t.liveBadge, showing: t.showing, of: t.of, items: t.items,

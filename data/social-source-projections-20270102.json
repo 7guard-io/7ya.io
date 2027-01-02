@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "scope": "Previously public canonical source-matched media; exact source and rights checked; no archive-only sources. Publisher verification distinct from media representation. No new reach claims.",
+  "items": [
+    {
+      "asset_id": "roots",
+      "url": "https://www.youtube.com/watch?v=xyNS6o07uEo",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "interview-nx",
+      "url": "https://www.youtube.com/watch?v=NX5NHRfDNUQ",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "police-voice",
+      "url": "https://www.youtube.com/watch?v=kS2CRiqRaXo",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "starton",
+      "url": "https://www.youtube.com/watch?v=vGLT5uKnll0",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "podcast",
+      "url": "https://www.youtube.com/watch?v=D8E876SaWpI",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "music-excel",
+      "url": "https://www.youtube.com/watch?v=2HGMUN2jDwQ",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "music"
+    },
+    {
+      "asset_id": "music-bizzi",
+      "url": "https://www.youtube.com/watch?v=jRjZjpqAgEw",
+      "platform": "youtube",
+      "publisher": "Nawan1",
+      "publisher_url": "https://www.youtube.com/@nawan1992",
+      "owned": false,
+      "checked_at": "2027-01-02",
+      "category": "music"
+    },
+    {
+      "asset_id": "music-supa",
+      "url": "https://www.youtube.com/watch?v=aFGLZHqwAXw",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "music"
+    },
+    {
+      "asset_id": "vibe",
+      "url": "https://www.youtube.com/watch?v=tL8ofb9d2dY",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "music"
+    },
+    {
+      "asset_id": "starton-video",
+      "url": "https://www.youtube.com/watch?v=SOx8DUXFIEw",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "return-interview",
+      "url": "https://www.youtube.com/watch?v=O3v309CA4ao",
+      "platform": "youtube",
+      "publisher": "C14",
+      "publisher_url": "https://www.youtube.com/@c14news",
+      "owned": false,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "channel13-interview",
+      "url": "https://www.youtube.com/watch?v=AE5hDzLM5XU",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "research-conversation",
+      "url": "https://www.youtube.com/watch?v=qOt4MSs7aOg",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-hkz2hKD3RnE",
+      "url": "https://www.youtube.com/watch?v=hkz2hKD3RnE",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-cRdXv2txHwA",
+      "url": "https://www.youtube.com/watch?v=cRdXv2txHwA",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-hMe1S0F_9EA",
+      "url": "https://www.youtube.com/watch?v=hMe1S0F_9EA",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-3u9j0U6ugf0",
+      "url": "https://www.youtube.com/watch?v=3u9j0U6ugf0",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-hisArYLNszw",
+      "url": "https://www.youtube.com/watch?v=hisArYLNszw",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-iTIibRHEEDo",
+      "url": "https://www.youtube.com/watch?v=iTIibRHEEDo",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-qj6HcVSw8_Q",
+      "url": "https://www.youtube.com/watch?v=qj6HcVSw8_Q",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "music"
+    },
+    {
+      "asset_id": "yt-nEowNMk5IDc",
+      "url": "https://www.youtube.com/watch?v=nEowNMk5IDc",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "yt-3_op69h6fbE",
+      "url": "https://www.youtube.com/watch?v=3_op69h6fbE",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "portfolio-R_zfXdJ5URU",
+      "url": "https://www.youtube.com/watch?v=R_zfXdJ5URU",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "portfolio-s6aTBikwhKk",
+      "url": "https://www.youtube.com/watch?v=s6aTBikwhKk",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "portfolio-3XxoBtSL2pg",
+      "url": "https://www.youtube.com/watch?v=3XxoBtSL2pg",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "portfolio-5SFPoRsI7U8",
+      "url": "https://www.youtube.com/watch?v=5SFPoRsI7U8",
+      "platform": "youtube",
+      "publisher": "Igor Vepretski #7YA🥷",
+      "publisher_url": "https://www.youtube.com/@Igor.vepretski",
+      "owned": true,
+      "checked_at": "2027-01-02",
+      "category": "culture"
+    },
+    {
+      "asset_id": "meta-vis-00645",
+      "url": "https://www.instagram.com/reel/DN05ObZWJzm/",
+      "platform": "instagram",
+      "publisher": "Instagram",
+      "owned": null,
+      "checked_at": "2026-12-11",
+      "category": "music"
+    },
+    {
+      "asset_id": "meta-vis-00650",
+      "url": "https://www.instagram.com/p/DXYGb3ZDC5v/",
+      "platform": "instagram",
+      "publisher": "Instagram",
+      "owned": null,
+      "checked_at": "2026-12-11",
+      "category": "culture"
+    },
+    {
+      "asset_id": "meta-vis-00651",
+      "url": "https://www.instagram.com/reel/DY2P3F_Mm28/",
+      "platform": "instagram",
+      "publisher": "Instagram · @igor.vepretski",
+      "owned": true,
+      "checked_at": "2026-12-14",
+      "category": "music"
+    },
+    {
+      "asset_id": "meta-vis-00652",
+      "url": "https://www.instagram.com/reel/DcJpfNAMmm0/",
+      "platform": "instagram",
+      "publisher": "Instagram · @igor.vepretski",
+      "owned": true,
+      "checked_at": "2026-12-14",
+      "category": "music"
+    },
+    {
+      "asset_id": "meta-vis-00657",
+      "url": "https://www.instagram.com/reel/Cy9Fhw7Md7o/",
+      "platform": "instagram",
+      "publisher": "Instagram",
+      "owned": null,
+      "checked_at": "2026-12-11",
+      "category": "culture"
+    },
+    {
+      "asset_id": "meta-vis-00659",
+      "url": "https://www.instagram.com/reel/Dblet5ZMZjv/",
+      "platform": "instagram",
+      "publisher": "Instagram · @vepretski.igor",
+      "owned": true,
+      "checked_at": "2026-12-14",
+      "category": "music"
+    },
+    {
+      "asset_id": "igor-studio-blazer-portrait-20261001",
+      "url": "https://www.instagram.com/p/Dd89AvxDCD2/",
+      "platform": "instagram",
+      "publisher": "Instagram · @vepretski.igor",
+      "owned": true,
+      "checked_at": "2026-12-11",
+      "category": "culture"
+    }
+  ]
+}
