@@ -996,7 +996,7 @@ const SHOWCASE_JS = `(()=>{
       return art;
     };
 
-    const renderCatalog=()=>{
+    const renderCatalog=(reportSearch=false)=>{
       if(!allItems||!grid)return;
       const q=query.trim().toLowerCase();
       let list=allItems.filter(it=>{
@@ -1011,6 +1011,7 @@ const SHOWCASE_JS = `(()=>{
       }else{
         list=[...list].sort((a,b)=>score(b)-score(a)||(b.date||'').localeCompare(a.date||''));
       }
+      if(reportSearch)globalThis.sevenyaUX?.searchOutcome("culture_social",Boolean(q),list.length>0);
       const slice=list.slice(0,pageLimit);
       grid.replaceChildren(...slice.map(makeCard));
       if(!slice.length){
@@ -1051,7 +1052,7 @@ const SHOWCASE_JS = `(()=>{
           query=searchInput.value;
           pageLimit=36;
           await ensureLoaded();
-          renderCatalog();
+          renderCatalog(true);
         },160);
       });
     }

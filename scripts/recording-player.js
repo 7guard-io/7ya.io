@@ -5,7 +5,8 @@ document.querySelector('.recording-edition')?.addEventListener('click', event =>
   const player = document.createElement('iframe');
   player.className = 'recording-cover';
   player.title = cover.getAttribute('aria-label');
-  player.src = 'https://www.youtube-nocookie.com/embed/' + cover.dataset.recording + '?autoplay=1';
+  const source = 'https://www.youtube-nocookie.com/embed/' + cover.dataset.recording + '?autoplay=1';
+  player.src = globalThis.sevenyaUX?.preparePlayer(source)||source;
   player.allow = 'autoplay; encrypted-media; picture-in-picture';
   player.allowFullscreen = true;
   player.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -21,6 +22,7 @@ document.querySelector('.recording-edition')?.addEventListener('click', event =>
     cover.focus();
   });
   cover.replaceWith(player);
+  globalThis.sevenyaUX?.playerOpened(player,player.src);
   player.parentElement.append(close);
   close.focus();
 });

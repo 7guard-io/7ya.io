@@ -31,11 +31,11 @@
       if(reel){activeReels.get(reel)?.();activeReels.set(reel,close);}
       const iframe=document.createElement('iframe');
       iframe.title=card.dataset.sevenPlayerTitle;
-      iframe.src=u.href;
+      iframe.src=globalThis.sevenyaUX?.preparePlayer(u.href)||u.href;
       iframe.referrerPolicy='strict-origin-when-cross-origin';
       iframe.allow='encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen=true;
-      slot.replaceChildren(iframe);slot.hidden=false;
+      slot.replaceChildren(iframe);slot.hidden=false;globalThis.sevenyaUX?.playerOpened(iframe,iframe.src);
       button.setAttribute('aria-expanded','true');
       button.textContent=button.dataset.sevenClose || playLabel;
       if(typeof card.dataset.contextFilmCard==='string')button.setAttribute('aria-label',button.textContent+' — '+card.dataset.sevenPlayerTitle);

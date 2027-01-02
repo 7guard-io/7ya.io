@@ -19,6 +19,25 @@ const snippet = [
   "    gtag('js', new Date());",
   "    gtag('config', '" + GA4_MEASUREMENT_ID + "');",
   "    function safePage(path){var m=String(path||\"/\").match(/^\\/(?:(en|ru|ar)(?:\\/|$))?(?:(igor-vepretski|journey|media|music|research|starton|influence|create|worlds|evidence|contact|talk|library|history|academy|chat|articles|go|control)(?:\\/|$))?/);var prefix=m&&m[1]?\"/\"+m[1]:\"\";if(m&&m[2])return prefix+\"/\"+m[2]+\"/\";return path===\"/\"||path===prefix||path===prefix+\"/\"?prefix+\"/\":prefix+\"/other/\";}",
+  "    (function(){",
+  "      var providers=[\"youtube\",\"spotify\",\"instagram\",\"facebook\",\"tiktok\",\"native\"], surfaces=[\"publication_atlas\",\"culture_social\"];",
+  "      var views=new WeakSet(), plays=new WeakSet(), searches=new Map(), ytPending=new Set(), ytRequested=false;",
+  "      function event(name,params){params.page_path=safePage(location.pathname);gtag(\"event\",name,params);}",
+  "      function provider(url){try{var u=new URL(url,location.href);if(u.protocol!==\"https:\"||u.username||u.password||u.port)return null;var map={\"www.youtube-nocookie.com\":\"youtube\",\"open.spotify.com\":\"spotify\",\"www.instagram.com\":\"instagram\",\"www.facebook.com\":\"facebook\",\"www.tiktok.com\":\"tiktok\"};return Object.prototype.hasOwnProperty.call(map,u.hostname)?map[u.hostname]:null;}catch(_){return null;}}",
+  "      function play(element,p){if(!element||!element.isConnected||!views.has(element)||plays.has(element)||!providers.includes(p))return;plays.add(element);event(\"sevenya_play_start\",{media_provider:p});}",
+  "      function attachYT(frame){if(!frame.isConnected)return;try{new window.YT.Player(frame,{events:{onStateChange:function(e){if(e.data===1)play(frame,\"youtube\");}}});}catch(_){}}",
+  "      function flushYT(){if(!window.YT||typeof window.YT.Player!==\"function\")return;ytPending.forEach(attachYT);ytPending.clear();}",
+  "      function register(frame,url){var p=provider(url);if(!p||!frame||!frame.isConnected||views.has(frame))return;views.add(frame);event(\"sevenya_player_view\",{media_provider:p});if(p!==\"youtube\")return;",
+  "        if(window.YT&&typeof window.YT.Player===\"function\"){attachYT(frame);return;}ytPending.add(frame);if(ytRequested)return;ytRequested=true;",
+  "        var prior=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){try{if(typeof prior===\"function\")prior();}finally{flushYT();}};",
+  "        var script=document.createElement(\"script\");script.src=\"https://www.youtube.com/iframe_api\";script.async=true;script.onerror=function(){ytRequested=false;ytPending.clear();};document.head.appendChild(script);",
+  "      }",
+  "      function prepare(url){if(provider(url)!==\"youtube\")return url;var u=new URL(url,location.href);u.searchParams.set(\"enablejsapi\",\"1\");u.searchParams.set(\"origin\",location.origin);return u.href;}",
+  "      function search(surface,hasQuery,hasResults){if(!surfaces.includes(surface)||typeof hasQuery!==\"boolean\"||typeof hasResults!==\"boolean\")return;clearTimeout(searches.get(surface));if(!hasQuery){searches.delete(surface);return;}searches.set(surface,setTimeout(function(){searches.delete(surface);event(\"sevenya_search_outcome\",{search_surface:surface,result_status:hasResults?\"results\":\"no_results\"});},650));}",
+  "      document.addEventListener(\"toggle\",function(e){var el=e.target;if(!el||el.tagName!==\"DETAILS\"||!el.open)return;el.querySelectorAll(\"video,audio\").forEach(function(media){if(!views.has(media)){views.add(media);event(\"sevenya_player_view\",{media_provider:\"native\"});}});},true);",
+  "      document.addEventListener(\"playing\",function(e){var el=e.target;if(!el||![\"VIDEO\",\"AUDIO\"].includes(el.tagName)||!el.isConnected||el.readyState<2||el.paused)return;if(!views.has(el)){views.add(el);event(\"sevenya_player_view\",{media_provider:\"native\"});}play(el,\"native\");},true);",
+  "      window.sevenyaUX=Object.freeze({preparePlayer:prepare,playerOpened:register,searchOutcome:search});",
+  "    })();",
   "    document.addEventListener(\"click\",function(e){",
   "      var t=e.target&&e.target.closest?e.target.closest(\"a[href],button,[data-open-digital-guide],summary\"):null;",
   "      if(!t)return;",
@@ -49,9 +68,9 @@ const snippet = [
 // Execute the generated listener in a network-free VM before each site build.
 export function verifyGa4Privacy() {
   const script = snippet.match(/<script>\s*([\s\S]+?)<\/script>/)[1];
-  let listener;
+  let listener;const handlers={};
   const context = { URL, Date, location: new URL('https://example.invalid/en/contact/'), dataLayer: [],
-    document: { addEventListener(event, fn) { if (event === 'click') listener = fn; } } };
+    document: { addEventListener(event, fn) { handlers[event]=fn;if (event === 'click') listener = fn; } } };
   context.window = context;
   runInNewContext(script, context, { timeout: 1000 });
   function emit(target) {
@@ -88,7 +107,48 @@ export function verifyGa4Privacy() {
   assert.equal(open[1], 'ask_igor_open');
   assert.equal(open[2].page_path, '/ru/media/');
   assert(!JSON.stringify(open).includes('TEST_ONLY'));
-  return cases.length + 2;
+  const ux=context.sevenyaUX;
+  const q = new URL(ux.preparePlayer('https://www.youtube-nocookie.com/embed/abcdefghijk'));
+  assert.equal(q.searchParams.get('enablejsapi'),'1');
+  assert.equal(q.searchParams.get('origin'),'https://example.invalid');
+  let onStateChange;
+  context.YT={Player:function(frame,opts){onStateChange=opts.events.onStateChange;}};
+  const frame={isConnected:true};
+  const size=context.dataLayer.length;
+  ux.playerOpened(frame,q.href);
+  assert.equal(context.dataLayer.length,size+1);
+  assert.equal(context.dataLayer.at(-1)[1],'sevenya_player_view');
+  onStateChange({data:3});
+  assert.equal(context.dataLayer.length,size+1);
+  onStateChange({data:1});
+  assert.equal(context.dataLayer.at(-1)[1],'sevenya_play_start');
+  onStateChange({data:1});ux.playerOpened(frame,q.href);
+  assert.equal(context.dataLayer.length,size+2);
+  const pending=new Map();let timer=0;
+  context.setTimeout=fn=>{pending.set(++timer,fn);return timer;};
+  context.clearTimeout=id=>pending.delete(id);
+  ux.searchOutcome('publication_atlas',true,false);
+  ux.searchOutcome('publication_atlas',true,true);
+  assert.equal(pending.size,1);
+  for(const fn of pending.values())fn();
+  assert.equal(context.dataLayer.at(-1)[1],'sevenya_search_outcome');
+  assert.equal(context.dataLayer.at(-1)[2].result_status,'results');
+  ux.searchOutcome('culture_social',true,false);
+  [...pending.values()].at(-1)();
+  assert.equal(context.dataLayer.at(-1)[2].result_status,'no_results');
+  assert(!JSON.stringify(context.dataLayer.at(-1)).includes('TEST_ONLY'));
+  const native={tagName:'VIDEO',isConnected:true,readyState:0,paused:true};
+  handlers.toggle({target:{tagName:'DETAILS',open:true,querySelectorAll:()=>[native]}});
+  assert.equal(context.dataLayer.at(-1)[1],'sevenya_player_view');
+  const beforeNative=context.dataLayer.length;
+  handlers.playing({target:native});
+  assert.equal(context.dataLayer.length,beforeNative);
+  native.paused=false;native.readyState=3;
+  handlers.playing({target:native});
+  assert.equal(context.dataLayer.at(-1)[1],'sevenya_play_start');
+  handlers.playing({target:native});
+  assert.equal(context.dataLayer.length,beforeNative+1);
+  return cases.length + 10;
 }
 
 async function listHtmlFiles(directory) {
