@@ -1099,6 +1099,9 @@ console.log('SITEWIDE_VISUAL_POLISH: PASS (' + visualPolishCount + ' HTML pages 
 const { installSourceLifeDossier } = await import('./source-life-dossier-20270102.mjs');
 await installSourceLifeDossier(output);
 
+const { installStreetCultureArchive } = await import('./street-culture-archive-20270102.mjs');
+await installStreetCultureArchive(output);
+
 const artifactFiles = await walk(output);
 const hashes = {};
 for (const file of artifactFiles) {

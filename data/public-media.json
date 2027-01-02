@@ -3707,6 +3707,102 @@
       ],
       "impact": null,
       "sha256": "674058020745bc8df957dfd9240d50546384e4fb16016bae8097c552b45d4270"
+    },
+    {
+      "id": "longboard-wood-detail",
+      "src": "/assets/instagram-archive-20270102/longboard-wood-detail.webp",
+      "srcset": null,
+      "poster": "/assets/instagram-archive-20270102/longboard-wood-detail.webp",
+      "width": 920,
+      "height": 1042,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2025-10-21",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "תקריב הלונגבורד מעץ · מתוך פרסום אוקטובר 2025",
+      "caption_en": "Wooden longboard detail · October 2025 post",
+      "caption_ru": "Деталь деревянного лонгборда · публикация октября 2025",
+      "caption_ar": "تفاصيل لوح التزلج الخشبي · منشور أكتوبر 2025",
+      "alt": "תקריב הלונגבורד מעץ · מתוך פרסום אוקטובר 2025",
+      "source": "https://7ya.io/assets/instagram-archive-20270102/longboard-wood-detail.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · author Instagram post archive",
+      "tags": [
+        "now",
+        "culture",
+        "longboard"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "6e925cb0966be1922812a2026f8a9e8c443a8cf3e056d94327098435e36703d7"
+    },
+    {
+      "id": "longboard-city-evening",
+      "src": "/assets/instagram-archive-20270102/longboard-city-evening.webp",
+      "srcset": null,
+      "poster": "/assets/instagram-archive-20270102/longboard-city-evening.webp",
+      "width": 600,
+      "height": 1080,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2025-10-21",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "לונגבורד בערב עירוני · תצוגה חתוכה מתוך הפרסום המקורי",
+      "caption_en": "Longboard in the city at night · privacy-cropped original post",
+      "caption_ru": "Лонгборд в вечернем городе · кадр из исходной публикации, обрезанный для приватности",
+      "caption_ar": "لوح تزلج في المدينة مساءً · صورة مقتصة من المنشور الأصلي لحماية الخصوصية",
+      "alt": "לונגבורד בערב עירוני · תצוגה חתוכה מתוך הפרסום המקורי",
+      "source": "https://7ya.io/assets/instagram-archive-20270102/longboard-city-evening.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · author Instagram post archive; display crop",
+      "tags": [
+        "now",
+        "culture",
+        "longboard"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "b1d8341f99388d3186054f036f93d06c285f523dca255eb50b033be39bca6b6a"
+    },
+    {
+      "id": "longboard-street-perspective",
+      "src": "/assets/instagram-archive-20270102/longboard-street-perspective.webp",
+      "srcset": null,
+      "poster": "/assets/instagram-archive-20270102/longboard-street-perspective.webp",
+      "width": 920,
+      "height": 1042,
+      "kind": "photo",
+      "representation": "original-archive-photograph",
+      "date": "2025-10-21",
+      "date_type": "publication",
+      "place_he": null,
+      "place_en": null,
+      "caption_he": "נקודת המבט מעל הלונגבורד · מתוך פרסום אוקטובר 2025",
+      "caption_en": "Longboard street perspective · October 2025 post",
+      "caption_ru": "Взгляд на лонгборд с точки зрения райдера · публикация октября 2025",
+      "caption_ar": "منظور الشارع من فوق لوح التزلج · منشور أكتوبر 2025",
+      "alt": "נקודת המבט מעל הלונגבורד · מתוך פרסום אוקטובר 2025",
+      "source": "https://7ya.io/assets/instagram-archive-20270102/longboard-street-perspective.webp",
+      "rights": "owned",
+      "credit": "Igor Vepretski · author Instagram post archive",
+      "tags": [
+        "now",
+        "culture",
+        "longboard"
+      ],
+      "chapters": [
+        "now"
+      ],
+      "impact": null,
+      "sha256": "bad42088bff97e39005665871f891a5fb7dd6e60c4683743c3688c72e5061334"
     }
   ]
 }
