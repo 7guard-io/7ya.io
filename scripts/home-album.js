@@ -42,20 +42,65 @@
   viewer.append(close, photo, caption, date, source);
   document.body.append(viewer);
   close.addEventListener('click', () => viewer.close());
-  for (const link of strip.querySelectorAll('[data-photo]')) {
+  const originals = [...strip.querySelectorAll('[data-photo]')];
+  const nav = document.createElement('div');
+  nav.className = 'photo-navigation';
+  const counter = document.createElement('bdi');
+  counter.dir = 'ltr';
+  let current = 0;
+  function selectPhoto(index) {
+    current = (index + originals.length) % originals.length;
+    const link = originals[current];
+    photo.src = source.href = link.href;
+    photo.alt = '';
+    date.dateTime = link.dataset.date;
+    date.textContent = link.dataset.published + ' · ' + link.dataset.date;
+    source.textContent = link.dataset.source;
+    caption.textContent = link.querySelector('img').alt;
+    counter.textContent = (current + 1) + ' / ' + originals.length;
+  }
+  function photoStep(key, delta) {
+    const step = strip.parentElement.querySelector('[data-step="' + key + '"]') ||
+      document.querySelector('[aria-controls="album-strip"][data-step="' + key + '"]');
+    const button = step.cloneNode(true);
+    button.removeAttribute('data-step');
+    button.setAttribute('aria-controls', 'album-caption');
+    button.disabled = button.hidden = false;
+    button.addEventListener('click', () => selectPhoto(current + delta));
+    return button;
+  }
+  caption.setAttribute('aria-live', 'polite');
+  nav.append(photoStep('previous', -1), counter, photoStep('next', 1));
+  viewer.insertBefore(nav, caption);
+  viewer.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    selectPhoto(current + ((event.key === 'ArrowRight') !== rtl ? 1 : -1));
+  });
+  let touch;
+  photo.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  photo.addEventListener('touchcancel', () => { touch = null; });
+  photo.addEventListener('touchend', event => {
+    if (!touch || event.touches.length || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      selectPhoto(current + ((dx < 0) !== rtl ? 1 : -1));
+    }
+  }, {passive:true});
+  originals.forEach((link, index) => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      photo.src = source.href = link.href;
-      photo.alt = '';
-      caption.textContent = link.querySelector('img').alt;
-      date.dateTime = link.dataset.date;
-      date.textContent = link.dataset.published + ' · ' + link.dataset.date;
-      source.textContent = link.dataset.source;
+      selectPhoto(index);
       viewer.showModal();
     });
-  }
+  });
 
   const input = finder.querySelector('input');
   const pageList = finder.querySelector('[data-pages]');

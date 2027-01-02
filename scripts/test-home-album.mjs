@@ -19,8 +19,20 @@ for (const locale of ['he', 'en', 'ru', 'ar']) {
       assert.ok(html.includes('id="' + id + '"'));
     }
     assert.ok(html.indexOf('id="work"') < html.indexOf('id="culture-social-showcase"'));
-    assert.equal((opening.match(/class="album-frame-link"/g) || []).length, 9);
-    assert.equal((opening.match(/data-photo\s/g) || []).length, 3);
+    assert.equal((opening.match(/class="album-frame-link"/g) || []).length, 15);
+    assert.equal((opening.match(/data-photo\s/g) || []).length, 9);
+    const frames = [...opening.matchAll(/data-visual-record="([^"]+)" data-photo\s+href="([^"]+)" data-source="[^"]+" data-published="[^"]+" data-date="(\d{4}-\d{2}-\d{2})"/g)];
+    assert.equal(new Set(frames.map(m=>m[1])).size, 9);
+    assert.equal(new Set(frames.map(m=>m[2])).size, 9);
+    for (const [,id,url] of frames) {
+      assert.ok(url.startsWith('/assets/'), id);
+      assert.ok((await readFile('dist'+url)).length > 0, id);
+    }
+    const bio = await readFile('dist' + base + 'igor-vepretski/index.html', 'utf8');
+    for (const doc of [html,bio]) {
+      assert.ok(doc.includes('https://www.youtube.com/@Igor.vepretski'));
+      assert.ok(!doc.includes('youtube.com/@IgorVepretski'));
+    }
     assert.ok(opening.includes('href="' + base + 'starton/"'));
     assert.equal((opening.match(/aria-controls="album-strip"/g) || []).length, 2);
     assert.equal((html.match(/class="album-search" href="#culture-social-showcase"/g) || []).length, 2);

@@ -379,3 +379,13 @@ html:has(#album-viewer[open]) { overflow:hidden }
   #home .album-heading a { order:-1; margin-inline-end:auto }
   #home .album-heading h2 { order:-2 }
 }
+
+/* One full photograph at a time, with the original link always accessible. */
+#album-viewer img { display:block; height:clamp(120px,53dvh,660px); touch-action:pan-y pinch-zoom }
+#album-viewer .photo-navigation { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:10px }
+#album-viewer .photo-navigation button { position:static; display:grid; place-items:center; width:44px; height:44px; padding:0 }
+#album-viewer .photo-navigation bdi { min-width:6ch; text-align:center; font-variant-numeric:tabular-nums; color:#ffe0a4 }
+[dir=rtl] #album-viewer .photo-navigation svg { transform:scaleX(-1) }
+#album-viewer :is(button,a):focus-visible { outline:3px solid #f5cb82; outline-offset:3px }
+#album-viewer p { margin-block:8px 0 }
+#album-viewer a { padding-inline:0; min-height:44px }

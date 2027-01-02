@@ -80,7 +80,7 @@ const sitePersonalAnchorEligible = new Set([
 ]);
 const sitePersonalAnchorMarkup = `<aside class="seven-person-anchor" data-seven-person-anchor aria-label="איגור ופרצקי — האדם מאחורי האתר">
   <a class="seven-person-anchor-main" href="/igor-vepretski/"><img src="/assets/igor-home-portrait-20260712.webp" alt="איגור ופרצקי" loading="eager" decoding="async"><span><small>IGOR VEPRETSKI · 7YA</small><strong>איגור ופרצקי</strong><em>החיים · העשייה · התוכן המקורי</em></span></a>
-  <nav aria-label="החשבונות המקוריים"><a href="https://www.instagram.com/igor.vepretski/" target="_blank" rel="noreferrer me">Instagram ↗</a><a href="https://www.instagram.com/vepretski.igor/" target="_blank" rel="noreferrer me">Instagram · archive ↗</a><a href="https://www.tiktok.com/@igor.vepretski" target="_blank" rel="noreferrer me">TikTok ↗</a><a href="https://www.youtube.com/@IgorVepretski" target="_blank" rel="noreferrer me">YouTube ↗</a><a href="https://www.facebook.com/vepretski7" target="_blank" rel="noreferrer me">Facebook ↗</a><a href="https://www.linkedin.com/in/vepretski/" target="_blank" rel="noreferrer me">LinkedIn ↗</a><a href="https://www.threads.net/@igor.vepretski" target="_blank" rel="noreferrer me">Threads ↗</a><a href="https://x.com/igorvepretski" target="_blank" rel="noreferrer me">X ↗</a><a href="https://t.me/vepretski" target="_blank" rel="noreferrer me">Telegram ↗</a><a href="https://open.spotify.com/artist/7jbbLh0bQ6P7eSZ6v3JQ4Y" target="_blank" rel="noreferrer me">Spotify ↗</a><a href="/influence/#public-channels">כל הרשתות →</a></nav>
+  <nav aria-label="החשבונות המקוריים"><a href="https://www.instagram.com/igor.vepretski/" target="_blank" rel="noreferrer me">Instagram ↗</a><a href="https://www.instagram.com/vepretski.igor/" target="_blank" rel="noreferrer me">Instagram · archive ↗</a><a href="https://www.tiktok.com/@igor.vepretski" target="_blank" rel="noreferrer me">TikTok ↗</a><a href="https://www.youtube.com/@Igor.vepretski" target="_blank" rel="noreferrer me">YouTube ↗</a><a href="https://www.facebook.com/vepretski7" target="_blank" rel="noreferrer me">Facebook ↗</a><a href="https://www.linkedin.com/in/vepretski/" target="_blank" rel="noreferrer me">LinkedIn ↗</a><a href="https://www.threads.net/@igor.vepretski" target="_blank" rel="noreferrer me">Threads ↗</a><a href="https://x.com/igorvepretski" target="_blank" rel="noreferrer me">X ↗</a><a href="https://t.me/vepretski" target="_blank" rel="noreferrer me">Telegram ↗</a><a href="https://open.spotify.com/artist/7jbbLh0bQ6P7eSZ6v3JQ4Y" target="_blank" rel="noreferrer me">Spotify ↗</a><a href="/influence/#public-channels">כל הרשתות →</a></nav>
 </aside>`;
 const siteImpactMarkup = `<section class="seven-proof-layer" data-seven-proof-layer aria-label="שכבת השפעה ציבורית">
   <div class="seven-proof-head">
@@ -1087,8 +1087,8 @@ for (const locale of ['', 'en', 'ru', 'ar']) {
       + body.slice(portal.end,work.start) + body.slice(work.end) + '</main>';
   });
   await fs.writeFile(file, ordered
-    .replace('</head>', '<link rel="stylesheet" href="/styles/home-album.css?v=1">\n</head>')
-    .replace('</body>', '<script src="/scripts/home-album.js?v=1" defer></script>\n</body>'));
+    .replace('</head>', '<link rel="stylesheet" href="/styles/home-album.css?v=2">\n</head>')
+    .replace('</body>', '<script src="/scripts/home-album.js?v=2" defer></script>\n</body>'));
 }
 const { installVisitorDepth } = await import('./visitor-depth-20270102.mjs');
 await installVisitorDepth(output);
