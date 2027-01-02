@@ -35,6 +35,8 @@ html[data-seven-cinema] main[data-seven-depth] > section[data-matte-plate] h1{
  max-inline-size:100%; overflow-wrap:anywhere; margin-block:0 .35em!important;
 }
 main[data-seven-depth] .depth-hero-copy{min-width:0;align-self:center}
+main[data-seven-depth="influence"] > section[data-matte-plate] .influence-portrait,
+main[data-seven-depth="create"] > section[data-matte-plate] .hero-copy {align-self:start!important}
 main[data-seven-depth] .depth-hero-copy .eyebrow{margin:0 0 .7rem}
 main[data-seven-depth] .depth-hero-copy .lead{margin:.8rem 0 0;line-height:1.65;max-inline-size:46ch}
 html[data-seven-cinema] main[data-seven-depth="media"] > section[data-matte-plate="media"],
@@ -115,7 +117,8 @@ export function refineDepthHtml(html,route,locale){
  const signature=(value)=>[...value.matchAll(/\s(?:id|href|src|data-seven-embed)="([^"]+)"/g)].map(m=>m[0].trim()).sort().join('\n');
  if(signature(body)!==signature(rebuilt))throw Error('Depth changed source references: '+locale+'/'+route);
  return html.replace(m[0],()=>m[1].replace(/>$/,' data-seven-depth="'+route+'">')+rebuilt+m[3])
-   .replace('</head>','<link rel="stylesheet" href="/styles/7ya-visitor-depth-20270102.css?v=1">\n</head>');
+   .replace('/scripts/influence-social-live-20260918.js?v=4', '/scripts/influence-social-live-20260918.js?v=5')
+   .replace('</head>','<link rel="stylesheet" href="/styles/7ya-visitor-depth-20270102.css?v=2">\n</head>');
 }
 export async function installVisitorDepth(output){
  await fs.writeFile(path.join(output,'styles','7ya-visitor-depth-20270102.css'),css,'utf8');

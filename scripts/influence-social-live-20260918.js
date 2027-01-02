@@ -99,7 +99,7 @@ function installInfluenceCollections(){
   const button=document.createElement('button');button.type='button';button.className='iv-collection-button';button.setAttribute('aria-controls',target.id);button.setAttribute('aria-label',title);
   const name=document.createElement('span');name.textContent=title;
   const indicator=document.createElement('span');indicator.setAttribute('aria-hidden','true');button.append(name,indicator);panel.append(button);target.before(panel);
-  const control={target,button,indicator,panel};controls.push(control);open(control,false);
+  const control={target,button,indicator,panel};controls.push(control);open(control,main.dataset.sevenDepth==='influence'&&['impact-voices','public-impact'].includes(target.id));
   button.addEventListener('click',()=>open(control,button.getAttribute('aria-expanded')!=='true'));
   const a=document.createElement('a');a.href='#'+target.id;a.textContent=title;links.append(a);
  }
