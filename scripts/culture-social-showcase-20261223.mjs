@@ -1,15 +1,18 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import { isPubliclyExposable, publicUrl, allowedMetrics } from './public-projection-policy.mjs';
 import { canonicalMetaRecords } from './meta-edition.mjs';
 
 const LOCALES = ['he', 'en', 'ru', 'ar'];
+const SOURCE_TITLE_LOCALES={"Ar9G5kirHCA":["אבא רוסי — קומדיה וזהות תרבותית","Russian dad — cultural comedy","Русский папа — культурный юмор","أب روسي — كوميديا ثقافية"],"zGlti-jlGc0":["חינוך רוסי","Russian upbringing","Русское воспитание","التربية الروسية"],"vgIdB58f8QA":["רק ילדי שנות ה־90 יבינו","Only children of the 90s will understand","Поймут только дети 90-х","لن يفهمها إلا أبناء التسعينيات"],"ZqxzyLiC87k":["בוקר שגרתי שלי","My usual morning","Моё обычное утро","صباحي المعتاد"],"aujS3Zi37Os":["לא זאת","Not that one","Не та","ليست هذه"],"TwU-ZUez9tQ":["שימו לב!","Pay attention!","Обратите внимание!","انتبهوا!"],"u17wnYVB96o":["קרה לכם פעם?","Has this ever happened to you?","С вами такое бывало?","هل حدث لكم هذا من قبل؟"],"RZZ2SdCSGac":["אני איגור","I am Igor","Я Игорь","أنا إيغور"],"RNWrGvipAqY":["להקליט בעברית? מה אומרים?","Record in Hebrew? What do you think?","Записать на иврите? Как думаете?","هل أسجل بالعبرية؟ ما رأيكم؟"],"C0v8GwOoXoQ":["חיים במרדף אחר החלום: שאיפות וחיפוש משמעות","Life pursuing a dream: ambition and the search for meaning","Жизнь в погоне за мечтой: амбиции и поиск смысла","الحياة في السعي وراء الحلم: الطموح والبحث عن المعنى"],"YM1hVWP-qgA":["StartOn — קטע על המיזם","StartOn — a clip about the initiative","StartOn — фрагмент о проекте","StartOn — مقطع عن المبادرة"]};
 
 const COPY = {
   he: {
+    sourcePreview: 'תצוגת הפרסום המקורי', contextPreview: 'תמונת הקשר · לא אומתה כתמונת הפוסט', sourceOnly: 'תצוגות מקור בלבד',
     eyebrow: 'תרבות · מוזיקה · רשתות חברתיות · ארכיון מאומת',
-    heading: 'תוכן תרבותי, פייסבוק אישי ורשתות חברתיות — הכול במקום אחד',
-    lead: 'סרטונים מפרופיל הפייסבוק האישי, להיטי טיקטוק, רילס באינסטגרם, קליפים ומוזיקה, הומור, לינקדאין, פודקאסטים ותקשורת — כל פריט מחובר למקור, עם חיפוש, סינון וטעינה מלאה.',
+    heading: 'מעולם לא הפסקתי ליצור.',
+    lead: 'גם כשהחיים השתנו, המשכתי לספר, להצחיק, ליצור ולחבר אנשים. סרטונים מפרופיל הפייסבוק האישי, להיטי טיקטוק, רילס באינסטגרם, קליפים ומוזיקה, הומור, לינקדאין, פודקאסטים ותקשורת — כל פריט מחובר למקור, עם חיפוש, סינון וטעינה מלאה.',
     disclaimer: 'המדדים הם צילומי מצב מתוארכים של כל פרסום בפני עצמו ואינם מחוברים לסכום קהל ייחודי. הפצה חיצונית מסומנת במפורש.',
     all: 'הכול',
     facebook: 'פייסבוק',
@@ -43,9 +46,10 @@ const COPY = {
     noResults: 'לא נמצאו פרסומים תואמים לחיפוש הזה',
   },
   en: {
+    sourcePreview: 'Original publication preview', contextPreview: 'Context image · not verified as this post', sourceOnly: 'Original previews only',
     eyebrow: 'CULTURE · MUSIC · SOCIAL MEDIA · VERIFIED ARCHIVE',
-    heading: 'Culture, Personal Facebook & Full Social Media Hub',
-    lead: 'Personal Facebook profile videos & reels, TikTok hits, Instagram reels, YouTube music & comedy, LinkedIn essays, podcasts, and press coverage — searchable, filterable, and linked directly to every dated source.',
+    heading: 'I never stopped creating.',
+    lead: 'As life changed, I kept telling stories, making people laugh, creating and connecting. Personal Facebook profile videos & reels, TikTok hits, Instagram reels, YouTube music & comedy, LinkedIn essays, podcasts, and press coverage — searchable, filterable, and linked directly to every dated source.',
     disclaimer: 'Metrics are dated per-post snapshots and are never summed as unique reach. External distributions are labeled separately.',
     all: 'All',
     facebook: 'Facebook',
@@ -79,9 +83,10 @@ const COPY = {
     noResults: 'No posts match that filter or search',
   },
   ru: {
+    sourcePreview: 'Превью оригинальной публикации', contextPreview: 'Контекстный кадр · не подтверждён как изображение поста', sourceOnly: 'Только оригинальные превью',
     eyebrow: 'КУЛЬТУРА · МУЗЫКА · СОЦСЕТИ · ПРОВЕРЕННЫЙ АРХИВ',
-    heading: 'Культура, личный Facebook и полный архив соцсетей',
-    lead: 'Личные видео и Reels из Facebook, популярные ролики TikTok, Instagram, музыкальные клипы и юмор на YouTube, LinkedIn, подкасты и пресса — с поиском, фильтрами и прямыми ссылками.',
+    heading: 'Я никогда не переставал творить.',
+    lead: 'Даже когда жизнь менялась, я продолжал рассказывать истории, смешить, творить и объединять людей. Личные видео и Reels из Facebook, популярные ролики TikTok, Instagram, музыкальные клипы и юмор на YouTube, LinkedIn, подкасты и пресса — с поиском, фильтрами и прямыми ссылками.',
     disclaimer: 'Показатели — это датированные снимки отдельных публикаций; они не суммируются как уникальная аудитория. Внешние репосты отмечены отдельно.',
     all: 'Все',
     facebook: 'Facebook',
@@ -115,9 +120,10 @@ const COPY = {
     noResults: 'По этому запросу ничего не найдено',
   },
   ar: {
+    sourcePreview: 'معاينة المنشور الأصلي', contextPreview: 'صورة سياقية · غير مؤكدة كصورة للمنشور', sourceOnly: 'المعاينات الأصلية فقط',
     eyebrow: 'ثقافة · موسيقى · شبكات اجتماعية · أرشيف موثق',
-    heading: 'الثقافة، فيسبوك الشخصي وأرشيف الشبكات الاجتماعية الكامل',
-    lead: 'مقاطع فيسبوك الشخصية، أبرز مقاطع تيك توك وإنستغرام، الموسيقى والفكاهة على يوتيوب، لينكدإن، البودكاست والصحافة — مع بحث وتصفية وروابط مباشرة لكل مصدر مؤرخ.',
+    heading: 'لم أتوقف يوماً عن الإبداع.',
+    lead: 'حتى عندما تغيّرت حياتي، واصلت سرد القصص وإضحاك الناس والإبداع والتواصل معهم. مقاطع فيسبوك الشخصية، أبرز مقاطع تيك توك وإنستغرام، الموسيقى والفكاهة على يوتيوب، لينكدإن، البودكاست والصحافة — مع بحث وتصفية وروابط مباشرة لكل مصدر مؤرخ.',
     disclaimer: 'المؤشرات هي لقطات مؤرخة لكل منشور على حدة ولا تُجمع كجمهور فريد. المنشورات الخارجية مميزة بوضوح.',
     all: 'الكل',
     facebook: 'فيسبوك',
@@ -594,6 +600,30 @@ async function buildFullPublicCatalog(root) {
     });
   }
 
+  // Exact owner-channel oEmbed stills, never a context-photo substitution.
+  const reviewed=await read('data/source-posters-20270102.json');
+  const exactId=url=>{try{const u=new URL(url);if(!['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))return '';return u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v')||'':u.pathname.match(/^\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})$/)?.[1]||'';}catch{return '';}};
+  const posters=new Map();
+  for(const r of reviewed.items){
+    if(!/^[A-Za-z0-9_-]{11}$/.test(r.video_id)||r.rights_status!=='OWNER_CHANNEL'||r.privacy_review!=='CLEAR_SELF_ONLY'||r.local!=='/assets/verified-source-posters-20270102/'+r.video_id+'.jpg'||exactId(r.source_url)!==r.video_id)throw Error('Invalid reviewed poster');
+    const b=await fs.readFile(path.join(root,r.local.slice(1)));if(createHash('sha256').update(b).digest('hex')!==r.sha256)throw Error('Source poster hash '+r.video_id);
+    posters.set(r.video_id,r);
+  }
+  for(const it of byUrl.values())it.image_kind='context';
+  // Preserve one exact video identity across watch/shorts URL variants. For
+  // these reviewed videos, the dated per-video impact snapshot is authoritative;
+  // don't silently combine or overwrite its counters with older ledger rows.
+  for(const r of posters.values()){
+    const matches=[...byUrl.entries()].filter(([,it])=>it.platform==='youtube'&&exactId(it.url)===r.video_id);
+    if(!matches.length)throw Error('Reviewed source poster missing '+r.video_id);
+    const it=matches.find(([,x])=>x.url===r.source_url)?.[1]||matches[0][1];
+    const observations=impact.records.filter(x=>x.platform==='YouTube'&&x.id===r.video_id&&/^\d{4}-\d{2}-\d{2}$/.test(x.asOf||'')).sort((a,b)=>b.asOf.localeCompare(a.asOf));
+    const latest=observations[0];if(!latest)throw Error('Missing dated observation '+r.video_id);
+    for(const [key] of matches)byUrl.delete(key);
+    byUrl.set(r.source_url.toLowerCase(),{...it,url:r.source_url,image:r.local,image_kind:'source-poster',image_source:r.poster_url,owned:true,title:r.source_title,titles:SOURCE_TITLE_LOCALES[r.video_id],metrics:allowedMetrics(latest.metrics),asOf:latest.asOf,source:latest.source||'YouTube public counters',date:latest.date||it.date});
+  }
+  const surfaced=new Set([...byUrl.values()].filter(x=>x.image_kind==='source-poster').map(x=>exactId(x.url)));
+  if(surfaced.size!==posters.size)throw Error('Reviewed source posters not matched: '+surfaced.size+'/'+posters.size);
   const items = [...byUrl.values()].sort((a, b) =>
     Number(b.featured) - Number(a.featured)
     || engagementScore(b) - engagementScore(a)
@@ -617,6 +647,8 @@ async function buildFullPublicCatalog(root) {
 }
 
 const SHOWCASE_CSS = `
+.csh-image-provenance{position:absolute;inset-inline:5px;bottom:5px;background:rgba(12,14,16,.9);padding:5px 7px;color:#fff!important;font:600 .72rem/1.3 system-ui;text-align:start;border-radius:4px;z-index:2;overflow-wrap:anywhere}
+
 /* 7YA Full Culture & Multi-Platform Social Media Hub · 2026-12-23 */
 .culture-social-hub {
   box-sizing: border-box;
@@ -929,9 +961,10 @@ const SHOWCASE_JS = `(()=>{
 
       const img=document.createElement('img');
       img.src=it.image||'/assets/legacy-original-20261211/studio-evening-smile.webp';
-      img.alt=it.title||'';
+      img.alt=it.image_kind==='source-poster'?(it.titles?.[labels.localeIndex]||it.title||''):(labels.contextPreview||'Context image');
       img.width=480;img.height=300;img.loading='lazy';img.decoding='async';
       thumb.append(img);
+      const caption=document.createElement('span');caption.className='csh-image-provenance';caption.textContent=it.image_kind==='source-poster'?labels.sourcePreview:labels.contextPreview;thumb.append(caption);
 
       const badges=document.createElement('span');
       badges.className='csh-badges';
@@ -948,7 +981,7 @@ const SHOWCASE_JS = `(()=>{
       body.className='csh-body';
       const h3=document.createElement('h3');
       h3.dir='auto';
-      h3.textContent=it.title||'';
+      h3.textContent=it.titles?.[labels.localeIndex]||it.title||'';
       body.append(h3);
 
       const mKeys=['views','likes','reactions','comments','shares','reach','impressions'];
@@ -1002,10 +1035,10 @@ const SHOWCASE_JS = `(()=>{
       const q=query.trim().toLowerCase();
       let list=allItems.filter(it=>{
         if(route==='music'&&!(it.category==='music'||it.platform==='music'||it.platform==='youtube'))return false;
-        const okFilter=activeFilter==='all'||it.platform===activeFilter||it.category===activeFilter;
+        const okFilter=activeFilter==='all'||(activeFilter==='source-poster'?it.image_kind==='source-poster':it.platform===activeFilter||it.category===activeFilter);
         if(!okFilter)return false;
         if(!q)return true;
-        return (it.title+' '+it.source+' '+it.platform+' '+(it.date||'')).toLowerCase().includes(q);
+        return (it.title+' '+(it.titles||[]).join(' ')+' '+it.source+' '+it.platform+' '+(it.date||'')).toLowerCase().includes(q);
       });
       if(sortMode==='newest'){
         list=[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||score(b)-score(a));
@@ -1107,7 +1140,10 @@ const PLATFORM_NAMES = {
   press: 'Press',
 };
 
-function renderHub(locale, route, catalogCounts) {
+function renderHub(locale, route, catalog) {
+  const catalogCounts=catalog.counts;
+  const reviewed=catalog.items.filter(it=>it.image_kind==='source-poster');
+  const reviewedByUrl=new Map(reviewed.map(it=>[it.url.replace(/\/$/,''),it]));
   const idx = LOCALES.indexOf(locale);
   const t = COPY[locale];
   const prefix = locale === 'he' ? '/' : `/${locale}/`;
@@ -1116,7 +1152,12 @@ function renderHub(locale, route, catalogCounts) {
     ? FLAGSHIP_ITEMS.filter(item => item.category === 'music' || item.platform === 'youtube')
     : route ? FLAGSHIP_ITEMS : FLAGSHIP_ITEMS.slice(0, 12);
 
-  const cards = subset.map(item => {
+  const flagged=subset.map(x=>({...x,...(reviewedByUrl.get(x.url.replace(/\/$/,''))||{}),titles:x.titles}));
+  const existing=new Set(flagged.map(x=>x.url.replace(/\/$/,'')));
+  const extra=reviewed.filter(x=>!existing.has(x.url.replace(/\/$/,''))).slice(0,route?reviewed.length:6);
+  const priority=[...flagged.slice(0,4),...extra,...flagged.slice(4).filter(x=>x.image_kind==='source-poster'),...flagged.slice(4).filter(x=>x.image_kind!=='source-poster')];
+  const displayed=route?priority:priority.slice(0,12);
+  const cards = displayed.map(item => {
     const title = item.titles[idx] || item.titles[0];
     const mParts = [];
     for (const key of ['views', 'likes', 'reactions', 'comments', 'shares', 'reach', 'impressions']) {
@@ -1127,7 +1168,8 @@ function renderHub(locale, route, catalogCounts) {
     const ownerTag = item.owned ? t.owned : t.external;
     return `<article class="csh-card" data-csh-card="1" data-platform="${item.platform}" data-category="${item.category}" data-url="${esc(item.url)}">`
       + `<a class="csh-thumb" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">`
-      + `<img src="${esc(item.image)}" alt="${esc(title)}" width="480" height="300" loading="lazy" decoding="async">`
+      + `<img src="${esc(item.image)}" alt="${esc(item.image_kind==='source-poster'?title:t.contextPreview)}" width="480" height="300" loading="lazy" decoding="async">`
+      + `<span class="csh-image-provenance">${esc(item.image_kind==='source-poster'?t.sourcePreview:t.contextPreview)}</span>`
       + `<span class="csh-badges"><span class="csh-pill csh-pill--${item.platform}">${PLATFORM_NAMES[item.platform]}</span>`
       + `<span class="csh-pill${item.owned ? '' : ' csh-pill--ext'}">${esc(ownerTag)}</span></span></a>`
       + `<div class="csh-body"><h3 dir="auto">${esc(title)}</h3>`
@@ -1157,7 +1199,9 @@ function renderHub(locale, route, catalogCounts) {
         ['press', `${t.press} (${fmt.format(catalogCounts.press || 0)})`],
       ];
 
+  filters.splice(1,0,['source-poster',t.sourceOnly+' ('+fmt.format(reviewed.length)+')']);
   const labelsPayload = esc(JSON.stringify({
+    sourcePreview:t.sourcePreview,contextPreview:t.contextPreview,localeIndex:idx,
     owned: t.owned, external: t.external, openSource: t.openSource,
     views: t.views, likes: t.likes, reactions: t.reactions, comments: t.comments,
     shares: t.shares, reach: t.reach, impressions: t.impressions,
@@ -1165,7 +1209,7 @@ function renderHub(locale, route, catalogCounts) {
     loadMore: t.loadMore, noResults: t.noResults,
   }));
 
-  const remaining = Math.max(0, totalCount - subset.length);
+  const remaining = Math.max(0, totalCount - displayed.length);
 
   return `<section class="culture-social-hub" id="culture-social-showcase" data-culture-social-hub="20261223" data-route="${esc(route)}" data-labels="${labelsPayload}" aria-labelledby="culture-social-title">`
     + `<div class="csh-head"><div><p class="csh-eyebrow">${esc(t.eyebrow)}</p><h2 id="culture-social-title">${esc(t.heading)}</h2><p class="csh-lead">${esc(t.lead)}</p></div>`
@@ -1175,7 +1219,7 @@ function renderHub(locale, route, catalogCounts) {
     + `<select class="csh-sort" data-csh-sort aria-label="${esc(t.sortTop)}"><option value="top">${esc(t.sortTop)}</option><option value="newest">${esc(t.sortNewest)}</option></select></div>`
     + `<div class="csh-filters" role="group" aria-label="${esc(t.heading)}">`
     + filters.map(([key, label], i) => `<button type="button" class="csh-filter" data-csh-filter="${key}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(label)}</button>`).join('')
-    + `<span class="csh-status" data-csh-status>${esc(t.showing)} ${fmt.format(subset.length)} ${esc(t.of)} ${fmt.format(totalCount)} ${esc(t.items)}</span></div>`
+    + `<span class="csh-status" data-csh-status>${esc(t.showing)} ${fmt.format(displayed.length)} ${esc(t.of)} ${fmt.format(totalCount)} ${esc(t.items)}</span></div>`
     + `<div class="csh-grid" data-csh-grid>${cards}</div>`
     + `<div class="csh-more-wrap"><button type="button" class="csh-load-more" data-csh-load-more${remaining <= 0 ? ' hidden' : ''}>${esc(t.loadMore)} (${fmt.format(remaining)} ${esc(t.items)})</button></div>`
     + `<p class="csh-disclaimer">${esc(t.disclaimer)}</p></section>`;
@@ -1192,8 +1236,8 @@ export async function installCultureSocialShowcase(output) {
   await fs.writeFile(path.join(output, 'styles', '7ya-culture-social-showcase-20261223.css'), SHOWCASE_CSS, 'utf8');
   await fs.writeFile(path.join(output, 'scripts', '7ya-culture-social-showcase-20261223.js'), SHOWCASE_JS, 'utf8');
 
-  const cssTag = '<link rel="stylesheet" href="/styles/7ya-culture-social-showcase-20261223.css?v=2" data-7ya-culture-showcase="20261223">';
-  const jsTag = '<script src="/scripts/7ya-culture-social-showcase-20261223.js?v=3" data-7ya-culture-showcase="20261223" defer></script>';
+  const cssTag = '<link rel="stylesheet" href="/styles/7ya-culture-social-showcase-20261223.css?v=3" data-7ya-culture-showcase="20261223">';
+  const jsTag = '<script src="/scripts/7ya-culture-social-showcase-20261223.js?v=4" data-7ya-culture-showcase="20261223" defer></script>';
 
   const targets = ['', 'influence', 'media', 'music'];
   let mounted = 0;
@@ -1204,7 +1248,7 @@ export async function installCultureSocialShowcase(output) {
       const file = path.join(output, prefix, route, 'index.html');
       let html = await fs.readFile(file, 'utf8');
       if (html.includes('id="culture-social-showcase"')) continue;
-      const section = renderHub(locale, route, catalog.counts);
+      const section = renderHub(locale, route, catalog);
 
       if (route === '' && html.includes('id="meta-edition"')) {
         html = html.replace(/<section\b[^>]*id="meta-edition"/i, m => section + '\n' + m);
@@ -1229,5 +1273,5 @@ export async function installCultureSocialShowcase(output) {
       mounted += 1;
     }
   }
-  console.log(`CULTURE_SOCIAL_SHOWCASE: PASS (${catalog.items.length} total verified public items in catalog; 12 homepage and up to ${FLAGSHIP_ITEMS.length} collection SSR cards across ${mounted} localized routes; counts=${JSON.stringify(catalog.counts)})`);
+  console.log(`CULTURE_SOCIAL_SHOWCASE: PASS (${catalog.items.length} total verified public items in catalog; ${catalog.items.filter(x=>x.image_kind==='source-poster').length} exact original source previews across ${mounted} localized routes; counts=${JSON.stringify(catalog.counts)})`);
 }

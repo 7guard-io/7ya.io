@@ -10,6 +10,8 @@ for (const locale of ['he', 'en', 'ru', 'ar']) {
     assert.ok(opening);
     assert.ok(html.includes('data-original-name="מיינדסט עם שלומי חסטר"'));
     assert.equal((html.match(/data-csh-card="1"/g) || []).length, 12);
+    assert.equal((html.match(/<img src="\/assets\/verified-source-posters-20270102\//g) || []).length, 7);
+    assert.ok(html.includes('data-csh-filter="source-poster"'));
     assert.ok(opening.includes('href="' + base + 'igor-vepretski/"'));
     assert.ok(opening.includes('href="' + base + 'contact/"'));
     for (const id of ['watch-my-story','life-media-route','service-visual-gallery']) {
@@ -41,4 +43,14 @@ test('the finder reads only the projected public catalog without persisting sear
   assert.equal(items.length, counts.all);
   assert.ok(items.length > 0);
   assert.doesNotMatch(js, /innerHTML|localStorage|sessionStorage|gtag\(/);
+});
+
+test('verified publication posters match one exact YouTube identity and preserve dated snapshot metrics', async () => {
+ const {items}=JSON.parse(await readFile('dist/knowledge/culture-social-catalog-20261223.json','utf8'));
+ const manifest=JSON.parse(await readFile('data/source-posters-20270102.json','utf8')).items;
+ const verified=items.filter(x=>x.image_kind==='source-poster');
+ assert.equal(verified.length,11);
+ assert.equal(new Set(verified.map(x=>x.url)).size,11);
+ for(const r of manifest){const row=verified.find(x=>x.url===r.source_url);assert.ok(row);assert.equal(row.image,r.local);assert.equal(row.image_source,r.poster_url);assert.equal(row.titles.length,4);assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(row.asOf));}
+ assert.equal(verified.find(x=>x.url.endsWith('vgIdB58f8QA')).metrics.views,14175);
 });
