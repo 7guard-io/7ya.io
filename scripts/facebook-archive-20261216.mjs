@@ -20,6 +20,13 @@ const announcement={
  note:['״תכירו את השותפים החדשים שלנו״. בפוסט הזה הצגתי את ארץעיר כשותפה לרעיון של הקמת חללים אינטראקטיביים לבני נוער בשכונות מצוקה.','In this post I introduced Eretz Ir as a partner in the plan for interactive spaces for young people in underserved neighborhoods.','В этой публикации я представил «Эрец Ир» как партнёра проекта интерактивных пространств для подростков из неблагополучных районов.','في هذا المنشور قدّمت إيرتس عير شريكًا في مشروع مساحات تفاعلية للشباب في الأحياء المحرومة.']
 };
 assets.splice(1,0,announcement);
+const marchCampaign={
+ date:'2023-03-06',file:'facebook-2023-03-06-starton-campaign.jpg',
+ sha:'4161de6819a2924a2d063c2ddf9d5a97f63045fb6d9d5aca13789b03d45f463c',
+ title:['StartOn וארץעיר — כרזת גיוס תרומות','StartOn and Eretz Ir — fundraising artwork','StartOn и «Эрец Ир» — плакат сбора пожертвований','StartOn وإيرتس عير — ملصق لجمع التبرعات'],
+ note:['כרזה מתוך הפוסט הארכיוני מ־6 במרץ 2023, שבו דווח על הכרה בתרומות לפי סעיף 46 באמצעות ארץעיר. זהו תיעוד של ההודעה דאז, לא אימות זכאות נוכחית או הקמת המרחב.','Archived campaign artwork from the 6 March 2023 post announcing Section 46 tax-deductible donations through Eretz Ir. This documents the historical announcement, not current eligibility or implementation.','Архивный плакат из публикации от 6 марта 2023 года о налоговом вычете по статье 46 через «Эрец Ир». Это свидетельство исторического объявления, а не подтверждение текущего статуса или реализации.','ملصق مؤرشف من منشور 6 مارس 2023 أعلن عن أهلية التبرعات للخصم الضريبي وفق المادة 46 عبر إيرتس عير. يوثّق الإعلان التاريخي ولا يؤكد الأهلية الحالية أو التنفيذ.']
+};
+assets.splice(2,0,marchCampaign);
 const echoes=[
  {id:'DMG-002',date:'2023-02-18',title:['אבא מושלם — אבא שנוכח','A perfect father — being present','Идеальный отец — быть рядом','الأب المثالي — أن يكون حاضراً']},
  {id:'DMG-037',date:'2023-07-20',title:['הגננת מתקשרת','The kindergarten calls','Звонок из детского сада','اتصال من الروضة']},
@@ -100,7 +107,7 @@ function feature(i,records){
   return '<details><summary>'+(k?music:family)+'</summary>'+(k?'':'<p>'+story+'</p><blockquote lang="he" dir="rtl">״האינסטינקט זה לכעוס…״</blockquote>')+'<div class="fb-rows">'+links+'</div></details>';
  }).join('');
  const a=announcement;
- return '<aside id="facebook-stories" class="fb-feature" aria-labelledby="fb-stories-title"><div class="fb-lead"><a href="/assets/recordings/'+a.file+'"><img width="1440" height="810" loading="lazy" src="/assets/recordings/'+a.file+'" alt="'+poster+' · '+a.title[i]+'"></a><div><small>Facebook · <bdi>'+a.date+'</bdi> / '+heading+'</small><h2 id="fb-stories-title">'+a.title[i]+'</h2><p>'+a.note[i]+'</p></div></div>'+groups+'</aside>';
+ return '<aside id="facebook-stories" class="fb-feature" aria-labelledby="fb-stories-title"><div class="fb-lead"><a href="/assets/recordings/'+a.file+'"><img width="1440" height="810" loading="lazy" src="/assets/recordings/'+a.file+'" alt="'+poster+' · '+a.title[i]+'"></a><div><small>Facebook · <bdi>'+a.date+'</bdi> / '+heading+'</small><h2 id="fb-stories-title">'+a.title[i]+'</h2><p>'+a.note[i]+'</p></div></div><div class="fb-lead" data-fb-archive-date="2023-03-06" data-fb-source-sha="'+marchCampaign.sha+'" style="margin-top:1.5rem"><img width="1440" height="753" loading="lazy" decoding="async" src="/assets/recordings/'+marchCampaign.file+'" alt="'+esc(marchCampaign.title[i])+'"><div><small>Facebook · <bdi>2023-03-06</bdi> / '+poster+'</small><h3>'+esc(marchCampaign.title[i])+'</h3><p>'+esc(marchCampaign.note[i])+'</p></div></div>'+groups+'</aside>';
 }
 
 export async function installFacebookArchive(out,records){
