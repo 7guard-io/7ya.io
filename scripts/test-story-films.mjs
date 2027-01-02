@@ -77,7 +77,11 @@ test('all editions expose the person, six originals, three primary actions and o
     for(const id of ids) {
       const f=films.find(f=>f.id===id);
       assert.ok(f&&strip.includes('src="'+f.image+'"')&&strip.includes('datetime="'+f.published+'"'));
-      assert.equal(main.split('href="'+f.url+'"').length,2,file+' '+id);
+      // The separate searchable publication archive may link to the same
+      // exact source; protect the existing film-strip uniqueness outside it.
+      const withoutArchive=main.replace(/<section class="culture-social-hub" id="culture-social-showcase"[\s\S]*?<\/section>/,'');
+      assert.equal(withoutArchive.split('href="'+f.url+'"').length,2,file+' '+id);
+      assert.equal(strip.split('href="'+f.url+'"').length,2,file+' '+id);
       assert.equal(strip.split('data-film-link hidden href="'+prefix+'#film-'+id+'"').length,2);
       assert.ok(strip.includes('id="film-'+id+'"'));
     }

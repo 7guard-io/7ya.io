@@ -61,8 +61,8 @@ test('verified publication posters match one exact YouTube identity and preserve
  const {items}=JSON.parse(await readFile('dist/knowledge/culture-social-catalog-20261223.json','utf8'));
  const manifest=JSON.parse(await readFile('data/source-posters-20270102.json','utf8')).items;
  const verified=items.filter(x=>x.image_kind==='source-poster');
- assert.equal(verified.length,11);
- assert.equal(new Set(verified.map(x=>x.url)).size,11);
- for(const r of manifest){const row=verified.find(x=>x.url===r.source_url);assert.ok(row);assert.equal(row.image,r.local);assert.equal(row.image_source,r.poster_url);assert.equal(row.titles.length,4);assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(row.asOf));}
+ assert.equal(verified.length,manifest.length);
+ assert.equal(new Set(verified.map(x=>x.url)).size,manifest.length);
+ for(const r of manifest){const row=verified.find(x=>x.url===r.source_url);assert.ok(row);assert.equal(row.image,r.local);assert.equal(row.image_source,r.poster_url);assert.deepEqual(row.titles,r.titles);assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(row.asOf));}
  assert.equal(verified.find(x=>x.url.endsWith('vgIdB58f8QA')).metrics.views,14175);
 });

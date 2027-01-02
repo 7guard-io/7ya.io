@@ -5,7 +5,6 @@ import { isPubliclyExposable, publicUrl, allowedMetrics } from './public-project
 import { canonicalMetaRecords } from './meta-edition.mjs';
 
 const LOCALES = ['he', 'en', 'ru', 'ar'];
-const SOURCE_TITLE_LOCALES={"Ar9G5kirHCA":["אבא רוסי — קומדיה וזהות תרבותית","Russian dad — cultural comedy","Русский папа — культурный юмор","أب روسي — كوميديا ثقافية"],"zGlti-jlGc0":["חינוך רוסי","Russian upbringing","Русское воспитание","التربية الروسية"],"vgIdB58f8QA":["רק ילדי שנות ה־90 יבינו","Only children of the 90s will understand","Поймут только дети 90-х","لن يفهمها إلا أبناء التسعينيات"],"ZqxzyLiC87k":["בוקר שגרתי שלי","My usual morning","Моё обычное утро","صباحي المعتاد"],"aujS3Zi37Os":["לא זאת","Not that one","Не та","ليست هذه"],"TwU-ZUez9tQ":["שימו לב!","Pay attention!","Обратите внимание!","انتبهوا!"],"u17wnYVB96o":["קרה לכם פעם?","Has this ever happened to you?","С вами такое бывало?","هل حدث لكم هذا من قبل؟"],"RZZ2SdCSGac":["אני איגור","I am Igor","Я Игорь","أنا إيغور"],"RNWrGvipAqY":["להקליט בעברית? מה אומרים?","Record in Hebrew? What do you think?","Записать на иврите? Как думаете?","هل أسجل بالعبرية؟ ما رأيكم؟"],"C0v8GwOoXoQ":["חיים במרדף אחר החלום: שאיפות וחיפוש משמעות","Life pursuing a dream: ambition and the search for meaning","Жизнь в погоне за мечтой: амбиции и поиск смысла","الحياة في السعي وراء الحلم: الطموح والبحث عن المعنى"],"YM1hVWP-qgA":["StartOn — קטע על המיזם","StartOn — a clip about the initiative","StartOn — фрагмент о проекте","StartOn — مقطع عن المبادرة"]};
 
 const COPY = {
   he: {
@@ -605,7 +604,7 @@ async function buildFullPublicCatalog(root) {
   const exactId=url=>{try{const u=new URL(url);if(!['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))return '';return u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v')||'':u.pathname.match(/^\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})$/)?.[1]||'';}catch{return '';}};
   const posters=new Map();
   for(const r of reviewed.items){
-    if(!/^[A-Za-z0-9_-]{11}$/.test(r.video_id)||r.rights_status!=='OWNER_CHANNEL'||r.privacy_review!=='CLEAR_SELF_ONLY'||r.local!=='/assets/verified-source-posters-20270102/'+r.video_id+'.jpg'||exactId(r.source_url)!==r.video_id)throw Error('Invalid reviewed poster');
+    if(!/^[A-Za-z0-9_-]{11}$/.test(r.video_id)||r.rights_status!=='OWNER_CHANNEL'||r.privacy_review!=='CLEAR_SELF_ONLY'||r.local!=='/assets/verified-source-posters-20270102/'+r.video_id+'.jpg'||exactId(r.source_url)!==r.video_id||r.poster_url!=='https://i.ytimg.com/vi/'+r.video_id+'/hqdefault.jpg'||!Array.isArray(r.titles)||r.titles.length!==4||r.titles.some(t=>typeof t!=='string'||!t.trim())||posters.has(r.video_id))throw Error('Invalid reviewed poster');
     const b=await fs.readFile(path.join(root,r.local.slice(1)));if(createHash('sha256').update(b).digest('hex')!==r.sha256)throw Error('Source poster hash '+r.video_id);
     posters.set(r.video_id,r);
   }
@@ -618,9 +617,9 @@ async function buildFullPublicCatalog(root) {
     if(!matches.length)throw Error('Reviewed source poster missing '+r.video_id);
     const it=matches.find(([,x])=>x.url===r.source_url)?.[1]||matches[0][1];
     const observations=impact.records.filter(x=>x.platform==='YouTube'&&x.id===r.video_id&&/^\d{4}-\d{2}-\d{2}$/.test(x.asOf||'')).sort((a,b)=>b.asOf.localeCompare(a.asOf));
-    const latest=observations[0];if(!latest)throw Error('Missing dated observation '+r.video_id);
+    const latest=observations[0]||matches.map(([,x])=>x).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.asOf||'')).sort((a,b)=>b.asOf.localeCompare(a.asOf))[0];if(!latest)throw Error('Missing dated observation '+r.video_id);
     for(const [key] of matches)byUrl.delete(key);
-    byUrl.set(r.source_url.toLowerCase(),{...it,url:r.source_url,image:r.local,image_kind:'source-poster',image_source:r.poster_url,owned:true,title:r.source_title,titles:SOURCE_TITLE_LOCALES[r.video_id],metrics:allowedMetrics(latest.metrics),asOf:latest.asOf,source:latest.source||'YouTube public counters',date:latest.date||it.date});
+    byUrl.set(r.source_url.toLowerCase(),{...it,url:r.source_url,image:r.local,image_kind:'source-poster',image_source:r.poster_url,owned:true,title:r.source_title,titles:r.titles,metrics:allowedMetrics(latest.metrics),asOf:latest.asOf,source:latest.source||'YouTube public counters',date:latest.date||it.date});
   }
   const surfaced=new Set([...byUrl.values()].filter(x=>x.image_kind==='source-poster').map(x=>exactId(x.url)));
   if(surfaced.size!==posters.size)throw Error('Reviewed source posters not matched: '+surfaced.size+'/'+posters.size);
@@ -1154,7 +1153,7 @@ function renderHub(locale, route, catalog) {
 
   const flagged=subset.map(x=>({...x,...(reviewedByUrl.get(x.url.replace(/\/$/,''))||{}),titles:x.titles}));
   const existing=new Set(flagged.map(x=>x.url.replace(/\/$/,'')));
-  const extra=reviewed.filter(x=>!existing.has(x.url.replace(/\/$/,''))).slice(0,route?reviewed.length:6);
+  const extra=reviewed.filter(x=>!existing.has(x.url.replace(/\/$/,''))).slice(0,route?24:6);
   const priority=[...flagged.slice(0,4),...extra,...flagged.slice(4).filter(x=>x.image_kind==='source-poster'),...flagged.slice(4).filter(x=>x.image_kind!=='source-poster')];
   const displayed=route?priority:priority.slice(0,12);
   const cards = displayed.map(item => {
