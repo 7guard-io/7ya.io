@@ -1094,6 +1094,8 @@ const { installVisitorDepth } = await import('./visitor-depth-20270102.mjs');
 await installVisitorDepth(output);
 const { installJoltMoment } = await import('./jolt-moment-20270102.mjs');
 await installJoltMoment(output);
+const { installEducationVoice } = await import('./education-voice-20270102.mjs');
+await installEducationVoice(output);
 console.log('SITEWIDE_VISUAL_POLISH: PASS (' + visualPolishCount + ' HTML pages unified)');
 
 const artifactFiles = await walk(output);
