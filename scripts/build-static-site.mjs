@@ -1102,6 +1102,9 @@ await installSourceLifeDossier(output);
 const { installStreetCultureArchive } = await import('./street-culture-archive-20270102.mjs');
 await installStreetCultureArchive(output);
 
+const { installWorkAndLifeFrames } = await import('./work-and-life-frames-20270102.mjs');
+await installWorkAndLifeFrames(output);
+
 const artifactFiles = await walk(output);
 const hashes = {};
 for (const file of artifactFiles) {
