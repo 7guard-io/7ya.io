@@ -28,7 +28,7 @@
       "https://www.instagram.com/igor.vepretski/",
       "https://www.instagram.com/vepretski.igor/",
       "https://www.tiktok.com/@igor.vepretski",
-      "https://www.youtube.com/@IgorVepretski",
+      "https://www.youtube.com/@Igor.vepretski",
       "https://www.facebook.com/vepretski7",
       "https://www.linkedin.com/in/vepretski/",
       "https://t.me/vepretski",
@@ -56,21 +56,21 @@
     "home": {
       "path": "index.html",
       "url": "https://7ya.io/",
-      "title": "איגור ופרצקי · #7YA🥷 — החיים עצמם, עם המקורות",
-      "description": "7YA הוא הארכיון החי של איגור ופרצקי — ילדות, שירות, משטרה, אבהות, StartOn, יצירה, מדיה, מנהיגות והחיים שממשיכים עכשיו.",
+      "title": "איגור ופרצקי | StartOn, יצירה ועשייה ציבורית · 7YA",
+      "description": "מג׳סי כהן בחולון להקמת StartOn. איגור ופרצקי מספר על הדרך מהשירות הציבורי ליזמות חברתית דרך ראיונות, מוזיקה ותצלומים מהארכיון האישי.",
       "ogType": "website",
-      "ogTitle": "איגור ופרצקי · #7YA🥷 — החיים עצמם, עם המקורות",
-      "ogDescription": "7YA הוא הארכיון החי של איגור ופרצקי — ילדות, שירות, משטרה, אבהות, StartOn, יצירה, מדיה, מנהיגות והחיים שממשיכים עכשיו.",
+      "ogTitle": "איגור ופרצקי | StartOn, יצירה ועשייה ציבורית · 7YA",
+      "ogDescription": "מג׳סי כהן בחולון להקמת StartOn. איגור ופרצקי מספר על הדרך מהשירות הציבורי ליזמות חברתית דרך ראיונות, מוזיקה ותצלומים מהארכיון האישי.",
       "image": "https://7ya.io/assets/personal-hero-20260716/igor-hero.webp"
     },
     "person": {
       "path": "igor-vepretski/index.html",
       "url": "https://7ya.io/igor-vepretski/",
       "title": "איגור ופרצקי — Igor Vepretski | #7YA | מייסד StartOn",
-      "description": "עמוד הזהות הקנוני של איגור ופרצקי — Igor Vepretski: מייסד StartOn, בונה #7YA, יוצר ציבורי ומפתח מערכות המחברות נוער, כוח אזרחי ותרבות דיגיטלית.",
+      "description": "איגור ופרצקי מספר על הילדות בחולון, השירות, לימודי הקרימינולוגיה והחזרה לשכונה עם StartOn. צפו בתצלומים, בראיונות ובמסמכים לאורך הדרך.",
       "ogType": "profile",
       "ogTitle": "איגור ופרצקי — Igor Vepretski | #7YA",
-      "ogDescription": "העמוד הקנוני של איגור ופרצקי: StartOn, #7YA, מסע חיים, מדיה, מוזיקה וראיות פתוחות.",
+      "ogDescription": "איגור ופרצקי מספר על הילדות בחולון, השירות, לימודי הקרימינולוגיה והחזרה לשכונה עם StartOn. צפו בתצלומים, בראיונות ובמסמכים לאורך הדרך.",
       "image": "https://7ya.io/assets/igor-home-og-20260712.jpg"
     }
   }
